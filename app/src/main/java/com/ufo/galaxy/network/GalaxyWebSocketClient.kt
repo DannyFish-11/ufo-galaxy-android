@@ -190,6 +190,12 @@ class GalaxyWebSocketClient(
     companion object {
         private const val TAG = "GalaxyWebSocket"
         const val ENTRYPOINT_ROLE = "internal_entry"
+
+        /** 网关用它关掉没通过认证的连接(V2 `WS_CLOSE_UNAUTHENTICATED`)。 */
+        const val CLOSE_UNAUTHENTICATED = 4401
+
+        /** 认证被拒时 [Listener.onError] 收到的那句话的开头。 */
+        const val AUTH_REJECTED_ERROR = "gateway_auth_failed"
         /** SECURITY-FIX (P2): Message types that may be dropped under extreme backpressure. */
         private val LOW_PRIORITY_TYPES = setOf(
             "heartbeat", "heartbeat_ack", "ping", "pong", "ack"
@@ -409,6 +415,9 @@ class GalaxyWebSocketClient(
         fun onDisconnected()
         fun onMessage(message: String)
         fun onError(error: String)
+
+        /** 网关不认手里的令牌,自动重连已停:要重新配对。在 [onError] 之后调。 */
+        fun onAuthRejected(reason: String) = Unit
         fun onDeviceRegisterSent(deviceId: String, traceId: String?) = Unit
         fun onCapabilityReportSent(deviceId: String, traceId: String?) = Unit
 
@@ -1439,6 +1448,13 @@ class GalaxyWebSocketClient(
                 connectTimeoutJob = null
                 listeners.forEach { it.onDisconnected() }
 
+                // 网关不认这枚令牌时会先发 auth_failed 再用 4401 关。那一帧走的是消息队列,关闭可能先到 ——
+                // 照普通断线处理就会拿同一枚令牌一直重连。
+                if (code == CLOSE_UNAUTHENTICATED) {
+                    rejectAuth(reason.ifBlank { "unauthenticated" })
+                    return
+                }
+
                 // Reconnect unless the close was intentional (code 1000)
                 if (shouldReconnect && code != 1000) {
                     scheduleReconnect()
@@ -1535,7 +1551,11 @@ class GalaxyWebSocketClient(
             // 直接调 fromValue 会返回 null 而落到 onUnknownMessage,导致网关错误/
             // 响应帧被静默当成未知消息。按各自语义显式路由。
             if (msgTypeStr == "error") {
-                listeners.forEach { it.onError(root.get("message")?.asString ?: "") }
+                // V2 的 error 帧早先只写 error_message:只认 message 的话,界面上弹的是一句空白
+                val said = listOf("message", "error_message").firstNotNullOfOrNull { key ->
+                    root.get(key)?.takeIf { it.isJsonPrimitive }?.asString?.takeIf { it.isNotBlank() }
+                } ?: "网关报错,没有说明原因"
+                listeners.forEach { it.onError(said) }
                 return
             }
             if (msgTypeStr == "response") {
@@ -2424,13 +2444,22 @@ class GalaxyWebSocketClient(
             }
             return
         }
+        rejectAuth(try { root.get("reason")?.asString ?: type } catch (_: Exception) { type })
+    }
+
+    /** 网关不认这枚令牌:停止自动重连,说出来(界面据此提示重新配对)。同一次连接只报一回。 */
+    private fun rejectAuth(reason: String) {
+        if (authState == AuthState.FAILED) return
+        authTimeoutJob?.cancel()
+        authTimeoutJob = null
         authState = AuthState.FAILED
-        val reason = try { root.get("reason")?.asString ?: type } catch (_: Exception) { type }
         Log.e(TAG, "[WS:AUTH] Authentication rejected by gateway: $reason — stopping reconnect")
-        listeners.forEach { it.onError("gateway_auth_failed: $reason") }
         shouldReconnect = false
+        reconnectJob?.cancel()
         stopHeartbeat()
-        webSocket?.close(4401, "auth_failed")
+        webSocket?.close(CLOSE_UNAUTHENTICATED, "auth_failed")
+        listeners.forEach { it.onError("$AUTH_REJECTED_ERROR: $reason") }
+        listeners.forEach { it.onAuthRejected(reason) }
     }
 
     /**

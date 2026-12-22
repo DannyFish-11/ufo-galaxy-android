@@ -21,6 +21,8 @@ import kotlin.concurrent.thread
  */
 class TcpDirectServer(
     private val onMessage: (String) -> Unit,
+    /** 这一帧可不可以交给手机去办。端口听在局域网上,必须由调用方说清楚认谁([LanPeerTrust.admits])。 */
+    private val admits: (JSONObject) -> Boolean,
     private val meshRelay: MeshRelayNode? = null,
     private val maxFrameBytes: Int = TcpFrameCodec.DEFAULT_MAX_FRAME_BYTES,
 ) : AutoCloseable {
@@ -85,6 +87,9 @@ class TcpDirectServer(
                         } catch (e: Exception) {
                             Log.w(TAG, "mesh 信封处理失败(连接保持): ${e.message}")
                         }
+                    } else if (!admits(obj)) {
+                        Log.w(TAG, "局域网来的帧没带本机的令牌,不受理并断开: type=${obj.optString("type")}")
+                        break
                     } else {
                         try {
                             onMessage(json)

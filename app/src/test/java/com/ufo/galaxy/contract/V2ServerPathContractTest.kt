@@ -311,6 +311,7 @@ class V2ServerPathContractTest {
             // V2 侧对这条**免鉴权** —— 还没配对的设备手里没有任何令牌,要求它先带
             // 令牌才能来换令牌就是死锁。凭证是那个一次性短码本身。
             "/api/v1/pair/claim",
+            "/api/v1/pair/renew",
             // 预留:服务端补上之后 RemoteConfigFetcher 会自动切过去(当前实测 404,
             // 只作为第二跳,不作为首选)。
             "/api/v1/config",

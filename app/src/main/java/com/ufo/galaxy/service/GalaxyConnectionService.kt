@@ -276,6 +276,7 @@ class GalaxyConnectionService : Service() {
     // AipTransportManager，同一个入站消息路由（wsListener.onMessage），不是平行系统。
     private var lanDiscovery: LanDiscoveryManager? = null
     private var tcpDirectClient: TcpDirectClient? = null
+    private val lanPeerTrust by lazy { com.ufo.galaxy.transport.LanPeerTrust(UFOGalaxyApplication.appSettings) }
 
     // 中继节点三件套:监听服务端(可被直连) + mDNS 广播(被 V2 lan_discovery 发现)
     // + mesh 参与体(手机可当 AODV 中继)。
@@ -305,9 +306,7 @@ class GalaxyConnectionService : Service() {
     private var meshRuntimeParticipationActive: Boolean = false
 
     /** Stable device identifier used in all outbound AIP v3 message envelopes. */
-    private val localDeviceId: String by lazy {
-        "${android.os.Build.MANUFACTURER}_${android.os.Build.MODEL}"
-    }
+    private val localDeviceId: String get() = UFOGalaxyApplication.localDeviceId()
 
     private val hybridExecuteCoordinator: HybridExecuteFullCoordinator by lazy {
         HybridExecuteFullCoordinator(
@@ -1378,6 +1377,10 @@ class GalaxyConnectionService : Service() {
                 )
             }
 
+            override fun onAuthRejected(reason: String) {
+                updateNotification("电脑不认这台手机了,打开 App 重新配对")
+            }
+
             override fun onDeviceRegisterSent(deviceId: String, traceId: String?) {
                 crossRepoRegressionHooks.recordDeviceRegisterSent()
                 emitCrossRepoRegressionSnapshot("cross_repo_device_register_sent")
@@ -1692,9 +1695,15 @@ class GalaxyConnectionService : Service() {
         // 终点投递)都走 wsListener.onMessage —— 与 WS 同一条消息路由。
         try {
             val relay = MeshRelayNode(nodeId = localDeviceId) { aip, _meta ->
+                // 抛出去 = 回执里写明没受理,对端不会以为送到了
+                check(lanPeerTrust.admits(aip)) { "not_authenticated" }
                 wsListener.onMessage(aip.toString())
             }
-            val server = TcpDirectServer(onMessage = { json -> wsListener.onMessage(json) }, meshRelay = relay)
+            val server = TcpDirectServer(
+                onMessage = { json -> wsListener.onMessage(json) },
+                admits = lanPeerTrust::admits,
+                meshRelay = relay,
+            )
             val port = server.start(0)
             meshRelay = relay
             tcpDirectServer = server
@@ -1709,11 +1718,18 @@ class GalaxyConnectionService : Service() {
             if (peerId == localDeviceId) return@LanDiscoveryManager
             meshRelay?.addNeighbor(peerId, host, port)
             if (peerId != "local") return@LanDiscoveryManager
+            if (!lanPeerTrust.isKnownGateway(host)) {
+                Log.w(TAG, "局域网里 $host 自称是网关,但不是配对过的那台,不连")
+                return@LanDiscoveryManager
+            }
             serviceScope.launch(Dispatchers.IO) {
                 try {
                     val existing = tcpDirectClient
                     if (existing != null && existing.isConnected()) return@launch
-                    val client = TcpDirectClient(deviceId = localDeviceId)
+                    val client = TcpDirectClient(
+                        deviceId = localDeviceId,
+                        token = { UFOGalaxyApplication.appSettings.gatewayToken },
+                    )
                     // 入站消息走与 WS 完全相同的路由入口 —— 单一消息处理路径
                     client.onMessage = { json -> wsListener.onMessage(json) }
                     client.onDisconnected = {

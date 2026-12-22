@@ -28,6 +28,8 @@ import kotlin.concurrent.thread
 class TcpDirectClient(
     private val deviceId: String,
     private val maxFrameBytes: Int = TcpFrameCodec.DEFAULT_MAX_FRAME_BYTES,
+    /** 本机的配对令牌,随 hello 发给网关:网关只认带令牌的连接。只该连已知的网关([LanPeerTrust.isKnownGateway])。 */
+    private val token: () -> String = { "" },
 ) : GatewayClient, AutoCloseable {
 
     companion object {
@@ -73,6 +75,7 @@ class TcpDirectClient(
                     .put("type", "heartbeat")
                     .put("device_id", deviceId)
                     .put("transport", "tcp")
+                token().takeIf { it.isNotBlank() }?.let { hello.put("token", it) }
                 writeFrame(hello.toString())
             } catch (e: IOException) {
                 Log.w(TAG, "TCP connect $host:$port failed: ${e.message}")

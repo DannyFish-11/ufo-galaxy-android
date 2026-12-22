@@ -67,6 +67,9 @@ class UFOGalaxyApplication : Application() {
 
         /** 关跨设备时等中心交还上下文的最长时间(阶段 3 桥接 Agent)。 */
         private const val BRIDGE_RETURN_GRACE_MS = 2_000L
+
+        /** 多久看一次配对令牌该不该续。 */
+        private const val TOKEN_CHECK_INTERVAL_MS = 30 * 60 * 1000L
         
         // 通知渠道 ID
         const val CHANNEL_SERVICE = "ufo_galaxy_service"
@@ -87,6 +90,20 @@ class UFOGalaxyApplication : Application() {
         // `isRuntimeControllerInitialized()` 会报 "backing field ... not accessible"
         // (跨作用域访问 companion 属性的后备字段)。这些薄封装供实例方法调用。
         fun isWebSocketClientInitialized() = ::webSocketClient.isInitialized
+
+        /**
+         * 这台手机的 id,全 App 只有这一个:配对、认证、登记、交任务、回结果都用它。
+         *
+         * 此前有四个(「厂商_型号」、带后缀的安装 id、机型哈希、地址里那个):令牌签给其中一个,结果却以另一个的
+         * 名义回去,中心把它记到一台不存在的设备头上。
+         */
+        fun localDeviceId(): String =
+            if (isWebSocketClientInitialized()) webSocketClient.currentDeviceId()
+            else "${android.os.Build.MANUFACTURER}_${android.os.Build.MODEL}"
+
+        /** 让配对令牌一直有效(到期前续、续不了就提示重新配对)。 */
+        lateinit var pairingTokenKeeper: com.ufo.galaxy.config.PairingTokenKeeper
+            private set
         fun isRuntimeControllerInitialized() = ::runtimeController.isInitialized
         fun isLocalInferenceRuntimeManagerInitialized() = ::localInferenceRuntimeManager.isInitialized
         fun isMetricsRecorderInitialized() = ::metricsRecorder.isInitialized
@@ -596,10 +613,45 @@ class UFOGalaxyApplication : Application() {
         // All GatewayClient consumers now go through AipTransportManager.
         AipTransportManager.getInstance().registerAdapter("websocket", client)
         client.setDeviceMetadata(appSettings.toMetadataMap())
+        if (appSettings.deviceId.isBlank()) {
+            // 设置里也存这一个 id:连接地址、诊断都从设置里取
+            appSettings.deviceId = client.currentDeviceId()
+            client.updateRuntimeConnectionConfig(
+                serverUrl = appSettings.effectiveGatewayWsUrl(),
+                deviceId = appSettings.deviceId
+            )
+            client.setConnectionCandidates(appSettings.effectiveCandidateWsUrls())
+        }
+        keepPairingTokenFresh(client)
         // SECURITY: Log only sanitized URL (protocol + host only) — never log full URL
         // which may contain gateway tokens or other sensitive query parameters.
         val sanitizedUrl = sanitizeUrlForLogging(wsUrl)
         Log.d(TAG, "WebSocket client initialized: url=$sanitizedUrl allowSelfSigned=${appSettings.effectiveAllowSelfSigned()} (offlineQueue restored size=${offlineQueue.size})")
+    }
+
+    /** 启动时、每次连上时、之后每半小时看一次令牌该不该续;网关不认了就记下来,界面据此提示重新配对。 */
+    private fun keepPairingTokenFresh(client: GalaxyWebSocketClient) {
+        val keeper = com.ufo.galaxy.config.PairingTokenKeeper(
+            settings = appSettings,
+            deviceId = client::currentDeviceId,
+            onRenewed = { token -> client.updateRuntimeConnectionConfig(gatewayToken = token) },
+        )
+        pairingTokenKeeper = keeper
+        client.addListener(object : GalaxyWebSocketClient.Listener {
+            override fun onConnected() {
+                applicationScope.launch { keeper.renewIfDue() }
+            }
+            override fun onDisconnected() = Unit
+            override fun onMessage(message: String) = Unit
+            override fun onError(error: String) = Unit
+            override fun onAuthRejected(reason: String) = keeper.onRejectedByGateway(reason)
+        })
+        applicationScope.launch {
+            while (true) {
+                keeper.renewIfDue()
+                kotlinx.coroutines.delay(TOKEN_CHECK_INTERVAL_MS)
+            }
+        }
     }
 
     /**

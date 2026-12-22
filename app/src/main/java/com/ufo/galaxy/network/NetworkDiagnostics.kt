@@ -115,7 +115,7 @@ class NetworkDiagnostics(
         val restBase = settings.effectiveRestBaseUrl()
         val effectiveDeviceId = deviceId.ifBlank {
             settings.deviceId.ifBlank {
-                "${android.os.Build.MANUFACTURER}_${android.os.Build.MODEL}"
+                com.ufo.galaxy.UFOGalaxyApplication.localDeviceId()
             }
         }
 

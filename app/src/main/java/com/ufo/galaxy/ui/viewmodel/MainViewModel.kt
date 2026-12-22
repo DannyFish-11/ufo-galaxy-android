@@ -227,6 +227,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     
     companion object {
         private const val TAG = "MainViewModel"
+        private const val NEEDS_REPAIR_TEXT = "电脑不认这台手机了(令牌过期或已被移除),请到「网络设置」重新配对"
         /** Outcome written when a task_assign/goal_execution is first received. */
         internal const val OUTCOME_RECEIVED  = "received"
     }
@@ -379,8 +380,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
         override fun onError(error: String) {
             Log.e(TAG, "WebSocket 错误: $error")
-            pushError(error)
-            _uiState.update { it.copy(error = error, isLoading = false) }
+            val said = if (error.startsWith(GalaxyWebSocketClient.AUTH_REJECTED_ERROR)) NEEDS_REPAIR_TEXT else error
+            pushError(said)
+            _uiState.update { it.copy(error = said, isLoading = false) }
         }
 
         override fun onTaskAssign(taskId: String, taskAssignPayloadJson: String, traceId: String?) {
@@ -410,6 +412,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             webSocketClient.queueSize.collect { size ->
                 _uiState.update { it.copy(queueSize = size) }
+            }
+        }
+        // 令牌用不了了(过期 / 被移除):配对那一栏一直写着,直到重新配上
+        viewModelScope.launch {
+            UFOGalaxyApplication.pairingTokenKeeper.needsRepair.collect { needed ->
+                _uiState.update {
+                    when {
+                        needed -> it.copy(pairingStatus = NEEDS_REPAIR_TEXT)
+                        it.pairingStatus == NEEDS_REPAIR_TEXT -> it.copy(pairingStatus = null)
+                        else -> it
+                    }
+                }
             }
         }
         viewModelScope.launch {
@@ -1115,6 +1129,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 // 换了网关就把"上次通的那条"清掉 —— 留着会让下次先去试一条
                 // 属于旧网关的路径，白等一轮超时。
                 s.lastGoodCandidateKind = ""
+                UFOGalaxyApplication.pairingTokenKeeper.onPaired()
                 Log.i(
                     TAG,
                     "pairThisDevice: paired, token stored, ${result.candidates.size} 条可达路径; reconnecting"

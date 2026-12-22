@@ -132,6 +132,27 @@ class DevicePairingClient(
         )
     }
 
+    /** 续期的结果。三种要分开:[Rejected] 只有重新配对能解决,[Unreachable] 换条路 / 过会儿再试就行。 */
+    sealed interface RenewResult {
+        data class Renewed(val token: String) : RenewResult
+        data class Rejected(val reason: String) : RenewResult
+        data class Unreachable(val why: String) : RenewResult
+    }
+
+    /** 拿还有效的令牌换一枚新的。旧的在网关那边还能再用几分钟,这条回包丢了可以重来。 */
+    suspend fun renew(deviceId: String, token: String): RenewResult {
+        val body = JSONObject().put("device_id", deviceId).put("token", token)
+        val res = post("${base()}$PATH_RENEW", body) ?: return RenewResult.Unreachable("network_error")
+        val fresh = res.body?.optString("capability_token").orEmpty()
+        return when {
+            res.success && res.body?.optBoolean("success") == true && fresh.isNotBlank() -> RenewResult.Renewed(fresh)
+            // 只认网关自己的回绝(带 success:false 的 JSON);路上别的东西(登录页、代理)回的 401/403 不算
+            (res.code == 401 || res.code == 403) && res.body?.has("success") == true ->
+                RenewResult.Rejected(res.body.optString("error").ifBlank { "http_${res.code}" })
+            else -> RenewResult.Unreachable("http_${res.code}")
+        }
+    }
+
     // ── 解析 ─────────────────────────────────────────────────────────────────
 
     private fun parseCandidates(arr: JSONArray?): List<Candidate> {
@@ -205,6 +226,9 @@ class DevicePairingClient(
 
         /** 三仓统一的接纳端点。V2 侧对它**免鉴权** —— 还没配对的设备手里没有任何令牌。 */
         const val PATH_CLAIM = "/api/v1/pair/claim"
+
+        /** 续期端点,凭手里还有效的配对令牌。 */
+        const val PATH_RENEW = "/api/v1/pair/renew"
         private const val HTTP_TOO_MANY_REQUESTS = 429
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 

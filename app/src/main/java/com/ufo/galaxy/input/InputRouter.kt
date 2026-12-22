@@ -1,6 +1,5 @@
 package com.ufo.galaxy.input
 
-import android.os.Build
 import android.util.Log
 import com.google.gson.Gson
 import com.ufo.galaxy.UFOGalaxyApplication
@@ -149,7 +148,7 @@ class InputRouter(
      * central authority can admit this Android-originated NL initiation to the main chain.
      *
      * @param text                 Natural-language input from the user (text or voice transcript).
-     * @param deviceId             Stable device identifier. Defaults to the Android build identity.
+     * @param deviceId             This phone's id — the one it pairs, authenticates and registers with.
      * @param sourceRuntimePosture Canonical source-device participation posture for this task,
      *                             aligned with the PR #533 / PR #106 posture contract.
      *                             Valid values: [SourceRuntimePosture.CONTROL_ONLY] or
@@ -161,9 +160,7 @@ class InputRouter(
      */
     fun route(
         text: String,
-        deviceId: String = UUID.nameUUIDFromBytes(
-            (Build.MANUFACTURER + Build.MODEL + Build.ID).toByteArray()
-        ).toString(),
+        deviceId: String = com.ufo.galaxy.UFOGalaxyApplication.localDeviceId(),
         sourceRuntimePosture: String = SourceRuntimePosture.DEFAULT
     ): RouteMode {
         val trimmed = text.trim()

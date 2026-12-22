@@ -22,7 +22,7 @@ class MeshRelayNodeTest {
         val inbox = LinkedBlockingQueue<Pair<JSONObject, JSONObject>>()
         val plainInbox = LinkedBlockingQueue<String>()
         val relay = MeshRelayNode(nodeId = id) { aip, meta -> inbox.put(aip to meta) }
-        val server = TcpDirectServer(onMessage = { plainInbox.put(it) }, meshRelay = relay)
+        val server = TcpDirectServer(onMessage = { plainInbox.put(it) }, admits = { true }, meshRelay = relay)
         val port: Int = server.start(0)
         override fun close() = server.close()
     }
