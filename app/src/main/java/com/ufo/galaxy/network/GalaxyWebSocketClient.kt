@@ -3489,21 +3489,21 @@ class GalaxyWebSocketClient(
     override fun isConnected(): Boolean = isConnected
 
     /**
-     * Called when network connectivity is restored (e.g. from a
-     * [android.net.ConnectivityManager] broadcast or NetworkCallback).
+     * Called by [DefaultNetworkWatch] when the default network changes or comes back.
      *
      * Cancels any pending backoff delay and triggers an immediate reconnect attempt
      * so that the device re-registers as soon as the network comes up.
      *
-     * No-op if already connected or if [crossDeviceEnabled] is false.
+     * No-op if already connected, if [crossDeviceEnabled] is false, or if nobody wants a
+     * connection right now (disconnected on purpose, or the gateway rejected the token —
+     * a new network does not make a bad token good).
      */
     fun notifyNetworkAvailable() {
-        if (isConnected || !crossDeviceEnabled) return
+        if (isConnected || !crossDeviceEnabled || !shouldReconnect) return
         Log.i(TAG, "[WS:RETRY] Network available — resetting backoff and reconnecting immediately")
         reconnectAttempts = 0
         _reconnectAttemptCount.value = 0
         reconnectJob?.cancel()
-        shouldReconnect = true
         scope.launch { connect() }
     }
 

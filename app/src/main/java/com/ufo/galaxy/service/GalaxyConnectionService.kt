@@ -265,6 +265,9 @@ class GalaxyConnectionService : Service() {
     
     private val binder = LocalBinder()
     private lateinit var webSocketClient: GalaxyWebSocketClient
+
+    /** 换了网络立刻重连,不等心跳超时。 */
+    private val networkWatch = com.ufo.galaxy.network.DefaultNetworkWatch { webSocketClient.notifyNetworkAvailable() }
     private val transportManager = AipTransportManager.getInstance()
     private val gson = Gson()
 
@@ -1208,6 +1211,7 @@ class GalaxyConnectionService : Service() {
         Log.i(TAG, "服务创建")
         
         webSocketClient = UFOGalaxyApplication.webSocketClient
+        networkWatch.start(this)
         // PR-AIP-UNIFIED: Register WebSocket adapter to unified transport manager.
         // All sendJson() calls now go through AipTransportManager, enabling
         // multi-protocol hybrid transmission (WebSocket → MQTT → BLE fallback).
@@ -1824,6 +1828,7 @@ class GalaxyConnectionService : Service() {
         // even if individual cleanup steps throw exceptions.
         try {
             UFOGalaxyApplication.edgeExecutor.setPerceptionEmissionSink(null)
+            networkWatch.stop(this)
             webSocketClient.removeListener(wsListener)
             webSocketClient.disconnect()
         } catch (e: Exception) {
