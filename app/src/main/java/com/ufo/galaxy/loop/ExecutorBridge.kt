@@ -62,6 +62,9 @@ class ExecutorBridge(
          * 任何真实定位结果之后。
          */
         const val SCROLL_ANCHOR_CONFIDENCE = 0.1f
+
+        /** 落点由模型从我们给的元素清单里选定(编号在清单里才算),和梯子里的编号命中同一个量级。 */
+        const val CHOSEN_ELEMENT_CONFIDENCE = 0.9f
     }
 
     private val groundingLadder = GroundingFallbackLadder(
@@ -169,6 +172,16 @@ class ExecutorBridge(
         // Actions that never need grounding are dispatched directly.
         if (step.actionType in NO_GROUNDING_ACTIONS) {
             return Triple(buildDirectAction(step), 1f, "direct")
+        }
+
+        // 决定这一步时就已经从元素清单里选定了落点:坐标是无障碍节点自己的边界,不必再问一次模型。
+        step.target?.let { (x, y) ->
+            val action = if (step.actionType == "scroll") {
+                AccessibilityExecutor.AccessibilityAction.Scroll(x, y, step.parameters.getOrDefault("direction", "down"))
+            } else {
+                AccessibilityExecutor.AccessibilityAction.Tap(x, y)
+            }
+            return Triple(action, CHOSEN_ELEMENT_CONFIDENCE, GroundingFallbackLadder.SOURCE_ELEMENT_INDEX)
         }
 
         // Use the grounding fallback ladder for coordinate-based actions.

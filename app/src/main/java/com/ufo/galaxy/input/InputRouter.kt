@@ -71,8 +71,9 @@ sealed class RouteDecision {
  *    [GatewayClient]. Result arrives later via the WS task_assign/goal_result flow.
  *    This is the Android handoff-to-V2 path where Android is source/carrier and V2
  *    remains semantic authority.
- *  - [AppSettings.crossDeviceEnabled] = true **and** WS NOT connected →
- *    [onError] is invoked with a human-readable reason; does NOT silently fall back to local.
+ *  - [AppSettings.crossDeviceEnabled] = true **and** WS NOT connected(或这一句没发出去)→
+ *    手机自己接着来:它有自己的模型、循环和同一份上下文([com.ufo.galaxy.dialogue.PhoneDialogue])。
+ *    不悄悄换:先经 [onNotice] 告诉人这一句是手机自己答的;连回去之后中心会收到这几句。
  *
  * Both entry points must route all user input (text and voice) through **this single class**
  * to guarantee consistent behaviour and avoid duplicate remote-handoff logic.
@@ -90,6 +91,7 @@ sealed class RouteDecision {
  *                           Use to update UI or log results. Optional.
  * @param onError            Called with a human-readable reason when cross-device routing fails
  *                           (WS unavailable or send error). Callers must surface this in the UI.
+ * @param onNotice           要告诉人、但不是这句话的回答(比如「没连上电脑,这句先由手机自己来」)。
  * @param conversationBridge 跨设备整体方案阶段 3:中心派来的桥接 Agent 装上之后,人说的话作为对话交给
  *                           中心智能体(同一个会话),返回 true;没装上返回 false,照旧走 task_submit。
  *                           生产传 [com.ufo.galaxy.bridge.BridgeAgent.say]。
@@ -101,7 +103,8 @@ class InputRouter(
     private val coroutineScope: CoroutineScope,
     private val onLocalResult: ((LocalLoopResult) -> Unit)? = null,
     private val onError: ((reason: String) -> Unit)? = null,
-    private val conversationBridge: ((String) -> Boolean)? = null
+    private val conversationBridge: ((String) -> Boolean)? = null,
+    private val onNotice: ((String) -> Unit)? = null
 ) {
     private val gson = Gson()
 
@@ -123,11 +126,11 @@ class InputRouter(
      * Describes which routing path was taken by [route].
      */
     enum class RouteMode {
-        /** Input was dispatched to the canonical [LocalLoopExecutor] (crossDeviceEnabled=false). */
+        /** 手机自己来([LocalLoopExecutor]):跨设备关着,或开着但这会儿连不上中心。 */
         LOCAL,
         /** Input was sent uplink via WebSocket as an AIP v3 task_submit (crossDeviceEnabled=true, WS connected). */
         CROSS_DEVICE,
-        /** Cross-device was requested but WS was unavailable; error surfaced via [onError]. */
+        /** 这句话没法处理(组不成合法的请求);原因经 [onError] 给出。 */
         ERROR
     }
 
@@ -137,8 +140,7 @@ class InputRouter(
      * - `crossDeviceEnabled=false` → local only; launches [LocalLoopExecutor.execute] in [coroutineScope];
      *   returns [RouteMode.LOCAL].
      * - `crossDeviceEnabled=true && connected` → AIP v3 task_submit WS uplink; returns [RouteMode.CROSS_DEVICE].
-     * - `crossDeviceEnabled=true && !connected` → [onError] invoked; returns [RouteMode.ERROR].
-     *   Does NOT fall back to local execution.
+     * - `crossDeviceEnabled=true && !connected` → [onNotice] 告诉人,然后手机自己来;returns [RouteMode.LOCAL].
      *
      * Blank / whitespace-only input is ignored and [RouteMode.LOCAL] is returned without
      * invoking any callbacks.
@@ -270,14 +272,7 @@ class InputRouter(
             wsConnected -> {
                 sendViaWebSocket(trimmed, deviceId, taskId, posture, crossDevice)
             }
-            else -> {
-                // crossDeviceEnabled=true but WS not connected → explicit error, no silent fallback.
-                val reason = "跨设备模式已开启，但 WebSocket 未连接，无法发送任务。请检查网络或关闭跨设备模式。"
-                Log.e(TAG, "[ROUTE] route_mode=error task_id=$taskId device_id=$deviceId reason=$reason")
-                GalaxyLogger.log(TAG, mapOf("event" to "route_error", "task_id" to taskId, "reason" to reason))
-                onError?.invoke(reason)
-                RouteMode.ERROR
-            }
+            else -> carryOnAlone(trimmed, taskId, "ws_disconnected")
         }
     }
 
@@ -305,6 +300,7 @@ class InputRouter(
             } catch (e: Exception) {
                 Log.e(TAG, "[ROUTE] local execution error: ${e.message}", e)
                 GalaxyLogger.log(TAG, mapOf("event" to "local_error", "error" to (e.message ?: "unknown")))
+                onError?.invoke("手机自己处理这句时出错:${e.message ?: e::class.java.simpleName}")
             }
         }
     }
@@ -422,16 +418,22 @@ class InputRouter(
             )
             RouteMode.CROSS_DEVICE
         } else {
-            val reason = "跨设备发送失败（连接已断开），请重试或关闭跨设备模式。"
-            Log.e(TAG, "[ROUTE] route_mode=error task_id=$taskId reason=send_failed")
-            GalaxyLogger.log(TAG, mapOf("event" to "route_error", "task_id" to taskId, "reason" to "send_failed"))
-            onError?.invoke(reason)
-            RouteMode.ERROR
+            carryOnAlone(text, taskId, "send_failed")
         }
+    }
+
+    /** 跨设备开着但这一句到不了中心:手机自己接着来,并且说一声。 */
+    private fun carryOnAlone(text: String, taskId: String, why: String): RouteMode {
+        Log.w(TAG, "[ROUTE] route_mode=local task_id=$taskId reason=$why")
+        GalaxyLogger.log(TAG, mapOf("event" to "route_local_offline", "task_id" to taskId, "reason" to why))
+        onNotice?.invoke(OFFLINE_NOTICE)
+        launchLocal(text, SourceRuntimePosture.JOIN_RUNTIME)
+        return RouteMode.LOCAL
     }
 
     companion object {
         private const val TAG = "InputRouter"
         const val ENTRYPOINT_ROLE = "sub_entry"
+        const val OFFLINE_NOTICE = "没连上电脑,这句先由手机自己来;连回去之后,那边会知道我们说了什么。"
     }
 }

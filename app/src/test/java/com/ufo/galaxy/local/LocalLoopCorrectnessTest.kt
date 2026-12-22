@@ -569,8 +569,6 @@ class LocalLoopCorrectnessTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider.varying(),
-            modelAssetManager = manager,
-            modelDownloader = downloader
         )
         loopController.cancelForRemoteTask()
 
@@ -606,8 +604,6 @@ class LocalLoopCorrectnessTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider.varying(),
-            modelAssetManager = manager,
-            modelDownloader = downloader
         )
         loopController.cancelForRemoteTask()
         loopController.clearRemoteTaskBlock()

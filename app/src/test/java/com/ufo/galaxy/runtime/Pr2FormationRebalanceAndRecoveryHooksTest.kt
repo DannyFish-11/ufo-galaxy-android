@@ -170,8 +170,6 @@ class Pr2FormationRebalanceAndRecoveryHooksTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 

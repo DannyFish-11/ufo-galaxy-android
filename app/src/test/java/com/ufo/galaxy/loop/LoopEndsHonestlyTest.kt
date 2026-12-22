@@ -71,8 +71,6 @@ class LoopEndsHonestlyTest {
                 uiSnapshotProvider = snapshot?.let { s -> UiSnapshotProvider { s } },
             ),
             screenshotProvider = FakeScreenshotProvider(width = screenW, height = screenH),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir),
         )
         return runBlocking { controller.execute("测试指令") }
     }

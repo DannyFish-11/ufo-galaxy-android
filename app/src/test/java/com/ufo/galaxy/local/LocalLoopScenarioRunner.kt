@@ -67,8 +67,6 @@ class LocalLoopScenarioRunner(private val modelsDir: File) {
             localPlanner = planner,
             executorBridge = bridge,
             screenshotProvider = scenario.screenshotProvider,
-            modelAssetManager = manager,
-            modelDownloader = downloader,
             maxSteps = scenario.maxSteps,
             maxRetriesPerStep = scenario.maxRetriesPerStep,
             stagnationDetector = scenario.stagnationDetector,

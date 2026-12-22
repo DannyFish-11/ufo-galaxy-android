@@ -81,8 +81,6 @@ class Pr88InflightContinuityRecoveryTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 

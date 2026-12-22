@@ -118,8 +118,6 @@ class NaturalLanguageInputManagerTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 

@@ -128,8 +128,6 @@ class PrBlock1PerpetualReconnectTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 

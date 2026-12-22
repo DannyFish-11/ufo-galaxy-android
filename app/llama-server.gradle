@@ -1,0 +1,115 @@
+// ── 手机本地推理的那个进程(llama.cpp 的 llama-server)────────────────────────────
+//
+// 手机自己的模型、循环、执行是一整套;少了这个文件,前面写得再全,断了网它也只剩关键字规则。
+// 所以打 APK 时从**钉死的源码版本**编出来放进 jniLibs —— 二进制不入库。
+//
+// 编两份,装机后按处理器挑(inference/NativeExecutable.kt):
+//   libllama-server.so       ARMv8.2 + dotprod + fp16(2018 年起的中高端机)
+//   libllama-server-i8mm.so  再加 i8mm(2021 年起的 ARMv9 机),量化模型吞提示明显更快
+// 只编 arm64-v8a:32 位机和模拟器跑不动 2B 模型,那边按「没就绪」处理。
+//
+// 要 git、CMake 3.22+、Ninja 和 Android NDK 26+(Android Studio 的 SDK Manager 里都有)。
+// 缺了就构建失败并说明,不静默跳过 —— 跳过的结果是一个断网就傻掉的 APK,而没人知道少了什么。
+// 确实不要本地推理时:./gradlew assembleDebug -PskipLlamaServer=true
+// 头一次编要几分钟;之后源码版本和参数不变就不再编。
+
+import org.gradle.internal.os.OperatingSystem
+
+ext.llamaTag = "b13598"
+ext.llamaCommit = "a1798caa4710c4e0a59bdad63f2e8aae69e1b65f"
+ext.llamaVariants = [
+    "libllama-server.so"     : "armv8.2-a+dotprod+fp16",
+    "libllama-server-i8mm.so": "armv8.2-a+dotprod+fp16+i8mm",
+]
+def exe = OperatingSystem.current().isWindows() ? ".exe" : ""
+
+def sdkRoot = {
+    def props = new Properties()
+    def local = rootProject.file("local.properties")
+    if (local.isFile()) local.withInputStream { props.load(it) }
+    def dir = props.getProperty("sdk.dir") ?: System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
+    dir ? new File(dir) : null
+}
+def newest = { File dir -> dir?.listFiles()?.findAll { it.isDirectory() }?.sort { a, b ->
+    def n = { File f -> f.name.tokenize(".-").collect { it.isInteger() ? it.toInteger() : 0 } }
+    def (x, y) = [n(a), n(b)]
+    (0..<Math.max(x.size(), y.size())).findResult { i -> def c = (x[i] ?: 0) <=> (y[i] ?: 0); c ?: null } ?: 0
+}?.with { it ? it.last() : null } }
+def findNdk = {
+    def named = (project.findProperty("galaxy.ndk.dir") ?: System.getenv("ANDROID_NDK_HOME")) as String
+    named ? new File(named) : newest(sdkRoot() ? new File(sdkRoot(), "ndk") : null)
+}
+/** PATH 上有就用 PATH 上的,没有就用 SDK 里带的(Android Studio 装的 CMake 自带 Ninja)。 */
+def findTool = { String name ->
+    def onPath = System.getenv("PATH").split(File.pathSeparator).collect { new File(it, name + exe) }.find { it.canExecute() }
+    if (onPath) return onPath
+    def sdk = sdkRoot()
+    def cmakeDir = sdk ? newest(new File(sdk, "cmake")) : null
+    def inSdk = cmakeDir ? new File(cmakeDir, "bin/$name$exe") : null
+    inSdk?.canExecute() ? inSdk : null
+}
+
+def outDir = layout.buildDirectory.dir("generated/llama/jniLibs")
+def skip = project.findProperty("skipLlamaServer")?.toString()?.toBoolean()
+
+def buildLlamaServer = tasks.register("buildLlamaServer") {
+    description = "从钉死版本的 llama.cpp 源码编出手机本地推理进程,打进 jniLibs"
+    group = "build"
+    inputs.property("commit", llamaCommit)
+    inputs.property("variants", llamaVariants.toString())
+    inputs.file("llama-server.gradle")
+    outputs.dir(outDir)
+    doLast {
+        def ndk = findNdk()
+        def tools = ["git", "cmake", "ninja"].collectEntries { [it, findTool(it)] }
+        def missing = tools.findAll { !it.value }.keySet() as List
+        if (!ndk?.isDirectory()) missing << "Android NDK 26+(SDK Manager → SDK Tools → NDK)"
+        if (missing) {
+            throw new GradleException(
+                "编手机本地推理进程(llama-server)缺:${missing.join('、')}。" +
+                "装上再构建;确实不要本地推理就加 -PskipLlamaServer=true(断网后手机只会几个简单动作)。")
+        }
+        def work = new File(project.buildDir, "llama")
+        def src = new File(work, "src-$llamaTag")
+        def head = {
+            def o = new ByteArrayOutputStream()
+            exec { commandLine tools.git, "-C", src, "rev-parse", "HEAD"; standardOutput = o; errorOutput = new ByteArrayOutputStream(); ignoreExitValue = true }
+            o.toString().trim()
+        }
+        if (!new File(src, ".git").exists() || head() != llamaCommit) {
+            delete src
+            work.mkdirs()
+            exec { commandLine tools.git, "clone", "--quiet", "--depth", "1", "--branch", llamaTag, "https://github.com/ggml-org/llama.cpp.git", src }
+            // 标签可以被移动,提交号不会:对不上就不编
+            if (head() != llamaCommit) throw new GradleException("llama.cpp $llamaTag 的提交号是 ${head()},不是钉死的 $llamaCommit")
+        }
+        def host = new File(ndk, "toolchains/llvm/prebuilt").listFiles().find { it.isDirectory() }
+        def dest = new File(outDir.get().asFile, "arm64-v8a")
+        delete outDir
+        dest.mkdirs()
+        llamaVariants.each { so, arch ->
+            def b = new File(work, "build-" + so.replace(".so", ""))
+            exec {
+                commandLine tools.cmake, "-S", src, "-B", b, "-G", "Ninja",
+                    "-DCMAKE_MAKE_PROGRAM=${tools.ninja}",
+                    "-DCMAKE_TOOLCHAIN_FILE=${new File(ndk, 'build/cmake/android.toolchain.cmake')}",
+                    "-DANDROID_ABI=arm64-v8a", "-DANDROID_PLATFORM=android-26",
+                    "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF",
+                    "-DGGML_NATIVE=OFF", "-DGGML_CPU_ARM_ARCH=$arch", "-DGGML_OPENMP=OFF", "-DGGML_LLAMAFILE=OFF",
+                    "-DLLAMA_OPENSSL=OFF", "-DLLAMA_BUILD_UI=OFF", "-DLLAMA_USE_PREBUILT_UI=OFF",
+                    "-DLLAMA_BUILD_TESTS=OFF", "-DLLAMA_BUILD_EXAMPLES=OFF", "-DLLAMA_BUILD_APP=OFF",
+                    // Android 15 起有 16 KB 内存页的机器,按 4 KB 对齐的程序在上面起不来
+                    "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,max-page-size=16384"
+                standardOutput = new ByteArrayOutputStream()
+            }
+            exec { commandLine tools.cmake, "--build", b, "--target", "llama-server" }
+            exec { commandLine new File(host, "bin/llvm-strip$exe"), "-o", new File(dest, so), new File(b, "bin/llama-server") }
+        }
+    }
+}
+
+if (!skip) {
+    android.sourceSets.main.jniLibs.srcDir(outDir)
+    // 只有真要打包时才编;单元测试、只编译 Kotlin 都不碰它
+    tasks.matching { it.name ==~ /merge.*JniLibFolders/ }.configureEach { dependsOn buildLlamaServer }
+}

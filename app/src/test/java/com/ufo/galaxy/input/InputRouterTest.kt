@@ -130,8 +130,6 @@ class InputRouterTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 
@@ -154,7 +152,8 @@ class InputRouterTest {
         localLoopExecutor: LocalLoopExecutor = buildLoopExecutor(),
         scope: CoroutineScope = CoroutineScope(Dispatchers.Unconfined + SupervisorJob()),
         onLocalResult: ((LocalLoopResult) -> Unit)? = null,
-        onError: ((String) -> Unit)? = null
+        onError: ((String) -> Unit)? = null,
+        onNotice: ((String) -> Unit)? = null
     ): InputRouter {
         // PR-AIP-UNIFIED:生产侧 InputRouter 统一经 AipTransportManager 单例发送上行消息,
         // 测试必须把 fake gateway 注册为 websocket adapter,消息才能被捕获
@@ -168,7 +167,8 @@ class InputRouterTest {
             localLoopExecutor = localLoopExecutor,
             coroutineScope = scope,
             onLocalResult = onLocalResult,
-            onError = onError
+            onError = onError,
+            onNotice = onNotice
         )
     }
 
@@ -282,19 +282,24 @@ class InputRouterTest {
     }
 
     @Test
-    fun `route returns ERROR when crossDeviceEnabled WS connected but sendJson fails`() {
-        val gateway = FakeGatewayClient(connected = true, sendResult = false)
-        var errorCalled = false
+    fun `a sentence that could not be sent is carried on by the phone itself, and the person is told`() = runBlocking {
+        carriesOnAlone(FakeGatewayClient(connected = true, sendResult = false))
+    }
+
+    /** 到不了中心:手机自己做,结果照样回来,并且说一声这是手机自己来的。 */
+    private suspend fun carriesOnAlone(gateway: FakeGatewayClient) {
+        val results = mutableListOf<LocalLoopResult>()
+        val notices = mutableListOf<String>()
+        val errors = mutableListOf<String>()
         val router = buildRouter(
-            crossDeviceEnabled = true,
-            gatewayClient = gateway,
-            onError = { errorCalled = true }
+            crossDeviceEnabled = true, gatewayClient = gateway,
+            onLocalResult = { results += it }, onError = { errors += it }, onNotice = { notices += it }
         )
-
-        val result = router.route("some important task")
-
-        assertEquals("Must return ERROR when sendJson fails", InputRouter.RouteMode.ERROR, result)
-        assertTrue("onError must be called when sendJson fails", errorCalled)
+        assertEquals(InputRouter.RouteMode.LOCAL, router.route("open WeChat"))
+        repeat(100) { if (results.isEmpty()) delay(20) }
+        assertEquals("open WeChat", results.single().instruction)
+        assertEquals(listOf(InputRouter.OFFLINE_NOTICE), notices)
+        assertTrue(errors.isEmpty())
     }
 
     @Test
@@ -313,43 +318,12 @@ class InputRouterTest {
         assertFalse("onLocalResult must NOT be called in CROSS_DEVICE mode", localResultCalled)
     }
 
-    // ── ON mode + WS unavailable → explicit error, no silent fallback ──────────
+    // ── ON mode + WS unavailable → 手机自己接着来 ──────────────────────────────
 
     @Test
-    fun `route returns ERROR when crossDeviceEnabled is true but WS disconnected`() {
-        var localResultCalled = false
-        var errorCalled = false
-        val router = buildRouter(
-            crossDeviceEnabled = true,
-            gatewayClient = FakeGatewayClient(connected = false),
-            onLocalResult = { localResultCalled = true },
-            onError = { errorCalled = true }
-        )
-        val result = router.route("open WeChat")
-
-        assertEquals("Must return ERROR when WS unavailable", InputRouter.RouteMode.ERROR, result)
-        assertFalse(
-            "onLocalResult (LocalLoopExecutor) must NOT be called when WS is unavailable in cross-device mode",
-            localResultCalled
-        )
-        assertTrue("onError callback must be invoked when WS unavailable", errorCalled)
+    fun `with the center out of reach the phone carries on by itself and says so`() = runBlocking {
+        carriesOnAlone(FakeGatewayClient(connected = false))
     }
-
-    @Test
-    fun `route ERROR surfaced to onError with non-empty reason`() {
-        var errorReason: String? = null
-        val router = buildRouter(
-            crossDeviceEnabled = true,
-            gatewayClient = FakeGatewayClient(connected = false),
-            onError = { errorReason = it }
-        )
-        router.route("some task")
-
-        assertNotNull("Error reason must not be null", errorReason)
-        assertTrue("Error reason must be non-empty", errorReason!!.isNotEmpty())
-    }
-
-    // ── Blank/whitespace input ─────────────────────────────────────────────────
 
     @Test
     fun `route ignores blank text and returns LOCAL without launching coroutine`() {
@@ -384,15 +358,9 @@ class InputRouterTest {
     // ── onError is optional ────────────────────────────────────────────────────
 
     @Test
-    fun `route does not crash when onError is null and WS unavailable in cross-device mode`() {
-        val router = buildRouter(
-            crossDeviceEnabled = true,
-            gatewayClient = FakeGatewayClient(connected = false),
-            onError = null
-        )
-        // Should not throw
-        val result = router.route("test message")
-        assertEquals(InputRouter.RouteMode.ERROR, result)
+    fun `route does not crash when nobody listens for notices`() {
+        val router = buildRouter(crossDeviceEnabled = true, gatewayClient = FakeGatewayClient(connected = false))
+        assertEquals(InputRouter.RouteMode.LOCAL, router.route("test message"))
     }
 
     // ── Integration: InputRouter and RuntimeController share LoopController ────

@@ -3,6 +3,7 @@ package com.ufo.galaxy.ui.viewmodel
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.ufo.galaxy.dialogue.spoken
 import com.ufo.galaxy.local.LocalLoopResult
 import com.ufo.galaxy.runtime.AndroidSubjectFacingForegroundContract
 import com.ufo.galaxy.runtime.TakeoverFallbackEvent
@@ -83,12 +84,12 @@ data class UnifiedResultPresentation(
         fun fromLocalResult(result: LocalLoopResult): UnifiedResultPresentation {
             return when (result.status) {
                 LocalLoopResult.STATUS_SUCCESS -> UnifiedResultPresentation(
-                    summary = "任务完成（${result.stepCount} 步）",
+                    summary = result.spoken(),
                     isSuccess = true,
                     outcome = LocalLoopResult.STATUS_SUCCESS
                 )
                 LocalLoopResult.STATUS_CANCELLED -> UnifiedResultPresentation(
-                    summary = "任务已取消${result.error?.let { "：$it" } ?: ""}",
+                    summary = result.spoken(),
                     isSuccess = false,
                     outcome = LocalLoopResult.STATUS_CANCELLED
                 )
@@ -102,7 +103,7 @@ data class UnifiedResultPresentation(
                     outcome = LocalLoopResult.STATUS_DISABLED
                 )
                 else -> UnifiedResultPresentation(
-                    summary = "任务执行失败：${result.error ?: result.stopReason ?: "未知错误"}",
+                    summary = result.spoken(),
                     isSuccess = false,
                     outcome = result.status
                 )

@@ -22,22 +22,29 @@ object PhoneCommands {
     private var effects: PhoneEffects? = null
 
     @Volatile
-    private var lastReported: List<String> = emptyList()
+    private var whyNoGoals: () -> String? = { null }
+
+    @Volatile
+    private var lastReported: Pair<List<String>, String?> = emptyList<String>() to null
+
+    private fun current() = reportable() to whyNoGoals()
 
     /** 现在做得了的直接动作。 */
     fun reportable(): List<String> = effects?.let { fx -> PhoneActionCatalog.reportable(fx::available) } ?: emptyList()
 
-    fun install(client: GalaxyWebSocketClient, context: Context, scope: CoroutineScope) {
+    fun install(client: GalaxyWebSocketClient, context: Context, scope: CoroutineScope, whyNoGoals: () -> String?) {
+        this.whyNoGoals = whyNoGoals
         val fx = AndroidPhoneEffects(context.applicationContext)
         effects = fx
         val executor = PhoneCommandExecutor(fx)
-        client.phoneActions = { reportable().also { lastReported = it } }
+        client.phoneActions = { current().also { lastReported = it }.first }
         client.selfDescription = {
             PhoneSelfDescription.build(
                 available = fx::available,
                 deviceName = android.os.Build.MODEL.orEmpty(),
                 model = android.os.Build.MODEL.orEmpty(),
                 hostsAgent = com.ufo.galaxy.bridge.BridgeAgentRuntime.BRIDGE_VERSION,
+                whyNoGoals = whyNoGoals(),
             )
         }
         val appContext = context.applicationContext
@@ -60,9 +67,9 @@ object PhoneCommands {
         })
     }
 
-    /** 人在设置里给了或收回了权限:做得了的动作变了就重报一次能力,中心看到的设备卡跟着变。 */
+    /** 人在设置里给了或收回了权限、本地模型就绪了:做得了的事变了就重报一次能力,中心看到的设备卡跟着变。 */
     fun refreshIfChanged(client: GalaxyWebSocketClient) {
-        if (effects == null || reportable() == lastReported) return
+        if (effects == null || current() == lastReported) return
         client.refreshCapabilityReport()
     }
 }

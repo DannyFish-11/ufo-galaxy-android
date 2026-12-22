@@ -120,6 +120,7 @@ ufo-galaxy-android/
 │   ├── config/                       # LocalLoopConfig — local pipeline configuration
 │   ├── data/                         # AppSettings, data models
 │   ├── debug/                        # LocalLoopDebugState/ViewModel — developer tooling
+│   ├── dialogue/                     # PhoneDialogue — the conversation the phone holds; TalkingLocalExecutor — answers or acts
 │   ├── history/                      # SessionHistoryStore — completed-session history
 │   ├── inference/                    # LocalPlannerService, LocalGroundingService
 │   ├── input/                        # InputRouter — canonical user-input dispatch gate

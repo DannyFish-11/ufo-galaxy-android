@@ -237,8 +237,6 @@ class Pr34RuntimeInteractionAcceptanceTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = TrivialScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 

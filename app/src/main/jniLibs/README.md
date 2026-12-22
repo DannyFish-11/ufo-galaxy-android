@@ -6,8 +6,8 @@
 1. 真正的原生共享库（给 `System.loadLibrary` 用）；
 2. **本 App 自己 exec 的可执行文件** —— 目前只有一个：`llama-server`。
 
-> 本目录当前在仓内是空的：`libllama-server.so` 是二进制，不入库、也无法在 CI 里
-> 构建。缺它时本地推理关闭、推理经 V2 网关由中心承担，App 其它功能不受影响。
+> 本目录在仓内是空的,二进制不入库。`llama-server` 由 `app/llama-server.gradle` 在打 APK 时
+> 从钉死版本的 llama.cpp 源码编出来,放进 `app/build/generated/llama/jniLibs/`,一起打包。
 
 ---
 
@@ -70,38 +70,33 @@ SHA-256 → 启动」四步，前三步都会通过，只有最后 exec 的那�
 
 ---
 
-## 供给 `llama-server`
+## `llama-server` 怎么来的
 
-arm64 静态构建，从 llama.cpp 官方 release 取，或用 NDK 交叉编译：
+`./gradlew assembleDebug`(或 `assembleRelease`)会先跑 `buildLlamaServer`:取钉死提交的源码,用 NDK 编两份 ——
 
-```bash
-git clone https://github.com/ggml-org/llama.cpp.git && cd llama.cpp
-cmake -B build-android \
-  -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
-  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 \
-  -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF
-cmake --build build-android --target llama-server -j"$(nproc)"
-```
+| 文件 | 处理器 | 说明 |
+|---|---|---|
+| `libllama-server.so` | ARMv8.2 + dotprod + fp16 | 2018 年起的中高端机 |
+| `libllama-server-i8mm.so` | 再加 i8mm | 2021 年起的 ARMv9 机,量化模型吞提示明显更快 |
 
-放到本目录，**改名成 `lib` 前缀 `.so` 后缀**：
+装机后 `NativeExecutable.llamaServerFor` 按 `/proc/cpuinfo` 挑一份;处理器太老、不是 arm64,
+`ensureRunning()` 返回 `NotProvisioned`,本地推理关闭 —— 这是预期的降级,不是故障。
 
-```bash
-mkdir -p app/src/main/jniLibs/arm64-v8a
-cp build-android/bin/llama-server \
-   app/src/main/jniLibs/arm64-v8a/libllama-server.so
-```
+- 要 git、CMake 3.22+、Ninja、NDK 26+(Android Studio 的 SDK Manager 里都有);缺了构建会停下来说缺什么。
+- 头一次编要几分钟,之后源码版本和参数不变就不再编。跑单元测试、只编译 Kotlin 都不会触发它。
+- 不要本地推理:`-PskipLlamaServer=true`。
+- 升级 llama.cpp:改 `app/llama-server.gradle` 里的 `llamaTag` 和 `llamaCommit`(两个要对得上,对不上不编)。
+- 按 16 KB 内存页对齐,Android 15 起的 16 KB 页机型也起得来。
 
-然后正常 `./gradlew assembleDebug`。`abiFilters` 里的其它 ABI 没放这个文件时，
-在那些设备上 `ensureRunning()` 返回 `NotProvisioned`，本地推理关闭 —— 这是预期的
-降级，不是故障。
-
-`LlamaServerController` 幂等拉起，命令形如：
+拉起的命令(`LlamaServerController`):
 
 ```
 <nativeLibraryDir>/libllama-server.so -m <MAI-UI-2B.Q4_K_M.gguf> \
   --mmproj <MAI-UI-2B.mmproj-f16.gguf> \
-  --host 127.0.0.1 --port 8080 -c 4096 --no-webui
+  --host 127.0.0.1 --port 8080 -c 4096 -np 1 -t 4 --cache-ram 0 --no-webui
 ```
+
+起来之后等 `/health` 答 200(模型装进内存要几秒到十几秒),再做一次试答,才算就绪。
 
 ## 模型权重
 

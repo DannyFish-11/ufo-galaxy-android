@@ -56,6 +56,17 @@ class PhoneSelfDescriptionTest {
     }
 
     @Test
+    fun `a phone that cannot do whole goals right now says so and stays a conversation window`() {
+        val d = PhoneSelfDescription.build(all, "Pixel 9", "Pixel 9", "bridge/1", whyNoGoals = "本地模型还没就绪")
+        val gone = d["unavailable"]!!.jsonArray.map { it.jsonObject }.single()
+        assertEquals("devices__delegate", gone["name"]!!.jsonPrimitive.content)
+        assertEquals("本地模型还没就绪", gone["reason"]!!.jsonPrimitive.content)
+        assertEquals("对话和上下文照样走桥接 Agent", "bridge/1", d["declares"]!!.jsonObject["hosts_agent"]!!.jsonPrimitive.content)
+        val fine = PhoneSelfDescription.build(all, "Pixel 9", "Pixel 9", "bridge/1")
+        assertTrue(fine["unavailable"]?.jsonArray.isNullOrEmpty())
+    }
+
+    @Test
     fun `a permission not given moves the action to unavailable with where to turn it on`() {
         val desc = PhoneSelfDescription.build(noContacts, "Pixel 9", "Pixel 9", "bridge/1")
         val names = desc["actions"]!!.jsonArray.map { it.jsonObject["name"]!!.jsonPrimitive.content }

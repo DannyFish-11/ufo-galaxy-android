@@ -177,8 +177,6 @@ class PrAcceptanceNlInitiationV2AlignmentTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 
@@ -368,16 +366,16 @@ class PrAcceptanceNlInitiationV2AlignmentTest {
     }
 
     @Test
-    fun `gate - cross_device=true WS disconnected - route is ERROR and sends no WS message`() {
+    fun `gate - cross_device=true WS disconnected - the phone carries on alone and sends no WS message`() {
         val settings = InMemoryAppSettings(crossDeviceEnabled = true)
         val gateway = FakeGatewayClient(connected = false)
         val errors = mutableListOf<String>()
         val router = buildRouter(settings = settings, gateway = gateway, onError = { errors.add(it) })
 
         val result = router.route("WS 未连接时发起")
-        assertEquals("cross_device=true + WS 断开时必须返回 ERROR", InputRouter.RouteMode.ERROR, result)
+        assertEquals("cross_device=true + WS 断开时手机自己来", InputRouter.RouteMode.LOCAL, result)
         assertTrue("不应向网关发送任何消息", gateway.sentMessages.isEmpty())
-        assertEquals("必须调用 onError 一次", 1, errors.size)
+        assertTrue("手机自己接得住,不是出错", errors.isEmpty())
     }
 
     @Test

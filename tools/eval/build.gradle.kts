@@ -9,6 +9,7 @@ plugins {
 val appSources = listOf(
     "planner/VlmPlanner.kt",
     "grounding/VlmGroundingEngine.kt",
+    "inference/LocalModelClient.kt",
     "inference/LocalPlannerService.kt",
     "inference/LocalGroundingService.kt",
     "inference/WarmupResult.kt",

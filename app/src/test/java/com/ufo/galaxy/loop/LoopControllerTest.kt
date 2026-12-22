@@ -146,8 +146,6 @@ class LoopControllerTest {
             localPlanner = planner,
             executorBridge = bridge,
             screenshotProvider = screenshotProvider,
-            modelAssetManager = manager,
-            modelDownloader = downloader,
             maxSteps = maxSteps,
             maxRetriesPerStep = maxRetriesPerStep
         )
@@ -367,8 +365,6 @@ class LoopControllerTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
         assertEquals(LoopController.DEFAULT_MAX_STEPS, ctrl.maxSteps)
     }
@@ -384,8 +380,6 @@ class LoopControllerTest {
                 imageScaler = NoOpImageScaler()
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
         assertEquals(LoopController.DEFAULT_MAX_RETRIES, ctrl.maxRetriesPerStep)
     }

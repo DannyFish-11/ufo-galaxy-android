@@ -18,9 +18,15 @@ import com.ufo.galaxy.config.RemoteConfigFetcher
 import com.ufo.galaxy.data.AppConfig
 import com.ufo.galaxy.data.AppSettings
 import com.ufo.galaxy.data.SharedPrefsAppSettings
+import com.ufo.galaxy.dialogue.LlamaDialogueModel
+import com.ufo.galaxy.dialogue.PhoneDialogue
+import com.ufo.galaxy.dialogue.TalkingLocalExecutor
 import com.ufo.galaxy.grounding.VlmGroundingEngine
 import com.ufo.galaxy.inference.LocalGroundingService
+import com.ufo.galaxy.inference.LlamaServerController
+import com.ufo.galaxy.inference.LocalModelClient
 import com.ufo.galaxy.inference.LocalPlannerService
+import com.ufo.galaxy.inference.NativeExecutable
 import com.ufo.galaxy.local.DefaultLocalLoopExecutor
 import com.ufo.galaxy.local.DefaultLocalLoopReadinessProvider
 import com.ufo.galaxy.local.LocalLoopExecutor
@@ -30,6 +36,7 @@ import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
 import com.ufo.galaxy.model.ModelAssetManager
 import com.ufo.galaxy.model.ModelDownloader
+import com.ufo.galaxy.model.ModelFetch
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.network.NetworkDiagnostics
 import com.ufo.galaxy.network.OfflineTaskQueue
@@ -67,6 +74,10 @@ class UFOGalaxyApplication : Application() {
 
         /** 关跨设备时等中心交还上下文的最长时间(阶段 3 桥接 Agent)。 */
         private const val BRIDGE_RETURN_GRACE_MS = 2_000L
+
+        /** 一件整段目标最多做几步、最多做多久:「打开应用 → 找到 → 填好 → 发出」一般十步上下,每步几秒。 */
+        private const val LOCAL_GOAL_MAX_STEPS = 20
+        private const val LOCAL_GOAL_TIMEOUT_MS = 300_000L
 
         /** 多久看一次配对令牌该不该续。 */
         private const val TOKEN_CHECK_INTERVAL_MS = 30 * 60 * 1000L
@@ -125,6 +136,10 @@ class UFOGalaxyApplication : Application() {
 
         // 模型下载器：用于在模型文件缺失或损坏时按需下载
         lateinit var modelDownloader: ModelDownloader
+            private set
+
+        /** 下载缺的模型文件(同一时间只有一个在下)。 */
+        lateinit var modelFetch: ModelFetch
             private set
 
         // 本地推理服务：统一 VLM(MAI-UI-2B)规划器
@@ -196,6 +211,14 @@ class UFOGalaxyApplication : Application() {
         // Gateway goal execution (goal_execution / parallel_subtask) flows exclusively through
         // AutonomousExecutionPipeline → LocalGoalExecutor to ensure runtime and feature gates.
         lateinit var localLoopExecutor: LocalLoopExecutor
+            private set
+
+        /** 整段目标的本地循环(不含对话);中心经桥接 Agent 交来的事走这里。 */
+        lateinit var goalLoopExecutor: LocalLoopExecutor
+            private set
+
+        /** 手机手里的那份对话上下文,主界面、悬浮窗、桥接 Agent 用同一个。 */
+        lateinit var phoneDialogue: PhoneDialogue
             private set
 
         // RuntimeController: manages cross-device ON/OFF lifecycle, registration, and fallback
@@ -370,14 +393,18 @@ class UFOGalaxyApplication : Application() {
         com.ufo.galaxy.bridge.BridgeAgent.install(
             client = webSocketClient,
             scope = applicationScope,
-            loopExecutor = { runCatching { localLoopExecutor }.getOrNull() },
+            // 中心交来的是整段目标,不是人对手机说的话:直接进本地循环,不过手机的对话
+            loopExecutor = { runCatching { goalLoopExecutor }.getOrNull() },
             loopStatus = { runCatching { loopController.status }.getOrNull() },
-            history = { sessionHistoryStore.recent(5) }
+            history = { sessionHistoryStore.recent(5) },
+            dialogue = phoneDialogue
         )
 
         // 手机的直接动作:中心经 devices__invoke 让手机做一件事(通知、定位、传感器、查通讯录 / 日程、
         // 备好短信 / 拨号 / 日程让人点、打开应用、截屏),做完回 command_result。只报做得了的。
-        com.ufo.galaxy.phone.PhoneCommands.install(webSocketClient, this, applicationScope)
+        com.ufo.galaxy.phone.PhoneCommands.install(webSocketClient, this, applicationScope) {
+            localLoopReadinessProvider.getReadiness().whyNotWholeGoals()
+        }
         // 中心智能体问人:弹通知、把人点的选项回给中心(手机声明了能回答提问,见 PhoneSelfDescription)
         com.ufo.galaxy.phone.PhoneDecisions.install(webSocketClient, this)
 
@@ -526,8 +553,8 @@ class UFOGalaxyApplication : Application() {
     private fun initModelAssetManager() {
         modelAssetManager = ModelAssetManager(this)
         modelDownloader = ModelDownloader(modelAssetManager.modelsDir)
-        val statuses = modelAssetManager.verifyAll()
-        Log.d(TAG, "模型文件状态: $statuses")
+        // 核对文件放在后台(ensureModelsAtStartup):这里是主线程,一两个 GB 算摘要会卡住启动
+        modelFetch = ModelFetch(modelAssetManager, modelDownloader)
     }
     
     /**
@@ -747,6 +774,7 @@ class UFOGalaxyApplication : Application() {
             scaledMaxEdge = appSettings.scaledMaxEdge,
             // 规划生成预算与规划器实际用的 maxTokens 同源,否则预算是按一个想象中的数算的。
             plannerGenerationReserve = appSettings.plannerMaxTokens,
+            settleMs = EdgeExecutor.DEFAULT_SETTLE_MS,
             continuousIngressProvider = { continuousIngressSessionManager.currentSnapshot() },
             uiSnapshotProvider = uiSnapshotProvider
         )
@@ -772,8 +800,8 @@ class UFOGalaxyApplication : Application() {
                 uiSnapshotProvider = uiSnapshotProvider
             ),
             screenshotProvider = AccessibilityScreenshotProvider(),
-            modelAssetManager = modelAssetManager,
-            modelDownloader = modelDownloader,
+            maxSteps = LOCAL_GOAL_MAX_STEPS,
+            goalTimeoutMs = LOCAL_GOAL_TIMEOUT_MS,
             // 规划送图的预算按真机屏幕算,所以缩放器必须是真的那个(默认的 NoOp 只给单测用)。
             imageScaler = AndroidBitmapScaler(),
             plannerGenerationReserve = appSettings.plannerMaxTokens,
@@ -789,10 +817,25 @@ class UFOGalaxyApplication : Application() {
         // Build LocalLoopConfig from the effective settings authority so that runtime
         // planner/grounding parameters reflect the full configuration hierarchy.
         localLoopConfig = LocalLoopConfig.from(appSettings)
-        localLoopExecutor = DefaultLocalLoopExecutor(
+        goalLoopExecutor = DefaultLocalLoopExecutor(
             loopController = loopController,
-            goalExecutor = localGoalExecutor,
-            readinessProvider = localLoopReadinessProvider
+            readinessProvider = localLoopReadinessProvider,
+            onFinished = { sessionHistoryStore.save(it) }
+        )
+        val dialoguePrefs = getSharedPreferences("ufo_galaxy_dialogue", Context.MODE_PRIVATE)
+        phoneDialogue = PhoneDialogue(object : PhoneDialogue.Store {
+            override fun load(): String? = dialoguePrefs.getString("turns", null)
+            override fun save(text: String) = dialoguePrefs.edit().putString("turns", text).apply()
+        })
+        // 人在手机上说的话由手机自己接时:听懂 → 聊天直接回,要动手交给 goalLoopExecutor
+        localLoopExecutor = TalkingLocalExecutor(
+            dialogue = phoneDialogue,
+            model = LlamaDialogueModel(
+                client = LocalModelClient(timeoutMs = appSettings.plannerTimeoutMs),
+                ready = { plannerService.isModelLoaded() },
+                contextSize = LlamaServerController.DEFAULT_CONTEXT_SIZE
+            ),
+            loop = goalLoopExecutor
         )
         localInferenceRuntimeManager = LocalInferenceRuntimeManager(
             plannerService = plannerService,
@@ -804,8 +847,8 @@ class UFOGalaxyApplication : Application() {
             // 这里**不能**用 filesDir:targetSdk 35 下私有数据目录带 SELinux 标签
             // app_data_file,不允许 execve —— 无论文件推没推进去、权限位怎么改。
             // 详见 inference/NativeExecutable 的说明。
-            llamaServerController = com.ufo.galaxy.inference.LlamaServerController(
-                binaryPath = com.ufo.galaxy.inference.NativeExecutable.llamaServerPath(this),
+            llamaServerController = LlamaServerController(
+                binaryPath = NativeExecutable.llamaServerPath(this),
                 modelPath = modelAssetManager.vlmModelPath,
                 mmprojPath = modelAssetManager.vlmMmprojPath
             )
@@ -916,34 +959,9 @@ class UFOGalaxyApplication : Application() {
      * Download failures are logged but never block app startup.
      */
     private suspend fun ensureModelsAtStartup() {
-        Log.i(TAG, "ensureModelsAtStartup: verifying local model files")
         try {
-            val statuses = modelAssetManager.verifyAll()
-            val allPresent = statuses.values.none {
-                it == com.ufo.galaxy.model.ModelAssetManager.ModelStatus.MISSING ||
-                    it == com.ufo.galaxy.model.ModelAssetManager.ModelStatus.CORRUPTED
-            }
-            if (allPresent) {
-                Log.d(TAG, "ensureModelsAtStartup: all model files present")
-                return
-            }
-            val specs = modelAssetManager.downloadSpecsForMissing()
-            if (specs.isEmpty()) {
-                Log.d(TAG, "ensureModelsAtStartup: no download URLs configured; skipping")
-                return
-            }
-            Log.i(TAG, "ensureModelsAtStartup: downloading ${specs.size} model file(s)")
-            for (spec in specs) {
-                val ok = modelDownloader.downloadSync(spec) {}
-                Log.i(TAG, "ensureModelsAtStartup: ${spec.modelId} ok=$ok")
-                if (ok && modelAssetManager.effectiveChecksum(spec.modelId) == null) {
-                    // TOFU 闭环补齐(与 LoopController.ensureModels 同款缺陷):首次成功
-                    // 下载后持久化摘要,后续 verifyModel 才能强制校验。
-                    modelAssetManager.persistComputedChecksum(spec.modelId)
-                }
-            }
-            modelAssetManager.verifyAll()
-            // Re-run readiness checks so UI/capability_report reflect updated model state.
+            val complete = modelFetch.ensure()
+            Log.i(TAG, "ensureModelsAtStartup: complete=$complete")
             refreshReadiness()
         } catch (e: Exception) {
             Log.e(TAG, "ensureModelsAtStartup failed: ${e.message}", e)

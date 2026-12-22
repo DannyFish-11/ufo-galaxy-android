@@ -130,8 +130,6 @@ class Pr10AndroidCarrierConsolidationTest {
             localPlanner = planner,
             executorBridge = bridge,
             screenshotProvider = screenshotProvider,
-            modelAssetManager = assetManager,
-            modelDownloader = downloader
         )
     }
 

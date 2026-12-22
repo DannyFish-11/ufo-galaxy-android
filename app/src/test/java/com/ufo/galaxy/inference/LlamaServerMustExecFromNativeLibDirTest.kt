@@ -1,7 +1,9 @@
 package com.ufo.galaxy.inference
 
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -88,9 +90,31 @@ class LlamaServerMustExecFromNativeLibDirTest {
     fun `so 文件名符合 PackageManager 的解压条件`() {
         // PackageManager 只解压 lib*.so 形态的条目。叫别的名字会被静默忽略，
         // 表现为"文件明明打进 APK 了，装机后 nativeLibraryDir 里却没有"。
-        val name = NativeExecutable.LLAMA_SERVER_SO
-        assertTrue("$name 必须以 lib 开头", name.startsWith("lib"))
-        assertTrue("$name 必须以 .so 结尾", name.endsWith(".so"))
+        for (name in listOf(NativeExecutable.LLAMA_SERVER_SO, NativeExecutable.LLAMA_SERVER_I8MM_SO)) {
+            assertTrue("$name 必须以 lib 开头", name.startsWith("lib"))
+            assertTrue("$name 必须以 .so 结尾", name.endsWith(".so"))
+        }
+    }
+
+    @Test
+    fun `按处理器认得的指令挑一份，太老的一份都不给`() {
+        val old = setOf("fp", "asimd", "aes", "crc32")
+        val mid = old + setOf("atomics", "asimdhp", "asimddp")
+        assertNull(NativeExecutable.llamaServerFor(old))
+        assertEquals(NativeExecutable.LLAMA_SERVER_SO, NativeExecutable.llamaServerFor(mid))
+        assertEquals(NativeExecutable.LLAMA_SERVER_I8MM_SO, NativeExecutable.llamaServerFor(mid + "i8mm"))
+        // 大小核的指令不一样时，只能用每个核都认得的：线程会被调度到任何一个核上
+        val cpuinfo = "processor\t: 0\nFeatures\t: fp asimddp i8mm\n\nprocessor\t: 1\nFeatures\t: fp asimddp\n"
+        assertEquals(setOf("fp", "asimddp"), NativeExecutable.commonCpuFeatures(cpuinfo))
+        assertEquals(emptySet<String>(), NativeExecutable.commonCpuFeatures(""))
+    }
+
+    @Test
+    fun `构建脚本编出来的文件名和运行时找的是同一组`() {
+        val script = listOf(File("llama-server.gradle"), File("app/llama-server.gradle")).first { it.isFile }.readText()
+        for (name in listOf(NativeExecutable.LLAMA_SERVER_SO, NativeExecutable.LLAMA_SERVER_I8MM_SO)) {
+            assertTrue("$name 没有在 llama-server.gradle 里编", script.contains("\"$name\""))
+        }
     }
 
     @Test

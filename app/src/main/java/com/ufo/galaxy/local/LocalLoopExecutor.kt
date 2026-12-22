@@ -1,14 +1,12 @@
 package com.ufo.galaxy.local
 
-import com.ufo.galaxy.agent.EdgeExecutor
-import com.ufo.galaxy.agent.LocalGoalExecutor
+import com.ufo.galaxy.history.SessionHistorySummary
 import com.ufo.galaxy.loop.LoopController
 import com.ufo.galaxy.observability.GalaxyLogger
-import com.ufo.galaxy.protocol.GoalExecutionPayload
 import com.ufo.galaxy.runtime.SourceRuntimePosture
 import java.util.UUID
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * Options controlling a single local loop execution request.
@@ -26,7 +24,8 @@ import kotlinx.coroutines.withContext
 data class LocalLoopOptions(
     val instruction: String,
     val maxSteps: Int? = null,
-    val sourceRuntimePosture: String = SourceRuntimePosture.DEFAULT
+    val sourceRuntimePosture: String = SourceRuntimePosture.DEFAULT,
+    val constraints: List<String> = emptyList()
 )
 
 /**
@@ -55,7 +54,9 @@ data class LocalLoopResult(
     val stepCount: Int,
     val stopReason: String?,
     val error: String?,
-    val source_runtime_posture: String? = null
+    val source_runtime_posture: String? = null,
+    /** 对人说的话:本地对话的回答,或做完时模型说的结果;没有就是 null。 */
+    val answer: String? = null
 ) {
     companion object {
         /** Execution completed successfully. */
@@ -77,6 +78,12 @@ data class LocalLoopResult(
 
     /** True when this result represents a successful execution. */
     val isSuccess: Boolean get() = status == STATUS_SUCCESS
+
+    /**
+     * 做成了这件事有依据:模型看着屏幕宣布完成。计划的步骤走完了但没人看过结果
+     * ([LoopController.STOP_PLAN_EXHAUSTED],没有模型时的简单动作)是 false —— 告诉人时要说清楚。
+     */
+    val isConfirmed: Boolean get() = isSuccess && stopReason != LoopController.STOP_PLAN_EXHAUSTED
 }
 
 /**
@@ -114,30 +121,25 @@ interface LocalLoopExecutor {
 /**
  * Default [LocalLoopExecutor] that delegates [execute] to the canonical local execution path.
  *
- * ## Execution strategy
- * When [goalExecutor] is provided (the production path wired in
- * [com.ufo.galaxy.UFOGalaxyApplication]), execution is delegated to
- * [com.ufo.galaxy.agent.LocalGoalExecutor.executeGoal] — the same step-level pipeline
- * used by gateway-delivered `task_assign` and `goal_execution` messages. This ensures
- * **one canonical local execution core** regardless of how the task originated.
- *
- * When [goalExecutor] is `null` (tests or backward-compatible callers that only supply
- * [loopController]), execution falls back to the rich [LoopController] pipeline
- * (stagnation detection, fallback planners, retries, etc.).
+ * 人在手机上直接说的、中心经桥接 Agent 交来的整段目标,都由 [LoopController] 做:看一眼、做一步、再看一眼。
+ * 经网关来的 `goal_execution` / `task_assign` 走 [com.ufo.galaxy.agent.EdgeExecutor](它要回逐步的截图与
+ * 感知上报),问模型下一步的方式是同一个
+ * ([com.ufo.galaxy.inference.LocalPlannerService.nextStep])。
  *
  * A readiness snapshot is logged before each execution so that diagnostics capture
  * the subsystem state at the time the request was received.
  *
- * @param loopController     Rich closed-loop orchestrator; used as fallback when [goalExecutor] is null.
+ * @param loopController     The closed loop.
  * @param readinessProvider  Used to check and log readiness before execution starts.
- * @param goalExecutor       Canonical AIP v3 step executor (screenshot → plan → ground → action).
- *                           When non-null, [execute] delegates to this instead of [loopController].
+ * @param onFinished         每做完一次记一笔(做过什么、成没成),交接上下文时给中心看最近几次。
  */
 class DefaultLocalLoopExecutor(
     private val loopController: LoopController,
     private val readinessProvider: LocalLoopReadinessProvider,
-    private val goalExecutor: LocalGoalExecutor? = null
+    private val onFinished: (SessionHistorySummary) -> Unit = {}
 ) : LocalLoopExecutor {
+
+    private val oneAtATime = Mutex()
 
     companion object {
         private const val TAG = "GALAXY:LOCAL:EXECUTOR"
@@ -227,13 +229,27 @@ class DefaultLocalLoopExecutor(
             )
         }
 
-        // ── Canonical path: delegate to LocalGoalExecutor (same pipeline as gateway tasks) ──
-        if (goalExecutor != null) {
-            return executeViaGoalExecutor(options)
+        // 手机只有一块屏幕:人直接说的和中心交来的整段目标排队做,不同时在屏幕上动手。
+        val (loopResult, startedAt) = oneAtATime.withLock {
+            val startedAt = System.currentTimeMillis()
+            loopController.execute(options.instruction, options.constraints, options.maxSteps) to startedAt
         }
-
-        // ── Fallback path: rich LoopController pipeline (used in tests / no-goalExecutor callers) ──
-        val loopResult = loopController.execute(options.instruction)
+        val endedAt = System.currentTimeMillis()
+        onFinished(
+            SessionHistorySummary(
+                sessionId = loopResult.sessionId,
+                originalGoal = loopResult.instruction,
+                startTimeMs = startedAt,
+                endTimeMs = endedAt,
+                durationMs = endedAt - startedAt,
+                stepCount = loopResult.steps.size,
+                status = loopResult.status,
+                stopReason = loopResult.stopReason,
+                error = loopResult.error,
+                planCount = loopResult.steps.size,
+                actionCount = loopResult.steps.size
+            )
+        )
 
         GalaxyLogger.log(
             TAG, mapOf(
@@ -251,75 +267,9 @@ class DefaultLocalLoopExecutor(
             status = loopResult.status,
             stepCount = loopResult.steps.size,
             stopReason = loopResult.stopReason,
-            error = loopResult.error
+            error = loopResult.error,
+            answer = loopResult.answer,
+            source_runtime_posture = options.sourceRuntimePosture
         )
     }
-
-    /**
-     * Executes [options] through the canonical [goalExecutor] pipeline.
-     *
-     * Converts [LocalLoopOptions] to a [GoalExecutionPayload], delegates to
-     * [LocalGoalExecutor.executeGoal], and maps the result back to [LocalLoopResult].
-     *
-     * This is the **production execution path** that ensures both UI-driven and
-     * gateway-assigned local tasks use the same step-level core (screenshot → plan →
-     * ground → action via [com.ufo.galaxy.agent.EdgeExecutor]).
-     */
-    private suspend fun executeViaGoalExecutor(options: LocalLoopOptions): LocalLoopResult =
-        withContext(Dispatchers.IO) {
-            val taskId = UUID.randomUUID().toString()
-            val payload = GoalExecutionPayload(
-                goal = options.instruction,
-                task_id = taskId,
-                group_id = null,
-                subtask_index = null,
-                max_steps = options.maxSteps ?: LoopController.DEFAULT_MAX_STEPS,
-                timeout_ms = 0L,
-                constraints = emptyList(),
-                source_runtime_posture = options.sourceRuntimePosture
-            )
-
-            val executor = goalExecutor
-                ?: return@withContext LocalLoopResult(
-                    sessionId = taskId,
-                    instruction = options.instruction,
-                    status = LocalLoopResult.STATUS_FAILED,
-                    stepCount = 0,
-                    stopReason = "goal_executor_unavailable",
-                    error = "LocalGoalExecutor is null — execution unavailable"
-                )
-            val goalResult = executor.executeGoal(payload)
-
-            // Map EdgeExecutor / AutonomousExecutionPipeline status values to LocalLoopResult values.
-            // "disabled" (from AutonomousExecutionPipeline posture/feature gate) is surfaced as
-            // STATUS_DISABLED rather than collapsing it into STATUS_FAILED — callers can then
-            // distinguish "device tried and failed" from "device refused by policy".
-            val mappedStatus = when (goalResult.status) {
-                EdgeExecutor.STATUS_SUCCESS -> LocalLoopResult.STATUS_SUCCESS
-                EdgeExecutor.STATUS_CANCELLED -> LocalLoopResult.STATUS_CANCELLED
-                LocalLoopResult.STATUS_DISABLED -> LocalLoopResult.STATUS_DISABLED
-                else -> LocalLoopResult.STATUS_FAILED // covers STATUS_ERROR, STATUS_TIMEOUT
-            }
-
-            GalaxyLogger.log(
-                TAG, mapOf(
-                    "event" to "execute_done",
-                    "session_id" to taskId,
-                    "status" to mappedStatus,
-                    "steps" to goalResult.steps.size,
-                    "stop_reason" to (goalResult.status.takeUnless { it == EdgeExecutor.STATUS_SUCCESS } ?: "")
-                )
-            )
-
-            LocalLoopResult(
-                sessionId = taskId,
-                instruction = options.instruction,
-                status = mappedStatus,
-                stepCount = goalResult.steps.size,
-                stopReason = goalResult.status.takeUnless { it == EdgeExecutor.STATUS_SUCCESS },
-                error = goalResult.error,
-                source_runtime_posture = goalResult.source_runtime_posture
-                    ?: options.sourceRuntimePosture
-            )
-        }
 }

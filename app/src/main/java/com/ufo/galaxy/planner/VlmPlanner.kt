@@ -1,16 +1,10 @@
 package com.ufo.galaxy.planner
 
-import com.google.gson.Gson
-import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.google.gson.JsonPrimitive
-import com.google.gson.JsonSyntaxException
+import com.ufo.galaxy.inference.LocalModelClient
+import com.ufo.galaxy.inference.LocalModelClient.Message
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.inference.WarmupResult
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.nio.charset.StandardCharsets
 
 /**
  * MAI-UI-2B local task planner(统一 VLM 的"规划"职责,Qwen3-VL-2B 底座的 GUI 专精模型)。
@@ -53,7 +47,7 @@ class VlmPlanner(
     private val maxRetries: Int = 1
 ) : LocalPlannerService {
 
-    private val gson = Gson()
+    private val client = LocalModelClient(endpointUrl, timeoutMs)
 
     // 真 bug 修复(可见性竞态):warmup 在后台线程写 modelLoaded,而 EdgeExecutor /
     // 就绪探针在其它线程读 isModelLoaded() —— 无 @Volatile 时读线程可能永远看到过期值
@@ -69,10 +63,6 @@ class VlmPlanner(
         private set
 
     companion object {
-        private const val COMPLETIONS_PATH = "/v1/chat/completions"
-        private const val HEALTH_PATH = "/health"
-        private const val MODEL_NAME = "mai-ui-2b"
-
         /** 重试线性退避基数(毫秒);第 n 次重试前等待 n×该值。 */
         private const val RETRY_BACKOFF_BASE_MS = 250L
 
@@ -118,6 +108,42 @@ class VlmPlanner(
             "Set \"submit\":\"true\" only when the field must be committed " +
             "(a search box, a go/enter button); leave it false otherwise. " +
             "Do not include x/y screen coordinates; describe the target intent only."
+
+        /**
+         * 「看一眼、做一步」的提示:给目标、已经做过的、现在的屏幕,只要下一个动作。
+         *
+         * 和 [SYSTEM_PROMPT] 的差别不在措辞:一次排到底的计划是在只见过第一屏时写的,第二步起说的都是
+         * 模型**猜**会出现的界面。这里每一步都看着真实的屏幕定,`finish` 也因此是看见结果之后说的。
+         *
+         * `give_up` 让它能如实说做不到,而不是硬编一个动作。`finish` 的 intent 是给人看的结果。
+         */
+        private const val NEXT_STEP_PROMPT =
+            "You operate an Android phone for its owner, one action at a time. " +
+            "You are shown the CURRENT screen, the goal, and the actions already taken with their results. " +
+            "Reply with ONLY one JSON object: the single next action. " +
+            "{\"action_type\":\"tap|scroll|type|open_app|back|home|finish|give_up\"," +
+            "\"intent\":\"<what to act on>\",\"parameters\":{}}. " +
+            "tap: intent describes the element to tap; when it is one of the numbered elements listed, " +
+            "also set parameters {\"element\":\"<its number>\"}. " +
+            "scroll: parameters {\"direction\":\"up|down|left|right\"}. " +
+            "type: parameters {\"text\":\"<exact characters to enter>\",\"submit\":\"true|false\"}; " +
+            "submit only when the field must be committed (a search box). " +
+            "open_app: parameters {\"package\":\"<android package name>\"}. " +
+            "finish: only when the current screen shows the goal is achieved; intent is the result or answer, " +
+            "one short sentence in the language of the goal. " +
+            "give_up: when the goal cannot be done on this phone; intent is the reason, in the language of the goal. " +
+            "Do not repeat an action that had no effect; try another way. Never include screen coordinates."
+
+        private val NEXT_STEP_SCHEMA = LocalModelClient.schema(
+            """{"type":"object","properties":{
+              "action_type":{"type":"string","enum":["tap","scroll","type","open_app","back","home","finish","give_up"]},
+              "intent":{"type":"string","maxLength":200},
+              "parameters":{"type":"object","properties":{
+                "element":{"type":"string","pattern":"^[0-9]{1,3}$"},"text":{"type":"string","maxLength":500},"submit":{"type":"string","enum":["true","false"]},
+                "direction":{"type":"string","enum":["up","down","left","right"]},
+                "package":{"type":"string","maxLength":120}},"additionalProperties":false}},
+              "required":["action_type","intent","parameters"],"additionalProperties":false}"""
+        )
     }
 
     override fun loadModel(): Boolean {
@@ -150,7 +176,7 @@ class VlmPlanner(
      */
     override fun warmupWithResult(): WarmupResult {
         // Stage 1: health check
-        if (!pingEndpoint()) {
+        if (!client.healthy()) {
             val result = WarmupResult.failure(
                 WarmupResult.WarmupStage.HEALTH_CHECK,
                 "VLM health endpoint not reachable at $endpointUrl"
@@ -160,34 +186,15 @@ class VlmPlanner(
             return result
         }
 
-        // Stage 2: dry-run inference
-        val responseText = try {
-            httpPost(buildDryRunRequestJson())
+        // Stage 2 / 3: dry-run inference, and a completion-shaped answer
+        try {
+            client.complete(listOf(Message("user", "ok")), maxTokens = 1, temperature = temperature)
         } catch (e: Exception) {
+            val missing = e.message.orEmpty().startsWith("missing ")
             val result = WarmupResult.failure(
-                WarmupResult.WarmupStage.DRY_RUN_INFERENCE,
-                "VLM dry-run inference failed: ${e.message}"
-            )
-            modelLoaded = false
-            lastWarmupResult = result
-            return result
-        }
-
-        // Stage 3: response shape validation
-        val content = try {
-            val root = gson.fromJson(responseText, JsonObject::class.java)
-            root?.getAsJsonArray("choices")
-                ?.get(0)?.asJsonObject
-                ?.getAsJsonObject("message")
-                ?.get("content")?.asString
-        } catch (e: Exception) {
-            null
-        }
-
-        if (content == null) {
-            val result = WarmupResult.failure(
-                WarmupResult.WarmupStage.RESPONSE_VALIDATION,
-                "VLM dry-run response missing choices[0].message.content"
+                if (missing) WarmupResult.WarmupStage.RESPONSE_VALIDATION
+                else WarmupResult.WarmupStage.DRY_RUN_INFERENCE,
+                "VLM dry-run ${if (missing) "response" else "inference failed:"} ${e.message}"
             )
             modelLoaded = false
             lastWarmupResult = result
@@ -234,6 +241,28 @@ class VlmPlanner(
         return callModelWithRetry(prompt, screenshotBase64)
     }
 
+    override fun nextStep(
+        goal: String,
+        constraints: List<String>,
+        history: List<String>,
+        screenshotBase64: String?,
+        structuredContext: String?
+    ): LocalPlannerService.PlanResult = callModelWithRetry(
+        buildString {
+            append("Goal: $goal\n")
+            if (constraints.isNotEmpty()) append("Constraints: ${constraints.joinToString("; ")}\n")
+            if (history.isEmpty()) append("Nothing has been done yet.\n")
+            else append("Done so far:\n${history.joinToString("\n")}\n")
+            if (!structuredContext.isNullOrBlank()) {
+                append("Elements on the current screen (accessibility tree):\n$structuredContext\n")
+            }
+            append("What is the single next action?")
+        },
+        screenshotBase64,
+        system = NEXT_STEP_PROMPT,
+        schema = NEXT_STEP_SCHEMA
+    )
+
     private fun buildPrompt(
         goal: String,
         constraints: List<String>,
@@ -256,7 +285,9 @@ class VlmPlanner(
 
     private fun callModelWithRetry(
         prompt: String,
-        screenshotBase64: String?
+        screenshotBase64: String?,
+        system: String = SYSTEM_PROMPT,
+        schema: JsonObject? = null
     ): LocalPlannerService.PlanResult {
         var lastError = "VLM inference failed"
         repeat(maxRetries + 1) { attempt ->
@@ -272,9 +303,12 @@ class VlmPlanner(
                 }
             }
             try {
-                val requestJson = buildRequestJson(prompt, screenshotBase64)
-                val responseText = httpPost(requestJson)
-                return parseResponse(responseText)
+                return parseSteps(
+                    client.complete(
+                        listOf(Message("system", system), Message("user", prompt, screenshotBase64)),
+                        maxTokens, temperature, schema
+                    )
+                )
             } catch (e: Exception) {
                 lastError = "VLM inference failed (attempt ${attempt + 1}): ${e.message}"
             }
@@ -282,160 +316,30 @@ class VlmPlanner(
         return LocalPlannerService.PlanResult(steps = emptyList(), error = lastError)
     }
 
-    private fun buildRequestJson(prompt: String, screenshotBase64: String?): String {
-        val messages = JsonArray()
-
-        val systemMsg = JsonObject().apply {
-            addProperty("role", "system")
-            addProperty("content", SYSTEM_PROMPT)
-        }
-        messages.add(systemMsg)
-
-        val userContent: Any = if (screenshotBase64 != null) {
-            JsonArray().apply {
-                add(JsonObject().apply {
-                    addProperty("type", "text")
-                    addProperty("text", prompt)
-                })
-                add(JsonObject().apply {
-                    addProperty("type", "image_url")
-                    add("image_url", JsonObject().apply {
-                        addProperty("url", "data:image/jpeg;base64,$screenshotBase64")
-                    })
-                })
-            }
-        } else {
-            JsonPrimitive(prompt)
-        }
-
-        val userMsg = JsonObject().apply {
-            addProperty("role", "user")
-            add("content", gson.toJsonTree(userContent))
-        }
-        messages.add(userMsg)
-
-        val request = JsonObject().apply {
-            addProperty("model", MODEL_NAME)
-            add("messages", messages)
-            addProperty("max_tokens", maxTokens)
-            addProperty("temperature", temperature)
-            if (modelPath.isNotEmpty()) addProperty("model_path", modelPath)
-        }
-
-        return gson.toJson(request)
-    }
-
-    private fun httpPost(requestJson: String): String {
-        val url = URL("$endpointUrl$COMPLETIONS_PATH")
-        val conn = url.openConnection() as HttpURLConnection
-        try {
-            conn.requestMethod = "POST"
-            conn.setRequestProperty("Content-Type", "application/json")
-            conn.connectTimeout = timeoutMs
-            conn.readTimeout = timeoutMs
-            conn.doOutput = true
-            conn.outputStream.use { it.write(requestJson.toByteArray(StandardCharsets.UTF_8)) }
-            val code = conn.responseCode
-            if (code != 200) {
-                throw IOException("HTTP $code from VLM endpoint")
-            }
-            return conn.inputStream.use { it.readBytes().toString(StandardCharsets.UTF_8) }
-        } finally {
-            conn.disconnect()
-        }
-    }
-
-    private fun parseResponse(responseText: String): LocalPlannerService.PlanResult {
+    /** 一份计划(`{"steps":[…]}`)或单个动作(`{"action_type":…}`)都认。 */
+    private fun parseSteps(content: String): LocalPlannerService.PlanResult {
+        val root = LocalModelClient.jsonObjectIn(content)
+            ?: return LocalPlannerService.PlanResult(emptyList(), error = "VLM: failed to parse plan JSON")
         return try {
-            val root = gson.fromJson(responseText, JsonObject::class.java)
-            val content = root
-                .getAsJsonArray("choices")
-                ?.get(0)?.asJsonObject
-                ?.getAsJsonObject("message")
-                ?.get("content")?.asString
-                ?: return LocalPlannerService.PlanResult(
-                    steps = emptyList(),
-                    error = "VLM: missing content in response"
-                )
-
-            val jsonContent = extractJsonBlock(content)
-            val planJson = gson.fromJson(jsonContent, JsonObject::class.java)
-            val stepsArray = planJson.getAsJsonArray("steps")
-                ?: return LocalPlannerService.PlanResult(
-                    steps = emptyList(),
-                    error = "VLM: no steps array in plan"
-                )
-
-            val steps = stepsArray.map { el ->
-                val obj = el.asJsonObject
-                LocalPlannerService.PlanStep(
-                    action_type = obj.get("action_type")?.asString ?: "tap",
-                    intent = obj.get("intent")?.asString ?: "",
-                    parameters = obj.getAsJsonObject("parameters")
-                        ?.entrySet()
-                        ?.associate { (k, v) -> k to v.asString }
-                        ?: emptyMap()
-                )
+            val steps = when {
+                root.has("steps") -> root.getAsJsonArray("steps").map { it.asJsonObject }
+                root.has("action_type") -> listOf(root)
+                else -> return LocalPlannerService.PlanResult(emptyList(), error = "VLM: no steps array in plan")
             }
-            LocalPlannerService.PlanResult(steps = steps)
-        } catch (e: JsonSyntaxException) {
             LocalPlannerService.PlanResult(
-                steps = emptyList(),
-                error = "VLM: failed to parse plan JSON: ${e.message}"
+                steps = steps.map { obj ->
+                    LocalPlannerService.PlanStep(
+                        action_type = obj.get("action_type")?.asString ?: "tap",
+                        intent = obj.get("intent")?.asString ?: "",
+                        parameters = obj.getAsJsonObject("parameters")
+                            ?.entrySet()
+                            ?.associate { (k, v) -> k to v.asString }
+                            ?: emptyMap()
+                    )
+                }
             )
         } catch (e: Exception) {
-            LocalPlannerService.PlanResult(
-                steps = emptyList(),
-                error = "VLM: unexpected parse error: ${e.message}"
-            )
+            LocalPlannerService.PlanResult(emptyList(), error = "VLM: unexpected parse error: ${e.message}")
         }
-    }
-
-    /**
-     * Extracts JSON content from model output that may be wrapped in a markdown code block.
-     */
-    private fun extractJsonBlock(text: String): String {
-        val codeBlockRegex = Regex("```(?:json)?\\s*([\\s\\S]*?)```")
-        val match = codeBlockRegex.find(text)
-        if (match != null) return match.groupValues[1].trim()
-        val start = text.indexOf('{')
-        val end = text.lastIndexOf('}')
-        return if (start >= 0 && end > start) text.substring(start, end + 1) else text
-    }
-
-    private fun pingEndpoint(): Boolean {
-        return try {
-            val url = URL("$endpointUrl$HEALTH_PATH")
-            val conn = url.openConnection() as HttpURLConnection
-            try {
-                conn.requestMethod = "GET"
-                conn.connectTimeout = 3_000
-                conn.readTimeout = 3_000
-                conn.responseCode in 200..299
-            } finally {
-                conn.disconnect()
-            }
-        } catch (e: Exception) {
-            false
-        }
-    }
-
-    /**
-     * Builds a minimal 1-token completion request for pre-warming the inference server.
-     * The response content is discarded; only the round-trip is needed.
-     */
-    private fun buildDryRunRequestJson(): String {
-        val messages = JsonArray()
-        messages.add(JsonObject().apply {
-            addProperty("role", "user")
-            addProperty("content", "ok")
-        })
-        val request = JsonObject().apply {
-            addProperty("model", MODEL_NAME)
-            add("messages", messages)
-            addProperty("max_tokens", 1)
-            addProperty("temperature", temperature)
-        }
-        return gson.toJson(request)
     }
 }

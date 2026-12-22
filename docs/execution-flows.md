@@ -93,7 +93,7 @@ Galaxy Gateway
          or to another device in the network
 ```
 
-If WS is NOT connected when `crossDeviceEnabled = true`, `InputRouter` calls `onError` with a human-readable reason. It does **not** silently fall back to local execution.
+If WS is NOT connected when `crossDeviceEnabled = true` (or this one message could not be sent), the phone carries on by itself: `InputRouter` tells the person so via `onNotice` and runs `localLoopExecutor`. What was said meanwhile is kept in `dialogue/PhoneDialogue` and handed to the center on the next connection.
 
 ---
 

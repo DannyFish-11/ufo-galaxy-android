@@ -1,6 +1,7 @@
 package com.ufo.galaxy.inference
 
 import java.io.File
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -37,7 +38,9 @@ class LlamaServerControllerTest {
         }
     }
 
-    private fun provisioned(launcher: LlamaServerController.ProcessLauncher): LlamaServerController {
+    private fun provisioned(launcher: LlamaServerController.ProcessLauncher) = controllerThat(launcher) { true }
+
+    private fun controllerThat(launcher: LlamaServerController.ProcessLauncher, healthy: () -> Boolean): LlamaServerController {
         val dir = tmpFolder.newFolder()
         val binary = File(dir, "llama-server").apply { writeText("elf"); setExecutable(true) }
         val model = File(dir, "model.gguf").apply { writeText("weights") }
@@ -46,7 +49,8 @@ class LlamaServerControllerTest {
             binaryPath = binary.absolutePath,
             modelPath = model.absolutePath,
             mmprojPath = mmproj.absolutePath,
-            launcher = launcher
+            launcher = launcher,
+            healthy = healthy
         )
     }
 
@@ -67,6 +71,8 @@ class LlamaServerControllerTest {
             true, cmd[cmd.indexOf("--mmproj") + 1].endsWith("mmproj.gguf"))
         assertTrue(cmd.contains(LlamaServerController.DEFAULT_PORT.toString()))
         assertTrue(cmd.contains(LlamaServerController.DEFAULT_CONTEXT_SIZE.toString()))
+        assertEquals("一次只答一个,上下文窗口不被并行槽分薄", "1", cmd[cmd.indexOf("-np") + 1])
+        assertEquals("默认会拿最多 8 GB 内存存提示词状态", "0", cmd[cmd.indexOf("--cache-ram") + 1])
     }
 
     @Test
@@ -129,6 +135,32 @@ class LlamaServerControllerTest {
 
         assertTrue(outcome is LlamaServerController.StartOutcome.Failed)
         assertFalse(controller.isRunning())
+    }
+
+    @Test
+    fun `it waits until the model is in memory, and stops waiting when the process dies`() = runBlocking {
+        val launcher = RecordingLauncher()
+        var asked = 0
+        val loading = controllerThat(launcher) { ++asked >= 3 }
+        assertFalse("没拉起过就没什么可等", loading.awaitReady(1_000))
+        loading.ensureRunning()
+        assertTrue(loading.awaitReady(10_000))
+        assertEquals(3, asked)
+
+        val dying = RecordingLauncher()
+        val dead = controllerThat(dying) { dying.lastProcess.alive = false; false }
+        dead.ensureRunning()
+        val t0 = System.nanoTime()
+        assertFalse(dead.awaitReady(60_000))
+        assertTrue("进程没了还在等", System.nanoTime() - t0 < 10_000_000_000)
+    }
+
+    @Test
+    fun `a processor that cannot run it is told apart from a missing file`() {
+        val launcher = RecordingLauncher()
+        val outcome = LlamaServerController(null, "m", "p", launcher = launcher).ensureRunning()
+        assertTrue((outcome as LlamaServerController.StartOutcome.NotProvisioned).reason.contains("处理器"))
+        assertTrue(launcher.commands.isEmpty())
     }
 
     @Test

@@ -143,6 +143,42 @@ class LocalPlanner(
     }
 
     /**
+     * 看着此刻的屏幕决定下一个动作。
+     *
+     * @return 恰好一步;null = 这个后端不会逐步决定、模型没装上,或这次没答上来 —— 调用方退回 [plan]。
+     */
+    fun nextStep(
+        sessionId: String,
+        instruction: String,
+        constraints: List<String>,
+        history: List<String>,
+        screenshotBase64: String?,
+        structuredContext: String?,
+        stepNumber: Int
+    ): ActionStep? {
+        if (!isAvailable()) return null
+        val normalized = GoalNormalizer.normalize(instruction)
+        val result = try {
+            plannerService.nextStep(
+                normalized.normalizedText, constraints + normalized.extractedConstraints,
+                history, screenshotBase64, structuredContext
+            )
+        } catch (e: Exception) {
+            LocalPlannerService.PlanResult(emptyList(), error = e.message ?: "next step failed")
+        } ?: return null
+        val step = result.steps.firstOrNull()
+        GalaxyLogger.log(
+            TAG, mapOf(
+                "event" to if (step != null) "next_step" else "next_step_failed",
+                "session_id" to sessionId,
+                "action_type" to (step?.action_type ?: ""),
+                "error" to (result.error ?: "")
+            )
+        )
+        return step?.let { ActionStep("step_$stepNumber", it.action_type, it.intent, it.parameters) }
+    }
+
+    /**
      * Returns the [FailureCode] from the last failed plan/replan call, or null when the
      * last call succeeded. Used by [LoopController] to record structured failure reasons.
      */

@@ -230,7 +230,7 @@ android {
         // CRITICAL-7-FIX: Strip native debug symbols in release builds to reduce reverse engineering surface.
         jniLibs {
             keepDebugSymbols += ''
-            // llama-server 以 jniLibs/<abi>/libllama-server.so 的形态随 APK 发,装机后要
+            // llama-server(app/llama-server.gradle 编出来)以 jniLibs/<abi>/libllama-server.so 的形态随 APK 发,装机后要
             // 被 App 自己 exec。exec 的前提是它在磁盘上真实存在。
             //
             // AGP 4.2 起 useLegacyPackaging 默认 false：原生库以对齐未压缩的形式留在 APK
@@ -254,6 +254,8 @@ android {
         }
     }
 }
+
+apply from: 'llama-server.gradle'
 
 dependencies {
     // Kotlin
@@ -388,7 +390,7 @@ dependencies {
     //
     // 需要真机端侧推理时的正确接入方式:本地推理由独立的 llama-server 进程承担
     // (llama.cpp 官方服务端 + --mmproj 多模态)。该可执行文件**就放在 jniLibs 里**:
-    //   app/src/main/jniLibs/arm64-v8a/libllama-server.so
+    //   lib/arm64-v8a/libllama-server.so(app/llama-server.gradle 从源码编出来)
     // 安装时解压到只读且允许执行的 nativeLibraryDir,由
     // inference/LlamaServerController.kt 拉起。
     //

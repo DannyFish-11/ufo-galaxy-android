@@ -147,8 +147,6 @@ class Pr8ManifestationPresenceHintsTest {
             localPlanner = planner,
             executorBridge = bridge,
             screenshotProvider = screenshotProvider,
-            modelAssetManager = assetManager,
-            modelDownloader = downloader
         )
     }
 

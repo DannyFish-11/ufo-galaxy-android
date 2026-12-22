@@ -10,10 +10,10 @@ import com.ufo.galaxy.local.FailureCode
 import com.ufo.galaxy.local.PostActionObserver
 import com.ufo.galaxy.local.StagnationDetector
 import com.ufo.galaxy.local.StepObservation
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.ModelDownloader
 import com.ufo.galaxy.observability.GalaxyLogger
+import com.ufo.galaxy.perception.UiStructuredSnapshot
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +25,6 @@ import java.util.concurrent.atomic.AtomicReference
  * Orchestrates the full local closed-loop automation pipeline:
  *
  *   natural-language instruction
- *     → model readiness check / download
  *     → screenshot capture
  *     → [LocalPlanner] inference (unified VLM) via [PlannerFallbackLadder]
  *     → stagnation / plan-repeat guard
@@ -45,8 +44,6 @@ import java.util.concurrent.atomic.AtomicReference
  * @param localPlanner           Plans [ActionSequence]s from instruction + screenshot.
  * @param executorBridge         Dispatches each [ActionStep] to the device.
  * @param screenshotProvider     Captures JPEG screenshots of the device screen.
- * @param modelAssetManager      Checks and tracks local model file status.
- * @param modelDownloader        Downloads missing model files on demand.
  * @param maxSteps               Hard cap on total dispatched steps (including replans).
  * @param maxRetriesPerStep      Max retries for a single failing step before giving up.
  * @param stagnationDetector     Detects repeated-action and no-UI-change stalls.
@@ -58,8 +55,6 @@ class LoopController(
     private val localPlanner: LocalPlanner,
     private val executorBridge: ExecutorBridge,
     private val screenshotProvider: EdgeExecutor.ScreenshotProvider,
-    private val modelAssetManager: ModelAssetManager,
-    private val modelDownloader: ModelDownloader,
     val maxSteps: Int = DEFAULT_MAX_STEPS,
     val maxRetriesPerStep: Int = DEFAULT_MAX_RETRIES,
     private val stagnationDetector: StagnationDetector = StagnationDetector(),
@@ -94,7 +89,9 @@ class LoopController(
      *
      * null(默认,仅单测用)= 无结构化通道,截图失败即终止,与旧行为一致。
      */
-    private val uiSnapshotProvider: com.ufo.galaxy.perception.UiSnapshotProvider? = null
+    private val uiSnapshotProvider: com.ufo.galaxy.perception.UiSnapshotProvider? = null,
+    /** 闭环里每做完一步等界面落定的轮询间隔(毫秒);0 = 不等(单测用)。 */
+    private val settlePollMs: Long = DEFAULT_SETTLE_POLL_MS
 ) {
 
     companion object {
@@ -140,6 +137,19 @@ class LoopController(
          * 区分出来。
          */
         const val ACTION_FINISH = "finish"
+
+        /** 模型看过屏幕后说这件事做不了;不落地成动作,原因就是会话的失败原因。 */
+        const val ACTION_GIVE_UP = "give_up"
+        const val STOP_GAVE_UP = "gave_up"
+
+        const val DEFAULT_SETTLE_POLL_MS = 150L
+        /** 动作发出后先等这么多个轮询间隔再看:起应用、转场有一小段还是旧界面。 */
+        private const val SETTLE_LEAD_POLLS = 2
+        private const val SETTLE_MAX_POLLS = 10
+        /** 给模型看的「已经做过的」最多带几条。 */
+        private const val MAX_HISTORY_LINES = 12
+        /** 模型从元素清单里选定的那个元素的编号(见 [com.ufo.galaxy.inference.LocalPlannerService.nextStep])。 */
+        private const val PARAM_ELEMENT = "element"
         const val STOP_MAX_STEPS = "max_steps_reached"
         const val STOP_MODEL_UNAVAILABLE = "model_unavailable"
         /**
@@ -222,10 +232,21 @@ class LoopController(
      * Must be called from a coroutine (not the main thread). Internally suspends on
      * [Dispatchers.IO]; the calling coroutine's dispatcher is not disturbed on return.
      *
+     * 规划后端会逐步决定时([LocalPlanner.nextStep])走闭环:看一眼屏幕、做一步、再看一眼,直到模型看见目标
+     * 达成。没有模型时退回一次排完的计划(关键字规则),那时候没有东西能看懂屏幕。两种走的是同一个循环:
+     * 同一套取消、超时、步数、停滞与逐步观察。
+     *
      * @param instruction Natural-language task to automate.
+     * @param constraints 做这件事时的要求(中心委派时带过来的)。
+     * @param stepLimit   这一次最多做几步;null 用 [maxSteps]。
      * @return [LoopResult] describing the final outcome.
      */
-    suspend fun execute(instruction: String): LoopResult = withContext(Dispatchers.IO) {
+    suspend fun execute(
+        instruction: String,
+        constraints: List<String> = emptyList(),
+        stepLimit: Int? = null
+    ): LoopResult = withContext(Dispatchers.IO) {
+        val maxSteps = stepLimit?.coerceAtLeast(1) ?: this@LoopController.maxSteps
         val sessionId = UUID.randomUUID().toString()
         val goalStartMs = SystemClock.elapsedRealtime()
 
@@ -266,13 +287,11 @@ class LoopController(
 
         _status.value = LoopStatus.Running(sessionId, 0, 0, "Initializing")
 
-        // ── Phase 0: ensure local model files are present ─────────────────────
-        ensureModels(sessionId)
-
         // ── Phase 1: initial screenshot ───────────────────────────────────────
         // 截图拿不到时不再直接终止:只要树读得到,定位与变化检测都还有依据。
         val initialCapture = captureScreenshot(sessionId)
-        var lastTreeSignature = captureTreeSignature()
+        val initialSnapshot = captureSnapshot()
+        var lastTreeSignature = signatureOf(initialSnapshot)
         if (initialCapture == null && lastTreeSignature == null) {
             return@withContext terminateFailed(
                 sessionId, instruction,
@@ -293,15 +312,25 @@ class LoopController(
         val initW = initialCapture?.second ?: 0
         val initH = initialCapture?.third ?: 0
 
-        // ── Phase 2: initial plan ─────────────────────────────────────────────
+        // ── Phase 2: 第一步(闭环),没有模型才一次排完 ─────────────────────────
+        val history = mutableListOf<String>()
+        val firstStep = decideNext(
+            sessionId, instruction, constraints, history, Frame(initialCapture, initialSnapshot), stepNumber = 1
+        )
+        /** 这一次会话里每一步都看着真实的屏幕定。 */
+        val closedLoop = firstStep != null
         // 真 bug 修复(规划输入没有预算):此前这里把**全分辨率**截图的 base64 直接送进
         // 规划器,而服务端 `-c` 恒 4096。实测(见 VisionContextBudgetTest):1080×2400 原图
         // = 3230 个视觉 token,预算 3456 —— 只剩 226 个 token 给指令;1440×3200 = 5814,
         // 直接装不下。而全链路没有任何一处数过这个数,溢出表现为"模型忽然不听话"
         // (prompt 被静默截断)而不是一个明确的失败。
-        val initialBase64 = if (initialJpeg.isEmpty()) null
-            else budgetedPlanningImage(sessionId, initialJpeg, initW, initH, instruction)
-        val sequence = localPlanner.plan(sessionId, instruction, initialBase64)
+        val sequence = if (firstStep != null) {
+            ActionSequence(sessionId, instruction, listOf(firstStep))
+        } else {
+            val initialBase64 = if (initialJpeg.isEmpty()) null
+                else budgetedPlanningImage(sessionId, initialJpeg, initW, initH, instruction)
+            localPlanner.plan(sessionId, instruction, initialBase64)
+        }
         if (sequence.steps.isEmpty()) {
             return@withContext terminateFailed(
                 sessionId, instruction,
@@ -327,8 +356,16 @@ class LoopController(
         var prevJpeg: ByteArray? = initialJpeg
         /** 模型是否发过终止动作。决定收尾时记 task_complete 还是 plan_exhausted。 */
         var finishDeclared = false
+        /** 模型宣布完成时说的结果。 */
+        var answer: String? = null
+        /** 上一步之后看到的那一帧:下一步就是看着它定的,执行时也用它,不再截一次。 */
+        var decidedOn: Frame? = if (closedLoop) Frame(initialCapture, initialSnapshot) else null
+        var failuresInARow = 0
 
-        while (stepIndex < planSteps.size && stepsConsumed < maxSteps) {
+        // 闭环里模型说的「办完了」不占步数:步数正好用完时,它仍然可以是完成
+        while (stepIndex < planSteps.size &&
+            (stepsConsumed < maxSteps || (closedLoop && planSteps[stepIndex].actionType == ACTION_FINISH))
+        ) {
             // ── Goal timeout check ──────────────────────────────────────────────
             if (goalTimeoutMs > 0 && (SystemClock.elapsedRealtime() - goalStartMs) >= goalTimeoutMs) {
                 return@withContext terminateFailed(
@@ -365,6 +402,24 @@ class LoopController(
             val step = planSteps[stepIndex]
             val displayIndex = stepsConsumed + 1
 
+            // 闭环里的两个终止动作:都是看过屏幕之后说的,不是一次操作,不进步数、不碰执行器。
+            if (closedLoop && step.actionType == ACTION_FINISH) {
+                finishDeclared = true
+                answer = step.intent.trim().ifEmpty { null }
+                stepIndex = planSteps.size
+                break
+            }
+            if (step.actionType == ACTION_GIVE_UP) {
+                return@withContext terminateFailed(
+                    sessionId, instruction, executedSteps,
+                    stopReason = STOP_GAVE_UP,
+                    error = step.intent.trim().ifEmpty { "看过屏幕,这件事在手机上做不了" },
+                    stepIndex = stepsConsumed,
+                    failureCode = FailureCode.LOOP_GAVE_UP,
+                    observations = observations
+                )
+            }
+
             _status.value = LoopStatus.Running(
                 sessionId = sessionId,
                 stepIndex = displayIndex,
@@ -384,8 +439,10 @@ class LoopController(
             )
 
             // Capture a fresh screenshot for this step.
-            val stepCapture = captureScreenshot(sessionId)
-            val stepTreeSignature = captureTreeSignature()
+            val seen = decidedOn
+            decidedOn = null
+            val stepCapture = if (seen != null) seen.capture else captureScreenshot(sessionId)
+            val stepTreeSignature = if (seen != null) signatureOf(seen.snapshot) else signatureOf(captureSnapshot())
             // 只有**两条感知通道都没有**才算这一步没法做:光是截图失败,树还在,
             // 定位走树救场、变化检测走树指纹,都还成立。
             if (stepCapture == null && stepTreeSignature == null) {
@@ -449,11 +506,13 @@ class LoopController(
             }
 
             // Capture post-action screenshot for UI-change detection.
+            if (closedLoop) settle()
             val postCapture = captureScreenshot(sessionId)
             val postJpeg = postCapture?.first
+            val postSnapshot = captureSnapshot()
             // 动作后的树指纹。它是比像素更准的变化判据(像素会被动画、闪烁的光标、
             // 跳动的时间戳搅动),也是没有截图时唯一可用的判据。
-            val postTreeSignature = captureTreeSignature()
+            val postTreeSignature = signatureOf(postSnapshot)
 
             // Build structured post-action observation.
             val observation = postActionObserver.observe(
@@ -492,6 +551,38 @@ class LoopController(
                     "ui_changed" to observation.uiChanged
                 )
             )
+
+            // ── 闭环:做成没做成,都看着做完之后的屏幕定下一步 ─────────────────
+            if (closedLoop) {
+                failuresInARow = if (resultStep.status == StepStatus.SUCCESS) 0 else failuresInARow + 1
+                val stuck = stagnationDetector.recordStep(observation)
+                if (stuck != null || failuresInARow > maxRetriesPerStep) {
+                    return@withContext terminateFailed(
+                        sessionId, instruction, executedSteps,
+                        stopReason = if (stuck != null) STOP_STAGNATION else STOP_STEP_EXHAUSTED,
+                        error = if (stuck != null) "第 $displayIndex 步后没有进展:${stuck.description}"
+                            else "连着 $failuresInARow 步没做成:${resultStep.failureReason}",
+                        stepIndex = displayIndex,
+                        failureCode = stuck ?: FailureCode.LOOP_STEP_RETRIES_EXHAUSTED,
+                        observations = observations
+                    )
+                }
+                history += historyLine(displayIndex, resultStep, observation.uiChanged)
+                val frame = Frame(postCapture, postSnapshot)
+                val next = decideNext(sessionId, instruction, constraints, history, frame, displayIndex + 1)
+                    ?: return@withContext terminateFailed(
+                        sessionId, instruction, executedSteps,
+                        stopReason = STOP_PLAN_FAILED,
+                        error = "第 $displayIndex 步之后,本地模型没答上来下一步做什么",
+                        stepIndex = displayIndex,
+                        failureCode = FailureCode.PLAN_ALL_STAGES_EXHAUSTED,
+                        observations = observations
+                    )
+                planSteps = listOf(next)
+                stepIndex = 0
+                decidedOn = frame
+                continue
+            }
 
             if (resultStep.status == StepStatus.SUCCESS) {
                 // 终止动作:模型说"办完了"。立刻收尾,不做停滞检查 ——
@@ -634,7 +725,8 @@ class LoopController(
             stopReason = stopReason,
             error = if (budgetExhausted) "Maximum step budget ($maxSteps) reached" else null,
             failureCode = terminalFailureCode,
-            observations = observations
+            observations = observations,
+            answer = answer
         )
 
         _status.value = if (finalStatus == STATUS_SUCCESS) {
@@ -653,64 +745,6 @@ class LoopController(
     // ── Private helpers ───────────────────────────────────────────────────────
 
     /**
-     * Verifies local model files and, when download URLs are configured, downloads any that are
-     * missing or corrupted. Download failures are logged but **do not block** the loop; the
-     * inference layer will degrade gracefully to rule-based planning if the model is absent.
-     */
-    private suspend fun ensureModels(sessionId: String): Boolean {
-        val statuses = modelAssetManager.verifyAll()
-        val allPresent = statuses.values.none {
-            it == ModelAssetManager.ModelStatus.MISSING ||
-                it == ModelAssetManager.ModelStatus.CORRUPTED
-        }
-        if (allPresent) return true
-
-        val specs = modelAssetManager.downloadSpecsForMissing()
-        if (specs.isEmpty()) {
-            return true
-        }
-
-        GalaxyLogger.log(
-            TAG, mapOf(
-                "event" to "model_download_start",
-                "session_id" to sessionId,
-                "spec_count" to specs.size
-            )
-        )
-
-        for (spec in specs) {
-            val ok = modelDownloader.downloadSync(spec) { status ->
-                if (status is ModelDownloader.DownloadStatus.Progress) {
-                    GalaxyLogger.log(
-                        TAG, mapOf(
-                            "event" to "model_download_progress",
-                            "model_id" to status.modelId,
-                            "bytes" to status.bytesDownloaded
-                        )
-                    )
-                }
-            }
-            if (!ok) {
-                GalaxyLogger.log(
-                    TAG, mapOf(
-                        "event" to "model_download_failed",
-                        "session_id" to sessionId,
-                        "model_id" to spec.modelId
-                    )
-                )
-            } else if (modelAssetManager.effectiveChecksum(spec.modelId) == null) {
-                // 真 bug 修复(校验闭环缺失):TOFU 契约要求"首次下载成功后立即
-                // persistComputedChecksum",但生产链路从未调用它 —— 权重文件永远没有
-                // 基线摘要,verifyModel 恒跳过校验,后续损坏/篡改无法被发现。此处在
-                // 首次下载成功后补上持久化,使后续每次 verify 都强制校验。
-                modelAssetManager.persistComputedChecksum(spec.modelId)
-            }
-        }
-
-        return true
-    }
-
-    /**
      * Captures a screenshot and returns ([jpegBytes], [screenWidth], [screenHeight]),
      * or null if the capture fails. Failure is logged but does not throw.
      */
@@ -725,7 +759,7 @@ class LoopController(
         jpegBytes: ByteArray,
         fullWidth: Int,
         fullHeight: Int,
-        instruction: String
+        vararg promptParts: String
     ): String? {
         val planned = imageScaler.scaleForPlanning(
             jpegBytes = jpegBytes,
@@ -733,7 +767,7 @@ class LoopController(
             fullHeight = fullHeight,
             contextSize = plannerContextSize,
             generationReserve = plannerGenerationReserve,
-            instruction
+            *promptParts
         )
         GalaxyLogger.log(
             TAG, mapOf(
@@ -789,9 +823,9 @@ class LoopController(
      * 指纹用于两处:判断动作之后界面变了没有(比像素更准,且截图拿不到时是唯一判据),
      * 以及判断"两条感知通道是不是都没有"。
      */
-    private fun captureTreeSignature(): String? =
+    private fun captureSnapshot(): UiStructuredSnapshot? =
         try {
-            uiSnapshotProvider?.capture()?.signature()
+            uiSnapshotProvider?.capture()
         } catch (e: Exception) {
             // 感知辅助层绝不该把主链路打挂:窗口切换竞态下节点可能已失效。
             GalaxyLogger.log(TAG, mapOf(
@@ -800,6 +834,62 @@ class LoopController(
             ))
             null
         }
+
+    private fun signatureOf(snapshot: UiStructuredSnapshot?): String? = snapshot?.signature()
+
+    /** 一次看到的屏幕:截图(可能拿不到)和同一刻的元素清单(可能读不到)。 */
+    private class Frame(val capture: Triple<ByteArray, Int, Int>?, val snapshot: UiStructuredSnapshot?)
+
+    /** 看着 [frame] 问模型下一步;模型选了清单里的元素就把落点一起带上。null = 不会逐步决定或没答上来。 */
+    private fun decideNext(
+        sessionId: String,
+        instruction: String,
+        constraints: List<String>,
+        history: List<String>,
+        frame: Frame,
+        stepNumber: Int
+    ): ActionStep? {
+        if (!localPlanner.isAvailable()) return null
+        val done = history.takeLast(MAX_HISTORY_LINES)
+        val elements = frame.snapshot?.toPromptBlock().orEmpty()
+        val image = frame.capture?.let { (jpeg, w, h) ->
+            if (jpeg.isEmpty()) null
+            else budgetedPlanningImage(sessionId, jpeg, w, h, instruction, elements, done.joinToString("\n"))
+        }
+        val step = localPlanner.nextStep(sessionId, instruction, constraints, done, image, elements, stepNumber)
+            ?: return null
+        val chosen = step.parameters[PARAM_ELEMENT]?.toIntOrNull()
+            ?.let { i -> frame.snapshot?.elements?.firstOrNull { it.index == i } }
+        return if (chosen != null && (step.actionType == "tap" || step.actionType == "scroll")) {
+            step.copy(target = chosen.centerX to chosen.centerY)
+        } else step
+    }
+
+    private fun historyLine(number: Int, step: ActionStep, uiChanged: Boolean?): String = buildString {
+        append(number).append(". ").append(step.actionType)
+        if (step.intent.isNotBlank()) append(" \"").append(step.intent.take(80)).append('"')
+        step.parameters["text"]?.let { append(" text=\"").append(it.take(60)).append('"') }
+        append(
+            when {
+                step.status != StepStatus.SUCCESS -> " -> FAILED: ${step.failureReason.orEmpty().take(120)}"
+                uiChanged == false -> " -> done, but nothing changed on screen"
+                else -> " -> done"
+            }
+        )
+    }
+
+    /** 等界面落定:连着两次读到同一棵树就算稳了。没有树可看就不等。 */
+    private suspend fun settle() {
+        if (uiSnapshotProvider == null || settlePollMs <= 0) return
+        delay(settlePollMs * SETTLE_LEAD_POLLS)
+        var before = signatureOf(captureSnapshot())
+        repeat(SETTLE_MAX_POLLS) {
+            delay(settlePollMs)
+            val now = signatureOf(captureSnapshot())
+            if (now == before) return
+            before = now
+        }
+    }
 
     /** 把截图失败的具体原因接在给人看的错误信息后面。 */
     private fun withScreenshotReason(message: String): String =

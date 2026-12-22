@@ -151,6 +151,9 @@ class ModelAssetManager(
          */
         const val CHECKSUMS_FILE = ".checksums.json"
 
+        /** 哪些模型文件已经核对过(见 [verifyModel]);删了只是下次重算一遍。 */
+        const val VERIFIED_FILE = ".verified.json"
+
         /**
          * Remote download URLs for each model file.
          *
@@ -187,9 +190,13 @@ class ModelAssetManager(
      */
     private val persistedChecksums: MutableMap<String, String> = mutableMapOf()
 
+    /** 每个模型文件上次核对通过时的「大小:修改时间:摘要」;存在 [VERIFIED_FILE],重启应用后还认。 */
+    private val verifiedStamps: MutableMap<String, String> = java.util.concurrent.ConcurrentHashMap()
+
     // Second init block: runs after registry and persistedChecksums are fully initialised.
     init {
         loadPersistedChecksums()
+        loadVerifiedStamps()
     }
 
     /**
@@ -227,12 +234,21 @@ class ModelAssetManager(
             return ModelStatus.MISSING
         }
         if (info.expectedSha256 != null) {
+            // 一两个 GB 的文件,重算一遍要好几秒,而这里每次启动、每句本地指令之前都会被问到:
+            // 大小、修改时间、期望摘要都没变的,用上次算过的结果
+            val stamp = stampOf(file, info.expectedSha256.orEmpty())
+            if (verifiedStamps[modelId] == stamp) {
+                if (info.status != ModelStatus.LOADED) info.status = ModelStatus.READY
+                return info.status
+            }
             val actual = sha256(file)
             if (!actual.equals(info.expectedSha256, ignoreCase = true)) {
                 info.status = ModelStatus.CORRUPTED
                 Log.e(TAG, "Model '$modelId' checksum mismatch — expected=${info.expectedSha256} actual=$actual")
                 return ModelStatus.CORRUPTED
             }
+            verifiedStamps[modelId] = stamp
+            writeVerifiedStamps()
         } else {
             // No expected SHA-256 is configured for this model. This is acceptable on the
             // very first download (trust-on-first-use). Call persistComputedChecksum()
@@ -429,7 +445,7 @@ class ModelAssetManager(
         modelsDir.listFiles()?.forEach { file ->
             if (!file.isFile) return@forEach  // skip directories
             val isStale = file.name.endsWith(".tmp") ||
-                (file.name !in knownFileNames && file.name != CHECKSUMS_FILE)
+                (file.name !in knownFileNames && file.name != CHECKSUMS_FILE && file.name != VERIFIED_FILE)
             if (isStale && file.delete()) {
                 deleted++
                 Log.i(TAG, "Cleaned up stale file: ${file.name}")
@@ -467,6 +483,8 @@ class ModelAssetManager(
         persistedChecksums[modelId] = sha256
         info.expectedSha256 = sha256
         writePersistedChecksums()
+        verifiedStamps[modelId] = stampOf(file, sha256)
+        writeVerifiedStamps()
         Log.i(TAG, "Persisted checksum for '$modelId': $sha256")
         return sha256
     }
@@ -524,6 +542,20 @@ class ModelAssetManager(
     /** 每个模型的摘要来源快照，便于整体上报。 */
     fun checksumProvenanceSnapshot(): Map<String, String> =
         registry.keys.associateWith { checksumProvenance(it).name }
+
+    private fun stampOf(file: File, sha256: String) = "${file.length()}:${file.lastModified()}:${sha256.lowercase()}"
+
+    private fun loadVerifiedStamps() {
+        runCatching {
+            Gson().fromJson(File(modelsDir, VERIFIED_FILE).takeIf { it.isFile }?.readText() ?: return, JsonObject::class.java)
+                .entrySet().forEach { (id, v) -> verifiedStamps[id] = v.asString }
+        }.onFailure { Log.w(TAG, "$VERIFIED_FILE unreadable, files will be hashed again: ${it.message}") }
+    }
+
+    private fun writeVerifiedStamps() {
+        runCatching { File(modelsDir, VERIFIED_FILE).writeText(Gson().toJson(verifiedStamps.toMap())) }
+            .onFailure { Log.w(TAG, "cannot write $VERIFIED_FILE: ${it.message}") }
+    }
 
     // ── Persisted checksum store ───────────────────────────────────────────────
 

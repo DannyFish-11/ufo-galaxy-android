@@ -1,6 +1,8 @@
 package com.ufo.galaxy.bridge
 
 import android.util.Log
+import com.ufo.galaxy.dialogue.PhoneDialogue
+import com.ufo.galaxy.dialogue.spoken
 import com.ufo.galaxy.history.SessionHistorySummary
 import com.ufo.galaxy.local.LocalLoopExecutor
 import com.ufo.galaxy.local.LocalLoopOptions
@@ -23,7 +25,8 @@ import kotlinx.serialization.json.put
  * 应用层的桥接 Agent:把 [BridgeAgentRuntime] 接到连接、本地循环、历史与界面上。
  *
  * - 收:WebSocket 上的 `a2a` 帧交给运行时;每次重新登记后补发还没确认的。
- * - 交接:最近对话(界面登记的 [dialogProvider])、正在跑的本地循环进度、最近几次本地执行。屏幕不传
+ * - 上下文:手机手里那一份在 [PhoneDialogue]。交接时给中心它还没听过的几句(外加正在跑的本地循环进度、
+ *   最近几次本地执行);中心交还时补回主线上的几句,手机自己的模型接着说。屏幕不传
  *   (所有者定的:截图只在中心要动手机时才传)。
  * - 委派:中心交来的整段目标用本地循环做([LocalLoopExecutor]),步数变化作为进度报回去。
  * - 回答与交还:交给界面登记的监听者([addListener])。
@@ -32,7 +35,6 @@ import kotlinx.serialization.json.put
  */
 object BridgeAgent {
     private const val TAG = "BridgeAgent"
-    private const val MAX_DIALOG = 20
     private const val MAX_TRAJECTORY = 5
 
     /** 界面上的事:回答到了、中心说了一句进度、上下文交还了。 */
@@ -48,9 +50,8 @@ object BridgeAgent {
 
     private val listeners = CopyOnWriteArrayList<Listener>()
 
-    /** 界面登记:最近的对话,`role` 为 `user` / `assistant`。 */
     @Volatile
-    var dialogProvider: (() -> List<Pair<String, String>>)? = null
+    private var dialogue: PhoneDialogue? = null
 
     fun addListener(l: Listener) { listeners.addIfAbsent(l) }
 
@@ -60,7 +61,11 @@ object BridgeAgent {
     val installed: Boolean get() = runtime?.installed == true
 
     /** 人说的话交给中心智能体;没装上返回 false。 */
-    fun say(text: String): Boolean = runtime?.say(text) == true
+    fun say(text: String): Boolean {
+        if (runtime?.say(text) != true) return false
+        dialogue?.add(PhoneDialogue.ROLE_USER, text, shared = true)
+        return true
+    }
 
     @Volatile
     private var returned = CompletableDeferred<Unit>()
@@ -83,12 +88,22 @@ object BridgeAgent {
         loopExecutor: () -> LocalLoopExecutor?,
         loopStatus: () -> StateFlow<LoopStatus>?,
         history: () -> List<SessionHistorySummary>,
+        dialogue: PhoneDialogue,
     ) {
+        this.dialogue = dialogue
         val host = object : BridgeAgentRuntime.Host {
-            override fun handoffContext(): JsonObject = buildJsonObject {
-                val dialog = runCatching { dialogProvider?.invoke() }.getOrNull().orEmpty().takeLast(MAX_DIALOG)
+            override fun handoffContext(resumed: Boolean): JsonObject? {
+                val fresh = dialogue.unshared()
+                if (resumed && fresh.isEmpty()) return null
+                fresh.lastOrNull()?.let { dialogue.markShared(it.ts) }
+                return context(fresh, withTrajectory = !resumed)
+            }
+
+            private fun context(fresh: List<PhoneDialogue.Turn>, withTrajectory: Boolean): JsonObject = buildJsonObject {
                 put("dialog", buildJsonArray {
-                    dialog.forEach { (role, text) -> add(buildJsonObject { put("role", role); put("text", text) }) }
+                    fresh.forEach { t ->
+                        add(buildJsonObject { put("role", t.role); put("text", t.text); put("ts", t.ts) })
+                    }
                 })
                 val running = loopStatus()?.value as? LoopStatus.Running
                 if (running != null) {
@@ -98,7 +113,7 @@ object BridgeAgent {
                         put("action", running.currentAction)
                     })
                 }
-                put("trajectory", buildJsonArray {
+                if (withTrajectory) put("trajectory", buildJsonArray {
                     runCatching { history() }.getOrNull().orEmpty().take(MAX_TRAJECTORY).forEach { h ->
                         add(buildJsonObject {
                             put("action", h.originalGoal)
@@ -110,6 +125,7 @@ object BridgeAgent {
             }
 
             override fun onReply(text: String, success: Boolean) {
+                dialogue.add(PhoneDialogue.ROLE_ASSISTANT, text, shared = true)
                 if (listeners.isEmpty()) Log.i(TAG, "reply arrived with no screen listening: ${text.take(60)}")
                 listeners.forEach { it.onReply(text, success) }
             }
@@ -130,7 +146,6 @@ object BridgeAgent {
                     done(buildJsonObject { put("success", false); put("error", "local loop not ready") })
                     return
                 }
-                val instruction = if (constraints.isEmpty()) goal else "$goal(要求:${constraints.joinToString(";")})"
                 scope.launch(Dispatchers.IO) {
                     val watch = launch {
                         var lastStep = -1
@@ -146,12 +161,17 @@ object BridgeAgent {
                         }
                     }
                     val result = try {
-                        val r = executor.execute(LocalLoopOptions(instruction = instruction, sourceRuntimePosture = SourceRuntimePosture.JOIN_RUNTIME))
+                        val r = executor.execute(
+                            LocalLoopOptions(goal, sourceRuntimePosture = SourceRuntimePosture.JOIN_RUNTIME, constraints = constraints)
+                        )
                         buildJsonObject {
                             put("success", r.isSuccess)
                             put("status", r.status)
                             put("steps", r.stepCount)
-                            put("summary", r.stopReason ?: r.status)
+                            put("summary", r.spoken())
+                            // 模型看着屏幕说办完了才算核对过;步骤走完了没人看过结果的,中心别当成一定做成了
+                            put("confirmed", r.isConfirmed)
+                            r.stopReason?.let { put("stop_reason", it) }
                             r.error?.let { put("error", it) }
                         }
                     } catch (e: Exception) {
@@ -164,7 +184,8 @@ object BridgeAgent {
                 }
             }
 
-            override fun onReturned(summary: String, openItems: List<String>) {
+            override fun onReturned(summary: String, openItems: List<String>, turns: List<Pair<String, String>>) {
+                dialogue.takeBack(turns, openItems.size)
                 Log.i(TAG, "context returned by the center (${openItems.size} open item(s))")
                 listeners.forEach { it.onReturned(summary, openItems) }
                 returned.complete(Unit)

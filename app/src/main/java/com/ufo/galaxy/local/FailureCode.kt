@@ -79,6 +79,11 @@ enum class FailureCode(
         "loop_step_retries_exhausted",
         "A step failed and all per-step retry attempts were consumed"
     ),
+    /** 模型看过屏幕后如实说这件事在这台手机上做不了(原因在 error 里)。 */
+    LOOP_GAVE_UP(
+        "loop_gave_up",
+        "The model looked at the screen and reported that the goal cannot be done"
+    ),
     LOOP_STAGNATION_REPEATED_ACTION(
         "loop_stagnation_repeated_action",
         "The same action was attempted too many times with no progress"

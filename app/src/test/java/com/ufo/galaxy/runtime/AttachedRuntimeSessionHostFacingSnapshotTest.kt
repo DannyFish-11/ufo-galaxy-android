@@ -400,8 +400,6 @@ class AttachedRuntimeSessionHostFacingSnapshotTest {
                 override fun screenWidth() = 1080
                 override fun screenHeight() = 2340
             },
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir)
         )
     }
 

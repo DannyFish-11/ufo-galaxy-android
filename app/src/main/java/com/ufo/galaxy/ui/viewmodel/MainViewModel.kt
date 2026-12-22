@@ -244,8 +244,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      *    [onLocalResult] updates the chat and clears isLoading.
      *  - crossDeviceEnabled=true + WS connected → AIP v3 task_submit uplink; isLoading cleared
      *    later by [handleServerMessage] / [wsListener].
-     *  - crossDeviceEnabled=true + WS NOT connected → [onError] surfaces the reason; isLoading
-     *    is cleared immediately.
+     *  - crossDeviceEnabled=true + WS NOT connected → 手机自己来([LocalLoopExecutor]),先说一声([showNotice])。
      */
     private val inputRouter: InputRouter by lazy {
         InputRouter(
@@ -287,8 +286,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 pushError(reason)
                 _uiState.update { it.copy(error = reason, isLoading = false) }
             },
-            conversationBridge = { text -> com.ufo.galaxy.bridge.BridgeAgent.say(text) }
+            conversationBridge = { text -> com.ufo.galaxy.bridge.BridgeAgent.say(text) },
+            onNotice = ::showNotice
         )
+    }
+
+    /** 不是回答、但人该看见的一句(进度、换成手机自己来):一条状态,不收加载、不朗读。 */
+    private fun showNotice(text: String) {
+        val note = ChatMessage(UUID.randomUUID().toString(), MessageRole.SYSTEM, text, System.currentTimeMillis())
+        _uiState.update { it.copy(messages = it.messages + note) }
     }
 
     /**
@@ -315,29 +321,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         /** 中心说的一句进度:作为一条状态放进对话,还在处理(不收加载、不朗读)。 */
-        override fun onProgress(text: String) {
-            val note = ChatMessage(
-                id = UUID.randomUUID().toString(),
-                role = MessageRole.SYSTEM,
-                content = text,
-                timestamp = System.currentTimeMillis()
-            )
-            _uiState.update { it.copy(messages = it.messages + note) }
-        }
+        override fun onProgress(text: String) = showNotice(text)
 
         override fun onReturned(summary: String, openItems: List<String>) {
             if (summary.isBlank() && openItems.isEmpty()) return
-            val note = ChatMessage(
-                id = UUID.randomUUID().toString(),
-                role = MessageRole.SYSTEM,
-                content = buildString {
-                    append("中心交还了上下文")
-                    if (summary.isNotBlank()) append(":").append(summary)
-                    if (openItems.isNotEmpty()) append("(还有 ${openItems.size} 件没做完)")
-                },
-                timestamp = System.currentTimeMillis()
-            )
-            _uiState.update { it.copy(messages = it.messages + note) }
+            showNotice(buildString {
+                append("中心交还了上下文")
+                if (summary.isNotBlank()) append(":").append(summary)
+                if (openItems.isNotEmpty()) append("(还有 ${openItems.size} 件没做完)")
+            })
         }
     }
     
@@ -569,11 +561,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun setupWebSocketListener() {
         webSocketClient.addListener(wsListener)
         com.ufo.galaxy.bridge.BridgeAgent.addListener(bridgeListener)
-        com.ufo.galaxy.bridge.BridgeAgent.dialogProvider = {
-            _uiState.value.messages
-                .filter { it.role != MessageRole.SYSTEM }
-                .map { (if (it.role == MessageRole.USER) "user" else "assistant") to it.content }
-        }
     }
     
     /**
@@ -721,47 +708,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /**
-     * Executes [goal] via the canonical [LocalLoopExecutor] (local-only path).
-     *
-     * Retained for edge cases where direct local execution is needed outside of
-     * [inputRouter]. Normal code paths use [inputRouter.route] which launches
-     * [LocalLoopExecutor.execute] internally and delivers the result via [onLocalResult].
-     *
-     * PR-26: Uses [UnifiedResultPresentation.fromLocalResult] for consistent formatting.
-     * PR-29: Sets [MainUiState.lastExecutionRoute] to [ExecutionRouteTag.LOCAL].
-     * PR-30: Emits [GalaxyLogger.TAG_EXEC_ROUTE] and increments [MainUiState.executionRouteCounts].
-     */
-    private suspend fun executeLocally(goal: String) {
-        val result = UFOGalaxyApplication.localLoopExecutor.execute(LocalLoopOptions(instruction = goal))
-        val presentation = UnifiedResultPresentation.fromLocalResult(result)
-
-        // Record the outcome for the diagnostics panel.
-        pushTaskId(result.sessionId, presentation.outcome)
-
-        // PR-30: Structured execution-route log for operator diagnostics.
-        GalaxyLogger.log(
-            GalaxyLogger.TAG_EXEC_ROUTE,
-            mapOf("route" to ExecutionRouteTag.LOCAL.wireValue, "task_id" to result.sessionId)
-        )
-
-        val assistantMessage = ChatMessage(
-            id = UUID.randomUUID().toString(),
-            role = MessageRole.ASSISTANT,
-            content = presentation.summary,
-            timestamp = System.currentTimeMillis()
-        )
-        _uiState.update { state ->
-            state.copy(
-                messages = state.messages + assistantMessage,
-                isLoading = false,
-                // PR-29: record which execution path produced this result.
-                lastExecutionRoute = ExecutionRouteTag.LOCAL,
-                // PR-30: increment per-route counter for operator diagnostics.
-                executionRouteCounts = incrementRouteCount(state.executionRouteCounts, ExecutionRouteTag.LOCAL)
-            )
-        }
-    }
     
     /**
      * 开始语音输入
@@ -1220,7 +1166,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         Log.d(TAG, "MainViewModel 销毁")
         webSocketClient.removeListener(wsListener)
         com.ufo.galaxy.bridge.BridgeAgent.removeListener(bridgeListener)
-        com.ufo.galaxy.bridge.BridgeAgent.dialogProvider = null
         speechManager.release()
         speechOutputManager.release()
     }

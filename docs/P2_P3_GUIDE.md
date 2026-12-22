@@ -22,7 +22,7 @@ Observability, Floating Task Summary, Keep-alive & Boot Recovery, V2 Integration
 
 | Component | Change |
 |-----------|--------|
-| `network/MessageRouter` | Strict routing: `crossDeviceEnabled=true` + WS unavailable → explicit error, **no silent local fallback**. `crossDeviceEnabled=false` → local only, task_submit uplink forbidden. All routes emit `route_mode`, `task_id`, `device_id` structured logs. |
+| `network/MessageRouter` | Strict routing: `crossDeviceEnabled=true` + WS unavailable → 手机自己接着来,并经 `onNotice` 说一声(不悄悄换)。 `crossDeviceEnabled=false` → local only, task_submit uplink forbidden. All routes emit `route_mode`, `task_id`, `device_id` structured logs. |
 | `ui/viewmodel/MainViewModel` | Instantiates `MessageRouter` with an `onError` callback that surfaces the error in the UI via `pushError()` and updates `_uiState.error`. |
 | `service/EnhancedFloatingService` | Uses `MessageRouter`; the `onError` callback sets `taskStatus = STATUS_ERROR` and updates the status label. Voice button now shows an explicit Toast redirecting users to the main activity. |
 
@@ -36,7 +36,7 @@ crossDeviceEnabled = true  AND  WS connected
   → RouteMode.CROSS_DEVICE  (TaskSubmitPayload sent uplink)
 
 crossDeviceEnabled = true  AND  WS NOT connected
-  → RouteMode.ERROR  (onError invoked, no silent local fallback)
+  → RouteMode.LOCAL  (手机自己接着来,经 onNotice 告诉人;不再报错了事)
 ```
 
 ### Log format
@@ -242,7 +242,7 @@ thread or IO coroutine.
 ### P2 Routing
 
 - [ ] Start app with `crossDeviceEnabled=false`; submit a task → routes locally, no WS message sent.
-- [ ] Enable `crossDeviceEnabled` while WS is disconnected; submit a task → error Toast appears, no silent fallback.
+- [ ] Enable `crossDeviceEnabled` while WS is disconnected; submit a task → 手机自己做,对话里有一句「没连上电脑,这句先由手机自己来」。
 - [ ] Enable `crossDeviceEnabled` and confirm WS connects; submit a task → `[ROUTE] route_mode=cross_device` visible in logcat.
 - [ ] Long-press the floating island → opens `MainActivity` (voice redirect).
 - [ ] Floating island collapsed label shows `<mode> | <task_id> | <status>` after a task is dispatched.

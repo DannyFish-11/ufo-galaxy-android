@@ -20,8 +20,16 @@ object PhoneSelfDescription {
      * @param deviceName 人叫这台手机的名字(没有就空串,中心用设备 id)
      * @param model      机型(Build.MODEL),只写进形态描述
      * @param hostsAgent 能装中心派来的桥接 Agent 的版本号;不装是空串
+     * @param whyNoGoals 整段目标现在做不了的原因(见 [com.ufo.galaxy.local.LocalLoopReadiness.whyNotWholeGoals]);
+     *                   做得了是 null。桥接 Agent 照样装 —— 它还管对话和上下文
      */
-    fun build(available: (PhoneActionCatalog.Need) -> Boolean, deviceName: String, model: String, hostsAgent: String): JsonObject {
+    fun build(
+        available: (PhoneActionCatalog.Need) -> Boolean,
+        deviceName: String,
+        model: String,
+        hostsAgent: String,
+        whyNoGoals: String? = null,
+    ): JsonObject {
         val ok = PhoneActionCatalog.reportable(available).toSet()
         return DeviceSelfDescription(
             name = deviceName,
@@ -32,7 +40,7 @@ object PhoneSelfDescription {
             },
             unavailable = PhoneActionCatalog.unavailable(available).map { (name, reason) ->
                 DeviceSelfDescription.Unavailable(name, reason)
-            },
+            } + listOfNotNull(whyNoGoals?.let { DeviceSelfDescription.Unavailable(WHOLE_GOALS, it) }),
             declares = Declares(
                 // 提问弹成通知(PhoneDecisions):通知打得开才能回答,打不开就不声明 —— 免得中心白等
                 answersDecisions = available(PhoneActionCatalog.Need.NOTIFICATIONS),
@@ -46,6 +54,9 @@ object PhoneSelfDescription {
     }
 
     const val KIND = "android_phone"
+
+    /** 「把整件事交给手机自己的 Agent」这一项在 `unavailable` 里的名字。 */
+    const val WHOLE_GOALS = "devices__delegate"
 
     fun about(model: String): String {
         val which = model.trim().takeIf { it.isNotEmpty() }?.let { "($it)" }.orEmpty()

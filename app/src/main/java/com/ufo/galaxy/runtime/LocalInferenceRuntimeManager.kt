@@ -1,6 +1,7 @@
 package com.ufo.galaxy.runtime
 
 import android.util.Log
+import com.ufo.galaxy.inference.LlamaServerController
 import com.ufo.galaxy.inference.LocalGroundingService
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.inference.WarmupResult
@@ -52,7 +53,7 @@ class LocalInferenceRuntimeManager(
      * (NotProvisioned)不视为启动失败 —— 服务可能由外部方式(Termux 等)提供,
      * 交由随后的 warmup HEALTH_CHECK 阶段实测裁决。null(默认)= 行为与旧版一致。
      */
-    private val llamaServerController: com.ufo.galaxy.inference.LlamaServerController? = null
+    private val llamaServerController: LlamaServerController? = null
 ) {
 
     // ── Observable state ─────────────────────────────────────────────────────
@@ -219,7 +220,9 @@ class LocalInferenceRuntimeManager(
         // Step 1b: 闭环自启动 —— 模型文件就绪后拉起本地 llama-server(若已供给)。
         // NotProvisioned/Failed 都不在此处判死:服务可能已由外部起好,由 Step 2 的
         // warmup HEALTH_CHECK 实测说话;这里只做尽力拉起 + 结构化留痕。
-        llamaServerController?.ensureRunning()
+        llamaServerController?.let {
+            if (it.ensureRunning() is LlamaServerController.StartOutcome.Running) it.awaitReady()
+        }
 
         // Step 2a: warm up the planner runtime first
         val plannerResult = startPlanner()

@@ -93,8 +93,6 @@ class RunsWithoutScreenshotTest {
                 uiSnapshotProvider = snapshotProvider,
             ),
             screenshotProvider = screenshots,
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir),
             uiSnapshotProvider = snapshotProvider,
         )
         return runBlocking { controller.execute("打开设置") }

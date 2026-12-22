@@ -50,7 +50,7 @@ jobs:
   build:
     name: "Build [gate 1/5]"
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -73,8 +73,29 @@ jobs:
       - name: Compile sources
         run: ./gradlew :app:compileDebugKotlin
 
+      # 手机本地推理进程(app/llama-server.gradle):从钉死的源码编两份,头一次十来分钟,之后用缓存。
+      # ubuntu-latest 自带 NDK(ANDROID_NDK_HOME)、CMake;Ninja 没有时装一个。
+      - name: Cache llama-server build
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/build/llama
+            app/build/generated/llama
+          key: llama-server-${{ runner.os }}-${{ hashFiles('app/llama-server.gradle') }}
+
+      - name: Build llama-server
+        run: |
+          command -v ninja >/dev/null || sudo apt-get install -y ninja-build
+          ./gradlew :app:buildLlamaServer
+
       - name: Build debug APK
         run: ./gradlew assembleDebug
+
+      - name: APK 里真的带着本地推理进程
+        run: |
+          for so in libllama-server.so libllama-server-i8mm.so; do
+            unzip -l app/build/outputs/apk/debug/*.apk | grep -q "lib/arm64-v8a/$so" || { echo "::error::APK 里没有 $so"; exit 1; }
+          done
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4

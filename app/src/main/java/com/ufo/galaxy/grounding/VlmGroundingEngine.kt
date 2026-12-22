@@ -1,15 +1,9 @@
 package com.ufo.galaxy.grounding
 
-import com.google.gson.Gson
-import com.google.gson.JsonArray
-import com.google.gson.JsonObject
-import com.google.gson.JsonSyntaxException
 import com.ufo.galaxy.inference.LocalGroundingService
+import com.ufo.galaxy.inference.LocalModelClient
 import com.ufo.galaxy.inference.WarmupResult
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.nio.charset.StandardCharsets
 
 /**
  * GUI grounding engine backed by the unified MAI-UI-2B model —— Qwen3-VL-2B 底座(统一 VLM 的
@@ -43,7 +37,7 @@ class VlmGroundingEngine(
     private val timeoutMs: Int = 15_000
 ) : LocalGroundingService {
 
-    private val gson = Gson()
+    private val client = LocalModelClient(endpointUrl, timeoutMs)
 
     // 真 bug 修复(可见性竞态):warmup 在后台线程写 modelLoaded,GroundingFallbackLadder /
     // EdgeExecutor 在其它线程读 isModelLoaded() —— 无 @Volatile 时读线程可能长期看到
@@ -59,10 +53,6 @@ class VlmGroundingEngine(
         private set
 
     private companion object {
-        private const val COMPLETIONS_PATH = "/v1/chat/completions"
-        private const val HEALTH_PATH = "/health"
-        private const val MODEL_NAME = "mai-ui-2b"
-
         /** 定位调用生成的 token 很少(单个 JSON 对象),小预算即可,降低尾延迟。 */
         private const val MAX_TOKENS = 96
 
@@ -97,6 +87,17 @@ class VlmGroundingEngine(
          * 不然一条本来可靠的答案会被门限当噪声丢掉。
          */
         private const val INDEX_MATCH_CONFIDENCE = 0.9f
+
+        /** 要么给编号、要么给像素;采样时就约束住,省掉围栏、闲话和解析不了的回答。 */
+        private val REPLY_SCHEMA = LocalModelClient.schema(
+            """{"anyOf":[
+              {"type":"object","properties":{"index":{"type":"integer","minimum":0},"confidence":{"type":"number"},
+                "element":{"type":"string","maxLength":80}},
+                "required":["index","confidence","element"],"additionalProperties":false},
+              {"type":"object","properties":{"x":{"type":"integer","minimum":0},"y":{"type":"integer","minimum":0},
+                "confidence":{"type":"number"},"element":{"type":"string","maxLength":80}},
+                "required":["x","y","confidence","element"],"additionalProperties":false}]}"""
+        )
 
         // Minimal 1×1 white JPEG for dry-run grounding validation(继承自旧引擎)。
         private const val DRY_RUN_SCREENSHOT_B64 =
@@ -133,7 +134,7 @@ class VlmGroundingEngine(
      */
     override fun warmupWithResult(): WarmupResult {
         // Stage 1: health check
-        if (!pingEndpoint()) {
+        if (!client.healthy()) {
             val result = WarmupResult.failure(
                 WarmupResult.WarmupStage.HEALTH_CHECK,
                 "VLM grounding endpoint not reachable at $endpointUrl"
@@ -144,8 +145,8 @@ class VlmGroundingEngine(
         }
 
         // Stage 2: dry-run grounding with a minimal synthetic screenshot
-        val responseText = try {
-            httpPost(buildRequestJson("dry-run", DRY_RUN_SCREENSHOT_B64, 1, 1))
+        val reply = try {
+            ask("dry-run", DRY_RUN_SCREENSHOT_B64, 1, 1)
         } catch (e: Exception) {
             val result = WarmupResult.failure(
                 WarmupResult.WarmupStage.DRY_RUN_INFERENCE,
@@ -157,7 +158,7 @@ class VlmGroundingEngine(
         }
 
         // Stage 3: response shape validation — coordinates must be parsable
-        val parsed = parseResponse(responseText, width = 1, height = 1)
+        val parsed = parseReply(reply, width = 1, height = 1)
         if (parsed.error != null) {
             val result = WarmupResult.failure(
                 WarmupResult.WarmupStage.RESPONSE_VALIDATION,
@@ -193,9 +194,7 @@ class VlmGroundingEngine(
         structuredContext: String?
     ): LocalGroundingService.GroundingResult {
         return try {
-            val responseText =
-                httpPost(buildRequestJson(intent, screenshotBase64, width, height, structuredContext))
-            parseResponse(responseText, width, height)
+            parseReply(ask(intent, screenshotBase64, width, height, structuredContext), width, height)
         } catch (e: IOException) {
             LocalGroundingService.GroundingResult(
                 x = 0,
@@ -215,26 +214,14 @@ class VlmGroundingEngine(
         }
     }
 
-    /**
-     * Builds an OpenAI-compatible chat request: system prompt + user turn carrying the
-     * intent text (with真实屏幕尺寸,供模型换算绝对坐标) and the screenshot as an
-     * `image_url` data URI —— 与 [com.ufo.galaxy.planner.VlmPlanner] 完全同构的请求形状,
-     * 因此复用同一个 llama.cpp 服务与其 mmproj 视觉链路。
-     */
-    private fun buildRequestJson(
+    /** 问一次:系统提示 + 意图、截图尺寸、同帧元素清单 + 截图。 */
+    private fun ask(
         intent: String,
         screenshotBase64: String,
         width: Int,
         height: Int,
         structuredContext: String? = null
     ): String {
-        val messages = JsonArray()
-
-        messages.add(JsonObject().apply {
-            addProperty("role", "system")
-            addProperty("content", SYSTEM_PROMPT)
-        })
-
         // 结构化通道:无障碍树元素清单与截图同帧注入,模型综合两路证据出坐标。
         val structuredBlock = structuredContext
             ?.takeIf { it.isNotBlank() }
@@ -244,103 +231,33 @@ class VlmGroundingEngine(
                     "answer with its number as \"index\":\n$it"
             }
             ?: ""
-
-        val userContent = JsonArray().apply {
-            add(JsonObject().apply {
-                addProperty("type", "text")
-                addProperty(
-                    "text",
-                    "Screenshot size: ${width}x${height} px. Target: $intent$structuredBlock"
+        return client.complete(
+            listOf(
+                LocalModelClient.Message("system", SYSTEM_PROMPT),
+                LocalModelClient.Message(
+                    "user",
+                    "Screenshot size: ${width}x${height} px. Target: $intent$structuredBlock",
+                    screenshotBase64
                 )
-            })
-            add(JsonObject().apply {
-                addProperty("type", "image_url")
-                add("image_url", JsonObject().apply {
-                    addProperty("url", "data:image/jpeg;base64,$screenshotBase64")
-                })
-            })
-        }
-        messages.add(JsonObject().apply {
-            addProperty("role", "user")
-            add("content", userContent)
-        })
-
-        val request = JsonObject().apply {
-            addProperty("model", MODEL_NAME)
-            add("messages", messages)
-            addProperty("max_tokens", MAX_TOKENS)
-            addProperty("temperature", 0.0)
-        }
-        return gson.toJson(request)
-    }
-
-    private fun httpPost(requestJson: String): String {
-        val url = URL("$endpointUrl$COMPLETIONS_PATH")
-        val conn = (url.openConnection() as? HttpURLConnection)
-            ?: throw IllegalArgumentException("Only HTTP/HTTPS URLs are supported")
-        try {
-            conn.requestMethod = "POST"
-            conn.setRequestProperty("Content-Type", "application/json")
-            conn.connectTimeout = timeoutMs
-            conn.readTimeout = timeoutMs
-            conn.doOutput = true
-            conn.outputStream.use { it.write(requestJson.toByteArray(StandardCharsets.UTF_8)) }
-            val code = conn.responseCode
-            if (code != 200) {
-                throw IOException("HTTP $code from VLM endpoint")
-            }
-            return conn.inputStream.use { it.readBytes().toString(StandardCharsets.UTF_8) }
-        } finally {
-            conn.disconnect()
-        }
+            ),
+            maxTokens = MAX_TOKENS, temperature = 0.0, schema = REPLY_SCHEMA
+        )
     }
 
     /**
-     * Parses the chat completion into a [LocalGroundingService.GroundingResult].
+     * 模型的回答 → [LocalGroundingService.GroundingResult]。
      *
-     * 解析链:choices[0].message.content → 剥离可能的 ```json 围栏 → JSON 对象 →
-     * **先看 `index`**,有就带着编号返回(坐标由梯子按快照解析);没有再取 x/y,
-     * 取整并钳位到 [0, width/height)。任何一步失败都返回带 error 的零坐标结果,
-     * 交由上层 GroundingFallbackLadder 处理 —— 与旧引擎的失败语义保持一致。
+     * **先看 `index`**,有就带着编号返回(坐标由梯子按快照解析);没有再取 x/y,取整并钳位到
+     * [0, width/height)。任何一步失败都返回带 error 的零坐标结果,交由上层 GroundingFallbackLadder 处理。
      */
-    private fun parseResponse(
-        responseText: String,
-        width: Int,
-        height: Int
-    ): LocalGroundingService.GroundingResult {
-        val content = try {
-            gson.fromJson(responseText, JsonObject::class.java)
-                ?.getAsJsonArray("choices")
-                ?.get(0)?.asJsonObject
-                ?.getAsJsonObject("message")
-                ?.get("content")?.asString
-        } catch (e: Exception) {
-            null
-        } ?: return LocalGroundingService.GroundingResult(
+    private fun parseReply(content: String, width: Int, height: Int): LocalGroundingService.GroundingResult {
+        val root = LocalModelClient.jsonObjectIn(content) ?: return LocalGroundingService.GroundingResult(
             x = 0, y = 0, confidence = 0f,
             element_description = "",
-            error = "VLM: missing choices[0].message.content in response"
+            error = "VLM: no JSON object in grounding reply"
         )
 
-        // 剥离 ```json ... ``` / ``` ... ``` 围栏与首尾空白;再截取首个 {...} 对象,
-        // 容忍模型偶发在 JSON 前后加语句的情况。
-        val stripped = content
-            .replace("```json", "")
-            .replace("```", "")
-            .trim()
-        val start = stripped.indexOf('{')
-        val end = stripped.lastIndexOf('}')
-        if (start < 0 || end <= start) {
-            return LocalGroundingService.GroundingResult(
-                x = 0, y = 0, confidence = 0f,
-                element_description = "",
-                error = "VLM: no JSON object in grounding reply"
-            )
-        }
-
         return try {
-            val root = gson.fromJson(stripped.substring(start, end + 1), JsonObject::class.java)
-
             // 编号优先:命中时直接把编号带上去,坐标留给梯子按当帧快照的精确 bounds 解析。
             // 这里刻意**不**顺手用清单里那个 (cx,cy) —— 那是渲染进 prompt 的缩放图坐标,
             // 再换算一次就又回到了像素路径上的那些误差。
@@ -372,30 +289,12 @@ class VlmGroundingEngine(
                 confidence = root.get("confidence")?.asFloat ?: 0f,
                 element_description = root.get("element")?.asString ?: ""
             )
-        } catch (e: JsonSyntaxException) {
+        } catch (e: RuntimeException) {
             LocalGroundingService.GroundingResult(
                 x = 0, y = 0, confidence = 0f,
                 element_description = "",
                 error = "VLM: failed to parse grounding JSON: ${e.message}"
             )
-        }
-    }
-
-    private fun pingEndpoint(): Boolean {
-        return try {
-            val url = URL("$endpointUrl$HEALTH_PATH")
-            val conn = (url.openConnection() as? HttpURLConnection)
-                ?: return false
-            try {
-                conn.requestMethod = "GET"
-                conn.connectTimeout = 3_000
-                conn.readTimeout = 3_000
-                conn.responseCode in 200..299
-            } finally {
-                conn.disconnect()
-            }
-        } catch (e: Exception) {
-            false
         }
     }
 }

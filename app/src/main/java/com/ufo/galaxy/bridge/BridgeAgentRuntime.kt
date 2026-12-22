@@ -36,8 +36,14 @@ class BridgeAgentRuntime(
 ) {
     /** 应用层要提供的四件事。都要快速返回;久的事(跑目标)自己起协程,完成时调回调。 */
     interface Host {
-        /** 交给中心的本地上下文:`dialog`(最近对话)、`goal`、`loop_progress`、`trajectory`;屏幕默认不带。 */
-        fun handoffContext(): JsonObject
+        /**
+         * 交给中心的本地上下文:`dialog`(中心还没听过的那几句)、`loop_progress`、`trajectory`;屏幕默认不带。
+         *
+         * 交出去的就算中心知道了,下次不再给。
+         *
+         * @param resumed 桥接 Agent 一直装着、只是断线又连回来(或正要说下一句):没有新的就返回 null
+         */
+        fun handoffContext(resumed: Boolean): JsonObject?
 
         /** 中心智能体的回答到了,显示给人。 */
         fun onReply(text: String, success: Boolean)
@@ -51,8 +57,12 @@ class BridgeAgentRuntime(
         /** 中心交来一整段目标,用手机本地循环去做;[progress] 可多次调,[done] 调一次。 */
         fun runGoal(taskId: String, goal: String, constraints: List<String>, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit)
 
-        /** 中心交还了上下文(摘要 + 没做完的事),或收回了桥接 Agent;从此手机自己接着来。 */
-        fun onReturned(summary: String, openItems: List<String>)
+        /**
+         * 中心交还了上下文,或收回了桥接 Agent;从此手机自己接着来。
+         *
+         * @param turns 对话主线上最近的几句(`role` 到正文,旧的在前),手机的本地模型接着它们说
+         */
+        fun onReturned(summary: String, openItems: List<String>, turns: List<Pair<String, String>>)
     }
 
     @Volatile
@@ -86,6 +96,8 @@ class BridgeAgentRuntime(
     /** 人在手机上说了一句话:桥接 Agent 装上了就交给中心智能体,返回 true;没装上返回 false(调用方走原来的路)。 */
     fun say(text: String): Boolean {
         if (!installed || text.isBlank()) return false
+        // 断网那会儿手机自己说的几句先交过去,中心再听这一句 —— 不然它接不上「刚才那个」
+        host.handoffContext(resumed = true)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it) }
         emit(A2A.Kind.CONVERSATION, buildJsonObject { put("text", text.trim()); put("role", "user") })
         return true
     }
@@ -117,7 +129,7 @@ class BridgeAgentRuntime(
     private fun handle(env: A2AEnvelope) {
         when (env.kind) {
             A2A.Kind.AGENT_DISPATCH -> {
-                // 断线重连后中心会再派一次:已经装着(同一条链路)就只回一句「装着呢」,上下文不再交一遍
+                // 断线重连后中心会再派一次:已经装着(同一条链路)就回一句「装着呢」,只补交断开期间的新话
                 val resumed = installed
                 spec = env.body
                 installed = true
@@ -126,7 +138,7 @@ class BridgeAgentRuntime(
                     put("bridge_version", str(env.body, "bridge_version"))
                     put("resumed", resumed)
                 }, traceId = env.traceId)
-                if (!resumed) emit(A2A.Kind.CONTEXT_HANDOFF, host.handoffContext(), traceId = env.traceId)
+                host.handoffContext(resumed)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it, traceId = env.traceId) }
             }
             A2A.Kind.CONVERSATION -> {
                 val text = str(env.body, "text")
@@ -166,7 +178,10 @@ class BridgeAgentRuntime(
                 val items = (env.body["open_items"] as? JsonArray)?.mapNotNull {
                     ((it as? JsonObject)?.get("task_id") as? JsonPrimitive)?.contentOrNull
                 } ?: emptyList()
-                host.onReturned(str(env.body, "summary"), items)
+                val turns = (env.body["turns"] as? JsonArray)?.mapNotNull { it as? JsonObject }
+                    ?.map { str(it, "role") to str(it, "text") }
+                    ?.filter { (role, text) -> role.isNotEmpty() && text.isNotEmpty() } ?: emptyList()
+                host.onReturned(str(env.body, "summary"), items, turns)
             }
             else -> Unit // agent_installed / context_handoff / delegate_* 是手机发的,中心不会发回来
         }

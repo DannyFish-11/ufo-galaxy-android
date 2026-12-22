@@ -41,6 +41,27 @@ class ChecksumVerificationTest {
         modelsDir = tmpFolder.newFolder("models")
     }
 
+    // ── 0. 核对过的文件不重算 ─────────────────────────────────────────────────
+
+    @Test
+    fun `a verified file is not hashed again until it changes, also after a restart`() {
+        val file = File(modelsDir, ModelAssetManager.VLM_FILE).apply { writeBytes(ByteArray(64) { 1 }) }
+        val good = mapOf<String, String?>(ModelAssetManager.MODEL_ID_VLM to sha256Hex(file.readBytes()))
+        assertEquals(ModelAssetManager.ModelStatus.READY, ModelAssetManager(modelsDir, good).verifyModel(ModelAssetManager.MODEL_ID_VLM))
+
+        // 换掉内容但大小、时间都不动:认的是记录,说明没有重算(重启后也一样)
+        val stamp = file.lastModified()
+        file.writeBytes(ByteArray(64) { 2 }); file.setLastModified(stamp)
+        val restarted = ModelAssetManager(modelsDir, good)
+        assertEquals(ModelAssetManager.ModelStatus.READY, restarted.verifyModel(ModelAssetManager.MODEL_ID_VLM))
+
+        // 时间变了就重算,坏文件照样抓得到;期望摘要变了也重算
+        file.setLastModified(stamp + 60_000)
+        assertEquals(ModelAssetManager.ModelStatus.CORRUPTED, restarted.verifyModel(ModelAssetManager.MODEL_ID_VLM))
+        restarted.cleanupStaleFiles()
+        assertTrue(File(modelsDir, ModelAssetManager.VERIFIED_FILE).isFile)
+    }
+
     // ── 1. Static constants (trust-on-first-use) ─────────────────────────────
 
     @Test

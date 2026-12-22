@@ -40,7 +40,9 @@ data class ActionStep(
     val retries: Int = 0,
     val confidence: Float = 0f,
     val failureReason: String? = null,
-    val failureCode: FailureCode? = null
+    val failureCode: FailureCode? = null,
+    /** 已经知道要落在屏幕哪一点(全分辨率像素):决定这一步时就从元素清单里选定了,不再单独定位。 */
+    val target: Pair<Int, Int>? = null
 )
 
 /**
@@ -67,6 +69,7 @@ data class ActionSequence(
  * @param error       Human-readable error message when [status] is not "success".
  * @param failureCode Structured [FailureCode] when [status] is "failed"; null on success.
  * @param observations Post-action observations for each executed step; empty if not collected.
+ * @param answer      模型宣布完成时说的结果(「有 3 条未读」);没说就是 null。
  */
 data class LoopResult(
     val sessionId: String,
@@ -76,7 +79,8 @@ data class LoopResult(
     val stopReason: String? = null,
     val error: String? = null,
     val failureCode: FailureCode? = null,
-    val observations: List<com.ufo.galaxy.local.StepObservation> = emptyList()
+    val observations: List<com.ufo.galaxy.local.StepObservation> = emptyList(),
+    val answer: String? = null
 )
 
 /**

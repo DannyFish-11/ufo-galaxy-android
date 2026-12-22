@@ -195,6 +195,25 @@ interface LocalPlannerService {
         error: String,
         screenshotBase64: String? = null
     ): PlanResult
+
+    /**
+     * 看着**此刻**的屏幕决定下一个动作(闭环:看一眼、做一步、再看一眼)。
+     *
+     * 返回恰好一步;`finish` = 目标已达成(intent 是结果),`give_up` = 做不到(intent 是原因)。
+     * 出错时 [PlanResult.error] 非空。默认返回 null = 这个后端不会逐步决定,调用方退回 [plan] 一次排完。
+     *
+     * 要点的东西就在 [structuredContext] 的清单里时,`parameters["element"]` 带它的编号,
+     * 坐标直接取那个元素的边界,这一步就不必再问一次定位。
+     *
+     * @param history 已经做过的动作和各自的结果,一行一条,最近的在最后
+     */
+    fun nextStep(
+        goal: String,
+        constraints: List<String>,
+        history: List<String>,
+        screenshotBase64: String?,
+        structuredContext: String?
+    ): PlanResult? = null
 }
 
 /**

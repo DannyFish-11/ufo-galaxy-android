@@ -33,18 +33,27 @@ class BridgeAgentRuntimeTest {
     private var goalProgress: ((JsonObject) -> Unit)? = null
     private var goalDone: ((JsonObject) -> Unit)? = null
     private val returned = mutableListOf<Pair<String, List<String>>>()
+    private val returnedTurns = mutableListOf<Pair<String, String>>()
+    /** 断开期间手机自己说的、中心还没听过的几句。 */
+    private var offline: String? = null
 
     private val host = object : BridgeAgentRuntime.Host {
-        override fun handoffContext() = buildJsonObject {
-            put("dialog", buildJsonArray { add(buildJsonObject { put("role", "user"); put("text", "帮我订明早的车") }) })
-            put("goal", "订车")
+        override fun handoffContext(resumed: Boolean): JsonObject? {
+            val text = offline.also { offline = null } ?: if (resumed) return null else "帮我订明早的车"
+            return buildJsonObject {
+                put("dialog", buildJsonArray { add(buildJsonObject { put("role", "user"); put("text", text) }) })
+                put("goal", "订车")
+            }
         }
         override fun onReply(text: String, success: Boolean) { replies += text to success }
         override fun onProgress(text: String) { progressLines += text }
         override fun runGoal(taskId: String, goal: String, constraints: List<String>, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit) {
             goals += Triple(taskId, goal, constraints); goalProgress = progress; goalDone = done
         }
-        override fun onReturned(summary: String, openItems: List<String>) { returned += summary to openItems }
+        override fun onReturned(summary: String, openItems: List<String>, turns: List<Pair<String, String>>) {
+            returned += summary to openItems
+            returnedTurns += turns
+        }
     }
 
     private val bridge = BridgeAgentRuntime({ dev }, { s -> if (online) wire += Json.parseToJsonElement(s).jsonObject; online }, host)
@@ -101,6 +110,17 @@ class BridgeAgentRuntimeTest {
         val again = fromCenter(A2A.Kind.AGENT_DISPATCH)
         assertEquals(listOf(A2A.Kind.AGENT_INSTALLED), again.map { it.kind })
         assertEquals("true", str(again.single().body, "resumed"))
+    }
+
+    @Test
+    fun `what the phone said on its own while cut off reaches the center on reconnect or before the next sentence`() {
+        fromCenter(A2A.Kind.AGENT_DISPATCH)
+        offline = "断网时说的"
+        val again = fromCenter(A2A.Kind.AGENT_DISPATCH)
+        assertEquals(listOf(A2A.Kind.AGENT_INSTALLED, A2A.Kind.CONTEXT_HANDOFF), again.map { it.kind })
+        offline = "又断了一下"
+        assertTrue(bridge.say("接着刚才的"))
+        assertEquals("先补上下文,再说新的", listOf(A2A.Kind.CONTEXT_HANDOFF, A2A.Kind.CONVERSATION), drain().map { it.kind })
     }
 
     @Test
@@ -180,8 +200,14 @@ class BridgeAgentRuntimeTest {
         fromCenter(A2A.Kind.CONTEXT_RETURN, buildJsonObject {
             put("summary", "车订好了,明早七点")
             put("open_items", buildJsonArray { add(buildJsonObject { put("task_id", "dlg_9") }) })
+            put("turns", buildJsonArray {
+                add(buildJsonObject { put("role", "user"); put("text", "明早七点的车") })
+                add(buildJsonObject { put("role", "assistant"); put("text", "订好了") })
+                add(buildJsonObject { put("role", "assistant"); put("text", "") })
+            })
         })
         assertEquals(listOf("车订好了,明早七点" to listOf("dlg_9")), returned)
+        assertEquals("主线上最近的几句也回来了", listOf("user" to "明早七点的车", "assistant" to "订好了"), returnedTurns)
         assertFalse(bridge.installed)
         assertFalse("交还之后人说的话回到手机自己", bridge.say("再订一辆"))
     }

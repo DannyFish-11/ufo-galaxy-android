@@ -161,7 +161,8 @@ class EnhancedFloatingService : Service() {
                 updateStatusLabel()
                 loadingIndicator?.post { loadingIndicator?.visibility = android.view.View.GONE }
             },
-            conversationBridge = { text -> com.ufo.galaxy.bridge.BridgeAgent.say(text) }
+            conversationBridge = { text -> com.ufo.galaxy.bridge.BridgeAgent.say(text) },
+            onNotice = { notice -> Log.i(TAG, "[FLOAT] $notice") }
         )
     }
 

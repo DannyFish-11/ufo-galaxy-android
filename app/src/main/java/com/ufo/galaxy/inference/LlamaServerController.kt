@@ -5,6 +5,10 @@ import com.ufo.galaxy.BuildConfig
 import com.ufo.galaxy.observability.GalaxyLogger
 import java.io.File
 import java.security.MessageDigest
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * 本地 llama.cpp 推理服务进程的生命周期控制器 —— 补上"手机本地自己跑下来"的
@@ -25,11 +29,9 @@ import java.security.MessageDigest
  * targetSdk ≥ 29 的应用不允许对自己数据目录里的文件 execve,这是 SELinux 的强制访问
  * 控制,权限位改不动。该约束的完整说明见 [NativeExecutable]。
  *
- * 供给方式相应地从"每台设备 adb push 一次"变成"构建前把文件放进
- * `app/src/main/jniLibs/<abi>/libllama-server.so`",装机时随 APK 落地。本仓不含该
- * 二进制、也无法在 CI 里构建它,所以未供给依然是常态:此时 [ensureRunning] 返回
- * [StartOutcome.NotProvisioned],链路保持既有降级行为(DegradedService / 跨设备路径),
- * 不影响 App 其它功能。
+ * 二进制由 `app/llama-server.gradle` 在打 APK 时从钉死版本的 llama.cpp 源码编出来,装机时随 APK 落地。
+ * 编了两份,按这台机器的处理器挑([NativeExecutable.llamaServerFor])。处理器太老、不是 arm64,或构建时
+ * 显式跳过了它的,[ensureRunning] 返回 [StartOutcome.NotProvisioned]:本地推理关着,App 其它功能不受影响。
  *
  * ## 完整性校验
  * 二进制改由 APK 携带之后,**APK 的 v2/v3 签名已经覆盖了它**,且安装后所在目录只读 ——
@@ -47,7 +49,8 @@ import java.security.MessageDigest
  * 不真正拉起进程。
  */
 class LlamaServerController(
-    private val binaryPath: String,
+    /** null = 这台机器的处理器跑不了随 APK 发的那几份(原因见 [NativeExecutable.llamaServerFor])。 */
+    private val binaryPath: String?,
     private val modelPath: String,
     private val mmprojPath: String,
     private val port: Int = DEFAULT_PORT,
@@ -57,12 +60,14 @@ class LlamaServerController(
      * 期望的 `llama-server` SHA-256(64 位十六进制,大小写不敏感)。
      * null/空/格式非法 = 未钉死,启动前不校验(会在日志里明说)。
      */
-    private val expectedSha256: String? = PINNED_SHA256
+    private val expectedSha256: String? = PINNED_SHA256,
+    /** 服务此刻答不答得了话(`/health` 2xx)。 */
+    private val healthy: () -> Boolean = LocalModelClient("http://127.0.0.1:$port")::healthy
 ) {
 
     companion object {
         private const val TAG = "GALAXY:LLAMA:SERVER"
-        const val DEFAULT_PORT = 8080
+        const val DEFAULT_PORT = LocalModelClient.PORT
 
         /**
          * 上下文窗口:2B 模型 + 截图 prefill + 元素清单。
@@ -73,6 +78,16 @@ class LlamaServerController(
          * 必须是同一个常量,否则预算是对着一个想象中的窗口算的。
          */
         const val DEFAULT_CONTEXT_SIZE = 4096
+
+        /**
+         * 生成用的线程数。手机一般 1-2 个超大核加 2-4 个大核;线程多了会落到小核上,每一步都要等最慢的那个,
+         * 反而更慢。
+         */
+        const val THREADS = 4
+
+        /** 等模型装进内存的上限:一个多 GB 从闪存读上来,慢的机器要十几秒。 */
+        const val READY_TIMEOUT_MS = 90_000L
+        private const val READY_POLL_MS = 300L
 
         private val HEX64 = Regex("[0-9a-fA-F]{64}")
 
@@ -155,21 +170,21 @@ class LlamaServerController(
      * 幂等地确保 llama-server 在跑:已存活直接返回;二进制/模型缺失返回对应
      * 结构化结果(不抛异常);否则拉起进程。
      *
-     * 就绪确认(/health 可达)由上层既有 warmup 链路完成
-     * ([com.ufo.galaxy.planner.VlmPlanner.warmupWithResult] 的 HEALTH_CHECK 阶段),
-     * 此处不重复轮询。
+     * 进程起来不等于答得了话:模型还要装进内存,见 [awaitReady]。
      */
     @Synchronized
     fun ensureRunning(): StartOutcome {
         if (isRunning()) return StartOutcome.Running
 
+        if (binaryPath == null) {
+            return logged(StartOutcome.NotProvisioned("这台手机的处理器太老,跑不了本地模型(要 ARMv8.2 的点积指令)"))
+        }
         val binary = File(binaryPath)
         if (!binary.isFile) {
             return logged(
                 StartOutcome.NotProvisioned(
                     "llama-server binary absent at $binaryPath — " +
-                        "把 arm64 可执行文件放进 app/src/main/jniLibs/<abi>/" +
-                        "${NativeExecutable.LLAMA_SERVER_SO} 后重新构建"
+                        "这个 APK 没带本地推理进程(不是 arm64,或构建时加了 -PskipLlamaServer)"
                 )
             )
         }
@@ -198,11 +213,28 @@ class LlamaServerController(
         }
 
         return try {
-            process = launcher.launch(buildCommand())
+            process = launcher.launch(buildCommand(binaryPath))
             logged(StartOutcome.Running)
         } catch (e: Exception) {
             logged(StartOutcome.Failed("launch failed: ${e.message}"))
         }
+    }
+
+    /**
+     * 等服务能答话。进程半路退出了(内存不够、文件读坏)就不再等。
+     *
+     * @return 能答话了;本控制器没拉起过进程时返回 false,服务是不是别处起的由调用方自己探
+     */
+    suspend fun awaitReady(timeoutMs: Long = READY_TIMEOUT_MS): Boolean {
+        val ready = withTimeoutOrNull(timeoutMs) {
+            while (isRunning()) {
+                if (withContext(Dispatchers.IO) { healthy() }) return@withTimeoutOrNull true
+                delay(READY_POLL_MS)
+            }
+            false
+        } ?: false
+        GalaxyLogger.log(TAG, mapOf("event" to "llama_server_ready", "ready" to ready, "alive" to isRunning()))
+        return ready
     }
 
     /** 停止服务进程(幂等)。 */
@@ -219,14 +251,18 @@ class LlamaServerController(
         GalaxyLogger.log(TAG, mapOf("event" to "llama_server_stopped"))
     }
 
-    /** 组装启动命令(公开给测试断言参数正确性)。 */
-    fun buildCommand(): List<String> = listOf(
-        binaryPath,
+    private fun buildCommand(binary: String): List<String> = listOf(
+        binary,
         "-m", modelPath,
         "--mmproj", mmprojPath,
         "--host", "127.0.0.1",
         "--port", port.toString(),
         "-c", contextSize.toString(),
+        // 一次只答一个:默认会开几个并行槽,把上下文窗口分薄
+        "-np", "1",
+        "-t", THREADS.toString(),
+        // 默认会拿最多 8 GB 内存存历次提示词的状态,手机上不行
+        "--cache-ram", "0",
         "--no-webui"
     )
 

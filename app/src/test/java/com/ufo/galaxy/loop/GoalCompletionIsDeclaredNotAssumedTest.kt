@@ -63,8 +63,6 @@ class GoalCompletionIsDeclaredNotAssumedTest {
                 imageScaler = NoOpImageScaler(),
             ),
             screenshotProvider = FakeScreenshotProvider(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir),
         )
         return runBlocking { controller.execute("测试指令") }
     }
@@ -168,8 +166,6 @@ class GoalCompletionIsDeclaredNotAssumedTest {
             ),
             // 每帧字节完全一样 —— PostActionObserver 会一路判"界面没变"。
             screenshotProvider = FakeScreenshotProvider.noChange(),
-            modelAssetManager = ModelAssetManager(modelsDir),
-            modelDownloader = noNetworkModelDownloader(modelsDir),
         )
 
         val result = runBlocking { controller.execute("测试指令") }

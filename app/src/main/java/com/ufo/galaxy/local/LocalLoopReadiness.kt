@@ -60,6 +60,18 @@ data class LocalLoopReadiness(
             else -> LocalLoopState.DEGRADED
         }
 
+    /**
+     * 整段目标(「打开 X,找到 Y,点 Z」)做不了时,对人怎么说;做得了是 null。
+     *
+     * 中心靠它知道现在能不能把整件事交给这台手机,而不是派过来再失败。
+     */
+    fun whyNotWholeGoals(): String? = when {
+        state == LocalLoopState.UNAVAILABLE ->
+            "没有无障碍授权,看不了也点不了屏幕。到系统设置的「无障碍」里打开本应用。"
+        !plannerLoaded -> "手机上的本地模型还没就绪(没下载完、没装上,或机器带不动),只能做返回、回桌面、滑动这类单步动作。"
+        else -> null
+    }
+
     companion object {
         /**
          * Returns an all-false [LocalLoopReadiness] snapshot with every blocker set.

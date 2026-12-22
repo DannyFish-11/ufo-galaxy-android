@@ -51,6 +51,27 @@ object NativeExecutable {
     /** `llama-server` 在 jniLibs 里的文件名。必须以 `lib` 开头、`.so` 结尾。 */
     const val LLAMA_SERVER_SO = "libllama-server.so"
 
+    /** 给带 i8mm 指令的处理器(2021 年起的 ARMv9 机)编的那一份,量化模型吞提示明显更快。 */
+    const val LLAMA_SERVER_I8MM_SO = "libllama-server-i8mm.so"
+
+    /**
+     * 按处理器认得的指令挑一份;一份都不能跑返回 null —— 硬拉起来只会以非法指令崩掉。
+     *
+     * @param features `/proc/cpuinfo` 里每个核的 `Features`,取所有核都有的
+     */
+    fun llamaServerFor(features: Set<String>): String? = when {
+        !features.containsAll(setOf("asimddp", "asimdhp", "atomics")) -> null
+        "i8mm" in features -> LLAMA_SERVER_I8MM_SO
+        else -> LLAMA_SERVER_SO
+    }
+
+    /** 从 `/proc/cpuinfo` 的正文里取所有核共有的指令特性;一条 `Features` 都没有就是空集。 */
+    fun commonCpuFeatures(cpuinfo: String): Set<String> = cpuinfo.lineSequence()
+        .filter { it.substringBefore(':').trim().equals("Features", ignoreCase = true) }
+        .map { it.substringAfter(':').trim().split(Regex("\\s+")).filter(String::isNotEmpty).toSet() }
+        .reduceOrNull { a, b -> a intersect b }
+        .orEmpty()
+
     /**
      * 返回随 APK 发的可执行文件路径。
      *
@@ -60,6 +81,15 @@ object NativeExecutable {
     fun path(context: Context, soName: String): String =
         File(context.applicationInfo.nativeLibraryDir, soName).absolutePath
 
-    /** [path] 的便捷形态:llama-server。 */
-    fun llamaServerPath(context: Context): String = path(context, LLAMA_SERVER_SO)
+    /**
+     * 这台机器该用的 llama-server。处理器一份都跑不了时返回 null。
+     *
+     * 特性读不出来(`/proc/cpuinfo` 没有 Features)按能跑基本那份处理:真不行时进程会立刻退出,
+     * 控制器会如实报没起来。
+     */
+    fun llamaServerPath(context: Context): String? {
+        val features = commonCpuFeatures(runCatching { File("/proc/cpuinfo").readText() }.getOrDefault(""))
+        val so = if (features.isEmpty()) LLAMA_SERVER_SO else llamaServerFor(features) ?: return null
+        return path(context, so)
+    }
 }

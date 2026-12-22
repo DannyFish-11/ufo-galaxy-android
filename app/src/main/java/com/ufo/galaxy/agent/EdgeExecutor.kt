@@ -5,6 +5,7 @@ import com.ufo.galaxy.inference.LlamaServerController
 import com.ufo.galaxy.inference.LocalGroundingService
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.inference.VisionContextBudget
+import com.ufo.galaxy.loop.LoopController
 import com.ufo.galaxy.observability.GalaxyLogger
 import com.ufo.galaxy.observability.TraceContext
 import com.ufo.galaxy.protocol.CommandResultPayload
@@ -73,7 +74,9 @@ class EdgeExecutor(
      * 规划/定位 prompt,坐标经 [com.ufo.galaxy.perception.GroundingArbiter] 与视觉
      * 结果综合裁决(同时在场,非兜底)。null(默认)= 纯视觉,行为与引入前一致。
      */
-    private val uiSnapshotProvider: com.ufo.galaxy.perception.UiSnapshotProvider? = null
+    private val uiSnapshotProvider: com.ufo.galaxy.perception.UiSnapshotProvider? = null,
+    /** 闭环里做完一步、看下一眼之前等界面落定多久(毫秒);生产传 [DEFAULT_SETTLE_MS],单测不等。 */
+    private val settleMs: Long = 0L
 ) {
 
     /**
@@ -107,6 +110,13 @@ class EdgeExecutor(
          * 构造方传入实际值时以传入的为准。
          */
         const val DEFAULT_PLANNER_GENERATION_RESERVE = 512
+        const val DEFAULT_SETTLE_MS = 600L
+
+        /** 不落在屏幕某一点上的动作:不需要定位,也不该因为定位失败而做不成。 */
+        private val NO_GROUNDING_ACTIONS = setOf("type", "back", "home", "open_app")
+        private const val PARAM_ELEMENT = "element"
+        private const val PARAM_X = "target_x"
+        private const val PARAM_Y = "target_y"
     }
 
     fun setPerceptionEmissionSink(sink: DevicePerceptionEmissionSink?) {
@@ -239,7 +249,14 @@ class EdgeExecutor(
             goal = taskAssign.goal,
             constraints = planningConstraints
         )
-        val planResult = plannerService.plan(
+        // 会逐步决定的后端走闭环:看一眼、做一步、再看一眼;不会的(返回 null)一次排完。
+        // 与本地循环([com.ufo.galaxy.loop.LoopController])同一个问法,中心派来的和人直接说的一样做。
+        val history = mutableListOf<String>()
+        val firstStep = plannerService.nextStep(
+            taskAssign.goal, planningConstraints, history, planningInput, planStructuredContext
+        )?.takeIf { it.steps.isNotEmpty() }?.let { r -> r.copy(steps = listOf(aimed(r.steps[0], planUiSnapshot))) }
+        val closedLoop = firstStep != null
+        val planResult = firstStep ?: plannerService.plan(
             goal = taskAssign.goal,
             constraints = planningConstraints,
             screenshotBase64 = planningInput,
@@ -265,7 +282,11 @@ class EdgeExecutor(
         // stepsConsumed tracks total steps across the initial plan and any replans.
         // max_steps caps the total budget regardless of how many times replanning occurs.
 
-        while (stepIndex < planSteps.size && stepsConsumed < taskAssign.max_steps) {
+        var failuresInARow = 0
+        while (stepIndex < planSteps.size &&
+            (stepsConsumed < taskAssign.max_steps ||
+                planSteps[stepIndex].action_type == LoopController.ACTION_FINISH)
+        ) {
             // 步边界截止检查:超限立即停手(不再截屏/推理/点击),诚实上报 TIMEOUT。
             if (System.currentTimeMillis() >= deadlineAt) {
                 return buildResult(
@@ -277,6 +298,20 @@ class EdgeExecutor(
                 )
             }
             val step = planSteps[stepIndex]
+            // 终止动作不是一次操作:此前 finish 会照常去定位、再落成一次点击 —— 目标刚达成,又在屏幕上多点了一下
+            if (step.action_type == LoopController.ACTION_FINISH) {
+                stepIndex = planSteps.size
+                break
+            }
+            if (step.action_type == LoopController.ACTION_GIVE_UP) {
+                return buildResult(
+                    taskId = taskAssign.task_id,
+                    status = STATUS_ERROR,
+                    error = step.intent.trim().ifEmpty { "看过屏幕,这件事在手机上做不了" },
+                    steps = accumulatedSteps,
+                    snapshot = makeSnapshot(lastSnapshotBase64, lastW, lastH)
+                )
+            }
             val stepId = (stepsConsumed + 1).toString()
             val stepStart = System.currentTimeMillis()
 
@@ -322,7 +357,8 @@ class EdgeExecutor(
             // "Screenshot size" 不同空间,极易复读全分辨率坐标 → 被钳位到缩放图
             // 边缘 → remap 后系统性偏移。注入前先把快照换算到缩放图空间;
             // 仲裁(GroundingArbiter)仍用全分辨率快照,与 remap 后的视觉坐标同空间。
-            val grounding = groundingService.ground(
+            val direct = directTarget(step)
+            val grounding = direct ?: groundingService.ground(
                 intent = step.intent,
                 screenshotBase64 = scaledForGrounding.scaledJpegBase64,
                 width = scaledForGrounding.scaledWidth,
@@ -395,7 +431,7 @@ class EdgeExecutor(
             // 综合裁决必须在全分辨率空间进行:视觉坐标先重映射,树 bounds 本就是
             // 屏幕绝对像素,两路证据同空间后交仲裁器(一致加信、强树候选可纠偏、
             // 视觉失败树救场;树缺席时原样透传视觉结果)。
-            val remappedGrounding = treeRescue?.result
+            val remappedGrounding = direct ?: treeRescue?.result
                 ?: com.ufo.galaxy.perception.GroundingArbiter.fuse(
                     intent = step.intent,
                     vlm = grounding.copy(
@@ -476,6 +512,27 @@ class EdgeExecutor(
                 )
             )
             stepsConsumed++
+
+            if (closedLoop) {
+                failuresInARow = if (actionSuccess) 0 else failuresInARow + 1
+                history += "$stepId. ${step.action_type} \"${step.intent.take(80)}\" -> " +
+                    if (actionSuccess) "done" else "FAILED"
+                val next = if (failuresInARow > LoopController.DEFAULT_MAX_RETRIES) null
+                    else lookAndDecide(taskAssign.goal, planningConstraints, history)
+                if (next == null) {
+                    return buildResult(
+                        taskId = taskAssign.task_id,
+                        status = STATUS_ERROR,
+                        error = if (actionSuccess) "第 $stepId 步之后,本地模型没答上来下一步做什么"
+                            else "连着 $failuresInARow 步没做成:${step.action_type} ${step.intent.take(60)}",
+                        steps = accumulatedSteps,
+                        snapshot = makeSnapshot(fullBase64, screenW, screenH)
+                    )
+                }
+                planSteps = listOf(next)
+                stepIndex = 0
+                continue
+            }
 
             if (!actionSuccess) {
                 // 重规划与首次规划走同一套预算 —— 此前这里同样送全分辨率原图。
@@ -610,6 +667,42 @@ class EdgeExecutor(
             )
         )
         return planned.base64
+    }
+
+    /** 闭环里做完一步之后:等界面落定,看一眼,问模型下一步。看不到屏幕或没答上来是 null。 */
+    private fun lookAndDecide(
+        goal: String,
+        constraints: List<String>,
+        history: List<String>
+    ): LocalPlannerService.PlanStep? {
+        if (settleMs > 0) Thread.sleep(settleMs)
+        val (jpeg, w, h) = captureScreenshot() ?: return null
+        val snapshot = uiSnapshotProvider?.capture()
+        val elements = snapshot?.toPromptBlock()
+        val image = scaleForPlanningInput(jpeg, w, h, elements, goal, constraints + history)
+        return plannerService.nextStep(goal, constraints, history, image, elements)?.steps?.firstOrNull()
+            ?.let { aimed(it, snapshot) }
+    }
+
+    /** 模型从元素清单里选了编号:此刻就换成那个元素的中心点(清单一变编号就不作数了),执行时不再定位。 */
+    private fun aimed(
+        step: LocalPlannerService.PlanStep,
+        snapshot: com.ufo.galaxy.perception.UiStructuredSnapshot?
+    ): LocalPlannerService.PlanStep {
+        val index = step.parameters[PARAM_ELEMENT]?.toIntOrNull()
+        val e = snapshot?.elements?.firstOrNull { it.index == index } ?: return step
+        return step.copy(parameters = step.parameters + mapOf(PARAM_X to "${e.centerX}", PARAM_Y to "${e.centerY}"))
+    }
+
+    /** 这一步不用问定位:动作本身没有落点,或落点已经定好([aimed])。要定位的返回 null。 */
+    private fun directTarget(step: LocalPlannerService.PlanStep): LocalGroundingService.GroundingResult? {
+        val x = step.parameters[PARAM_X]?.toIntOrNull()
+        val y = step.parameters[PARAM_Y]?.toIntOrNull()
+        return when {
+            step.action_type in NO_GROUNDING_ACTIONS -> LocalGroundingService.GroundingResult(0, 0, 1f, "")
+            x != null && y != null -> LocalGroundingService.GroundingResult(x, y, 0.9f, step.intent)
+            else -> null
+        }
     }
 
     /**
