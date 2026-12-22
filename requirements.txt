@@ -1,0 +1,8 @@
+astropy==8.0.3
+astroquery==0.4.12
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+requests==2.34.2
+scipy==1.18.1
+sep==1.4.1

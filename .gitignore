@@ -1,0 +1,4 @@
+data/
+*.fits*
+.env
+__pycache__/
