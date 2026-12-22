@@ -163,6 +163,7 @@ class LoopController(
         const val STOP_STEP_EXHAUSTED = "step_retries_exhausted"
         const val STOP_CANCELLED_BY_REMOTE = "cancelled_by_remote_task"
         const val STOP_BLOCKED_BY_REMOTE = "blocked_by_remote_task"
+        const val STOP_BY_USER = "stopped_by_user"
         const val STOP_STAGNATION = "stagnation_detected"
         const val STOP_STEP_TIMEOUT = "step_timeout"
         const val STOP_GOAL_TIMEOUT = "goal_timeout"
@@ -218,6 +219,16 @@ class LoopController(
         remoteTaskState.updateAndGet { it.copy(cancelRequested = false) }
     }
 
+    @Volatile private var userStopRequested = false
+
+    /**
+     * 人按了停止:手头这一步做完就停,后面的不做。不挡下一件事 —— 新的 [execute] 一开始就清掉它。
+     * 没有在做的事时按了没有效果。
+     */
+    fun stopByUser() {
+        if (_status.value is LoopStatus.Running) userStopRequested = true
+    }
+
     private val _status = MutableStateFlow<LoopStatus>(LoopStatus.Idle)
 
     /**
@@ -271,6 +282,7 @@ class LoopController(
 
         // Reset cancel flag and stagnation state at the start of each new session.
         clearCancelRequested()
+        userStopRequested = false
         stagnationDetector.reset()
 
         GalaxyLogger.log(
@@ -378,13 +390,15 @@ class LoopController(
                 )
             }
 
-            // ── Remote-task cancellation check ─────────────────────────────────
-            if (remoteTaskState.get().cancelRequested) {
+            // ── Cancellation check: the person holding the phone, or a remote task ──
+            val byUser = userStopRequested
+            if (byUser || remoteTaskState.get().cancelRequested) {
+                val reason = if (byUser) STOP_BY_USER else STOP_CANCELLED_BY_REMOTE
                 GalaxyLogger.log(TAG, mapOf(
                     "event" to "session_cancelled",
                     "session_id" to sessionId,
                     "step_index" to stepsConsumed,
-                    "reason" to STOP_CANCELLED_BY_REMOTE
+                    "reason" to reason
                 ))
                 _status.value = LoopStatus.Idle
                 return@withContext LoopResult(
@@ -392,9 +406,9 @@ class LoopController(
                     instruction = instruction,
                     status = STATUS_CANCELLED,
                     steps = executedSteps,
-                    stopReason = STOP_CANCELLED_BY_REMOTE,
-                    error = "Cancelled by remote task assignment",
-                    failureCode = FailureCode.LOOP_CANCELLED_BY_REMOTE,
+                    stopReason = reason,
+                    error = if (byUser) "你在手机上按了停止" else "Cancelled by remote task assignment",
+                    failureCode = if (byUser) FailureCode.LOOP_STOPPED_BY_USER else FailureCode.LOOP_CANCELLED_BY_REMOTE,
                     observations = observations
                 )
             }

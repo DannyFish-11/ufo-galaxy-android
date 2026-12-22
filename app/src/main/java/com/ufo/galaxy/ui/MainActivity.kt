@@ -502,6 +502,7 @@ private fun ReadinessBanner(
 @Composable
 fun MainScreen(viewModel: MainViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()
+    val loopStatus by com.ufo.galaxy.UFOGalaxyApplication.loopController.status.collectAsState()
     val context = LocalContext.current
 
     // Show network settings screen when requested
@@ -718,6 +719,8 @@ fun MainScreen(viewModel: MainViewModel = viewModel()) {
                         onInputChange = { viewModel.updateInput(it) },
                         onSend = { viewModel.sendMessage() },
                         onVoiceInput = { viewModel.startVoiceInput() },
+                        onStop = { com.ufo.galaxy.UFOGalaxyApplication.loopController.stopByUser() }
+                            .takeIf { loopStatus is com.ufo.galaxy.loop.LoopStatus.Running },
                         modifier = Modifier.fillMaxSize()
                     )
                 }

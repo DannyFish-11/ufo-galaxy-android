@@ -179,6 +179,9 @@
 
         <!-- 中心智能体问人:通知上的选项按钮、点开通知的选项对话框(phone/PhoneDecisions.kt)。 -->
         <receiver
+            android:name=".loop.StopLocalRunReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".phone.DecisionReplyReceiver"
             android:exported="false" />
         <activity

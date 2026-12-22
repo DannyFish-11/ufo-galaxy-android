@@ -108,6 +108,10 @@ enum class FailureCode(
         "loop_cancelled_by_remote",
         "Local execution was cancelled because a remote task was assigned"
     ),
+    LOOP_STOPPED_BY_USER(
+        "loop_stopped_by_user",
+        "The person holding the phone pressed stop"
+    ),
     LOOP_BLOCKED_BY_REMOTE(
         "loop_blocked_by_remote",
         "Local execution was blocked because a remote task is already active"

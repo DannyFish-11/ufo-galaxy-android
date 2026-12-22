@@ -38,6 +38,8 @@ fun ChatScreen(
     onInputChange: (String) -> Unit,
     onSend: () -> Unit,
     onVoiceInput: () -> Unit,
+    /** 手机正在自己操作屏幕时给出;null = 没在做,不显示停止。 */
+    onStop: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val listState = rememberLazyListState()
@@ -71,6 +73,11 @@ fun ChatScreen(
             if (isLoading) {
                 item {
                     LoadingIndicator()
+                }
+            }
+            if (onStop != null) {
+                item {
+                    TextButton(onClick = onStop) { Text("停止操作手机") }
                 }
             }
         }

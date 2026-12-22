@@ -407,6 +407,8 @@ class UFOGalaxyApplication : Application() {
         }
         // 中心智能体问人:弹通知、把人点的选项回给中心(手机声明了能回答提问,见 PhoneSelfDescription)
         com.ufo.galaxy.phone.PhoneDecisions.install(webSocketClient, this)
+        // 手机自己操作屏幕时,通知栏里有一个停止
+        com.ufo.galaxy.loop.LocalRunNotice.install(this, applicationScope, loopController.status)
 
         // Ensure model files are present at startup so that local loop and cross-device
         // runtime are both ready regardless of whether GalaxyConnectionService has started.

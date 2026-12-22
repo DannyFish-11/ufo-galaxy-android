@@ -111,6 +111,29 @@ class ClosedLoopTest {
     }
 
     @Test
+    fun `按了停止,手头这一步做完就停,下一件事照常能做`() = runBlocking {
+        lateinit var controller: LoopController
+        // 第二步执行到一半时人按了停止
+        val phone = Phone(works = { if (it == 2) controller.stopByUser(); true })
+        controller = loop(Script(tap("一"), tap("二"), tap("三"), step("finish", "行")), phone)
+        val r = controller.execute("点三下")
+        assertEquals(LoopController.STATUS_CANCELLED, r.status)
+        assertEquals(LoopController.STOP_BY_USER, r.stopReason)
+        assertEquals("第三下不该再点", 2, phone.actions.size)
+        assertEquals(LoopStatus.Idle, controller.status.value)
+
+        val next = loop(Script(tap("一"), step("finish", "行")), Phone())
+        next.stopByUser()
+        assertEquals("没在做事时按停止,不影响下一件", LoopController.STOP_TASK_COMPLETE, next.execute("点一下").stopReason)
+    }
+
+    @Test
+    fun `正在做事时才有带停止的那条通知`() {
+        assertNull(LocalRunNotice.lineFor(LoopStatus.Idle))
+        assertEquals("正在做第 3 步", LocalRunNotice.lineFor(LoopStatus.Running("s", 3, 10, "tap")))
+    }
+
+    @Test
     fun `giving up ends as a failure with the reason the model saw`() = runBlocking {
         val phone = Phone()
         val r = loop(Script(step("give_up", "这台手机没装滴滴")), phone).execute("用滴滴叫车")
