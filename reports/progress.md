@@ -16,6 +16,6 @@
 
 **硬盘**：可用 60 GB，因此 `data/` 上限为 30 GB。
 
-**软件**：requirements.txt 中的 8 个 Python 包已安装，导入正常。Find_Orb 尚未安装。
+**软件**：requirements.txt 中的 8 个 Python 包已安装，导入正常。Find_Orb 已从 conda-forge 安装（findorb 0.0.20251104，附 DE430t 历表），`fo` 可以启动，尚未用真实观测试算。
 
 **尚未开始**：第 1 至 6 步。没有下载任何图像，没有候选体，没有使用模拟数据。
