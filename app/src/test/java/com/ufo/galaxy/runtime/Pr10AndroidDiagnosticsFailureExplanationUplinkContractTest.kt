@@ -151,17 +151,4 @@ class Pr10AndroidDiagnosticsFailureExplanationUplinkContractTest {
         }
     }
 
-    @Test
-    fun `stabilization baseline registers diagnostics failure explanation contract`() {
-        val entry = StabilizationBaseline
-            .forId("android-diagnostics-failure-explanation-uplink-contract")
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry?.stability
-        )
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry?.extensionGuidance
-        )
-    }
 }

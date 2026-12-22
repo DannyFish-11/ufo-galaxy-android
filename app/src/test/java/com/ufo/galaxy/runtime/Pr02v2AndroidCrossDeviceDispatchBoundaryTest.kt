@@ -552,22 +552,6 @@ class Pr02v2AndroidCrossDeviceDispatchBoundaryTest {
     // 10. StabilizationBaseline registration
     // ══════════════════════════════════════════════════════════════════════════
 
-    @Test fun `StabilizationBaseline registers android-cross-device-dispatch-boundary-contract as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.entries.firstOrNull {
-            it.surfaceId == "android-cross-device-dispatch-boundary-contract"
-        }
-        assertNotNull("android-cross-device-dispatch-boundary-contract should be in StabilizationBaseline", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test fun `StabilizationBaseline android-cross-device-dispatch-boundary-contract has introducedPr 95`() {
-        val entry = StabilizationBaseline.entries.firstOrNull {
-            it.surfaceId == "android-cross-device-dispatch-boundary-contract"
-        }
-        assertNotNull(entry)
-        assertEquals(95, entry!!.introducedPr)
-    }
-
     // ══════════════════════════════════════════════════════════════════════════
     // 11. SCHEMA_VERSION
     // ══════════════════════════════════════════════════════════════════════════

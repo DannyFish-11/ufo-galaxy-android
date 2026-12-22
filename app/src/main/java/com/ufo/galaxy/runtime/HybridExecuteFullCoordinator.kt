@@ -11,8 +11,8 @@ import com.ufo.galaxy.protocol.HybridResultPayload
  *
  * Accepts inbound `hybrid_execute` commands from the V2 gateway and executes the local
  * portion of a hybrid task through the existing goal-execution pipeline.  This closes
- * the [HybridParticipantCapability.HYBRID_EXECUTE_FULL] gap that previously kept
- * [AndroidMeshParticipationContract.ParticipationReport.fullMeshRuntimeExecutable] always
+ * the HybridParticipantCapability.HYBRID_EXECUTE_FULL(已删除) gap that previously kept
+ * AndroidMeshParticipationContract.ParticipationReport.fullMeshRuntimeExecutable(已删除) always
  * `false`.
  *
  * ## Design
@@ -30,9 +30,9 @@ import com.ufo.galaxy.protocol.HybridResultPayload
  * ## Capability promotion
  *
  * The presence of this class is what permits
- * [HybridParticipantCapability.HYBRID_EXECUTE_FULL] to carry
- * [HybridParticipantCapability.SupportLevel.AVAILABLE].  Without a real executor,
- * the capability would remain [HybridParticipantCapability.SupportLevel.NOT_YET_IMPLEMENTED]
+ * HybridParticipantCapability.HYBRID_EXECUTE_FULL(已删除) to carry
+ * HybridParticipantCapability.SupportLevel.AVAILABLE(已删除).  Without a real executor,
+ * the capability would remain HybridParticipantCapability.SupportLevel.NOT_YET_IMPLEMENTED(已删除)
  * and [fullMeshRuntimeExecutable] would remain structurally unreachable.
  *
  * @param localExecutor  The [LocalStepExecutor] that executes the local portion of the
@@ -40,9 +40,6 @@ import com.ufo.galaxy.protocol.HybridResultPayload
  *                       execution pipeline.  In tests a fake can be supplied.
  * @param deviceId       Stable device identifier included in every [HybridExecutionResult].
  *
- * @see HybridParticipantCapability.HYBRID_EXECUTE_FULL
- * @see AndroidMeshParticipationContract
- * @see StagedMeshExecutionTarget
  */
 class HybridExecuteFullCoordinator(
     private val localExecutor: LocalStepExecutor,

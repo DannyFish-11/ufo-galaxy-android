@@ -95,7 +95,6 @@ package com.ufo.galaxy.runtime
  * @see RuntimeDispatchReadinessCoordinator
  * @see CanonicalDispatchChain
  * @see MediaTransportLifecycleBridge
- * @see TransportContinuityAnchor
  */
 object RuntimeInvariantEnforcer {
 

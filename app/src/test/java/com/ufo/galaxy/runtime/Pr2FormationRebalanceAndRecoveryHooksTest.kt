@@ -3,21 +3,16 @@ package com.ufo.galaxy.runtime
 import com.ufo.galaxy.agent.AccessibilityExecutor
 import com.ufo.galaxy.agent.EdgeExecutor
 import com.ufo.galaxy.agent.NoOpImageScaler
-import com.ufo.galaxy.coordination.FormationCoordinationSurface
 import com.ufo.galaxy.data.InMemoryAppSettings
 import com.ufo.galaxy.inference.LocalGroundingService
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.observability.GalaxyLogger
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.take
-import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
@@ -38,7 +33,7 @@ import org.junit.rules.TemporaryFolder
  *  2. [ParticipantHealthState] — five health states with stable wire values and helpers.
  *  3. [FormationParticipationRebalancer] — evaluation logic for participation coherence
  *     and role reassignment decisions.
- *  4. [FormationCoordinationSurface] — observable rebalance event bridge between
+ *  4. FormationCoordinationSurface(已删除) — observable rebalance event bridge between
  *     [RuntimeController] state changes and formation-aware behavior.
  *  5. [RuntimeHostDescriptor.withRole] — role reassignment helper.
  *  6. [RuntimeHostDescriptor.isFormationPresent] — derived presence predicate.
@@ -618,191 +613,6 @@ class Pr2FormationRebalanceAndRecoveryHooksTest {
     }
 
     // ── FormationCoordinationSurface — event bridge ───────────────────────────
-
-    @Test
-    fun `emits ReadinessChanged on DEGRADED health change`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-        val descriptor = buildDescriptor().withState(RuntimeHostDescriptor.HostParticipationState.ACTIVE)
-
-        // rebalanceEvents 是 replay=0 热流,先以 UNDISPATCHED 订阅再触发,规避订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onParticipantHealthChanged(
-            descriptor = descriptor,
-            newHealthState = ParticipantHealthState.DEGRADED,
-            reconnectRecoveryState = ReconnectRecoveryState.IDLE
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.ReadinessChanged)
-    }
-
-    @Test
-    fun `emits ReadinessChanged on recovery state change to RECOVERING`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-        val descriptor = buildDescriptor()
-
-        // 同上:先订阅(UNDISPATCHED)再触发,规避热流订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onReconnectRecoveryStateChanged(
-            descriptor = descriptor,
-            previousRecoveryState = ReconnectRecoveryState.IDLE,
-            newRecoveryState = ReconnectRecoveryState.RECOVERING
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.ReadinessChanged)
-    }
-
-    @Test
-    fun `emits ParticipantRejoined on recovery state change to RECOVERED`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-        val descriptor = buildDescriptor()
-
-        // 同上:先订阅(UNDISPATCHED)再触发,规避热流订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onReconnectRecoveryStateChanged(
-            descriptor = descriptor,
-            previousRecoveryState = ReconnectRecoveryState.RECOVERING,
-            newRecoveryState = ReconnectRecoveryState.RECOVERED,
-            sessionContinuityEpoch = 1
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.ParticipantRejoined)
-        assertEquals(1, (event as FormationRebalanceEvent.ParticipantRejoined).sessionContinuityEpoch)
-    }
-
-    @Test
-    fun `emits ReadinessChanged on recovery state change to FAILED`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-        val descriptor = buildDescriptor()
-
-        // 同上:先订阅(UNDISPATCHED)再触发,规避热流订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onReconnectRecoveryStateChanged(
-            descriptor = descriptor,
-            previousRecoveryState = ReconnectRecoveryState.RECOVERING,
-            newRecoveryState = ReconnectRecoveryState.FAILED
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.ReadinessChanged)
-    }
-
-    @Test
-    fun `no event emitted for IDLE recovery state transition`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-        val descriptor = buildDescriptor()
-
-        surface.onReconnectRecoveryStateChanged(
-            descriptor = descriptor,
-            previousRecoveryState = ReconnectRecoveryState.RECOVERING,
-            newRecoveryState = ReconnectRecoveryState.IDLE
-        )
-
-        // No event should be emitted for IDLE transition
-        val event = withTimeoutOrNull(50) { surface.rebalanceEvents.first() }
-        assertNull(event)
-    }
-
-    @Test
-    fun `emits ParticipantLost on onParticipantLost`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-
-        // 同上:先订阅(UNDISPATCHED)再触发,规避热流订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onParticipantLost(
-            lostParticipantId = "p1",
-            lostDeviceId = "d1",
-            detachCause = "disconnect",
-            presentParticipantCount = 2,
-            expectedParticipantCount = 2
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.ParticipantLost)
-    }
-
-    @Test
-    fun `emits DegradedFormationDetected when present less than expected on onParticipantLost`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-
-        // 同上:先以 UNDISPATCHED 建立单一持久订阅再触发;
-        // repeat(N){first()} 在两次 first() 之间会退订,replay=0 热流的事件会永久丢失,
-        // 改用 take(2).toList 一次性收齐两个事件。
-        val events = mutableListOf<FormationRebalanceEvent>()
-        val collectJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) {
-                surface.rebalanceEvents.take(2).toList(events)
-            }
-        }
-        surface.onParticipantLost(
-            lostParticipantId = "p1",
-            lostDeviceId = "d1",
-            detachCause = "disconnect",
-            presentParticipantCount = 1,
-            expectedParticipantCount = 2
-        )
-        collectJob.await()
-        assertTrue(events.any { it is FormationRebalanceEvent.ParticipantLost })
-        assertTrue(events.any { it is FormationRebalanceEvent.DegradedFormationDetected })
-    }
-
-    @Test
-    fun `emits RecoveryCompleted on onRecoveryCompleted`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-
-        // 同上:先订阅(UNDISPATCHED)再触发,规避热流订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onRecoveryCompleted(
-            restoredParticipantCount = 2,
-            recoveryTrigger = "participant_rejoined"
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.RecoveryCompleted)
-        assertEquals("participant_rejoined", (event as FormationRebalanceEvent.RecoveryCompleted).recoveryTrigger)
-    }
-
-    @Test
-    fun `RoleReassignmentRequested emitted from onRoleReassignmentRequested when accepted`() = runBlocking {
-        val surface = FormationCoordinationSurface()
-        val descriptor = buildDescriptor(RuntimeHostDescriptor.FormationRole.PRIMARY)
-
-        // 同上:先订阅(UNDISPATCHED)再触发,规避热流订阅-发射竞态。
-        val eventJob = async(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
-            withTimeoutOrNull(2000) { surface.rebalanceEvents.first() }
-        }
-        surface.onRoleReassignmentRequested(
-            descriptor = descriptor,
-            requestedRole = RuntimeHostDescriptor.FormationRole.SECONDARY,
-            healthState = ParticipantHealthState.HEALTHY,
-            reconnectRecoveryState = ReconnectRecoveryState.IDLE,
-            requestingCoordinator = "test-coordinator"
-        )
-
-        val event = eventJob.await()
-        assertNotNull(event)
-        assertTrue(event is FormationRebalanceEvent.RoleReassignmentRequested)
-    }
 
     // ── RuntimeController — formationRebalanceEvent flow ──────────────────────
 

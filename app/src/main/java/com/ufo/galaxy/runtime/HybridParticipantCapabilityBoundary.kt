@@ -42,7 +42,6 @@ package com.ufo.galaxy.runtime
  * @see StagedMeshParticipationResult
  * @see ReconciliationSignal
  * @see RuntimeController
- * @see AppLifecycleParticipantBoundary
  */
 object HybridParticipantCapabilityBoundary {
 

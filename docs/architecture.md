@@ -1,5 +1,7 @@
 # UFO Galaxy Android — Architecture
 
+> **2026-12-22 标注**：本文提到的一部分契约 / 审计类已经删除（只声明、没有任何生产代码调用），清单见 [`CHANGELOG.md`](CHANGELOG.md)；其余内容没有重核。
+
 This document describes the canonical architecture of UFO Galaxy Android as of the v3.0.0 documentation baseline. The current Android app `versionName` in `app/build.gradle` is `2.0.1`. This document remains the authoritative reference for component roles, package ownership, and authority boundaries.
 
 For Android-side UGCP Runtime WS Profile declaration, constitution, and canonical control-plane vocabulary alignment, see

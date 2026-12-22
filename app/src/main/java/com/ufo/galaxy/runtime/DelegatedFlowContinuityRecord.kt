@@ -39,10 +39,10 @@ package com.ufo.galaxy.runtime
  * ## Durability tier
  *
  * [DelegatedFlowContinuityRecord] is stored in
- * [com.ufo.galaxy.history.DelegatedFlowContinuityStore], a SharedPreferences-backed
+ * DelegatedFlowContinuityStore(已删除), a SharedPreferences-backed
  * store that survives process kill, device restart, and app update.  This elevates the
  * fields from the DURABLE_IN_MEMORY tier to the SETTINGS_PERSISTED tier described in
- * [ParticipantRecoveryReadinessSnapshot.DurabilityTier].
+ * ParticipantRecoveryReadinessSnapshot.DurabilityTier(已删除).
  *
  * ## V2 authority boundary
  *

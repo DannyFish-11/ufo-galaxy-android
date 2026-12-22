@@ -22,7 +22,7 @@ import org.junit.Test
  * 5. [AndroidCompletionTruthHardeningContract.COMPLETION_TRUTH_INVARIANTS] all pass.
  * 6. [AndroidCompletionTruthHardeningContract.classifyCompletionTruthGrade] grades outcomes
  *    correctly.
- * 7. [StabilizationBaseline] registration.
+ * 7. StabilizationBaseline(已删除) registration.
  */
 class Pr122AndroidCompletionTruthHardeningTest {
 
@@ -330,11 +330,4 @@ class Pr122AndroidCompletionTruthHardeningTest {
 
     // ── StabilizationBaseline registration ────────────────────────────────────
 
-    @Test
-    fun `android-completion-truth-hardening is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("android-completion-truth-hardening")
-        assertFalse("android-completion-truth-hardening must be registered", entry == null)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
 }

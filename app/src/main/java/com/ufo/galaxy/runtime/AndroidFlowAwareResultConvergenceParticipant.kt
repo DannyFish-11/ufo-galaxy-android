@@ -7,7 +7,7 @@ package com.ufo.galaxy.runtime
  * [AndroidFlowAwareResultConvergenceParticipant] is the unified Android-side entry point
  * for result classification, flow binding, emit gating, duplicate suppression, and V2
  * canonical convergence participation.  It extends the truth ownership semantics
- * established by [AndroidLocalTruthOwnershipCoordinator] (PR-5) into a full
+ * established by AndroidLocalTruthOwnershipCoordinator(已删除) (PR-5) into a full
  * **flow-aware result convergence layer** that answers the following questions for every
  * outbound result:
  *
@@ -143,7 +143,6 @@ package com.ufo.galaxy.runtime
  * [classifyResultKind] are pure functions with no shared mutable state, relying only on
  * the synchronized accessors above.
  *
- * @see AndroidLocalTruthOwnershipCoordinator
  * @see FlowAwareResultConvergenceDecision
  * @see AndroidRecoveryParticipationOwner
  */

@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -41,7 +39,7 @@ import org.junit.rules.TemporaryFolder
  * 5. [ReconciliationSignal] carries the expected KEY_FAILURE_RECOVERY_CLASS constants.
  * 6. [RuntimeController.notifyTakeoverFailed] TASK_FAILED signal carries failure_recovery_class.
  * 7. Session-interrupt TASK_FAILED carries SESSION_INTERRUPTED failure recovery class.
- * 8. [StabilizationBaseline] registers android-v2-failure-recovery-compatibility-contract.
+ * 8. StabilizationBaseline(已删除) registers android-v2-failure-recovery-compatibility-contract.
  */
 class Pr124AndroidV2FailureRecoveryCompatibilityContractTest {
 
@@ -698,44 +696,6 @@ class Pr124AndroidV2FailureRecoveryCompatibilityContractTest {
         }
 
     // ── 8. StabilizationBaseline registration ────────────────────────────────
-
-    @Test
-    fun `StabilizationBaseline registers android-v2-failure-recovery-compatibility-contract`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-failure-recovery-compatibility-contract"
-        )
-        assertNotNull("Expected entry in StabilizationBaseline", entry)
-    }
-
-    @Test
-    fun `android-v2-failure-recovery-compatibility-contract is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-failure-recovery-compatibility-contract"
-        )
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test
-    fun `android-v2-failure-recovery-compatibility-contract has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-failure-recovery-compatibility-contract"
-        )
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry!!.extensionGuidance
-        )
-    }
-
-    @Test
-    fun `android-v2-failure-recovery-compatibility-contract introducedPr is 124`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-failure-recovery-compatibility-contract"
-        )
-        assertEquals(124, entry!!.introducedPr)
-    }
 
     // ── 9. V2_FAILURE_RECOVERY_ALIGNMENT_MAP coverage ─────────────────────────
 

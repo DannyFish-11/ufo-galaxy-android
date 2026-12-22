@@ -9,14 +9,11 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.observability.GalaxyLogger
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -28,8 +25,8 @@ import org.junit.rules.TemporaryFolder
  * Regression and acceptance test suite for all PR-60 additions:
  *
  *  1. [AndroidAppLifecycleTransition] — explicit app-level lifecycle event model.
- *  2. [HybridParticipantCapability] — structured hybrid/distributed capability status enum.
- *  3. [AndroidLifecycleRecoveryContract] — recovery boundary documentation constants.
+ *  2. HybridParticipantCapability(已删除) — structured hybrid/distributed capability status enum.
+ *  3. AndroidLifecycleRecoveryContract(已删除) — recovery boundary documentation constants.
  *  4. [GalaxyLogger.TAG_APP_LIFECYCLE] / [GalaxyLogger.TAG_HYBRID_PARTICIPANT] — new tags.
  *  5. [RuntimeController.onAppLifecycleTransition] — explicit lifecycle handler.
  *
@@ -233,191 +230,13 @@ class Pr60AndroidLifecycleHardeningTest {
 
     // ── HybridParticipantCapability — wire value constants ────────────────────
 
-    @Test
-    fun `HYBRID_EXECUTE_FULL wireValue is hybrid_execute_full`() {
-        assertEquals("hybrid_execute_full", HybridParticipantCapability.HYBRID_EXECUTE_FULL.wireValue)
-    }
-
-    @Test
-    fun `STAGED_MESH_SUBTASK wireValue is staged_mesh_subtask`() {
-        assertEquals("staged_mesh_subtask", HybridParticipantCapability.STAGED_MESH_SUBTASK.wireValue)
-    }
-
-    @Test
-    fun `PARALLEL_SUBTASK wireValue is parallel_subtask`() {
-        assertEquals("parallel_subtask", HybridParticipantCapability.PARALLEL_SUBTASK.wireValue)
-    }
-
-    @Test
-    fun `WEBRTC_PEER_TRANSPORT wireValue is webrtc_peer_transport`() {
-        assertEquals("webrtc_peer_transport", HybridParticipantCapability.WEBRTC_PEER_TRANSPORT.wireValue)
-    }
-
-    @Test
-    fun `BARRIER_COORDINATION wireValue is barrier_coordination`() {
-        assertEquals("barrier_coordination", HybridParticipantCapability.BARRIER_COORDINATION.wireValue)
-    }
-
-    @Test
-    fun `all HybridParticipantCapability wire values are distinct`() {
-        val values = HybridParticipantCapability.entries.map { it.wireValue }
-        assertEquals(
-            "All HybridParticipantCapability wire values must be distinct",
-            values.size,
-            values.distinct().size
-        )
-    }
-
     // ── HybridParticipantCapability — support levels ──────────────────────────
-
-    @Test
-    fun `HYBRID_EXECUTE_FULL supportLevel is AVAILABLE`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.AVAILABLE,
-            HybridParticipantCapability.HYBRID_EXECUTE_FULL.supportLevel
-        )
-    }
-
-    @Test
-    fun `STAGED_MESH_SUBTASK supportLevel is AVAILABLE`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.AVAILABLE,
-            HybridParticipantCapability.STAGED_MESH_SUBTASK.supportLevel
-        )
-    }
-
-    @Test
-    fun `PARALLEL_SUBTASK supportLevel is AVAILABLE`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.AVAILABLE,
-            HybridParticipantCapability.PARALLEL_SUBTASK.supportLevel
-        )
-    }
-
-    @Test
-    fun `WEBRTC_PEER_TRANSPORT supportLevel is MINIMAL_COMPAT`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.MINIMAL_COMPAT,
-            HybridParticipantCapability.WEBRTC_PEER_TRANSPORT.supportLevel
-        )
-    }
-
-    @Test
-    fun `BARRIER_COORDINATION supportLevel is AVAILABLE`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.AVAILABLE,
-            HybridParticipantCapability.BARRIER_COORDINATION.supportLevel
-        )
-    }
 
     // ── HybridParticipantCapability.SupportLevel — wire values ───────────────
 
-    @Test
-    fun `SupportLevel AVAILABLE wireValue is available`() {
-        assertEquals("available", HybridParticipantCapability.SupportLevel.AVAILABLE.wireValue)
-    }
-
-    @Test
-    fun `SupportLevel MINIMAL_COMPAT wireValue is minimal_compat`() {
-        assertEquals("minimal_compat", HybridParticipantCapability.SupportLevel.MINIMAL_COMPAT.wireValue)
-    }
-
-    @Test
-    fun `SupportLevel NOT_YET_IMPLEMENTED wireValue is not_yet_implemented`() {
-        assertEquals("not_yet_implemented", HybridParticipantCapability.SupportLevel.NOT_YET_IMPLEMENTED.wireValue)
-    }
-
-    @Test
-    fun `all three SupportLevel wire values are distinct`() {
-        val values = HybridParticipantCapability.SupportLevel.entries.map { it.wireValue }
-        assertEquals(
-            "All SupportLevel wire values must be distinct",
-            values.size,
-            values.distinct().size
-        )
-    }
-
     // ── HybridParticipantCapability — availableCapabilities / deferredCapabilities
 
-    @Test
-    fun `availableCapabilities includes STAGED_MESH_SUBTASK`() {
-        assertTrue(
-            "STAGED_MESH_SUBTASK must be in availableCapabilities",
-            HybridParticipantCapability.availableCapabilities()
-                .contains(HybridParticipantCapability.STAGED_MESH_SUBTASK)
-        )
-    }
-
-    @Test
-    fun `availableCapabilities includes PARALLEL_SUBTASK`() {
-        assertTrue(
-            "PARALLEL_SUBTASK must be in availableCapabilities",
-            HybridParticipantCapability.availableCapabilities()
-                .contains(HybridParticipantCapability.PARALLEL_SUBTASK)
-        )
-    }
-
-    @Test
-    fun `availableCapabilities includes HYBRID_EXECUTE_FULL`() {
-        assertTrue(
-            "HYBRID_EXECUTE_FULL must be in availableCapabilities",
-            HybridParticipantCapability.availableCapabilities()
-                .contains(HybridParticipantCapability.HYBRID_EXECUTE_FULL)
-        )
-    }
-
-    @Test
-    fun `deferredCapabilities does NOT include HYBRID_EXECUTE_FULL`() {
-        assertFalse(
-            "HYBRID_EXECUTE_FULL must NOT be in deferredCapabilities",
-            HybridParticipantCapability.deferredCapabilities()
-                .contains(HybridParticipantCapability.HYBRID_EXECUTE_FULL)
-        )
-    }
-
-    @Test
-    fun `deferredCapabilities does NOT include BARRIER_COORDINATION`() {
-        assertFalse(
-            "BARRIER_COORDINATION must NOT be in deferredCapabilities",
-            HybridParticipantCapability.deferredCapabilities()
-                .contains(HybridParticipantCapability.BARRIER_COORDINATION)
-        )
-    }
-
-    @Test
-    fun `deferredCapabilities does NOT include STAGED_MESH_SUBTASK`() {
-        assertFalse(
-            "STAGED_MESH_SUBTASK must NOT be in deferredCapabilities",
-            HybridParticipantCapability.deferredCapabilities()
-                .contains(HybridParticipantCapability.STAGED_MESH_SUBTASK)
-        )
-    }
-
     // ── HybridParticipantCapability — fromWireValue ───────────────────────────
-
-    @Test
-    fun `fromWireValue returns correct entry for hybrid_execute_full`() {
-        assertEquals(
-            HybridParticipantCapability.HYBRID_EXECUTE_FULL,
-            HybridParticipantCapability.fromWireValue("hybrid_execute_full")
-        )
-    }
-
-    @Test
-    fun `fromWireValue returns correct entry for staged_mesh_subtask`() {
-        assertEquals(
-            HybridParticipantCapability.STAGED_MESH_SUBTASK,
-            HybridParticipantCapability.fromWireValue("staged_mesh_subtask")
-        )
-    }
-
-    @Test
-    fun `fromWireValue returns null for unknown wire value`() {
-        assertNull(
-            "Unknown wire value must return null",
-            HybridParticipantCapability.fromWireValue("completely_unknown_capability")
-        )
-    }
 
     // ── GalaxyLogger — TAG_APP_LIFECYCLE and TAG_HYBRID_PARTICIPANT ───────────
 
@@ -492,105 +311,9 @@ class Pr60AndroidLifecycleHardeningTest {
 
     // ── AndroidLifecycleRecoveryContract — process recreation boundary ────────
 
-    @Test
-    fun `PROCESS_RECREATION_BOUNDARY contains SURVIVES_PROCESS_RECREATION key`() {
-        assertTrue(
-            "PROCESS_RECREATION_BOUNDARY must contain SURVIVES_PROCESS_RECREATION",
-            AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY
-                .containsKey(AndroidLifecycleRecoveryContract.SURVIVES_PROCESS_RECREATION)
-        )
-    }
-
-    @Test
-    fun `PROCESS_RECREATION_BOUNDARY contains LOST_ON_PROCESS_RECREATION key`() {
-        assertTrue(
-            "PROCESS_RECREATION_BOUNDARY must contain LOST_ON_PROCESS_RECREATION",
-            AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY
-                .containsKey(AndroidLifecycleRecoveryContract.LOST_ON_PROCESS_RECREATION)
-        )
-    }
-
-    @Test
-    fun `survived list includes crossDeviceEnabled`() {
-        val survived = AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY[
-            AndroidLifecycleRecoveryContract.SURVIVES_PROCESS_RECREATION
-        ] ?: emptyList<String>()
-        assertTrue(
-            "Survived list must mention crossDeviceEnabled",
-            survived.any { it.contains("crossDeviceEnabled", ignoreCase = true) }
-        )
-    }
-
-    @Test
-    fun `lost list includes DurableSessionContinuityRecord`() {
-        val lost = AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY[
-            AndroidLifecycleRecoveryContract.LOST_ON_PROCESS_RECREATION
-        ] ?: emptyList<String>()
-        assertTrue(
-            "Lost list must mention DurableSessionContinuityRecord",
-            lost.any { it.contains("DurableSessionContinuityRecord", ignoreCase = true) }
-        )
-    }
-
-    @Test
-    fun `lost list includes in-flight task state`() {
-        val lost = AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY[
-            AndroidLifecycleRecoveryContract.LOST_ON_PROCESS_RECREATION
-        ] ?: emptyList<String>()
-        assertTrue(
-            "Lost list must mention in-flight task state",
-            lost.any { it.contains("task", ignoreCase = true) }
-        )
-    }
-
     // ── AndroidLifecycleRecoveryContract — transient disconnect recovery ──────
 
-    @Test
-    fun `TRANSIENT_DISCONNECT_RECOVERY contains android_recovers_locally key`() {
-        assertTrue(
-            "TRANSIENT_DISCONNECT_RECOVERY must contain android_recovers_locally",
-            AndroidLifecycleRecoveryContract.TRANSIENT_DISCONNECT_RECOVERY
-                .containsKey("android_recovers_locally")
-        )
-    }
-
-    @Test
-    fun `TRANSIENT_DISCONNECT_RECOVERY contains v2_must_handle key`() {
-        assertTrue(
-            "TRANSIENT_DISCONNECT_RECOVERY must contain v2_must_handle",
-            AndroidLifecycleRecoveryContract.TRANSIENT_DISCONNECT_RECOVERY
-                .containsKey("v2_must_handle")
-        )
-    }
-
     // ── AndroidLifecycleRecoveryContract — hybrid limitations ─────────────────
-
-    @Test
-    fun `HYBRID_LIMITATIONS contains HYBRID_EXECUTE_FULL wire value key`() {
-        assertTrue(
-            "HYBRID_LIMITATIONS must contain HYBRID_EXECUTE_FULL wire value",
-            AndroidLifecycleRecoveryContract.HYBRID_LIMITATIONS
-                .containsKey(HybridParticipantCapability.HYBRID_EXECUTE_FULL.wireValue)
-        )
-    }
-
-    @Test
-    fun `HYBRID_LIMITATIONS contains WEBRTC_PEER_TRANSPORT wire value key`() {
-        assertTrue(
-            "HYBRID_LIMITATIONS must contain WEBRTC_PEER_TRANSPORT wire value",
-            AndroidLifecycleRecoveryContract.HYBRID_LIMITATIONS
-                .containsKey(HybridParticipantCapability.WEBRTC_PEER_TRANSPORT.wireValue)
-        )
-    }
-
-    @Test
-    fun `HYBRID_LIMITATIONS contains BARRIER_COORDINATION wire value key`() {
-        assertTrue(
-            "HYBRID_LIMITATIONS must contain BARRIER_COORDINATION wire value",
-            AndroidLifecycleRecoveryContract.HYBRID_LIMITATIONS
-                .containsKey(HybridParticipantCapability.BARRIER_COORDINATION.wireValue)
-        )
-    }
 
     // ── RuntimeController.onAppLifecycleTransition — state integration ────────
 

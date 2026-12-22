@@ -1,5 +1,7 @@
 # P2 + P3 Implementation Guide
 
+> **2026-12-22 标注**：本文提到的一部分契约 / 审计类已经删除（只声明、没有任何生产代码调用），清单见 [`CHANGELOG.md`](CHANGELOG.md)；其余内容没有重核。
+
 > **Historical document.** "P2" and "P3" are internal development-phase labels; they are
 > not product feature names. For the current canonical architecture see
 > [`docs/architecture.md`](architecture.md). For canonical component descriptions and

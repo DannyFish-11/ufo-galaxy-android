@@ -201,7 +201,7 @@ object GalaxyLogger {
     /**
      * PR-32 — Fired for key events in the staged-mesh target execution path.
      *
-     * Emitted by [com.ufo.galaxy.runtime.StagedMeshExecutionTarget] for:
+     * Emitted by StagedMeshExecutionTarget(已删除) for:
      * - `staged_mesh_accept`  — subtask accepted and dispatched to the pipeline.
      * - `staged_mesh_blocked` — subtask rejected by a rollout-control gate.
      * - `staged_mesh_result`  — subtask execution completed (success, failure, or cancelled).
@@ -368,7 +368,7 @@ object GalaxyLogger {
      * use, supporting evidence-based retirement sequencing.
      *
      * Required fields: `event`, `surface_id`
-     * ([com.ufo.galaxy.runtime.CompatibilitySurfaceRetirementRegistry.CompatibilitySurfaceEntry.surfaceId]),
+     * (CompatibilitySurfaceRetirementRegistry.CompatibilitySurfaceEntry.surfaceId(已删除)),
      * `tier` (lowercase retirement tier name: `"high_risk_active"`, `"retire_after_migration"`,
      * `"retire_after_coordination"`, or `"decommission_candidate"`).
      *
@@ -394,7 +394,7 @@ object GalaxyLogger {
      * PR-2 — Fired when a formation rebalance event is evaluated or emitted.
      *
      * Emitted by [com.ufo.galaxy.runtime.FormationParticipationRebalancer] and
-     * [com.ufo.galaxy.coordination.FormationCoordinationSurface] on all formation
+     * FormationCoordinationSurface(已删除) on all formation
      * rebalance and recovery-related events:
      *
      * - `formation_readiness_changed`          — participant readiness/participation state changed.
@@ -435,7 +435,7 @@ object GalaxyLogger {
     const val TAG_FORMATION_ROLE = "GALAXY:FORMATION:ROLE"
 
     /**
-     * PR-2 — Fired when [com.ufo.galaxy.coordination.FormationCoordinationSurface] processes
+     * PR-2 — Fired when FormationCoordinationSurface(已删除) processes
      * a participant health state change.
      *
      * Required fields: `event`, `health_state`, `continuation_mode`.
@@ -474,22 +474,22 @@ object GalaxyLogger {
     /**
      * PR-38 — Fired when a protocol convergence boundary enforcement event occurs.
      *
-     * Emitted when the [com.ufo.galaxy.runtime.ProtocolConvergenceBoundary] or a
+     * Emitted when the ProtocolConvergenceBoundary(已删除) or a
      * convergence-aware component detects that a protocol/runtime interaction surface
      * is being accessed in a way that requires convergence tracking.
      *
      * Event vocabulary:
-     * - `isolated_surface_accessed`  — an [ProtocolConvergenceBoundary.SurfaceConvergenceStatus.ISOLATED]
+     * - `isolated_surface_accessed`  — an ProtocolConvergenceBoundary.SurfaceConvergenceStatus.ISOLATED(已删除)
      *   surface was exercised; serves as an observability signal for remaining transitional usage.
-     * - `converging_surface_accessed`— a [ProtocolConvergenceBoundary.SurfaceConvergenceStatus.CONVERGING]
+     * - `converging_surface_accessed`— a ProtocolConvergenceBoundary.SurfaceConvergenceStatus.CONVERGING(已删除)
      *   surface was exercised; tracks how frequently the transitional paths are hit.
      * - `canonical_path_confirmed`   — the canonical protocol interaction path was confirmed
      *   at a boundary check point.
      *
      * Required fields: `event`, `surface_id`
-     * ([com.ufo.galaxy.runtime.ProtocolConvergenceBoundary.ProtocolSurfaceConvergenceEntry.surfaceId]),
+     * (ProtocolConvergenceBoundary.ProtocolSurfaceConvergenceEntry.surfaceId(已删除)),
      * `status` (wire value from
-     * [com.ufo.galaxy.runtime.ProtocolConvergenceBoundary.SurfaceConvergenceStatus.wireValue]).
+     * ProtocolConvergenceBoundary.SurfaceConvergenceStatus.wireValue(已删除)).
      *
      * Example:
      * ```json
@@ -619,7 +619,7 @@ object GalaxyLogger {
     const val TAG_APP_LIFECYCLE = "GALAXY:APP:LIFECYCLE"
 
     /**
-     * PR-60 — Fired when a [com.ufo.galaxy.runtime.HybridParticipantCapability] limitation
+     * PR-60 — Fired when a HybridParticipantCapability(已删除) limitation
      * is reported in response to a hybrid/distributed execution request.
      *
      * Provides a structured, non-silent record for every case where Android responds to a
@@ -627,8 +627,8 @@ object GalaxyLogger {
      * by this tag to identify which hybrid capabilities are triggering limitations.
      *
      * Required fields: `event` (`"hybrid_capability_limitation"`), `capability` (wire value
-     * from [com.ufo.galaxy.runtime.HybridParticipantCapability.wireValue]), `support_level`
-     * (wire value from [com.ufo.galaxy.runtime.HybridParticipantCapability.SupportLevel.wireValue]).
+     * from HybridParticipantCapability.wireValue(已删除)), `support_level`
+     * (wire value from HybridParticipantCapability.SupportLevel.wireValue(已删除)).
      *
      * Optional fields: `task_id`, `reason`.
      *

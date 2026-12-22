@@ -5,7 +5,6 @@ import com.ufo.galaxy.shared.protocol.MsgType
 import com.ufo.galaxy.protocol.PeerAnnouncePayload
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -16,7 +15,7 @@ import org.junit.Test
  *
  * Acceptance and regression test suite validating all PR-36 additions:
  *
- *  1. **[LongTailCompatibilityRegistry]** — PEER_ANNOUNCE promoted from TRANSITIONAL to PROMOTED.
+ *  1. **LongTailCompatibilityRegistry(已删除)** — PEER_ANNOUNCE promoted from TRANSITIONAL to PROMOTED.
  *     - PEER_ANNOUNCE entry exists and is PROMOTED.
  *     - promotedTypes set now contains 4 entries (3 from PR-35 + PEER_ANNOUNCE).
  *     - transitionalTypes set no longer contains PEER_ANNOUNCE.
@@ -39,7 +38,7 @@ import org.junit.Test
  *     - TAG_PEER_ANNOUNCE is distinct from TAG_PEER_EXCHANGE.
  *     - TAG_PEER_ANNOUNCE is distinct from TAG_LONG_TAIL_COMPAT.
  *
- *  4. **[CompatibilitySurfaceRetirementRegistry]** — registry updated to reflect PR-36.
+ *  4. **CompatibilitySurfaceRetirementRegistry(已删除)** — registry updated to reflect PR-36.
  *     - runtime_registration_error_string_bridge is now RETIRE_AFTER_MIGRATION (was HIGH_RISK_ACTIVE).
  *     - dispatch_adapter_peer_announce_transitional is now DECOMMISSION_CANDIDATE (was RETIRE_AFTER_COORDINATION).
  *     - HIGH_RISK_ACTIVE count is now 3 (was 4).
@@ -98,65 +97,6 @@ class Pr36CompatRetirementHardeningTest {
     // ══════════════════════════════════════════════════════════════════════════
     // 1. LongTailCompatibilityRegistry — PEER_ANNOUNCE promotion
     // ══════════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `PEER_ANNOUNCE entry exists and is PROMOTED in PR-36`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.PEER_ANNOUNCE)
-        assertNotNull("PEER_ANNOUNCE must be registered in LongTailCompatibilityRegistry", entry)
-        assertEquals(
-            "PEER_ANNOUNCE must be PROMOTED after PR-36 stateful handler promotion",
-            LongTailCompatibilityRegistry.CompatTier.PROMOTED,
-            entry!!.tier
-        )
-    }
-
-    @Test
-    fun `PEER_ANNOUNCE is not in transitionalTypes after PR-36 promotion`() {
-        assertFalse(
-            "PEER_ANNOUNCE must not appear in transitionalTypes after PR-36",
-            MsgType.PEER_ANNOUNCE in LongTailCompatibilityRegistry.transitionalTypes
-        )
-    }
-
-    @Test
-    fun `PEER_ANNOUNCE is in promotedTypes after PR-36 promotion`() {
-        assertTrue(
-            "PEER_ANNOUNCE must appear in promotedTypes after PR-36",
-            MsgType.PEER_ANNOUNCE in LongTailCompatibilityRegistry.promotedTypes
-        )
-    }
-
-    @Test
-    fun `promoted type count is 4 after PR-36`() {
-        assertEquals(
-            "promotedTypes must contain exactly 4 entries after PR-35 (3) + PR-36 (PEER_ANNOUNCE)",
-            4,
-            LongTailCompatibilityRegistry.promotedTypes.size
-        )
-    }
-
-    @Test
-    fun `transitional type count is 10 after PR-36 PEER_ANNOUNCE promotion`() {
-        assertEquals(
-            "transitionalTypes must contain exactly 10 entries after PR-36 promotes PEER_ANNOUNCE",
-            10,
-            LongTailCompatibilityRegistry.transitionalTypes.size
-        )
-    }
-
-    @Test
-    fun `all promoted entries including PEER_ANNOUNCE have null transitionalNote`() {
-        val promotedEntries = LongTailCompatibilityRegistry.byTier(
-            LongTailCompatibilityRegistry.CompatTier.PROMOTED
-        )
-        assertTrue("at least one promoted entry must exist", promotedEntries.isNotEmpty())
-        for (entry in promotedEntries) {
-            assertNull(
-                "PROMOTED entry ${entry.type.value} must have null transitionalNote",
-                entry.transitionalNote
-            )
-        }
-    }
 
     // ══════════════════════════════════════════════════════════════════════════
     // 2. PeerAnnouncePayload — typed model
@@ -266,94 +206,6 @@ class Pr36CompatRetirementHardeningTest {
     // ══════════════════════════════════════════════════════════════════════════
     // 4. CompatibilitySurfaceRetirementRegistry — PR-36 state
     // ══════════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `registrationError bridge is RETIRE_AFTER_MIGRATION after PR-36 consumer migration`() {
-        val entry = CompatibilitySurfaceRetirementRegistry.forId(
-            "runtime_registration_error_string_bridge"
-        )
-        assertNotNull("registrationError bridge must remain in registry", entry)
-        assertEquals(
-            "registrationError bridge must be RETIRE_AFTER_MIGRATION; consumers migrated in PR-36",
-            CompatibilitySurfaceRetirementRegistry.RetirementTier.RETIRE_AFTER_MIGRATION,
-            entry!!.retirementTier
-        )
-    }
-
-    @Test
-    fun `PEER_ANNOUNCE dispatch adapter is DECOMMISSION_CANDIDATE after PR-36 promotion`() {
-        val entry = CompatibilitySurfaceRetirementRegistry.forId(
-            "dispatch_adapter_peer_announce_transitional"
-        )
-        assertNotNull("PEER_ANNOUNCE adapter entry must remain in registry", entry)
-        assertEquals(
-            "PEER_ANNOUNCE adapter must be DECOMMISSION_CANDIDATE; minimal-compat path no longer exercised",
-            CompatibilitySurfaceRetirementRegistry.RetirementTier.DECOMMISSION_CANDIDATE,
-            entry!!.retirementTier
-        )
-    }
-
-    @Test
-    fun `HIGH_RISK_ACTIVE count is 3 after PR-36 registrationError migration`() {
-        assertEquals(
-            "exactly 3 HIGH_RISK_ACTIVE entries expected after PR-36",
-            3,
-            CompatibilitySurfaceRetirementRegistry.byTier(
-                CompatibilitySurfaceRetirementRegistry.RetirementTier.HIGH_RISK_ACTIVE
-            ).size
-        )
-    }
-
-    @Test
-    fun `RETIRE_AFTER_MIGRATION count is 3 after PR-36`() {
-        assertEquals(
-            "exactly 3 RETIRE_AFTER_MIGRATION entries expected after PR-36",
-            3,
-            CompatibilitySurfaceRetirementRegistry.byTier(
-                CompatibilitySurfaceRetirementRegistry.RetirementTier.RETIRE_AFTER_MIGRATION
-            ).size
-        )
-    }
-
-    @Test
-    fun `RETIRE_AFTER_COORDINATION count is 10 after PR-36 PEER_ANNOUNCE promotion`() {
-        assertEquals(
-            "exactly 10 RETIRE_AFTER_COORDINATION entries expected after PR-36",
-            10,
-            CompatibilitySurfaceRetirementRegistry.byTier(
-                CompatibilitySurfaceRetirementRegistry.RetirementTier.RETIRE_AFTER_COORDINATION
-            ).size
-        )
-    }
-
-    @Test
-    fun `DECOMMISSION_CANDIDATE count is 3 after PR-36 PEER_ANNOUNCE promotion`() {
-        assertEquals(
-            "exactly 3 DECOMMISSION_CANDIDATE entries expected after PR-36",
-            3,
-            CompatibilitySurfaceRetirementRegistry.byTier(
-                CompatibilitySurfaceRetirementRegistry.RetirementTier.DECOMMISSION_CANDIDATE
-            ).size
-        )
-    }
-
-    @Test
-    fun `highRiskSurfaceIds does not contain registrationError bridge id after PR-36`() {
-        val highRisk = CompatibilitySurfaceRetirementRegistry.highRiskSurfaceIds
-        assertFalse(
-            "runtime_registration_error_string_bridge must not be in highRiskSurfaceIds after PR-36 deprecation",
-            highRisk.contains("runtime_registration_error_string_bridge")
-        )
-    }
-
-    @Test
-    fun `decommissionCandidateIds contains PEER_ANNOUNCE adapter id after PR-36`() {
-        val candidates = CompatibilitySurfaceRetirementRegistry.decommissionCandidateIds
-        assertTrue(
-            "dispatch_adapter_peer_announce_transitional must be in decommissionCandidateIds after PR-36",
-            candidates.contains("dispatch_adapter_peer_announce_transitional")
-        )
-    }
 
     // ══════════════════════════════════════════════════════════════════════════
     // 5. MsgType.PEER_ANNOUNCE — wire contract stability

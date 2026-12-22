@@ -109,12 +109,12 @@ package com.ufo.galaxy.runtime
  *                                out-of-order delivery and reject stale duplicates.
  * @property delegatedFlowId      (PR-bridge) Stable identifier for the V2 canonical delegated
  *                                flow entity this signal belongs to.  Sourced from
- *                                [com.ufo.galaxy.runtime.AndroidDelegatedFlowBridge.delegatedFlowId]
+ *                                AndroidDelegatedFlowBridge.delegatedFlowId(已删除)
  *                                when available; `null` for pre-bridge signals.  The host can use
  *                                this to correlate the signal with its canonical flow entity.
  * @property flowLineageId        (PR-bridge) Lineage identity of the V2 canonical delegated flow
  *                                entity.  Sourced from
- *                                [com.ufo.galaxy.runtime.AndroidDelegatedFlowBridge.flowLineageId]
+ *                                AndroidDelegatedFlowBridge.flowLineageId(已删除)
  *                                when available; `null` for pre-bridge signals.
  */
 data class DelegatedExecutionSignal(
@@ -415,7 +415,7 @@ data class DelegatedExecutionSignal(
          *
          * Present in [toMetadataMap] when [delegatedFlowId] is non-null.
          * Absent for signals emitted before PR-bridge.
-         * Value type: String — sourced from [AndroidDelegatedFlowBridge.delegatedFlowId].
+         * Value type: String — sourced from AndroidDelegatedFlowBridge.delegatedFlowId(已删除).
          */
         const val KEY_DELEGATED_FLOW_ID = "exec_signal_delegated_flow_id"
 
@@ -424,7 +424,7 @@ data class DelegatedExecutionSignal(
          *
          * Present in [toMetadataMap] when [flowLineageId] is non-null.
          * Absent for signals emitted before PR-bridge.
-         * Value type: String — sourced from [AndroidDelegatedFlowBridge.flowLineageId].
+         * Value type: String — sourced from AndroidDelegatedFlowBridge.flowLineageId(已删除).
          */
         const val KEY_FLOW_LINEAGE_ID = "exec_signal_flow_lineage_id"
 

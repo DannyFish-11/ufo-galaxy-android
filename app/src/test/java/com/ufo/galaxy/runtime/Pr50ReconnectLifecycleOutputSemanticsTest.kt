@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -632,53 +630,4 @@ class Pr50ReconnectLifecycleOutputSemanticsTest {
 
     // ── StabilizationBaseline — PR-50 entries ─────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline has exactly three PR-50 entries`() {
-        val pr50Entries = StabilizationBaseline.entries.filter { it.introducedPr == 50 }
-        assertEquals("exactly three PR-50 entries expected", 3, pr50Entries.size)
-    }
-
-    @Test
-    fun `v2-device-degraded-durable-session-id is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("v2-device-degraded-durable-session-id")
-        assertNotNull("v2-device-degraded-durable-session-id must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `v2-device-degraded-session-continuity-epoch is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("v2-device-degraded-session-continuity-epoch")
-        assertNotNull("v2-device-degraded-session-continuity-epoch must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `runtime-controller-recovery-v2-unconditional is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-recovery-v2-unconditional")
-        assertNotNull("runtime-controller-recovery-v2-unconditional must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `all PR-50 entries have EXTEND guidance`() {
-        val pr50Entries = StabilizationBaseline.entries.filter { it.introducedPr == 50 }
-        pr50Entries.forEach { entry ->
-            assertEquals(
-                "PR-50 entry '${entry.surfaceId}' must have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry.extensionGuidance
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-50 entries have non-blank rationale`() {
-        val pr50Entries = StabilizationBaseline.entries.filter { it.introducedPr == 50 }
-        pr50Entries.forEach { entry ->
-            assertTrue(
-                "PR-50 entry '${entry.surfaceId}' must have non-blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
 }

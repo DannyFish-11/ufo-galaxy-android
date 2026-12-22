@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -512,18 +510,6 @@ class Pr116AndroidContinuityRecoveryStateModelTest {
     }
 
     // ─── 9. StabilizationBaseline registration ───────────────────────────────
-
-    @Test
-    fun `android-continuity-recovery-state-model is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("android-continuity-recovery-state-model")
-        assertNotNull("android-continuity-recovery-state-model must be registered", entry)
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-        assertEquals(116, entry.introducedPr)
-    }
 
     // ─── 10. unifiedRecoveryPhase StateFlow on RuntimeController ─────────────
 

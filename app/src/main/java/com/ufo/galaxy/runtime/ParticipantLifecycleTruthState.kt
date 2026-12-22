@@ -47,7 +47,7 @@ package com.ufo.galaxy.runtime
  * [fromFormal] provides a conservative mapping from the five formal states to this
  * nine-state model.  Because [FormalParticipantLifecycleState] lacks re-registration and
  * re-alignment context, callers must supply additional recovery context when constructing
- * a [ParticipantLifecycleTruthReport] to distinguish [RECOVERED] / [RE_REGISTERING] /
+ * a ParticipantLifecycleTruthReport(已删除) to distinguish [RECOVERED] / [RE_REGISTERING] /
  * [CAPABILITY_RE_ALIGNED] from the general [RECOVERING] state.
  *
  * ## Recovery intermediate states
@@ -61,8 +61,6 @@ package com.ufo.galaxy.runtime
  *  - [CAPABILITY_RE_ALIGNED]: capability re-advertisement succeeded; participant may
  *    now return to [ACTIVE] or remain in [DEGRADED] if runtime health is impaired.
  *
- * @see ParticipantLifecycleTruthReport
- * @see ParticipantLifecycleTruthReportBuilder
  * @see FormalParticipantLifecycleState
  */
 enum class ParticipantLifecycleTruthState(
@@ -143,8 +141,8 @@ enum class ParticipantLifecycleTruthState(
      * (see [RE_REGISTERING] and [CAPABILITY_RE_ALIGNED]).
      *
      * A RECOVERED participant without completed re-registration must not be treated as
-     * ACTIVE.  Check [ParticipantLifecycleTruthReport.reRegistrationOutcome] and
-     * [ParticipantLifecycleTruthReport.capabilityAlignmentStatus] before treating as
+     * ACTIVE.  Check ParticipantLifecycleTruthReport.reRegistrationOutcome(已删除) and
+     * ParticipantLifecycleTruthReport.capabilityAlignmentStatus(已删除) before treating as
      * ACTIVE or DEGRADED.
      */
     RECOVERED(
@@ -186,7 +184,7 @@ enum class ParticipantLifecycleTruthState(
      * consistent with the current runtime state.  The participant may now transition to
      * [ACTIVE] (if runtime is healthy) or [DEGRADED] (if runtime health is impaired).
      *
-     * Check [ParticipantLifecycleTruthReport.recoveredButDegraded] to determine whether
+     * Check ParticipantLifecycleTruthReport.recoveredButDegraded(已删除) to determine whether
      * the re-aligned participant is returning to ACTIVE or DEGRADED.
      */
     CAPABILITY_RE_ALIGNED(
@@ -212,7 +210,7 @@ enum class ParticipantLifecycleTruthState(
          * This mapping is **conservative**: it cannot distinguish [RECOVERED],
          * [RE_REGISTERING], or [CAPABILITY_RE_ALIGNED] from [RECOVERING] because
          * [FormalParticipantLifecycleState] collapses these into [RECOVERING].
-         * Use [ParticipantLifecycleTruthReportBuilder] to derive the full truth state
+         * Use ParticipantLifecycleTruthReportBuilder(已删除) to derive the full truth state
          * from multi-dimensional runtime context.
          *
          * | [FormalParticipantLifecycleState] | [ParticipantLifecycleTruthState] |

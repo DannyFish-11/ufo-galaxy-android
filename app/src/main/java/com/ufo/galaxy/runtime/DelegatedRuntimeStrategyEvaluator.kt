@@ -108,13 +108,13 @@ import java.util.UUID
  * |---------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
  * | [INTEGRATION_GOVERNANCE_EVALUATOR]                      | [DelegatedRuntimePostGraduationGovernanceEvaluator]                       | Governance prerequisite: strategy builds on post-graduation governance signals.                               |
  * | [INTEGRATION_ACCEPTANCE_EVALUATOR]                      | [DelegatedRuntimeAcceptanceEvaluator]                                     | Acceptance evidence source: contract stability draws from acceptance layer signals.                           |
- * | [INTEGRATION_TRUTH_OWNER]                               | [AndroidLocalTruthOwnershipCoordinator]                                   | Truth governance trend observation source.                                                                    |
+ * | [INTEGRATION_TRUTH_OWNER]                               | AndroidLocalTruthOwnershipCoordinator(已删除)                                   | Truth governance trend observation source.                                                                    |
  * | [INTEGRATION_RESULT_CONVERGENCE]                        | [AndroidFlowAwareResultConvergenceParticipant]                            | Result governance trend observation source.                                                                   |
- * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | [AndroidCanonicalExecutionEventOwner]                                     | Execution governance trend observation source.                                                                |
- * | [INTEGRATION_COMPAT_BLOCKING]                           | [AndroidCompatLegacyBlockingParticipant]                                  | Compat governance trend and rollout maturity observation source.                                              |
+ * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | AndroidCanonicalExecutionEventOwner(已删除)                                     | Execution governance trend observation source.                                                                |
+ * | [INTEGRATION_COMPAT_BLOCKING]                           | AndroidCompatLegacyBlockingParticipant(已删除)                                  | Compat governance trend and rollout maturity observation source.                                              |
  * | [INTEGRATION_RECOVERY_OWNER]                            | [AndroidRecoveryParticipationOwner]                                       | Continuity governance trend observation source.                                                               |
  * | [INTEGRATION_RUNTIME_CONTROLLER]                        | [RuntimeController]                                                       | Strategy snapshot emission; artifacts forwarded via reconciliation signal.                                    |
- * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | [AndroidDelegatedFlowBridge]                                              | Flow-level strategy alignment; strategy snapshot consumed at the program strategy bridge.                     |
+ * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | AndroidDelegatedFlowBridge(已删除)                                              | Flow-level strategy alignment; strategy snapshot consumed at the program strategy bridge.                     |
  *
  * ## Thread safety
  *
@@ -138,10 +138,7 @@ import java.util.UUID
  * @see DelegatedRuntimeStrategySnapshot
  * @see DelegatedRuntimePostGraduationGovernanceEvaluator
  * @see DelegatedRuntimeAcceptanceEvaluator
- * @see AndroidLocalTruthOwnershipCoordinator
  * @see AndroidFlowAwareResultConvergenceParticipant
- * @see AndroidCanonicalExecutionEventOwner
- * @see AndroidCompatLegacyBlockingParticipant
  * @see AndroidRecoveryParticipationOwner
  */
 class DelegatedRuntimeStrategyEvaluator {
@@ -494,7 +491,7 @@ class DelegatedRuntimeStrategyEvaluator {
         const val INTEGRATION_ACCEPTANCE_EVALUATOR = "DelegatedRuntimeAcceptanceEvaluator"
 
         /**
-         * Integration point identifier for [AndroidLocalTruthOwnershipCoordinator].
+         * Integration point identifier for AndroidLocalTruthOwnershipCoordinator(已删除).
          *
          * Truth owner: supplies the truth governance trend observation signal for
          * [DelegatedRuntimeStrategyDimension.GOVERNANCE_TREND].
@@ -510,7 +507,7 @@ class DelegatedRuntimeStrategyEvaluator {
         const val INTEGRATION_RESULT_CONVERGENCE = "AndroidFlowAwareResultConvergenceParticipant"
 
         /**
-         * Integration point identifier for [AndroidCanonicalExecutionEventOwner].
+         * Integration point identifier for AndroidCanonicalExecutionEventOwner(已删除).
          *
          * Execution event owner: supplies the canonical execution governance trend
          * observation signal for [DelegatedRuntimeStrategyDimension.GOVERNANCE_TREND].
@@ -518,7 +515,7 @@ class DelegatedRuntimeStrategyEvaluator {
         const val INTEGRATION_EXECUTION_EVENT_OWNER = "AndroidCanonicalExecutionEventOwner"
 
         /**
-         * Integration point identifier for [AndroidCompatLegacyBlockingParticipant].
+         * Integration point identifier for AndroidCompatLegacyBlockingParticipant(已删除).
          *
          * Compat blocking participant: supplies the compat governance trend and rollout
          * maturity observation signals for [DelegatedRuntimeStrategyDimension.GOVERNANCE_TREND]
@@ -543,7 +540,7 @@ class DelegatedRuntimeStrategyEvaluator {
         const val INTEGRATION_RUNTIME_CONTROLLER = "RuntimeController"
 
         /**
-         * Integration point identifier for [AndroidDelegatedFlowBridge].
+         * Integration point identifier for AndroidDelegatedFlowBridge(已删除).
          *
          * Delegated flow bridge: aligns flow-level strategy before program-level evolution
          * control decisions; strategy snapshot is consumed at the program strategy bridge.

@@ -469,28 +469,6 @@ class Pr05v2AndroidResultUplinkBoundaryTest {
     // 9. StabilizationBaseline registration
     // ══════════════════════════════════════════════════════════════════════════
 
-    @Test fun `android-result-uplink-boundary-contract is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("android-result-uplink-boundary-contract"))
-    }
-
-    @Test fun `android-result-uplink-boundary-contract has CANONICAL_STABLE stability`() {
-        val entry = StabilizationBaseline.forId("android-result-uplink-boundary-contract")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test fun `android-result-uplink-boundary-contract has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("android-result-uplink-boundary-contract")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry!!.extensionGuidance)
-    }
-
-    @Test fun `android-result-uplink-boundary-contract has introducedPr 96`() {
-        val entry = StabilizationBaseline.forId("android-result-uplink-boundary-contract")
-        assertNotNull(entry)
-        assertEquals(96, entry!!.introducedPr)
-    }
-
     // ══════════════════════════════════════════════════════════════════════════
     // 10. SCHEMA_VERSION constant
     // ══════════════════════════════════════════════════════════════════════════

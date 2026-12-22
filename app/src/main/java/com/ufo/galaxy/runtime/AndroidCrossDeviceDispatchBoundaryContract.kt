@@ -51,7 +51,7 @@ package com.ufo.galaxy.runtime
  * | [CanonicalDispatchChain] | 本合约消费 CanonicalDispatchChain.DispatchPathMode 定义的路径，并将其映射为 V2 对齐的边界类型 |
  * | [AndroidRuntimeObservabilityAuditContract] | 本合约使用 ExecutionPathTag 作为推导输入之一 |
  * | [AndroidParticipationSemanticNormalizationContract] | 本合约使用参与模式分类驱动边界推导优先级 |
- * | [AndroidMainchainEntryContract] | COMPAT_FALLBACK 路径对应 agent_runtime_bridge_compat_fallback 入口；LEGACY_BYPASS 对应 LEGACY_ENTRY |
+ * | AndroidMainchainEntryContract(已删除) | COMPAT_FALLBACK 路径对应 agent_runtime_bridge_compat_fallback 入口；LEGACY_BYPASS 对应 LEGACY_ENTRY |
  * | [AndroidBoundaryReliabilityContract] | 本合约关注 dispatch 边界类型，后者关注工程边界可靠性；两者在 GalaxyConnectionService 中并行填充 |
  *
  * ## V2 消费合约
@@ -66,7 +66,6 @@ package com.ufo.galaxy.runtime
  *
  * @see CanonicalDispatchChain
  * @see AndroidRuntimeObservabilityAuditContract
- * @see AndroidMainchainEntryContract
  * @see AndroidBoundaryReliabilityContract
  */
 object AndroidCrossDeviceDispatchBoundaryContract {

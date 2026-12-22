@@ -43,7 +43,7 @@ package com.ufo.galaxy.runtime
  *   [RuntimeController.connectIfEnabled] via the background-restore path.
  * - V2 will see a [V2MultiDeviceLifecycleEvent.DeviceConnected] (not Reconnected) because
  *   the attachment identity is fresh — V2 must treat process recreation as a new attachment,
- *   not as a resume.  See [AndroidLifecycleRecoveryContract] for the full boundary rules.
+ *   not as a resume.  See AndroidLifecycleRecoveryContract(已删除) for the full boundary rules.
  *
  * ## Wire values
  *
@@ -96,7 +96,7 @@ enum class AndroidAppLifecycleTransition(
      * reports [V2MultiDeviceLifecycleEvent.DeviceConnected] (not Reconnected) because the
      * durable session identity does not survive process death.
      *
-     * See [AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY] for the full list
+     * See AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY(已删除) for the full list
      * of what survives and what must be re-synchronised from V2.
      */
     PROCESS_RECREATED(

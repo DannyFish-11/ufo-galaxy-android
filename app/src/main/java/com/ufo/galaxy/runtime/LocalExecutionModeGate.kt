@@ -29,10 +29,10 @@ package com.ufo.galaxy.runtime
  *
  * ## Relationship to existing surfaces
  *
- *  - [AndroidAutonomyBoundary] (PR-78) declares *what* Android may decide autonomously
+ *  - AndroidAutonomyBoundary(已删除) (PR-78) declares *what* Android may decide autonomously
  *    in each mode.  This gate declares *when* and *how* the mode changes and what that
  *    means for V2.
- *  - [ParticipantRuntimeSemanticsBoundary] (PR-61) declares Android's truth domains.
+ *  - ParticipantRuntimeSemanticsBoundary(已删除) (PR-61) declares Android's truth domains.
  *    Mode-state is part of the `runtime_posture` truth domain that Android owns.
  *  - [CanonicalDispatchChain] (PR-11) documents the execution paths available in each
  *    mode.  This gate is the mode-transition authority that guards those paths.
@@ -48,9 +48,6 @@ package com.ufo.galaxy.runtime
  *  4. Treat [ExecutionModeState.LOCAL_ONLY] as "Android is live but not accepting
  *     cross-device tasks — do not count this as a disconnection".
  *
- * @see AndroidAutonomyBoundary
- * @see ParticipantRuntimeSemanticsBoundary
- * @see AndroidAuthorityBoundaryClosure
  */
 object LocalExecutionModeGate {
 
@@ -106,7 +103,7 @@ object LocalExecutionModeGate {
          * healthy but has deliberately opted out of cross-device routing.  V2 must not
          * dispatch tasks in this state but must not treat the device as disconnected.
          *
-         * Semantically maps to [AndroidAutonomyBoundary.AutonomyMode.LOCAL_AUTONOMOUS].
+         * Semantically maps to AndroidAutonomyBoundary.AutonomyMode.LOCAL_AUTONOMOUS(已删除).
          */
         LOCAL_ONLY(
             wireValue = "local_only",
@@ -122,7 +119,7 @@ object LocalExecutionModeGate {
          * Both `cross_device_enabled` and `goal_execution_enabled` are `true`,
          * the WebSocket is established, and no capability degradation is present.
          *
-         * Semantically maps to [AndroidAutonomyBoundary.AutonomyMode.V2_GOVERNED] and
+         * Semantically maps to AndroidAutonomyBoundary.AutonomyMode.V2_GOVERNED(已删除) and
          * [CanonicalDispatchChain.DispatchPathMode.CROSS_DEVICE].
          */
         CROSS_DEVICE_ACTIVE(

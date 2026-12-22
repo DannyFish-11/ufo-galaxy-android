@@ -25,9 +25,9 @@ import org.junit.Test
  *     - Precedence rules list has four entries.
  *     - Gate constants are non-blank.
  *
- *  2. [HostFacingProjectionContract] — explicit projection contract governance.
- *     - [HostFacingProjectionContract.ContractStability] enum values and wireValues.
- *     - [HostFacingProjectionContract.ProjectionKind] enum values and wireValues.
+ *  2. HostFacingProjectionContract(已删除) — explicit projection contract governance.
+ *     - HostFacingProjectionContract.ContractStability(已删除) enum values and wireValues.
+ *     - HostFacingProjectionContract.ProjectionKind(已删除) enum values and wireValues.
  *     - Registry completeness: eight canonical, zero transitional, one deprecated.
  *     - Canonical surfaces all have null canonicalReplacement.
  *     - Deprecated surface has non-null canonicalReplacement.
@@ -51,7 +51,7 @@ import org.junit.Test
  *     - familiesWithoutSnapshotCarrier contains exactly four families.
  *     - all truth bindings have non-blank authoritativeSource and projectionNote.
  *
- *  4. [StabilizationBaseline] — PR-39 entries registered.
+ *  4. StabilizationBaseline(已删除) — PR-39 entries registered.
  *     - runtime-truth-precedence-rules is registered as CANONICAL_STABLE.
  *     - host-facing-projection-contract is registered as CANONICAL_STABLE.
  *     - canonical-session-axis-truth-bindings is registered as CANONICAL_STABLE.
@@ -369,238 +369,21 @@ class Pr39AndroidTruthSnapshotProjectionConvergenceTest {
     // HostFacingProjectionContract — ContractStability enum
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `ContractStability CANONICAL wireValue is canonical`() {
-        assertEquals("canonical", HostFacingProjectionContract.ContractStability.CANONICAL.wireValue)
-    }
-
-    @Test fun `ContractStability TRANSITIONAL wireValue is transitional`() {
-        assertEquals("transitional", HostFacingProjectionContract.ContractStability.TRANSITIONAL.wireValue)
-    }
-
-    @Test fun `ContractStability DEPRECATED wireValue is deprecated`() {
-        assertEquals("deprecated", HostFacingProjectionContract.ContractStability.DEPRECATED.wireValue)
-    }
-
-    @Test fun `all three ContractStability wireValues are distinct`() {
-        val wireValues = HostFacingProjectionContract.ContractStability.entries.map { it.wireValue }
-        assertEquals("ContractStability wireValues must all be unique",
-            wireValues.distinct().size, wireValues.size)
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // HostFacingProjectionContract — ProjectionKind enum
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `REACTIVE_FLOW wireValue is reactive_flow`() {
-        assertEquals("reactive_flow", HostFacingProjectionContract.ProjectionKind.REACTIVE_FLOW.wireValue)
-    }
-
-    @Test fun `EVENT_STREAM wireValue is event_stream`() {
-        assertEquals("event_stream", HostFacingProjectionContract.ProjectionKind.EVENT_STREAM.wireValue)
-    }
-
-    @Test fun `POINT_IN_TIME_QUERY wireValue is point_in_time_query`() {
-        assertEquals("point_in_time_query", HostFacingProjectionContract.ProjectionKind.POINT_IN_TIME_QUERY.wireValue)
-    }
-
-    @Test fun `all three ProjectionKind wireValues are distinct`() {
-        val wireValues = HostFacingProjectionContract.ProjectionKind.entries.map { it.wireValue }
-        assertEquals("ProjectionKind wireValues must all be unique",
-            wireValues.distinct().size, wireValues.size)
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // HostFacingProjectionContract — registry completeness
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `exactly eight CANONICAL contract entries`() {
-        assertEquals(8, HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.CANONICAL).size)
-    }
-
-    @Test fun `exactly zero TRANSITIONAL contract entries`() {
-        assertEquals(0, HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.TRANSITIONAL).size)
-    }
-
-    @Test fun `exactly one DEPRECATED contract entry`() {
-        assertEquals(1, HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.DEPRECATED).size)
-    }
-
-    @Test fun `nine total contract entries`() {
-        assertEquals(9, HostFacingProjectionContract.entries.size)
-    }
-
-    @Test fun `all contract entry surfaceIds are unique`() {
-        val ids = HostFacingProjectionContract.entries.map { it.surfaceId }
-        assertEquals("Contract entry surfaceIds must be unique", ids.distinct().size, ids.size)
-    }
-
-    @Test fun `canonical entries have null canonicalReplacement`() {
-        val canonicalEntries = HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.CANONICAL)
-        assertTrue("All CANONICAL entries must have null canonicalReplacement",
-            canonicalEntries.all { it.canonicalReplacement == null })
-    }
-
-    @Test fun `deprecated entry has non-null canonicalReplacement`() {
-        val deprecatedEntries = HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.DEPRECATED)
-        assertTrue("All DEPRECATED entries must have non-null canonicalReplacement",
-            deprecatedEntries.all { it.canonicalReplacement != null })
-    }
-
-    @Test fun `all contract entries have non-blank required fields`() {
-        for (entry in HostFacingProjectionContract.entries) {
-            assertTrue("displayName must be non-blank for ${entry.surfaceId}",
-                entry.displayName.isNotBlank())
-            assertTrue("kotlinSymbol must be non-blank for ${entry.surfaceId}",
-                entry.kotlinSymbol.isNotBlank())
-            assertTrue("projectedType must be non-blank for ${entry.surfaceId}",
-                entry.projectedType.isNotBlank())
-            assertTrue("consumptionGuidance must be non-blank for ${entry.surfaceId}",
-                entry.consumptionGuidance.isNotBlank())
-        }
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // HostFacingProjectionContract — query helpers
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `byStability CANONICAL count is 8`() {
-        assertEquals(8, HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.CANONICAL).size)
-    }
-
-    @Test fun `byStability DEPRECATED count is 1`() {
-        assertEquals(1, HostFacingProjectionContract.byStability(
-            HostFacingProjectionContract.ContractStability.DEPRECATED).size)
-    }
-
-    @Test fun `byKind REACTIVE_FLOW count is 5`() {
-        assertEquals(5, HostFacingProjectionContract.byKind(
-            HostFacingProjectionContract.ProjectionKind.REACTIVE_FLOW).size)
-    }
-
-    @Test fun `byKind EVENT_STREAM count is 1`() {
-        assertEquals(1, HostFacingProjectionContract.byKind(
-            HostFacingProjectionContract.ProjectionKind.EVENT_STREAM).size)
-    }
-
-    @Test fun `byKind POINT_IN_TIME_QUERY count is 3`() {
-        assertEquals(3, HostFacingProjectionContract.byKind(
-            HostFacingProjectionContract.ProjectionKind.POINT_IN_TIME_QUERY).size)
-    }
-
-    @Test fun `forId returns correct entry for contract-host-session-snapshot`() {
-        val entry = HostFacingProjectionContract.forId("contract-host-session-snapshot")
-        assertNotNull(entry)
-        assertEquals(HostFacingProjectionContract.ContractStability.CANONICAL, entry!!.stability)
-    }
-
-    @Test fun `forId returns correct entry for contract-legacy-session-snapshot-map`() {
-        val entry = HostFacingProjectionContract.forId("contract-legacy-session-snapshot-map")
-        assertNotNull(entry)
-        assertEquals(HostFacingProjectionContract.ContractStability.DEPRECATED, entry!!.stability)
-    }
-
-    @Test fun `forId returns null for unknown surfaceId on host-facing projection contract`() {
-        assertNull(HostFacingProjectionContract.forId("completely-unknown-contract-surface-xyz"))
-    }
-
-    @Test fun `isCanonical returns true for canonical surface`() {
-        assertTrue(HostFacingProjectionContract.isCanonical("contract-host-session-snapshot"))
-    }
-
-    @Test fun `isCanonical returns false for deprecated surface`() {
-        assertFalse(HostFacingProjectionContract.isCanonical("contract-legacy-session-snapshot-map"))
-    }
-
-    @Test fun `isCanonical returns false for unknown surface`() {
-        assertFalse(HostFacingProjectionContract.isCanonical("unknown-surface-xyz"))
-    }
-
-    @Test fun `isDeprecated returns true for deprecated surface`() {
-        assertTrue(HostFacingProjectionContract.isDeprecated("contract-legacy-session-snapshot-map"))
-    }
-
-    @Test fun `isDeprecated returns false for canonical surface`() {
-        assertFalse(HostFacingProjectionContract.isDeprecated("contract-host-session-snapshot"))
-    }
-
-    @Test fun `canonicalSurfaceIds has 8 elements`() {
-        assertEquals(8, HostFacingProjectionContract.canonicalSurfaceIds.size)
-    }
-
-    @Test fun `deprecatedSurfaceIds has 1 element`() {
-        assertEquals(1, HostFacingProjectionContract.deprecatedSurfaceIds.size)
-    }
-
-    @Test fun `reactiveContractIds includes REACTIVE_FLOW surfaces`() {
-        val reactiveFlow = HostFacingProjectionContract.byKind(
-            HostFacingProjectionContract.ProjectionKind.REACTIVE_FLOW)
-        for (entry in reactiveFlow) {
-            assertTrue("${entry.surfaceId} must be in reactiveContractIds",
-                HostFacingProjectionContract.reactiveContractIds.contains(entry.surfaceId))
-        }
-    }
-
-    @Test fun `reactiveContractIds includes EVENT_STREAM surfaces`() {
-        val eventStream = HostFacingProjectionContract.byKind(
-            HostFacingProjectionContract.ProjectionKind.EVENT_STREAM)
-        for (entry in eventStream) {
-            assertTrue("${entry.surfaceId} must be in reactiveContractIds",
-                HostFacingProjectionContract.reactiveContractIds.contains(entry.surfaceId))
-        }
-    }
-
-    @Test fun `reactiveContractIds does not include POINT_IN_TIME_QUERY surfaces`() {
-        val pointInTime = HostFacingProjectionContract.byKind(
-            HostFacingProjectionContract.ProjectionKind.POINT_IN_TIME_QUERY)
-        for (entry in pointInTime) {
-            assertFalse("${entry.surfaceId} must NOT be in reactiveContractIds",
-                HostFacingProjectionContract.reactiveContractIds.contains(entry.surfaceId))
-        }
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // HostFacingProjectionContract — co-derivation invariant
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `coUpdatedSnapshotAndReadinessSurfaceIds has exactly 2 entries`() {
-        assertEquals(2, HostFacingProjectionContract.coUpdatedSnapshotAndReadinessSurfaceIds.size)
-    }
-
-    @Test fun `coUpdatedSnapshotAndReadinessSurfaceIds contains contract-host-session-snapshot`() {
-        assertTrue(HostFacingProjectionContract.coUpdatedSnapshotAndReadinessSurfaceIds
-            .contains("contract-host-session-snapshot"))
-    }
-
-    @Test fun `coUpdatedSnapshotAndReadinessSurfaceIds contains contract-target-readiness-projection`() {
-        assertTrue(HostFacingProjectionContract.coUpdatedSnapshotAndReadinessSurfaceIds
-            .contains("contract-target-readiness-projection"))
-    }
-
-    @Test fun `CO_DERIVATION_INVARIANT is non-blank`() {
-        assertTrue(HostFacingProjectionContract.CO_DERIVATION_INVARIANT.isNotBlank())
-    }
-
-    @Test fun `CO_DERIVATION_INVARIANT mentions hostSessionSnapshot`() {
-        assertTrue(HostFacingProjectionContract.CO_DERIVATION_INVARIANT.contains("hostSessionSnapshot"))
-    }
-
-    @Test fun `CO_DERIVATION_INVARIANT mentions targetReadinessProjection`() {
-        assertTrue(HostFacingProjectionContract.CO_DERIVATION_INVARIANT.contains("targetReadinessProjection"))
-    }
-
-    @Test fun `HostFacingProjectionContract INTRODUCED_PR is 39`() {
-        assertEquals(39, HostFacingProjectionContract.INTRODUCED_PR)
-    }
-
-    @Test fun `HostFacingProjectionContract DESCRIPTION is non-blank`() {
-        assertTrue(HostFacingProjectionContract.DESCRIPTION.isNotBlank())
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // CanonicalSessionAxis — SessionTruthBinding (PR-39 additions)
@@ -729,120 +512,8 @@ class Pr39AndroidTruthSnapshotProjectionConvergenceTest {
     // StabilizationBaseline — PR-39 entries
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `runtime-truth-precedence-rules entry is registered in baseline`() {
-        val entry = StabilizationBaseline.forId("runtime-truth-precedence-rules")
-        assertNotNull("runtime-truth-precedence-rules must be registered in StabilizationBaseline", entry)
-    }
-
-    @Test fun `runtime-truth-precedence-rules entry is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("runtime-truth-precedence-rules")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry?.stability)
-    }
-
-    @Test fun `runtime-truth-precedence-rules entry has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("runtime-truth-precedence-rules")
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry?.extensionGuidance)
-    }
-
-    @Test fun `runtime-truth-precedence-rules entry has introducedPr 39`() {
-        val entry = StabilizationBaseline.forId("runtime-truth-precedence-rules")
-        assertEquals(39, entry?.introducedPr)
-    }
-
-    @Test fun `host-facing-projection-contract entry is registered in baseline`() {
-        val entry = StabilizationBaseline.forId("host-facing-projection-contract")
-        assertNotNull("host-facing-projection-contract must be registered in StabilizationBaseline", entry)
-    }
-
-    @Test fun `host-facing-projection-contract entry is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("host-facing-projection-contract")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry?.stability)
-    }
-
-    @Test fun `host-facing-projection-contract entry has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("host-facing-projection-contract")
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry?.extensionGuidance)
-    }
-
-    @Test fun `host-facing-projection-contract entry has introducedPr 39`() {
-        val entry = StabilizationBaseline.forId("host-facing-projection-contract")
-        assertEquals(39, entry?.introducedPr)
-    }
-
-    @Test fun `canonical-session-axis-truth-bindings entry is registered in baseline`() {
-        val entry = StabilizationBaseline.forId("canonical-session-axis-truth-bindings")
-        assertNotNull("canonical-session-axis-truth-bindings must be registered in StabilizationBaseline", entry)
-    }
-
-    @Test fun `canonical-session-axis-truth-bindings entry is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("canonical-session-axis-truth-bindings")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry?.stability)
-    }
-
-    @Test fun `canonical-session-axis-truth-bindings entry has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("canonical-session-axis-truth-bindings")
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry?.extensionGuidance)
-    }
-
-    @Test fun `canonical-session-axis-truth-bindings entry has introducedPr 39`() {
-        val entry = StabilizationBaseline.forId("canonical-session-axis-truth-bindings")
-        assertEquals(39, entry?.introducedPr)
-    }
-
-    @Test fun `all three PR-39 baseline entries have introducedPr 39`() {
-        val pr39Ids = listOf(
-            "runtime-truth-precedence-rules",
-            "host-facing-projection-contract",
-            "canonical-session-axis-truth-bindings"
-        )
-        for (id in pr39Ids) {
-            val entry = StabilizationBaseline.forId(id)
-            assertNotNull("Entry $id must exist", entry)
-            assertEquals("Entry $id must have introducedPr=39", 39, entry!!.introducedPr)
-        }
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // Cross-object consistency: truth tier surfaceIds match host-facing contract
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `snapshot truth tier surfaceId corresponds to canonical contract surface`() {
-        // The Tier-2 snapshot surface (snap-host-session-snapshot) must align with the
-        // canonical contract for hostSessionSnapshot (contract-host-session-snapshot).
-        val snapshotEntry = RuntimeTruthPrecedenceRules.forId("snap-host-session-snapshot")
-        assertNotNull("snap-host-session-snapshot must be registered in TruthPrecedenceRules",
-            snapshotEntry)
-        val contractEntry = HostFacingProjectionContract.forId("contract-host-session-snapshot")
-        assertNotNull("contract-host-session-snapshot must be registered in HostFacingProjectionContract",
-            contractEntry)
-        // Both surfaces are REACTIVE / REACTIVE_FLOW
-        assertEquals("Snapshot truth entry must be REACTIVE",
-            RuntimeTruthPrecedenceRules.ProjectionStorage.REACTIVE, snapshotEntry!!.storage)
-        assertEquals("Contract host session snapshot must be REACTIVE_FLOW",
-            HostFacingProjectionContract.ProjectionKind.REACTIVE_FLOW, contractEntry!!.kind)
-    }
-
-    @Test fun `readiness projection truth tier surfaceId corresponds to canonical contract surface`() {
-        val truthEntry = RuntimeTruthPrecedenceRules.forId("proj-target-readiness")
-        assertNotNull("proj-target-readiness must be registered in TruthPrecedenceRules", truthEntry)
-        val contractEntry = HostFacingProjectionContract.forId("contract-target-readiness-projection")
-        assertNotNull("contract-target-readiness-projection must be registered in " +
-            "HostFacingProjectionContract", contractEntry)
-        assertEquals("Readiness projection must be REACTIVE",
-            RuntimeTruthPrecedenceRules.ProjectionStorage.REACTIVE, truthEntry!!.storage)
-        assertEquals("Contract readiness projection must be REACTIVE_FLOW",
-            HostFacingProjectionContract.ProjectionKind.REACTIVE_FLOW, contractEntry!!.kind)
-    }
-
-    @Test fun `all baseline PR-39 entries are in canonicalSurfaceIds`() {
-        val pr39Ids = listOf(
-            "runtime-truth-precedence-rules",
-            "host-facing-projection-contract",
-            "canonical-session-axis-truth-bindings"
-        )
-        for (id in pr39Ids) {
-            assertTrue("$id must be in StabilizationBaseline.canonicalSurfaceIds",
-                StabilizationBaseline.canonicalSurfaceIds.contains(id))
-        }
-    }
 }

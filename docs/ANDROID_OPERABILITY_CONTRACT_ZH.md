@@ -1,5 +1,7 @@
 # Android 侧最小可用路径与可操作性合约
 
+> **2026-12-22 标注**：本文提到的一部分契约 / 审计类已经删除（只声明、没有任何生产代码调用），清单见 [`CHANGELOG.md`](CHANGELOG.md)；其余内容没有重核。
+
 **仓库**：`DannyFish-11/ufo-galaxy-android`  
 **合约文件**：`app/src/main/java/com/ufo/galaxy/runtime/AndroidMinimalOperabilityContract.kt`  
 **合约 Schema 版本**：`1`  

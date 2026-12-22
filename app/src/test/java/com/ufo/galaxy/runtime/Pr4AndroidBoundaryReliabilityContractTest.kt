@@ -527,25 +527,6 @@ class Pr4AndroidBoundaryReliabilityContractTest {
     // 10. StabilizationBaseline registration
     // ══════════════════════════════════════════════════════════════════════════
 
-    @Test fun `android-boundary-reliability-contract is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("android-boundary-reliability-contract"))
-    }
-
-    @Test fun `android-boundary-reliability-contract is CANONICAL_STABLE`() {
-        val e = StabilizationBaseline.forId("android-boundary-reliability-contract")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, e!!.stability)
-    }
-
-    @Test fun `android-boundary-reliability-contract has EXTEND guidance`() {
-        val e = StabilizationBaseline.forId("android-boundary-reliability-contract")
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, e!!.extensionGuidance)
-    }
-
-    @Test fun `android-boundary-reliability-contract introducedPr is 94`() {
-        val e = StabilizationBaseline.forId("android-boundary-reliability-contract")
-        assertEquals(94, e!!.introducedPr)
-    }
-
     // ══════════════════════════════════════════════════════════════════════════
     // 11. SCHEMA_VERSION
     // ══════════════════════════════════════════════════════════════════════════

@@ -41,7 +41,6 @@ import com.ufo.galaxy.runtime.AndroidOperatorActionGovernanceContract
 import com.ufo.galaxy.runtime.OperatorActionReceiver
 import com.ufo.galaxy.runtime.AndroidTakeoverOwnershipTransferContract
 import com.ufo.galaxy.runtime.AndroidTruthPublicationSemanticsContract
-import com.ufo.galaxy.runtime.AndroidCrossRepoRegressionRuntimeHooks
 import com.ufo.galaxy.runtime.AndroidMeshDirectRuntimeContract
 import com.ufo.galaxy.runtime.AndroidRuntimeObservabilityAuditContract
 import com.ufo.galaxy.runtime.AndroidDeviceSurfaceSourceContract
@@ -93,8 +92,6 @@ import com.ufo.galaxy.runtime.SourceRuntimePosture
 import com.ufo.galaxy.runtime.LocalRuntimeContext
 import com.ufo.galaxy.runtime.RuntimeHostDescriptor
 import com.ufo.galaxy.runtime.RuntimeStateTruthSequencer
-import com.ufo.galaxy.runtime.RealDeviceVerificationKind
-import com.ufo.galaxy.runtime.ScenarioOutcomeStatus
 import com.ufo.galaxy.session.DurableParticipantIdentity
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.transport.AipTransportManager
@@ -335,19 +332,6 @@ class GalaxyConnectionService : Service() {
     /** Tracks active goal_execution / parallel_subtask coroutine jobs for cancel support. */
     private val taskCancelRegistry = TaskCancelRegistry()
     private val resultConvergenceParticipant = AndroidFlowAwareResultConvergenceParticipant()
-    @Volatile
-    private var hasObservedWsConnection = false
-
-    private val crossRepoRegressionHooks: AndroidCrossRepoRegressionRuntimeHooks by lazy {
-        val participantId = UFOGalaxyApplication.appSettings.durableParticipantId
-            .takeIf { it.isNotBlank() }
-            ?: localDeviceId
-        AndroidCrossRepoRegressionRuntimeHooks(
-            deviceId = localDeviceId,
-            participantId = participantId,
-            verificationKind = detectVerificationKind()
-        )
-    }
 
     // ── PR-3: Canonical takeover state ────────────────────────────────────────
 
@@ -445,24 +429,6 @@ class GalaxyConnectionService : Service() {
 
     private fun resolveExecutionTraceId(inboundTraceId: String?): String =
         inboundTraceId?.takeIf { it.isNotBlank() } ?: java.util.UUID.randomUUID().toString()
-
-    private fun detectVerificationKind(): RealDeviceVerificationKind {
-        val fingerprint = android.os.Build.FINGERPRINT?.lowercase().orEmpty()
-        val model = android.os.Build.MODEL?.lowercase().orEmpty()
-        val isEmulator = fingerprint.contains("generic") ||
-            fingerprint.contains("emulator") ||
-            fingerprint.contains("sdk_gphone") ||
-            model.contains("emulator")
-        return if (isEmulator) RealDeviceVerificationKind.EMULATOR else RealDeviceVerificationKind.REAL_DEVICE
-    }
-
-    private fun emitCrossRepoRegressionSnapshot(event: String) {
-        val snapshot = crossRepoRegressionHooks.buildSnapshot()
-        GalaxyLogger.log(
-            TAG,
-            snapshot.toWireMap() + mapOf("event" to event)
-        )
-    }
 
     /** Canonical assessor that evaluates takeover eligibility based on device readiness. */
     private val takeoverEligibilityAssessor: TakeoverEligibilityAssessor by lazy {
@@ -1066,15 +1032,6 @@ class GalaxyConnectionService : Service() {
             if (closedLoopPayload.lifecycle_terminal_phase == true) {
                 sendDeviceAcceptanceReport()
             }
-            crossRepoRegressionHooks.recordExecutionSignal(
-                taskId = closedLoopPayload.task_id,
-                traceId = closedLoopPayload.trace_id,
-                runtimeSessionId = closedLoopPayload.runtime_session_id,
-                signalKind = closedLoopPayload.phase,
-                status = if (sent) ScenarioOutcomeStatus.PASSED else ScenarioOutcomeStatus.FAILED,
-                reason = if (sent) null else "device_execution_event_send_failed"
-            )
-            emitCrossRepoRegressionSnapshot("cross_repo_execution_event")
         } catch (e: Exception) {
             Log.e(TAG, "[DEVICE_EXEC_EVENT] sink error task_id=${payload.task_id} phase=${payload.phase}: ${e.message}", e)
         }
@@ -1276,15 +1233,6 @@ class GalaxyConnectionService : Service() {
                 )
                 updateMeshDirectRuntimeSnapshot(deriveMeshDirectRuntimeSnapshot())
                 updateNotification("已连接")
-                crossRepoRegressionHooks.recordConnection(ScenarioOutcomeStatus.PASSED)
-                emitCrossRepoRegressionSnapshot("cross_repo_connection_established")
-                if (hasObservedWsConnection) {
-                    crossRepoRegressionHooks.recordReconnectRecovery(
-                        status = ScenarioOutcomeStatus.PASSED
-                    )
-                    emitCrossRepoRegressionSnapshot("cross_repo_reconnect_recovery")
-                }
-                hasObservedWsConnection = true
                 // PR-RT: emit a device_state_snapshot on every WS connect / reconnect so V2
                 // always has a fresh runtime-state projection immediately after the connection
                 // is established.  This covers both the initial connect and reconnect/recovery
@@ -1303,11 +1251,6 @@ class GalaxyConnectionService : Service() {
                 phaseStateMachine.transitionTo(PhaseStateMachine.Phase.SILENT)
                 updateMeshDirectRuntimeSnapshot(deriveMeshDirectRuntimeSnapshot())
                 updateNotification("已断开")
-                crossRepoRegressionHooks.recordConnection(
-                    status = ScenarioOutcomeStatus.FAILED,
-                    reason = "ws_disconnected"
-                )
-                emitCrossRepoRegressionSnapshot("cross_repo_connection_lost")
                 delegatedRuntimeAcceptanceEvaluator.markDimensionGap(
                     DelegatedRuntimeAcceptanceDimension.CONTINUITY_REPLAY_RECONNECT_EVIDENCE,
                     "ws_disconnected_runtime_snapshot_stale_risk"
@@ -1364,11 +1307,6 @@ class GalaxyConnectionService : Service() {
             override fun onError(error: String) {
                 Log.e(TAG, "连接错误: $error")
                 updateNotification("连接错误")
-                crossRepoRegressionHooks.recordConnection(
-                    status = ScenarioOutcomeStatus.FAILED,
-                    reason = error
-                )
-                emitCrossRepoRegressionSnapshot("cross_repo_connection_error")
                 emitRuntimeDiagnostics(
                     taskId = activeTakeoverId ?: "runtime",
                     nodeName = "ws_runtime",
@@ -1379,16 +1317,6 @@ class GalaxyConnectionService : Service() {
 
             override fun onAuthRejected(reason: String) {
                 updateNotification("电脑不认这台手机了,打开 App 重新配对")
-            }
-
-            override fun onDeviceRegisterSent(deviceId: String, traceId: String?) {
-                crossRepoRegressionHooks.recordDeviceRegisterSent()
-                emitCrossRepoRegressionSnapshot("cross_repo_device_register_sent")
-            }
-
-            override fun onCapabilityReportSent(deviceId: String, traceId: String?) {
-                crossRepoRegressionHooks.recordCapabilityReportSent()
-                emitCrossRepoRegressionSnapshot("cross_repo_capability_report_sent")
             }
 
             override fun onTaskAssign(taskId: String, taskAssignPayloadJson: String, traceId: String?) {
@@ -1402,13 +1330,6 @@ class GalaxyConnectionService : Service() {
             override fun onGoalExecution(taskId: String, goalPayloadJson: String, traceId: String?) {
                 Log.i(TAG, "收到 goal_execution: task_id=$taskId trace_id=$traceId")
                 GalaxyLogger.log(GalaxyLogger.TAG_TASK_RECV, mapOf("task_id" to taskId, "type" to "goal_execution", "trace_id" to (traceId ?: "")))
-                crossRepoRegressionHooks.recordExecutionReceipt(
-                    taskId = taskId,
-                    traceId = traceId,
-                    runtimeSessionId = UFOGalaxyApplication.runtimeSessionId,
-                    status = ScenarioOutcomeStatus.PASSED
-                )
-                emitCrossRepoRegressionSnapshot("cross_repo_goal_execution_received")
                 serviceScope.launch {
                     // A3-FIX: Safe unwrapping of coroutineContext[Job] to prevent NullPointerException.
                     val job = coroutineContext[Job]
@@ -1533,7 +1454,6 @@ class GalaxyConnectionService : Service() {
              * ## TAKEOVER_REQUEST
              * [MsgType.TAKEOVER_REQUEST] is dispatched to [handleTakeoverRequest] (PR-5+).
              *
-             * @see com.ufo.galaxy.runtime.LongTailCompatibilityRegistry
              */
             override fun onAdvancedMessage(
                 type: MsgType,
@@ -2330,14 +2250,6 @@ class GalaxyConnectionService : Service() {
         )
         if (governanceDecision is AndroidExecutionGovernanceContract.AcceptanceDecision.Rejected) {
             val traceId = resolveExecutionTraceId(inboundTraceId)
-            crossRepoRegressionHooks.recordExecutionReceipt(
-                taskId = taskId,
-                traceId = traceId,
-                runtimeSessionId = UFOGalaxyApplication.runtimeSessionId,
-                status = ScenarioOutcomeStatus.FAILED,
-                reason = governanceDecision.reason
-            )
-            emitCrossRepoRegressionSnapshot("cross_repo_goal_execution_rejected")
             emitRuntimeDiagnostics(
                 taskId = taskId,
                 nodeName = "goal_execution_governance_gate",
@@ -2845,8 +2757,6 @@ class GalaxyConnectionService : Service() {
                         )
                     }
                 }
-                meshLifecycleSession?.let { crossRepoRegressionHooks.recordMeshLifecycle(it) }
-                emitCrossRepoRegressionSnapshot("cross_repo_mesh_lifecycle_state")
                 meshLifecycleSession?.toWireMap()?.let { payload ->
                     GalaxyLogger.log(
                         TAG,
@@ -3909,13 +3819,6 @@ class GalaxyConnectionService : Service() {
                 "duplicate_terminal_result_suppressed"
             )
             sendDeviceAcceptanceReport()
-            crossRepoRegressionHooks.recordGoalResultFeedback(
-                taskId = result.task_id,
-                traceId = traceId,
-                runtimeSessionId = runtimeSession,
-                status = ScenarioOutcomeStatus.PASSED,
-                reason = "goal_execution_result_duplicate_suppressed"
-            )
             GalaxyLogger.log(
                 TAG,
                 mapOf(
@@ -3930,7 +3833,6 @@ class GalaxyConnectionService : Service() {
                         suppressedTruth.terminalEmissionClass.wireValue
                 )
             )
-            emitCrossRepoRegressionSnapshot("cross_repo_goal_result_return")
             return ResultDeliveryDisposition.DUPLICATE_SUPPRESSED
         }
 
@@ -4149,22 +4051,6 @@ class GalaxyConnectionService : Service() {
             deliveryDisposition = deliveryDisposition
         )
         sendDeviceAcceptanceReport()
-        crossRepoRegressionHooks.recordGoalResultFeedback(
-            taskId = envelopeReadyPayload.task_id,
-            traceId = traceId,
-            runtimeSessionId = runtimeSession,
-            status = if (deliveryDisposition == ResultDeliveryDisposition.SEND_FAILED) {
-                ScenarioOutcomeStatus.FAILED
-            } else {
-                ScenarioOutcomeStatus.PASSED
-            },
-            reason = when (deliveryDisposition) {
-                ResultDeliveryDisposition.DIRECT_SENT -> null
-                ResultDeliveryDisposition.OFFLINE_QUEUED -> "goal_execution_result_offline_queued"
-                ResultDeliveryDisposition.SEND_FAILED -> "goal_execution_result_send_failed"
-                ResultDeliveryDisposition.DUPLICATE_SUPPRESSED -> "goal_execution_result_duplicate_suppressed"
-            }
-        )
         GalaxyLogger.log(
             TAG,
             mapOf(
@@ -4175,7 +4061,6 @@ class GalaxyConnectionService : Service() {
                 "connected_at_send_attempt" to connectedAtSendAttempt
             )
         )
-        emitCrossRepoRegressionSnapshot("cross_repo_goal_result_return")
         return deliveryDisposition
     }
 
@@ -4316,11 +4201,6 @@ class GalaxyConnectionService : Service() {
             errorType = errorType,
             errorContext = errorContext
         )
-        crossRepoRegressionHooks.recordDiagnostics(
-            status = if (diagnosticsSent) ScenarioOutcomeStatus.PASSED else ScenarioOutcomeStatus.FAILED,
-            reason = if (diagnosticsSent) null else "runtime_diagnostics_send_failed"
-        )
-        emitCrossRepoRegressionSnapshot("cross_repo_runtime_diagnostics")
         GalaxyLogger.log(
             TAG, mapOf(
                 "event" to "runtime_diagnostics_emitted",
@@ -6534,11 +6414,6 @@ class GalaxyConnectionService : Service() {
                 "message_id" to (messageId ?: "")
             )
         )
-        crossRepoRegressionHooks.recordMesh(
-            status = if (payload.mesh_id.isNotBlank()) ScenarioOutcomeStatus.PASSED else ScenarioOutcomeStatus.FAILED,
-            reason = if (payload.mesh_id.isNotBlank()) null else "mesh_topology_missing_mesh_id"
-        )
-        emitCrossRepoRegressionSnapshot("cross_repo_mesh_topology")
         Log.i(TAG, "[MESH_TOPOLOGY] mesh_id=${payload.mesh_id} nodes=${payload.nodes.size} seq=${payload.topology_seq} accepted=$accepted")
     }
 
@@ -7189,11 +7064,6 @@ class GalaxyConnectionService : Service() {
             source_runtime_posture = response.source_runtime_posture
         )
         val sent = transportManager.sendJson(envelope.toWireJson())
-        crossRepoRegressionHooks.recordOwnershipTransfer(
-            status = if (sent) ScenarioOutcomeStatus.PASSED else ScenarioOutcomeStatus.FAILED,
-            reason = if (sent) null else "takeover_response_send_failed"
-        )
-        emitCrossRepoRegressionSnapshot("cross_repo_takeover_response")
         Log.i(
             TAG,
             "[PR3:TAKEOVER] takeover_response sent takeover_id=${response.takeover_id} " +
@@ -7660,8 +7530,6 @@ class GalaxyConnectionService : Service() {
         Log.i(TAG, "开始加载本地模型 (via LocalInferenceRuntimeManager)...")
         val runtimeManager = UFOGalaxyApplication.localInferenceRuntimeManager
         val startResult = runtimeManager.start()
-        crossRepoRegressionHooks.recordLocalRuntimeBehavior(startResult)
-        emitCrossRepoRegressionSnapshot("cross_repo_local_runtime_behavior")
 
         val plannerLoaded = UFOGalaxyApplication.plannerService.isModelLoaded()
         val groundingLoaded = UFOGalaxyApplication.groundingService.isModelLoaded()

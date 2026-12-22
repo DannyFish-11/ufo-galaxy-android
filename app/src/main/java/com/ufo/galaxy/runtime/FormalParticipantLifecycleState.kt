@@ -28,12 +28,10 @@ package com.ufo.galaxy.runtime
  * ## Capability gating
  *
  * [capabilityAdvertisementAllowed] and [inferenceCapabilityAllowed] provide the
- * authoritative capability gates used by [RecoveryCapabilityAlignmentGuard] and
- * [CapabilityReadvertiseContract].  Capability claims must always be validated against
+ * authoritative capability gates used by RecoveryCapabilityAlignmentGuard(已删除) and
+ * CapabilityReadvertiseContract(已删除).  Capability claims must always be validated against
  * the current [FormalState] before being emitted to the control plane.
  *
- * @see RecoveryCapabilityAlignmentGuard
- * @see CapabilityReadvertiseContract
  * @see CapabilityHonestyGuard
  */
 enum class FormalParticipantLifecycleState(

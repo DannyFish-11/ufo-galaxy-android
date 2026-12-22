@@ -1,7 +1,6 @@
 package com.ufo.galaxy.agent
 
 import com.ufo.galaxy.data.InMemoryAppSettings
-import com.ufo.galaxy.coordination.MultiDeviceCoordinator
 import com.ufo.galaxy.network.GatewayClient
 import com.ufo.galaxy.observability.MetricsRecorder
 import com.ufo.galaxy.shared.protocol.MsgType
@@ -482,79 +481,4 @@ class HandoffTakeoverCanonicalPathTest {
 
     // ── MultiDeviceCoordinator posture propagation ─────────────────────────────
 
-    @Test
-    fun `dispatchParallel propagates sourceRuntimePosture to ParallelGroupResult`() = runBlocking {
-        val coord = MultiDeviceCoordinator(
-            deviceIds = listOf("phone-1"),
-            crossDeviceEnabled = true,
-            dispatch = { deviceId, subtaskId, _ ->
-                MultiDeviceCoordinator.SubtaskResult(subtaskId = subtaskId, deviceId = deviceId, success = true)
-            }
-        )
-        val group = coord.dispatchParallel(
-            goal = "open settings",
-            groupId = "grp-posture",
-            sourceRuntimePosture = SourceRuntimePosture.JOIN_RUNTIME
-        )
-        assertEquals(
-            "sourceRuntimePosture must be echoed in ParallelGroupResult",
-            SourceRuntimePosture.JOIN_RUNTIME,
-            group.sourceRuntimePosture
-        )
-    }
-
-    @Test
-    fun `dispatchParallel null posture is preserved as null in ParallelGroupResult`() = runBlocking {
-        val coord = MultiDeviceCoordinator(
-            deviceIds = listOf("phone-1"),
-            crossDeviceEnabled = true,
-            dispatch = { deviceId, subtaskId, _ ->
-                MultiDeviceCoordinator.SubtaskResult(subtaskId = subtaskId, deviceId = deviceId, success = true)
-            }
-        )
-        val group = coord.dispatchParallel(goal = "task", groupId = "grp-null")
-        assertNull(
-            "null posture must be preserved as null for backwards compatibility",
-            group.sourceRuntimePosture
-        )
-    }
-
-    @Test
-    fun `dispatchParallel blocked result also echoes sourceRuntimePosture`() = runBlocking {
-        val coord = MultiDeviceCoordinator(
-            deviceIds = listOf("phone-1"),
-            crossDeviceEnabled = false,
-            dispatch = { deviceId, subtaskId, _ ->
-                MultiDeviceCoordinator.SubtaskResult(subtaskId = subtaskId, deviceId = deviceId, success = true)
-            }
-        )
-        val group = coord.dispatchParallel(
-            goal = "blocked task",
-            groupId = "grp-blocked-posture",
-            sourceRuntimePosture = SourceRuntimePosture.CONTROL_ONLY
-        )
-        assertEquals(
-            "blocked result must still echo sourceRuntimePosture",
-            SourceRuntimePosture.CONTROL_ONLY,
-            group.sourceRuntimePosture
-        )
-        assertFalse("blocked result must have success=false", group.allSucceeded)
-    }
-
-    @Test
-    fun `dispatchParallel control_only posture echoed when source should not join runtime`() = runBlocking {
-        val coord = MultiDeviceCoordinator(
-            deviceIds = listOf("dev-a", "dev-b"),
-            crossDeviceEnabled = true,
-            dispatch = { deviceId, subtaskId, _ ->
-                MultiDeviceCoordinator.SubtaskResult(subtaskId = subtaskId, deviceId = deviceId, success = true)
-            }
-        )
-        val group = coord.dispatchParallel(
-            goal = "parallel task",
-            sourceRuntimePosture = SourceRuntimePosture.CONTROL_ONLY
-        )
-        assertEquals(2, group.succeededCount)
-        assertEquals(SourceRuntimePosture.CONTROL_ONLY, group.sourceRuntimePosture)
-    }
 }

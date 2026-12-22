@@ -2,7 +2,6 @@ package com.ufo.galaxy.runtime
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -13,13 +12,13 @@ import org.junit.Test
  *
  * Validates the four PR-63 acceptance criteria and all concrete surfaces introduced:
  *
- *  1. **[ParticipantProgressFeedbackSurface]** — structural completeness and count invariants.
+ *  1. **ParticipantProgressFeedbackSurface(已删除)** — structural completeness and count invariants.
  *  2. **[ParticipantProgressCheckpoint]** — named execution-stage markers: wire format,
  *     known checkpoint IDs, toPayloadMap() output.
  *  3. **[SubtaskProgressReport]** — typed subtask-level progress: status enum, wire format,
  *     toPayloadMap() output.
  *  4. **[ReconciliationSignal]** progress payload key constants — stability and naming.
- *  5. **[StabilizationBaseline]** — exactly four PR-63 entries registered as CANONICAL_STABLE.
+ *  5. **StabilizationBaseline(已删除)** — exactly four PR-63 entries registered as CANONICAL_STABLE.
  *
  * ## Test matrix
  *
@@ -166,286 +165,17 @@ class Pr8ParticipantProgressFeedbackTest {
     // ParticipantProgressFeedbackSurface — structural invariants
     // ═══════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `PROGRESS_FEEDBACK_SURFACES has exactly PROGRESS_FEEDBACK_SURFACES_COUNT entries`() {
-        assertEquals(
-            ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES_COUNT,
-            ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES.size
-        )
-    }
-
-    @Test
-    fun `OUTBOUND_EXECUTION_MODELING has exactly OUTBOUND_EXECUTION_MODELING_COUNT entries`() {
-        assertEquals(
-            ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING_COUNT,
-            ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING.size
-        )
-    }
-
-    @Test
-    fun `OBSERVABILITY_SURFACES has exactly OBSERVABILITY_SURFACES_COUNT entries`() {
-        assertEquals(
-            ParticipantProgressFeedbackSurface.OBSERVABILITY_SURFACES_COUNT,
-            ParticipantProgressFeedbackSurface.OBSERVABILITY_SURFACES.size
-        )
-    }
-
-    @Test
-    fun `AUTHORITY_BOUNDARY_DECLARATIONS has exactly AUTHORITY_BOUNDARY_DECLARATIONS_COUNT entries`() {
-        assertEquals(
-            ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS_COUNT,
-            ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS.size
-        )
-    }
-
-    @Test
-    fun `all PROGRESS_FEEDBACK_SURFACES keys are non-blank`() {
-        for (key in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES.keys) {
-            assertTrue("PROGRESS_FEEDBACK_SURFACES key must be non-blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all PROGRESS_FEEDBACK_SURFACES values are non-blank`() {
-        for ((key, value) in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES) {
-            assertTrue("PROGRESS_FEEDBACK_SURFACES value for '$key' must be non-blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all OUTBOUND_EXECUTION_MODELING keys are non-blank`() {
-        for (key in ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING.keys) {
-            assertTrue("OUTBOUND_EXECUTION_MODELING key must be non-blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all OUTBOUND_EXECUTION_MODELING values are non-blank`() {
-        for ((key, value) in ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING) {
-            assertTrue("OUTBOUND_EXECUTION_MODELING value for '$key' must be non-blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all OBSERVABILITY_SURFACES keys are non-blank`() {
-        for (key in ParticipantProgressFeedbackSurface.OBSERVABILITY_SURFACES.keys) {
-            assertTrue("OBSERVABILITY_SURFACES key must be non-blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all OBSERVABILITY_SURFACES values are non-blank`() {
-        for ((key, value) in ParticipantProgressFeedbackSurface.OBSERVABILITY_SURFACES) {
-            assertTrue("OBSERVABILITY_SURFACES value for '$key' must be non-blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all AUTHORITY_BOUNDARY_DECLARATIONS keys are non-blank`() {
-        for (key in ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS.keys) {
-            assertTrue("AUTHORITY_BOUNDARY_DECLARATIONS key must be non-blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all AUTHORITY_BOUNDARY_DECLARATIONS values are non-blank`() {
-        for ((key, value) in ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS) {
-            assertTrue("AUTHORITY_BOUNDARY_DECLARATIONS value for '$key' must be non-blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `INTRODUCED_PR is 63`() {
-        assertEquals(63, ParticipantProgressFeedbackSurface.INTRODUCED_PR)
-    }
-
     // ═══════════════════════════════════════════════════════════════════════
     // ParticipantProgressFeedbackSurface — known keys
     // ═══════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `execution_checkpoint key is in PROGRESS_FEEDBACK_SURFACES`() {
-        assertTrue(
-            "execution_checkpoint must be in PROGRESS_FEEDBACK_SURFACES",
-            "execution_checkpoint" in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES
-        )
-    }
-
-    @Test
-    fun `subtask_progress key is in PROGRESS_FEEDBACK_SURFACES`() {
-        assertTrue(
-            "subtask_progress must be in PROGRESS_FEEDBACK_SURFACES",
-            "subtask_progress" in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES
-        )
-    }
-
-    @Test
-    fun `task_status_update_structured_payload key is in PROGRESS_FEEDBACK_SURFACES`() {
-        assertTrue(
-            "task_status_update_structured_payload must be in PROGRESS_FEEDBACK_SURFACES",
-            "task_status_update_structured_payload" in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES
-        )
-    }
-
-    @Test
-    fun `checkpoint_known_ids_registry key is in PROGRESS_FEEDBACK_SURFACES`() {
-        assertTrue(
-            "checkpoint_known_ids_registry must be in PROGRESS_FEEDBACK_SURFACES",
-            "checkpoint_known_ids_registry" in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES
-        )
-    }
-
-    @Test
-    fun `subtask_status_wire_vocabulary key is in PROGRESS_FEEDBACK_SURFACES`() {
-        assertTrue(
-            "subtask_status_wire_vocabulary must be in PROGRESS_FEEDBACK_SURFACES",
-            "subtask_status_wire_vocabulary" in ParticipantProgressFeedbackSurface.PROGRESS_FEEDBACK_SURFACES
-        )
-    }
-
-    @Test
-    fun `pre_terminal_stage_progression key is in OUTBOUND_EXECUTION_MODELING`() {
-        assertTrue(
-            "pre_terminal_stage_progression must be in OUTBOUND_EXECUTION_MODELING",
-            "pre_terminal_stage_progression" in ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING
-        )
-    }
-
-    @Test
-    fun `step_level_progress_tracking key is in OUTBOUND_EXECUTION_MODELING`() {
-        assertTrue(
-            "step_level_progress_tracking must be in OUTBOUND_EXECUTION_MODELING",
-            "step_level_progress_tracking" in ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING
-        )
-    }
-
-    @Test
-    fun `replanning_visibility key is in OUTBOUND_EXECUTION_MODELING`() {
-        assertTrue(
-            "replanning_visibility must be in OUTBOUND_EXECUTION_MODELING",
-            "replanning_visibility" in ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING
-        )
-    }
-
-    @Test
-    fun `finalization_pre_terminal_signal key is in OUTBOUND_EXECUTION_MODELING`() {
-        assertTrue(
-            "finalization_pre_terminal_signal must be in OUTBOUND_EXECUTION_MODELING",
-            "finalization_pre_terminal_signal" in ParticipantProgressFeedbackSurface.OUTBOUND_EXECUTION_MODELING
-        )
-    }
-
-    @Test
-    fun `android_owns_checkpoint_identity key is in AUTHORITY_BOUNDARY_DECLARATIONS`() {
-        assertTrue(
-            "android_owns_checkpoint_identity must be in AUTHORITY_BOUNDARY_DECLARATIONS",
-            "android_owns_checkpoint_identity" in ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS
-        )
-    }
-
-    @Test
-    fun `v2_owns_task_lifecycle_outcomes key is in AUTHORITY_BOUNDARY_DECLARATIONS`() {
-        assertTrue(
-            "v2_owns_task_lifecycle_outcomes must be in AUTHORITY_BOUNDARY_DECLARATIONS",
-            "v2_owns_task_lifecycle_outcomes" in ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS
-        )
-    }
-
-    @Test
-    fun `v2_owns_dispatch_and_rebalance key is in AUTHORITY_BOUNDARY_DECLARATIONS`() {
-        assertTrue(
-            "v2_owns_dispatch_and_rebalance must be in AUTHORITY_BOUNDARY_DECLARATIONS",
-            "v2_owns_dispatch_and_rebalance" in ParticipantProgressFeedbackSurface.AUTHORITY_BOUNDARY_DECLARATIONS
-        )
-    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // ParticipantProgressFeedbackSurface — wire-key forwarding constants
     // ═══════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `surface KEY_CHECKPOINT_ID equals ParticipantProgressCheckpoint KEY_CHECKPOINT_ID`() {
-        assertEquals(
-            ParticipantProgressCheckpoint.KEY_CHECKPOINT_ID,
-            ParticipantProgressFeedbackSurface.KEY_CHECKPOINT_ID
-        )
-    }
-
-    @Test
-    fun `surface KEY_STEP_INDEX equals ParticipantProgressCheckpoint KEY_STEP_INDEX`() {
-        assertEquals(
-            ParticipantProgressCheckpoint.KEY_STEP_INDEX,
-            ParticipantProgressFeedbackSurface.KEY_STEP_INDEX
-        )
-    }
-
-    @Test
-    fun `surface KEY_TOTAL_STEPS equals ParticipantProgressCheckpoint KEY_TOTAL_STEPS`() {
-        assertEquals(
-            ParticipantProgressCheckpoint.KEY_TOTAL_STEPS,
-            ParticipantProgressFeedbackSurface.KEY_TOTAL_STEPS
-        )
-    }
-
-    @Test
-    fun `surface KEY_SUBTASK_INDEX equals SubtaskProgressReport KEY_SUBTASK_INDEX`() {
-        assertEquals(
-            SubtaskProgressReport.KEY_SUBTASK_INDEX,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_INDEX
-        )
-    }
-
-    @Test
-    fun `surface KEY_SUBTASK_TOTAL equals SubtaskProgressReport KEY_SUBTASK_TOTAL`() {
-        assertEquals(
-            SubtaskProgressReport.KEY_SUBTASK_TOTAL,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_TOTAL
-        )
-    }
-
-    @Test
-    fun `surface KEY_SUBTASK_STATUS equals SubtaskProgressReport KEY_SUBTASK_STATUS`() {
-        assertEquals(
-            SubtaskProgressReport.KEY_SUBTASK_STATUS,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_STATUS
-        )
-    }
-
-    @Test
-    fun `surface KEY_SUBTASK_LABEL equals SubtaskProgressReport KEY_SUBTASK_LABEL`() {
-        assertEquals(
-            SubtaskProgressReport.KEY_SUBTASK_LABEL,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_LABEL
-        )
-    }
-
-    @Test
-    fun `all surface forwarding keys are non-blank`() {
-        val keys = listOf(
-            ParticipantProgressFeedbackSurface.KEY_CHECKPOINT_ID,
-            ParticipantProgressFeedbackSurface.KEY_STEP_INDEX,
-            ParticipantProgressFeedbackSurface.KEY_TOTAL_STEPS,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_INDEX,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_TOTAL,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_STATUS,
-            ParticipantProgressFeedbackSurface.KEY_SUBTASK_LABEL
-        )
-        for (key in keys) {
-            assertTrue("Surface forwarding key must be non-blank: '$key'", key.isNotBlank())
-        }
-    }
-
     // ═══════════════════════════════════════════════════════════════════════
     // ParticipantProgressCheckpoint — known checkpoint IDs
     // ═══════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `KNOWN_CHECKPOINT_IDS has exactly KNOWN_CHECKPOINT_COUNT entries`() {
-        assertEquals(
-            ParticipantProgressFeedbackSurface.KNOWN_CHECKPOINT_COUNT,
-            ParticipantProgressCheckpoint.KNOWN_CHECKPOINT_IDS.size
-        )
-    }
 
     @Test
     fun `CHECKPOINT_PLANNING_STARTED is in KNOWN_CHECKPOINT_IDS`() {
@@ -1036,67 +766,4 @@ class Pr8ParticipantProgressFeedbackTest {
     // StabilizationBaseline — PR-63 entries
     // ═══════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `exactly four entries with introducedPr 63`() {
-        val pr63Entries = StabilizationBaseline.entries.filter { it.introducedPr == 63 }
-        assertEquals(
-            "Exactly four StabilizationBaseline entries must have introducedPr == 63",
-            4,
-            pr63Entries.size
-        )
-    }
-
-    @Test
-    fun `participant-progress-feedback-surface is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("participant-progress-feedback-surface")
-        assertNotNull("participant-progress-feedback-surface must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `participant-progress-checkpoint is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("participant-progress-checkpoint")
-        assertNotNull("participant-progress-checkpoint must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `subtask-progress-report is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("subtask-progress-report")
-        assertNotNull("subtask-progress-report must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `reconciliation-signal-progress-keys is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("reconciliation-signal-progress-keys")
-        assertNotNull("reconciliation-signal-progress-keys must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `all PR-63 entries have non-blank rationale`() {
-        val pr63Entries = StabilizationBaseline.entries.filter { it.introducedPr == 63 }
-        for (entry in pr63Entries) {
-            assertTrue(
-                "PR-63 entry '${entry.surfaceId}' must have non-blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-63 entries have a com dot ufo dot galaxy packagePath`() {
-        val pr63Entries = StabilizationBaseline.entries.filter { it.introducedPr == 63 }
-        for (entry in pr63Entries) {
-            assertTrue(
-                "PR-63 entry '${entry.surfaceId}' must have a com.ufo.galaxy packagePath, got: ${entry.packagePath}",
-                entry.packagePath.startsWith("com.ufo.galaxy")
-            )
-        }
-    }
 }

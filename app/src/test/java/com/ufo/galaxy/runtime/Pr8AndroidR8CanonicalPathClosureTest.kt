@@ -6,7 +6,6 @@ import com.ufo.galaxy.protocol.DeviceStateSnapshotPayload
 import com.ufo.galaxy.session.DurableParticipantIdentity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -163,39 +162,6 @@ class Pr8AndroidR8CanonicalPathClosureTest {
     }
 
     // ── AndroidR8CanonicalPathClosureContract — invariants ────────────────────
-
-    @Test
-    fun `all CLOSURE_INVARIANTS are true`() {
-        val failures = AndroidR8CanonicalPathClosureContract.CLOSURE_INVARIANTS
-            .filterValues { !it }
-        assertTrue(
-            "CLOSURE_INVARIANTS failures: ${failures.keys}",
-            failures.isEmpty()
-        )
-    }
-
-    @Test
-    fun `INTRODUCED_PR is PR-8Android`() {
-        assertEquals("PR-8Android", AndroidR8CanonicalPathClosureContract.INTRODUCED_PR)
-    }
-
-    @Test
-    fun `WIRED_SURFACES contains LocalExecutionModeGate`() {
-        assertTrue(
-            AndroidR8CanonicalPathClosureContract.WIRED_SURFACES.contains(
-                "com.ufo.galaxy.runtime.LocalExecutionModeGate"
-            )
-        )
-    }
-
-    @Test
-    fun `WIRED_SURFACES contains DurableParticipantIdentity`() {
-        assertTrue(
-            AndroidR8CanonicalPathClosureContract.WIRED_SURFACES.contains(
-                "com.ufo.galaxy.session.DurableParticipantIdentity"
-            )
-        )
-    }
 
     // ── LocalExecutionModeGate decide() → execution_mode_state wire values ────
 
@@ -384,23 +350,6 @@ class Pr8AndroidR8CanonicalPathClosureTest {
     }
 
     // ── StabilizationBaseline — closure surfaces registered ──────────────────
-
-    @Test
-    fun `android-r8-canonical-path-closure is registered in StabilizationBaseline`() {
-        assertTrue(StabilizationBaseline.isRegistered("android-r8-canonical-path-closure"))
-    }
-
-    @Test
-    fun `android-r8-canonical-path-closure is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-r8-canonical-path-closure")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `android-r8-canonical-path-closure is in extendableSurfaceIds`() {
-        assertTrue(StabilizationBaseline.extendableSurfaceIds.contains("android-r8-canonical-path-closure"))
-    }
 
     // ── InMemoryAppSettings — durableParticipantId field ─────────────────────
 

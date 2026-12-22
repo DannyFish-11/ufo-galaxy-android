@@ -13,10 +13,10 @@ package com.ufo.galaxy.runtime
  * | Dimension                                  | Wire value                                    | Primary owner module                                                     |
  * |--------------------------------------------|-----------------------------------------------|--------------------------------------------------------------------------|
  * | [CONTINUITY_REPLAY_RECONNECT]              | `continuity_replay_reconnect`                 | [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration]      |
- * | [LOCAL_TRUTH_OWNERSHIP_CENTRAL_ALIGNMENT]  | `local_truth_ownership_central_alignment`     | [AndroidLocalTruthOwnershipCoordinator]                                  |
+ * | [LOCAL_TRUTH_OWNERSHIP_CENTRAL_ALIGNMENT]  | `local_truth_ownership_central_alignment`     | AndroidLocalTruthOwnershipCoordinator(已删除)                                  |
  * | [RESULT_CONVERGENCE_PARTICIPATION]         | `result_convergence_participation`            | [AndroidFlowAwareResultConvergenceParticipant]                           |
- * | [CANONICAL_EXECUTION_EVENT]                | `canonical_execution_event`                   | [AndroidCanonicalExecutionEventOwner]                                    |
- * | [COMPAT_LEGACY_BLOCKING]                   | `compat_legacy_blocking`                      | [AndroidCompatLegacyBlockingParticipant]                                 |
+ * | [CANONICAL_EXECUTION_EVENT]                | `canonical_execution_event`                   | AndroidCanonicalExecutionEventOwner(已删除)                                    |
+ * | [COMPAT_LEGACY_BLOCKING]                   | `compat_legacy_blocking`                      | AndroidCompatLegacyBlockingParticipant(已删除)                                 |
  *
  * @property wireValue Stable lowercase string used in JSON payloads and readiness reports.
  *
@@ -45,7 +45,7 @@ enum class DelegatedRuntimeReadinessDimension(val wireValue: String) {
      * authoritative truth assertions, gate compat-influenced truth, and participate in
      * V2 central truth alignment without corrupting canonical truth state.
      *
-     * Primary module: [AndroidLocalTruthOwnershipCoordinator].
+     * Primary module: AndroidLocalTruthOwnershipCoordinator(已删除).
      */
     LOCAL_TRUTH_OWNERSHIP_CENTRAL_ALIGNMENT("local_truth_ownership_central_alignment"),
 
@@ -67,7 +67,7 @@ enum class DelegatedRuntimeReadinessDimension(val wireValue: String) {
      * to provide flow-level operator visibility without flooding, post-terminal noise, or
      * reconnect alignment gaps.
      *
-     * Primary module: [AndroidCanonicalExecutionEventOwner].
+     * Primary module: AndroidCanonicalExecutionEventOwner(已删除).
      */
     CANONICAL_EXECUTION_EVENT("canonical_execution_event"),
 
@@ -78,7 +78,7 @@ enum class DelegatedRuntimeReadinessDimension(val wireValue: String) {
      * quarantine, suppress, or block legacy emit semantics, non-canonical runtime paths,
      * and ambiguous legacy execution states from reaching V2 canonical surfaces.
      *
-     * Primary module: [AndroidCompatLegacyBlockingParticipant].
+     * Primary module: AndroidCompatLegacyBlockingParticipant(已删除).
      */
     COMPAT_LEGACY_BLOCKING("compat_legacy_blocking");
 

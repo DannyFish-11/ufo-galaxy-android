@@ -112,7 +112,7 @@ import com.ufo.galaxy.runtime.SourceRuntimePosture
  * @param delegated_flow_id            (PR-bridge) Stable identifier for the V2 canonical delegated
  *                                     flow entity that produced this command.  When present,
  *                                     Android uses this value as the
- *                                     [com.ufo.galaxy.runtime.AndroidDelegatedFlowBridge.delegatedFlowId]
+ *                                     AndroidDelegatedFlowBridge.delegatedFlowId(已删除)
  *                                     for this execution.  `null` for legacy/pre-bridge senders;
  *                                     Android derives a local identifier from [takeover_id] in that case.
  * @param flow_lineage_id              (PR-bridge) Lineage identity of the V2 canonical delegated

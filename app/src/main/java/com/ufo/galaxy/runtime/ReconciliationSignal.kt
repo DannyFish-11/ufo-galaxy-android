@@ -78,7 +78,7 @@ import java.security.MessageDigest
  *                           Populated by [RuntimeController.recordDelegatedTaskAccepted] when
  *                           the originating dispatch envelope carries a plan ID.  Non-null values
  *                           enable V2 to classify this activation as
- *                           [AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED]
+ *                           AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED(已删除)
  *                           for stricter distributed execution verification.
  * @property temporalWorkflowRunId V2-issued Temporal workflow run identifier, when available.
  *                                  Populated by [RuntimeController.recordDelegatedTaskAccepted]
@@ -463,7 +463,7 @@ data class ReconciliationSignal(
          *
          * Present in task-bearing [ReconciliationSignal] payloads when the Android-side
          * activation was tagged with a V2-issued distributed dispatch plan identifier.
-         * Absence means [AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY]
+         * Absence means AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY(已删除)
          * (or weaker); presence means [DISPATCH_PLAN_ANCHORED] and enables V2 to enforce
          * stricter plan-level binding verification.
          */

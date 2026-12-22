@@ -598,34 +598,4 @@ class Pr06v2AndroidMinimalRuntimeAccessChainContractTest {
     // 11. StabilizationBaseline registration
     // ══════════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `android-minimal-runtime-access-chain-contract is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("android-minimal-runtime-access-chain-contract")
-        assertNotNull(entry)
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry.extensionGuidance
-        )
-    }
-
-    @Test
-    fun `android-minimal-runtime-access-chain-contract is introduced at PR 97`() {
-        val entry = StabilizationBaseline.forId("android-minimal-runtime-access-chain-contract")
-        assertNotNull(entry)
-        assertEquals(97, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `android-minimal-runtime-access-chain-contract rationale mentions main chain layers`() {
-        val entry = StabilizationBaseline.forId("android-minimal-runtime-access-chain-contract")
-        assertNotNull(entry)
-        val rationale = entry!!.rationale
-        assertTrue(rationale.contains("RuntimeAccessLayerClass"))
-        assertTrue(rationale.contains("MAIN_CHAIN"))
-        assertTrue(rationale.contains("GalaxyConnectionService"))
-    }
 }

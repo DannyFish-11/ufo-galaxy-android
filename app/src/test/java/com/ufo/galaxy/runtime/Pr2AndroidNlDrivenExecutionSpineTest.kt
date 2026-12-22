@@ -624,24 +624,6 @@ class Pr2AndroidNlDrivenExecutionSpineTest {
 
     // ── StabilizationBaseline ─────────────────────────────────────────────────
 
-    @Test
-    fun `android-nl-driven-execution-spine-contract is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("android-nl-driven-execution-spine-contract")
-        assertNotNull("android-nl-driven-execution-spine-contract must be registered", entry)
-    }
-
-    @Test
-    fun `android-nl-driven-execution-spine-contract surface is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-nl-driven-execution-spine-contract")!!
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry.stability)
-    }
-
-    @Test
-    fun `android-nl-driven-execution-spine-contract extensionGuidance is EXTEND`() {
-        val entry = StabilizationBaseline.forId("android-nl-driven-execution-spine-contract")!!
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
     // ── AutonomousExecutionPipeline integration ───────────────────────────────
 
     private class OkPlanner : LocalPlannerService {

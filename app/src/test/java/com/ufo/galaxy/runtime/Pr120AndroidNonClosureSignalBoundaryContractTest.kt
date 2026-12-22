@@ -31,7 +31,7 @@ import org.junit.Test
  * 15. Negative proof: evaluator-advisory-only payloads cannot be closure-eligible.
  * 16. Negative proof: continuity-diagnostic-only payloads cannot be closure-eligible.
  * 17. Negative proof: unknown wire values fall back to DIAGNOSTICS_ONLY (most restrictive default).
- * 18. [StabilizationBaseline] registers the new surface with correct counts.
+ * 18. StabilizationBaseline(已删除) registers the new surface with correct counts.
  */
 class Pr120AndroidNonClosureSignalBoundaryContractTest {
 
@@ -584,33 +584,6 @@ class Pr120AndroidNonClosureSignalBoundaryContractTest {
     // ══════════════════════════════════════════════════════════════════════════
     // 18. StabilizationBaseline registration
     // ══════════════════════════════════════════════════════════════════════════
-
-    @Test fun `StabilizationBaseline registers android-non-closure-signal-boundary-contract`() {
-        assertNotNull(
-            StabilizationBaseline.forId("android-non-closure-signal-boundary-contract")
-        )
-    }
-
-    @Test fun `android-non-closure-signal-boundary-contract is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-non-closure-signal-boundary-contract")
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test fun `android-non-closure-signal-boundary-contract has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("android-non-closure-signal-boundary-contract")
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry!!.extensionGuidance
-        )
-    }
-
-    @Test fun `android-non-closure-signal-boundary-contract introducedPr is 120`() {
-        val entry = StabilizationBaseline.forId("android-non-closure-signal-boundary-contract")
-        assertEquals(120, entry!!.introducedPr)
-    }
 
     @Test fun `INTRODUCED_PR constant is 120`() {
         assertEquals(120, AndroidNonClosureSignalBoundaryContract.INTRODUCED_PR)

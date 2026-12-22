@@ -13,7 +13,7 @@ import java.util.UUID
  * ## Motivation
  *
  * Prior to this contract, Android's role as an *initiator* — not just an executor —
- * was underdefined. [AndroidAutonomyBoundary] (PR-78) clarified that Android is an
+ * was underdefined. AndroidAutonomyBoundary(已删除) (PR-78) clarified that Android is an
  * autonomous edge agent in local mode and a V2-governed participant in cross-device mode.
  * However, it did not address the orthogonal question of Android-*originated* NL
  * initiation: when can Android *start* a request, and how must that initiation be
@@ -39,7 +39,7 @@ import java.util.UUID
  *    selection, truth, reconciliation, and closure.
  *  - Android MUST NOT make autonomous initiation decisions (this is not the same as
  *    per-step execution autonomy, which Android always retains via
- *    [AndroidAutonomyBoundary.LocalAutonomyOperation.LOCAL_EXECUTION]).
+ *    AndroidAutonomyBoundary.LocalAutonomyOperation.LOCAL_EXECUTION(已删除)).
  *
  * ## Metadata requirements for V2 admission
  *
@@ -66,8 +66,6 @@ import java.util.UUID
  *  3. Reach [com.ufo.galaxy.service.GalaxyConnectionService] on the inbound side.
  *  4. Be governed by V2 authority for intent / execution path / truth / reconciliation.
  *
- * @see AndroidAutonomyBoundary
- * @see AndroidAuthorityBoundaryClosure
  * @see com.ufo.galaxy.input.InputRouter
  * @see com.ufo.galaxy.protocol.TaskSubmitPayload
  */

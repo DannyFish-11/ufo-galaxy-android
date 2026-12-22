@@ -548,7 +548,7 @@ data class CommandResultPayload(
  *                            for legacy / pre-V2 senders.
  * @param delegated_flow_id   (PR-bridge) Stable identifier for the V2 canonical delegated flow
  *                            entity that produced this command.  When present, Android uses this as
- *                            [com.ufo.galaxy.runtime.AndroidDelegatedFlowBridge.delegatedFlowId].
+ *                            AndroidDelegatedFlowBridge.delegatedFlowId(已删除).
  *                            `null` for legacy/pre-bridge senders; Android derives a local
  *                            identifier from [task_id] in that case.
  * @param flow_lineage_id     (PR-bridge) Lineage identity of the V2 canonical delegated flow
@@ -1990,7 +1990,7 @@ data class DeviceStrategyReportPayload(
  * Uplink payload for [MsgType.DEVICE_AUDIT_REPORT].
  *
  * Carries the structured Android delegated runtime audit evidence and per-dimension audit
- * snapshot produced by [com.ufo.galaxy.runtime.AndroidDelegatedRuntimeAudit] toward V2
+ * snapshot produced by AndroidDelegatedRuntimeAudit(已删除) toward V2
  * acceptance, readiness, and governance layer consumption paths.
  *
  * Emitted by Android on service start (baseline — all dimensions UNKNOWN) and after each
@@ -2009,7 +2009,7 @@ data class DeviceStrategyReportPayload(
  * ## Evidence tag semantics
  *
  * [evidence_tag] uses the stable wire-tag constants from
- * [com.ufo.galaxy.runtime.AndroidDelegatedRuntimeAudit]:
+ * AndroidDelegatedRuntimeAudit(已删除):
  *
  * | [evidence_tag]                            | Meaning                                                                  |
  * |-------------------------------------------|--------------------------------------------------------------------------|
@@ -2023,9 +2023,9 @@ data class DeviceStrategyReportPayload(
  * ## V2 evidence ingestion
  *
  * V2 code should use [wire_map] for ingestion.  The map has schema_version `"1.0"` and
- * contains all fields from [com.ufo.galaxy.runtime.AndroidDelegatedRuntimeAuditSnapshot.toWireMap].
+ * contains all fields from AndroidDelegatedRuntimeAuditSnapshot.toWireMap(已删除).
  *
- * @param evidence_tag          Stable wire-tag of the [com.ufo.galaxy.runtime.AndroidDelegatedRuntimeAuditEvidence].
+ * @param evidence_tag          Stable wire-tag of the AndroidDelegatedRuntimeAuditEvidence(已删除).
  * @param snapshot_id           UUID of this audit snapshot; stable across retransmissions.
  * @param device_id             Device identifier.
  * @param session_id            Runtime session ID at emission time; null when not yet established.
@@ -2041,7 +2041,7 @@ data class DeviceStrategyReportPayload(
  *                              (i.e. [CapabilityHonestyGuard.isHonest] returned no violations).
  * @param health_state_audited  `true` when HEALTH_STATE dimension is AUDITED (runtime healthy).
  * @param participant_registered `true` when PARTICIPANT_REGISTRATION dimension is AUDITED.
- * @param wire_map              The full [com.ufo.galaxy.runtime.AndroidDelegatedRuntimeAuditSnapshot.toWireMap]
+ * @param wire_map              The full AndroidDelegatedRuntimeAuditSnapshot.toWireMap(已删除)
  *                              output for direct V2 ingestion; schema_version `"1.0"`.
  */
 data class DeviceAuditReportPayload(

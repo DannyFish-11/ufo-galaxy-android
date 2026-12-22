@@ -22,9 +22,9 @@ package com.ufo.galaxy.runtime
  *  - **No silent downgrade**: when participation is limited, the reason is always
  *    captured in [MeshRuntimeStateReport.constrainedReasons].
  *
- * ## Relationship to [AndroidMeshParticipationContract]
+ * ## Relationship to AndroidMeshParticipationContract(已删除)
  *
- * [AndroidMeshParticipationContract] models Android's **capability readiness** (READY /
+ * AndroidMeshParticipationContract(已删除) models Android's **capability readiness** (READY /
  * PARTIAL / DEFERRED) based on capability availability and rollout gates.  This object
  * models Android's **runtime participation lifecycle** — the dynamic state of Android
  * as a live mesh participant during execution.  The two contracts are complementary:
@@ -34,7 +34,6 @@ package com.ufo.galaxy.runtime
  * @see MeshParticipationLifecycleState
  * @see BarrierParticipationState
  * @see CollaborationLifecycleState
- * @see AndroidMeshParticipationContract
  */
 object AndroidMeshParticipationRuntimeContract {
 

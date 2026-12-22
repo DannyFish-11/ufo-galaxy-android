@@ -7,7 +7,6 @@ import com.ufo.galaxy.shared.protocol.MsgType
 import com.ufo.galaxy.protocol.PeerExchangePayload
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -18,16 +17,16 @@ import org.junit.Test
  *
  * Acceptance and regression test suite validating all PR-35 additions:
  *
- *  1. **[LongTailCompatibilityRegistry]** — explicit inventory of all long-tail minimal-compat
- *     message types with [LongTailCompatibilityRegistry.CompatTier] classification.
+ *  1. **LongTailCompatibilityRegistry(已删除)** — explicit inventory of all long-tail minimal-compat
+ *     message types with LongTailCompatibilityRegistry.CompatTier(已删除) classification.
  *     - All targeted long-tail types are registered.
  *     - The three promoted types (PEER_EXCHANGE, MESH_TOPOLOGY, COORD_SYNC) carry tier
- *       [LongTailCompatibilityRegistry.CompatTier.PROMOTED].
+ *       LongTailCompatibilityRegistry.CompatTier.PROMOTED(已删除).
  *     - All remaining minimal-compat types carry tier
- *       [LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL].
- *     - [LongTailCompatibilityRegistry.byTier], [LongTailCompatibilityRegistry.forType],
- *       [LongTailCompatibilityRegistry.transitionalTypes], and
- *       [LongTailCompatibilityRegistry.promotedTypes] query helpers are correct.
+ *       LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL(已删除).
+ *     - LongTailCompatibilityRegistry.byTier(已删除), LongTailCompatibilityRegistry.forType(已删除),
+ *       LongTailCompatibilityRegistry.transitionalTypes(已删除), and
+ *       LongTailCompatibilityRegistry.promotedTypes(已删除) query helpers are correct.
  *
  *  2. **[PeerExchangePayload]** — typed payload model for [MsgType.PEER_EXCHANGE].
  *     Promoted from minimal-compat (log-only) to dedicated stateful handling.
@@ -127,218 +126,6 @@ class Pr35LongTailCompatHandlingTest {
     // ══════════════════════════════════════════════════════════════════════════
     // 1. LongTailCompatibilityRegistry — inventory completeness
     // ══════════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `PEER_EXCHANGE entry exists and is PROMOTED`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.PEER_EXCHANGE)
-        assertNotNull("PEER_EXCHANGE must be registered in LongTailCompatibilityRegistry", entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.PROMOTED, entry!!.tier)
-    }
-
-    @Test
-    fun `MESH_TOPOLOGY entry exists and is PROMOTED`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.MESH_TOPOLOGY)
-        assertNotNull("MESH_TOPOLOGY must be registered", entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.PROMOTED, entry!!.tier)
-    }
-
-    @Test
-    fun `COORD_SYNC entry exists and is PROMOTED`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.COORD_SYNC)
-        assertNotNull("COORD_SYNC must be registered", entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.PROMOTED, entry!!.tier)
-    }
-
-    @Test
-    fun `promoted types set contains the four expected types including PR-36 PEER_ANNOUNCE`() {
-        val promoted = LongTailCompatibilityRegistry.promotedTypes
-        assertTrue("PEER_EXCHANGE must be in promotedTypes", MsgType.PEER_EXCHANGE in promoted)
-        assertTrue("MESH_TOPOLOGY must be in promotedTypes", MsgType.MESH_TOPOLOGY in promoted)
-        assertTrue("COORD_SYNC must be in promotedTypes", MsgType.COORD_SYNC in promoted)
-        assertTrue("PEER_ANNOUNCE must be in promotedTypes after PR-36 promotion", MsgType.PEER_ANNOUNCE in promoted)
-        assertEquals("exactly 4 promoted types after PR-35 + PR-36", 4, promoted.size)
-    }
-
-    @Test
-    fun `RELAY entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.RELAY)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `FORWARD entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.FORWARD)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `REPLY entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.REPLY)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `RAG_QUERY entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.RAG_QUERY)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `CODE_EXECUTE entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.CODE_EXECUTE)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `PEER_ANNOUNCE entry exists and is PROMOTED`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.PEER_ANNOUNCE)
-        assertNotNull("PEER_ANNOUNCE must be registered in LongTailCompatibilityRegistry", entry)
-        assertEquals(
-            "PEER_ANNOUNCE must be PROMOTED after PR-36 stateful handler promotion",
-            LongTailCompatibilityRegistry.CompatTier.PROMOTED,
-            entry!!.tier
-        )
-    }
-
-    @Test
-    fun `WAKE_EVENT entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.WAKE_EVENT)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `SESSION_MIGRATE entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.SESSION_MIGRATE)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `BROADCAST entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.BROADCAST)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `LOCK entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.LOCK)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `UNLOCK entry exists and is TRANSITIONAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.UNLOCK)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL, entry!!.tier)
-    }
-
-    @Test
-    fun `HYBRID_EXECUTE entry exists and is CANONICAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.HYBRID_EXECUTE)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.CANONICAL, entry!!.tier)
-    }
-
-    @Test
-    fun `TAKEOVER_REQUEST entry exists and is CANONICAL`() {
-        val entry = LongTailCompatibilityRegistry.forType(MsgType.TAKEOVER_REQUEST)
-        assertNotNull(entry)
-        assertEquals(LongTailCompatibilityRegistry.CompatTier.CANONICAL, entry!!.tier)
-    }
-
-    @Test
-    fun `transitional types set does not contain the four promoted types`() {
-        val transitional = LongTailCompatibilityRegistry.transitionalTypes
-        assertFalse("PEER_EXCHANGE must not be transitional", MsgType.PEER_EXCHANGE in transitional)
-        assertFalse("MESH_TOPOLOGY must not be transitional", MsgType.MESH_TOPOLOGY in transitional)
-        assertFalse("COORD_SYNC must not be transitional", MsgType.COORD_SYNC in transitional)
-        assertFalse("PEER_ANNOUNCE must not be transitional after PR-36 promotion", MsgType.PEER_ANNOUNCE in transitional)
-    }
-
-    @Test
-    fun `transitional types set does not contain canonical types`() {
-        val transitional = LongTailCompatibilityRegistry.transitionalTypes
-        assertFalse("HYBRID_EXECUTE must not be transitional", MsgType.HYBRID_EXECUTE in transitional)
-        assertFalse("TAKEOVER_REQUEST must not be transitional", MsgType.TAKEOVER_REQUEST in transitional)
-    }
-
-    @Test
-    fun `all transitional entries have non-null transitionalNote`() {
-        val transitionalEntries = LongTailCompatibilityRegistry.byTier(
-            LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL
-        )
-        assertTrue("at least one transitional entry must exist", transitionalEntries.isNotEmpty())
-        for (entry in transitionalEntries) {
-            assertNotNull(
-                "TRANSITIONAL entry ${entry.type.value} must have a transitionalNote",
-                entry.transitionalNote
-            )
-            assertTrue(
-                "TRANSITIONAL entry ${entry.type.value} transitionalNote must be non-blank",
-                entry.transitionalNote!!.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all promoted entries have null transitionalNote`() {
-        val promotedEntries = LongTailCompatibilityRegistry.byTier(
-            LongTailCompatibilityRegistry.CompatTier.PROMOTED
-        )
-        for (entry in promotedEntries) {
-            assertNull(
-                "PROMOTED entry ${entry.type.value} must not have a transitionalNote",
-                entry.transitionalNote
-            )
-        }
-    }
-
-    @Test
-    fun `forType returns null for an unregistered primary-path type`() {
-        assertNull(
-            "TASK_ASSIGN is a canonical primary-path type and must not appear in the long-tail registry",
-            LongTailCompatibilityRegistry.forType(MsgType.TASK_ASSIGN)
-        )
-        assertNull(
-            "GOAL_EXECUTION is a canonical primary-path type and must not appear in the long-tail registry",
-            LongTailCompatibilityRegistry.forType(MsgType.GOAL_EXECUTION)
-        )
-    }
-
-    @Test
-    fun `byTier TRANSITIONAL returns 10 entries after PR-36 PEER_ANNOUNCE promotion`() {
-        assertEquals(
-            "exactly 10 TRANSITIONAL entries expected after PR-36 promotes PEER_ANNOUNCE",
-            10,
-            LongTailCompatibilityRegistry.byTier(LongTailCompatibilityRegistry.CompatTier.TRANSITIONAL).size
-        )
-    }
-
-    @Test
-    fun `byTier PROMOTED returns 4 entries after PR-36 PEER_ANNOUNCE promotion`() {
-        assertEquals(
-            "exactly 4 PROMOTED entries expected after PR-35 (3) + PR-36 (PEER_ANNOUNCE)",
-            4,
-            LongTailCompatibilityRegistry.byTier(LongTailCompatibilityRegistry.CompatTier.PROMOTED).size
-        )
-    }
-
-    @Test
-    fun `byTier CANONICAL returns 2 entries`() {
-        assertEquals(
-            "exactly 2 CANONICAL entries expected in PR-35 registry",
-            2,
-            LongTailCompatibilityRegistry.byTier(LongTailCompatibilityRegistry.CompatTier.CANONICAL).size
-        )
-    }
 
     // ══════════════════════════════════════════════════════════════════════════
     // 2. PeerExchangePayload — typed model

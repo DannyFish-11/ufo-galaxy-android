@@ -2,7 +2,6 @@ package com.ufo.galaxy.runtime
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -24,7 +23,7 @@ import org.junit.Test
  *     - All six wire values are distinct.
  *     - INTRODUCED_PR is 43.
  *
- *  2. [StabilizationBaseline] — PR-43 entries registered.
+ *  2. StabilizationBaseline(已删除) — PR-43 entries registered.
  *     - v2-multi-device-lifecycle-event is registered as CANONICAL_STABLE.
  *     - runtime-controller-v2-lifecycle-events is registered as CANONICAL_STABLE.
  *     - galaxy-logger-tag-v2-lifecycle is registered as CANONICAL_STABLE.
@@ -659,67 +658,6 @@ class Pr43V2MultiDeviceLifecycleIntegrationTest {
     }
 
     // ── StabilizationBaseline — PR-43 entries ─────────────────────────────────
-
-    @Test
-    fun `StabilizationBaseline has exactly three PR-43 entries`() {
-        val pr43Entries = StabilizationBaseline.entries.filter { it.introducedPr == 43 }
-        assertEquals("exactly three PR-43 entries expected", 3, pr43Entries.size)
-    }
-
-    @Test
-    fun `v2-multi-device-lifecycle-event is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("v2-multi-device-lifecycle-event")
-        assertNotNull("v2-multi-device-lifecycle-event must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `runtime-controller-v2-lifecycle-events is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-v2-lifecycle-events")
-        assertNotNull("runtime-controller-v2-lifecycle-events must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `galaxy-logger-tag-v2-lifecycle is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("galaxy-logger-tag-v2-lifecycle")
-        assertNotNull("galaxy-logger-tag-v2-lifecycle must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `all PR-43 entries have EXTEND guidance`() {
-        val pr43Entries = StabilizationBaseline.entries.filter { it.introducedPr == 43 }
-        pr43Entries.forEach { entry ->
-            assertEquals(
-                "PR-43 entry '${entry.surfaceId}' must have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry.extensionGuidance
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-43 entries have non-blank rationale`() {
-        val pr43Entries = StabilizationBaseline.entries.filter { it.introducedPr == 43 }
-        pr43Entries.forEach { entry ->
-            assertTrue(
-                "PR-43 entry '${entry.surfaceId}' must have non-blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-43 entries reference com_ufo_galaxy packagePath`() {
-        val pr43Entries = StabilizationBaseline.entries.filter { it.introducedPr == 43 }
-        pr43Entries.forEach { entry ->
-            assertTrue(
-                "PR-43 entry '${entry.surfaceId}' must have a com.ufo.galaxy packagePath",
-                entry.packagePath.startsWith("com.ufo.galaxy")
-            )
-        }
-    }
 
     // ── GalaxyLogger.TAG_V2_LIFECYCLE ─────────────────────────────────────────
 

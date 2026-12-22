@@ -421,8 +421,8 @@ object CanonicalDispatchChain {
      * - [DispatchPathMode.COMPATIBILITY] is suppressed when [excludeCompatibilityPath] is
      *   `true` (default).  The compatibility path routes through legacy alias normalization
      *   and minimal-compat dispatch adapters that are still classified as
-     *   [CompatibilitySurfaceRetirementRegistry.RetirementTier.RETIRE_AFTER_COORDINATION]
-     *   in [CompatibilitySurfaceRetirementRegistry].  Callers that need a contract-clean
+     *   CompatibilitySurfaceRetirementRegistry.RetirementTier.RETIRE_AFTER_COORDINATION(已删除)
+     *   in CompatibilitySurfaceRetirementRegistry(已删除).  Callers that need a contract-clean
      *   dispatch path (no transitional surfaces in the critical execution route) should
      *   use this resolver instead of [resolveTransportAdaptedPaths] or
      *   [resolveEligiblePathsForState].
@@ -471,7 +471,7 @@ object CanonicalDispatchChain {
      * is `true`.
      *
      * The compatibility path is the only dispatch path that may exercise surfaces
-     * catalogued in [CompatibilitySurfaceRetirementRegistry] as part of normal dispatch
+     * catalogued in CompatibilitySurfaceRetirementRegistry(已删除) as part of normal dispatch
      * routing (specifically [legacy_msgtype_alias_normalization] and the minimal-compat
      * dispatch adapters for long-tail message types).
      */

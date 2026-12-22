@@ -194,7 +194,6 @@ object ContinuityRecoveryContext {
      * its prior session, subject to V2's own participant-loss timeout policy.
      *
      * @see ProcessRecreatedReattachHint
-     * @see ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH
      */
     const val REASON_PROCESS_RECREATION = "process_recreation"
 

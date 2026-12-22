@@ -1,5 +1,7 @@
 # UFO Galaxy Android — Maintainer Guide
 
+> **2026-12-22 标注**：本文提到的一部分契约 / 审计类已经删除（只声明、没有任何生产代码调用），清单见 [`CHANGELOG.md`](CHANGELOG.md)；其余内容没有重核。
+
 This guide helps new contributors get oriented quickly and helps reviewers understand which code paths are canonical, which are legacy, and how to configure and build the app safely.
 
 For architecture detail see [`docs/architecture.md`](architecture.md). For flow diagrams see [`docs/execution-flows.md`](execution-flows.md).

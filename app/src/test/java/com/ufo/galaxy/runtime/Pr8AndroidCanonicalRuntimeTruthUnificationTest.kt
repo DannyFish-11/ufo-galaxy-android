@@ -1,13 +1,10 @@
 package com.ufo.galaxy.runtime
 
-import com.google.gson.Gson
 import com.google.gson.GsonBuilder
-import com.google.gson.JsonObject
 import com.ufo.galaxy.protocol.DeviceExecutionEventPayload
 import com.ufo.galaxy.protocol.DeviceStateSnapshotPayload
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -29,7 +26,7 @@ import org.junit.Test
  *    correctly by [AndroidCanonicalRuntimeTruthContract.classifyDegradedCondition].
  * 6. Result uplink semantic classes are correctly derived for all execution phases.
  * 7. CLOSURE_INVARIANTS in [AndroidCanonicalRuntimeTruthContract] all pass.
- * 8. [StabilizationBaseline] registration for the new contract surface.
+ * 8. StabilizationBaseline(已删除) registration for the new contract surface.
  * 9. Gson round-trip stability for all new wire fields.
  *
  * ## Test matrix (119 tests)
@@ -1049,20 +1046,4 @@ class Pr8AndroidCanonicalRuntimeTruthUnificationTest {
 
     // ── StabilizationBaseline — registration ──────────────────────────────────
 
-    @Test
-    fun `android-canonical-runtime-truth-contract is registered in StabilizationBaseline`() {
-        assertTrue(StabilizationBaseline.isRegistered("android-canonical-runtime-truth-contract"))
-    }
-
-    @Test
-    fun `android-canonical-runtime-truth-contract is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-canonical-runtime-truth-contract")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `android-canonical-runtime-truth-contract is in extendableSurfaceIds`() {
-        assertTrue(StabilizationBaseline.extendableSurfaceIds.contains("android-canonical-runtime-truth-contract"))
-    }
 }

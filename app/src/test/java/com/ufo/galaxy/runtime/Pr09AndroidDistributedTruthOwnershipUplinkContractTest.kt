@@ -756,32 +756,6 @@ class Pr09AndroidDistributedTruthOwnershipUplinkContractTest {
     // ══════════════════════════════════════════════════════════════════════════
 
     @Test
-    fun `android-distributed-truth-ownership-uplink is registered in StabilizationBaseline`() {
-        assertTrue(StabilizationBaseline.isRegistered("android-distributed-truth-ownership-uplink"))
-    }
-
-    @Test
-    fun `android-distributed-truth-ownership-uplink is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-distributed-truth-ownership-uplink")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `android-distributed-truth-ownership-uplink has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("android-distributed-truth-ownership-uplink")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry!!.extensionGuidance)
-    }
-
-    @Test
-    fun `android-distributed-truth-ownership-uplink introducedPr is 99`() {
-        val entry = StabilizationBaseline.forId("android-distributed-truth-ownership-uplink")
-        assertNotNull(entry)
-        assertEquals(99, entry!!.introducedPr)
-    }
-
-    @Test
     fun `AndroidDistributedTruthOwnershipUplinkContract INTRODUCED_PR is 99`() {
         assertEquals(99, AndroidDistributedTruthOwnershipUplinkContract.INTRODUCED_PR)
     }

@@ -261,10 +261,4 @@ class Pr12AndroidCompletionClosureUplinkContractTest {
         )
     }
 
-    @Test
-    fun `stabilization baseline registers completion closure uplink contract`() {
-        val entry = StabilizationBaseline.forId("android-completion-closure-uplink-contract")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry?.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry?.extensionGuidance)
-    }
 }

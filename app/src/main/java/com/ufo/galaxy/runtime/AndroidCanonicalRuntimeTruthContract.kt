@@ -13,7 +13,7 @@ import com.ufo.galaxy.runtime.AndroidExecutionLifecycleContract.ExecutionLifecyc
  * Prior PRs established individual runtime truth surfaces:
  *  - [ExecutionUplinkDiscipline] (PR-07): uplink discipline per lifecycle phase.
  *  - [AndroidExecutionLifecycleContract] (PR-07): execution lifecycle phase state machine.
- *  - [AndroidR8CanonicalPathClosureContract] (PR-8Android): execution_mode_state and
+ *  - AndroidR8CanonicalPathClosureContract(已删除) (PR-8Android): execution_mode_state and
  *    durable_participant_id wiring into DeviceStateSnapshotPayload.
  *
  * Despite this work, several semantic gaps remained:
@@ -70,12 +70,11 @@ import com.ufo.galaxy.runtime.AndroidExecutionLifecycleContract.ExecutionLifecyc
  * |-------------------------------------------|--------------------------------------------|
  * | [AndroidExecutionLifecycleContract]        | Execution phase state machine              |
  * | [ExecutionUplinkDiscipline]                | When to emit result/state uplinks          |
- * | [AndroidR8CanonicalPathClosureContract]    | execution_mode_state / durable_participant_id wiring |
+ * | AndroidR8CanonicalPathClosureContract(已删除)    | execution_mode_state / durable_participant_id wiring |
  * | [AndroidCanonicalRuntimeTruthContract] (this) | What semantic class any reported state belongs to |
  *
  * @see ExecutionUplinkDiscipline
  * @see AndroidExecutionLifecycleContract
- * @see AndroidR8CanonicalPathClosureContract
  * @see com.ufo.galaxy.protocol.DeviceStateSnapshotPayload
  * @see com.ufo.galaxy.protocol.DeviceExecutionEventPayload
  */

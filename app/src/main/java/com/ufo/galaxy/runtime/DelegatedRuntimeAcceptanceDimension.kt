@@ -18,10 +18,10 @@ package com.ufo.galaxy.runtime
  * |----------------------------------------|--------------------------------------------|--------------------------------------------------------------------------|
  * | [READINESS_PREREQUISITE]               | `readiness_prerequisite`                   | [DelegatedRuntimeReadinessEvaluator]                                     |
  * | [CONTINUITY_REPLAY_RECONNECT_EVIDENCE] | `continuity_replay_reconnect_evidence`     | [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration]      |
- * | [TRUTH_OWNERSHIP_ALIGNMENT_EVIDENCE]   | `truth_ownership_alignment_evidence`       | [AndroidLocalTruthOwnershipCoordinator]                                  |
+ * | [TRUTH_OWNERSHIP_ALIGNMENT_EVIDENCE]   | `truth_ownership_alignment_evidence`       | AndroidLocalTruthOwnershipCoordinator(已删除)                                  |
  * | [RESULT_CONVERGENCE_EVIDENCE]          | `result_convergence_evidence`              | [AndroidFlowAwareResultConvergenceParticipant]                           |
- * | [CANONICAL_EXECUTION_EVENT_EVIDENCE]   | `canonical_execution_event_evidence`       | [AndroidCanonicalExecutionEventOwner]                                    |
- * | [COMPAT_LEGACY_BLOCKING_EVIDENCE]      | `compat_legacy_blocking_evidence`          | [AndroidCompatLegacyBlockingParticipant]                                 |
+ * | [CANONICAL_EXECUTION_EVENT_EVIDENCE]   | `canonical_execution_event_evidence`       | AndroidCanonicalExecutionEventOwner(已删除)                                    |
+ * | [COMPAT_LEGACY_BLOCKING_EVIDENCE]      | `compat_legacy_blocking_evidence`          | AndroidCompatLegacyBlockingParticipant(已删除)                                 |
  *
  * @property wireValue Stable lowercase string used in JSON payloads and acceptance reports.
  *
@@ -64,7 +64,7 @@ enum class DelegatedRuntimeAcceptanceDimension(val wireValue: String) {
      * ownership assertions are stable, V2 central truth alignment has been confirmed,
      * and posture-conflict suppression is not silently hiding authoritative assertions.
      *
-     * Primary module: [AndroidLocalTruthOwnershipCoordinator].
+     * Primary module: AndroidLocalTruthOwnershipCoordinator(已删除).
      */
     TRUTH_OWNERSHIP_ALIGNMENT_EVIDENCE("truth_ownership_alignment_evidence"),
 
@@ -86,7 +86,7 @@ enum class DelegatedRuntimeAcceptanceDimension(val wireValue: String) {
      * evidence of correct flow-level operator visibility without post-terminal noise,
      * reconnect alignment gaps, or uncontrolled noise-gate suppression.
      *
-     * Primary module: [AndroidCanonicalExecutionEventOwner].
+     * Primary module: AndroidCanonicalExecutionEventOwner(已删除).
      */
     CANONICAL_EXECUTION_EVENT_EVIDENCE("canonical_execution_event_evidence"),
 
@@ -98,7 +98,7 @@ enum class DelegatedRuntimeAcceptanceDimension(val wireValue: String) {
      * non-canonical runtime paths is reliably active, without compat bypass risk reaching
      * V2 canonical surfaces.
      *
-     * Primary module: [AndroidCompatLegacyBlockingParticipant].
+     * Primary module: AndroidCompatLegacyBlockingParticipant(已删除).
      */
     COMPAT_LEGACY_BLOCKING_EVIDENCE("compat_legacy_blocking_evidence");
 

@@ -101,7 +101,6 @@ package com.ufo.galaxy.runtime
  * @see AttachedRuntimeHostSessionSnapshot
  * @see DelegatedTargetReadinessProjection
  * @see RuntimeController
- * @see HostFacingProjectionContract
  */
 object RuntimeTruthPrecedenceRules {
 

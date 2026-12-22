@@ -6,8 +6,8 @@ import com.ufo.galaxy.observability.GalaxyLogger
  * PR-A1 (Android) — Barrier coordination participant for Android-side mesh runtime.
  *
  * Manages Android's runtime position in V2-coordinated barrier/release cycles.
- * This class closes the [HybridParticipantCapability.BARRIER_COORDINATION] gap that
- * previously kept [AndroidMeshParticipationContract.ParticipationReport.fullMeshRuntimeExecutable]
+ * This class closes the HybridParticipantCapability.BARRIER_COORDINATION(已删除) gap that
+ * previously kept AndroidMeshParticipationContract.ParticipationReport.fullMeshRuntimeExecutable(已删除)
  * always `false`.
  *
  * ## Design
@@ -33,13 +33,11 @@ import com.ufo.galaxy.observability.GalaxyLogger
  * ## Capability promotion
  *
  * The presence of this class is what permits
- * [HybridParticipantCapability.BARRIER_COORDINATION] to carry
- * [HybridParticipantCapability.SupportLevel.AVAILABLE].  It provides the runnable
+ * HybridParticipantCapability.BARRIER_COORDINATION(已删除) to carry
+ * HybridParticipantCapability.SupportLevel.AVAILABLE(已删除).  It provides the runnable
  * barrier participation path that Android previously lacked.
  *
- * @see HybridParticipantCapability.BARRIER_COORDINATION
  * @see BarrierParticipationState
- * @see AndroidMeshParticipationContract
  */
 class BarrierCoordinationParticipant {
 

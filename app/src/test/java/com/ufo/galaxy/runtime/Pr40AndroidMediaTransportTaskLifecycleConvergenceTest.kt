@@ -22,11 +22,11 @@ import org.junit.Test
  *     - Set helpers: conditionsRequiringAdaptation, conditionsTerminatingTasks.
  *     - Constants: INTRODUCED_PR, DESCRIPTION, LIFECYCLE_AUTHORITY_INVARIANT.
  *
- *  2. [TransportContinuityAnchor] — transport continuity semantics governance model.
- *     - [TransportContinuityAnchor.TransportEvent] enum values and wireValues.
- *     - [TransportContinuityAnchor.ContinuityPolicy] enum values and wireValues.
- *     - [TransportContinuityAnchor.ContinuityOwnership] enum values and wireValues.
- *     - [TransportContinuityAnchor.PostEventSessionState] enum values and wireValues.
+ *  2. TransportContinuityAnchor(已删除) — transport continuity semantics governance model.
+ *     - TransportContinuityAnchor.TransportEvent(已删除) enum values and wireValues.
+ *     - TransportContinuityAnchor.ContinuityPolicy(已删除) enum values and wireValues.
+ *     - TransportContinuityAnchor.ContinuityOwnership(已删除) enum values and wireValues.
+ *     - TransportContinuityAnchor.PostEventSessionState(已删除) enum values and wireValues.
  *     - Registry completeness: five entries (one per TransportEvent).
  *     - Anchor entries: correct policy, ownership, post-event state, and durable-era flag.
  *     - ATTACH: PERSIST policy, durable era retained, no detach cause.
@@ -60,7 +60,7 @@ import org.junit.Test
  *     - familiesSurvivingReconnect has exactly three families.
  *     - all bindings have non-blank transportNote.
  *
- *  5. [StabilizationBaseline] — PR-40 entries registered.
+ *  5. StabilizationBaseline(已删除) — PR-40 entries registered.
  *     - media-transport-lifecycle-bridge is registered as CANONICAL_STABLE.
  *     - transport-continuity-anchor is registered as CANONICAL_STABLE.
  *     - canonical-dispatch-chain-transport-adapted-paths is registered as CANONICAL_STABLE.
@@ -492,405 +492,33 @@ class Pr40AndroidMediaTransportTaskLifecycleConvergenceTest {
     // TransportContinuityAnchor — TransportEvent enum
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `TransportEvent ATTACH wireValue is attach`() {
-        assertEquals("attach", TransportContinuityAnchor.TransportEvent.ATTACH.wireValue)
-    }
-
-    @Test fun `TransportEvent DETACH wireValue is detach`() {
-        assertEquals("detach", TransportContinuityAnchor.TransportEvent.DETACH.wireValue)
-    }
-
-    @Test fun `TransportEvent RECONNECT wireValue is reconnect`() {
-        assertEquals("reconnect", TransportContinuityAnchor.TransportEvent.RECONNECT.wireValue)
-    }
-
-    @Test fun `TransportEvent DEGRADATION wireValue is degradation`() {
-        assertEquals("degradation", TransportContinuityAnchor.TransportEvent.DEGRADATION.wireValue)
-    }
-
-    @Test fun `TransportEvent RECOVERY wireValue is recovery`() {
-        assertEquals("recovery", TransportContinuityAnchor.TransportEvent.RECOVERY.wireValue)
-    }
-
-    @Test fun `all five TransportEvent wireValues are distinct`() {
-        val wireValues = TransportContinuityAnchor.TransportEvent.entries.map { it.wireValue }
-        assertEquals("TransportEvent wireValues must all be unique", wireValues.distinct().size, wireValues.size)
-    }
-
-    @Test fun `TransportEvent fromValue returns correct entries`() {
-        assertEquals(
-            TransportContinuityAnchor.TransportEvent.ATTACH,
-            TransportContinuityAnchor.TransportEvent.fromValue("attach")
-        )
-        assertEquals(
-            TransportContinuityAnchor.TransportEvent.DETACH,
-            TransportContinuityAnchor.TransportEvent.fromValue("detach")
-        )
-        assertEquals(
-            TransportContinuityAnchor.TransportEvent.RECONNECT,
-            TransportContinuityAnchor.TransportEvent.fromValue("reconnect")
-        )
-        assertEquals(
-            TransportContinuityAnchor.TransportEvent.DEGRADATION,
-            TransportContinuityAnchor.TransportEvent.fromValue("degradation")
-        )
-        assertEquals(
-            TransportContinuityAnchor.TransportEvent.RECOVERY,
-            TransportContinuityAnchor.TransportEvent.fromValue("recovery")
-        )
-    }
-
-    @Test fun `TransportEvent fromValue returns null for unknown value`() {
-        assertNull(TransportContinuityAnchor.TransportEvent.fromValue("unknown_xyz"))
-    }
-
-    @Test fun `TransportEvent fromValue returns null for null input`() {
-        assertNull(TransportContinuityAnchor.TransportEvent.fromValue(null))
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — ContinuityPolicy enum
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `ContinuityPolicy PERSIST wireValue is persist`() {
-        assertEquals("persist", TransportContinuityAnchor.ContinuityPolicy.PERSIST.wireValue)
-    }
-
-    @Test fun `ContinuityPolicy RESHAPES wireValue is reshapes`() {
-        assertEquals("reshapes", TransportContinuityAnchor.ContinuityPolicy.RESHAPES.wireValue)
-    }
-
-    @Test fun `ContinuityPolicy TERMINATES wireValue is terminates`() {
-        assertEquals("terminates", TransportContinuityAnchor.ContinuityPolicy.TERMINATES.wireValue)
-    }
-
-    @Test fun `ContinuityPolicy SUSPENDS wireValue is suspends`() {
-        assertEquals("suspends", TransportContinuityAnchor.ContinuityPolicy.SUSPENDS.wireValue)
-    }
-
-    @Test fun `all four ContinuityPolicy wireValues are distinct`() {
-        val wireValues = TransportContinuityAnchor.ContinuityPolicy.entries.map { it.wireValue }
-        assertEquals("ContinuityPolicy wireValues must all be unique", wireValues.distinct().size, wireValues.size)
-    }
-
-    @Test fun `ContinuityPolicy fromValue returns correct entries`() {
-        assertEquals(
-            TransportContinuityAnchor.ContinuityPolicy.PERSIST,
-            TransportContinuityAnchor.ContinuityPolicy.fromValue("persist")
-        )
-        assertEquals(
-            TransportContinuityAnchor.ContinuityPolicy.RESHAPES,
-            TransportContinuityAnchor.ContinuityPolicy.fromValue("reshapes")
-        )
-        assertEquals(
-            TransportContinuityAnchor.ContinuityPolicy.TERMINATES,
-            TransportContinuityAnchor.ContinuityPolicy.fromValue("terminates")
-        )
-        assertEquals(
-            TransportContinuityAnchor.ContinuityPolicy.SUSPENDS,
-            TransportContinuityAnchor.ContinuityPolicy.fromValue("suspends")
-        )
-    }
-
-    @Test fun `ContinuityPolicy fromValue returns null for unknown value`() {
-        assertNull(TransportContinuityAnchor.ContinuityPolicy.fromValue("unknown_xyz"))
-    }
-
-    @Test fun `ContinuityPolicy fromValue returns null for null input`() {
-        assertNull(TransportContinuityAnchor.ContinuityPolicy.fromValue(null))
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — ContinuityOwnership enum
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `ContinuityOwnership RUNTIME_CONTROLLER wireValue is runtime_controller`() {
-        assertEquals("runtime_controller", TransportContinuityAnchor.ContinuityOwnership.RUNTIME_CONTROLLER.wireValue)
-    }
-
-    @Test fun `ContinuityOwnership TRANSPORT_LAYER wireValue is transport_layer`() {
-        assertEquals("transport_layer", TransportContinuityAnchor.ContinuityOwnership.TRANSPORT_LAYER.wireValue)
-    }
-
-    @Test fun `ContinuityOwnership OPERATOR_OR_USER wireValue is operator_or_user`() {
-        assertEquals("operator_or_user", TransportContinuityAnchor.ContinuityOwnership.OPERATOR_OR_USER.wireValue)
-    }
-
-    @Test fun `all three ContinuityOwnership wireValues are distinct`() {
-        val wireValues = TransportContinuityAnchor.ContinuityOwnership.entries.map { it.wireValue }
-        assertEquals("ContinuityOwnership wireValues must all be unique", wireValues.distinct().size, wireValues.size)
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — PostEventSessionState enum
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `PostEventSessionState ATTACHED wireValue is attached`() {
-        assertEquals("attached", TransportContinuityAnchor.PostEventSessionState.ATTACHED.wireValue)
-    }
-
-    @Test fun `PostEventSessionState DETACHED wireValue is detached`() {
-        assertEquals("detached", TransportContinuityAnchor.PostEventSessionState.DETACHED.wireValue)
-    }
-
-    @Test fun `PostEventSessionState REATTACHED wireValue is reattached`() {
-        assertEquals("reattached", TransportContinuityAnchor.PostEventSessionState.REATTACHED.wireValue)
-    }
-
-    @Test fun `all three PostEventSessionState wireValues are distinct`() {
-        val wireValues = TransportContinuityAnchor.PostEventSessionState.entries.map { it.wireValue }
-        assertEquals("PostEventSessionState wireValues must all be unique", wireValues.distinct().size, wireValues.size)
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — anchor entries completeness
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `exactly five anchor entries`() {
-        assertEquals(5, TransportContinuityAnchor.anchorEntries.size)
-    }
-
-    @Test fun `all five TransportEvent values have exactly one anchor entry`() {
-        val covered = TransportContinuityAnchor.anchorEntries.map { it.event }.toSet()
-        assertEquals(
-            "All five TransportEvent values must be covered",
-            TransportContinuityAnchor.TransportEvent.entries.toSet(),
-            covered
-        )
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — per-event anchor entry correctness
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `ATTACH anchor has PERSIST policy`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.ATTACH)
-        assertNotNull(entry)
-        assertEquals(TransportContinuityAnchor.ContinuityPolicy.PERSIST, entry!!.policy)
-    }
-
-    @Test fun `ATTACH anchor has RUNTIME_CONTROLLER ownership`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.ATTACH)!!
-        assertEquals(TransportContinuityAnchor.ContinuityOwnership.RUNTIME_CONTROLLER, entry.ownership)
-    }
-
-    @Test fun `ATTACH anchor has ATTACHED post-event state`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.ATTACH)!!
-        assertEquals(TransportContinuityAnchor.PostEventSessionState.ATTACHED, entry.postEventState)
-    }
-
-    @Test fun `ATTACH anchor has null detachCause`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.ATTACH)!!
-        assertNull(entry.detachCause)
-    }
-
-    @Test fun `ATTACH anchor has durableEraRetained true`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.ATTACH)!!
-        assertTrue(entry.durableEraRetained)
-    }
-
-    @Test fun `DETACH anchor has TERMINATES policy`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DETACH)
-        assertNotNull(entry)
-        assertEquals(TransportContinuityAnchor.ContinuityPolicy.TERMINATES, entry!!.policy)
-    }
-
-    @Test fun `DETACH anchor has OPERATOR_OR_USER ownership`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DETACH)!!
-        assertEquals(TransportContinuityAnchor.ContinuityOwnership.OPERATOR_OR_USER, entry.ownership)
-    }
-
-    @Test fun `DETACH anchor has DETACHED post-event state`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DETACH)!!
-        assertEquals(TransportContinuityAnchor.PostEventSessionState.DETACHED, entry.postEventState)
-    }
-
-    @Test fun `DETACH anchor has DISABLE detachCause`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DETACH)!!
-        assertEquals(AttachedRuntimeSession.DetachCause.DISABLE, entry.detachCause)
-    }
-
-    @Test fun `DETACH anchor has durableEraRetained false`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DETACH)!!
-        assertFalse(entry.durableEraRetained)
-    }
-
-    @Test fun `RECONNECT anchor has RESHAPES policy`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECONNECT)
-        assertNotNull(entry)
-        assertEquals(TransportContinuityAnchor.ContinuityPolicy.RESHAPES, entry!!.policy)
-    }
-
-    @Test fun `RECONNECT anchor has TRANSPORT_LAYER ownership`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECONNECT)!!
-        assertEquals(TransportContinuityAnchor.ContinuityOwnership.TRANSPORT_LAYER, entry.ownership)
-    }
-
-    @Test fun `RECONNECT anchor has REATTACHED post-event state`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECONNECT)!!
-        assertEquals(TransportContinuityAnchor.PostEventSessionState.REATTACHED, entry.postEventState)
-    }
-
-    @Test fun `RECONNECT anchor has null detachCause`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECONNECT)!!
-        assertNull(entry.detachCause)
-    }
-
-    @Test fun `RECONNECT anchor has durableEraRetained true`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECONNECT)!!
-        assertTrue(entry.durableEraRetained)
-    }
-
-    @Test fun `DEGRADATION anchor has SUSPENDS policy`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DEGRADATION)
-        assertNotNull(entry)
-        assertEquals(TransportContinuityAnchor.ContinuityPolicy.SUSPENDS, entry!!.policy)
-    }
-
-    @Test fun `DEGRADATION anchor has TRANSPORT_LAYER ownership`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DEGRADATION)!!
-        assertEquals(TransportContinuityAnchor.ContinuityOwnership.TRANSPORT_LAYER, entry.ownership)
-    }
-
-    @Test fun `DEGRADATION anchor has ATTACHED post-event state`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DEGRADATION)!!
-        assertEquals(TransportContinuityAnchor.PostEventSessionState.ATTACHED, entry.postEventState)
-    }
-
-    @Test fun `DEGRADATION anchor has DISCONNECT detachCause`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DEGRADATION)!!
-        assertEquals(AttachedRuntimeSession.DetachCause.DISCONNECT, entry.detachCause)
-    }
-
-    @Test fun `DEGRADATION anchor has durableEraRetained true`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.DEGRADATION)!!
-        assertTrue(entry.durableEraRetained)
-    }
-
-    @Test fun `RECOVERY anchor has PERSIST policy`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECOVERY)
-        assertNotNull(entry)
-        assertEquals(TransportContinuityAnchor.ContinuityPolicy.PERSIST, entry!!.policy)
-    }
-
-    @Test fun `RECOVERY anchor has TRANSPORT_LAYER ownership`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECOVERY)!!
-        assertEquals(TransportContinuityAnchor.ContinuityOwnership.TRANSPORT_LAYER, entry.ownership)
-    }
-
-    @Test fun `RECOVERY anchor has ATTACHED post-event state`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECOVERY)!!
-        assertEquals(TransportContinuityAnchor.PostEventSessionState.ATTACHED, entry.postEventState)
-    }
-
-    @Test fun `RECOVERY anchor has null detachCause`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECOVERY)!!
-        assertNull(entry.detachCause)
-    }
-
-    @Test fun `RECOVERY anchor has durableEraRetained true`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECOVERY)!!
-        assertTrue(entry.durableEraRetained)
-    }
-
-    @Test fun `all anchor entries have non-blank recoverySequence and note`() {
-        for (entry in TransportContinuityAnchor.anchorEntries) {
-            assertTrue("recoverySequence must be non-blank for ${entry.event}", entry.recoverySequence.isNotBlank())
-            assertTrue("note must be non-blank for ${entry.event}", entry.note.isNotBlank())
-        }
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — query helpers
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `anchorFor ATTACH is non-null`() {
-        assertNotNull(TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.ATTACH))
-    }
-
-    @Test fun `anchorFor RECONNECT has RESHAPES policy`() {
-        val entry = TransportContinuityAnchor.anchorFor(TransportContinuityAnchor.TransportEvent.RECONNECT)!!
-        assertEquals(TransportContinuityAnchor.ContinuityPolicy.RESHAPES, entry.policy)
-    }
-
-    @Test fun `entriesForPolicy PERSIST has two entries`() {
-        assertEquals(
-            2,
-            TransportContinuityAnchor.entriesForPolicy(TransportContinuityAnchor.ContinuityPolicy.PERSIST).size
-        )
-    }
-
-    @Test fun `entriesForPolicy TERMINATES has one entry`() {
-        assertEquals(
-            1,
-            TransportContinuityAnchor.entriesForPolicy(TransportContinuityAnchor.ContinuityPolicy.TERMINATES).size
-        )
-    }
-
-    @Test fun `entriesForOwnership TRANSPORT_LAYER has three entries`() {
-        assertEquals(
-            3,
-            TransportContinuityAnchor.entriesForOwnership(
-                TransportContinuityAnchor.ContinuityOwnership.TRANSPORT_LAYER
-            ).size
-        )
-    }
-
-    @Test fun `eventsDurableEraRetained has four elements`() {
-        assertEquals(4, TransportContinuityAnchor.eventsDurableEraRetained.size)
-    }
-
-    @Test fun `eventsDurableEraRetained includes ATTACH RECONNECT DEGRADATION and RECOVERY`() {
-        val set = TransportContinuityAnchor.eventsDurableEraRetained
-        assertTrue(set.contains(TransportContinuityAnchor.TransportEvent.ATTACH))
-        assertTrue(set.contains(TransportContinuityAnchor.TransportEvent.RECONNECT))
-        assertTrue(set.contains(TransportContinuityAnchor.TransportEvent.DEGRADATION))
-        assertTrue(set.contains(TransportContinuityAnchor.TransportEvent.RECOVERY))
-    }
-
-    @Test fun `eventsDurableEraTerminated has one element`() {
-        assertEquals(1, TransportContinuityAnchor.eventsDurableEraTerminated.size)
-    }
-
-    @Test fun `eventsDurableEraTerminated includes DETACH`() {
-        assertTrue(TransportContinuityAnchor.eventsDurableEraTerminated.contains(
-            TransportContinuityAnchor.TransportEvent.DETACH
-        ))
-    }
-
-    @Test fun `eventsDurableEraRetained and eventsDurableEraTerminated cover all five events`() {
-        val all = TransportContinuityAnchor.eventsDurableEraRetained +
-            TransportContinuityAnchor.eventsDurableEraTerminated
-        assertEquals(
-            "Union of retained and terminated sets must equal all five TransportEvent values",
-            TransportContinuityAnchor.TransportEvent.entries.toSet(),
-            all
-        )
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // TransportContinuityAnchor — constants
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `TransportContinuityAnchor INTRODUCED_PR is 40`() {
-        assertEquals(40, TransportContinuityAnchor.INTRODUCED_PR)
-    }
-
-    @Test fun `TransportContinuityAnchor DESCRIPTION is non-blank`() {
-        assertTrue(TransportContinuityAnchor.DESCRIPTION.isNotBlank())
-    }
-
-    @Test fun `DURABLE_ERA_RECONNECT_INVARIANT is non-blank`() {
-        assertTrue(TransportContinuityAnchor.DURABLE_ERA_RECONNECT_INVARIANT.isNotBlank())
-    }
-
-    @Test fun `CONTINUITY_AUTHORITY_INVARIANT is non-blank and mentions RuntimeController`() {
-        assertTrue(TransportContinuityAnchor.CONTINUITY_AUTHORITY_INVARIANT.isNotBlank())
-        assertTrue(
-            "CONTINUITY_AUTHORITY_INVARIANT must mention RuntimeController",
-            TransportContinuityAnchor.CONTINUITY_AUTHORITY_INVARIANT.contains("RuntimeController")
-        )
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // CanonicalDispatchChain — resolveTransportAdaptedPaths (PR-40)
@@ -1131,67 +759,4 @@ class Pr40AndroidMediaTransportTaskLifecycleConvergenceTest {
     // StabilizationBaseline — PR-40 entries
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `media-transport-lifecycle-bridge is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("media-transport-lifecycle-bridge"))
-    }
-
-    @Test fun `transport-continuity-anchor is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("transport-continuity-anchor"))
-    }
-
-    @Test fun `canonical-dispatch-chain-transport-adapted-paths is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("canonical-dispatch-chain-transport-adapted-paths"))
-    }
-
-    @Test fun `canonical-session-axis-transport-continuity-bindings is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("canonical-session-axis-transport-continuity-bindings"))
-    }
-
-    @Test fun `all four PR-40 entries have CANONICAL_STABLE stability`() {
-        val pr40Ids = listOf(
-            "media-transport-lifecycle-bridge",
-            "transport-continuity-anchor",
-            "canonical-dispatch-chain-transport-adapted-paths",
-            "canonical-session-axis-transport-continuity-bindings"
-        )
-        for (id in pr40Ids) {
-            val entry = StabilizationBaseline.forId(id)
-            assertNotNull("Entry must exist for $id", entry)
-            assertEquals(
-                "Entry $id must have CANONICAL_STABLE stability",
-                StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-                entry!!.stability
-            )
-        }
-    }
-
-    @Test fun `all four PR-40 entries have EXTEND guidance`() {
-        val pr40Ids = listOf(
-            "media-transport-lifecycle-bridge",
-            "transport-continuity-anchor",
-            "canonical-dispatch-chain-transport-adapted-paths",
-            "canonical-session-axis-transport-continuity-bindings"
-        )
-        for (id in pr40Ids) {
-            val entry = StabilizationBaseline.forId(id)!!
-            assertEquals(
-                "Entry $id must have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry.extensionGuidance
-            )
-        }
-    }
-
-    @Test fun `all four PR-40 entries have introducedPr 40`() {
-        val pr40Ids = listOf(
-            "media-transport-lifecycle-bridge",
-            "transport-continuity-anchor",
-            "canonical-dispatch-chain-transport-adapted-paths",
-            "canonical-session-axis-transport-continuity-bindings"
-        )
-        for (id in pr40Ids) {
-            val entry = StabilizationBaseline.forId(id)!!
-            assertEquals("Entry $id must have introducedPr = 40", 40, entry.introducedPr)
-        }
-    }
 }

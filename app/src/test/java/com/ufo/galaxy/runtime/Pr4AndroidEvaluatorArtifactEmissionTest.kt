@@ -9,7 +9,6 @@ import com.ufo.galaxy.shared.protocol.MsgType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -492,74 +491,6 @@ class Pr4AndroidEvaluatorArtifactEmissionTest {
     // ═══════════════════════════════════════════════════════════════════════════
     // Artifact semantic classification (V2 consumption contract)
     // ═══════════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `governance report entry in audit registry is CANONICAL_PARTICIPANT_EVIDENCE`() {
-        val entry = AndroidAuthoritativePathAlignmentAudit.entries
-            .firstOrNull { it.behaviorId == "device_governance_report" }
-        assertNotNull("device_governance_report must be present in audit registry", entry)
-        assertEquals(
-            "governance report must be CANONICAL_DEFAULT tier",
-            AndroidAuthoritativePathAlignmentAudit.BehaviorTier.CANONICAL_DEFAULT,
-            entry!!.tier
-        )
-        assertEquals(
-            "governance report signal semantics must be CANONICAL_PARTICIPANT_EVIDENCE",
-            AndroidAuthoritativePathAlignmentAudit.SignalSemantics.CANONICAL_PARTICIPANT_EVIDENCE,
-            entry.signalSemantics
-        )
-    }
-
-    @Test
-    fun `acceptance report entry in audit registry is CANONICAL_PARTICIPANT_EVIDENCE`() {
-        val entry = AndroidAuthoritativePathAlignmentAudit.entries
-            .firstOrNull { it.behaviorId == "device_acceptance_report" }
-        assertNotNull("device_acceptance_report must be present in audit registry", entry)
-        assertEquals(
-            "acceptance report must be CANONICAL_DEFAULT tier",
-            AndroidAuthoritativePathAlignmentAudit.BehaviorTier.CANONICAL_DEFAULT,
-            entry!!.tier
-        )
-        assertEquals(
-            "acceptance report signal semantics must be CANONICAL_PARTICIPANT_EVIDENCE",
-            AndroidAuthoritativePathAlignmentAudit.SignalSemantics.CANONICAL_PARTICIPANT_EVIDENCE,
-            entry.signalSemantics
-        )
-    }
-
-    @Test
-    fun `strategy report entry in audit registry is OBSERVATION_SIGNAL (advisory-only)`() {
-        val entry = AndroidAuthoritativePathAlignmentAudit.entries
-            .firstOrNull { it.behaviorId == "device_strategy_report" }
-        assertNotNull("device_strategy_report must be present in audit registry", entry)
-        // 注册表数据修复联动:该条目自述 advisory/observation-only、语义 OBSERVATION_SIGNAL
-        // 且带 deferralNote,按 BehaviorTier KDoc(CANONICAL_DEFAULT ⇒ 应被 V2 视为
-        // canonical participant evidence)应属 OBSERVATION_ONLY;PR-251 落地时误标,
-        // 此处断言随注册表修复同步更新。
-        assertEquals(
-            "strategy report must be OBSERVATION_ONLY tier (advisory-only, not canonical evidence)",
-            AndroidAuthoritativePathAlignmentAudit.BehaviorTier.OBSERVATION_ONLY,
-            entry!!.tier
-        )
-        assertEquals(
-            "strategy report signal semantics must be OBSERVATION_SIGNAL (advisory-only)",
-            AndroidAuthoritativePathAlignmentAudit.SignalSemantics.OBSERVATION_SIGNAL,
-            entry.signalSemantics
-        )
-        assertNotNull(
-            "strategy report must have a deferralNote documenting its advisory-only status",
-            entry.deferralNote
-        )
-    }
-
-    @Test
-    fun `governance readiness and acceptance report entries are all present in audit registry`() {
-        val auditIds = AndroidAuthoritativePathAlignmentAudit.entries.map { it.behaviorId }.toSet()
-        assertTrue("device_readiness_report must be in audit", "device_readiness_report" in auditIds)
-        assertTrue("device_governance_report must be in audit", "device_governance_report" in auditIds)
-        assertTrue("device_acceptance_report must be in audit", "device_acceptance_report" in auditIds)
-        assertTrue("device_strategy_report must be in audit", "device_strategy_report" in auditIds)
-    }
 
     // ═══════════════════════════════════════════════════════════════════════════
     // Payload field-stability across all three new types

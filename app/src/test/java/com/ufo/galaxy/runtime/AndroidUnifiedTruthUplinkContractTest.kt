@@ -902,28 +902,6 @@ class AndroidUnifiedTruthUplinkContractTest {
     // StabilizationBaseline 注册
     // ════════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `StabilizationBaseline contains android-unified-truth-uplink-contract as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-unified-truth-uplink-contract")
-        assertNotNull(
-            "android-unified-truth-uplink-contract not registered in StabilizationBaseline",
-            entry
-        )
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `StabilizationBaseline android-unified-truth-uplink-contract has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("android-unified-truth-uplink-contract")!!
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `StabilizationBaseline android-unified-truth-uplink-contract introducedPr is 90`() {
-        val entry = StabilizationBaseline.forId("android-unified-truth-uplink-contract")!!
-        assertEquals(90, entry.introducedPr)
-    }
-
     // ════════════════════════════════════════════════════════════════════════
     // 参与层级 → 布尔字段一致性验证
     // ════════════════════════════════════════════════════════════════════════

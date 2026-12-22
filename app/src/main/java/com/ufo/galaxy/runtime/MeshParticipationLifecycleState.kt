@@ -11,7 +11,7 @@ package com.ufo.galaxy.runtime
  * ## Motivation
  *
  * Prior to PR-04, Android's mesh participation was represented only by
- * [AndroidMeshParticipationContract.ReadinessLevel] — a coarse three-value readiness
+ * AndroidMeshParticipationContract.ReadinessLevel(已删除) — a coarse three-value readiness
  * assessment (READY / PARTIAL / DEFERRED).  This was insufficient because:
  *  - It captured static capability readiness, not dynamic participation position.
  *  - It did not model barrier-related states (waiting, released) that are critical for

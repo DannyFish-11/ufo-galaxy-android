@@ -160,10 +160,4 @@ class Pr11AndroidToolActionAuthorizationUplinkContractTest {
         map.values.forEach { assertTrue(it.isNotBlank()) }
     }
 
-    @Test
-    fun `stabilization baseline registers tool action authorization uplink contract`() {
-        val entry = StabilizationBaseline.forId("android-tool-action-authorization-uplink-contract")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry?.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry?.extensionGuidance)
-    }
 }

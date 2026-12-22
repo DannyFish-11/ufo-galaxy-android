@@ -13,10 +13,7 @@ import com.ufo.galaxy.local.FakeReadinessProvider
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GatewayClient
-import com.ufo.galaxy.protocol.TaskSubmitPayload
 import com.ufo.galaxy.transport.AipTransportManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -804,35 +801,6 @@ class Pr993AndroidNlInitiationContractTest {
     }
 
     // ── StabilizationBaseline ─────────────────────────────────────────────────
-
-    @Test
-    fun `android-nl-initiation-contract is registered in StabilizationBaseline`() {
-        assertTrue(
-            "android-nl-initiation-contract must be registered in StabilizationBaseline",
-            StabilizationBaseline.isRegistered("android-nl-initiation-contract")
-        )
-    }
-
-    @Test
-    fun `android-nl-initiation-contract surface is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-nl-initiation-contract")
-        assertNotNull("Entry must exist in StabilizationBaseline", entry)
-        assertEquals(
-            "Surface must be CANONICAL_STABLE",
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test
-    fun `android-nl-initiation-contract extension guidance is EXTEND`() {
-        val entry = StabilizationBaseline.forId("android-nl-initiation-contract")
-        assertNotNull(entry)
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry!!.extensionGuidance
-        )
-    }
 
     // ── Complex scenarios ─────────────────────────────────────────────────────
 

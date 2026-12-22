@@ -58,7 +58,7 @@ object AndroidContractFinalizer {
     enum class ResponsibilityClarity(val wireValue: String) {
         /**
          * The boundary is fully explicit.  Android's responsibility is documented by a
-         * canonical surface (e.g. [RuntimeTruthPrecedenceRules], [HostFacingProjectionContract]).
+         * canonical surface (e.g. [RuntimeTruthPrecedenceRules], HostFacingProjectionContract(已删除)).
          * No residual ambiguity about what Android owns at this boundary.
          */
         EXPLICIT("explicit"),

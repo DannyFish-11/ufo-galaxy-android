@@ -21,7 +21,7 @@ import org.junit.Test
  *     derived from [V2MultiDeviceLifecycleEvent.DeviceDisconnected.detachCause].
  *  5. [V2MultiDeviceLifecycleEvent.DeviceDisconnected.isResumable] — true iff detachCause
  *     is `"disconnect"`.
- *  6. [StabilizationBaseline] — two PR-44 entries registered as CANONICAL_STABLE.
+ *  6. StabilizationBaseline(已删除) — two PR-44 entries registered as CANONICAL_STABLE.
  *  7. [V2MultiDeviceLifecycleEvent.INTRODUCED_PR_MESH_HINT] — companion constant is 44.
  *
  * ## Test matrix
@@ -535,71 +535,7 @@ class Pr44MeshSessionLifecycleMappingTest {
 
     // ── StabilizationBaseline — PR-44 entries ─────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline has exactly two PR-44 entries`() {
-        val pr44Entries = StabilizationBaseline.entries.filter { it.introducedPr == 44 }
-        assertEquals("exactly two PR-44 entries expected", 2, pr44Entries.size)
-    }
-
-    @Test
-    fun `v2-mesh-session-lifecycle-hint is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("v2-mesh-session-lifecycle-hint")
-        assertNotNull("v2-mesh-session-lifecycle-hint must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `v2-device-disconnected-is-resumable is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("v2-device-disconnected-is-resumable")
-        assertNotNull("v2-device-disconnected-is-resumable must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `all PR-44 entries have EXTEND guidance`() {
-        val pr44Entries = StabilizationBaseline.entries.filter { it.introducedPr == 44 }
-        pr44Entries.forEach { entry ->
-            assertEquals(
-                "PR-44 entry '${entry.surfaceId}' must have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry.extensionGuidance
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-44 entries have non-blank rationale`() {
-        val pr44Entries = StabilizationBaseline.entries.filter { it.introducedPr == 44 }
-        pr44Entries.forEach { entry ->
-            assertTrue(
-                "PR-44 entry '${entry.surfaceId}' must have non-blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-44 entries reference com ufo galaxy packagePath`() {
-        val pr44Entries = StabilizationBaseline.entries.filter { it.introducedPr == 44 }
-        pr44Entries.forEach { entry ->
-            assertTrue(
-                "PR-44 entry '${entry.surfaceId}' must have a com.ufo.galaxy packagePath",
-                entry.packagePath.startsWith("com.ufo.galaxy")
-            )
-        }
-    }
-
     // ── PR-43 entries not disturbed by PR-44 ──────────────────────────────────
-
-    @Test
-    fun `PR-43 entry count is unchanged at three after PR-44 addition`() {
-        val pr43Entries = StabilizationBaseline.entries.filter { it.introducedPr == 43 }
-        assertEquals(
-            "PR-44 must not add entries with introducedPr=43; PR-43 count must stay at 3",
-            3,
-            pr43Entries.size
-        )
-    }
 
     // ── DeviceConnected.processRecreatedReattachHint (PR-7/PR-F) ─────────────
 

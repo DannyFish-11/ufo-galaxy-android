@@ -11,8 +11,8 @@ package com.ufo.galaxy.runtime
  *
  * ## Motivation
  *
- * Prior to PR-04, [AndroidMeshParticipationContract] explicitly declared
- * `barrier_coordination` as [HybridParticipantCapability.SupportLevel.NOT_YET_IMPLEMENTED].
+ * Prior to PR-04, AndroidMeshParticipationContract(已删除) explicitly declared
+ * `barrier_coordination` as HybridParticipantCapability.SupportLevel.NOT_YET_IMPLEMENTED(已删除).
  * This was correct — Android is not a barrier coordinator — but it left a gap: Android
  * had no way to report its barrier wait/release *response* state to V2 for operator
  * observability and for V2's barrier completion tracking.

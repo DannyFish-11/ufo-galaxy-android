@@ -80,17 +80,16 @@ package com.ufo.galaxy.runtime
  *
  * - [RuntimeController] — the **sole lifecycle authority**; all adaptation decisions
  *   declared here must be executed through [RuntimeController]'s lifecycle methods.
- * - [TransportContinuityAnchor] — companion PR-40 object that governs transport
+ * - TransportContinuityAnchor(已删除) — companion PR-40 object that governs transport
  *   continuity semantics during specific lifecycle events (ATTACH, DETACH, RECONNECT,
  *   DEGRADATION, RECOVERY).  [MediaTransportLifecycleBridge] governs the adaptation
- *   logic; [TransportContinuityAnchor] governs the session continuity policy.
+ *   logic; TransportContinuityAnchor(已删除) governs the session continuity policy.
  * - [CanonicalDispatchChain] — describes the execution paths; this bridge declares
  *   which transport conditions suspend or terminate dispatch on those paths.
  * - [ReconnectRecoveryState] — carries user-facing recovery phase (RECOVERING /
  *   RECOVERED / FAILED); [TransportCondition.INTERRUPTED] maps to [ReconnectRecoveryState.RECOVERING].
- * - [StabilizationBaseline] — PR-40 entries are registered in [StabilizationBaseline.entries].
+ * - StabilizationBaseline(已删除) — PR-40 entries are registered in StabilizationBaseline.entries(已删除).
  *
- * @see TransportContinuityAnchor
  * @see RuntimeController
  * @see ReconnectRecoveryState
  */
@@ -202,7 +201,7 @@ object MediaTransportLifecycleBridge {
          * All in-flight delegated tasks receive a [AttachedRuntimeSession.DetachCause.DISCONNECT]
          * or [AttachedRuntimeSession.DetachCause.EXPLICIT_DETACH] signal via
          * [RuntimeController.closeAttachedSession].  The runtime enters a recovery
-         * hold (governed by [TransportContinuityAnchor]) until transport is restored.
+         * hold (governed by TransportContinuityAnchor(已删除)) until transport is restored.
          */
         TERMINATE_ACTIVE_TASKS("terminate_active_tasks");
 

@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -851,21 +849,4 @@ class Pr119AndroidCrossRepoRecoveryStateRoutingContractTest {
 
     // ── 10. StabilizationBaseline registration ─────────────────────────────────────────────
 
-    @Test
-    fun `android-cross-repo-recovery-state-routing-contract is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("android-cross-repo-recovery-state-routing-contract")
-        assertNotNull(
-            "android-cross-repo-recovery-state-routing-contract must be registered in StabilizationBaseline",
-            entry
-        )
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry.extensionGuidance
-        )
-        assertEquals(119, entry.introducedPr)
-    }
 }

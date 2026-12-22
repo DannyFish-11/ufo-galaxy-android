@@ -37,7 +37,7 @@ enum class DelegatedRuntimeGovernanceDimension(val wireValue: String) {
      * dimension means local truth ownership assertions are no longer reliably aligned
      * with the V2 canonical truth state.
      *
-     * Primary module: [AndroidLocalTruthOwnershipCoordinator].
+     * Primary module: AndroidLocalTruthOwnershipCoordinator(已删除).
      */
     TRUTH_ALIGNMENT_REGRESSION("truth_alignment_regression"),
 
@@ -59,7 +59,7 @@ enum class DelegatedRuntimeGovernanceDimension(val wireValue: String) {
      * has experienced post-terminal noise reintroduction, reconnect alignment gaps, or
      * uncontrolled noise-gate suppression since graduation.
      *
-     * Primary module: [AndroidCanonicalExecutionEventOwner].
+     * Primary module: AndroidCanonicalExecutionEventOwner(已删除).
      */
     CANONICAL_EXECUTION_VISIBILITY_REGRESSION("canonical_execution_visibility_regression"),
 
@@ -70,7 +70,7 @@ enum class DelegatedRuntimeGovernanceDimension(val wireValue: String) {
      * since graduation.  A violation in this dimension means compat or legacy emit
      * semantics are again reaching V2 canonical surfaces.
      *
-     * Primary module: [AndroidCompatLegacyBlockingParticipant].
+     * Primary module: AndroidCompatLegacyBlockingParticipant(已删除).
      */
     COMPAT_BYPASS_REINTRODUCTION("compat_bypass_reintroduction"),
 

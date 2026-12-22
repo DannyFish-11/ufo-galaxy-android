@@ -159,25 +159,4 @@ class HandshakeRegistrationPostureTest {
 
     // ── StabilizationBaseline 注册验证 ────────────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline registers android-registration-posture-handshake`() {
-        assertTrue(
-            "StabilizationBaseline 应注册 android-registration-posture-handshake",
-            StabilizationBaseline.isRegistered("android-registration-posture-handshake")
-        )
-    }
-
-    @Test
-    fun `android-registration-posture-handshake baseline entry has correct introduced pr`() {
-        val entry = StabilizationBaseline.forId("android-registration-posture-handshake")
-        assertNotNull(entry)
-        assertEquals(92, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `android-registration-posture-handshake baseline entry is canonical stable`() {
-        val entry = StabilizationBaseline.forId("android-registration-posture-handshake")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
 }

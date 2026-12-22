@@ -110,12 +110,12 @@ import java.util.UUID
  * |---------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
  * | [INTEGRATION_READINESS_EVALUATOR]                       | [DelegatedRuntimeReadinessEvaluator]                                      | Readiness prerequisite evidence source; must have reached DeviceReadyForRelease.            |
  * | [INTEGRATION_RECOVERY_OWNER]                            | [AndroidRecoveryParticipationOwner]                                       | Continuity / replay / reconnect evidence signal source.                                     |
- * | [INTEGRATION_TRUTH_OWNER]                               | [AndroidLocalTruthOwnershipCoordinator]                                   | Truth ownership / central alignment evidence signal source.                                 |
+ * | [INTEGRATION_TRUTH_OWNER]                               | AndroidLocalTruthOwnershipCoordinator(已删除)                                   | Truth ownership / central alignment evidence signal source.                                 |
  * | [INTEGRATION_RESULT_CONVERGENCE]                        | [AndroidFlowAwareResultConvergenceParticipant]                            | Result convergence participation evidence signal source.                                    |
- * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | [AndroidCanonicalExecutionEventOwner]                                     | Canonical execution event evidence signal source.                                           |
- * | [INTEGRATION_COMPAT_BLOCKING]                           | [AndroidCompatLegacyBlockingParticipant]                                  | Compat / legacy blocking evidence signal source.                                            |
+ * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | AndroidCanonicalExecutionEventOwner(已删除)                                     | Canonical execution event evidence signal source.                                           |
+ * | [INTEGRATION_COMPAT_BLOCKING]                           | AndroidCompatLegacyBlockingParticipant(已删除)                                  | Compat / legacy blocking evidence signal source.                                            |
  * | [INTEGRATION_RUNTIME_CONTROLLER]                        | [RuntimeController]                                                       | Snapshot emission; acceptance artifacts forwarded via reconciliation signal.                |
- * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | [AndroidDelegatedFlowBridge]                                              | Flow-level acceptance alignment; snapshot consumed at graduation decision point.            |
+ * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | AndroidDelegatedFlowBridge(已删除)                                              | Flow-level acceptance alignment; snapshot consumed at graduation decision point.            |
  *
  * ## Thread safety
  *
@@ -139,10 +139,7 @@ import java.util.UUID
  * @see DelegatedRuntimeAcceptanceSnapshot
  * @see DelegatedRuntimeReadinessEvaluator
  * @see AndroidRecoveryParticipationOwner
- * @see AndroidLocalTruthOwnershipCoordinator
  * @see AndroidFlowAwareResultConvergenceParticipant
- * @see AndroidCanonicalExecutionEventOwner
- * @see AndroidCompatLegacyBlockingParticipant
  */
 class DelegatedRuntimeAcceptanceEvaluator {
 
@@ -512,7 +509,7 @@ class DelegatedRuntimeAcceptanceEvaluator {
         const val INTEGRATION_RECOVERY_OWNER = "AndroidRecoveryParticipationOwner"
 
         /**
-         * Integration point identifier for [AndroidLocalTruthOwnershipCoordinator].
+         * Integration point identifier for AndroidLocalTruthOwnershipCoordinator(已删除).
          *
          * Truth owner: supplies the truth ownership / central alignment evidence signal
          * for [DelegatedRuntimeAcceptanceDimension.TRUTH_OWNERSHIP_ALIGNMENT_EVIDENCE].
@@ -528,7 +525,7 @@ class DelegatedRuntimeAcceptanceEvaluator {
         const val INTEGRATION_RESULT_CONVERGENCE = "AndroidFlowAwareResultConvergenceParticipant"
 
         /**
-         * Integration point identifier for [AndroidCanonicalExecutionEventOwner].
+         * Integration point identifier for AndroidCanonicalExecutionEventOwner(已删除).
          *
          * Execution event owner: supplies the canonical execution event evidence signal
          * for [DelegatedRuntimeAcceptanceDimension.CANONICAL_EXECUTION_EVENT_EVIDENCE].
@@ -536,7 +533,7 @@ class DelegatedRuntimeAcceptanceEvaluator {
         const val INTEGRATION_EXECUTION_EVENT_OWNER = "AndroidCanonicalExecutionEventOwner"
 
         /**
-         * Integration point identifier for [AndroidCompatLegacyBlockingParticipant].
+         * Integration point identifier for AndroidCompatLegacyBlockingParticipant(已删除).
          *
          * Compat blocking participant: supplies the compat / legacy blocking evidence
          * signal for [DelegatedRuntimeAcceptanceDimension.COMPAT_LEGACY_BLOCKING_EVIDENCE].
@@ -552,7 +549,7 @@ class DelegatedRuntimeAcceptanceEvaluator {
         const val INTEGRATION_RUNTIME_CONTROLLER = "RuntimeController"
 
         /**
-         * Integration point identifier for [AndroidDelegatedFlowBridge].
+         * Integration point identifier for AndroidDelegatedFlowBridge(已删除).
          *
          * Delegated flow bridge: aligns flow-level acceptance before graduation decisions;
          * snapshot is consumed at the graduation decision point.

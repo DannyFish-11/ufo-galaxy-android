@@ -6,7 +6,6 @@ import com.ufo.galaxy.protocol.DeviceStateSnapshotPayload
 import com.ufo.galaxy.session.DurableParticipantIdentity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -22,7 +21,7 @@ import org.junit.Test
  * 3. Classifier semantics — classifyParticipationKind / classifyIdentityReuse /
  *    classifyReplayEligibility produce correct outputs for every scenario.
  * 4. PARTICIPATION_INVARIANTS — all invariants pass.
- * 5. [StabilizationBaseline] — "android-reconnect-recovery-participation" is registered
+ * 5. StabilizationBaseline(已删除) — "android-reconnect-recovery-participation" is registered
  *    as CANONICAL_STABLE.
  * 6. Gson round-trip stability for the three new wire fields.
  * 7. buildContractWireMap — contains expected keys and the invariants-pass assertion.
@@ -1172,42 +1171,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
     }
 
     // ── StabilizationBaseline registration ───────────────────────────────────
-
-    @Test
-    fun `StabilizationBaseline contains android-reconnect-recovery-participation entry`() {
-        assertTrue(
-            "'android-reconnect-recovery-participation' must be registered in StabilizationBaseline",
-            StabilizationBaseline.isRegistered("android-reconnect-recovery-participation")
-        )
-    }
-
-    @Test
-    fun `StabilizationBaseline android-reconnect-recovery-participation is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-reconnect-recovery-participation")
-        assertNotNull(entry)
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test
-    fun `StabilizationBaseline android-reconnect-recovery-participation has correct package path`() {
-        val entry = StabilizationBaseline.forId("android-reconnect-recovery-participation")
-        assertNotNull(entry)
-        assertEquals(
-            "com.ufo.galaxy.runtime.AndroidReconnectRecoveryParticipationContract",
-            entry!!.packagePath
-        )
-    }
-
-    @Test
-    fun `StabilizationBaseline android-reconnect-recovery-participation is in canonical stable set`() {
-        assertTrue(
-            "'android-reconnect-recovery-participation' must be in the canonicalSurfaceIds set",
-            StabilizationBaseline.canonicalSurfaceIds.contains("android-reconnect-recovery-participation")
-        )
-    }
 
     // ── Contract metadata constants ───────────────────────────────────────────
 

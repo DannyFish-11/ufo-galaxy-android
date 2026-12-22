@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -53,7 +51,7 @@ import org.junit.rules.TemporaryFolder
  *  9. [RuntimeController.notifyParticipantHealthChanged] — also emits PARTICIPANT_STATE on
  *     [reconciliationSignals].
  *
- * 10. [StabilizationBaseline] — exactly three PR-52 entries registered.
+ * 10. StabilizationBaseline(已删除) — exactly three PR-52 entries registered.
  *
  * ## Test matrix
  *
@@ -1261,58 +1259,6 @@ class Pr52ReconciliationSignalEmissionTest {
     }
 
     // ── StabilizationBaseline — PR-52 entries ─────────────────────────────────
-
-    @Test
-    fun `StabilizationBaseline has exactly three entries with introducedPr == 52`() {
-        val pr52Entries = StabilizationBaseline.entries.filter { it.introducedPr == 52 }
-        assertEquals(3, pr52Entries.size)
-    }
-
-    @Test
-    fun `reconciliation-signal-factories is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("reconciliation-signal-factories")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `runtime-controller-reconciliation-signals is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-reconciliation-signals")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `runtime-controller-publish-truth-snapshot is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-publish-truth-snapshot")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `all PR-52 entries have non-blank rationale`() {
-        val pr52Entries = StabilizationBaseline.entries.filter { it.introducedPr == 52 }
-        pr52Entries.forEach { entry ->
-            assertTrue(
-                "Entry ${entry.surfaceId} must have non-blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-52 entries reference com ufo galaxy packagePath`() {
-        val pr52Entries = StabilizationBaseline.entries.filter { it.introducedPr == 52 }
-        pr52Entries.forEach { entry ->
-            assertTrue(
-                "Entry ${entry.surfaceId} packagePath must start with com.ufo.galaxy",
-                entry.packagePath.startsWith("com.ufo.galaxy")
-            )
-        }
-    }
 
     // ── Test session helper ───────────────────────────────────────────────────
 

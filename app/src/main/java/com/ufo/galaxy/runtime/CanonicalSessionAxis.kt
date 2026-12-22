@@ -668,18 +668,18 @@ object CanonicalSessionAxis {
     /**
      * PR-40 — Classifies each session family by how its continuity is affected
      * by transport lifecycle events, linking [CanonicalSessionAxis] session family
-     * semantics to the [TransportContinuityAnchor] continuity policies.
+     * semantics to the TransportContinuityAnchor(已删除) continuity policies.
      *
      * This binding is used by transport-lifecycle adaptation logic to confirm which
      * session families must be reshapen, suspended, or terminated when a specific
-     * [TransportContinuityAnchor.TransportEvent] occurs.
+     * TransportContinuityAnchor.TransportEvent(已删除) occurs.
      *
      * @param family                 The [CanonicalSessionFamily] this binding describes.
-     * @param affectedByInterruption `true` if a [TransportContinuityAnchor.TransportEvent.DEGRADATION]
-     *                               or [TransportContinuityAnchor.TransportEvent.RECONNECT] event
+     * @param affectedByInterruption `true` if a TransportContinuityAnchor.TransportEvent.DEGRADATION(已删除)
+     *                               or TransportContinuityAnchor.TransportEvent.RECONNECT(已删除) event
      *                               changes this family's identity or viability.
      * @param survivesReconnect      `true` if the family's identity survives a
-     *                               [TransportContinuityAnchor.TransportEvent.RECONNECT]
+     *                               TransportContinuityAnchor.TransportEvent.RECONNECT(已删除)
      *                               (i.e. same identity after reconnect, possibly with a
      *                               new carrier value such as a fresh runtime_session_id).
      * @param transportNote          One-sentence note on how transport events affect this family.
@@ -695,7 +695,7 @@ object CanonicalSessionAxis {
      * Registry of transport continuity bindings for all seven session families.
      *
      * These bindings complement [continuityModels] with the transport-event perspective,
-     * making the interaction between [TransportContinuityAnchor] events and individual
+     * making the interaction between TransportContinuityAnchor(已删除) events and individual
      * session families machine-readable.
      */
     val transportContinuityBindings: List<TransportContinuityBinding> = listOf(
@@ -778,8 +778,8 @@ object CanonicalSessionAxis {
      * interruption ([TransportContinuityBinding.affectedByInterruption]`=true`).
      *
      * These families' identities or viability are disrupted by a
-     * [TransportContinuityAnchor.TransportEvent.DEGRADATION] or
-     * [TransportContinuityAnchor.TransportEvent.RECONNECT] event.
+     * TransportContinuityAnchor.TransportEvent.DEGRADATION(已删除) or
+     * TransportContinuityAnchor.TransportEvent.RECONNECT(已删除) event.
      */
     val familiesAffectedByInterruption: Set<CanonicalSessionFamily> =
         transportContinuityBindings
@@ -789,7 +789,7 @@ object CanonicalSessionAxis {
 
     /**
      * PR-40 — Returns the set of session families whose identity survives a
-     * [TransportContinuityAnchor.TransportEvent.RECONNECT] event unchanged.
+     * TransportContinuityAnchor.TransportEvent.RECONNECT(已删除) event unchanged.
      */
     val familiesSurvivingReconnect: Set<CanonicalSessionFamily> =
         transportContinuityBindings

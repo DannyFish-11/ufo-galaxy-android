@@ -22,7 +22,7 @@ package com.ufo.galaxy.runtime
  *
  * ## 合约目标
  *
- * [AndroidMinimalRuntimeAccessChainContract] 在现有 [AndroidMainchainEntryContract] 基础上引入：
+ * [AndroidMinimalRuntimeAccessChainContract] 在现有 AndroidMainchainEntryContract(已删除) 基础上引入：
  *
  * - [RuntimeAccessLayerClass]：5 值枚举，对 Android 运行时模块的层级进行机器可读分类。
  *   主链（MAIN_CHAIN）与 facade / compat / legacy / 诊断层明确区分，
@@ -72,8 +72,8 @@ package com.ufo.galaxy.runtime
  *
  * | 现有合约 | 本合约的补充关系 |
  * |---------|----------------|
- * | [AndroidMainchainEntryContract] | 本合约在 EntryRole 基础上增加 RuntimeAccessLayerClass，使层级分类可独立于入口角色消费 |
- * | [AndroidMinimalOperabilityContract] | 本合约固定主链模块边界；前者定义可操作性路径步骤，两者正交且互补 |
+ * | AndroidMainchainEntryContract(已删除) | 本合约在 EntryRole 基础上增加 RuntimeAccessLayerClass，使层级分类可独立于入口角色消费 |
+ * | AndroidMinimalOperabilityContract(已删除) | 本合约固定主链模块边界；前者定义可操作性路径步骤，两者正交且互补 |
  * | [AndroidCrossDeviceDispatchBoundaryContract] | 本合约声明 dispatch 阶段在主链中的位置；前者关注 dispatch 边界类型 |
  * | [AndroidResultUplinkBoundaryContract] | 本合约声明 result uplink 阶段在主链中的位置；前者关注结果信号分类 |
  * | [AndroidGovernanceExecutionPolicyIngressContract] | 本合约声明主链 governance ingress 与非主链 governance 的边界 |
@@ -87,8 +87,6 @@ package com.ufo.galaxy.runtime
  * - `core/android_device_state_store.py`：区分来自主链 vs compat/legacy 路径的状态快照
  * - `metrics/android_chain_boundary_metrics.py`：统计主链 vs 非主链的执行分布
  *
- * @see AndroidMainchainEntryContract
- * @see AndroidMinimalOperabilityContract
  * @see AndroidCrossDeviceDispatchBoundaryContract
  * @see AndroidResultUplinkBoundaryContract
  * @see CanonicalDispatchChain

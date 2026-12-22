@@ -105,12 +105,12 @@ import java.util.UUID
  * | Integration point constant                         | Module                                                                    | Role                                                                          |
  * |----------------------------------------------------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------|
  * | [INTEGRATION_RECOVERY_OWNER]                       | [AndroidRecoveryParticipationOwner]                                       | Continuity / replay / reconnect readiness signal source.                      |
- * | [INTEGRATION_TRUTH_OWNER]                          | [AndroidLocalTruthOwnershipCoordinator]                                   | Truth ownership / central alignment readiness signal source.                  |
+ * | [INTEGRATION_TRUTH_OWNER]                          | AndroidLocalTruthOwnershipCoordinator(已删除)                                   | Truth ownership / central alignment readiness signal source.                  |
  * | [INTEGRATION_RESULT_CONVERGENCE]                   | [AndroidFlowAwareResultConvergenceParticipant]                            | Result convergence participation readiness signal source.                     |
- * | [INTEGRATION_EXECUTION_EVENT_OWNER]                | [AndroidCanonicalExecutionEventOwner]                                     | Canonical execution event readiness signal source.                            |
- * | [INTEGRATION_COMPAT_BLOCKING]                      | [AndroidCompatLegacyBlockingParticipant]                                  | Compat / legacy blocking readiness signal source.                             |
+ * | [INTEGRATION_EXECUTION_EVENT_OWNER]                | AndroidCanonicalExecutionEventOwner(已删除)                                     | Canonical execution event readiness signal source.                            |
+ * | [INTEGRATION_COMPAT_BLOCKING]                      | AndroidCompatLegacyBlockingParticipant(已删除)                                  | Compat / legacy blocking readiness signal source.                             |
  * | [INTEGRATION_RUNTIME_CONTROLLER]                   | [RuntimeController]                                                       | Snapshot emission; readiness artifacts forwarded via reconciliation signal.   |
- * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                | [AndroidDelegatedFlowBridge]                                              | Flow-level readiness alignment; snapshot consumed before flow execution.      |
+ * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                | AndroidDelegatedFlowBridge(已删除)                                              | Flow-level readiness alignment; snapshot consumed before flow execution.      |
  *
  * ## Thread safety
  *
@@ -131,10 +131,7 @@ import java.util.UUID
  * @see DeviceReadinessArtifact
  * @see DelegatedRuntimeReadinessSnapshot
  * @see AndroidRecoveryParticipationOwner
- * @see AndroidLocalTruthOwnershipCoordinator
  * @see AndroidFlowAwareResultConvergenceParticipant
- * @see AndroidCanonicalExecutionEventOwner
- * @see AndroidCompatLegacyBlockingParticipant
  */
 class DelegatedRuntimeReadinessEvaluator {
 
@@ -468,7 +465,7 @@ class DelegatedRuntimeReadinessEvaluator {
         const val INTEGRATION_RECOVERY_OWNER = "AndroidRecoveryParticipationOwner"
 
         /**
-         * Integration point identifier for [AndroidLocalTruthOwnershipCoordinator].
+         * Integration point identifier for AndroidLocalTruthOwnershipCoordinator(已删除).
          *
          * Truth owner: supplies the local truth ownership / central alignment readiness
          * signal for [DelegatedRuntimeReadinessDimension.LOCAL_TRUTH_OWNERSHIP_CENTRAL_ALIGNMENT].
@@ -484,7 +481,7 @@ class DelegatedRuntimeReadinessEvaluator {
         const val INTEGRATION_RESULT_CONVERGENCE = "AndroidFlowAwareResultConvergenceParticipant"
 
         /**
-         * Integration point identifier for [AndroidCanonicalExecutionEventOwner].
+         * Integration point identifier for AndroidCanonicalExecutionEventOwner(已删除).
          *
          * Execution event owner: supplies the canonical execution event readiness signal
          * for [DelegatedRuntimeReadinessDimension.CANONICAL_EXECUTION_EVENT].
@@ -492,7 +489,7 @@ class DelegatedRuntimeReadinessEvaluator {
         const val INTEGRATION_EXECUTION_EVENT_OWNER = "AndroidCanonicalExecutionEventOwner"
 
         /**
-         * Integration point identifier for [AndroidCompatLegacyBlockingParticipant].
+         * Integration point identifier for AndroidCompatLegacyBlockingParticipant(已删除).
          *
          * Compat blocking participant: supplies the compat / legacy blocking readiness
          * signal for [DelegatedRuntimeReadinessDimension.COMPAT_LEGACY_BLOCKING].
@@ -508,7 +505,7 @@ class DelegatedRuntimeReadinessEvaluator {
         const val INTEGRATION_RUNTIME_CONTROLLER = "RuntimeController"
 
         /**
-         * Integration point identifier for [AndroidDelegatedFlowBridge].
+         * Integration point identifier for AndroidDelegatedFlowBridge(已删除).
          *
          * Delegated flow bridge: aligns flow-level readiness before accepting new
          * delegated execution; snapshot is consumed at flow entry point.

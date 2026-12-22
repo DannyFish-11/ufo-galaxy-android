@@ -1,7 +1,6 @@
 package com.ufo.galaxy.runtime
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -77,16 +76,4 @@ class Pr11BAndroidLocalDiagnosticReasonContractTest {
         )
     }
 
-    @Test
-    fun `stabilization baseline registers local diagnostic reason contract`() {
-        assertTrue(
-            StabilizationBaseline.isRegistered("android-local-diagnostic-reason-contract")
-        )
-        val entry = StabilizationBaseline.forId("android-local-diagnostic-reason-contract")
-        assertNotNull(entry)
-        assertEquals(
-            "com.ufo.galaxy.runtime.AndroidLocalDiagnosticReasonContract",
-            entry?.packagePath
-        )
-    }
 }

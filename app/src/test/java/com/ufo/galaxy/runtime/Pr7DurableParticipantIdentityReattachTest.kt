@@ -17,11 +17,11 @@ import org.junit.Test
  *  1. [AppSettings.lastDurableSessionId] — persisted prior-session identity field.
  *  2. [ProcessRecreatedReattachHint] — prior-session continuity hint data class.
  *  3. [ContinuityRecoveryContext.REASON_PROCESS_RECREATION] — new interruption reason.
- *  4. [ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH]
+ *  4. ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH(已删除)
  *     — new attachment recovery semantics for process-recreation re-attach.
- *  5. [ParticipantAttachmentTransitionSemantics] `process_recreated_reattach` transition entry.
- *  6. [AndroidLifecycleRecoveryContract.PROCESS_RECREATED_REATTACH_NOTE] and updated
- *     [AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY].
+ *  5. ParticipantAttachmentTransitionSemantics(已删除) `process_recreated_reattach` transition entry.
+ *  6. AndroidLifecycleRecoveryContract.PROCESS_RECREATED_REATTACH_NOTE(已删除) and updated
+ *     AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY(已删除).
  *
  * ## Acceptance criteria verified by this test suite
  *
@@ -401,239 +401,16 @@ class Pr7DurableParticipantIdentityReattachTest {
     // ParticipantAttachmentTransitionSemantics — PROCESS_RECREATED_REATTACH enum
     // ═══════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `PROCESS_RECREATED_REATTACH wireValue is process_recreated_reattach`() {
-        assertEquals(
-            "process_recreated_reattach",
-            ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics
-                .PROCESS_RECREATED_REATTACH.wireValue
-        )
-    }
-
-    @Test
-    fun `AttachmentRecoverySemantics has 6 distinct wireValues after PR-7`() {
-        val wireValues = ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics
-            .entries.map { it.wireValue }
-        assertEquals(
-            "AttachmentRecoverySemantics should have 6 values after PR-7 adds PROCESS_RECREATED_REATTACH",
-            6,
-            wireValues.size
-        )
-        assertEquals(wireValues.size, wireValues.toSet().size)
-    }
-
     // ═══════════════════════════════════════════════════════════════════════
     // ParticipantAttachmentTransitionSemantics — process_recreated_reattach transition
     // ═══════════════════════════════════════════════════════════════════════
-
-    @Test
-    fun `transition registry has 7 entries after PR-7`() {
-        assertEquals(
-            "transitionCount must be 7 after PR-7 adds process_recreated_reattach",
-            7,
-            ParticipantAttachmentTransitionSemantics.transitionCount
-        )
-        assertEquals(7, ParticipantAttachmentTransitionSemantics.transitions.size)
-    }
-
-    @Test
-    fun `process_recreated_reattach transition exists`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")
-        assertNotNull("process_recreated_reattach transition must exist in registry", t)
-    }
-
-    @Test
-    fun `process_recreated_reattach emits DeviceConnected`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertEquals(
-            "process_recreated_reattach must emit DeviceConnected (not DeviceReconnected)",
-            "DeviceConnected",
-            t.v2EventEmitted
-        )
-    }
-
-    @Test
-    fun `process_recreated_reattach has SESSION_PRESERVED durable session effect`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertEquals(
-            ParticipantAttachmentTransitionSemantics.DurableSessionEffect.SESSION_PRESERVED,
-            t.durableSessionEffect
-        )
-    }
-
-    @Test
-    fun `process_recreated_reattach has PROCESS_RECREATED_REATTACH recovery semantics`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertEquals(
-            ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH,
-            t.recoverySemantics
-        )
-    }
-
-    @Test
-    fun `process_recreated_reattach fromState is UNATTACHED`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertEquals(
-            ParticipantAttachmentTransitionSemantics.AttachmentState.UNATTACHED,
-            t.fromState
-        )
-    }
-
-    @Test
-    fun `process_recreated_reattach toState is ATTACHED`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertEquals(
-            ParticipantAttachmentTransitionSemantics.AttachmentState.ATTACHED,
-            t.toState
-        )
-    }
-
-    @Test
-    fun `process_recreated_reattach has non-blank rationale`() {
-        val t = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertTrue("process_recreated_reattach must have a non-blank rationale", t.rationale.isNotBlank())
-    }
-
-    @Test
-    fun `processRecreatedReattachTransitions contains process_recreated_reattach`() {
-        val ids = ParticipantAttachmentTransitionSemantics.processRecreatedReattachTransitions
-            .map { it.transitionId }
-        assertTrue(ids.contains("process_recreated_reattach"))
-    }
-
-    @Test
-    fun `processRecreatedReattachTransitions has exactly 1 entry`() {
-        assertEquals(
-            1,
-            ParticipantAttachmentTransitionSemantics.processRecreatedReattachTransitions.size
-        )
-    }
-
-    @Test
-    fun `recoveryTransitions contains process_recreated_reattach`() {
-        val ids = ParticipantAttachmentTransitionSemantics.recoveryTransitions
-            .map { it.transitionId }
-        assertTrue(
-            "recoveryTransitions must include process_recreated_reattach",
-            ids.contains("process_recreated_reattach")
-        )
-    }
-
-    @Test
-    fun `recoveryTransitions has 3 entries after PR-7`() {
-        assertEquals(
-            "recoveryTransitions must have 3 entries: reconnect_recovery_attach, new_era_attach, process_recreated_reattach",
-            3,
-            ParticipantAttachmentTransitionSemantics.recoveryTransitions.size
-        )
-    }
-
-    @Test
-    fun `transitionsEmitting DeviceConnected contains process_recreated_reattach`() {
-        val ids = ParticipantAttachmentTransitionSemantics.transitionsEmitting("DeviceConnected")
-            .map { it.transitionId }
-        assertTrue(
-            "transitionsEmitting DeviceConnected must include process_recreated_reattach",
-            ids.contains("process_recreated_reattach")
-        )
-    }
-
-    @Test
-    fun `transitionsEmitting DeviceConnected has 3 entries after PR-7`() {
-        val ids = ParticipantAttachmentTransitionSemantics.transitionsEmitting("DeviceConnected")
-            .map { it.transitionId }
-        assertEquals(
-            "DeviceConnected should be emitted by 3 transitions: initial_attach, new_era_attach, process_recreated_reattach",
-            3,
-            ids.size
-        )
-    }
-
-    @Test
-    fun `all 7 transition IDs are distinct`() {
-        val ids = ParticipantAttachmentTransitionSemantics.transitions.map { it.transitionId }
-        assertEquals(ids.size, ids.toSet().size)
-    }
 
     // ═══════════════════════════════════════════════════════════════════════
     // Distinction between attach types
     // ═══════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `FRESH_ATTACH and PROCESS_RECREATED_REATTACH have distinct wire values`() {
-        assertFalse(
-            ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.FRESH_ATTACH.wireValue ==
-                ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH.wireValue
-        )
-    }
-
-    @Test
-    fun `NEW_ERA_ATTACH and PROCESS_RECREATED_REATTACH have distinct wire values`() {
-        assertFalse(
-            ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.NEW_ERA_ATTACH.wireValue ==
-                ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH.wireValue
-        )
-    }
-
-    @Test
-    fun `RECONNECT_RECOVERY and PROCESS_RECREATED_REATTACH have distinct wire values`() {
-        assertFalse(
-            ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.RECONNECT_RECOVERY.wireValue ==
-                ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH.wireValue
-        )
-    }
-
-    @Test
-    fun `initial_attach and process_recreated_reattach have different recovery semantics`() {
-        val initialAttach = ParticipantAttachmentTransitionSemantics.transitionFor("initial_attach")!!
-        val processRecreated = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertFalse(initialAttach.recoverySemantics == processRecreated.recoverySemantics)
-    }
-
-    @Test
-    fun `new_era_attach and process_recreated_reattach have different recovery semantics`() {
-        val newEraAttach = ParticipantAttachmentTransitionSemantics.transitionFor("new_era_attach")!!
-        val processRecreated = ParticipantAttachmentTransitionSemantics.transitionFor("process_recreated_reattach")!!
-        assertFalse(newEraAttach.recoverySemantics == processRecreated.recoverySemantics)
-    }
-
     // ═══════════════════════════════════════════════════════════════════════
     // AndroidLifecycleRecoveryContract — updated process recreation boundary
     // ═══════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `PROCESS_RECREATION_BOUNDARY survived list includes lastDurableSessionId`() {
-        val survived = AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY[
-            AndroidLifecycleRecoveryContract.SURVIVES_PROCESS_RECREATION
-        ] ?: emptyList()
-        assertTrue(
-            "PROCESS_RECREATION_BOUNDARY survived list must include lastDurableSessionId after PR-7",
-            survived.any { it.contains("lastDurableSessionId") }
-        )
-    }
-
-    @Test
-    fun `PROCESS_RECREATED_REATTACH_NOTE is non-blank`() {
-        assertTrue(AndroidLifecycleRecoveryContract.PROCESS_RECREATED_REATTACH_NOTE.isNotBlank())
-    }
-
-    @Test
-    fun `PROCESS_RECREATED_REATTACH_NOTE mentions ProcessRecreatedReattachHint or prior_durable_session_id`() {
-        val note = AndroidLifecycleRecoveryContract.PROCESS_RECREATED_REATTACH_NOTE
-        assertTrue(
-            "PROCESS_RECREATED_REATTACH_NOTE must mention the key concept",
-            note.contains("ProcessRecreatedReattachHint") || note.contains("prior_durable_session_id")
-        )
-    }
-
-    @Test
-    fun `PROCESS_RECREATION_BOUNDARY lost list mentions DurableSessionContinuityRecord hint`() {
-        val lost = AndroidLifecycleRecoveryContract.PROCESS_RECREATION_BOUNDARY[
-            AndroidLifecycleRecoveryContract.LOST_ON_PROCESS_RECREATION
-        ] ?: emptyList()
-        assertTrue(
-            "PROCESS_RECREATION_BOUNDARY lost list should mention DurableSessionContinuityRecord",
-            lost.any { it.contains("DurableSessionContinuityRecord") }
-        )
-    }
 }

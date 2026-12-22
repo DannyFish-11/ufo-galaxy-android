@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.observability.GalaxyLogger
 import kotlinx.coroutines.async
@@ -49,7 +47,7 @@ import org.junit.rules.TemporaryFolder
  *
  *  7. [GalaxyLogger.TAG_RUNTIME_LIFECYCLE] — stable structured log tag constant.
  *
- *  8. [StabilizationBaseline] — PR-37 entries registered.
+ *  8. StabilizationBaseline(已删除) — PR-37 entries registered.
  *
  *  9. Start concurrency guard — concurrent [RuntimeController.start] calls are safely handled.
  *
@@ -736,70 +734,6 @@ class Pr37AndroidRuntimeLifecycleHardeningTest {
     }
 
     // ── StabilizationBaseline — PR-37 entries ─────────────────────────────────
-
-    @Test
-    fun `runtime-lifecycle-transition-event is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("runtime-lifecycle-transition-event")
-        assertNotNull("runtime-lifecycle-transition-event must be in StabilizationBaseline", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(37, entry.introducedPr)
-    }
-
-    @Test
-    fun `runtime-dispatch-readiness-coordinator is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("runtime-dispatch-readiness-coordinator")
-        assertNotNull("runtime-dispatch-readiness-coordinator must be in StabilizationBaseline", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(37, entry.introducedPr)
-    }
-
-    @Test
-    fun `runtime-controller-lifecycle-transition-events is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-lifecycle-transition-events")
-        assertNotNull("runtime-controller-lifecycle-transition-events must be in StabilizationBaseline", entry)
-        assertEquals(37, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `runtime-controller-current-dispatch-readiness is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-current-dispatch-readiness")
-        assertNotNull("runtime-controller-current-dispatch-readiness must be in StabilizationBaseline", entry)
-        assertEquals(37, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `canonical-dispatch-chain-eligible-paths-for-state is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("canonical-dispatch-chain-eligible-paths-for-state")
-        assertNotNull("canonical-dispatch-chain-eligible-paths-for-state must be in StabilizationBaseline", entry)
-        assertEquals(37, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `canonical-session-axis-dispatch-alignment is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("canonical-session-axis-dispatch-alignment")
-        assertNotNull("canonical-session-axis-dispatch-alignment must be in StabilizationBaseline", entry)
-        assertEquals(37, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `galaxy-logger-tag-runtime-lifecycle is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("galaxy-logger-tag-runtime-lifecycle")
-        assertNotNull("galaxy-logger-tag-runtime-lifecycle must be in StabilizationBaseline", entry)
-        assertEquals(37, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `all PR-37 StabilizationBaseline entries have EXTEND guidance`() {
-        val pr37Entries = StabilizationBaseline.entries.filter { it.introducedPr == 37 }
-        assertTrue("Should have at least 7 PR-37 entries", pr37Entries.size >= 7)
-        for (entry in pr37Entries) {
-            assertEquals(
-                "PR-37 entry '${entry.surfaceId}' should have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry.extensionGuidance
-            )
-        }
-    }
 
     // ── Start concurrency guard ───────────────────────────────────────────────
 

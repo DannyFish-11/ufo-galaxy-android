@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -41,7 +39,7 @@ import org.junit.rules.TemporaryFolder
  *    [OfflineReplayEvent] events with the correct kind and queue depth.
  * 7. Session epoch hint in diagnostics events reflects the session at decision time;
  *    old-session events carry the stale session ID, not the current one.
- * 8. [StabilizationBaseline] registers the new surface with correct counts.
+ * 8. StabilizationBaseline(已删除) registers the new surface with correct counts.
  */
 class Pr118AndroidContinuityDiagnosticsContractTest {
 
@@ -693,35 +691,4 @@ class Pr118AndroidContinuityDiagnosticsContractTest {
     // 10. StabilizationBaseline — new surface registered
     // ══════════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `android-continuity-diagnostics-contract is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("android-continuity-diagnostics-contract"))
-    }
-
-    @Test
-    fun `android-continuity-diagnostics-contract is CANONICAL_STABLE with EXTEND guidance`() {
-        val e = StabilizationBaseline.forId("android-continuity-diagnostics-contract")!!
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, e.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, e.extensionGuidance)
-    }
-
-    @Test
-    fun `android-continuity-diagnostics-contract introducedPr is 118`() {
-        val e = StabilizationBaseline.forId("android-continuity-diagnostics-contract")!!
-        assertEquals(118, e.introducedPr)
-    }
-
-    // 真 bug 修复(runtime-regression 349 处失败排查发现):以下两条断言的是写这个
-    // 测试那个 PR-118 落地时的快照值,后续 PR 持续往 StabilizationBaseline.entries
-    // 里加条目,数字自然过期。更新到当前真实值(CANONICAL_STABLE=150,total=156;
-    // 156 已由 CI 实测验证——Pr14/Pr11 同断言在 156 时通过)。
-    @Test
-    fun `StabilizationBaseline CANONICAL_STABLE count is 150 after PR-118`() {
-        assertEquals(150, StabilizationBaseline.byStability(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE).size)
-    }
-
-    @Test
-    fun `StabilizationBaseline total entry count is 156 after PR-118`() {
-        assertEquals(156, StabilizationBaseline.entries.size)
-    }
 }

@@ -11,7 +11,7 @@ package com.ufo.galaxy.runtime
  * Prior to PR-07, Android execution lifecycle was fragmented across multiple surfaces:
  *  - [DelegatedActivationRecord.ActivationStatus]: PENDING/ACTIVATING/ACTIVE/COMPLETED/FAILED/REJECTED
  *  - [AndroidFlowExecutionPhase]: RECEIVED/ACTIVATING/ACTIVE_.../COMPLETED/FAILED/REJECTED/UNKNOWN
- *  - [AndroidLifecycleRecoveryContract]: connection-level recovery semantics
+ *  - AndroidLifecycleRecoveryContract(已删除): connection-level recovery semantics
  *
  * None of those surfaces defined the full execution lifecycle including:
  *  - **Interruption**: execution interrupted by timeout, cancellation, or disconnect.
@@ -47,7 +47,6 @@ package com.ufo.galaxy.runtime
  * @see ExecutionUplinkDiscipline
  * @see DelegatedActivationRecord.ActivationStatus
  * @see AndroidFlowExecutionPhase
- * @see AndroidLifecycleRecoveryContract
  */
 object AndroidExecutionLifecycleContract {
 

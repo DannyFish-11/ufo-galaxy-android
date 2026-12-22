@@ -371,25 +371,4 @@ class OperatorActionReceiverTest {
 
     // ── StabilizationBaseline 注册验证 ────────────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline registers android-operator-action-receiver`() {
-        assertTrue(
-            "StabilizationBaseline 应注册 android-operator-action-receiver",
-            StabilizationBaseline.isRegistered("android-operator-action-receiver")
-        )
-    }
-
-    @Test
-    fun `android-operator-action-receiver baseline entry has correct introduced pr`() {
-        val entry = StabilizationBaseline.forId("android-operator-action-receiver")
-        assertNotNull(entry)
-        assertEquals(92, entry!!.introducedPr)
-    }
-
-    @Test
-    fun `android-operator-action-receiver baseline entry is canonical stable`() {
-        val entry = StabilizationBaseline.forId("android-operator-action-receiver")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
 }

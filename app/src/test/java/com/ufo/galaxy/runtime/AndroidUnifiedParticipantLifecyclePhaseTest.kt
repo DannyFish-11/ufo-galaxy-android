@@ -577,20 +577,4 @@ class AndroidUnifiedParticipantLifecyclePhaseTest {
 
     // ── StabilizationBaseline 注册验证 ────────────────────────────────────────
 
-    @Test
-    fun `unified lifecycle phase is registered in StabilizationBaseline`() {
-        val entry = StabilizationBaseline.forId("android-unified-participant-lifecycle-phase")
-        assertNotNull("Expected StabilizationBaseline entry for unified lifecycle phase", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `unified lifecycle schema version is in StabilizationBaseline extendable surfaces`() {
-        assertTrue(
-            StabilizationBaseline.extendableSurfaceIds.contains(
-                "android-unified-participant-lifecycle-phase"
-            )
-        )
-    }
 }

@@ -157,7 +157,7 @@ class RuntimeController(
      * @deprecated Consumers must migrate to [setupError] which provides typed
      * [CrossDeviceSetupError] classification for category-appropriate recovery actions.
      * This legacy string bridge is retained for backward compatibility only and must not
-     * receive new observers.  See [CompatibilitySurfaceRetirementRegistry] entry
+     * receive new observers.  See CompatibilitySurfaceRetirementRegistry(已删除) entry
      * `"runtime_registration_error_string_bridge"`.
      */
     @Deprecated(
@@ -807,10 +807,10 @@ class RuntimeController(
      * PR-123 — Tracks the V2-issued dispatch plan ID for the currently executing task.
      *
      * Set by [recordDelegatedTaskAccepted] when the inbound dispatch envelope carries a
-     * [AndroidV2DistributedActivationCompatibilityContract] plan identifier.  Cleared
+     * AndroidV2DistributedActivationCompatibilityContract(已删除) plan identifier.  Cleared
      * alongside [_activeTaskId] by [clearActiveTaskState] so terminal signals carry the
      * correct plan anchor when it exists, and are classified as
-     * [AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY]
+     * AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY(已删除)
      * when no plan ID was supplied.
      *
      * `null` when no task is executing or when the current task has no dispatch plan ID.
@@ -2462,7 +2462,7 @@ class RuntimeController(
      * @deprecated Consumers must migrate to [hostSessionSnapshot] (reactive
      * [StateFlow]) or [currentHostSessionSnapshot] (point-in-time typed query).
      * This untyped map projection is a HIGH_RISK_ACTIVE compatibility surface retained
-     * for backward compatibility only — see [CompatibilitySurfaceRetirementRegistry]
+     * for backward compatibility only — see CompatibilitySurfaceRetirementRegistry(已删除)
      * entry `"runtime_host_session_legacy_map_bridge"`.
      *
      * Prefer [hostSessionSnapshot] for reactive canonical truth and
@@ -2640,7 +2640,7 @@ class RuntimeController(
      * @param dispatchPlanId          PR-123: Optional V2-issued distributed dispatch plan identifier.
      *                                When non-null, forwarded to all subsequent task signals for this
      *                                activation so V2 can classify the activation as
-     *                                [AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED].
+     *                                AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED(已删除).
      * @param temporalWorkflowRunId   PR-125: Optional V2-issued Temporal workflow run identifier.
      *                                When non-null, forwarded to all subsequent task signals for this
      *                                activation so V2 can apply stricter Temporal-backed execution

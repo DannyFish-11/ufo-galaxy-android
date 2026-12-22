@@ -28,7 +28,7 @@ import com.ufo.galaxy.data.AppSettings
  * ## Wire format
  *
  * The hint is included as metadata in the `DeviceConnected` lifecycle event emitted
- * by Android when [ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH]
+ * by Android when ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH(已删除)
  * is the active attachment semantics.  Use [toMetadataMap] to obtain the canonical
  * wire representation.
  *
@@ -53,7 +53,6 @@ import com.ufo.galaxy.data.AppSettings
  *
  * @see AppSettings.lastDurableSessionId
  * @see DurableSessionContinuityRecord
- * @see ParticipantAttachmentTransitionSemantics.AttachmentRecoverySemantics.PROCESS_RECREATED_REATTACH
  */
 data class ProcessRecreatedReattachHint(
     val priorDurableSessionId: String,

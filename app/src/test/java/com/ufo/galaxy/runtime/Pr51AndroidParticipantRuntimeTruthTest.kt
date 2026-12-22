@@ -26,7 +26,7 @@ import org.junit.Test
  *     [taskFailed], [taskResult], [runtimeTruthSnapshot]), and [isTerminal] /
  *     [hasRuntimeTruth] helpers.
  *
- *  4. [StabilizationBaseline] entries for three PR-51 surfaces.
+ *  4. StabilizationBaseline(已删除) entries for three PR-51 surfaces.
  *
  * ## Test matrix
  *
@@ -1259,55 +1259,4 @@ class Pr51AndroidParticipantRuntimeTruthTest {
 
     // ── StabilizationBaseline — PR-51 entries ─────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline has exactly three entries with introducedPr == 51`() {
-        val pr51Entries = StabilizationBaseline.entries.filter { it.introducedPr == 51 }
-        assertEquals(3, pr51Entries.size)
-    }
-
-    @Test
-    fun `android-participant-runtime-truth is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("android-participant-runtime-truth")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `active-task-status is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("active-task-status")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `reconciliation-signal is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("reconciliation-signal")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `all PR-51 entries have non-blank rationale`() {
-        val pr51Entries = StabilizationBaseline.entries.filter { it.introducedPr == 51 }
-        pr51Entries.forEach { entry ->
-            assertTrue(
-                "Entry ${entry.surfaceId} must have non-blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-51 entries reference com ufo galaxy packagePath`() {
-        val pr51Entries = StabilizationBaseline.entries.filter { it.introducedPr == 51 }
-        pr51Entries.forEach { entry ->
-            assertTrue(
-                "Entry ${entry.surfaceId} packagePath must start with com.ufo.galaxy",
-                entry.packagePath.startsWith("com.ufo.galaxy")
-            )
-        }
-    }
 }

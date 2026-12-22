@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
@@ -29,12 +27,12 @@ import org.junit.rules.TemporaryFolder
  * PR-123 — Android V2 Distributed Activation Compatibility Contract tests.
  *
  * Validates:
- * 1. [AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass] has 4 values
+ * 1. AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass(已删除) has 4 values
  *    with the expected wire values.
- * 2. [AndroidV2DistributedActivationCompatibilityContract.classify] returns the correct class
+ * 2. AndroidV2DistributedActivationCompatibilityContract.classify(已删除) returns the correct class
  *    for each combination of taskId / dispatchPlanId / sessionId.
- * 3. [AndroidV2DistributedActivationCompatibilityContract.toWireMap] includes all expected keys.
- * 4. [AndroidV2DistributedActivationCompatibilityContract.DISTRIBUTED_ACTIVATION_INVARIANTS]
+ * 3. AndroidV2DistributedActivationCompatibilityContract.toWireMap(已删除) includes all expected keys.
+ * 4. AndroidV2DistributedActivationCompatibilityContract.DISTRIBUTED_ACTIVATION_INVARIANTS(已删除)
  *    all pass.
  * 5. [ReconciliationSignal.dispatchPlanId] field is null by default and carried through factories.
  * 6. [ReconciliationSignal.withDispatchPlanId] attaches / detaches a plan ID and updates payload.
@@ -43,7 +41,7 @@ import org.junit.rules.TemporaryFolder
  *    the emitted TASK_ACCEPTED signal carries it.
  * 9. [RuntimeController.publishTaskResult] emits TASK_RESULT with the stored dispatchPlanId.
  * 10. [RuntimeController.publishTaskCancelled] emits TASK_CANCELLED with the stored dispatchPlanId.
- * 11. [StabilizationBaseline] registers android-v2-distributed-activation-compatibility-contract.
+ * 11. StabilizationBaseline(已删除) registers android-v2-distributed-activation-compatibility-contract.
  */
 class Pr123AndroidV2DistributedActivationCompatibilityContractTest {
 
@@ -122,238 +120,11 @@ class Pr123AndroidV2DistributedActivationCompatibilityContractTest {
 
     // ── 1. ActivationIdentityClass enum values ────────────────────────────────
 
-    @Test
-    fun `ActivationIdentityClass has exactly 4 values`() {
-        assertEquals(
-            4,
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.entries.size
-        )
-    }
-
-    @Test
-    fun `DISPATCH_PLAN_ANCHORED wireValue is dispatch_plan_anchored`() {
-        assertEquals(
-            "dispatch_plan_anchored",
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .DISPATCH_PLAN_ANCHORED.wireValue
-        )
-    }
-
-    @Test
-    fun `TASK_IDENTITY_ONLY wireValue is task_identity_only`() {
-        assertEquals(
-            "task_identity_only",
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .TASK_IDENTITY_ONLY.wireValue
-        )
-    }
-
-    @Test
-    fun `SESSION_ANCHORED wireValue is session_anchored`() {
-        assertEquals(
-            "session_anchored",
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .SESSION_ANCHORED.wireValue
-        )
-    }
-
-    @Test
-    fun `UNANCHORED wireValue is unanchored`() {
-        assertEquals(
-            "unanchored",
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .UNANCHORED.wireValue
-        )
-    }
-
-    @Test
-    fun `DISPATCH_PLAN_ANCHORED isDispatchPlanAnchored is true`() {
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .DISPATCH_PLAN_ANCHORED.isDispatchPlanAnchored
-        )
-    }
-
-    @Test
-    fun `TASK_IDENTITY_ONLY isDispatchPlanAnchored is false`() {
-        assertFalse(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .TASK_IDENTITY_ONLY.isDispatchPlanAnchored
-        )
-    }
-
-    @Test
-    fun `SESSION_ANCHORED isAmbiguousForDistributed is true`() {
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .SESSION_ANCHORED.isAmbiguousForDistributed
-        )
-    }
-
-    @Test
-    fun `UNANCHORED isAmbiguousForDistributed is true`() {
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .UNANCHORED.isAmbiguousForDistributed
-        )
-    }
-
-    @Test
-    fun `DISPATCH_PLAN_ANCHORED isAmbiguousForDistributed is false`() {
-        assertFalse(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass
-                .DISPATCH_PLAN_ANCHORED.isAmbiguousForDistributed
-        )
-    }
-
     // ── 2. classify() ─────────────────────────────────────────────────────────
-
-    @Test
-    fun `classify with taskId and dispatchPlanId yields DISPATCH_PLAN_ANCHORED`() {
-        val result = AndroidV2DistributedActivationCompatibilityContract.classify(
-            taskId = "t-1",
-            dispatchPlanId = "plan-1",
-            sessionId = "s-1"
-        )
-        assertEquals(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED,
-            result
-        )
-    }
-
-    @Test
-    fun `classify with taskId only yields TASK_IDENTITY_ONLY`() {
-        val result = AndroidV2DistributedActivationCompatibilityContract.classify(
-            taskId = "t-2",
-            dispatchPlanId = null,
-            sessionId = "s-2"
-        )
-        assertEquals(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY,
-            result
-        )
-    }
-
-    @Test
-    fun `classify with sessionId only yields SESSION_ANCHORED`() {
-        val result = AndroidV2DistributedActivationCompatibilityContract.classify(
-            taskId = null,
-            dispatchPlanId = null,
-            sessionId = "s-3"
-        )
-        assertEquals(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.SESSION_ANCHORED,
-            result
-        )
-    }
-
-    @Test
-    fun `classify with no identifiers yields UNANCHORED`() {
-        val result = AndroidV2DistributedActivationCompatibilityContract.classify(
-            taskId = null,
-            dispatchPlanId = null,
-            sessionId = null
-        )
-        assertEquals(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.UNANCHORED,
-            result
-        )
-    }
-
-    @Test
-    fun `classify with blank taskId yields SESSION_ANCHORED when sessionId present`() {
-        val result = AndroidV2DistributedActivationCompatibilityContract.classify(
-            taskId = "",
-            dispatchPlanId = null,
-            sessionId = "s-4"
-        )
-        assertEquals(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.SESSION_ANCHORED,
-            result
-        )
-    }
 
     // ── 3. toWireMap ──────────────────────────────────────────────────────────
 
-    @Test
-    fun `toWireMap includes activation_identity_class key`() {
-        val map = AndroidV2DistributedActivationCompatibilityContract.toWireMap(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED
-        )
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.KEY_ACTIVATION_IDENTITY_CLASS in map
-        )
-    }
-
-    @Test
-    fun `toWireMap includes activation_has_dispatch_plan_id key`() {
-        val map = AndroidV2DistributedActivationCompatibilityContract.toWireMap(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY
-        )
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.KEY_HAS_DISPATCH_PLAN_ID in map
-        )
-    }
-
-    @Test
-    fun `toWireMap includes activation_has_task_id key`() {
-        val map = AndroidV2DistributedActivationCompatibilityContract.toWireMap(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.SESSION_ANCHORED
-        )
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.KEY_HAS_TASK_ID in map
-        )
-    }
-
-    @Test
-    fun `toWireMap includes activation_identity_schema_version key`() {
-        val map = AndroidV2DistributedActivationCompatibilityContract.toWireMap(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.UNANCHORED
-        )
-        assertTrue(
-            AndroidV2DistributedActivationCompatibilityContract.KEY_ACTIVATION_SCHEMA_VERSION in map
-        )
-    }
-
-    @Test
-    fun `toWireMap DISPATCH_PLAN_ANCHORED has_dispatch_plan_id is true`() {
-        val map = AndroidV2DistributedActivationCompatibilityContract.toWireMap(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.DISPATCH_PLAN_ANCHORED
-        )
-        assertEquals(
-            "true",
-            map[AndroidV2DistributedActivationCompatibilityContract.KEY_HAS_DISPATCH_PLAN_ID]
-        )
-    }
-
-    @Test
-    fun `toWireMap TASK_IDENTITY_ONLY has_dispatch_plan_id is false`() {
-        val map = AndroidV2DistributedActivationCompatibilityContract.toWireMap(
-            AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.TASK_IDENTITY_ONLY
-        )
-        assertEquals(
-            "false",
-            map[AndroidV2DistributedActivationCompatibilityContract.KEY_HAS_DISPATCH_PLAN_ID]
-        )
-    }
-
     // ── 4. DISTRIBUTED_ACTIVATION_INVARIANTS ─────────────────────────────────
-
-    @Test
-    fun `all DISTRIBUTED_ACTIVATION_INVARIANTS pass`() {
-        AndroidV2DistributedActivationCompatibilityContract.DISTRIBUTED_ACTIVATION_INVARIANTS
-            .forEach { (key, value) ->
-                assertTrue("Invariant $key failed", value)
-            }
-    }
-
-    @Test
-    fun `DISTRIBUTED_ACTIVATION_INVARIANTS has exactly 6 entries`() {
-        assertEquals(
-            6,
-            AndroidV2DistributedActivationCompatibilityContract.DISTRIBUTED_ACTIVATION_INVARIANTS.size
-        )
-    }
 
     // ── 5. ReconciliationSignal.dispatchPlanId default is null ────────────────
 
@@ -561,56 +332,6 @@ class Pr123AndroidV2DistributedActivationCompatibilityContractTest {
 
     // ── 11. StabilizationBaseline registration ────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline registers android-v2-distributed-activation-compatibility-contract`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-distributed-activation-compatibility-contract"
-        )
-        assertNotNull("Expected entry in StabilizationBaseline", entry)
-    }
-
-    @Test
-    fun `android-v2-distributed-activation-compatibility-contract is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-distributed-activation-compatibility-contract"
-        )
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test
-    fun `android-v2-distributed-activation-compatibility-contract has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-distributed-activation-compatibility-contract"
-        )
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry!!.extensionGuidance
-        )
-    }
-
-    @Test
-    fun `android-v2-distributed-activation-compatibility-contract introducedPr is 123`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-distributed-activation-compatibility-contract"
-        )
-        assertEquals(123, entry!!.introducedPr)
-    }
-
     // ── 12. V2_DISTRIBUTED_ACTIVATION_ALIGNMENT_MAP coverage ─────────────────
 
-    @Test
-    fun `V2_DISTRIBUTED_ACTIVATION_ALIGNMENT_MAP covers all ActivationIdentityClass values`() {
-        AndroidV2DistributedActivationCompatibilityContract.ActivationIdentityClass.entries
-            .forEach { cls ->
-                assertTrue(
-                    "V2_DISTRIBUTED_ACTIVATION_ALIGNMENT_MAP missing entry for ${cls.wireValue}",
-                    cls.wireValue in
-                        AndroidV2DistributedActivationCompatibilityContract
-                            .V2_DISTRIBUTED_ACTIVATION_ALIGNMENT_MAP
-                )
-            }
-    }
 }

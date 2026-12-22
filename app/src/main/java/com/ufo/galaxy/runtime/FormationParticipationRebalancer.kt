@@ -21,7 +21,7 @@ import com.ufo.galaxy.observability.GalaxyLogger
  * The rebalancer is **not** a lifecycle authority.  [RuntimeController] remains the
  * single owner of session and participation transitions.  The rebalancer's role is to
  * translate raw health / readiness / role signals into actionable [RebalanceDecision]
- * objects that [RuntimeController] and [FormationCoordinationSurface] can use to drive
+ * objects that [RuntimeController] and FormationCoordinationSurface(已删除) can use to drive
  * consistent formation behavior.
  *
  * ## Usage

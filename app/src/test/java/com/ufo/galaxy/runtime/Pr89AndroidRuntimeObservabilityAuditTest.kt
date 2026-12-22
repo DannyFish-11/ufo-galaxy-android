@@ -988,25 +988,6 @@ class Pr89AndroidRuntimeObservabilityAuditTest {
 
     // ── StabilizationBaseline ─────────────────────────────────────────────────
 
-    @Test
-    fun `android-runtime-observability-audit-contract is registered in StabilizationBaseline`() {
-        assertNotNull(
-            StabilizationBaseline.forId("android-runtime-observability-audit-contract")
-        )
-    }
-
-    @Test
-    fun `android-runtime-observability-audit-contract is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-runtime-observability-audit-contract")
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry?.stability)
-    }
-
-    @Test
-    fun `android-runtime-observability-audit-contract extensionGuidance is EXTEND`() {
-        val entry = StabilizationBaseline.forId("android-runtime-observability-audit-contract")
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry?.extensionGuidance)
-    }
-
     // ── Wire field constants ──────────────────────────────────────────────────
 
     @Test

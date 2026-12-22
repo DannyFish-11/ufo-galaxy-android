@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.observability.GalaxyLogger
 import kotlinx.coroutines.CoroutineStart
@@ -34,15 +32,15 @@ import org.junit.rules.TemporaryFolder
  * PR-62 — Participant Live Execution Surface: Acceptance and Regression Test Suite.
  *
  * Validates the four PR-62 acceptance criteria and the concrete wiring changes in
- * [RuntimeController] and [ParticipantLiveExecutionSurface]:
+ * [RuntimeController] and ParticipantLiveExecutionSurface(已删除):
  *
- *  1. **[ParticipantLiveExecutionSurface]** — structural completeness and count invariants.
+ *  1. **ParticipantLiveExecutionSurface(已删除)** — structural completeness and count invariants.
  *  2. **[RuntimeController.activeTaskId] / [RuntimeController.activeTaskStatus]** — live
  *     active task state tracking.
  *  3. **[RuntimeController.publishTaskStatusUpdate]** — TASK_STATUS_UPDATE signal emission.
  *  4. **Automatic TASK_FAILED on WS disconnect** — interrupt wiring in [RuntimeController].
  *  5. **Automatic RUNTIME_TRUTH_SNAPSHOT on reconnect** — reconnect idle truth wiring.
- *  6. **[StabilizationBaseline]** — exactly four PR-62 entries registered as CANONICAL_STABLE.
+ *  6. **StabilizationBaseline(已删除)** — exactly four PR-62 entries registered as CANONICAL_STABLE.
  *
  * ## Test matrix
  *
@@ -232,232 +230,9 @@ class Pr62ParticipantLiveExecutionSurfaceTest {
 
     // ── ParticipantLiveExecutionSurface — structural invariants ───────────────
 
-    @Test
-    fun `LIVE_EXECUTION_WIRING has exactly LIVE_EXECUTION_WIRING_COUNT entries`() {
-        assertEquals(
-            ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING_COUNT,
-            ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING.size
-        )
-    }
-
-    @Test
-    fun `TASK_LIFECYCLE_WIRING has exactly TASK_LIFECYCLE_WIRING_COUNT entries`() {
-        assertEquals(
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING_COUNT,
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.size
-        )
-    }
-
-    @Test
-    fun `INTERRUPTION_AND_RECOVERY has exactly INTERRUPTION_AND_RECOVERY_COUNT entries`() {
-        assertEquals(
-            ParticipantLiveExecutionSurface.INTERRUPTION_AND_RECOVERY_COUNT,
-            ParticipantLiveExecutionSurface.INTERRUPTION_AND_RECOVERY.size
-        )
-    }
-
-    @Test
-    fun `FIRST_CLASS_PARTICIPANT_EVIDENCE has exactly FIRST_CLASS_PARTICIPANT_EVIDENCE_COUNT entries`() {
-        assertEquals(
-            ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE_COUNT,
-            ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE.size
-        )
-    }
-
-    @Test
-    fun `all LIVE_EXECUTION_WIRING keys are non-blank`() {
-        ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING.keys.forEach { key ->
-            assertTrue("LIVE_EXECUTION_WIRING key is blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all LIVE_EXECUTION_WIRING values are non-blank`() {
-        ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING.values.forEach { value ->
-            assertTrue("LIVE_EXECUTION_WIRING value is blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all TASK_LIFECYCLE_WIRING keys are non-blank`() {
-        ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.keys.forEach { key ->
-            assertTrue("TASK_LIFECYCLE_WIRING key is blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all TASK_LIFECYCLE_WIRING values are non-blank`() {
-        ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.values.forEach { value ->
-            assertTrue("TASK_LIFECYCLE_WIRING value is blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all INTERRUPTION_AND_RECOVERY keys are non-blank`() {
-        ParticipantLiveExecutionSurface.INTERRUPTION_AND_RECOVERY.keys.forEach { key ->
-            assertTrue("INTERRUPTION_AND_RECOVERY key is blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all INTERRUPTION_AND_RECOVERY values are non-blank`() {
-        ParticipantLiveExecutionSurface.INTERRUPTION_AND_RECOVERY.values.forEach { value ->
-            assertTrue("INTERRUPTION_AND_RECOVERY value is blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all FIRST_CLASS_PARTICIPANT_EVIDENCE keys are non-blank`() {
-        ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE.keys.forEach { key ->
-            assertTrue("FIRST_CLASS_PARTICIPANT_EVIDENCE key is blank: '$key'", key.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `all FIRST_CLASS_PARTICIPANT_EVIDENCE values are non-blank`() {
-        ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE.values.forEach { value ->
-            assertTrue("FIRST_CLASS_PARTICIPANT_EVIDENCE value is blank", value.isNotBlank())
-        }
-    }
-
-    @Test
-    fun `INTRODUCED_PR is 62`() {
-        assertEquals(62, ParticipantLiveExecutionSurface.INTRODUCED_PR)
-    }
-
     // ── ParticipantLiveExecutionSurface — known keys ──────────────────────────
 
-    @Test
-    fun `active_task_id key is in LIVE_EXECUTION_WIRING`() {
-        assertTrue(ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING.containsKey("active_task_id"))
-    }
-
-    @Test
-    fun `active_task_status key is in LIVE_EXECUTION_WIRING`() {
-        assertTrue(ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING.containsKey("active_task_status"))
-    }
-
-    @Test
-    fun `reconciliation_signal_stream key is in LIVE_EXECUTION_WIRING`() {
-        assertTrue(ParticipantLiveExecutionSurface.LIVE_EXECUTION_WIRING.containsKey("reconciliation_signal_stream"))
-    }
-
-    @Test
-    fun `TASK_ACCEPTED wire value is in TASK_LIFECYCLE_WIRING`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.containsKey(
-                ReconciliationSignal.Kind.TASK_ACCEPTED.wireValue
-            )
-        )
-    }
-
-    @Test
-    fun `TASK_STATUS_UPDATE wire value is in TASK_LIFECYCLE_WIRING`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.containsKey(
-                ReconciliationSignal.Kind.TASK_STATUS_UPDATE.wireValue
-            )
-        )
-    }
-
-    @Test
-    fun `TASK_RESULT wire value is in TASK_LIFECYCLE_WIRING`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.containsKey(
-                ReconciliationSignal.Kind.TASK_RESULT.wireValue
-            )
-        )
-    }
-
-    @Test
-    fun `TASK_CANCELLED wire value is in TASK_LIFECYCLE_WIRING`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.containsKey(
-                ReconciliationSignal.Kind.TASK_CANCELLED.wireValue
-            )
-        )
-    }
-
-    @Test
-    fun `TASK_FAILED wire value is in TASK_LIFECYCLE_WIRING`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.TASK_LIFECYCLE_WIRING.containsKey(
-                ReconciliationSignal.Kind.TASK_FAILED.wireValue
-            )
-        )
-    }
-
-    @Test
-    fun `transient_ws_disconnect_with_active_task is in INTERRUPTION_AND_RECOVERY`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.INTERRUPTION_AND_RECOVERY.containsKey(
-                "transient_ws_disconnect_with_active_task"
-            )
-        )
-    }
-
-    @Test
-    fun `reconnect_recovery_idle_snapshot is in INTERRUPTION_AND_RECOVERY`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.INTERRUPTION_AND_RECOVERY.containsKey(
-                "reconnect_recovery_idle_snapshot"
-            )
-        )
-    }
-
-    @Test
-    fun `live_active_task_tracking is in FIRST_CLASS_PARTICIPANT_EVIDENCE`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE.containsKey(
-                "live_active_task_tracking"
-            )
-        )
-    }
-
-    @Test
-    fun `automatic_task_interruption_signal is in FIRST_CLASS_PARTICIPANT_EVIDENCE`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE.containsKey(
-                "automatic_task_interruption_signal"
-            )
-        )
-    }
-
-    @Test
-    fun `in_progress_status_update_surface is in FIRST_CLASS_PARTICIPANT_EVIDENCE`() {
-        assertTrue(
-            ParticipantLiveExecutionSurface.FIRST_CLASS_PARTICIPANT_EVIDENCE.containsKey(
-                "in_progress_status_update_surface"
-            )
-        )
-    }
-
     // ── ParticipantLiveExecutionSurface — wire-key constants ──────────────────
-
-    @Test
-    fun `KEY_INTERRUPTED_BY is interrupted_by`() {
-        assertEquals("interrupted_by", ParticipantLiveExecutionSurface.KEY_INTERRUPTED_BY)
-    }
-
-    @Test
-    fun `KEY_FINISHED_WITH is finished_with`() {
-        assertEquals("finished_with", ParticipantLiveExecutionSurface.KEY_FINISHED_WITH)
-    }
-
-    @Test
-    fun `KEY_TASK_ID is task_id`() {
-        assertEquals("task_id", ParticipantLiveExecutionSurface.KEY_TASK_ID)
-    }
-
-    @Test
-    fun `KEY_PARTICIPANT_ID is participant_id`() {
-        assertEquals("participant_id", ParticipantLiveExecutionSurface.KEY_PARTICIPANT_ID)
-    }
-
-    @Test
-    fun `KEY_PROGRESS_DETAIL is progress_detail`() {
-        assertEquals("progress_detail", ParticipantLiveExecutionSurface.KEY_PROGRESS_DETAIL)
-    }
 
     // ── RuntimeController — activeTaskId / activeTaskStatus lifecycle ─────────
 
@@ -1158,63 +933,4 @@ class Pr62ParticipantLiveExecutionSurfaceTest {
 
     // ── StabilizationBaseline — PR-62 entries ─────────────────────────────────
 
-    @Test
-    fun `exactly four entries with introducedPr == 62`() {
-        val pr62Entries = StabilizationBaseline.entries.filter { it.introducedPr == 62 }
-        assertEquals(4, pr62Entries.size)
-    }
-
-    @Test
-    fun `participant-live-execution-surface is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("participant-live-execution-surface")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `runtime-controller-active-task-truth is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-active-task-truth")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `runtime-controller-publish-task-status-update is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("runtime-controller-publish-task-status-update")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `galaxy-logger-tag-live-execution is CANONICAL_STABLE with EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("galaxy-logger-tag-live-execution")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
-    @Test
-    fun `all PR-62 entries have non-blank rationale`() {
-        val pr62Entries = StabilizationBaseline.entries.filter { it.introducedPr == 62 }
-        pr62Entries.forEach { entry ->
-            assertTrue(
-                "PR-62 entry '${entry.surfaceId}' has blank rationale",
-                entry.rationale.isNotBlank()
-            )
-        }
-    }
-
-    @Test
-    fun `all PR-62 entries have a com ufo galaxy or GALAXY packagePath`() {
-        val pr62Entries = StabilizationBaseline.entries.filter { it.introducedPr == 62 }
-        pr62Entries.forEach { entry ->
-            assertTrue(
-                "PR-62 entry '${entry.surfaceId}' has unexpected packagePath: '${entry.packagePath}'",
-                entry.packagePath.startsWith("com.ufo.galaxy") || entry.packagePath.startsWith("GALAXY")
-            )
-        }
-    }
 }

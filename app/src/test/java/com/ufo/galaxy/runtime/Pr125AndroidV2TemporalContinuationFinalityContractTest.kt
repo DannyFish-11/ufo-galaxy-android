@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
@@ -47,7 +45,7 @@ import org.junit.rules.TemporaryFolder
  *    when task has a temporal workflow run ID.
  * 10. [RuntimeController.recordDelegatedTaskAccepted] with temporalWorkflowRunId stores the ID
  *     and emits it in the TASK_ACCEPTED signal.
- * 11. [StabilizationBaseline] registers android-v2-temporal-continuation-finality-contract.
+ * 11. StabilizationBaseline(已删除) registers android-v2-temporal-continuation-finality-contract.
  * 12. [AndroidV2TemporalContinuationFinalityContract.V2_TEMPORAL_CONTINUATION_ALIGNMENT_MAP]
  *     covers all ContinuationFinalityClass values.
  */
@@ -1008,44 +1006,6 @@ class Pr125AndroidV2TemporalContinuationFinalityContractTest {
         }
 
     // ── 11. StabilizationBaseline registration ────────────────────────────────
-
-    @Test
-    fun `StabilizationBaseline registers android-v2-temporal-continuation-finality-contract`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-temporal-continuation-finality-contract"
-        )
-        assertNotNull("Expected entry in StabilizationBaseline", entry)
-    }
-
-    @Test
-    fun `android-v2-temporal-continuation-finality-contract is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-temporal-continuation-finality-contract"
-        )
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test
-    fun `android-v2-temporal-continuation-finality-contract has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-temporal-continuation-finality-contract"
-        )
-        assertEquals(
-            StabilizationBaseline.ExtensionGuidance.EXTEND,
-            entry!!.extensionGuidance
-        )
-    }
-
-    @Test
-    fun `android-v2-temporal-continuation-finality-contract introducedPr is 125`() {
-        val entry = StabilizationBaseline.forId(
-            "android-v2-temporal-continuation-finality-contract"
-        )
-        assertEquals(125, entry!!.introducedPr)
-    }
 
     // ── 12. V2_TEMPORAL_CONTINUATION_ALIGNMENT_MAP coverage ──────────────────
 

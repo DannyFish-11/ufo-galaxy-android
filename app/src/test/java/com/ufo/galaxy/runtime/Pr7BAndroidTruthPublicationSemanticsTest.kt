@@ -6,7 +6,6 @@ import com.ufo.galaxy.protocol.DeviceExecutionEventPayload
 import com.ufo.galaxy.protocol.DeviceStateSnapshotPayload
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,7 +22,7 @@ import org.junit.Test
  * 4. Classifier semantics — snapshot and event classifiers produce the correct EvidencePresenceKind
  *    for each observable state combination, with no optimistic-default risk.
  * 5. CLOSURE_INVARIANTS all pass.
- * 6. [StabilizationBaseline] registration for the new contract surface.
+ * 6. StabilizationBaseline(已删除) registration for the new contract surface.
  * 7. Gson round-trip stability for the new wire field in both payload types.
  *
  * ## Coverage areas
@@ -857,42 +856,6 @@ class Pr7BAndroidTruthPublicationSemanticsTest {
     }
 
     // ── StabilizationBaseline registration ───────────────────────────────────
-
-    @Test
-    fun `StabilizationBaseline contains android-truth-publication-semantics entry`() {
-        assertTrue(
-            "'android-truth-publication-semantics' must be registered in StabilizationBaseline",
-            StabilizationBaseline.isRegistered("android-truth-publication-semantics")
-        )
-    }
-
-    @Test
-    fun `StabilizationBaseline android-truth-publication-semantics is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-truth-publication-semantics")
-        assertNotNull(entry)
-        assertEquals(
-            StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-            entry!!.stability
-        )
-    }
-
-    @Test
-    fun `StabilizationBaseline android-truth-publication-semantics has correct package path`() {
-        val entry = StabilizationBaseline.forId("android-truth-publication-semantics")
-        assertNotNull(entry)
-        assertEquals(
-            "com.ufo.galaxy.runtime.AndroidTruthPublicationSemanticsContract",
-            entry!!.packagePath
-        )
-    }
-
-    @Test
-    fun `StabilizationBaseline android-truth-publication-semantics is in canonical stable set`() {
-        assertTrue(
-            "'android-truth-publication-semantics' must be in the canonicalSurfaceIds set",
-            StabilizationBaseline.canonicalSurfaceIds.contains("android-truth-publication-semantics")
-        )
-    }
 
     // ── Semantic safety: no optimistic defaults ───────────────────────────────
 

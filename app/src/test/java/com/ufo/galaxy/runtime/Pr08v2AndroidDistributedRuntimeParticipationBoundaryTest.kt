@@ -721,32 +721,6 @@ class Pr08v2AndroidDistributedRuntimeParticipationBoundaryTest {
     // 12. StabilizationBaseline registration
     // ══════════════════════════════════════════════════════════════════════════
 
-    @Test
-    fun `android-distributed-runtime-participation-boundary is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("android-distributed-runtime-participation-boundary"))
-    }
-
-    @Test
-    fun `android-distributed-runtime-participation-boundary is CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("android-distributed-runtime-participation-boundary")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test
-    fun `android-distributed-runtime-participation-boundary has EXTEND guidance`() {
-        val entry = StabilizationBaseline.forId("android-distributed-runtime-participation-boundary")
-        assertNotNull(entry)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry!!.extensionGuidance)
-    }
-
-    @Test
-    fun `android-distributed-runtime-participation-boundary introducedPr is 98`() {
-        val entry = StabilizationBaseline.forId("android-distributed-runtime-participation-boundary")
-        assertNotNull(entry)
-        assertEquals(98, entry!!.introducedPr)
-    }
-
     // ══════════════════════════════════════════════════════════════════════════
     // 13. Schema version constant
     // ══════════════════════════════════════════════════════════════════════════

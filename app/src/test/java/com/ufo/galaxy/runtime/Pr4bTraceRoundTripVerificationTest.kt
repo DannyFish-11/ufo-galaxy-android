@@ -10,11 +10,7 @@ import com.ufo.galaxy.inference.LocalGroundingService
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.observability.GalaxyLogger
 import com.ufo.galaxy.observability.TraceContext
-import com.ufo.galaxy.protocol.CrossRepoConsistencyGate
-import com.ufo.galaxy.protocol.GateOutcome
 import com.ufo.galaxy.protocol.GoalExecutionPayload
-import com.ufo.galaxy.protocol.ProtocolSurface
-import com.ufo.galaxy.protocol.UgcpProtocolConsistencyRules
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -39,7 +35,7 @@ import org.junit.Test
  *     [GoalExecutionPayload] → [com.ufo.galaxy.protocol.GoalResultPayload] dispatch_trace_id
  *     echo path using [TraceContext.verifyDispatchTraceIdEcho].
  *
- *  3. **Gate wire-behavior coverage**: [CrossRepoConsistencyGate.checkObservabilityTraceFieldNames]
+ *  3. **Gate wire-behavior coverage**: CrossRepoConsistencyGate.checkObservabilityTraceFieldNames(已删除)
  *     verifies that the runtime values of [RuntimeObservabilityMetadata] field name constants
  *     match the cross-repo vocabulary — catching constant renames before they silently drift.
  *
@@ -428,87 +424,4 @@ class Pr4bTraceRoundTripVerificationTest {
 
     // ── CrossRepoConsistencyGate — observability trace field names gate ────────
 
-    @Test
-    fun `observability trace field names gate passes`() {
-        val result = CrossRepoConsistencyGate.checkObservabilityTraceFieldNames()
-        assertEquals(
-            "Observability trace field names gate failed: ${result.violations.joinToString { it.detail }}",
-            GateOutcome.PASS,
-            result.outcome
-        )
-        assertTrue(result.violations.isEmpty())
-    }
-
-    @Test
-    fun `observability trace field names surface is in full gate report`() {
-        val report = CrossRepoConsistencyGate.runAllGates()
-        val reportedSurfaces = report.results.map { it.surface }.toSet()
-        assertTrue(
-            "OBSERVABILITY_TRACE_FIELD_NAMES must appear in the full gate report",
-            reportedSurfaces.contains(ProtocolSurface.OBSERVABILITY_TRACE_FIELD_NAMES)
-        )
-    }
-
-    @Test
-    fun `full gate report includes observability trace field names and passes`() {
-        val report = CrossRepoConsistencyGate.runAllGates()
-        assertEquals(
-            "Full gate report must pass when observability trace field names gate is included:\n${report.failureSummary()}",
-            GateOutcome.PASS,
-            report.overallOutcome
-        )
-    }
-
-    @Test
-    fun `dispatch_trace_id canonical value matches RuntimeObservabilityMetadata constant`() {
-        val canonical = UgcpProtocolConsistencyRules.canonicalValuesFor(
-            ProtocolSurface.OBSERVABILITY_TRACE_FIELD_NAMES
-        )
-        assertTrue(
-            "The canonical rule for OBSERVABILITY_TRACE_FIELD_NAMES must include " +
-                "RuntimeObservabilityMetadata.FIELD_DISPATCH_TRACE_ID = " +
-                "'${RuntimeObservabilityMetadata.FIELD_DISPATCH_TRACE_ID}'",
-            canonical.contains(RuntimeObservabilityMetadata.FIELD_DISPATCH_TRACE_ID)
-        )
-    }
-
-    @Test
-    fun `lifecycle_event_id canonical value matches RuntimeObservabilityMetadata constant`() {
-        val canonical = UgcpProtocolConsistencyRules.canonicalValuesFor(
-            ProtocolSurface.OBSERVABILITY_TRACE_FIELD_NAMES
-        )
-        assertTrue(
-            "The canonical rule for OBSERVABILITY_TRACE_FIELD_NAMES must include " +
-                "RuntimeObservabilityMetadata.FIELD_LIFECYCLE_EVENT_ID = " +
-                "'${RuntimeObservabilityMetadata.FIELD_LIFECYCLE_EVENT_ID}'",
-            canonical.contains(RuntimeObservabilityMetadata.FIELD_LIFECYCLE_EVENT_ID)
-        )
-    }
-
-    @Test
-    fun `session_correlation_id canonical value matches RuntimeObservabilityMetadata constant`() {
-        val canonical = UgcpProtocolConsistencyRules.canonicalValuesFor(
-            ProtocolSurface.OBSERVABILITY_TRACE_FIELD_NAMES
-        )
-        assertTrue(
-            "The canonical rule for OBSERVABILITY_TRACE_FIELD_NAMES must include " +
-                "RuntimeObservabilityMetadata.FIELD_SESSION_CORRELATION_ID = " +
-                "'${RuntimeObservabilityMetadata.FIELD_SESSION_CORRELATION_ID}'",
-            canonical.contains(RuntimeObservabilityMetadata.FIELD_SESSION_CORRELATION_ID)
-        )
-    }
-
-    @Test
-    fun `gate detects drift when field name constant value diverges from canonical rule`() {
-        // Verify that using a non-canonical field name produces a DRIFT_CANDIDATE
-        val surface = ProtocolSurface.OBSERVABILITY_TRACE_FIELD_NAMES
-        val driftValue = "dispatch_trace_identifier" // renamed from canonical "dispatch_trace_id"
-        val checkResult = UgcpProtocolConsistencyRules.checkValue(surface, driftValue)
-        assertEquals(
-            "A renamed field name constant '$driftValue' must be classified as DRIFT_CANDIDATE " +
-                "by the OBSERVABILITY_TRACE_FIELD_NAMES gate — proving the gate catches renames",
-            com.ufo.galaxy.protocol.ConsistencyCheckStatus.DRIFT_CANDIDATE,
-            checkResult.status
-        )
-    }
 }

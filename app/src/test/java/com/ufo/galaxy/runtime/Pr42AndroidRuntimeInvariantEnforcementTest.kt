@@ -77,7 +77,7 @@ import org.junit.Test
  *     - all non-empty guardingInvariants reference valid InvariantId values.
  *     - all bindings have non-blank enforcementNote.
  *
- *  6. [StabilizationBaseline] — PR-42 entries registered.
+ *  6. StabilizationBaseline(已删除) — PR-42 entries registered.
  *     - runtime-invariant-enforcer is registered as CANONICAL_STABLE.
  *     - canonical-dispatch-chain-invariant-protected-paths is registered as CANONICAL_STABLE.
  *     - canonical-session-axis-invariant-bindings is registered as CANONICAL_STABLE.
@@ -1224,62 +1224,4 @@ class Pr42AndroidRuntimeInvariantEnforcementTest {
     // StabilizationBaseline — PR-42 entries
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `runtime-invariant-enforcer is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("runtime-invariant-enforcer")
-        assertNotNull("runtime-invariant-enforcer must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test fun `canonical-dispatch-chain-invariant-protected-paths is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("canonical-dispatch-chain-invariant-protected-paths")
-        assertNotNull("canonical-dispatch-chain-invariant-protected-paths must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test fun `canonical-session-axis-invariant-bindings is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("canonical-session-axis-invariant-bindings")
-        assertNotNull("canonical-session-axis-invariant-bindings must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test fun `invariant-protected-path-result is registered as CANONICAL_STABLE`() {
-        val entry = StabilizationBaseline.forId("invariant-protected-path-result")
-        assertNotNull("invariant-protected-path-result must be registered", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-    }
-
-    @Test fun `all PR-42 entries have introducedPr equal to 42`() {
-        val pr42Entries = StabilizationBaseline.entries.filter { it.introducedPr == 42 }
-        assertTrue("There must be at least one PR-42 entry", pr42Entries.isNotEmpty())
-        pr42Entries.forEach { entry ->
-            assertEquals("${entry.surfaceId} must have introducedPr=42", 42, entry.introducedPr)
-        }
-    }
-
-    @Test fun `all PR-42 entries have EXTEND guidance`() {
-        val pr42Entries = StabilizationBaseline.entries.filter { it.introducedPr == 42 }
-        pr42Entries.forEach { entry ->
-            assertEquals(
-                "${entry.surfaceId} must have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry.extensionGuidance
-            )
-        }
-    }
-
-    @Test fun `four PR-42 entries are registered`() {
-        val pr42Entries = StabilizationBaseline.entries.filter { it.introducedPr == 42 }
-        assertEquals(
-            "Exactly four PR-42 entries must be registered in StabilizationBaseline",
-            4,
-            pr42Entries.size
-        )
-    }
-
-    @Test fun `all PR-42 entries have non-blank rationale`() {
-        val pr42Entries = StabilizationBaseline.entries.filter { it.introducedPr == 42 }
-        pr42Entries.forEach { entry ->
-            assertTrue("${entry.surfaceId} must have non-blank rationale", entry.rationale.isNotBlank())
-        }
-    }
 }

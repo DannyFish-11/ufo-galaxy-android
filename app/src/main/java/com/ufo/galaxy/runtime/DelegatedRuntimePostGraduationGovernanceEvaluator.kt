@@ -104,13 +104,13 @@ import java.util.UUID
  * | Integration point constant                              | Module                                                                    | Role                                                                                              |
  * |---------------------------------------------------------|---------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
  * | [INTEGRATION_ACCEPTANCE_EVALUATOR]                      | [DelegatedRuntimeAcceptanceEvaluator]                                     | Acceptance prerequisite: governance is only meaningful after DeviceAcceptedForGraduation.         |
- * | [INTEGRATION_TRUTH_OWNER]                               | [AndroidLocalTruthOwnershipCoordinator]                                   | Truth alignment regression observation source.                                                    |
+ * | [INTEGRATION_TRUTH_OWNER]                               | AndroidLocalTruthOwnershipCoordinator(已删除)                                   | Truth alignment regression observation source.                                                    |
  * | [INTEGRATION_RESULT_CONVERGENCE]                        | [AndroidFlowAwareResultConvergenceParticipant]                            | Result convergence regression observation source.                                                 |
- * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | [AndroidCanonicalExecutionEventOwner]                                     | Canonical execution visibility regression observation source.                                     |
- * | [INTEGRATION_COMPAT_BLOCKING]                           | [AndroidCompatLegacyBlockingParticipant]                                  | Compat bypass reintroduction observation source.                                                  |
+ * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | AndroidCanonicalExecutionEventOwner(已删除)                                     | Canonical execution visibility regression observation source.                                     |
+ * | [INTEGRATION_COMPAT_BLOCKING]                           | AndroidCompatLegacyBlockingParticipant(已删除)                                  | Compat bypass reintroduction observation source.                                                  |
  * | [INTEGRATION_RECOVERY_OWNER]                            | [AndroidRecoveryParticipationOwner]                                       | Continuity contract regression observation source.                                                |
  * | [INTEGRATION_RUNTIME_CONTROLLER]                        | [RuntimeController]                                                       | Governance snapshot emission; artifacts forwarded via reconciliation signal.                      |
- * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | [AndroidDelegatedFlowBridge]                                              | Flow-level governance alignment; governance snapshot consumed by the post-graduation flow bridge. |
+ * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | AndroidDelegatedFlowBridge(已删除)                                              | Flow-level governance alignment; governance snapshot consumed by the post-graduation flow bridge. |
  *
  * ## Thread safety
  *
@@ -133,10 +133,7 @@ import java.util.UUID
  * @see DeviceGovernanceArtifact
  * @see DelegatedRuntimeGovernanceSnapshot
  * @see DelegatedRuntimeAcceptanceEvaluator
- * @see AndroidLocalTruthOwnershipCoordinator
  * @see AndroidFlowAwareResultConvergenceParticipant
- * @see AndroidCanonicalExecutionEventOwner
- * @see AndroidCompatLegacyBlockingParticipant
  * @see AndroidRecoveryParticipationOwner
  */
 class DelegatedRuntimePostGraduationGovernanceEvaluator {
@@ -482,7 +479,7 @@ class DelegatedRuntimePostGraduationGovernanceEvaluator {
         const val INTEGRATION_ACCEPTANCE_EVALUATOR = "DelegatedRuntimeAcceptanceEvaluator"
 
         /**
-         * Integration point identifier for [AndroidLocalTruthOwnershipCoordinator].
+         * Integration point identifier for AndroidLocalTruthOwnershipCoordinator(已删除).
          *
          * Truth owner: supplies the truth alignment regression observation signal for
          * [DelegatedRuntimeGovernanceDimension.TRUTH_ALIGNMENT_REGRESSION].
@@ -498,7 +495,7 @@ class DelegatedRuntimePostGraduationGovernanceEvaluator {
         const val INTEGRATION_RESULT_CONVERGENCE = "AndroidFlowAwareResultConvergenceParticipant"
 
         /**
-         * Integration point identifier for [AndroidCanonicalExecutionEventOwner].
+         * Integration point identifier for AndroidCanonicalExecutionEventOwner(已删除).
          *
          * Execution event owner: supplies the canonical execution visibility regression
          * observation signal for
@@ -507,7 +504,7 @@ class DelegatedRuntimePostGraduationGovernanceEvaluator {
         const val INTEGRATION_EXECUTION_EVENT_OWNER = "AndroidCanonicalExecutionEventOwner"
 
         /**
-         * Integration point identifier for [AndroidCompatLegacyBlockingParticipant].
+         * Integration point identifier for AndroidCompatLegacyBlockingParticipant(已删除).
          *
          * Compat blocking participant: supplies the compat bypass reintroduction observation
          * signal for [DelegatedRuntimeGovernanceDimension.COMPAT_BYPASS_REINTRODUCTION].
@@ -531,7 +528,7 @@ class DelegatedRuntimePostGraduationGovernanceEvaluator {
         const val INTEGRATION_RUNTIME_CONTROLLER = "RuntimeController"
 
         /**
-         * Integration point identifier for [AndroidDelegatedFlowBridge].
+         * Integration point identifier for AndroidDelegatedFlowBridge(已删除).
          *
          * Delegated flow bridge: aligns flow-level governance before enforcement decisions;
          * governance snapshot is consumed at the post-graduation flow bridge.

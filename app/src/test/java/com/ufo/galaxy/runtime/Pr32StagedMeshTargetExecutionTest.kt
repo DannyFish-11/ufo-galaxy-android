@@ -4,10 +4,8 @@ import com.ufo.galaxy.observability.GalaxyLogger
 import com.ufo.galaxy.protocol.GoalExecutionPayload
 import com.ufo.galaxy.protocol.GoalResultPayload
 import com.ufo.galaxy.session.AndroidSessionContribution
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -20,7 +18,7 @@ import org.junit.Test
  *     target execution with stable wire-key constants, [StagedMeshParticipationResult.ExecutionStatus]
  *     enum, [toMetadataMap], [toSessionContribution], and [fromGoalResult] factory.
  *
- *  2. [StagedMeshExecutionTarget] class — target-side execution compatibility shim that
+ *  2. StagedMeshExecutionTarget(已删除) class — target-side execution compatibility shim that
  *     accepts staged-mesh subtask assignments, enforces the [RolloutControlSnapshot.crossDeviceAllowed]
  *     gate, delegates to the existing execution pipeline, and wraps the outcome in a
  *     [StagedMeshParticipationResult].
@@ -167,11 +165,6 @@ class Pr32StagedMeshTargetExecutionTest {
         result     = result,
         error      = error
     )
-
-    private fun makeTarget(
-        executor: StagedMeshExecutionTarget.SubtaskExecutor,
-        deviceId: String = "android-pr32"
-    ) = StagedMeshExecutionTarget(executor = executor, deviceId = deviceId)
 
     private fun makeSuccessResult(
         meshId: String = "mesh-pr32",
@@ -533,113 +526,7 @@ class Pr32StagedMeshTargetExecutionTest {
 
     // ── StagedMeshExecutionTarget — rollout gate ──────────────────────────────
 
-    @Test
-    fun `crossDeviceAllowed=false returns BLOCKED without calling executor`() = runBlocking {
-        var executorCalled = false
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor {
-            executorCalled = true
-            makeGoalResult()
-        })
-        val result = target.acceptSubtask("mesh-1", "sub-1", makePayload(), rolloutDisabled())
-        assertEquals(StagedMeshParticipationResult.ExecutionStatus.BLOCKED, result.executionStatus)
-        assertFalse("Executor must not be called when cross_device is disabled", executorCalled)
-    }
-
-    @Test
-    fun `BLOCKED result carries correct meshId and subtaskId`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult() })
-        val result = target.acceptSubtask("mesh-block-test", "sub-block-test", makePayload(), rolloutDisabled())
-        assertEquals("mesh-block-test", result.meshId)
-        assertEquals("sub-block-test", result.subtaskId)
-    }
-
-    @Test
-    fun `BLOCKED result carries correct taskId from payload`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult() })
-        val result = target.acceptSubtask("m", "s", makePayload(taskId = "task-blocked"), rolloutDisabled())
-        assertEquals("task-blocked", result.taskId)
-    }
-
-    @Test
-    fun `BLOCKED error string mentions cross_device_disabled`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult() })
-        val result = target.acceptSubtask("m", "s", makePayload(), rolloutDisabled())
-        assertNotNull(result.error)
-        assertTrue(
-            "BLOCKED error must mention cross_device_disabled",
-            result.error!!.contains("cross_device_disabled")
-        )
-    }
-
     // ── StagedMeshExecutionTarget — execution path ────────────────────────────
-
-    @Test
-    fun `crossDeviceAllowed=true delegates to executor`() = runBlocking {
-        var executorCalled = false
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { payload ->
-            executorCalled = true
-            makeGoalResult(taskId = payload.task_id)
-        })
-        target.acceptSubtask("mesh-1", "sub-1", makePayload(), rolloutEnabled())
-        assertTrue("Executor must be called when cross_device is enabled", executorCalled)
-    }
-
-    @Test
-    fun `result meshId is preserved after execution`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult() })
-        val result = target.acceptSubtask("mesh-identity-exec", "sub-1", makePayload(), rolloutEnabled())
-        assertEquals("mesh-identity-exec", result.meshId)
-    }
-
-    @Test
-    fun `result subtaskId is preserved after execution`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult() })
-        val result = target.acceptSubtask("mesh-1", "sub-identity-exec", makePayload(), rolloutEnabled())
-        assertEquals("sub-identity-exec", result.subtaskId)
-    }
-
-    @Test
-    fun `executor success produces SUCCESS result`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult(status = "success") })
-        val result = target.acceptSubtask("m", "s", makePayload(), rolloutEnabled())
-        assertEquals(StagedMeshParticipationResult.ExecutionStatus.SUCCESS, result.executionStatus)
-    }
-
-    @Test
-    fun `executor error produces FAILURE result`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor {
-            makeGoalResult(status = "error", error = "plan failed")
-        })
-        val result = target.acceptSubtask("m", "s", makePayload(), rolloutEnabled())
-        assertEquals(StagedMeshParticipationResult.ExecutionStatus.FAILURE, result.executionStatus)
-    }
-
-    @Test
-    fun `executor cancelled produces CANCELLED result`() = runBlocking {
-        val target = makeTarget(executor = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult(status = "cancelled") })
-        val result = target.acceptSubtask("m", "s", makePayload(), rolloutEnabled())
-        assertEquals(StagedMeshParticipationResult.ExecutionStatus.CANCELLED, result.executionStatus)
-    }
-
-    @Test
-    fun `executor returns empty device_id - deviceId injected from constructor`() = runBlocking {
-        val target = makeTarget(
-            executor  = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult(deviceId = "") },
-            deviceId  = "injected-device-id"
-        )
-        val result = target.acceptSubtask("m", "s", makePayload(), rolloutEnabled())
-        assertEquals("injected-device-id", result.deviceId)
-    }
-
-    @Test
-    fun `executor returns non-empty device_id - preserved from executor`() = runBlocking {
-        val target = makeTarget(
-            executor  = StagedMeshExecutionTarget.SubtaskExecutor { makeGoalResult(deviceId = "executor-device") },
-            deviceId  = "injected-device-id"
-        )
-        val result = target.acceptSubtask("m", "s", makePayload(), rolloutEnabled())
-        assertEquals("executor-device", result.deviceId)
-    }
 
     // ── AndroidSessionContribution — STAGED_MESH_SUBTASK ─────────────────────
 

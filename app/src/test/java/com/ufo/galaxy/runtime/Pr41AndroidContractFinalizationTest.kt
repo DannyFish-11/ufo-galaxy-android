@@ -23,10 +23,10 @@ import org.junit.Test
  *     - Specific boundary assertions for all ten areas.
  *     - Constants: INTRODUCED_PR, DESCRIPTION, FINALIZATION_INVARIANT.
  *
- *  2. [CompatibilityRetirementFence] — PR-41 retirement fence registry.
- *     - [CompatibilityRetirementFence.FenceDecision] enum values and wireValues.
- *     - [CompatibilityRetirementFence.FenceReason] enum values and wireValues.
- *     - Registry completeness: one entry per [CompatibilitySurfaceRetirementRegistry] surface.
+ *  2. CompatibilityRetirementFence(已删除) — PR-41 retirement fence registry.
+ *     - CompatibilityRetirementFence.FenceDecision(已删除) enum values and wireValues.
+ *     - CompatibilityRetirementFence.FenceReason(已删除) enum values and wireValues.
+ *     - Registry completeness: one entry per CompatibilitySurfaceRetirementRegistry(已删除) surface.
  *     - Coverage invariant: fence surface IDs match retirement registry surface IDs.
  *     - Specific fence decisions for all surfaces.
  *     - Query helpers: fenceFor, byDecision, byReason.
@@ -55,7 +55,7 @@ import org.junit.Test
  *     - result is a subset of resolveTransportAdaptedPaths result.
  *     - COMPATIBILITY_PATH_MODE is DispatchPathMode.COMPATIBILITY.
  *
- *  5. [StabilizationBaseline] — PR-41 entries registered.
+ *  5. StabilizationBaseline(已删除) — PR-41 entries registered.
  *     - android-contract-finalizer is registered as CANONICAL_STABLE.
  *     - compatibility-retirement-fence is registered as CANONICAL_STABLE.
  *     - canonical-session-axis-contract-finalization-bindings is registered as CANONICAL_STABLE.
@@ -532,285 +532,21 @@ class Pr41AndroidContractFinalizationTest {
     // CompatibilityRetirementFence — FenceDecision enum
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `FenceDecision FENCED wireValue is fenced`() {
-        assertEquals("fenced", CompatibilityRetirementFence.FenceDecision.FENCED.wireValue)
-    }
-
-    @Test fun `FenceDecision DEMOTED wireValue is demoted`() {
-        assertEquals("demoted", CompatibilityRetirementFence.FenceDecision.DEMOTED.wireValue)
-    }
-
-    @Test fun `FenceDecision PENDING_COORDINATION wireValue is pending_coordination`() {
-        assertEquals("pending_coordination", CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION.wireValue)
-    }
-
-    @Test fun `FenceDecision DECOMMISSION_SCHEDULED wireValue is decommission_scheduled`() {
-        assertEquals("decommission_scheduled", CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED.wireValue)
-    }
-
-    @Test fun `all four FenceDecision wireValues are distinct`() {
-        val wireValues = CompatibilityRetirementFence.FenceDecision.entries.map { it.wireValue }
-        assertEquals(wireValues.distinct().size, wireValues.size)
-    }
-
-    @Test fun `FenceDecision fromValue returns correct entries`() {
-        assertEquals(
-            CompatibilityRetirementFence.FenceDecision.FENCED,
-            CompatibilityRetirementFence.FenceDecision.fromValue("fenced")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceDecision.DEMOTED,
-            CompatibilityRetirementFence.FenceDecision.fromValue("demoted")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION,
-            CompatibilityRetirementFence.FenceDecision.fromValue("pending_coordination")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED,
-            CompatibilityRetirementFence.FenceDecision.fromValue("decommission_scheduled")
-        )
-    }
-
-    @Test fun `FenceDecision fromValue returns null for unknown value`() {
-        assertNull(CompatibilityRetirementFence.FenceDecision.fromValue("unknown_xyz"))
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // CompatibilityRetirementFence — FenceReason enum
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `FenceReason CANONICAL_REPLACEMENT_COMPLETE wireValue is canonical_replacement_complete`() {
-        assertEquals("canonical_replacement_complete", CompatibilityRetirementFence.FenceReason.CANONICAL_REPLACEMENT_COMPLETE.wireValue)
-    }
-
-    @Test fun `FenceReason CONSUMERS_MIGRATED wireValue is consumers_migrated`() {
-        assertEquals("consumers_migrated", CompatibilityRetirementFence.FenceReason.CONSUMERS_MIGRATED.wireValue)
-    }
-
-    @Test fun `FenceReason CENTER_COORDINATION_REQUIRED wireValue is center_coordination_required`() {
-        assertEquals("center_coordination_required", CompatibilityRetirementFence.FenceReason.CENTER_COORDINATION_REQUIRED.wireValue)
-    }
-
-    @Test fun `FenceReason LOW_PRODUCTION_FREQUENCY wireValue is low_production_frequency`() {
-        assertEquals("low_production_frequency", CompatibilityRetirementFence.FenceReason.LOW_PRODUCTION_FREQUENCY.wireValue)
-    }
-
-    @Test fun `FenceReason PROMOTED_TO_DEDICATED_HANDLER wireValue is promoted_to_dedicated_handler`() {
-        assertEquals("promoted_to_dedicated_handler", CompatibilityRetirementFence.FenceReason.PROMOTED_TO_DEDICATED_HANDLER.wireValue)
-    }
-
-    @Test fun `all five FenceReason wireValues are distinct`() {
-        val wireValues = CompatibilityRetirementFence.FenceReason.entries.map { it.wireValue }
-        assertEquals(wireValues.distinct().size, wireValues.size)
-    }
-
-    @Test fun `FenceReason fromValue returns correct entries`() {
-        assertEquals(
-            CompatibilityRetirementFence.FenceReason.CANONICAL_REPLACEMENT_COMPLETE,
-            CompatibilityRetirementFence.FenceReason.fromValue("canonical_replacement_complete")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceReason.CONSUMERS_MIGRATED,
-            CompatibilityRetirementFence.FenceReason.fromValue("consumers_migrated")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceReason.CENTER_COORDINATION_REQUIRED,
-            CompatibilityRetirementFence.FenceReason.fromValue("center_coordination_required")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceReason.LOW_PRODUCTION_FREQUENCY,
-            CompatibilityRetirementFence.FenceReason.fromValue("low_production_frequency")
-        )
-        assertEquals(
-            CompatibilityRetirementFence.FenceReason.PROMOTED_TO_DEDICATED_HANDLER,
-            CompatibilityRetirementFence.FenceReason.fromValue("promoted_to_dedicated_handler")
-        )
-    }
-
-    @Test fun `FenceReason fromValue returns null for unknown value`() {
-        assertNull(CompatibilityRetirementFence.FenceReason.fromValue("unknown_xyz"))
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // CompatibilityRetirementFence — registry coverage
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `fence count equals CompatibilitySurfaceRetirementRegistry entry count`() {
-        assertEquals(
-            CompatibilitySurfaceRetirementRegistry.entries.size,
-            CompatibilityRetirementFence.fences.size
-        )
-    }
-
-    @Test fun `all CompatibilitySurfaceRetirementRegistry surface IDs have a fence entry`() {
-        val fencedIds = CompatibilityRetirementFence.fences.map { it.compatibilitySurfaceId }.toSet()
-        for (entry in CompatibilitySurfaceRetirementRegistry.entries) {
-            assertTrue(
-                "Surface '${entry.surfaceId}' must have a fence entry in CompatibilityRetirementFence",
-                entry.surfaceId in fencedIds
-            )
-        }
-    }
-
-    @Test fun `all fence surface IDs match CompatibilitySurfaceRetirementRegistry surface IDs`() {
-        val registryIds = CompatibilitySurfaceRetirementRegistry.entries.map { it.surfaceId }.toSet()
-        for (fence in CompatibilityRetirementFence.fences) {
-            assertTrue(
-                "Fence surface ID '${fence.compatibilitySurfaceId}' must exist in CompatibilitySurfaceRetirementRegistry",
-                fence.compatibilitySurfaceId in registryIds
-            )
-        }
-    }
-
-    @Test fun `all fence entry compatibilitySurfaceIds are unique`() {
-        val ids = CompatibilityRetirementFence.fences.map { it.compatibilitySurfaceId }
-        assertEquals(ids.distinct().size, ids.size)
-    }
-
-    @Test fun `all fence entries have non-blank retirementReadiness activeRisk finalizationNote`() {
-        for (fence in CompatibilityRetirementFence.fences) {
-            assertTrue("retirementReadiness must be non-blank for ${fence.compatibilitySurfaceId}", fence.retirementReadiness.isNotBlank())
-            assertTrue("activeRisk must be non-blank for ${fence.compatibilitySurfaceId}", fence.activeRisk.isNotBlank())
-            assertTrue("finalizationNote must be non-blank for ${fence.compatibilitySurfaceId}", fence.finalizationNote.isNotBlank())
-        }
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // CompatibilityRetirementFence — specific fence decisions
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `runtime_registration_error_string_bridge is FENCED`() {
-        val fence = CompatibilityRetirementFence.fenceFor("runtime_registration_error_string_bridge")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.FENCED, fence!!.fenceDecision)
-        assertEquals(CompatibilityRetirementFence.FenceReason.CONSUMERS_MIGRATED, fence.fenceReason)
-    }
-
-    @Test fun `runtime_host_session_legacy_map_bridge is PENDING_COORDINATION`() {
-        val fence = CompatibilityRetirementFence.fenceFor("runtime_host_session_legacy_map_bridge")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION, fence!!.fenceDecision)
-    }
-
-    @Test fun `session_identifier_carrier_transitional_surface is PENDING_COORDINATION`() {
-        val fence = CompatibilityRetirementFence.fenceFor("session_identifier_carrier_transitional_surface")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION, fence!!.fenceDecision)
-        assertEquals(CompatibilityRetirementFence.FenceReason.CENTER_COORDINATION_REQUIRED, fence.fenceReason)
-    }
-
-    @Test fun `staged_mesh_execution_status_transitional_surface is PENDING_COORDINATION`() {
-        val fence = CompatibilityRetirementFence.fenceFor("staged_mesh_execution_status_transitional_surface")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION, fence!!.fenceDecision)
-    }
-
-    @Test fun `galaxy_api_client_register_device_deprecated is DECOMMISSION_SCHEDULED`() {
-        val fence = CompatibilityRetirementFence.fenceFor("galaxy_api_client_register_device_deprecated")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED, fence!!.fenceDecision)
-    }
-
-    @Test fun `galaxy_api_client_send_heartbeat_deprecated is DECOMMISSION_SCHEDULED`() {
-        val fence = CompatibilityRetirementFence.fenceFor("galaxy_api_client_send_heartbeat_deprecated")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED, fence!!.fenceDecision)
-    }
-
-    @Test fun `legacy_msgtype_alias_normalization is PENDING_COORDINATION`() {
-        val fence = CompatibilityRetirementFence.fenceFor("legacy_msgtype_alias_normalization")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION, fence!!.fenceDecision)
-        assertEquals(CompatibilityRetirementFence.FenceReason.CENTER_COORDINATION_REQUIRED, fence.fenceReason)
-    }
-
-    @Test fun `lifecycle_status_normalization_map is PENDING_COORDINATION`() {
-        val fence = CompatibilityRetirementFence.fenceFor("lifecycle_status_normalization_map")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION, fence!!.fenceDecision)
-    }
-
-    @Test fun `dispatch_adapter_peer_announce_transitional is DECOMMISSION_SCHEDULED`() {
-        val fence = CompatibilityRetirementFence.fenceFor("dispatch_adapter_peer_announce_transitional")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED, fence!!.fenceDecision)
-        assertEquals(CompatibilityRetirementFence.FenceReason.PROMOTED_TO_DEDICATED_HANDLER, fence.fenceReason)
-    }
-
-    @Test fun `dispatch_adapter_lock_transitional is DECOMMISSION_SCHEDULED`() {
-        val fence = CompatibilityRetirementFence.fenceFor("dispatch_adapter_lock_transitional")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED, fence!!.fenceDecision)
-        assertEquals(CompatibilityRetirementFence.FenceReason.LOW_PRODUCTION_FREQUENCY, fence.fenceReason)
-    }
-
-    @Test fun `dispatch_adapter_unlock_transitional is DECOMMISSION_SCHEDULED`() {
-        val fence = CompatibilityRetirementFence.fenceFor("dispatch_adapter_unlock_transitional")
-        assertNotNull(fence)
-        assertEquals(CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED, fence!!.fenceDecision)
-        assertEquals(CompatibilityRetirementFence.FenceReason.LOW_PRODUCTION_FREQUENCY, fence.fenceReason)
-    }
-
     // ─────────────────────────────────────────────────────────────────────────
     // CompatibilityRetirementFence — query helpers
     // ─────────────────────────────────────────────────────────────────────────
-
-    @Test fun `fenceFor known surface returns non-null`() {
-        assertNotNull(CompatibilityRetirementFence.fenceFor("runtime_registration_error_string_bridge"))
-    }
-
-    @Test fun `fenceFor unknown surface returns null`() {
-        assertNull(CompatibilityRetirementFence.fenceFor("unknown_surface_xyz"))
-    }
-
-    @Test fun `byDecision FENCED has exactly one entry`() {
-        assertEquals(1, CompatibilityRetirementFence.byDecision(CompatibilityRetirementFence.FenceDecision.FENCED).size)
-    }
-
-    @Test fun `byDecision DECOMMISSION_SCHEDULED has exactly five entries`() {
-        assertEquals(5, CompatibilityRetirementFence.byDecision(CompatibilityRetirementFence.FenceDecision.DECOMMISSION_SCHEDULED).size)
-    }
-
-    @Test fun `byDecision PENDING_COORDINATION has thirteen entries`() {
-        assertEquals(13, CompatibilityRetirementFence.byDecision(CompatibilityRetirementFence.FenceDecision.PENDING_COORDINATION).size)
-    }
-
-    @Test fun `byDecision DEMOTED has zero entries`() {
-        assertEquals(0, CompatibilityRetirementFence.byDecision(CompatibilityRetirementFence.FenceDecision.DEMOTED).size)
-    }
-
-    @Test fun `byReason CONSUMERS_MIGRATED has exactly one entry`() {
-        assertEquals(1, CompatibilityRetirementFence.byReason(CompatibilityRetirementFence.FenceReason.CONSUMERS_MIGRATED).size)
-    }
-
-    @Test fun `byReason PROMOTED_TO_DEDICATED_HANDLER has exactly one entry`() {
-        assertEquals(1, CompatibilityRetirementFence.byReason(CompatibilityRetirementFence.FenceReason.PROMOTED_TO_DEDICATED_HANDLER).size)
-    }
-
-    @Test fun `fencedSurfaceIds has exactly one element`() {
-        assertEquals(1, CompatibilityRetirementFence.fencedSurfaceIds.size)
-    }
-
-    @Test fun `decommissionScheduledSurfaceIds has exactly five elements`() {
-        assertEquals(5, CompatibilityRetirementFence.decommissionScheduledSurfaceIds.size)
-    }
-
-    @Test fun `pendingCoordinationSurfaceIds has thirteen elements`() {
-        assertEquals(13, CompatibilityRetirementFence.pendingCoordinationSurfaceIds.size)
-    }
-
-    @Test fun `COVERAGE_INVARIANT is non-blank`() {
-        assertTrue(CompatibilityRetirementFence.COVERAGE_INVARIANT.isNotBlank())
-    }
-
-    @Test fun `CompatibilityRetirementFence INTRODUCED_PR is 41`() {
-        assertEquals(41, CompatibilityRetirementFence.INTRODUCED_PR)
-    }
-
-    @Test fun `CompatibilityRetirementFence DESCRIPTION is non-blank`() {
-        assertTrue(CompatibilityRetirementFence.DESCRIPTION.isNotBlank())
-    }
 
     // ─────────────────────────────────────────────────────────────────────────
     // CanonicalSessionAxis — contractFinalizationBindings
@@ -989,69 +725,4 @@ class Pr41AndroidContractFinalizationTest {
     // StabilizationBaseline — PR-41 entries
     // ─────────────────────────────────────────────────────────────────────────
 
-    @Test fun `android-contract-finalizer is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("android-contract-finalizer"))
-    }
-
-    @Test fun `compatibility-retirement-fence is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("compatibility-retirement-fence"))
-    }
-
-    @Test fun `canonical-session-axis-contract-finalization-bindings is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("canonical-session-axis-contract-finalization-bindings"))
-    }
-
-    @Test fun `canonical-dispatch-chain-contract-finalized-paths is registered in StabilizationBaseline`() {
-        assertNotNull(StabilizationBaseline.forId("canonical-dispatch-chain-contract-finalized-paths"))
-    }
-
-    @Test fun `all PR-41 StabilizationBaseline entries have CANONICAL_STABLE stability`() {
-        val pr41Ids = listOf(
-            "android-contract-finalizer",
-            "compatibility-retirement-fence",
-            "canonical-session-axis-contract-finalization-bindings",
-            "canonical-dispatch-chain-contract-finalized-paths"
-        )
-        for (id in pr41Ids) {
-            val entry = StabilizationBaseline.forId(id)
-            assertNotNull("Entry $id must be registered", entry)
-            assertEquals(
-                "Entry $id must have CANONICAL_STABLE stability",
-                StabilizationBaseline.SurfaceStability.CANONICAL_STABLE,
-                entry!!.stability
-            )
-        }
-    }
-
-    @Test fun `all PR-41 StabilizationBaseline entries have EXTEND guidance`() {
-        val pr41Ids = listOf(
-            "android-contract-finalizer",
-            "compatibility-retirement-fence",
-            "canonical-session-axis-contract-finalization-bindings",
-            "canonical-dispatch-chain-contract-finalized-paths"
-        )
-        for (id in pr41Ids) {
-            val entry = StabilizationBaseline.forId(id)
-            assertNotNull("Entry $id must be registered", entry)
-            assertEquals(
-                "Entry $id must have EXTEND guidance",
-                StabilizationBaseline.ExtensionGuidance.EXTEND,
-                entry!!.extensionGuidance
-            )
-        }
-    }
-
-    @Test fun `all PR-41 StabilizationBaseline entries have introducedPr equal to 41`() {
-        val pr41Ids = listOf(
-            "android-contract-finalizer",
-            "compatibility-retirement-fence",
-            "canonical-session-axis-contract-finalization-bindings",
-            "canonical-dispatch-chain-contract-finalized-paths"
-        )
-        for (id in pr41Ids) {
-            val entry = StabilizationBaseline.forId(id)
-            assertNotNull("Entry $id must be registered", entry)
-            assertEquals("Entry $id must have introducedPr=41", 41, entry!!.introducedPr)
-        }
-    }
 }

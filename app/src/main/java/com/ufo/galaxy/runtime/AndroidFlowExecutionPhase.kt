@@ -7,7 +7,7 @@ package com.ufo.galaxy.runtime
  *
  * [AndroidFlowExecutionPhase] describes the current lifecycle stage of a delegated flow
  * as it is executed on the Android device.  It is the primary status dimension of
- * [AndroidDelegatedFlowBridge] and replaces the fragmented per-component status checks
+ * AndroidDelegatedFlowBridge(已删除) and replaces the fragmented per-component status checks
  * that were previously needed to understand "where in the execution chain is this flow right
  * now".
  *
@@ -76,8 +76,8 @@ enum class AndroidFlowExecutionPhase(val wireValue: String) {
     /**
      * The flow is actively executing via a goal-execution pipeline.
      *
-     * Applies to [DelegatedFlowEntryKind.GOAL_EXECUTION] and
-     * [DelegatedFlowEntryKind.TASK_ASSIGN] paths when the
+     * Applies to DelegatedFlowEntryKind.GOAL_EXECUTION(已删除) and
+     * DelegatedFlowEntryKind.TASK_ASSIGN(已删除) paths when the
      * [com.ufo.galaxy.agent.AutonomousExecutionPipeline] or
      * [com.ufo.galaxy.agent.EdgeExecutor] is running.
      *
@@ -101,7 +101,7 @@ enum class AndroidFlowExecutionPhase(val wireValue: String) {
      * The flow is executing as a parallel subtask via the local collaboration agent.
      *
      * [com.ufo.galaxy.agent.LocalCollaborationAgent] is coordinating execution of a
-     * [DelegatedFlowEntryKind.PARALLEL_SUBTASK] within a V2-orchestrated parallel group.
+     * DelegatedFlowEntryKind.PARALLEL_SUBTASK(已删除) within a V2-orchestrated parallel group.
      * Group identity ([com.ufo.galaxy.protocol.GoalExecutionPayload.group_id]) and subtask
      * index are stable during this phase.
      *
@@ -114,7 +114,7 @@ enum class AndroidFlowExecutionPhase(val wireValue: String) {
      *
      * [com.ufo.galaxy.agent.DelegatedTakeoverExecutor] is managing the full lifecycle:
      * producing ACK / PROGRESS / RESULT signals and driving the local execution pipeline
-     * to completion.  This phase applies to [DelegatedFlowEntryKind.TAKEOVER_REQUEST] paths.
+     * to completion.  This phase applies to DelegatedFlowEntryKind.TAKEOVER_REQUEST(已删除) paths.
      *
      * Execution truth is owned by [com.ufo.galaxy.agent.DelegatedTakeoverExecutor] during this phase.
      */

@@ -40,7 +40,7 @@ enum class DelegatedRuntimeStrategyDimension(val wireValue: String) {
      * baseline.
      *
      * Primary evidence sources: [DelegatedRuntimeAcceptanceEvaluator],
-     * [DelegatedRuntimePostGraduationGovernanceEvaluator], [AndroidDelegatedFlowBridge].
+     * [DelegatedRuntimePostGraduationGovernanceEvaluator], AndroidDelegatedFlowBridge(已删除).
      */
     CANONICAL_CONTRACT_STABILITY("canonical_contract_stability"),
 
@@ -54,8 +54,8 @@ enum class DelegatedRuntimeStrategyDimension(val wireValue: String) {
      * a governance violation.
      *
      * Primary evidence sources: [DelegatedRuntimePostGraduationGovernanceEvaluator],
-     * [AndroidLocalTruthOwnershipCoordinator], [AndroidFlowAwareResultConvergenceParticipant],
-     * [AndroidCanonicalExecutionEventOwner], [AndroidCompatLegacyBlockingParticipant],
+     * AndroidLocalTruthOwnershipCoordinator(已删除), [AndroidFlowAwareResultConvergenceParticipant],
+     * AndroidCanonicalExecutionEventOwner(已删除), AndroidCompatLegacyBlockingParticipant(已删除),
      * [AndroidRecoveryParticipationOwner].
      */
     GOVERNANCE_TREND("governance_trend"),
@@ -67,8 +67,8 @@ enum class DelegatedRuntimeStrategyDimension(val wireValue: String) {
      * enforcement tightening progress, and long-tail compat retirement progress — has
      * reached the expected stage for the current V2 program phase.
      *
-     * Primary evidence sources: [RolloutControlSnapshot], [CompatibilityRetirementFence],
-     * [LongTailCompatibilityRegistry], [CompatibilitySurfaceRetirementRegistry].
+     * Primary evidence sources: [RolloutControlSnapshot], CompatibilityRetirementFence(已删除),
+     * LongTailCompatibilityRegistry(已删除), CompatibilitySurfaceRetirementRegistry(已删除).
      */
     ROLLOUT_MATURITY("rollout_maturity"),
 
@@ -95,7 +95,7 @@ enum class DelegatedRuntimeStrategyDimension(val wireValue: String) {
      * capability modules — has drifted beyond acceptable cohesion bounds in ways that
      * introduce program-level evolution risk.
      *
-     * Primary evidence sources: [AndroidDelegatedFlowBridge], [DelegatedActivationRecord],
+     * Primary evidence sources: AndroidDelegatedFlowBridge(已删除), [DelegatedActivationRecord],
      * [DelegatedRuntimeReceiver], [RuntimeController].
      */
     RUNTIME_COUPLING_DRIFT("runtime_coupling_drift");

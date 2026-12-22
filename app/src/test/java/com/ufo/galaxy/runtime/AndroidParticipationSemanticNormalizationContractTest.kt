@@ -706,14 +706,6 @@ class AndroidParticipationSemanticNormalizationContractTest {
 
     // ── StabilizationBaseline 注册 ───────────────────────────────────────────
 
-    @Test
-    fun `StabilizationBaseline 注册了 android-participation-semantic-normalization 条目`() {
-        val entry = StabilizationBaseline.forId("android-participation-semantic-normalization")
-        assertNotNull("StabilizationBaseline should have android-participation-semantic-normalization entry", entry)
-        assertEquals(StabilizationBaseline.SurfaceStability.CANONICAL_STABLE, entry!!.stability)
-        assertEquals(StabilizationBaseline.ExtensionGuidance.EXTEND, entry.extensionGuidance)
-    }
-
     // ── SCHEMA_VERSION ───────────────────────────────────────────────────────
 
     @Test

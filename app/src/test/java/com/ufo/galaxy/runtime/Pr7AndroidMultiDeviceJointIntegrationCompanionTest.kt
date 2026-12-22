@@ -16,7 +16,7 @@ import org.junit.Test
  * It validates the end-to-end semantics across all three new PR-7 Android surfaces:
  *  - [MultiDeviceParticipantOrchestrationState] — state derivation and transition coverage
  *  - [CapabilityHonestyGuard] — capability report honesty across all state transitions
- *  - [DelegatedTakeoverRecoveryContract] — takeover interruption and recovery semantics
+ *  - DelegatedTakeoverRecoveryContract(已删除) — takeover interruption and recovery semantics
  *
  * ## Coverage areas
  *
@@ -120,7 +120,6 @@ class Pr7AndroidMultiDeviceJointIntegrationCompanionTest {
 
     private val S = MultiDeviceParticipantOrchestrationState
     private val G = CapabilityHonestyGuard
-    private val C = DelegatedTakeoverRecoveryContract
 
     // ── State transition coverage — all six states reachable ──────────────────
 
@@ -421,47 +420,7 @@ class Pr7AndroidMultiDeviceJointIntegrationCompanionTest {
 
     // ── Takeover recovery — terminating scenarios require FAILED signal ────────
 
-    @Test
-    fun `connected_to_reconnecting terminating scenario requires RESULT_FAILED signal`() {
-        val s = C.scenarioFor(OS.CONNECTED, OS.RECONNECTING)!!
-        assertEquals(
-            DelegatedTakeoverRecoveryContract.TakeoverInterruptionOutcome.TERMINATED_WITH_SIGNAL,
-            s.interruptionOutcome
-        )
-        assertEquals(DelegatedExecutionSignal.Kind.RESULT.wireValue, s.requiredSignalKind)
-        assertEquals(DelegatedExecutionSignal.ResultKind.FAILED.wireValue, s.requiredResultKind)
-    }
-
-    @Test
-    fun `connected_to_disconnected terminating scenario requires RESULT_FAILED signal`() {
-        val s = C.scenarioFor(OS.CONNECTED, OS.DISCONNECTED)!!
-        assertEquals(
-            DelegatedTakeoverRecoveryContract.TakeoverInterruptionOutcome.TERMINATED_WITH_SIGNAL,
-            s.interruptionOutcome
-        )
-        assertEquals(DelegatedExecutionSignal.ResultKind.FAILED.wireValue, s.requiredResultKind)
-    }
-
-    @Test
-    fun `connected_to_degraded DRAIN_THEN_TERMINATE scenario requires RESULT_FAILED signal`() {
-        val s = C.scenarioFor(OS.CONNECTED, OS.DEGRADED)!!
-        assertEquals(
-            DelegatedTakeoverRecoveryContract.TakeoverInterruptionOutcome.DRAIN_THEN_TERMINATE,
-            s.interruptionOutcome
-        )
-        assertEquals(DelegatedExecutionSignal.ResultKind.FAILED.wireValue, s.requiredResultKind)
-    }
-
     // ── Takeover recovery — no scenario permits resume after reconnect ─────────
-
-    @Test
-    fun `no registered recovery scenario has mayResumeAfterReconnect true`() {
-        val anyResumeAllowed = C.ALL_SCENARIOS.any { it.mayResumeAfterReconnect }
-        assertFalse(
-            "No scenario must permit resuming a delegated takeover after reconnect without V2 re-authorization",
-            anyResumeAllowed
-        )
-    }
 
     // ── Joint integration invariants ───────────────────────────────────────────
 
@@ -478,19 +437,6 @@ class Pr7AndroidMultiDeviceJointIntegrationCompanionTest {
                 statesInTransitions.contains(state)
             )
         }
-    }
-
-    @Test
-    fun `SCENARIO_COUNT matches terminatingScenarios plus no-active-takeover total`() {
-        val terminatingCount = C.terminatingScenarios.size
-        val noActiveCount = C.ALL_SCENARIOS.count {
-            it.interruptionOutcome == DelegatedTakeoverRecoveryContract.TakeoverInterruptionOutcome.NO_ACTIVE_TAKEOVER
-        }
-        assertEquals(
-            "terminatingScenarios + no_active_takeover must equal SCENARIO_COUNT",
-            C.SCENARIO_COUNT,
-            terminatingCount + noActiveCount
-        )
     }
 
     @Test

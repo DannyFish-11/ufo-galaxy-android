@@ -23,7 +23,7 @@ package com.ufo.galaxy.runtime
  * ## Derivation contract
  *
  * [derive] encodes the canonical proof-quality derivation rules for both
- * [AndroidMeshParticipationRuntimeContract] and [AndroidMeshParticipationContract]:
+ * [AndroidMeshParticipationRuntimeContract] and AndroidMeshParticipationContract(已删除):
  *
  * 1. If participation state is INACTIVE or health is FAILED/UNKNOWN → [MISSING].
  * 2. If health is RECOVERING → [STALE] (evidence from before the recovery cycle).
@@ -107,7 +107,7 @@ enum class MeshRuntimeProofQuality(
         /**
          * Evidence age beyond which a HEALTHY/ACTIVE proof is reclassified as [STALE].
          * Intentionally generous at 60 seconds to align with the stale threshold used by
-         * [ParticipantLifecycleTruthReportBuilder.STALE_THRESHOLD_MS].
+         * ParticipantLifecycleTruthReportBuilder.STALE_THRESHOLD_MS(已删除).
          */
         const val STALE_THRESHOLD_MS: Long = 60_000L
 

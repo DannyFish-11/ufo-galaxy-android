@@ -1,6 +1,5 @@
 package com.ufo.galaxy.runtime
 
-import com.ufo.galaxy.protocol.GoalExecutionPayload
 import com.ufo.galaxy.protocol.GoalResultPayload
 import com.ufo.galaxy.protocol.HybridExecutePayload
 import com.ufo.galaxy.protocol.StepResult
@@ -18,13 +17,13 @@ import org.junit.Test
  * Proves that Android can truthfully advertise full mesh runtime readiness when real
  * prerequisites are satisfied.  Specifically validates:
  *
- *  1. [HybridParticipantCapability.HYBRID_EXECUTE_FULL] is [HybridParticipantCapability.SupportLevel.AVAILABLE].
- *  2. [HybridParticipantCapability.BARRIER_COORDINATION] is [HybridParticipantCapability.SupportLevel.AVAILABLE].
+ *  1. HybridParticipantCapability.HYBRID_EXECUTE_FULL(已删除) is HybridParticipantCapability.SupportLevel.AVAILABLE(已删除).
+ *  2. HybridParticipantCapability.BARRIER_COORDINATION(已删除) is HybridParticipantCapability.SupportLevel.AVAILABLE(已删除).
  *  3. [HybridExecuteFullCoordinator] is a real, runnable code path that produces [HybridExecutionResult].
  *  4. [BarrierCoordinationParticipant] is a real, runnable code path with state transitions.
- *  5. [AndroidMeshParticipationContract.evaluate] can return
- *     [AndroidMeshParticipationContract.ReadinessLevel.READY] with
- *     [AndroidMeshParticipationContract.ParticipationReport.fullMeshRuntimeExecutable] = `true`.
+ *  5. AndroidMeshParticipationContract.evaluate(已删除) can return
+ *     AndroidMeshParticipationContract.ReadinessLevel.READY(已删除) with
+ *     AndroidMeshParticipationContract.ParticipationReport.fullMeshRuntimeExecutable(已删除) = `true`.
  *
  * ## Test matrix
  *
@@ -111,54 +110,6 @@ import org.junit.Test
 class PrA1AndroidFullMeshRuntimeCapabilityTest {
 
     // ── Capability promotion ──────────────────────────────────────────────────
-
-    @Test
-    fun `HYBRID_EXECUTE_FULL is AVAILABLE`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.AVAILABLE,
-            HybridParticipantCapability.HYBRID_EXECUTE_FULL.supportLevel
-        )
-    }
-
-    @Test
-    fun `BARRIER_COORDINATION is AVAILABLE`() {
-        assertEquals(
-            HybridParticipantCapability.SupportLevel.AVAILABLE,
-            HybridParticipantCapability.BARRIER_COORDINATION.supportLevel
-        )
-    }
-
-    @Test
-    fun `HYBRID_EXECUTE_FULL is in availableCapabilities`() {
-        assertTrue(
-            HybridParticipantCapability.availableCapabilities()
-                .contains(HybridParticipantCapability.HYBRID_EXECUTE_FULL)
-        )
-    }
-
-    @Test
-    fun `BARRIER_COORDINATION is in availableCapabilities`() {
-        assertTrue(
-            HybridParticipantCapability.availableCapabilities()
-                .contains(HybridParticipantCapability.BARRIER_COORDINATION)
-        )
-    }
-
-    @Test
-    fun `HYBRID_EXECUTE_FULL is NOT in deferredCapabilities`() {
-        assertFalse(
-            HybridParticipantCapability.deferredCapabilities()
-                .contains(HybridParticipantCapability.HYBRID_EXECUTE_FULL)
-        )
-    }
-
-    @Test
-    fun `BARRIER_COORDINATION is NOT in deferredCapabilities`() {
-        assertFalse(
-            HybridParticipantCapability.deferredCapabilities()
-                .contains(HybridParticipantCapability.BARRIER_COORDINATION)
-        )
-    }
 
     // ── HybridExecuteFullCoordinator — rollout gate ───────────────────────────
 
@@ -537,94 +488,6 @@ class PrA1AndroidFullMeshRuntimeCapabilityTest {
     }
 
     // ── AndroidMeshParticipationContract — fullMeshRuntimeExecutable reachability
-
-    @Test
-    fun `evaluate returns READY with fullMeshRuntimeExecutable=true when all prerequisites met`() {
-        val report = AndroidMeshParticipationContract.evaluate(
-            orchestration = createHealthyOrchestrationRecord(),
-            rollout = rolloutFull()
-        )
-        assertEquals(AndroidMeshParticipationContract.ReadinessLevel.READY, report.readinessLevel)
-        assertTrue(
-            "fullMeshRuntimeExecutable must be true when all capabilities are AVAILABLE " +
-                "and rollout gates are open",
-            report.fullMeshRuntimeExecutable
-        )
-    }
-
-    @Test
-    fun `fullMeshRuntimeExecutable requires no deferred required capabilities`() {
-        // Both HYBRID_EXECUTE_FULL and BARRIER_COORDINATION are now AVAILABLE.
-        // REQUIRED_FULL_MESH_CAPABILITIES should produce empty deferredRequiredCapabilities.
-        val deferred = setOf(
-            HybridParticipantCapability.HYBRID_EXECUTE_FULL,
-            HybridParticipantCapability.BARRIER_COORDINATION
-        ).filter { it.supportLevel != HybridParticipantCapability.SupportLevel.AVAILABLE }
-        assertTrue(
-            "deferredRequiredCapabilities must be empty when both HYBRID_EXECUTE_FULL and " +
-                "BARRIER_COORDINATION are AVAILABLE; was: $deferred",
-            deferred.isEmpty()
-        )
-    }
-
-    @Test
-    fun `no deferred_capability hybrid_execute_full reason emitted when HYBRID_EXECUTE_FULL is AVAILABLE`() {
-        val report = AndroidMeshParticipationContract.evaluate(
-            orchestration = createHealthyOrchestrationRecord(),
-            rollout = rolloutFull()
-        )
-        assertFalse(
-            "deferred_capability:hybrid_execute_full must not be in constrainedReasons when AVAILABLE",
-            report.constrainedReasons.contains(
-                "${AndroidMeshParticipationContract.REASON_DEFERRED_CAPABILITY_PREFIX}:hybrid_execute_full"
-            )
-        )
-    }
-
-    @Test
-    fun `no deferred_capability barrier_coordination reason emitted when BARRIER_COORDINATION is AVAILABLE`() {
-        val report = AndroidMeshParticipationContract.evaluate(
-            orchestration = createHealthyOrchestrationRecord(),
-            rollout = rolloutFull()
-        )
-        assertFalse(
-            "deferred_capability:barrier_coordination must not be in constrainedReasons when AVAILABLE",
-            report.constrainedReasons.contains(
-                "${AndroidMeshParticipationContract.REASON_DEFERRED_CAPABILITY_PREFIX}:barrier_coordination"
-            )
-        )
-    }
-
-    @Test
-    fun `PARTIAL readiness still possible when only mesh subtask is executable`() {
-        val report = AndroidMeshParticipationContract.evaluate(
-            orchestration = createHealthyOrchestrationRecord(),
-            rollout = RolloutControlSnapshot(
-                crossDeviceAllowed = true,
-                delegatedExecutionAllowed = false,
-                fallbackToLocalAllowed = true,
-                goalExecutionAllowed = true
-            )
-        )
-        assertEquals(AndroidMeshParticipationContract.ReadinessLevel.PARTIAL, report.readinessLevel)
-        assertFalse(report.fullMeshRuntimeExecutable)
-    }
-
-    @Test
-    fun `DEFERRED readiness still possible when orchestration is disconnected`() {
-        val disconnected = MultiDeviceParticipantOrchestrationState.from(
-            healthState = ParticipantHealthState.UNKNOWN,
-            reconnectState = ReconnectRecoveryState.IDLE,
-            readinessState = ParticipantReadinessState.NOT_READY,
-            participationState = RuntimeHostDescriptor.HostParticipationState.INACTIVE
-        )
-        val report = AndroidMeshParticipationContract.evaluate(
-            orchestration = disconnected,
-            rollout = rolloutFull()
-        )
-        assertEquals(AndroidMeshParticipationContract.ReadinessLevel.DEFERRED, report.readinessLevel)
-        assertFalse(report.fullMeshRuntimeExecutable)
-    }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 

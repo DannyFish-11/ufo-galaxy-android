@@ -38,8 +38,8 @@ package com.ufo.galaxy.runtime
  * decision.  Android does not own the final dispatch readiness verdict — the center
  * decides which device(s) receive tasks and when dispatch is actually permitted.
  *
- * See [AndroidAuthorityBoundaryClosure.CenterAuthorityDomain.DISPATCH_READINESS_AUTHORITY]
- * and [AndroidAuthorityBoundaryClosure.DISPATCH_READINESS_CONTRIBUTION_ROLE].
+ * See AndroidAuthorityBoundaryClosure.CenterAuthorityDomain.DISPATCH_READINESS_AUTHORITY(已删除)
+ * and AndroidAuthorityBoundaryClosure.DISPATCH_READINESS_CONTRIBUTION_ROLE(已删除).
  *
  * ## Relation to CanonicalDispatchChain
  *
@@ -203,7 +203,7 @@ object RuntimeDispatchReadinessCoordinator {
      * Stable wire tag declaring that [DispatchReadiness] is a contribution input to the
      * center's dispatch-slot authority, not an Android-owned final dispatch verdict.
      *
-     * Mirrors [AndroidAuthorityBoundaryClosure.DISPATCH_READINESS_CONTRIBUTION_ROLE].
+     * Mirrors AndroidAuthorityBoundaryClosure.DISPATCH_READINESS_CONTRIBUTION_ROLE(已删除).
      */
     const val CONTRIBUTION_ROLE =
         "dispatch_eligibility_contribution_input_for_center_dispatch_slot_authority"

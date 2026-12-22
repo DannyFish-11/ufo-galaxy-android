@@ -1,4 +1,6 @@
 # PR-8 Android — Full-System Product Readiness Review
+
+> **2026-12-22 标注**：本文提到的一部分契约 / 审计类已经删除（只声明、没有任何生产代码调用），清单见 [`CHANGELOG.md`](CHANGELOG.md)；其余内容没有重核。
 ## Real Dual-Repo Usability Assessment: Android-Primary Perspective
 
 **Repositories reviewed:**
