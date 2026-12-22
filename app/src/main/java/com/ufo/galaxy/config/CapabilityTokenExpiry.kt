@@ -14,10 +14,10 @@ import org.json.JSONObject
 object CapabilityTokenExpiry {
 
     /**
-     * 离到期不足这么久就续。令牌默认 24 小时,过期了就只能重新配对 —— 所以每 6 小时续一次,
-     * 手机随时断网关机,回来时手里的令牌至少还有 18 小时。
+     * 离到期不足这么久就续。令牌 7 天,过期了就只能重新配对 —— 所以大约每天续一次,
+     * 手机断网关机好几天,回来时手里的令牌还能用。
      */
-    const val RENEW_BEFORE_MS: Long = 18L * 60 * 60 * 1000
+    const val RENEW_BEFORE_MS: Long = 6L * 24 * 60 * 60 * 1000
 
     fun expiresAtMs(token: String): Long? {
         val parts = token.trim().split('.')

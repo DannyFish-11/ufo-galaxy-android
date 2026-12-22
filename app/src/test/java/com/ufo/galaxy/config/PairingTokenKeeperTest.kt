@@ -48,15 +48,15 @@ class PairingTokenKeeperTest {
 
     @Test
     fun `a fresh token or a hand-typed one is left alone`() = runBlocking {
-        for (t in listOf(token(23 * hour), "my-static-api-token", "")) {
+        for (t in listOf(token(6 * 24 * hour + hour), "my-static-api-token", "")) {
             assertEquals(PairingTokenKeeper.Outcome.NOT_NEEDED, keeper(settings(t)) { error("不该去问") }.renewIfDue())
         }
     }
 
     @Test
     fun `a renewed token is stored and handed to the connection at once`() = runBlocking {
-        val s = settings(token(17 * hour))
-        val fresh = token(24 * hour, "b")
+        val s = settings(token(6 * 24 * hour - hour)) // 7 天的令牌用过一天就换新
+        val fresh = token(7 * 24 * hour, "b")
         assertEquals(PairingTokenKeeper.Outcome.RENEWED, keeper(s) { RenewResult.Renewed(fresh) }.renewIfDue())
         assertEquals(fresh, s.gatewayToken)
         assertEquals(listOf(fresh), applied)
@@ -66,7 +66,7 @@ class PairingTokenKeeperTest {
     fun `away from home the next path is tried`() = runBlocking {
         val s = settings(token(hour))
         val k = keeper(s) {
-            if (it.startsWith("https://desk.ts.net")) RenewResult.Renewed(token(24 * hour, "b"))
+            if (it.startsWith("https://desk.ts.net")) RenewResult.Renewed(token(7 * 24 * hour, "b"))
             else RenewResult.Unreachable("network_error")
         }
         assertEquals(PairingTokenKeeper.Outcome.RENEWED, k.renewIfDue())
@@ -98,8 +98,8 @@ class PairingTokenKeeperTest {
     @Test
     fun `pairing again while a renewal is on its way wins`() = runBlocking {
         val s = settings(token(hour))
-        val paired = token(24 * hour, "new-pairing")
-        val k = keeper(s) { s.gatewayToken = paired; RenewResult.Renewed(token(24 * hour, "late")) }
+        val paired = token(7 * 24 * hour, "new-pairing")
+        val k = keeper(s) { s.gatewayToken = paired; RenewResult.Renewed(token(7 * 24 * hour, "late")) }
         assertEquals(PairingTokenKeeper.Outcome.NOT_NEEDED, k.renewIfDue())
         assertEquals(paired, s.gatewayToken)
         assertTrue(applied.isEmpty())
