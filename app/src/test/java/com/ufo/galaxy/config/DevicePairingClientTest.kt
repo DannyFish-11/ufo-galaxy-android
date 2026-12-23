@@ -105,6 +105,36 @@ class DevicePairingClientTest {
         assertFalse("扫码时不该再塞一个 code", body.has("code"))
     }
 
+    // ── 等人在电脑上点「批准」 ────────────────────────────────────────────────
+
+    private val waiting = MockResponse().setResponseCode(202).setBody("""{"success":false,"pending":true}""")
+
+    @Test
+    fun `it keeps asking with the same code until someone clicks`() = runBlocking {
+        server.enqueue(waiting)
+        server.enqueue(MockResponse().setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_AFTER_REQUEST))
+        server.enqueue(waiting)
+        server.enqueue(MockResponse().setResponseCode(200).setBody(okBody()))
+        var told = 0
+
+        val r = client().claim(deviceId = "phone-1", deviceName = null, code = "HQ25G6", onWaiting = { told++ })
+
+        assertTrue(r.ok)
+        assertEquals("只提示一次", 1, told)
+        assertEquals("HQ25G6", JSONObject(server.takeRequest().body.readUtf8()).getString("code"))
+    }
+
+    @Test
+    fun `saying no on the computer is told apart from a wrong code`() = runBlocking {
+        server.enqueue(waiting)
+        server.enqueue(MockResponse().setResponseCode(403).setBody("""{"success":false,"error":"电脑上没有批准"}"""))
+
+        val r = client().claim(deviceId = "phone-1", deviceName = null, code = "HQ25G6")
+
+        assertFalse(r.ok)
+        assertEquals("not_approved", r.error)
+    }
+
     // ── 二、候选路径必须解出来 ───────────────────────────────────────────────
 
     @Test

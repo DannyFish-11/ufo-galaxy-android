@@ -9,6 +9,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 /**
@@ -72,6 +73,7 @@ class DevicePairingClient(
      *
      * @param code 面板上的 6 位短码(大小写不敏感,服务端会归一)。与 [link] 二选一。
      * @param link 扫码得到的 `galaxy://pair?...` 链接。与 [code] 二选一。
+     * @param onWaiting 网关收下了,正等人在电脑上点「批准」。这时拿同一个码接着问,直到有结果。
      */
     suspend fun claim(
         deviceId: String,
@@ -80,6 +82,7 @@ class DevicePairingClient(
         code: String? = null,
         link: String? = null,
         capabilities: List<String>? = null,
+        onWaiting: () -> Unit = {},
     ): PairingResult {
         if (code.isNullOrBlank() && link.isNullOrBlank()) {
             return PairingResult(ok = false, error = "need_code_or_link")
@@ -97,8 +100,19 @@ class DevicePairingClient(
             if (capabilities != null) put("capabilities", JSONArray(capabilities))
         }
 
-        val res = post("${base()}$PATH_CLAIM", body)
-            ?: return PairingResult(ok = false, error = "network_error")
+        var res = post("${base()}$PATH_CLAIM", body)
+        val giveUpAt = System.nanoTime() + WAIT_FOR_CLICK_NS
+        var misses = 0
+        val asked = res.isWaiting()
+        if (asked) onWaiting()
+        // 等的时候偶尔断一下不算失败:同一个码再问,网关给的是同一个结果
+        while ((res.isWaiting() || (asked && res == null && misses <= MAX_MISSES)) && System.nanoTime() < giveUpAt) {
+            delay(ASK_AGAIN_MS)
+            res = post("${base()}$PATH_CLAIM", body)
+            misses = if (res == null) misses + 1 else 0
+        }
+        if (res == null) return PairingResult(ok = false, error = "network_error")
+        if (res.isWaiting()) return PairingResult(ok = false, error = "nobody_clicked")
         val json = res.body
 
         if (res.code == HTTP_TOO_MANY_REQUESTS) {
@@ -109,6 +123,7 @@ class DevicePairingClient(
         if (json == null) {
             return PairingResult(ok = false, error = "bad_response_${res.code}")
         }
+        if (res.code == HTTP_FORBIDDEN) return PairingResult(ok = false, error = "not_approved")
         if (!json.optBoolean("success", false)) {
             val why = json.optString("error").takeIf { it.isNotBlank() } ?: "claim_rejected"
             Log.w(TAG, "[PAIR] claim rejected: $why")
@@ -183,6 +198,8 @@ class DevicePairingClient(
     // ── HTTP 内部 ─────────────────────────────────────────────────────────────
     private data class FetchResult(val code: Int, val success: Boolean, val body: JSONObject?)
 
+    private fun FetchResult?.isWaiting(): Boolean = this?.body?.optBoolean("pending", false) == true
+
     private fun base(): String = restBaseUrl.trimEnd('/')
 
     private suspend fun post(url: String, json: JSONObject): FetchResult? =
@@ -230,6 +247,12 @@ class DevicePairingClient(
         /** 续期端点,凭手里还有效的配对令牌。 */
         const val PATH_RENEW = "/api/v1/pair/renew"
         private const val HTTP_TOO_MANY_REQUESTS = 429
+        private const val HTTP_FORBIDDEN = 403
+        private const val ASK_AGAIN_MS = 1_000L
+        private const val MAX_MISSES = 5
+
+        /** 网关那边等人点 5 分钟,这边多留一点收结果。 */
+        private const val WAIT_FOR_CLICK_NS = 330_000_000_000L
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()

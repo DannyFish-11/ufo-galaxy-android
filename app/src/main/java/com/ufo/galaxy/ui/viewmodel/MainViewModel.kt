@@ -1062,6 +1062,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     deviceType = "android",
                     code = code,
                     link = link,
+                    onWaiting = { _uiState.update { it.copy(pairingStatus = "在电脑上点一下「批准」…") } },
                 )
             } catch (e: Exception) {
                 Log.e(TAG, "pairThisDevice failed", e)
@@ -1103,6 +1104,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     "missing_device_id" -> "本机标识为空，无法配对（请重启应用）"
                     "too_many_attempts" -> "短码错太多次，稍等几分钟再试"
                     "network_error" -> "连不上网关（检查地址/网络）"
+                    "not_approved" -> "电脑上没有批准这台手机接入"
+                    "nobody_clicked" -> "电脑上一直没人点「批准」，重新出一个配对码再试"
                     "no_token_issued" -> "已接纳但没发到令牌 —— 桌面可能把本机设成了拉黑"
                     else -> "配对失败：${result.error ?: "未知原因"}"
                 }
