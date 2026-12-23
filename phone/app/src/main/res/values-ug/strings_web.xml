@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">مۇكانىڭ توركۆرگۈسىدە كىرىڭ، كىرىپ بولغاندىن كېيىن «تامام» نى چېكىڭ</string>
+    <string name="web_takeover_waiting">مۇكا سىزنى كۈتۈۋاتىدۇ: %1$s</string>
+    <string name="web_reason_security">بىخەتەرلىك دەلىللىشى</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">ئارقا سۇپا تور بېتى ئىجرا بولۇۋاتىدۇ</string>
+    <string name="kept_row_detail">%1$s · %2$s دىن كېيىن ئاپتوماتىك تاقىلىدۇ</string>
+    <string name="kept_close">تور بەتنى تاقاش</string>
+    <string name="kept_open_chat">سۆھبەتنى ئېچىش</string>
+    <string name="kept_row_title">بۇ بەت ئارقا سۇپىدا ئىجرا بولۇپ تۇرىدۇ</string>
+    <string name="kept_row_close">تاقاش</string>
+    <string name="kept_closed_note">ئارقا سۇپا تور بېتى تاقالدى (%1$s)</string>
+    <string name="kept_closed_plain">ئارقا سۇپا تور بېتى تاقالدى</string>
+    <string name="kept_reason_expired">ۋاقتى توشتى</string>
+    <string name="kept_reason_memory">ئىچكى ساقلىغۇچ يەتمىگەچكە، سىستېما قايتۇرۇۋالدى</string>
+    <string name="kept_reason_crashed">تور بەتتە خاتالىق كۆرۈلدى</string>
+    <string name="kept_reason_user">سىز تاقىدىڭىز</string>
+    <string name="kept_reason_replaced">باشقا بىر بەت قالدۇرۇلدى</string>
+    <string name="kept_reason_app_exit">مۇكا چېكىندى</string>
+    <string name="kept_chat_sub">ئارقا سۇپىدا 1 تور بەت ساقلىنىپ تۇرىدۇ</string>
+    <string name="kept_capsule">ئارقا سۇپا تور بېتى ئىجرا بولۇۋاتىدۇ</string>
+    <string name="kept_card_title">ئارقا سۇپا تور بېتى</string>
+    <string name="kept_card_left">يەنە %1$s قالدى</string>
+    <string name="kept_card_from">«%1$s» سۆھبىتىدىن</string>
+    <string name="kept_card_live">نەق مەيدان كۆرۈنۈشى</string>
+    <string name="kept_hm">%1$d سائەت %2$d مىنۇت</string>
+    <string name="kept_h">%1$d سائەت</string>
+    <string name="kept_m">%1$d مىنۇت</string>
+</resources>

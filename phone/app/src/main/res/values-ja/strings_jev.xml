@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">判断モデル · Jev</string>
+    <string name="jev_enabled">判断モデルを使う</string>
+    <string name="jev_privacy">オンにすると、リクエストと最近の会話がこの提供元に送られます。失敗したら元のモデルに戻ります。</string>
+    <string name="jev_provider">プロバイダー</string>
+    <string name="jev_endpoint">接続先</string>
+    <string name="jev_model">モデル ID</string>
+    <string name="jev_endpoint_note">エンドポイントの完全な URL を入力します。ローカルのサービス以外は HTTPS が必要です。</string>
+    <string name="jev_invalid">有効な接続先とモデル ID を入力してください。有効化やテストには API キーも必要です。</string>
+    <string name="jev_apply_note">保存すると、新しいタスクから反映されます。</string>
+    <string name="jev_test">接続をテスト</string>
+    <string name="jev_test_note">決まったあいさつを 1 つ送るだけで、会話・画面・記憶は送りません。</string>
+    <string name="jev_details">Google プリセットは Gemini Developer API（generativelanguage.googleapis.com）とモデル gemini-decision-1 を使います。最大 1,000 問、256K コンテキスト。API キーは暗号化してこのスマホに保存されます。メイン・画像・軽量モデルはそれぞれ別に設定され、ここでは変わりません。</string>
+    <string name="jev_test_success">接続できました。テストの選択も正解でした。</string>
+    <string name="jev_test_failed">テストに失敗しました。接続先、モデル、API キー、ネットワークを確認してください。</string>
+    <string name="jev_saved">保存しました。新しいタスクから適用されます。</string>
+    <string name="jev_save_failed">保存できませんでした。保存済みの設定は変わりません。</string>
+    <string name="jev_google_endpoint_note">キーを空にすると「モデル」の Gemini キーを使います。入力 100 万トークンあたり 0.10 ドル、出力は無料。</string>
+    <string name="jev_aiplatform_unsupported">Google Cloud AI Platform エンドポイント（aiplatform.googleapis.com）は非対応です。Gemini Developer API（generativelanguage.googleapis.com）と Gemini API キーを使ってください。</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">Hỏi về màn hình này</string>
+    <string name="capsule_arc_talk">Nói</string>
+    <string name="capsule_arc_type">Gõ</string>
+    <string name="capsule_arc_hide">Ẩn</string>
+    <string name="capsule_arc_open_shortcuts">Mở lối tắt</string>
+    <string name="capsule_arc_new_chat">Cuộc trò chuyện mới</string>
+    <string name="capsule_arc_voice_call">Gọi thoại</string>
+    <string name="capsule_arc_teach">Dạy Mika</string>
+    <string name="capsule_arc_open_mika">Mở Mika</string>
+    <string name="capsule_arc_progress">Xem tiến độ · %1$s</string>
+    <string name="capsule_arc_result">Xem kết quả · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">Xem tiến độ</string>
+    <string name="capsule_arc_result_untitled">Xem kết quả · %1$s</string>
+    <string name="capsule_arc_kept_page">Xem trang chạy nền</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="other">Xem nhắc nhở · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">Gửi ngay</string>
+    <string name="capsule_arc_saved_fill">Điền rồi gửi</string>
+    <string name="capsule_arc_saved_empty">Chưa có tác vụ đã lưu</string>
+    <string name="capsule_arc_saved_add">Thêm trong Mika</string>
+    <string name="capsule_arc_talk_foot">Tự gửi khi bạn nói xong · chạm vào viên nang để gửi ngay</string>
+    <string name="capsule_entries_title">Lối tắt viên nang</string>
+    <string name="capsule_entries_auto">Tự xuất hiện</string>
+    <string name="capsule_entries_status">Xem tiến độ / Xem kết quả</string>
+    <string name="capsule_entries_status_detail">Ở trên cùng khi có tác vụ đang chạy hoặc vừa xong</string>
+    <string name="capsule_entries_hide_detail">Luôn ở dưới cùng</string>
+    <string name="capsule_entries_auto_foot">Mika tự đặt hai mục này. Không thể thay hoặc xóa.</string>
+    <string name="capsule_entries_fixed">Bốn lối tắt của bạn</string>
+    <string name="capsule_entries_fixed_foot">Chạm vào một hàng để thay bằng lối tắt khác. Kéo tay cầm để sắp xếp lại.</string>
+    <string name="capsule_entries_swap">Thay “%1$s” bằng</string>
+    <string name="capsule_entries_deleted">Tác vụ đã lưu đã bị xóa</string>
+    <string name="capsule_entries_deleted_detail">Tạm thời hiển thị “%1$s” ở đây. Chạm để chọn cái khác.</string>
+    <string name="capsule_entries_hold_to_talk">Giữ viên nang để nói</string>
+    <string name="capsule_entries_hold_to_talk_foot">Khi tắt, giữ viên nang sẽ không làm gì. “Nói” trong lối tắt vẫn dùng được.</string>
+</resources>

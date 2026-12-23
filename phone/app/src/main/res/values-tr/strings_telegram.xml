@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">Bağlandı</string>
+    <string name="telegram_status_connecting">Bağlanıyor</string>
+    <string name="telegram_status_paused">Duraklatıldı</string>
+    <string name="telegram_status_failed">Hata</string>
+    <string name="telegram_status_rebind">Yeniden eşleştir</string>
+    <string name="telegram_status_disconnected">Eşleştirilmedi</string>
+
+    <string name="telegram_state_connected">Telegram botu etkin</string>
+    <string name="telegram_state_connecting">Telegram\'a bağlanılıyor…</string>
+    <string name="telegram_state_connecting_sub">Güncellemeler bekleniyor</string>
+    <string name="telegram_state_paused">Telegram duraklatıldı</string>
+    <string name="telegram_state_paused_sub">Devam etmek için Telegram mesajlarını al seçeneğini açın</string>
+    <string name="telegram_state_failed">Bağlantı hatası</string>
+    <string name="telegram_state_unbound">Henüz eşleştirilmedi</string>
+
+    <string name="telegram_setup_guide_label">Hızlı kurulum</string>
+    <string name="telegram_setup_guide_note">Her kullanıcı kendi özel Telegram botunu çalıştırır; mesajlar paylaşılan bir sunucudan geçmez.</string>
+    <string name="telegram_step1_title">1. @BotFather ile bot oluşturun</string>
+    <string name="telegram_step1_sub">Aç\'a dokunun, kopyalanan /newbot komutunu @BotFather\'a gönderin ve yönergelere göre ad verin.</string>
+    <string name="telegram_open_botfather">Aç</string>
+    <string name="telegram_step2_title">2. HTTP API belirtecini kopyalayın</string>
+    <string name="telegram_step2_sub">\@BotFather\'ın yanıtladığı token\'ı aşağıya yapıştırın.</string>
+
+    <string name="telegram_token_label">Bot belirteci</string>
+    <string name="telegram_bot_token">API belirteci</string>
+    <string name="telegram_paste">Yapıştır</string>
+    <string name="telegram_token_privacy_note">Telefonunuzda güvenle saklanır ve yalnızca doğrudan Telegram’a gönderilir.</string>
+    <string name="telegram_verify_and_pair">Doğrula ve eşleştir</string>
+    <string name="telegram_verifying">Bot doğrulanıyor…</string>
+    <string name="telegram_token_invalid">Geçerli bir Telegram bot belirtecine benzemiyor (beklenen: 123456789:ABC…)</string>
+    <string name="telegram_verify_failed">Bot belirteci doğrulanamadı. Ağınızı ve belirteci kontrol edin.</string>
+
+    <string name="telegram_pair_step2_label">Telegram hesabınızı eşleştirin</string>
+    <string name="telegram_pair_qr_hint">Telegram\'da Aç\'a, ardından Start\'a dokunun.</string>
+    <string name="telegram_open_in_telegram">Telegram\'da Aç</string>
+    <string name="telegram_copy_pair_link">Bağlantıyı kopyala</string>
+    <string name="telegram_pair_failed">Eşleştirme başarısız oldu veya zaman aşımına uğradı. Tekrar deneyin.</string>
+    <string name="telegram_pair_welcome">Mika\'ya bağlandı! Buraya görev, soru veya görsel gönderebilirsiniz.</string>
+
+    <string name="telegram_connection">Bağlantı</string>
+    <string name="telegram_receive">Telegram mesajlarını al</string>
+    <string name="telegram_bot_label">Bot</string>
+    <string name="telegram_owner_label">Eşleştirilmiş sahip</string>
+    <string name="telegram_test_send">Test gönder</string>
+    <string name="telegram_open_bot_chat">Sohbeti aç</string>
+    <string name="telegram_test_message">Mika\'dan merhaba! Telegram iletimi çalışıyor.</string>
+    <string name="telegram_test_ok">Test mesajı Telegram\'a gönderildi</string>
+    <string name="telegram_unbind">Bot bağlantısını kes</string>
+    <string name="telegram_unbind_confirm">Kayıtlı bot belirteci kaldırılsın ve Telegram hesabının eşleştirmesi çözülsün mü?</string>
+    <string name="telegram_action_failed">Telegram ayarları güncellenemedi</string>
+
+    <string name="telegram_capabilities">Yetenekler</string>
+    <string name="telegram_supported">Destekleniyor</string>
+    <string name="telegram_cap_text">Metin görevleri ve takip yanıtları</string>
+    <string name="telegram_cap_images">Görsel gönderme ve alma</string>
+    <string name="telegram_cap_long_replies">Uzun yanıtları otomatik bölme (4096+ karakter)</string>
+    <string name="telegram_cap_phone">Uzaktan telefon görevleri</string>
+    <string name="telegram_footer">Özel sohbetler: burada Mika ile yalnızca eşleştirilmiş Telegram hesabınız konuşabilir. «Sunucular ve gruplar» açılmadıkça gruplar ve diğer kişiler yok sayılır.</string>
+
+    <string name="telegram_notif_title">Mika Telegram etkin</string>
+    <string name="telegram_notif_body">Eşleştirilmiş Telegram hesabından gelen özel komutlar dinleniyor</string>
+    <string name="telegram_turn_off">Kapat</string>
+    <string name="telegram_image_receive_failed">Görseller alınamadı. Görev başlatılmadı; lütfen daha az veya daha küçük görsel gönderin.</string>
+    <string name="telegram_group_step1_title">1. Botu gruba ekleyin</string>
+    <string name="telegram_group_step1_sub">Telegram grubunda grup adına dokunun → Üye ekle, botunuzu arayıp ekleyin.</string>
+    <string name="telegram_group_step2_title">2. Botun etiketleri görmesini sağlayın</string>
+    <string name="telegram_group_step2_sub">\@BotFather\'a /setprivacy gönderin, botunuzu seçin ve Disable\'ı seçin.</string>
+    <string name="telegram_group_admin_alt">Botun gruptaki @bahsetmeleri görmesinin başka bir yolu: onu grup yöneticisi yapın.</string>
+    <string name="telegram_group_step3_title">3. Botu etiketleyin</string>
+    <string name="telegram_group_step3_sub">\@botunuz ve ne istediğinizi yazın.</string>
+</resources>

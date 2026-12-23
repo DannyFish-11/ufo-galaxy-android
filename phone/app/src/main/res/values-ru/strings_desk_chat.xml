@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">Добавлено в «%1$s»</string>
+    <string name="desk_tool_answered">Ответ передан в «%1$s»</string>
+    <string name="desk_tool_cancelled">Отменено: «%1$s»</string>
+    <string name="desk_reply_failed">Сейчас не получилось ответить. Повторите?</string>
+    <string name="desk_thinking">Думаю</string>
+    <string name="desk_phase_running">В работе</string>
+    <string name="desk_phase_queued">В очереди</string>
+    <string name="desk_phase_queued_at">В очереди · №%1$d</string>
+    <string name="desk_phase_needs_you">Нужны вы</string>
+    <string name="desk_phase_done">Готово</string>
+    <string name="desk_phase_failed">Не получилось</string>
+    <string name="desk_phase_cancelled">Отменено</string>
+    <string name="desk_tray_expand">Показать задачи</string>
+    <string name="desk_tray_collapse">Скрыть задачи</string>
+    <string name="chat_time_yesterday">Вчера %1$s</string>
+    <string name="desk_need_choose">Выберите · %1$s</string>
+    <string name="desk_need_answer">Нужен ваш ответ · %1$s</string>
+    <string name="desk_need_takeover">Нужно ваше участие · %1$s</string>
+    <string name="desk_need_handle">Нужны вы · %1$s</string>
+    <string name="desk_need_choose_foot">Ничего не подходит? Напишите ниже или удерживайте, чтобы сказать.</string>
+    <string name="desk_need_answer_foot">Напишите ниже или удерживайте, чтобы сказать.</string>
+    <string name="desk_need_takeover_foot">Когда закончите на экране, я продолжу.</string>
+    <string name="desk_need_stop">Остановить задачу</string>
+    <string name="desk_tray_stop">Остановить</string>
+    <string name="chat_menu_tasks">Задачи этого чата</string>
+    <string name="desk_tasks_empty">В этом чате пока не было задач.</string>
+    <string name="desk_card_earlier">Ранее шагов: %1$d</string>
+    <string name="desk_card_detail">Ход работы ›</string>
+    <string name="desk_pill_many">В работе: %1$d</string>
+    <string name="desk_pill_waiting">· ждут вас: %1$d</string>
+    <string name="desk_card_preparing">Подготовка</string>
+</resources>

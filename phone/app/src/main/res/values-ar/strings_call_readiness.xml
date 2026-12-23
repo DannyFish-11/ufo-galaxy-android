@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_device_allow_notifications">السماح بالإشعارات</string>
+    <string name="calls_device_allow_phone">السماح بأذونات الهاتف</string>
+    <string name="calls_device_open_app_settings">فتح إعدادات أذونات التطبيق</string>
+    <string name="calls_device_system_settings_failed">تعذّر فتح إعدادات النظام. افتح صفحة معلومات التطبيق في إعدادات Android.</string>
+    <string name="calls_background_auto_off">الرد التلقائي متوقف</string>
+    <string name="calls_background_lock_screen_note">للمكالمات الواردة، اسمح بإشعارات المكالمات على شاشة القفل. إذا توقف الانتظار كثيرًا، راجع إعدادات البطارية والخلفية. تشغيل الخدمة لا يؤكد إمكانية الرد والهاتف مقفل.</string>
+    <string name="calls_background_not_running">متوقف · يعمل الرد التلقائي فقط عندما يكون التطبيق ظاهرًا والهاتف غير مقفل</string>
+    <string name="calls_background_running">قيد التشغيل</string>
+    <string name="calls_background_service">انتظار المكالمات الواردة</string>
+    <string name="calls_background_settings">الخلفية وشاشة القفل</string>
+    <string name="calls_background_start">بدء الانتظار في الخلفية</string>
+    <string name="calls_background_starting">جارٍ البدء…</string>
+    <string name="calls_device_locked_dial_pending">الاتصال بعد القفل</string>
+    <string name="calls_device_locked_dial_remaining">اقفل الهاتف خلال %1$d ثانية</string>
+    <string name="calls_device_locked_dial_preparing">جارٍ تحضير المكالمة والهاتف مقفل</string>
+    <string name="calls_device_locked_dial_cancel">إلغاء</string>
+</resources>

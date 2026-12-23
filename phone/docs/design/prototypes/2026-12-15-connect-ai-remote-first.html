@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>让 AI 用 Mika · 远程优先（可点击）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;min-height:100vh;display:flex;justify-content:center;gap:36px;padding:28px 24px}
+.side{width:260px;padding-top:10px}
+.side h1{font-size:18px;font-weight:600;margin-bottom:8px}
+.side p{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px}
+.side .lv{font-size:12px;color:#9A9BA3;margin-bottom:4px}
+.side .now{font-size:14px;font-weight:600;margin-bottom:4px}
+.side .what{font-size:13px;color:#5F6068;line-height:1.65;margin-bottom:22px;min-height:66px}
+.side .st{font-size:12px;color:#9A9BA3;margin-bottom:6px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg button{font:inherit;font-size:13px;text-align:left;padding:8px 12px;border-radius:10px;border:none;background:#fff;color:#1C1C1E;cursor:pointer}
+.seg button.on{background:#1C1C1E;color:#fff}
+.phone{width:360px;height:760px;background:#F2F2F5;border-radius:34px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.12);overflow:hidden;position:relative;flex:none}
+.bar{height:34px}
+.top{height:52px;display:flex;align-items:center;padding:0 12px;font-size:17px;font-weight:600;position:relative}
+.top .back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;cursor:pointer;border-radius:18px}
+.top .back:hover{background:rgba(0,0,0,.05)}
+.top .t{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.scr{position:absolute;top:86px;bottom:0;left:0;right:0;overflow-y:auto;padding:4px 16px 30px}
+.lab{font-size:12px;color:#9A9BA3;padding:18px 8px 7px}
+.lab.first{padding-top:6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;min-height:52px;padding:11px 16px;gap:12px;position:relative}
+.row.tap{cursor:pointer}.row.tap:hover{background:#FAFAFB}
+.row + .row::before,.blk + .row::before,.row + .blk::before{content:'';position:absolute;left:16px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:14px;color:#8A8B93;white-space:nowrap}
+.chev{color:#C4C4CA;font-size:20px}
+.act{font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.sw{width:42px;height:25px;border-radius:13px;background:#1C1C1E;position:relative;flex:none;cursor:pointer;transition:background .15s}
+.sw::after{content:'';position:absolute;top:3px;left:20px;width:19px;height:19px;border-radius:10px;background:#fff;transition:left .15s}
+.sw.off{background:#D5D5DA}.sw.off::after{left:3px}
+.btn{height:44px;border-radius:22px;background:#1C1C1E;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.btn.t{background:#EDEDF0;color:#1C1C1E}
+.btn.s{height:32px;padding:0 14px;border-radius:16px;font-size:13px;font-weight:500;display:inline-flex;background:#EDEDF0;color:#1C1C1E}
+.hero{padding:18px 16px 16px}
+.hero .h{display:flex;align-items:center;font-size:16px;font-weight:600}
+.hero .s{font-size:12.5px;color:#8A8B93;margin:5px 0 12px;line-height:1.55}
+.addr{display:flex;align-items:center;gap:10px;background:#F5F5F7;border-radius:10px;padding:9px 12px}
+.mono{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#5F6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:4px;background:#2F9E5E;display:inline-block;margin-right:8px;flex:none}
+.dot.off{background:#B5B5BB}.dot.bad{background:#D93A3A}
+.foot{font-size:12px;color:#8A8B93;padding:8px 8px 0;line-height:1.6}
+.blk{padding:16px;position:relative}
+.step{display:flex;gap:10px;margin-bottom:14px}
+.step:last-child{margin-bottom:0}
+.no{width:22px;height:22px;border-radius:11px;background:#EDEDF0;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.step .b{flex:1;min-width:0;font-size:14px;line-height:1.55}
+.step .b .addr{margin-top:8px}
+.code{font-size:30px;font-weight:600;letter-spacing:4px;margin-top:4px}
+.empty{padding:16px;font-size:13px;color:#8A8B93;line-height:1.6}
+.toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:18px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.danger{color:#D93A3A}
+.tag{display:inline-block;font-size:11px;color:#6E6F77;background:#EFEFF2;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:2px;font-weight:500}
+.dis{opacity:.45;pointer-events:none}
+.pill{height:30px;padding:0 13px;border-radius:15px;background:#EDEDF0;color:#1C1C1E;font-size:13px;font-weight:500;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap;flex:none}
+.pill:hover{background:#E2E2E6}
+.pill.off{opacity:.4;pointer-events:none}
+.pills{display:flex;gap:8px;flex:none}
+.red{color:#D93A3A}
+.redact{font-size:14px;color:#D93A3A;cursor:pointer;white-space:nowrap}
+.mv{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#5F6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{font-size:20px;font-weight:600;letter-spacing:3px;color:#1C1C1E}
+.num{width:20px;height:20px;border-radius:10px;border:1px solid #C9C9CF;font-size:11px;font-weight:600;color:#5F6068;display:flex;align-items:center;justify-content:center;flex:none}
+.head{padding:15px 16px 13px}
+.head .p{font-size:15.5px;font-weight:600;line-height:1.45}
+.head .h{font-size:12.5px;color:#8A8B93;margin-top:3px}
+.srow{display:flex;align-items:center;gap:12px;min-height:52px;padding:9px 16px;position:relative}
+.srow::before{content:'';position:absolute;left:48px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.srow .tx{flex:1;min-width:0}
+.orsep{display:flex;align-items:center;gap:10px;padding:14px 16px 4px;font-size:11.5px;color:#9A9BA3;border-top:6px solid #F2F2F5}
+.orsep::before,.orsep::after{content:'';flex:1;border-top:.5px solid rgba(0,0,0,.12)}
+.srow.alt::before{display:none}
+.way{background:#fff;border-radius:16px;padding:15px 16px 16px;margin-bottom:10px}
+.kick{font-size:11.5px;color:#9A9BA3;letter-spacing:.5px;margin-bottom:5px}
+.prods{font-size:15px;font-weight:600;line-height:1.45;margin-bottom:4px}
+.prods span{white-space:nowrap}
+.prods i{font-style:normal;color:#C4C4CA;font-weight:400;margin:0 5px}
+.how{font-size:12.5px;color:#8A8B93;line-height:1.55;margin-bottom:12px}
+.fld{display:flex;align-items:center;gap:10px;background:#F5F5F7;border-radius:11px;padding:0 4px 0 12px;height:40px}
+.fld + .fld{margin-top:8px}
+.fld .v{flex:1;min-width:0;font-size:13px;color:#5F6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld .v.mono{font-size:11.5px}
+.fld .v.code{font-size:18px;font-weight:600;color:#1C1C1E;letter-spacing:3px;margin:0}
+.fld .v small{font-size:12px;color:#9A9BA3;letter-spacing:0;font-weight:400;margin-right:10px}
+.fld .b{height:32px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:500;cursor:pointer;color:#1C1C1E}
+.fld .b:hover{background:rgba(0,0,0,.05)}
+</style></head><body>
+
+<div class="phone">
+<div class="bar"></div>
+<div class="top"><div class="back" id="back" onclick="goBack()">‹</div><div class="t" id="title"></div></div>
+<div class="scr" id="scr"></div>
+<div class="toast" id="toast"></div>
+</div>
+
+<div class="side">
+<h1>让 AI 用 Mika · 远程优先</h1>
+<p>默认走远程连接（Tailscale）：第一次进来只有这一条路。USB、Wi-Fi、自建网关收进最底下一行「其他连接方式」；访问令牌在「已接入的 AI」里。点手机里的行往下走，左上角 ‹ 返回。</p>
+<div class="lv" id="lv"></div>
+<div class="now" id="now"></div>
+<div class="what" id="what"></div>
+<div class="st">切换状态看看</div>
+<div class="seg" id="seg">
+<button data-s="new">第一次用（还没登录 Tailscale）</button>
+<button data-s="funnel">登录了，还差一步</button>
+<button data-s="ready" class="on">已就绪，有 AI 在用</button>
+<button data-s="down">远程断了</button>
+<button data-s="local">不用 Tailscale，只开了 USB</button>
+</div>
+</div>
+
+<script>
+const AIS=()=>[
+ {n:'Claude Code',via:'远程',how:'连接说明',first:'12月10日',t:'5 分钟前用过'},
+ {n:'Today',via:'远程',how:'授权码',host:'api.today.ai',first:'12月15日',t:'17 分钟前用过'},
+ {n:'Manus',via:'远程',how:'授权码',host:'manus.im',first:'12月15日',t:'3 小时前用过'},
+ {n:'Claude',via:'远程',how:'授权码',host:'claude.ai',first:'12月15日',t:'7 小时前用过'},
+ {n:'Codex',via:'Wi-Fi',how:'MCP 配置',first:'12月8日',t:'昨天用过'},
+ {n:'命令行',via:'USB',how:'数据线',first:'12月1日',t:'3 天前用过'}];
+const CONVS=[['看懂车帝「我的」页面','Today','1:53'],['小红书首页查看','Claude Code','1:04'],['读取设备信息','Claude Code','0:36'],['汽水音乐看广告领 VIP','Manus','昨天'],['整理相册里的截图','Claude','周一'],['查快递','Codex','周日']];
+let cur=0;
+const S={state:'ready',usb:false,wifi:false,code:'058 948',ais:AIS()};
+let stack=['settings'];
+const REMOTE='https://mika.tail9bf8a8.ts.net/mcp', LOCAL='http://127.0.0.1:47321/mcp';
+const remoteOn=()=>S.state==='ready'||S.state==='down';
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1300)}
+function go(p){if(p==='__remote'){setState('funnel');return}stack.push(p);render()}
+function goBack(){if(stack.length>1){stack.pop();render()}}
+function setState(s){S.state=s;if(s==='local'){S.usb=true}if(s==='new'||s==='funnel'){S.usb=false;S.wifi=false;S.ais=[]}if((s==='ready'||s==='down'||s==='local')&&!S.ais.length)S.ais=AIS();render()}
+const row=(o)=>`<div class="row ${o.go||o.on?'tap':''}" ${o.go?`onclick="go('${o.go}')"`:''} ${o.on?`onclick="${o.on}"`:''}><div class="tx"><div class="tt">${o.t}</div>${o.s?`<div class="sub">${o.s}</div>`:''}</div>${o.v?`<span class="val">${o.v}</span>`:''}${o.r||''}${o.go?'<span class="chev">›</span>':''}</div>`;
+const other=`<div class="card" style="margin-top:22px">${row({t:'其他连接方式',s:'USB、Wi-Fi、自建网关',go:'other'})}</div>`;
+
+const P={
+settings:{t:'设置',lv:'第 0 层 · 设置',now:'设置里单独一项',what:'行尾只写一件事：没开远程写「未开启」，开了写几个 AI 在用。',
+ h:()=>`<div class="lab first">&nbsp;</div><div class="card">${row({t:'消息渠道',v:'未连接',go:'nop'})}${row({t:'让 AI 用 Mika',v:{new:'未开启',funnel:'还差一步',down:'<span class="danger">要处理</span>',ready:S.ais.length+' 个在用',local:S.ais.length+' 个在用'}[S.state],go:'home'})}</div>
+ <div class="card" style="margin-top:12px">${row({t:'人格',v:'默认',go:'nop'})}${row({t:'记忆',v:'0 条',go:'nop'})}</div>`},
+
+home:{t:'让 AI 用 Mika',lv:'第 1 层 · 让 AI 用 Mika',now:'远程连接是默认的那条路',what:'没开时整页只有「登录 Tailscale」。开好之后：远程连接一行，下面接一个新的 AI 单独一组，再下面和 Mika 的对话，然后已接入的 AI（标签是接入方式）；远程连接单独一行放在最顶上（就绪时一行，掉线时变成红点卡）；其他连法在最底下。地址不在这页，接新 AI 时在那页拿。',
+ h:()=>{
+  if(S.state==='new') return `<div class="lab first">&nbsp;</div><div class="card"><div class="hero">
+   <div class="h">接上你在用的 AI</div>
+   <div class="s" style="margin-bottom:16px">Claude Code、claude.ai、Manus、Today 这些 AI 可以把事交给手机上的 Mika 去办，看进度、拿结果。先给 Mika 打开远程连接：用你自己的免费 Tailscale 账号，在哪都能连。</div>
+   <div class="btn" onclick="setState('funnel');toast('（浏览器里登录 Tailscale）')">登录 Tailscale</div></div></div>${other}`;
+  if(S.state==='funnel') return `<div class="lab first">&nbsp;</div><div class="card"><div class="hero">
+   <div class="h"><span class="dot off"></span>还差一步</div>
+   <div class="s" style="margin-bottom:16px">已登录 wangzan101@github。在打开的网页上点「Enable Funnel」，Mika 就有在网上的地址了。只要做一次。</div>
+   <div class="btn" onclick="setState('ready');toast('已就绪（演示）')">去开启</div></div></div>${other}`;
+  // 顶上一行是远程连接的状态：就绪时一行带 ›，掉线时换成要处理的红点卡，只开了 USB 时给「打开」
+  const alert={ready:`<div class="card" style="margin-bottom:14px">${row({t:'远程连接',v:'<span class="dot"></span>已就绪',go:'remote'})}</div>`,
+   down:`<div class="card" style="margin-bottom:14px"><div class="hero"><div class="h"><span class="dot bad"></span>现在连不上</div><div class="s" style="margin-bottom:14px">Tailscale 掉线了，正在重连。已接入的 AI 不用重新接，恢复后接着用。</div><div class="btn s" onclick="go('remote')">去看看</div></div></div>`,
+   local:`<div class="card" style="margin-bottom:14px">${row({t:'只在身边能连',s:'登录 Tailscale，在哪都能连',r:'<span class="pill" onclick="setState(\'funnel\')">打开</span>'})}</div>`}[S.state];
+  const list=S.ais.length?S.ais.map((a,i)=>`<div class="row tap" onclick="cur=${i};go('ai')"><div class="tx"><div class="tt">${a.n}<span class="tag">${a.via}</span></div><div class="sub">${a.t}</div></div><span class="chev">›</span></div>`).join(''):'<div class="empty">还没有 AI 接入。</div>';
+  return `<div class="lab first">&nbsp;</div>${alert}
+  <div class="card">${row({t:'接一个新的 AI',s:'claude.ai、Manus、豆包工作…',go:'add'})}</div>
+  ${S.ais.length?`<div class="card" style="margin-top:14px">${row({t:'和 Mika 的对话',v:CONVS.length+' 段',go:'convs'})}</div>`:''}
+  <div class="lab">已接入的 AI</div><div class="card">${list}</div>
+  ${other}`}},
+
+remote:{t:'远程连接',lv:'第 2 层 · 远程连接',now:'这条默认的路本身',what:'状态、地址、退出。三种样子：点了进下一页的整行带 ›；点了做事的是右边灰胶囊；会断开的用红字。',
+ h:()=>`<div class="lab first">&nbsp;</div><div class="card">${row({t:S.state==='down'?'<span class="dot bad"></span>掉线了，正在重连':'<span class="dot"></span>任何地方都能连',s:'经 Tailscale · wangzan101@github'})}
+ ${row({t:'地址',s:'<span class="mv" style="display:block">'+REMOTE+'</span>'})}</div>
+ <div class="card" style="margin-top:14px">${row({t:'<span class="red">退出 Tailscale</span>',on:"setState(S.usb||S.wifi?'local':'new');toast('已退出');stack=['settings','home'];render()"})}</div>
+ <div class="foot">退出后远程关上，网页版 AI 的授权一起撤销。</div>`},
+
+ai:{t:'',lv:'第 2 层 · 一个 AI',now:'这个 AI 是怎么接的、在做什么',what:'上面一张卡说清它是谁；中间是它交来的对话；最下面红字移除。每个 AI 都能单独移除，经 USB 的拔线就断。',
+ h:()=>{const a=S.ais[cur];if(!a)return '<div class="empty">已移除。</div>';
+  const mine=CONVS.filter(c=>c[1]===a.n);
+  return `<div class="lab first">&nbsp;</div><div class="card">${row({t:'接入方式',v:a.via})}${row({t:'怎么接的',v:a.how})}${a.host?row({t:'来自',v:a.host}):''}${row({t:'第一次接入',v:a.first})}${row({t:'最近',v:a.t.replace('用过','')})}</div>
+  <div class="lab">它交来的对话</div><div class="card">${mine.length?mine.map(c=>row({t:c[0],s:c[2],go:'nop'})).join(''):'<div class="empty">还没有交来对话。</div>'}</div>
+  ${a.via==='USB'?'<div class="foot" style="padding-top:18px">经数据线连着的，拔线就断。</div>':`<div class="card" style="margin-top:22px">${row({t:'<span class="red">移除 '+a.n+'</span>',on:"S.ais.splice(cur,1);toast('已移除');goBack()"})}</div><div class="foot">移除后它立刻不能再用 Mika，交来的对话留着。</div>`}`}},
+
+convs:{t:'和 Mika 的对话',lv:'第 2 层 · 对话',now:'接入的 AI 交给 Mika 的事',what:'和侧栏里是同一段，点开就接着聊；灰字写是哪个 AI 交来的。',
+ h:()=>`<div class="lab first">&nbsp;</div><div class="card">${CONVS.map(x=>row({t:x[0],s:x[1]+' · '+x[2],go:'nop'})).join('')}</div>`},
+
+add:{t:'接一个新的 AI',lv:'第 2 层 · 接一个新的',now:'先找到你的 AI，再照着编号做',what:'每块标题是产品名（找自己的 AI），下面一行灰字说怎么接，编号行一步一件事：左边做什么，中间是值，右边灰胶囊。',
+ h:()=>{
+  const nc=()=>String(Math.floor(100+Math.random()*900))+' '+String(Math.floor(100+Math.random()*900));
+  const step=(n,t,v,btn)=>`<div class="srow"><div class="num">${n}</div><div class="tx"><div class="tt" style="font-size:14.5px">${t}</div>${v?`<div style="margin-top:2px">${v}</div>`:''}</div>${btn}</div>`;
+  const need=`<div class="srow"><div class="num">!</div><div class="tx"><div class="tt" style="font-size:14.5px">要先打开远程连接</div></div><span class="pill" onclick="stack=['settings','home'];render()">去打开</span></div>`;
+  const card=(p,h,body)=>`<div class="card" style="margin-bottom:6px"><div class="head"><div class="p">${p.replace(/ /g,'&nbsp;')}</div><div class="h">${h}</div></div>${body}</div>`;
+  const on=remoteOn();
+  return `<div class="lab first">找到你用的 AI</div>
+  ${card('claude.ai、Claude Desktop、Today','在它的「添加连接器」里填网址',on?
+    step(1,'复制网址','<span class="mv" style="display:block">'+REMOTE+'</span>','<span class="pill" onclick="toast(\'已复制网址\')">复制</span>')+
+    step(2,'授权页里输入授权码','<span class="big">'+S.code+'</span>',`<span class="pill" onclick="S.code='${nc()}';render()">换一个</span>`):need)}
+  <div class="foot" style="padding-bottom:12px">${on?'授权码用一次就换。':'网址要远程连接打开后才有。'}</div>
+  ${card('Manus、Claude Code、Codex','在对话里发给它，它自己连上',
+    step(1,'复制连接说明，发给它','<span class="sub">地址和访问令牌都在里面</span>','<span class="pill" onclick="toast(\'已复制连接说明\')">复制</span>'))}
+  <div class="foot" style="padding-bottom:12px">${on?'每次复制都带一个新的访问令牌，接上后在「已接入的 AI」里能单独移除。只发给你自己的 AI。':'说明里带着访问令牌，只发给你自己的 AI。没开远程时，它要和手机在同一网络里。'}</div>
+  ${card('WorkBuddy、豆包工作','在它的 MCP 或自定义连接器设置里填',on?
+    step(1,'服务器网址','<span class="mv" style="display:block">'+REMOTE+'</span>','<span class="pill" onclick="toast(\'已复制网址\')">复制</span>')+
+    step(2,'请求头名称','<span class="mv">Authorization</span>','<span class="pill" onclick="toast(\'已复制请求头名称\')">复制</span>')+
+    step(3,'请求头的值','<span class="mv">Bearer nkOZ4-…UCbM</span>','<span class="pill" onclick="toast(\'已复制请求头的值\')">复制</span>')+
+    `<div class="orsep"><span>要粘整段配置的，用这个</span></div><div class="srow alt"><div class="tx"><div class="tt" style="font-size:14.5px">MCP 配置（JSON）</div><div class="sub">网址和请求头都在里面</div></div><span class="pill" onclick="toast('已复制 MCP 配置')">复制</span></div>`:need)}
+  <div class="foot" style="padding-bottom:12px">请求头和配置里带访问令牌，别发给别人。传输类型选 HTTP。</div>
+  <div class="foot" style="padding-top:6px">没找到你的 AI？看它让你做什么：只填网址的用第一块，在对话里发一段话的用第二块，要填请求头或配置的用第三块。</div>`}},
+
+
+other:{t:'其他连接方式',lv:'第 2 层 · 其他连接方式（降级）',now:'不经 Tailscale 的路',what:'开关是开关；进下一页的带 ›；说明只在卡片底下。',
+ h:()=>`<div class="lab first">电脑在身边</div><div class="card">
+ ${row({t:'经 USB 连接',s:'数据线连着、开了 USB 调试的电脑',r:`<div class="sw ${S.usb?'':'off'}" onclick="S.usb=!S.usb;if(S.usb&&(S.state==='new'||S.state==='funnel'))setState('local');else render()"></div>`})}
+ ${row({t:'经 Wi-Fi 连接',s:'同一 Wi-Fi 或私有 VPN 里的电脑',r:`<div class="sw ${S.wifi?'':'off'}" onclick="S.wifi=!S.wifi;render()"></div>`})}
+ ${S.wifi?row({t:'本机地址',s:'<span class="mv">http://192.168.1.23:8765</span>',r:'<span class="pill" onclick="toast(\'已复制地址\')">复制</span>'}):''}</div>
+ ${S.wifi?'<div class="foot">Wi-Fi 连接不加密，只在家里、自己的热点这类信得过的网络里开。</div>':''}
+ <div class="lab">不用 Tailscale 的远程</div><div class="card">${row({t:'自建网关',s:'自己有服务器时，代替 Tailscale',go:'gateway'})}</div>
+ <div class="card" style="margin-top:22px">${row({t:'命令行和 Skill',s:'不走 MCP，给脚本直接派任务',go:'cli'})}</div>`},
+
+gateway:{t:'自建网关',lv:'第 3 层 · 自建网关',now:'改用自建网关',what:'按钮在行右边；不能点时变淡，原因写在卡片底下。',
+ h:()=>`<div class="lab first">&nbsp;</div><div class="card">${row({t:'改用自建网关',s:'自己有公网服务器时代替 Tailscale',r:`<span class="pill ${remoteOn()?'off':''}" onclick="toast('（进入配对页，不变）')">改用</span>`})}</div>
+ <div class="foot">${remoteOn()?'现在远程用的是 Tailscale，先在「远程连接」里退出才能改用。':'网关把请求从你的服务器转到手机，需要先在服务器上部署。'}</div>`},
+
+cli:{t:'命令行和 Skill',lv:'第 3 层 · 命令行和 Skill',now:'另一种入口，平时用不到',what:'一张卡两行：令牌带复制胶囊，文档带 ›；说明在卡片底下。',
+ h:()=>`<div class="lab first">&nbsp;</div><div class="card">${row({t:'访问令牌',s:'<span class="mv">nkOZ4-…UCbM</span>',r:'<span class="pill" onclick="toast(\'已复制令牌\')">复制</span>'})}${row({t:'安装和命令文档',go:'nop'})}</div>
+ <div class="foot">电脑上的 mika 命令直接给手机派任务、查状态、拿结果，适合脚本；加不了 MCP 但能跑命令的 Agent 装上 Skill 也能用。它不经前台、不进对话，能用 MCP 时优先用 MCP。</div>`},
+
+
+nop:{t:'',lv:'',now:'（不在这次范围）',what:'这一页不变。',h:()=>`<div class="empty">这一页不在这次改动范围里。</div>`}
+};
+
+function render(){
+ const k=stack[stack.length-1],p=P[k];
+ document.getElementById('title').textContent=k==='ai'?((S.ais[cur]||{}).n||''):p.t;
+ document.getElementById('back').style.visibility=stack.length>1?'visible':'hidden';
+ document.getElementById('scr').innerHTML=p.h();
+ document.getElementById('lv').textContent=p.lv;
+ document.getElementById('now').textContent=p.now;
+ document.getElementById('what').textContent=p.what;
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.state));
+}
+document.getElementById('seg').onclick=e=>{const s=e.target.dataset.s;if(!s)return;if(stack[stack.length-1]!=='settings')stack=['settings','home'];setState(s)};
+render();
+</script>
+</body></html>

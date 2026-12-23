@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>实时模式 · 通话页里虚拟屏当舞台（可点击）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;min-height:100vh;display:flex;justify-content:center;gap:36px;padding:28px 24px}
+.side{width:280px;padding-top:10px}
+.side h1{font-size:18px;font-weight:600;margin-bottom:8px}
+.side p{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px}
+.side .now{font-size:14px;font-weight:600;margin-bottom:4px}
+.side .what{font-size:13px;color:#5F6068;line-height:1.65;margin-bottom:20px;min-height:132px}
+.side .st{font-size:12px;color:#9A9BA3;margin:14px 0 6px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg button{font:inherit;font-size:13px;text-align:left;padding:8px 12px;border-radius:10px;border:none;background:#fff;color:#1C1C1E;cursor:pointer}
+.seg button.on{background:#1C1C1E;color:#fff}
+.seg button.play{background:transparent;border:1px solid #c9c9cf}
+.phone{width:360px;height:760px;background:#F7F7F8;border-radius:34px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.12);overflow:hidden;position:relative;flex:none}
+/* 顶栏 */
+.head{position:absolute;top:34px;left:0;right:0;height:48px;display:flex;align-items:center;padding:0 8px;z-index:5}
+.head .ib{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.head .ib svg{width:20px;height:20px;stroke:#5F6068}
+.head .t{flex:1;text-align:center;font-size:16px;font-weight:600;transition:opacity .2s}
+.head .sp{width:40px}
+/* 在听：中间的球 */
+.idle{position:absolute;top:82px;left:0;right:0;bottom:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s}
+.ball{width:120px;height:120px;border-radius:60px;background:radial-gradient(circle at 38% 34%,#5a5a60,#1C1C1E 70%);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+.idle .l{margin-top:22px;font-size:15px;color:#1C1C1E}
+.idle .h{margin-top:8px;font-size:13px;color:#9A9BA3}
+/* 舞台：虚拟屏 */
+.stage{position:absolute;top:86px;left:0;right:0;height:506px;display:flex;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s;pointer-events:none}
+.stage.show{opacity:1;transform:none;pointer-events:auto}
+.vwrap{position:relative;width:234px;height:506px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E6E6EA,0 6px 20px rgba(0,0,0,.08);transition:box-shadow .3s}
+.vwrap.need{box-shadow:0 0 0 2px #FF9F0A,0 0 0 8px rgba(255,159,10,.18),0 6px 20px rgba(0,0,0,.08)}
+.vwrap.mine{box-shadow:0 0 0 2px #1C1C1E,0 6px 20px rgba(0,0,0,.08)}
+.vs{position:absolute;left:0;top:0;width:360px;height:778px;transform:scale(.65);transform-origin:0 0;cursor:pointer}
+.tag{position:absolute;top:3px;left:8px;z-index:6;font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(28,28,30,.78);color:#fff;opacity:0;transition:opacity .2s}
+.tag.show{opacity:1}
+.chip{position:absolute;right:16px;bottom:122px;z-index:6;font:inherit;font-size:13px;font-weight:500;height:30px;padding:0 14px;border-radius:15px;background:#1C1C1E;color:#fff;border:none;cursor:pointer;white-space:nowrap;transition:opacity .2s}
+.chip.hide{opacity:0;pointer-events:none}
+/* Mika 的触点 */
+.dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:17px;background:rgba(255,255,255,.55);border:2.5px solid #1C1C1E;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:20;transition:left .42s cubic-bezier(.3,.7,.3,1),top .42s cubic-bezier(.3,.7,.3,1),opacity .25s;pointer-events:none;opacity:0}
+.dot.show{opacity:1}
+.dot.dim{opacity:.35}
+.ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:17px;border:2.5px solid #1C1C1E;z-index:19;pointer-events:none;animation:ring .5s ease-out forwards}
+.ring.user{border-color:#9A9BA3}
+@keyframes ring{to{transform:scale(2.2);opacity:0}}
+/* 确认卡：盖在舞台下半 */
+.confirm{position:absolute;left:14px;right:14px;bottom:154px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:8;transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s}
+.confirm.show{transform:none;opacity:1;pointer-events:auto}
+.confirm .t{font-size:16px;font-weight:600}
+.confirm .d{font-size:13px;color:#5F6068;margin-top:6px;line-height:1.6}
+.confirm .r{display:flex;gap:8px;margin-top:14px}
+.confirm button{flex:1;font:inherit;font-size:14px;padding:10px;border-radius:12px;border:none;cursor:pointer;background:#F2F2F4;color:#1C1C1E}
+.confirm button.p{background:#1C1C1E;color:#fff}
+/* 字幕：一行 */
+.cap{position:absolute;left:20px;right:110px;bottom:126px;height:22px;font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1C1C1E;display:flex;align-items:center;gap:6px}
+.cap.mika{color:#5F6068}
+.cap .ld{width:6px;height:6px;border-radius:3px;background:#5F6068;flex:none;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cap .caret{display:inline-block;width:1.5px;height:15px;background:#1C1C1E;margin-left:2px;vertical-align:-2px;animation:blink .8s infinite}
+/* 底部：和现在的通话坞一样 */
+.dock{position:absolute;left:12px;right:12px;bottom:14px;height:104px;background:#fff;border:1px solid #EDEDF0;border-radius:24px;padding:10px 12px}
+.bars{height:30px;display:flex;align-items:center;justify-content:center;gap:3px}
+.bars i{display:block;width:3px;border-radius:2px;background:#0A7CFF;height:4px;transition:height .12s}
+.bars.mk i{background:#5F6068}
+.row{display:flex;align-items:center;margin-top:10px}
+.rt{width:48px;height:48px;border-radius:24px;background:#F2F2F4;display:flex;align-items:center;justify-content:center}
+.rt svg{width:22px;height:22px;stroke:#1C1C1E;fill:none;stroke-width:1.8}
+.hang{height:48px;border-radius:24px;background:#FF3B30;color:#fff;display:flex;align-items:center;gap:6px;padding:0 20px;font-size:15px;font-weight:600;margin:0 auto}
+.hang svg{width:22px;height:22px;fill:#fff}
+/* 现在的样子 */
+.old{position:absolute;top:82px;left:0;right:0;bottom:130px;padding:8px 16px;display:none}
+.old .bub{align-self:flex-end;background:#1C1C1E;color:#fff;font-size:14px;padding:9px 13px;border-radius:16px;margin:6px 0 10px auto;width:max-content;max-width:80%}
+.old .task{background:#fff;border:1px solid #EDEDF0;border-radius:14px;padding:12px 14px;font-size:14px}
+.old .task .s{font-size:12px;color:#5F6068;margin-top:4px}
+.old .panel{margin-top:10px;background:#fff;border:1px solid #EDEDF0;border-radius:14px;padding:8px}
+.old .panel .pt{font-size:12px;padding:2px 6px 8px}
+.old .panel .pi{height:260px;background:#F2F2F4;border-radius:10px;display:flex;justify-content:center;overflow:hidden}
+.old .panel .pi>div{width:120px;height:260px;overflow:hidden;position:relative}
+.old .panel .pi .vs2{position:absolute;left:0;top:0;width:360px;height:778px;transform:scale(.334);transform-origin:0 0}
+
+/* ===== 虚拟屏里的「外卖」App（中性示意，不仿任何真实产品） ===== */
+.app{position:absolute;inset:0;background:#fff;font-size:15px;display:none}
+.app.on{display:block}
+.sb{height:36px}
+.splash{display:flex;align-items:center;justify-content:center;background:#FFF6E5}
+.splash .lg{width:96px;height:96px;border-radius:26px;background:#F5A623;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:700}
+.launcher{background:linear-gradient(#d9dde3,#c6ccd4)}
+.launcher .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 0;padding:120px 20px}
+.launcher .ic{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#1C1C1E}
+.launcher .ic i{width:56px;height:56px;border-radius:16px;background:#fff;margin-bottom:6px;opacity:.85}
+.launcher .ic.f i{background:#F5A623}
+.hd{padding:8px 16px 12px;background:#FFF6E5}
+.hd .loc{font-size:15px;font-weight:600;margin-bottom:10px}
+.search{height:44px;border-radius:22px;background:#fff;border:1.5px solid #F5A623;display:flex;align-items:center;padding:0 16px;color:#9A9BA3;font-size:15px}
+.search.typed{color:#1C1C1E}
+.search .caret2{width:2px;height:18px;background:#1C1C1E;margin-left:1px;animation:blink .8s infinite;display:none}
+.search.focus .caret2{display:block}
+.search .go{margin-left:auto;background:#F5A623;color:#fff;font-size:14px;padding:6px 14px;border-radius:16px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);padding:16px 10px;text-align:center;font-size:12px;color:#5F6068}
+.cats i{display:block;width:44px;height:44px;border-radius:22px;background:#F2F2F4;margin:0 auto 6px}
+.feed .it{display:flex;gap:12px;padding:12px 16px}
+.feed .it i{width:76px;height:76px;border-radius:12px;background:#EEE;flex:none}
+.feed .it b{font-weight:600;font-size:15px}
+.feed .it span{display:block;font-size:12px;color:#9A9BA3;margin-top:6px}
+.res .shop{padding:14px 16px;border-bottom:8px solid #F5F5F7}
+.res .shop b{font-size:16px}
+.res .shop .m{font-size:12px;color:#9A9BA3;margin:4px 0 12px}
+.res .dish{display:flex;gap:12px;align-items:center;padding:8px 0}
+.res .dish i{width:70px;height:70px;border-radius:10px;background:#EFE6DA;flex:none}
+.res .dish .n{font-size:15px;font-weight:500}
+.res .dish .p{font-size:15px;color:#E5484D;margin-top:8px;font-weight:600}
+.res .dish .add{margin-left:auto;background:#F5A623;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:20px 18px 26px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet .tt{font-size:17px;font-weight:600;margin-bottom:16px}
+.sheet .g{font-size:13px;color:#5F6068;margin:12px 0 8px}
+.sheet .op{display:flex;gap:10px}
+.sheet .op span{padding:8px 16px;border-radius:16px;background:#F2F2F4;font-size:14px;border:1.5px solid transparent}
+.sheet .op span.sel{background:#FFF6E5;border-color:#F5A623;color:#B46A00}
+.sheet .btm{display:flex;align-items:center;margin-top:26px}
+.sheet .btm .p{font-size:18px;color:#E5484D;font-weight:600}
+.sheet .btm .ad{margin-left:auto;background:#F5A623;color:#fff;padding:10px 20px;border-radius:20px;font-size:15px}
+.cartbar{position:absolute;left:12px;right:12px;bottom:20px;height:52px;border-radius:26px;background:#1C1C1E;color:#fff;display:none;align-items:center;padding:0 6px 0 20px;font-size:15px}
+.cartbar.show{display:flex}
+.cartbar .ck{margin-left:auto;background:#F5A623;padding:10px 20px;border-radius:20px}
+.order .bk{padding:10px 16px;font-size:17px;font-weight:600}
+.order .card{margin:10px 14px;background:#F7F7F8;border-radius:14px;padding:14px}
+.order .card .l{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.order .card .s{font-size:12px;color:#9A9BA3}
+.order .pay{position:absolute;left:0;right:0;bottom:0;height:76px;border-top:1px solid #EEE;display:flex;align-items:center;padding:0 16px;background:#fff}
+.order .pay .p{font-size:18px;color:#E5484D;font-weight:600}
+.order .pay .sub{margin-left:auto;background:#F5A623;color:#fff;padding:12px 26px;border-radius:22px;font-size:16px}
+</style></head><body>
+
+<div class="side">
+  <h1>实时模式</h1>
+  <p>不加新模式。语音通话里一有手机任务，Mika 的虚拟屏就变成整页的舞台：看得见它点哪，说一句就能改，碰一下就接手。第一期仍在 Mika 自己的虚拟屏上做，不碰你正在用的屏。</p>
+  <div class="now" id="nowT"></div>
+  <div class="what" id="nowD"></div>
+  <div class="seg" id="seg"></div>
+  <div class="st">对比</div>
+  <div class="seg" id="seg2"></div>
+</div>
+
+<div class="phone" id="phone">
+  <div class="head"><div class="ib"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="t" id="title">语音通话</div><div class="sp"></div></div>
+
+  <div class="idle" id="idle"><div class="ball"></div><div class="l">在听</div><div class="h">直接说，比如「帮我点一杯生椰拿铁」</div></div>
+
+  <div class="old" id="old">
+    <div class="bub">帮我在外卖上点一杯生椰拿铁</div>
+    <div class="task">点一杯生椰拿铁<div class="s">正在做 · 第 4 步 · 看屏幕</div></div>
+    <div class="panel"><div class="pt">点一杯生椰拿铁</div><div class="pi"><div><div class="vs2" id="vs2"></div></div></div></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="vwrap" id="vwrap">
+      <div class="tag" id="tag"></div>
+      <div class="vs" id="vs">
+        <div class="app launcher" data-s="launcher"><div class="sb"></div><div class="grid">
+          <div class="ic"><i></i>电话</div><div class="ic"><i></i>相机</div><div class="ic"><i></i>相册</div><div class="ic"><i></i>设置</div>
+          <div class="ic f"><i></i>外卖</div><div class="ic"><i></i>地图</div><div class="ic"><i></i>音乐</div><div class="ic"><i></i>日历</div></div></div>
+        <div class="app splash" data-s="splash"><div class="lg">外</div></div>
+        <div class="app" data-s="home"><div class="sb" style="background:#FFF6E5"></div>
+          <div class="hd"><div class="loc">送至 · 公司</div><div class="search" id="search"><span id="q">搜索商家或商品</span><span class="caret2"></span><span class="go" id="go">搜索</span></div></div>
+          <div class="cats"><div><i></i>美食</div><div><i></i>咖啡</div><div><i></i>甜点</div><div><i></i>超市</div><div><i></i>药品</div></div>
+          <div class="feed"><div class="it"><i></i><div><b>街角面馆</b><span>30 分钟 · 1.2km</span></div></div><div class="it"><i></i><div><b>小林寿司</b><span>35 分钟 · 2.0km</span></div></div><div class="it"><i></i><div><b>山野茶铺</b><span>25 分钟 · 0.8km</span></div></div></div>
+        </div>
+        <div class="app res" data-s="res"><div class="sb"></div>
+          <div style="padding:6px 16px 10px"><div class="search typed">生椰拿铁</div></div>
+          <div class="shop"><b>南门咖啡</b><div class="m">月售 3000+ · 20 分钟 · 0.6km</div>
+            <div class="dish"><i></i><div><div class="n">生椰拿铁</div><div class="p">¥18.9</div></div><span class="add" id="pick">选规格</span></div>
+            <div class="dish"><i></i><div><div class="n">冰美式</div><div class="p">¥14.9</div></div><span class="add">选规格</span></div></div>
+          <div class="shop"><b>转角咖啡</b><div class="m">月售 1200+ · 28 分钟 · 1.4km</div>
+            <div class="dish"><i></i><div><div class="n">生椰拿铁</div><div class="p">¥21.0</div></div><span class="add">选规格</span></div></div>
+          <div class="cartbar" id="cartbar">1 件 · ¥18.9<span class="ck" id="ck">去结算</span></div>
+          <div class="mask" id="mask" style="display:none"></div>
+          <div class="sheet" id="sheet" style="display:none"><div class="tt">生椰拿铁</div>
+            <div class="g">温度</div><div class="op"><span class="sel" id="hot">热</span><span id="ice">冰</span></div>
+            <div class="g">糖度</div><div class="op"><span class="sel" id="s0">标准糖</span><span id="s1">少糖</span><span id="s2">不加糖</span></div>
+            <div class="btm"><span class="p">¥18.9</span><span class="ad" id="addc">加入购物车</span></div></div>
+        </div>
+        <div class="app order" data-s="order"><div class="sb"></div><div class="bk">确认订单</div>
+          <div class="card"><div class="s">送至 公司 · 预计 20 分钟</div></div>
+          <div class="card"><b>南门咖啡</b><div class="l"><span>生椰拿铁 <span class="s" id="spec">冰 / 少糖</span></span><span>¥16.9</span></div><div class="l"><span class="s">配送费</span><span>¥2.0</span></div></div>
+          <div class="pay"><span>合计 </span><span class="p">&nbsp;¥18.9</span><span class="sub" id="submit">提交订单</span></div>
+        </div>
+        <div class="dot" id="dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm" id="confirm"><div class="t">要下单吗？</div><div class="d">南门咖啡 · 生椰拿铁 冰 / 少糖<br>合计 ¥18.9，付款由你来点。</div>
+    <div class="r"><button id="cNo">先不要</button><button class="p" id="cYes">我来付款</button></div></div>
+
+  <div class="cap" id="cap"></div>
+  <button class="chip hide" id="chip"></button>
+
+  <div class="dock"><div class="bars" id="bars"></div>
+    <div class="row">
+      <div class="rt"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div>
+      <div class="rt" style="margin-left:8px"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M8 14h8"/></svg></div>
+      <div class="hang"><svg viewBox="0 0 24 24"><path d="M12 9c-3.5 0-6.6 1-8.6 2.6-.5.4-.6 1.1-.3 1.6l1.4 2.2c.3.5 1 .7 1.5.4l2.3-1.2c.4-.2.7-.7.6-1.2l-.3-1.6c1-.4 2.2-.6 3.4-.6s2.4.2 3.4.6l-.3 1.6c-.1.5.2 1 .6 1.2l2.3 1.2c.5.3 1.2.1 1.5-.4l1.4-2.2c.3-.5.2-1.2-.3-1.6C18.6 10 15.5 9 12 9z"/></svg><span id="clock">0:12</span></div>
+      <div style="width:56px"></div>
+      <div class="rt"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></div>
+    </div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), S=.65;
+const vs=$('#vs'), dot=$('#dot'), chip=$('#chip'), tag=$('#tag'), cap=$('#cap'), vwrap=$('#vwrap');
+let run=0, state='', busy=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+class Stop{}
+const guard=id=>{if(id!==run) throw new Stop()};
+const w=async(id,ms)=>{await sleep(ms);guard(id)};
+
+/* 电平条 */
+const bars=$('#bars'); for(let i=0;i<34;i++) bars.appendChild(document.createElement('i'));
+let level='quiet';
+setInterval(()=>{[...bars.children].forEach((b,i)=>{const amp=level==='you'?24:level==='mika'?16:3;b.style.height=(4+Math.random()*amp*Math.sin(Math.PI*i/33))+'px'});bars.classList.toggle('mk',level==='mika')},120);
+let sec=12; setInterval(()=>{sec++;$('#clock').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
+
+/* 虚拟屏 */
+function screen(n){document.querySelectorAll('#vs .app').forEach(a=>a.classList.toggle('on',a.dataset.s===n));vs.dataset.cur=n;mirror()}
+function mirror(){const c=vs.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.querySelector('.dot')?.remove();$('#vs2').innerHTML='';c.style.transform='none';c.className='';$('#vs2').appendChild(c)}
+function at(sel){const r=$(sel).getBoundingClientRect(),b=vs.getBoundingClientRect();return[(r.left+r.width/2-b.left)/S,(r.top+r.height/2-b.top)/S]}
+function moveTo(x,y){dot.classList.add('show');dot.classList.remove('dim');dot.style.left=x+'px';dot.style.top=y+'px'}
+function ripple(x,y,user){const r=document.createElement('div');r.className='ring'+(user?' user':'');r.style.left=x+'px';r.style.top=y+'px';vs.appendChild(r);setTimeout(()=>r.remove(),520)}
+async function tap(id,sel,txt){if(txt)mika(txt);const[x,y]=at(sel);moveTo(x,y);await w(id,520);ripple(x,y);await w(id,260)}
+
+/* 字幕与界面状态 */
+function you(t,caret){cap.className='cap';cap.innerHTML=t+(caret?'<span class="caret"></span>':'')}
+function mika(t){cap.className='cap mika';cap.innerHTML='<span class="ld"></span>'+t}
+function setChip(t){if(!t){chip.classList.add('hide');return}chip.textContent=t;chip.classList.remove('hide')}
+function setTag(t){tag.textContent=t||'';tag.classList.toggle('show',!!t)}
+function frame(k){vwrap.classList.toggle('need',k==='need');vwrap.classList.toggle('mine',k==='mine')}
+function showStage(on){$('#stage').classList.toggle('show',on);$('#idle').style.opacity=on?0:1}
+
+function reset(){
+  screen('launcher');$('#q').textContent='搜索商家或商品';$('#search').className='search';
+  $('#sheet').style.display=$('#mask').style.display='none';$('#cartbar').classList.remove('show');
+  ['hot','s0'].forEach(i=>$('#'+i).classList.add('sel'));['ice','s1','s2'].forEach(i=>$('#'+i).classList.remove('sel'));
+  dot.className='dot';$('#confirm').classList.remove('show');frame();setTag();setChip();
+}
+
+/* ===== 每个状态 ===== */
+async function sayStream(id,text,speed=95){level='you';for(let i=1;i<=text.length;i++){you(text.slice(0,i),true);await w(id,speed)}}
+
+const S_={
+  listen:{t:'在听',d:'和现在的通话一样：中间的球、底部通话坞。还没有手机任务时，页面不出现屏幕。',async go(id){
+    reset();showStage(false);$('#title').textContent='语音通话';level='quiet';cap.innerHTML='';}},
+  prewarm:{t:'边说边准备',d:'你还在说，Mika 已经从半句话里认出要用「外卖」，先在虚拟屏上打开它、读好屏。左上角写「边听边准备」。<br><br>半句话只做打开、读屏这类无害动作，不会替你点任何东西。',async go(id){
+    reset();showStage(true);$('#title').textContent='语音通话';setTag('边听边准备');
+    const a='帮我在外卖上';await sayStream(id,a);
+    screen('splash');
+    await sayStream(id,a+'点一杯生椰拿铁，');
+    screen('home');
+    await sayStream(id,a+'点一杯生椰拿铁，南门那家');
+    level='quiet';you(a+'点一杯生椰拿铁，南门那家');await w(id,700);
+    if(auto) return pick('act');}},
+  act:{t:'正在做',d:'你说完，舞台上的触点就开始动：移到哪、在哪按下（一圈涟漪）、输入什么，一眼看得见。字幕只留一行，写它正在做的这一步。<br><br>下面的「停下」随时可按；直接说「停」也一样。',async go(id){
+    if(vs.dataset.cur!=='home'&&vs.dataset.cur!=='res'){reset();screen('home')}
+    showStage(true);setTag();frame();setChip('停下');$('#title').textContent='点一杯生椰拿铁';
+    if(vs.dataset.cur==='home'){
+      level='mika';mika('好，我来点');await w(id,900);level='quiet';
+      await tap(id,'#search','点搜索框');$('#search').className='search focus';
+      mika('输入「生椰拿铁」');const q='生椰拿铁';$('#q').textContent='';$('#search').classList.add('typed');
+      for(let i=1;i<=q.length;i++){$('#q').textContent=q.slice(0,i);await w(id,140)}
+      await tap(id,'#go','搜索');screen('res');await w(id,500);
+    }
+    if($('#sheet').style.display==='none'){await tap(id,'#pick','打开南门咖啡的生椰拿铁');$('#mask').style.display=$('#sheet').style.display='block';mirror()}
+    mika('选规格');await w(id,1200);
+    if(auto) return pick('steer');}},
+  steer:{t:'中途插话',d:'不用等它做完，直接说「要冰的，少糖」。字幕先显示你的话，Mika 马上按新要求改，在飞的那一步被打断，不用重来。<br><br>现在的插话机制本来就有，这里只是让它看得见。',async go(id){
+    if(vs.dataset.cur!=='res'||$('#sheet').style.display==='none'){reset();screen('res');$('#mask').style.display=$('#sheet').style.display='block'}
+    showStage(true);setTag();frame();setChip('停下');$('#title').textContent='点一杯生椰拿铁';
+    await sayStream(id,'要冰的，少糖',120);level='quiet';await w(id,400);
+    level='mika';mika('好，冰的、少糖');await w(id,800);level='quiet';
+    await tap(id,'#ice','选「冰」');$('#hot').classList.remove('sel');$('#ice').classList.add('sel');
+    await tap(id,'#s1','选「少糖」');$('#s0').classList.remove('sel');$('#s1').classList.add('sel');
+    await tap(id,'#addc','加入购物车');$('#sheet').style.display=$('#mask').style.display='none';$('#cartbar').classList.add('show');mirror();
+    await tap(id,'#ck','去结算');screen('order');await w(id,700);
+    if(auto) return pick('confirm');}},
+  confirm:{t:'要你确认',d:'到了付款这一步，舞台换成现在「需要你」的橙色光圈，确认卡盖在屏幕下半，Mika 也会说一句「要下单吗」。<br><br>用的是现有的确认机制，付款照旧交给你自己点。',async go(id){
+    if(vs.dataset.cur!=='order'){reset();screen('order')}
+    showStage(true);setTag('等你确认');setChip();$('#title').textContent='点一杯生椰拿铁';
+    const[x,y]=at('#submit');moveTo(x,y);dot.classList.add('dim');
+    frame('need');level='mika';mika('要下单吗？合计 18.9');await w(id,1400);level='quiet';
+    $('#confirm').classList.add('show');}},
+  mine:{t:'你接手',d:'在舞台上碰一下，Mika 立刻停手（正在按的那一下做完为止），触点消失，边框变黑，左上角写「你在操作」。你直接在画面上点就是在操作那块屏。<br><br>点「交还 Mika」，它先重读屏幕，看你改了什么再接着做。',async go(id){
+    if(vs.dataset.cur==='launcher'){screen('res')}
+    showStage(true);$('#confirm').classList.remove('show');dot.classList.remove('show');
+    frame('mine');setTag('你在操作');setChip('交还 Mika');level='quiet';you('你在操作，Mika 等着');}},
+  paused:{t:'停下',d:'按「停下」或说「停 / 等一下」，本地直接停，不等模型回话。触点变淡、停在原处，屏幕保持原样。<br><br>按「继续」或说「继续」接着做。',async go(id){
+    showStage(true);if(vs.dataset.cur==='launcher')screen('home');
+    $('#confirm').classList.remove('show');dot.classList.add('dim');frame();setTag('已停下');setChip('继续');level='quiet';mika('停下了，说「继续」接着做');}},
+  old:{t:'现在的样子',d:'现在通话里有任务时：对话流里一张任务卡，点「看屏幕」才出一块 260dp 的小画面，看不到点在哪，插话、接手都要回到聊天里。',async go(id){}},
+};
+
+const order=['listen','prewarm','act','steer','confirm','mine','paused'];
+const seg=$('#seg'),seg2=$('#seg2');
+const pb=document.createElement('button');pb.className='play';pb.textContent='▶ 从头连着放';pb.onclick=()=>{auto=true;pick('listen');setTimeout(()=>{if(auto&&state==='listen')pick('prewarm')},1500)};seg.appendChild(pb);
+order.forEach(k=>{const b=document.createElement('button');b.textContent=S_[k].t;b.dataset.k=k;b.onclick=()=>{auto=false;pick(k)};seg.appendChild(b)});
+const ob=document.createElement('button');ob.textContent='现在的样子';ob.dataset.k='old';ob.onclick=()=>{auto=false;pick('old')};seg2.appendChild(ob);
+let auto=false, resumeTo='act';
+
+function pick(k){
+  run++;const id=run;state=k;
+  document.querySelectorAll('.seg button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#nowT').textContent=S_[k].t;$('#nowD').innerHTML=S_[k].d;
+  const old=k==='old';$('#old').style.display=old?'block':'none';$('.cap').style.display=old?'none':'flex';
+  if(old){showStage(false);$('#idle').style.opacity=0;$('#title').textContent='语音通话';reset();screen('res');$('#mask').style.display=$('#sheet').style.display='block';mirror();level='quiet';return}
+  S_[k].go(id).catch(e=>{if(!(e instanceof Stop))throw e});
+}
+function nextFromScreen(){const c=vs.dataset.cur;return c==='order'?'confirm':(c==='res'&&$('#sheet').style.display!=='none')?($('#ice').classList.contains('sel')?'steer':'act'):'act'}
+
+/* 手机里的交互 */
+vs.addEventListener('click',e=>{
+  const b=vs.getBoundingClientRect(),x=(e.clientX-b.left)/S,y=(e.clientY-b.top)/S;
+  if(state==='mine'){ripple(x,y,true);return}
+  if(['act','steer','prewarm','paused'].includes(state)){auto=false;ripple(x,y,true);pick('mine')}
+});
+chip.onclick=()=>{auto=false;
+  if(state==='mine'||state==='paused'){const n=nextFromScreen();run++;const id=run;level='mika';mika(state==='mine'?'我先看看你改了什么':'继续');setChip();
+    sleep(1100).then(()=>{if(id===run)pick(n)});}
+  else pick('paused');
+};
+$('#cYes').onclick=()=>{auto=false;pick('mine');setTag('轮到你付款');you('轮到你点「提交订单」付款')};
+$('#cNo').onclick=()=>{auto=false;pick('paused');mika('好，先不下单，东西留在购物车')};
+
+reset();pick('listen');
+</script></body></html>

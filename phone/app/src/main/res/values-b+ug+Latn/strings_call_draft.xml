@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_draft_title">Iz qoghlash uchurining deslepki nusxisi</string>
+    <string name="calls_draft_edit">Tehrirlesh</string>
+    <string name="calls_draft_copy">Köchürüsh</string>
+    <string name="calls_draft_copied">Köchürüldi</string>
+    <string name="calls_draft_saved">Deslepki nusxa saqlandi</string>
+    <string name="calls_draft_save_failed">Deslepki nusxini saqlash meghlup boldi, qayta sinang.</string>
+    <string name="calls_draft_create">Iz qoghlash uchuri yëzish</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Pair a remote gateway</string>
+    <string name="relay_pair_sub">Create a pairing code on the gateway web page, then enter its address and code below.</string>
+    <string name="relay_gateway">Gateway</string>
+    <string name="relay_code">Pairing code</string>
+    <string name="relay_code_hint">One-time code from your gateway</string>
+    <string name="relay_pair">Pair gateway</string>
+    <string name="relay_busy">Please wait…</string>
+    <string name="relay_enable">Allow remote access</string>
+    <string name="relay_disabled">Paired. Remote access is off</string>
+    <string name="relay_online">Gateway connected. Waiting for CLI / MCP requests</string>
+    <string name="relay_connecting">Connecting to the remote gateway…</string>
+    <string name="relay_offline">Connection lost. Reconnecting automatically</string>
+    <string name="relay_unauthorized">Pairing expired or revoked. Pair the gateway again</string>
+    <string name="relay_copy_address">Copy MCP address</string>
+    <string name="relay_client_help">Copy the config to your MCP client on the computer to connect.</string>
+    <string name="relay_unpair">Unpair gateway</string>
+    <string name="relay_unpair_body">Disconnect this phone from the gateway. An internet connection is required. The phone access token stays unchanged.</string>
+    <string name="relay_failed">Couldn’t finish. Check the gateway address, internet connection and pairing code. If unpairing failed, access is off; retry or revoke the phone on the gateway.</string>
+    <string name="relay_pair_rejected">The gateway rejected this pairing code. It may be wrong, expired or already used. Create a new code on the gateway and try again.</string>
+    <string name="relay_pair_rate_limited">The gateway is getting too many pairing requests and refused this one. Wait a minute, then try again.</string>
+    <string name="relay_incompatible">Update Mika and the gateway to matching versions</string>
+    <string name="relay_intro">The gateway forwards the CLI and MCP requests normally sent over Wi-Fi / LAN to your phone for remote access. Deploy it on your own public server before pairing.</string>
+    <string name="relay_web_new_code">New code</string>
+    <string name="relay_web_approved">authorized %1$s</string>
+    <string name="relay_web_used">used %1$s</string>
+    <string name="relay_web_remove">Remove</string>
+    <string name="ts_starting">Connecting to Tailscale…</string>
+    <string name="ts_wait_funnel">Signed in as %1$s, public access not on yet</string>
+    <string name="ts_failed">Connection error, retrying</string>
+    <string name="ts_login_title">Sign in to Tailscale</string>
+    <string name="ts_login_sub">Sign in or sign up (free) in the browser. This phone joins your Tailscale network.</string>
+    <string name="ts_login">Sign in</string>
+    <string name="ts_funnel">Turn on</string>
+    <string name="ts_logout">Sign out of Tailscale</string>
+    <string name="ts_logout_body">This phone leaves your Tailscale network, its address stops working and remote access turns off. Web AI authorizations are revoked too.</string>
+    <string name="ts_cancel">Not now</string>
+    <string name="ts_funnel_pending">One step left</string>
+    <string name="ts_funnel_body">Signed in as %1$s. On the page that opened, tap “Enable Funnel” to give this phone a public address. You only need to do this once.</string>
+    <string name="ts_ready_title">Reachable from anywhere</string>
+    <string name="ts_ready_sub">Via Tailscale · %1$s</string>
+    <string name="ts_logout_sub">Turns off remote connection and revokes web AI authorizations</string>
+    <string name="relay_use_gateway">Use your own server (self-hosted gateway)</string>
+    <string name="relay_use_tailscale">Use Tailscale instead</string>
+</resources>

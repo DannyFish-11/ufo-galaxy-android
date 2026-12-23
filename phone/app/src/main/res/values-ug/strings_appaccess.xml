@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">ئەپ زىيارىتى</string>
+    <string name="appaccess_intro">مۇكا ئاچالايدىغان ۋە مەشغۇلات قىلالايدىغان ئەپلەرنى تاللاڭ.</string>
+    <string name="appaccess_unavailable">ئەپ زىيارىتى تەڭشىكىنى ئوقۇغىلى بولمىدى، ھازىرچە ھەممىسىگە ئىجازەت بېرىلدى. ئەسلىگە قايتۇرغاندىن كېيىن قايتا تەڭشىگىلى بولىدۇ.</string>
+    <string name="appaccess_reset">ئەپ زىيارىتىنى ئەسلىگە قايتۇرۇش</string>
+    <string name="appaccess_search">ئەپ ئىزدەش</string>
+    <string name="appaccess_blocked">چەكلەندى</string>
+    <string name="appaccess_revoke_share">%1$s نىڭ ئېكران ھەمبەھىرلەش ئىجازىتىنى بىكار قىلىش</string>
+    <string name="appaccess_error_save">ساقلاش مەغلۇپ بولدى</string>
+    <string name="appaccess_error_load">ئەپ تىزىملىكىنى ئوقۇش مەغلۇپ بولدى</string>
+    <string name="appaccess_share_title">%1$s نىڭ ئېكرانىنى ھەمبەھىرلەش</string>
+    <string name="appaccess_share_body">بۇ ئەپ چەكلەنگەن. ئېكران ھەمبەھىرلەش ئىجازىتى پەقەت سىز تەشەببۇسكارلىق بىلەن ھەمبەھىرلىگەندىلا ئىشلىتىلىدۇ، ئاپتوماتىك ئوقۇش ۋە مەشغۇلات قىلىش يەنىلا مەنئى قىلىنىدۇ.</string>
+    <string name="appaccess_share_allow">پەقەت ئېكران ھەمبەھىرلەشكىلا ئىجازەت بېرىش</string>
+    <string name="appaccess_share_unblock">بۇ ئەپكە ئىجازەت بېرىش</string>
+    <string name="appaccess_share_cancel">ھەمبەھىرلەشنى بىكار قىلىش</string>
+    <string name="appaccess_share_expired">ئېكران ھەمبەھىرلەش ئىجازىتى ئىناۋەتسىز بولدى، ئېكراننى قايتا كېسىڭ</string>
+    <string name="appaccess_unavailable_title">ئەپ زىيارىتى تەڭشىكىنى ئىشلەتكىلى بولمايدۇ</string>
+    <string name="appaccess_loading">ئەپ تىزىملىكى ئوقۇلۇۋاتىدۇ…</string>
+    <string name="appaccess_empty_search">ماس كېلىدىغان ئەپ يوق</string>
+    <string name="appaccess_clear_search">ئىزدەشنى تازىلاش</string>
+    <string name="appaccess_empty_apps">قوزغاتقىلى بولىدىغان ئەپ تېپىلمىدى</string>
+    <string name="appaccess_all_apps">بارلىق ئەپلەر</string>
+    <string name="appaccess_blocked_count">%1$d ئەپ چەكلەندى</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_edge_reveal">كاپسۇلنى كۆرسىتىش</string>
+    <string name="capsule_hide_at_edge">گىرۋەككە چاپلاشقاندا ئاپتوماتىك يوشۇرۇش</string>
+    <string name="capsule_hide_fullscreen">پۈتۈن ئېكران ھالىتىدە كاپسۇلنى يوشۇرۇش</string>
+    <string name="capsule_tile_label">مۇكا كاپسۇلى</string>
+    <string name="capsule_tile_enabled">تېز تەڭشەككە قوشۇشقا يول قويۇش</string>
+    <string name="capsule_tile_setup">مۇكانى ئېچىپ، تېلېفون مەشغۇلاتىنى تەڭشەپ بولغاندىن كېيىن لەيلىمە كاپسۇلنى ئىشلىتىڭ.</string>
+    <string name="pip_size_smaller">كۆرۈنۈشنى كىچىكلىتىش</string>
+    <string name="pip_size_larger">كۆرۈنۈشنى چوڭايتىش</string>
+    <string name="pip_size_reset">كۆڭۈلدىكى چوڭلۇققا قايتۇرۇش</string>
+</resources>

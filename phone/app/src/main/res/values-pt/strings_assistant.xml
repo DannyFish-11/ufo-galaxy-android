@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Pergunte ao Mika…</string>
+    <string name="assistant_this_screen">esta tela</string>
+    <string name="assistant_screen_reading">Lendo a tela…</string>
+    <string name="assistant_screen_of">A tela de %1$s será enviada</string>
+    <string name="assistant_screen_dropped">A tela de %1$s não será enviada</string>
+    <string name="assistant_screen_blocked">Não é possível ver a tela de %1$s</string>
+    <string name="assistant_screen_remove">Não enviar</string>
+    <string name="assistant_screen_add">Enviar tela</string>
+    <string name="assistant_share_blocked">%1$s ainda não está compartilhado com o Mika</string>
+    <string name="assistant_mic">Segure para falar, toque para ditar</string>
+    <string name="assistant_role_title">Assistente digital padrão</string>
+    <string name="assistant_role_on">Mantenha pressionado o botão liga/desliga ou início para chamar o Mika com a tela atual</string>
+    <string name="assistant_role_off">Defina o Mika como assistente digital padrão para chamá-lo com um toque longo, sem a cápsula</string>
+    <string name="assistant_role_held">Ativado</string>
+    <string name="assistant_role_not_held">Desativado</string>
+    <string name="assistant_role_set_now">Definir com o ajudante integrado</string>
+    <string name="assistant_role_set_failed">Não foi possível definir. Escolha o Mika nas configurações do sistema.</string>
+</resources>

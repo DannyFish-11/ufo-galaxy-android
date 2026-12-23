@@ -1,0 +1,1 @@
+List a directory under /workspace or /opt/mika/skills: each entry has path, type (file, dir, link, other), size for files and mtime (UTC). Not recursive unless recursive is true; links are listed, not followed. Filter by name with glob. At most maxEntries entries; truncated tells you when more were left out. For granted /folders paths use list_device_files.

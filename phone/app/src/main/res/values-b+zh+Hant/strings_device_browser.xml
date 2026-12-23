@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">手機檔案</string>
+    <string name="device_browser_roots">已授權的資料夾</string>
+    <string name="device_browser_retry">無法讀取檔案</string>
+    <string name="device_browser_empty">這個資料夾是空的</string>
+    <string name="device_browser_more">載入更多</string>
+    <string name="device_browser_add">加入已選檔案（%1$d）</string>
+    <string name="device_browser_cancel">取消</string>
+    <string name="device_browser_history">本對話的匯入紀錄</string>
+    <string name="device_browser_show_files">瀏覽檔案</string>
+    <string name="device_browser_history_hint">匯入紀錄中的副本可能已刪除，可在檔案庫查看。</string>
+    <string name="device_browser_search">搜尋檔案</string>
+    <string name="device_browser_truncated">結果可能不完整。若要尋找雲端檔案，請進入對應的資料夾搜尋。</string>
+    <string name="device_browser_manage">管理資料夾</string>
+    <string name="device_browser_no_folders">新增資料夾後，就能在這裡挑選手機裡的檔案。</string>
+    <string name="device_browser_no_history">這個對話還沒匯入過檔案</string>
+    <string name="device_browser_partial">部分檔案可能未列出。</string>
+    <string name="device_browser_download">只顯示直接存放在這裡的檔案</string>
+</resources>

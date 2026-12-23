@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_task_dial_now">Hazir tëlëfon qilish</string>
+    <string name="calls_task_dial_locked">Ëkran quluplan\'ghandin këyin tëlëfon qilish</string>
+    <string name="calls_task_dial_locked_note">45 sëkunt ichide ëkranni quluplang. Muka bu qëtimqi nomur, SIM we wezipe boyiche bir qëtim tëlëfon qilip baqidu, uqturushtin bikar qilghili bolidu. Peqet ëkran öchken, tëlëfon\'gha yenila biwasite kirgili bolidighan ehwalda tëlëfon qilinmaydu.</string>
+    <string name="calls_task_dial_locked_confirm">Jezmlep, ëkran quluplinishini kütüsh</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Mika’ya sor…</string>
+    <string name="assistant_this_screen">bu ekran</string>
+    <string name="assistant_screen_reading">Ekran okunuyor…</string>
+    <string name="assistant_screen_of">%1$s ekranı gönderilecek</string>
+    <string name="assistant_screen_dropped">%1$s ekranı gönderilmeyecek</string>
+    <string name="assistant_screen_blocked">%1$s ekranı görülemiyor</string>
+    <string name="assistant_screen_remove">Gönderme</string>
+    <string name="assistant_screen_add">Ekranı gönder</string>
+    <string name="assistant_share_blocked">%1$s henüz Mika ile paylaşılmadı</string>
+    <string name="assistant_mic">Konuşmak için basılı tutun, yazdırmak için dokunun</string>
+    <string name="assistant_role_title">Varsayılan dijital asistan</string>
+    <string name="assistant_role_on">Mika’yı geçerli ekranla çağırmak için güç veya ana ekran düğmesine uzun basın</string>
+    <string name="assistant_role_off">Kapsül olmadan uzun basışla çağırmak için Mika’yı varsayılan dijital asistan yapın</string>
+    <string name="assistant_role_held">Açık</string>
+    <string name="assistant_role_not_held">Kapalı</string>
+    <string name="assistant_role_set_now">Yerleşik yardımcıyla ayarla</string>
+    <string name="assistant_role_set_failed">Ayarlanamadı. Sistem ayarlarında Mika’yı seçin.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_draft_title">ئىز قوغلاش ئۇچۇرىنىڭ دەسلەپكى نۇسخىسى</string>
+    <string name="calls_draft_edit">تەھرىرلەش</string>
+    <string name="calls_draft_copy">كۆچۈرۈش</string>
+    <string name="calls_draft_copied">كۆچۈرۈلدى</string>
+    <string name="calls_draft_saved">دەسلەپكى نۇسخا ساقلاندى</string>
+    <string name="calls_draft_save_failed">دەسلەپكى نۇسخىنى ساقلاش مەغلۇپ بولدى، قايتا سىناڭ.</string>
+    <string name="calls_draft_create">ئىز قوغلاش ئۇچۇرى يېزىش</string>
+</resources>

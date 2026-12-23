@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">بۇ سۆھبەتتىكى %1$d ۋەزىپە توختىتىلدى.</string>
+    <string name="channel_stop_none">بۇ سۆھبەتتە ئىجرا بولۇۋاتقان ياكى ئۆچىرەتتىكى ۋەزىپە يوق.</string>
+</resources>

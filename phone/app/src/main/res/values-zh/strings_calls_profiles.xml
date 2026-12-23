@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">实时语音服务</string>
+    <string name="calls_voice_profiles_intro">可保存多套实时语音配置。接听和拨打默认使用同一套，单次拨打可另行选择。</string>
+    <string name="calls_voice_selected">当前默认配置</string>
+    <string name="calls_voice_status_untested">待测试连接</string>
+    <string name="calls_voice_status_tested">连接已测试</string>
+    <string name="calls_voice_select">设为默认</string>
+    <string name="calls_voice_delete">删除配置</string>
+    <string name="calls_voice_delete_confirm">要删除“%1$s”及保存在本机的凭据吗？已有通话记录不会删除。</string>
+    <string name="calls_voice_test">测试连接</string>
+    <string name="calls_voice_testing">正在测试…</string>
+    <string name="calls_voice_add">添加实时语音配置</string>
+    <string name="calls_voice_edit">编辑实时语音配置</string>
+    <string name="calls_voice_name">配置名称</string>
+    <string name="calls_voice_endpoint">接口地址（wss）</string>
+    <string name="calls_voice_model">实时对话模型</string>
+    <string name="calls_voice_default_name">默认实时语音</string>
+    <string name="calls_voice_protocol">一体化实时语音：识别、对话和发声由同一服务完成。</string>
+    <string name="calls_voice_credentials_keep">留空则保留已存凭据；填写新凭据会替换原值，并需要重新测试连接。</string>
+</resources>

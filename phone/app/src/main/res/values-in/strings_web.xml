@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">Masuk di browser Mika, lalu ketuk “Selesai”</string>
+    <string name="web_takeover_waiting">Mika menunggu Anda: %1$s</string>
+    <string name="web_reason_security">Pemeriksaan keamanan</string>
+    <string name="kept_notif_title">Halaman web berjalan di latar belakang</string>
+    <string name="kept_row_detail">%1$s · ditutup dalam %2$s</string>
+    <string name="kept_close">Tutup halaman</string>
+    <string name="kept_open_chat">Buka obrolan</string>
+    <string name="kept_row_title">Halaman ini terus berjalan di latar belakang</string>
+    <string name="kept_row_close">Tutup</string>
+    <string name="kept_closed_note">Halaman latar belakang ditutup (%1$s)</string>
+    <string name="kept_closed_plain">Halaman latar belakang ditutup</string>
+    <string name="kept_reason_expired">waktu habis</string>
+    <string name="kept_reason_memory">diambil kembali oleh sistem karena memori</string>
+    <string name="kept_reason_crashed">halaman mogok</string>
+    <string name="kept_reason_user">Anda menutupnya</string>
+    <string name="kept_reason_replaced">halaman lain dipertahankan</string>
+    <string name="kept_reason_app_exit">Mika keluar</string>
+    <string name="kept_chat_sub">1 halaman web berjalan di latar belakang</string>
+    <string name="kept_capsule">Halaman latar belakang berjalan</string>
+    <string name="kept_card_title">Halaman latar belakang</string>
+    <string name="kept_card_left">Sisa %1$s</string>
+    <string name="kept_card_from">Dari obrolan “%1$s”</string>
+    <string name="kept_card_live">Tampilan langsung</string>
+    <string name="kept_hm">%1$d jam %2$d mnt</string>
+    <string name="kept_h">%1$d jam</string>
+    <string name="kept_m">%1$d mnt</string>
+</resources>

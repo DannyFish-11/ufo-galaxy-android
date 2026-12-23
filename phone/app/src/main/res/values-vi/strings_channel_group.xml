@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Máy chủ &amp; nhóm</string>
+    <string name="channel_group_allow_title">Cho phép nhắc tên trong nhóm &amp; máy chủ</string>
+    <string name="channel_group_anyone_title">Cho phép mọi người khi nhắc tên</string>
+    <string name="channel_group_anyone_sub">Người khác chỉ trò chuyện được; không dùng được điện thoại hay thông tin cá nhân của bạn.</string>
+    <string name="channel_group_phone_others_title">Cho phép người khác chạy tác vụ điện thoại</string>
+    <string name="channel_group_phone_warn_title">Cho phép người khác điều khiển điện thoại?</string>
+    <string name="channel_group_phone_warn_body">Bất kỳ ai trong nhóm nhắc tên Mika đều có thể mở ứng dụng, chạy tác vụ trên điện thoại của bạn và xem kết quả, và Mika có thể dùng thông tin bạn đã lưu cho họ. Chỉ bật trong nhóm nhỏ bạn tin tưởng. Tin nhắn nhóm không bao giờ mở khóa màn hình của bạn.</string>
+    <string name="channel_group_phone_warn_confirm">Cho phép</string>
+    <string name="channel_group_setup_title">Cách thiết lập cho máy chủ &amp; nhóm</string>
+</resources>

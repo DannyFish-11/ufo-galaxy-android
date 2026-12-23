@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">已連線</string>
+    <string name="telegram_status_connecting">連線中</string>
+    <string name="telegram_status_paused">已暫停</string>
+    <string name="telegram_status_failed">連線異常</string>
+    <string name="telegram_status_rebind">需重新配對</string>
+    <string name="telegram_status_disconnected">未連接</string>
+
+    <string name="telegram_state_connected">Telegram 機器人運行中</string>
+    <string name="telegram_state_connecting">正在連線 Telegram…</string>
+    <string name="telegram_state_connecting_sub">等待新訊息</string>
+    <string name="telegram_state_paused">Telegram 已暫停</string>
+    <string name="telegram_state_paused_sub">開啟「接收 Telegram 訊息」即可恢復</string>
+    <string name="telegram_state_failed">連線錯誤</string>
+    <string name="telegram_state_unbound">尚未配對</string>
+
+    <string name="telegram_setup_guide_label">快速設定</string>
+    <string name="telegram_setup_guide_note">每位使用者使用自己的私有 Telegram 機器人，訊息直連官方介面，不經過任何第三方伺服器。</string>
+    <string name="telegram_step1_title">1. 在 @BotFather 建立機器人</string>
+    <string name="telegram_step1_sub">點「開啟」，把已複製的 /newbot 傳給 @BotFather，依提示命名。</string>
+    <string name="telegram_open_botfather">開啟</string>
+    <string name="telegram_step2_title">2. 複製 HTTP API 權杖</string>
+    <string name="telegram_step2_sub">把 @BotFather 回覆的權杖貼到下方。</string>
+
+    <string name="telegram_token_label">機器人權杖</string>
+    <string name="telegram_bot_token">API 權杖</string>
+    <string name="telegram_paste">貼上</string>
+    <string name="telegram_token_privacy_note">安全儲存在你的手機本機，僅直接傳送給 Telegram。</string>
+    <string name="telegram_verify_and_pair">驗證並配對</string>
+    <string name="telegram_verifying">正在驗證機器人…</string>
+    <string name="telegram_token_invalid">這不像有效的 Telegram 機器人權杖（格式應為 123456789:ABC…）</string>
+    <string name="telegram_verify_failed">無法驗證機器人權杖，請檢查網路和權杖內容。</string>
+
+    <string name="telegram_pair_step2_label">配對你的 Telegram 帳號</string>
+    <string name="telegram_pair_qr_hint">點「在 Telegram 中開啟」，再點 Start。</string>
+    <string name="telegram_open_in_telegram">在 Telegram 中開啟</string>
+    <string name="telegram_copy_pair_link">複製連結</string>
+    <string name="telegram_pair_failed">配對失敗或已逾時，請重試。</string>
+    <string name="telegram_pair_welcome">已連線 Mika！現在可以在這裡傳送任務、提問或圖片。</string>
+
+    <string name="telegram_connection">連線設定</string>
+    <string name="telegram_receive">接收 Telegram 訊息</string>
+    <string name="telegram_bot_label">機器人</string>
+    <string name="telegram_owner_label">已配對機主</string>
+    <string name="telegram_test_send">傳送測試訊息</string>
+    <string name="telegram_open_bot_chat">開啟對話</string>
+    <string name="telegram_test_message">來自 Mika 的測試訊息：Telegram 投遞運作正常。</string>
+    <string name="telegram_test_ok">測試訊息已傳送至 Telegram</string>
+    <string name="telegram_unbind">解除綁定</string>
+    <string name="telegram_unbind_confirm">確定移除已儲存的機器人權杖並解除綁定目前的 Telegram 帳號嗎？之後可隨時重新配對。</string>
+    <string name="telegram_action_failed">無法更新 Telegram 設定</string>
+
+    <string name="telegram_capabilities">支援能力</string>
+    <string name="telegram_supported">已支援</string>
+    <string name="telegram_cap_text">文字任務與追問回覆</string>
+    <string name="telegram_cap_images">收發圖片附件</string>
+    <string name="telegram_cap_long_replies">超長回覆自動分段（4096+ 字元）</string>
+    <string name="telegram_cap_phone">遠端控制手機任務</string>
+    <string name="telegram_footer">私訊：只有你配對的 Telegram 帳號能在這裡與 Mika 對話。群組與其他人都會被忽略，除非你開啟了「伺服器與群組」。</string>
+
+    <string name="telegram_notif_title">Mika Telegram 運行中</string>
+    <string name="telegram_notif_body">正在監聽來自已配對 Telegram 帳號的私訊指令</string>
+    <string name="telegram_turn_off">關閉</string>
+    <string name="telegram_image_receive_failed">圖片接收失敗，本次未啟動任務，請減少圖片數量或大小後重試。</string>
+    <string name="telegram_group_step1_title">1. 把機器人加進群組</string>
+    <string name="telegram_group_step1_sub">在 Telegram 群組裡點群組名稱 → 新增成員，搜尋你的機器人並加入。</string>
+    <string name="telegram_group_step2_title">2. 讓機器人看得到 @</string>
+    <string name="telegram_group_step2_sub">傳 /setprivacy 給 @BotFather，選你的機器人，再選 Disable。</string>
+    <string name="telegram_group_admin_alt">讓機器人看到群組裡的 @ 的另一種做法：把它設為群組管理員。</string>
+    <string name="telegram_group_step3_title">3. 在群組裡 @機器人</string>
+    <string name="telegram_group_step3_sub">傳「@你的機器人 + 要辦的事」。</string>
+</resources>

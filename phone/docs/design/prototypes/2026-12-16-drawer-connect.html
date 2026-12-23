@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>侧栏 · 让 AI 用 Mika、消息渠道、浏览器放上来（可点击）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;min-height:100vh;display:flex;justify-content:center;gap:36px;padding:28px 24px}
+.side{width:270px;padding-top:10px}
+.side h1{font-size:18px;font-weight:600;margin-bottom:8px}
+.side p{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px}
+.side .now{font-size:14px;font-weight:600;margin-bottom:4px}
+.side .what{font-size:13px;color:#5F6068;line-height:1.65;margin-bottom:22px;min-height:88px}
+.side .st{font-size:12px;color:#9A9BA3;margin-bottom:6px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg button{font:inherit;font-size:13px;text-align:left;padding:8px 12px;border-radius:10px;border:none;background:#fff;color:#1C1C1E;cursor:pointer}
+.seg button.on{background:#1C1C1E;color:#fff}
+.phone{width:360px;height:760px;background:#fff;border-radius:34px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.12);overflow:hidden;position:relative;flex:none}
+.bar{height:34px}
+/* 侧栏 */
+.dr{position:absolute;top:34px;bottom:0;left:0;right:0;display:flex;flex-direction:column}
+.mast{height:64px;display:flex;align-items:center;padding:0 20px 0 22px}
+.logo{width:28px;height:28px;border-radius:7px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.logo i{display:block;width:14px;height:10px;border:3px solid #fff;border-top:none;border-radius:0 0 3px 3px}
+.mast .n{font-size:21px;font-weight:600;flex:1}
+.circ{width:44px;height:44px;border-radius:22px;border:1px solid #ECECEF;display:flex;align-items:center;justify-content:center}
+.scroll{flex:1;overflow-y:auto;padding:6px 0 80px}
+.nav{padding:4px 10px}
+.nv{display:flex;align-items:center;height:38px;padding:0 12px;border-radius:12px;cursor:pointer;font-size:15.5px;gap:14px}
+.nv:hover{background:#F4F4F6}
+.nv svg{width:20px;height:20px;flex:none}
+.nv .chev{color:#B5B5BB;font-size:15px;margin-left:-6px;transition:transform .2s}
+.nv .chev.open{transform:rotate(90deg)}
+.drawer{background:#F6F6F8;border-radius:14px;margin-top:2px}
+.new{position:relative}
+.new::after{content:'';position:absolute;left:4px;top:50%;width:4px;height:4px;border-radius:2px;background:#1C1C1E;transform:translateY(-50%);opacity:0}
+.cap{font-size:12px;color:#9A9BA3;padding:18px 22px 6px}
+.cv{padding:8px 22px;display:flex;gap:10px;cursor:pointer}
+.cv .t{font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .s{font-size:12px;color:#9A9BA3;margin-top:2px}
+.cv .tm{font-size:12.5px;color:#9A9BA3;padding-top:2px}
+.foot{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;gap:10px;padding:0 14px;background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.search{flex:1;height:44px;border-radius:22px;border:1px solid #ECECEF;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:15px;color:#A0A1A8;background:#fff}
+/* 进去的一页 */
+.pg{position:absolute;top:34px;bottom:0;left:0;right:0;background:#F2F2F5;display:none}
+.pg.on{display:block}
+.top{height:52px;display:flex;align-items:center;padding:0 12px;font-size:17px;font-weight:600;position:relative}
+.top .back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;cursor:pointer;border-radius:18px}
+.top .t{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.body{position:absolute;top:52px;bottom:0;left:0;right:0;overflow-y:auto;padding:6px 16px 30px}
+.lab{font-size:12px;color:#9A9BA3;padding:16px 8px 7px}
+.card{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.row{display:flex;align-items:center;min-height:52px;padding:11px 16px;gap:12px;position:relative}
+.row + .row::before{content:'';position:absolute;left:16px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.tx{flex:1;min-width:0}.tt{font-size:15px}.sub{font-size:12px;color:#8A8B93;margin-top:2px}
+.val{font-size:14px;color:#8A8B93}.ch{color:#C4C4CA;font-size:20px}
+.tag{display:inline-block;font-size:11px;color:#6E6F77;background:#EFEFF2;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:2px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:4px;background:#2F9E5E;display:inline-block;margin-right:6px}
+.empty{padding:16px;font-size:13px;color:#8A8B93;line-height:1.6}
+</style></head><body>
+
+<div class="phone"><div class="bar"></div>
+ <div class="dr" id="dr"></div>
+ <div class="pg" id="pg"><div class="top"><div class="back" onclick="closePg()">‹</div><div class="t" id="pt"></div></div><div class="body" id="pb"></div></div>
+</div>
+
+<div class="side">
+ <h1>侧栏：让 AI 用 Mika、消息渠道、浏览器放上来</h1>
+ <p>侧栏上面这几行就是「常去的地方」。让别的 AI 用手机、从聊天软件找 Mika，是 Mika 跟别的助手最不一样的两件事，以前藏在设置里。</p>
+ <div class="now" id="now"></div>
+ <div class="what" id="what"></div>
+ <div class="st">对比</div>
+ <div class="seg" id="seg">
+  <button data-v="after" class="on">改后</button>
+  <button data-v="before">现在</button>
+ </div>
+</div>
+
+<script>
+const I={
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ chats:'<path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M16 9h4a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1v3l-4-3h-4a1 1 0 0 1-1-1v-1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
+ hand:'<path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.5-1.6L8 14"/>',
+ more:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ pen:'<path d="M15 5l4 4L9 19H5v-4z"/><path d="M5 21h14"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'};
+const svg=(k,c='#1C1C1E')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const F={connect:['link','让 AI 用 Mika'],channels:['chats','消息渠道'],browser:['globe','浏览器'],saved:['star','常用任务'],plans:['clock','定时任务'],files:['doc','文件'],mini:['cube','小应用'],calls:['phone','通话'],teach:['hand','教学']};
+const ORDER={after:['connect','channels','browser','saved','plans','|','files','mini','calls','teach'],
+             before:['saved','plans','files','|','browser','mini','calls','teach']};
+let v='after',moreOpen=false;
+const CONVS=[['无法现场查看小红书','经 Today Private MCP','1:53'],['小红书首页查看','电脑交来','1:04'],['小红书网页内容查看','电脑交来','0:42'],['读取设备信息','电脑交来','0:36'],['汽水音乐看广告领 VIP','电脑交来','昨天'],['系统设置最后一项','电脑交来','昨天'],['查看手机品牌型号','电脑交来','昨天'],['问候','','昨天']];
+
+function drawer(){
+ const o=ORDER[v],d=o.indexOf('|');
+ const row=k=>`<div class="nv" onclick="openPg('${k}')">${svg(F[k][0])}<span>${F[k][1]}</span></div>`;
+ const top=o.slice(0,d).map(row).join('');
+ const rest=o.slice(d+1).map(row).join('');
+ const moreRow=`<div class="nv" onclick="moreOpen=!moreOpen;render()">${svg('more')}<span>更多</span><span class="chev ${moreOpen?'open':''}">›</span></div>`;
+ return `<div class="mast"><div class="logo"><i></i></div><div class="n">Mika</div><div class="circ">${svg('pen')}</div></div>
+ <div class="scroll"><div class="nav">${top}${moreOpen?`<div class="drawer">${moreRow}${rest}</div>`:moreRow}</div>
+ <div class="cap">最近</div>${CONVS.map(c=>`<div class="cv"><div class="tx"><div class="t">${c[0]}</div>${c[1]?`<div class="s">${c[1]}</div>`:''}</div><div class="tm">${c[2]}</div></div>`).join('')}</div>
+ <div class="foot"><div class="search">${svg('search','#A0A1A8').replace('<svg','<svg style="width:20px;height:20px"')}搜索对话</div><div class="circ">${svg('gear').replace('<svg','<svg style="width:22px;height:22px"')}</div></div>`;
+}
+const PAGES={
+ connect:()=>`<div class="lab">&nbsp;</div><div class="card"><div class="row"><div class="tx"><div class="tt">远程连接</div></div><span class="val"><span class="dot"></span>已就绪</span><span class="ch">›</span></div></div>
+  <div class="card"><div class="row"><div class="tx"><div class="tt">接一个新的 AI</div><div class="sub">claude.ai、Manus、豆包工作…</div></div><span class="ch">›</span></div></div>
+  <div class="card"><div class="row"><div class="tx"><div class="tt">和 Mika 的对话</div></div><span class="val">8 段</span><span class="ch">›</span></div></div>
+  <div class="lab">已接入的 AI</div><div class="card">${[['命令行','远程','36 分钟前用过'],['Claude Code','远程','36 分钟前用过'],['Today Private MCP','远程','3 小时前用过'],['Manus','远程','6 小时前用过']].map(a=>`<div class="row"><div class="tx"><div class="tt">${a[0]}<span class="tag">${a[1]}</span></div><div class="sub">${a[2]}</div></div><span class="ch">›</span></div>`).join('')}</div>`,
+ channels:()=>`<div class="lab">&nbsp;</div><div class="card">${['微信','Telegram','Discord','Slack','飞书'].map(n=>`<div class="row"><div class="tx"><div class="tt">${n}</div></div><span class="val">未连接</span><span class="ch">›</span></div>`).join('')}</div>`,
+};
+function openPg(k){document.getElementById('pt').textContent=F[k][1];document.getElementById('pb').innerHTML=(PAGES[k]||(()=>'<div class="empty">这一页不变，只是入口从这里进。</div>'))();document.getElementById('pg').classList.add('on');note(k)}
+function closePg(){document.getElementById('pg').classList.remove('on');note()}
+function note(k){
+ const N=document.getElementById('now'),W=document.getElementById('what');
+ if(k==='connect'){N.textContent='让 AI 用 Mika：和设置里进去的是同一页';W.textContent='页面里面不变，只是名字从「连接 AI」改成「让 AI 用 Mika」，说清是别的 AI 来用 Mika，不是给 Mika 接模型。设置里那一行先留着，习惯去设置里找的人照样找得到。';return}
+ if(k==='channels'){N.textContent='消息渠道：和设置里进去的是同一页';W.textContent='页面本身不变（这里只画个样子）。设置里那一行先留着。';return}
+ if(k){N.textContent=F[k][1];W.textContent='这一页不变，只是入口的位置。';return}
+ if(v==='after'){N.textContent='改后：上面五行，其余收在「更多」';W.textContent='让 AI 用 Mika、消息渠道、浏览器排最前，常用任务、定时任务跟在后面；文件和小应用、通话、教学收进「更多」。行尾不写状态，侧栏保持安静。老用户第一次打开新版本时，这三个挪到最上面一次，之后照旧能长按拖动。'}
+ else{N.textContent='现在：上面三行';W.textContent='常用任务、定时任务、文件；浏览器、小应用、通话、教学收在「更多」里；让 AI 用 Mika、消息渠道只在设置里。'}
+}
+function render(){document.getElementById('dr').innerHTML=drawer();document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));note()}
+document.getElementById('seg').onclick=e=>{const x=e.target.dataset.v;if(!x)return;v=x;moreOpen=false;closePg();render()};
+render();
+</script>
+</body></html>

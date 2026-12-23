@@ -1,0 +1,1 @@
+Status of this task's background commands (started by run_command with background true): status running, exited or stopped, exitCode once it ended, runtimeMs and outputBytes so far. Without jobId lists all of them.

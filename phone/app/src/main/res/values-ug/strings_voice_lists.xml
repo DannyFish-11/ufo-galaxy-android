@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_list_title">مودېل تىزىملىكى</string>
+    <string name="voice_list_idle">مۇلازىمەت تەمىنلىگۈچىدىن بۇ ھېسابات ئىشلىتەلەيدىغان بارلىق مودېللارنى ئېلىش</string>
+    <string name="voice_list_running">ئېلىۋاتىدۇ…</string>
+    <string name="voice_list_done">مۇلازىمەت تەمىنلىگۈچىدىن %1$d مودېل ئېلىندى</string>
+    <string name="voice_list_done_voices">مۇلازىمەت تەمىنلىگۈچىدىن %1$d مودېل، %2$d ئاۋاز تەمبىرى ئېلىندى</string>
+    <string name="voice_list_failed">ئېلىش مەغلۇپ بولدى: %1$s</string>
+    <string name="voice_list_failed_note">تۆۋەندىكى ئىچكى مودېللارنى ئادەتتىكىدەك ئىشلەتكىلى بولىدۇ، مودېل ID سىنى قولدا قوشسىڭىزمۇ بولىدۇ.</string>
+    <string name="voice_list_none">بۇ مۇلازىمەت تەمىنلىگۈچىنىڭ ئاشكارا مودېل تىزىملىكى يوق. تۆۋەندىكىسى ئىچكى مودېللار، باشقا مودېللارنى ID بويىچە قولدا قوشقىلى بولىدۇ.</string>
+    <string name="voice_other_models">باشقا مودېللار · %1$d</string>
+    <string name="voice_other_models_sub">مۇلازىمەت تەمىنلىگۈچى ئۇلارنىڭ ئىشلىتىلىش ئورنىنى چۈشەندۈرمىگەن، تاللاپ ئىشلىتىشتىن بۇرۇن سىناپ بېقىڭ.</string>
+    <string name="voice_add_model_id">مودېل ID سىنى قولدا قوشۇش</string>
+    <string name="voice_model_id">مودېل ID</string>
+    <string name="voice_add">قوشۇش</string>
+    <string name="voice_enter_voice_id">ئاۋاز تەمبىرى ID سىنى قولدا كىرگۈزۈش</string>
+    <string name="voice_voice_id">ئاۋاز تەمبىرى ID</string>
+    <string name="voice_list_refresh">يېڭىلاش</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Сопряжение с удалённым шлюзом</string>
+    <string name="relay_pair_sub">Создайте код сопряжения на веб-странице шлюза, затем введите ниже его адрес и код.</string>
+    <string name="relay_gateway">Шлюз</string>
+    <string name="relay_code">Код сопряжения</string>
+    <string name="relay_code_hint">Одноразовый код от вашего шлюза</string>
+    <string name="relay_pair">Сопрячь шлюз</string>
+    <string name="relay_busy">Подождите…</string>
+    <string name="relay_enable">Разрешить удалённый доступ</string>
+    <string name="relay_disabled">Сопряжено. Удалённый доступ выключен</string>
+    <string name="relay_online">Шлюз подключён. Ожидание запросов CLI / MCP</string>
+    <string name="relay_connecting">Подключение к удалённому шлюзу…</string>
+    <string name="relay_offline">Соединение потеряно. Переподключаемся автоматически</string>
+    <string name="relay_unauthorized">Сопряжение истекло или отозвано. Сопрягите шлюз заново</string>
+    <string name="relay_copy_address">Копировать адрес MCP</string>
+    <string name="relay_client_help">Скопируйте конфигурацию в клиент MCP на компьютере, чтобы подключиться.</string>
+    <string name="relay_unpair">Разорвать сопряжение со шлюзом</string>
+    <string name="relay_unpair_body">Отключить этот телефон от шлюза. Нужно подключение к интернету. Токен доступа к телефону не изменится.</string>
+    <string name="relay_failed">Не удалось завершить. Проверьте адрес шлюза, подключение к интернету и код сопряжения. Если разорвать сопряжение не удалось, доступ выключен; повторите попытку или отзовите телефон на шлюзе.</string>
+    <string name="relay_pair_rejected">Шлюз отклонил этот код сопряжения. Возможно, он введён неверно, истёк или уже использован. Создайте новый код на шлюзе и попробуйте снова.</string>
+    <string name="relay_pair_rate_limited">Шлюз получает слишком много запросов на сопряжение и отклонил этот. Подождите минуту и попробуйте снова.</string>
+    <string name="relay_incompatible">Обновите Mika и шлюз до одинаковых версий</string>
+    <string name="relay_intro">Шлюз передаёт на ваш телефон запросы CLI и MCP, которые обычно идут по Wi-Fi / локальной сети, для удалённого доступа. Перед сопряжением разверните его на собственном публичном сервере.</string>
+    <string name="relay_web_new_code">Другой код</string>
+    <string name="relay_web_approved">авторизован %1$s</string>
+    <string name="relay_web_used">использован %1$s</string>
+    <string name="relay_web_remove">Удалить</string>
+    <string name="ts_starting">Подключение к Tailscale…</string>
+    <string name="ts_wait_funnel">Вход выполнен как %1$s, публичный доступ ещё не включён</string>
+    <string name="ts_failed">Ошибка подключения, повторяем</string>
+    <string name="ts_login_title">Войдите в Tailscale</string>
+    <string name="ts_login_sub">Войдите или зарегистрируйтесь (бесплатно) в браузере. Телефон присоединится к вашей сети Tailscale.</string>
+    <string name="ts_login">Войти</string>
+    <string name="ts_funnel">Включить</string>
+    <string name="ts_logout">Выйти из Tailscale</string>
+    <string name="ts_logout_body">Телефон выйдет из вашей сети Tailscale, адрес перестанет работать, удалённый доступ выключится. Разрешения веб-ИИ тоже будут отозваны.</string>
+    <string name="ts_cancel">Не сейчас</string>
+    <string name="ts_funnel_pending">Остался один шаг</string>
+    <string name="ts_funnel_body">Вы вошли как %1$s. На открывшейся странице нажмите «Enable Funnel», чтобы у телефона появился публичный адрес. Это нужно сделать один раз.</string>
+    <string name="ts_ready_title">Доступен откуда угодно</string>
+    <string name="ts_ready_sub">Через Tailscale · %1$s</string>
+    <string name="ts_logout_sub">Выключает удалённое подключение и отзывает доступ веб-ИИ</string>
+    <string name="relay_use_gateway">Свой сервер (свой шлюз)</string>
+    <string name="relay_use_tailscale">Использовать Tailscale</string>
+</resources>

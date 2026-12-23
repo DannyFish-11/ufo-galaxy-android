@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="install_check">ئۈسكۈنىنى تەكشۈرۈش</string>
+    <string name="install_extract">بولاقنى يېشىش</string>
+    <string name="install_configure">سەپلەش</string>
+    <string name="install_skills">ماھارەت قوليازمىلىرىنى ماس قەدەملەش</string>
+    <string name="install_interrupted">قاچىلاش ئۈزۈلۈپ قالدى، قايتا سىنىسىڭىز بولىدۇ</string>
+    <string name="install_checksum">ھۆججەت تەكشۈرۈش نەتىجىسى ماس كەلمىدى</string>
+    <string name="install_unpack_failed">ئىجرا مۇھىتىنىڭ بولىقىنى يېشىش مەغلۇپ بولدى، مۇكانى قايتا قاچىلاڭ: %1$s</string>
+    <string name="install_unsupported">بۇ ئۈسكۈنە قوللىمايدۇ (arm64 كېرەك)</string>
+    <string name="install_no_space">بوش ئورۇن %1$d MB غا يەتمەيدۇ (%2$d MB قالدى)</string>
+    <string name="install_cannot_start">ئىجرا مۇھىتىنى قوزغاتقىلى بولمىدى: %1$s</string>
+    <string name="install_exit_code">چېكىنىش كودى %1$d</string>
+    <string name="install_no_client">mika بۇيرۇقى كەم (قاچىلاش بولىقى تولۇق ئەمەس)</string>
+    <string name="sandbox_resetting">ئەسلىگە قايتۇرۇلۇۋاتىدۇ</string>
+    <string name="sandbox_reset_failed">ئەسلىگە قايتۇرۇش مەغلۇپ بولدى: %1$s</string>
+    <string name="sandbox_incomplete">ئىجرا مۇھىتى ھۆججەتلىرى تولۇق ئەمەس، تەڭشەك ← ئالىي دىن ئەسلىگە قايتۇرغىلى بولىدۇ</string>
+    <string name="sandbox_not_finished">قاچىلاش تاماملانمىدى، قايتا سىنىسىڭىز بولىدۇ</string>
+    <string name="sandbox_network">قوليازمىنىڭ تورغا ئۇلىنىشىغا ئىجازەت بېرىش</string>
+    <string name="sandbox_network_sub">ماتېرىيال ئىزدىيەلەيدۇ، ھۆججەتنىمۇ سىرتقا ئەۋەتەلەيدۇ</string>
+    <string name="sandbox_isolation_unavailable">بۇ ئۈسكۈنىدە قوليازمىنىڭ تورغا ئۇلىنىشىنى چەكلىگىلى بولمايدۇ: پەقەت «قوليازمىنىڭ تورغا ئۇلىنىشىغا ئىجازەت بېرىش» ئېچىلغاندىلا، مۇكا ھۆججەت بىر تەرەپ قىلالايدۇ ۋە قوليازما ئىجرا قىلالايدۇ</string>
+    <string name="sandbox_reset_title">ئىجرا مۇھىتىنى ئەسلىگە قايتۇرامسىز؟</string>
+    <string name="sandbox_reset_body">مۇكا ھۆججەت بىر تەرەپ قىلىش ۋە قوليازما ئىجرا قىلىشقا ئىشلىتىدىغان ئىجرا مۇھىتى ھەمدە ھەر قايسى سۆھبەتلەردە ھاسىل قىلىنغان ھۆججەتلەر (سىز قوشۇمچە قىلغان ھۆججەتلەرنىمۇ ئۆز ئىچىگە ئالىدۇ) ئۆچۈرۈلىدۇ، ئاندىن ئاپتوماتىك قايتا تەييارلىنىدۇ. سۆھبەت خاتىرىسى ۋە تەڭشەكلەر تەسىرگە ئۇچرىمايدۇ.</string>
+    <string name="sandbox_broken">تەييارلىق تاماملانمىدى: %1$s</string>
+    <string name="sandbox_reset_sub">مەسىلە چىققاندا ئىشلىتىلىدۇ: ئۆچۈرۈلگەندىن كېيىن ئاپتوماتىك قايتا تەييارلىنىدۇ</string>
+    <string name="sandbox_reset">ئىجرا مۇھىتىنى ئەسلىگە قايتۇرۇش</string>
+    <string name="reset">ئەسلىگە قايتۇرۇش</string>
+</resources>

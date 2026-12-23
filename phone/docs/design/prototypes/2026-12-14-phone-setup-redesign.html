@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>手机操作引导 · 开无障碍，其余自动</title>
+<style>
+  :root{--bg:#f3f3f5;--ink:#141416;--ink2:#86868b;--ink3:#c2c2c7;--line:#ebebee;--tone:#e9e9ec}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#e4e4e8;color:var(--ink);padding:28px 24px 60px;-webkit-font-smoothing:antialiased}
+  h1{font-size:20px;font-weight:700}
+  .sub{color:#55555a;font-size:13.5px;margin:6px 0 18px;line-height:1.6}
+  /* 逻辑图 */
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:18px;max-width:1100px;font-size:12.5px}
+  .node{border:1px solid #dcdce0;border-radius:10px;padding:6px 10px;cursor:pointer;background:#fff;white-space:nowrap}
+  .node:hover{border-color:#141416}
+  .node.on{background:#141416;color:#fff;border-color:#141416}
+  .node.q{border-style:dashed}
+  .arr{color:#b5b5ba}
+  .lab2{font-size:12px;color:#86868b}
+  .node.tog{border-radius:16px}
+  .node.res{border-color:#b9b9be}
+  .branch{display:flex;flex-direction:column;gap:6px}
+  .branch .lab{font-size:11px;color:#86868b;margin-right:4px}
+  .stage{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .phone{width:344px;height:728px;background:var(--bg);border-radius:38px;border:8px solid #0e0e10;overflow:hidden;position:relative;display:flex;flex-direction:column;flex:none;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+  .status{height:28px;font-size:11px;display:flex;justify-content:space-between;padding:9px 22px 0;color:#222;flex:none;font-weight:500}
+  .top{display:flex;align-items:center;height:46px;padding:0 10px;flex:none;position:relative}
+  .top .t{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:16px;pointer-events:none}
+  .ib{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .ib:hover{background:rgba(0,0,0,.05)}
+  .scr{display:none}.scr.on{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
+  .body{flex:1;display:flex;flex-direction:column;padding:0 24px;overflow-y:auto}
+  .body::-webkit-scrollbar{display:none}
+  .mid{margin:auto 0;text-align:center;padding-bottom:20px}
+  .art{width:104px;height:104px;margin:0 auto;border-radius:32px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+  h2{font-size:23px;font-weight:700;margin-top:24px;line-height:1.3;letter-spacing:.2px}
+  .lead{font-size:14.5px;color:var(--ink2);margin-top:8px;line-height:1.55}
+  .foot{padding:10px 18px 18px;flex:none}
+  .btn{height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;cursor:pointer;user-select:none;transition:transform .08s}
+  .btn:active{transform:scale(.985)}
+  .btn.pri{background:#141416;color:#fff;box-shadow:0 6px 16px rgba(20,20,22,.18)}
+  .btn.ton{background:var(--tone);color:var(--ink);font-weight:500;margin-top:10px}
+  .btn.txt{height:44px;font-size:14.5px;font-weight:500;color:var(--ink2);margin-top:4px}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:14px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#d3d3d8}
+  .dots i.on{width:16px;background:#141416}
+  /* 进行中 */
+  .ringw{position:relative;width:104px;height:104px;margin:0 auto}
+  .ring{position:absolute;inset:0;border-radius:50%;border:3px solid #e2e2e6;border-top-color:#141416;animation:sp 1.1s linear infinite}
+  .ringw .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .prog{margin:26px auto 0;width:210px;text-align:left}
+  .pg{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;color:var(--ink3);transition:color .3s}
+  .pg .m{width:18px;height:18px;border-radius:9px;border:1.5px solid #d6d6db;flex:none;display:flex;align-items:center;justify-content:center}
+  .pg.d{color:var(--ink)}
+  .pg.d .m{background:#141416;border-color:#141416}
+  .pg.r{color:var(--ink)}
+  .pg.r .m{border-color:#141416;border-top-color:transparent;animation:sp .9s linear infinite}
+  /* 系统页 */
+  .sys{background:#fff;flex:1;position:relative;display:flex;flex-direction:column}
+  .sys .bar{padding:12px 20px 16px;font-size:21px;font-weight:600}
+  .sys .it{padding:15px 20px;border-bottom:1px solid #f2f2f2;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+  .sys .it small{display:block;font-size:12px;color:#9a9a9f;margin-top:2px}
+  .sw{width:44px;height:26px;border-radius:13px;background:#d6d6da;position:relative;flex:none;transition:.25s}
+  .sw:after{content:"";position:absolute;width:22px;height:22px;border-radius:11px;background:#fff;top:2px;left:2px;transition:.25s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .sw.on{background:#2c7a4b}.sw.on:after{left:20px}
+  .pill{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;background:#141416;color:#fff;border-radius:24px;padding:11px 18px 11px 12px;font-size:13.5px;white-space:nowrap;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .pill .lg{width:24px;height:24px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#141416}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.32)}
+  .dlg{position:absolute;left:18px;right:18px;bottom:92px;background:#fff;border-radius:22px;padding:22px}
+  .dlg b{font-size:16.5px;line-height:1.4;display:block}
+  .dlg p{font-size:13px;color:#777;margin-top:8px}
+  .dlg .bt{display:flex;justify-content:flex-end;gap:28px;margin-top:18px;font-size:15px;color:#1a62d6}
+  /* 手动 */
+  .intro{font-size:14px;color:var(--ink2);margin:2px 6px 14px;line-height:1.5}
+  .card{background:#fff;border-radius:20px;overflow:hidden}
+  .li{display:flex;align-items:center;gap:12px;padding:15px 16px;font-size:15px}
+  .li+.li,.li+.ex,.ex+.li{border-top:1px solid var(--line)}
+  .mk{width:24px;height:24px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+  .mk.d{background:#141416}
+  .mk.t{border:1.5px solid #dadadf;color:var(--ink3)}
+  .mk.c{background:#141416;color:#fff}
+  .li .r{margin-left:auto;font-size:13px;color:var(--ink2)}
+  .li.g{color:var(--ink3)}
+  .ex{padding:16px}
+  .ex .h{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600}
+  .ex .path{margin:8px 0 0 36px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;color:#55555a}
+  .ex .path span{background:var(--bg);border-radius:7px;padding:3px 8px}
+  .ex .path i{font-style:normal;color:var(--ink3)}
+  .ex .acts{display:flex;gap:8px;margin:14px 0 0 36px}
+  .sb{height:42px;border-radius:13px;padding:0 18px;display:flex;align-items:center;font-size:14.5px;cursor:pointer}
+  .sb.p{background:#141416;color:#fff;font-weight:600}
+  .sb.t{background:var(--tone)}
+  .ask{margin:14px 0 0 36px;font-size:13.5px;color:#55555a;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .ask:after{content:"›";color:var(--ink3);font-size:16px}
+  .pc{margin:12px 0 0 36px;background:var(--bg);border-radius:14px;padding:12px}
+  .pc b{font-size:14px}
+  .pc p{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.5}
+  /* 命令 */
+  .cmd{background:#141416;color:#d9d9de;border-radius:14px;padding:14px 14px 12px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.7;word-break:break-all}
+  .cmd .k{color:#fff}
+  .cmd .cp{margin-top:10px;display:flex;justify-content:flex-end}
+  .cmd .cp span{font-family:-apple-system,"PingFang SC",sans-serif;background:#2c2c30;color:#fff;border-radius:10px;padding:6px 12px;font-size:12.5px;cursor:pointer;display:flex;gap:6px;align-items:center}
+  .num{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+  .num .n{width:24px;height:24px;border-radius:12px;background:#141416;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .num .n.d{background:#141416}
+  .num .tx{flex:1;font-size:15px;font-weight:600}
+  .num .tx small{display:block;font-size:12.5px;color:var(--ink2);font-weight:400;margin-top:3px;line-height:1.5}
+  .wait{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--ink2);height:44px}
+  .wait i{width:13px;height:13px;border-radius:50%;border:2px solid #d6d6db;border-top-color:#141416;animation:sp .9s linear infinite}
+  /* 菜单 */
+  .sheet{position:absolute;inset:0;display:none;z-index:5}
+  .sheet.on{display:block}
+  .sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.28)}
+  .sheet .pn{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:24px;padding:8px 0 10px}
+  .sheet .gr{width:36px;height:4px;border-radius:2px;background:#d6d6db;margin:4px auto 6px}
+  .sheet .op{display:flex;gap:14px;align-items:center;padding:14px 20px;font-size:15.5px;cursor:pointer}
+  .sheet .op small{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+  .notes{background:#fff;border-radius:18px;padding:18px 22px;font-size:13.5px;line-height:1.75;flex:1;min-width:300px;max-width:560px}
+  .notes h3{font-size:14.5px;margin:12px 0 3px}
+  .notes h3:first-child{margin-top:0}
+  .notes li{margin-left:18px}
+</style>
+</head>
+<body>
+<h1>手机操作引导 · 你只打开无障碍，其余自动</h1>
+<p class="sub">点下面的流程图跳到任意一屏，也可以直接点手机里的按钮往下走。右上角「⋯」能点开。</p>
+
+<div class="flow" id="flow">
+  <span class="lab2">这台手机：</span>
+  <span class="node tog on" data-w="1">有无线调试</span><span class="node tog" data-w="0">没有无线调试</span>
+  <span style="width:18px"></span>
+  <span class="node" data-s="start">开始</span><span class="arr">→</span>
+  <span class="node" data-s="sys">开无障碍</span><span class="arr">→</span>
+  <span class="node" data-s="confirm">确认</span><span class="arr">→</span>
+  <span class="node" data-s="run">自动设置</span><span class="arr">→</span>
+  <span class="node" data-s="allow" id="nAllow">系统弹窗</span><span class="arr" id="aAllow">→</span>
+  <span class="node res" data-s="ok">① 成功</span>
+  <span class="node res" data-s="fail">② 没成功 → 手动</span>
+  <span class="node res" data-s="usb">③ 没有无线调试 → 电脑</span>
+</div>
+<p class="sub" style="margin-top:-8px">三条路都从「打开无障碍」开始；Mika 打开引导页时就读出有没有无线调试，决定自动设置做到哪一步、最后到哪个结果。上面切「这台手机」看两种。</p>
+
+<div class="stage">
+<div class="phone" id="ph">
+  <div class="status"><span>9:41</span><span>100%</span></div>
+
+  <!-- 开始 -->
+  <div class="scr on" data-s="start">
+    <div class="top"><span class="ib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></span><span class="ib" style="margin-left:auto" onclick="menu(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#141416"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span></div>
+    <div class="body"><div class="mid">
+      <div class="art"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#141416" stroke-width="2.2" stroke-linecap="round"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 37h6"/><circle cx="30" cy="22" r="4.5" fill="#141416" stroke="none"/><circle cx="30" cy="22" r="9" stroke-width="1.6" opacity=".35"/></svg></div>
+      <h2>让 Mika 操作<br>手机里的 App</h2>
+      <div class="lead">打开无障碍，其余 Mika 自动完成</div>
+    </div></div>
+    <div class="foot"><div class="dots"><i></i><i></i><i class="on"></i></div><div class="btn pri" onclick="go('sys')">打开无障碍</div><div class="btn txt">稍后再说</div></div>
+  </div>
+
+  <!-- 系统无障碍页 -->
+  <div class="scr" data-s="sys">
+    <div class="sys">
+      <div class="bar">‹ 无障碍</div>
+      <div style="padding:2px 20px 6px;font-size:12.5px;color:#9a9a9f">已下载的服务</div>
+      <div class="it"><span>Mika<small>替你操作手机里的 App</small></span><div class="sw" id="sw"></div></div>
+      <div class="it" style="color:#b0b0b5">TalkBack<span style="font-size:13px">关闭 ›</span></div>
+      <div class="it" style="color:#b0b0b5">随选朗读<span style="font-size:13px">关闭 ›</span></div>
+      <div class="pill" onclick="go('confirm')"><span class="lg">M</span>打开「Mika」，再返回</div>
+    </div>
+  </div>
+
+  <!-- 确认 -->
+  <div class="scr" data-s="confirm">
+    <div class="top"><span class="ib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></span><span class="ib" style="margin-left:auto" onclick="menu(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#141416"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span></div>
+    <div class="body"><div class="mid">
+      <div class="art" style="background:#141416"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>无障碍已打开</h2>
+      <div class="lead">接下来 Mika 会去系统设置里替你点，<br>弹窗问你时点「允许」</div>
+    </div></div>
+    <div class="foot"><div class="dots"><i></i><i></i><i class="on"></i></div><div class="btn pri" onclick="go('run')">开始自动设置</div></div>
+  </div>
+
+  <!-- 自动设置中 -->
+  <div class="scr" data-s="run">
+    <div class="top"></div>
+    <div class="body"><div class="mid">
+      <div class="ringw"><div class="ring"></div><div class="c"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#141416" stroke-width="2.4" stroke-linecap="round"><rect x="13" y="5" width="22" height="38" rx="5"/><path d="M21 37h6"/></svg></div></div>
+      <h2>正在设置</h2>
+      <div class="prog" id="prog"></div>
+    </div></div>
+    <div class="foot"><div class="btn txt" onclick="go('fail')">停下，自己设置</div></div>
+  </div>
+
+  <!-- 系统弹窗 -->
+  <div class="scr" data-s="allow">
+    <div class="sys">
+      <div class="bar">‹ 无线调试</div>
+      <div class="it">使用无线调试<div class="sw"></div></div>
+      <div class="it" style="color:#b0b0b5">使用配对码配对设备</div>
+      <div class="dim"></div>
+      <div class="dlg"><b>允许在此网络上进行无线调试？</b><p>网络：Home-WiFi</p><div class="bt"><span style="color:#777">取消</span><span style="font-weight:600;cursor:pointer" onclick="go('ok')">允许</span></div></div>
+      <div class="pill" style="cursor:default"><span class="lg">M</span>请点「允许」</div>
+    </div>
+  </div>
+
+  <!-- ① 成功 -->
+  <div class="scr" data-s="ok">
+    <div class="top"></div>
+    <div class="body"><div class="mid">
+      <div class="art" style="background:#141416"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>设置好了</h2>
+      <div class="lead">以后 Mika 会自己连上</div>
+    </div></div>
+    <div class="foot"><div class="dots"><i></i><i></i><i class="on"></i></div><div class="btn pri">开始使用</div></div>
+  </div>
+
+  <!-- ② 手动 -->
+  <div class="scr" data-s="fail">
+    <div class="top"><span class="ib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></span><div class="t">手动设置</div><span class="ib" style="margin-left:auto" onclick="menu(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#141416"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span></div>
+    <div class="body" style="padding:4px 16px 0">
+      <div class="intro">没能自动完成，剩下的自己点一下。</div>
+      <div class="card">
+        <div class="li"><span class="mk d"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>开发者选项<span class="r">已打开</span></div>
+        <div class="li"><span class="mk d"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>USB 调试<span class="r">已打开</span></div>
+        <div class="ex">
+          <div class="h"><span class="mk c">3</span>打开无线调试</div>
+          <div class="path"><span>设置</span><i>›</i><span>开发者选项</span><i>›</i><span>无线调试</span></div>
+          <div class="acts"><span class="sb p">去打开</span><span class="sb t">已打开</span></div>
+          <div class="ask" onclick="go('failpc')">找不到无线调试？</div>
+        </div>
+        <div class="li g"><span class="mk t">4</span>配对</div>
+      </div>
+    </div>
+    <div class="foot"><div class="btn ton" onclick="go('run')">再试一次自动设置</div></div>
+  </div>
+
+  <!-- ② 手动 · 卡在无线调试 → 电脑 -->
+  <div class="scr" data-s="failpc">
+    <div class="top"><span class="ib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></span><div class="t">手动设置</div><span class="ib" style="margin-left:auto" onclick="menu(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#141416"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span></div>
+    <div class="body" style="padding:4px 16px 0">
+      <div class="intro">没能自动完成，剩下的自己点一下。</div>
+      <div class="card">
+        <div class="li"><span class="mk d"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>开发者选项<span class="r">已打开</span></div>
+        <div class="li"><span class="mk d"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>USB 调试<span class="r">已打开</span></div>
+        <div class="ex">
+          <div class="h"><span class="mk c">3</span>打开无线调试</div>
+          <div class="path"><span>设置</span><i>›</i><span>开发者选项</span><i>›</i><span>无线调试</span></div>
+          <div class="acts"><span class="sb p">去打开</span><span class="sb t">已打开</span></div>
+          <div class="pc">
+            <b>改用电脑启动</b>
+            <p>数据线连上电脑，运行一次：</p>
+            <div class="cmd" style="margin-top:8px"><span class="k">adb</span> tcpip 5555; sleep 3; <span class="k">adb</span> wait-for-device; <span class="k">adb</span> shell sh /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh<div class="cp"><span>⧉ 复制</span></div></div>
+          </div>
+        </div>
+        <div class="li g"><span class="mk t">4</span>配对</div>
+      </div>
+      <div class="intro" style="margin-top:12px;font-size:12.5px">停在这一步一阵没进展，电脑方案也会自己出现。</div>
+    </div>
+    <div class="foot"><div class="btn ton" onclick="go('run')">再试一次自动设置</div></div>
+  </div>
+
+  <!-- ③ 没有无线调试 -->
+  <div class="scr" data-s="usb">
+    <div class="top"><span class="ib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></span><span class="ib" style="margin-left:auto" onclick="menu(0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#141416"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span></div>
+    <div class="body" style="padding:0 20px">
+      <div style="text-align:center;padding-top:6px">
+        <div class="art" style="width:88px;height:88px;border-radius:28px"><svg width="52" height="40" viewBox="0 0 64 48" fill="none" stroke="#141416" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="8" width="16" height="30" rx="4"/><path d="M12 38v4c0 3 2 4 5 4h14c3 0 5-1 5-4V30"/><rect x="30" y="6" width="30" height="20" rx="3"/><path d="M26 30h38"/></svg></div>
+        <h2 style="margin-top:18px">用电脑启动一次</h2>
+        <div class="lead">这台手机没有「无线调试」</div>
+      </div>
+      <div class="num"><span class="n" style="background:#141416"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="tx" style="color:var(--ink2);font-weight:500">开发者选项和 USB 调试<small>Mika 已经打开</small></div></div>
+      <div class="num"><span class="n">2</span><div class="tx">数据线连上电脑，运行一次<small>手机问「允许 USB 调试吗？」时勾上「始终允许」</small></div></div>
+      <div class="cmd" style="margin:10px 0 0 36px"><span class="k">adb</span> tcpip 5555; sleep 3; <span class="k">adb</span> wait-for-device; <span class="k">adb</span> shell sh /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh<div class="cp"><span>⧉ 复制</span></div></div>
+    </div>
+    <div class="foot"><div class="wait"><i></i>等待电脑运行命令…</div><div class="btn txt" style="margin-top:0">稍后再说</div></div>
+  </div>
+
+  <!-- 菜单 -->
+  <div class="sheet" id="sheet" onclick="menu(-1)">
+    <div class="bg"></div>
+    <div class="pn" onclick="event.stopPropagation()">
+      <div class="gr"></div>
+      <div class="op" id="opManual" onclick="menu(-1);go('fail')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>手动设置<small>自己一步步打开</small></span></div>
+      <div class="op"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg><span>遇到问题</span></div>
+      <div class="op"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141416" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg><span>复制诊断信息</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <h3>按钮只有三种</h3>
+  <ul>
+    <li><b>主按钮</b>：黑底白字，整行，每屏最多一个（打开无障碍、开始自动设置、开始使用）。</li>
+    <li><b>次按钮</b>：浅灰底黑字（已打开、再试一次自动设置、去打开 USB 调试）。</li>
+    <li><b>文字按钮</b>：灰字，不抢眼（稍后再说、停下，自己设置）。</li>
+  </ul>
+  <h3>三种结果怎么来</h3>
+  <ul>
+    <li>三条路都先开无障碍：操作手机 App 本来就要它，跳过也只是往后推。</li>
+    <li>打开引导页时读系统里有没有「无线调试」（<code>adb_wifi_enabled</code>）。有：自动做到配对、连接 → ①。没有：自动只做开发者选项和 USB 调试，然后 → ③，只剩连电脑跑命令。</li>
+    <li>自动中途没点到 → ② 手动，做完的打勾，只列剩下几步；无障碍开着，配对码仍由 Mika 自己读。</li>
+    <li>② 里卡在无线调试：点「找不到无线调试？」，或停着一阵没进展，电脑方案在那一步里展开（现在就有这个兜底，只是换了位置和样子）。</li>
+  </ul>
+  <h3>其他</h3>
+  <ul>
+    <li>「手动设置」「遇到问题」「复制诊断信息」收在右上角「⋯」，不想开无障碍的人从这里进手动。</li>
+    <li>首次打开时底部保留三个分页点，颜色改成黑色。</li>
+    <li>系统设置里的提示胶囊：黑底、带 Mika 小标，只写一句要你做的事。</li>
+    <li>③ 底部「等待电脑运行命令…」：命令跑完自己变成「设置好了」。</li>
+    <li>代码上要改一处：自动流程现在开完 USB 调试会接着去无线调试页，没有无线调试的手机会在这里失败；改成这种手机开完 USB 调试就停，转到 ③。</li>
+  </ul>
+</div>
+</div>
+
+<script>
+let t,W=1;
+const ITEMS={1:['开发者选项','USB 调试','无线调试','配对并连接'],0:['开发者选项','USB 调试','用电脑启动']};
+function go(s){
+  document.querySelectorAll('#ph .scr').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
+  document.querySelectorAll('#flow .node[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  clearInterval(t);menu(-1);
+  if(s==='sys'){const w=document.getElementById('sw');w.classList.remove('on');setTimeout(()=>w.classList.add('on'),800)}
+  if(s==='run'){const pr=document.getElementById('prog');pr.innerHTML=ITEMS[W].map(x=>'<div class="pg"><span class="m"></span>'+x+'</div>').join('');
+    const ps=[...pr.children];let i=0;ps[0].classList.add('r');const stop=W?2:2;
+    t=setInterval(()=>{ps[i].className='pg d';i++;if(i===stop){ps[i].classList.add('r');clearInterval(t);setTimeout(()=>go(W?'allow':'usb'),900);return}ps[i].classList.add('r')},1000)}
+}
+function menu(m){const sh=document.getElementById('sheet');if(m<0){sh.classList.remove('on');return}document.getElementById('opManual').style.display=m?'flex':'none';sh.classList.add('on')}
+document.querySelectorAll('#flow .node[data-s]').forEach(b=>b.onclick=()=>go(b.dataset.s));
+function setW(w){W=w;document.querySelectorAll('#flow .tog').forEach(b=>b.classList.toggle('on',+b.dataset.w===w));
+  document.getElementById('nAllow').style.display=w?'':'none';document.getElementById('aAllow').style.display=w?'':'none';
+  document.querySelector('#flow .node[data-s=ok]').style.display=w?'':'none';document.querySelector('#flow .node[data-s=usb]').style.display=w?'none':'';go('start')}
+document.querySelectorAll('#flow .tog').forEach(b=>b.onclick=()=>setW(+b.dataset.w));
+setW(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>网页版 AI 连接 Mika（远程网关 OAuth）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:940px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:900px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);padding-bottom:18px}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.seg{display:flex;background:#E6E6EA;border-radius:10px;padding:2px;margin:4px 0 12px}
+.seg span{flex:1;text-align:center;font-size:13px;padding:6px 0;border-radius:8px;color:#5F6068}
+.seg span.on{background:#fff;color:#1C1C1E;font-weight:600}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:12px;position:relative}
+.row + .row::before,.row + .acts::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.row.flat + .row::before{left:14px}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sp{width:20px;flex:none}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.acts{display:flex;gap:8px;padding:4px 14px 12px 46px;position:relative;flex-wrap:wrap}
+.btn{height:32px;padding:0 14px;border-radius:16px;background:#1C1C1E;color:#fff;font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.btn.t{background:#EDEDF0;color:#1C1C1E}
+.btn.x{background:none;color:#1C1C1E;padding:0 4px}
+.btn.red{background:none;color:#D93636;padding:0 4px}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.code{font-size:30px;font-weight:600;letter-spacing:6px;font-variant-numeric:tabular-nums;padding:2px 0}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#5F6068;word-break:break-all}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.tag{font-size:11px;color:#E5484D;font-weight:600;padding:8px 8px 0}
+/* 浏览器 */
+.browser{width:420px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08)}
+.bar{height:38px;background:#EDEDF0;display:flex;align-items:center;gap:8px;padding:0 12px}
+.dot{width:10px;height:10px;border-radius:5px;background:#D5D5DA}
+.url{flex:1;margin-left:8px;height:24px;border-radius:7px;background:#fff;font-size:12px;color:#5F6068;display:flex;align-items:center;padding:0 10px}
+.web{padding:34px 34px 30px;background:#F2F2F5}
+.web .brand{font-size:13px;color:#8A8B93;margin-bottom:18px}
+.web h3{font-size:20px;font-weight:600;line-height:1.4;margin-bottom:6px}
+.web .who{font-size:13px;color:#8A8B93;margin-bottom:18px;line-height:1.5}
+.wcard{background:#fff;border-radius:16px;padding:4px 0;margin-bottom:16px}
+.wrow{display:flex;gap:12px;padding:10px 16px;font-size:14px;line-height:1.5;align-items:flex-start}
+.wrow .ic{margin-top:1px}
+.field{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:6px}
+.field .fl{font-size:12px;color:#8A8B93;margin-bottom:6px}
+.field .in{font-size:24px;letter-spacing:8px;font-variant-numeric:tabular-nums;height:34px;display:flex;align-items:center}
+.field .in.ph{color:#C4C4CA}
+.field.err{box-shadow:inset 0 0 0 1.5px #D93636}
+.ferr{font-size:12px;color:#D93636;margin:0 4px 6px}
+.fhelp{font-size:12px;color:#8A8B93;margin:0 4px 18px;line-height:1.55}
+.wbtns{display:flex;gap:10px}
+.wbtns .btn{height:40px;border-radius:20px;font-size:15px;flex:1;justify-content:center}
+.done{text-align:center;padding:40px 10px}
+.done .ok{width:44px;height:44px;border-radius:22px;background:#1C1C1E;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.done .ok svg{stroke:#fff;width:22px;height:22px;fill:none;stroke-width:2.2}
+/* 流程 */
+.steps{display:flex;gap:14px;flex-wrap:wrap;max-width:1000px}
+.step{background:#fff;border-radius:14px;padding:14px 16px;width:230px;font-size:13px;line-height:1.6}
+.step b{display:block;font-size:12px;color:#8A8B93;font-weight:600;margin-bottom:4px}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:940px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-12.2 3.1L4 13.5a1.5 1.5 0 0 1 2.6-1.5L9 14.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<h1>网页版 AI 连接 Mika：claude.ai、ChatGPT 加一个连接器就能用</h1>
+<p class="lead">现在经远程网关连 Mika，客户端得能在配置里填 <code>Authorization</code> 请求头。claude.ai、ChatGPT、手机上的 Claude App 这些网页版 AI 填不了，只认「授权登录」（OAuth）：添加连接器时弹出一个网页，用户点允许，它自己拿到钥匙。<br>
+改后：网关地址 <code>https://你的域名/mcp</code> 直接填进这些 AI 的「添加连接器」。弹出的授权页由手机上的 Mika 提供（网关只转发），输入手机上显示的 6 位授权码就连上了。授权码用一次就换。授权过的 AI 列在手机上，可以单个移除或全部撤销。红虚线是新加的。</p>
+
+<section>
+<h2>用户怎么连（以 claude.ai 为例）</h2>
+<div class="steps">
+<div class="step"><b>1 · 手机上</b>设置 › 连接电脑 › MCP › 远程，点「复制连接地址」。</div>
+<div class="step"><b>2 · claude.ai</b>设置 › 连接器 › 添加自定义连接器，粘贴地址，点「连接」。</div>
+<div class="step"><b>3 · 弹出的授权页</b>输入手机上显示的 6 位授权码，点「允许」。</div>
+<div class="step"><b>4 · 完成</b>回到 claude.ai，说「让 Mika 在手机上帮我……」。手机上「已授权的 AI」多一行。</div>
+</div>
+</section>
+
+<section>
+<h2>手机：设置 › 连接电脑 › MCP › 远程（已配对网关）</h2>
+<p class="notes">已有的「允许远程访问」「经网关唤醒和解锁」「复制配置」照旧，给能填请求头的客户端用。下面新加一组「网页版 AI」：授权码、复制连接地址、已授权列表。授权码只在这一页显示，发给模型的屏幕内容里会被抹掉（和锁屏凭据一样不进任务）。远程访问关着时整组变灰，授权页也打不开。</p>
+<div class="pair">
+<div class="col"><div class="cap">改前</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>连接电脑</div><div class="pg">
+<div class="seg"><span class="on">MCP</span><span>CLI / Skill</span></div>
+<div class="seg"><span>USB</span><span>Wi-Fi</span><span class="on">远程</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#link"/></svg><div class="tx"><div class="tt">允许远程访问</div><div class="sub">网关已连上，等待 CLI / MCP 请求</div></div><div class="sw"></div></div>
+<div class="row"><div class="sp"></div><div class="tx"><div class="tt">允许经网关唤醒和解锁</div><div class="sub">默认关……</div></div><div class="sw off"></div></div>
+<div class="row"><div class="sp"></div><div class="tx"><div class="tt">网关</div></div><div class="val">https://mika.example.com</div></div>
+<div class="acts"><div class="btn">复制 MCP 地址</div><div class="btn t">复制配置</div></div>
+<div class="acts" style="padding-top:0"><div class="btn x">取消配对</div></div>
+</div>
+<div class="foot">把配置复制到电脑上的 MCP 客户端即可连接。</div>
+</div></div></div>
+
+<div class="col"><div class="cap">改后</div><div class="capsub">还没授权过任何网页版 AI</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>连接电脑</div><div class="pg">
+<div class="seg"><span class="on">MCP</span><span>CLI / Skill</span></div>
+<div class="seg"><span>USB</span><span>Wi-Fi</span><span class="on">远程</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#link"/></svg><div class="tx"><div class="tt">允许远程访问</div><div class="sub">网关已连上，等待请求</div></div><div class="sw"></div></div>
+<div class="row"><div class="sp"></div><div class="tx"><div class="tt">允许经网关唤醒和解锁</div><div class="sub">默认关……</div></div><div class="sw off"></div></div>
+<div class="row"><div class="sp"></div><div class="tx"><div class="tt">网关</div></div><div class="val">https://mika.example.com</div></div>
+<div class="acts"><div class="btn">复制 MCP 地址</div><div class="btn t">复制配置</div></div>
+<div class="acts" style="padding-top:0"><div class="btn x">取消配对</div></div>
+</div>
+<div class="tag">新加</div>
+<div class="lab">网页版 AI（claude.ai、ChatGPT 等）</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#globe"/></svg><div class="tx"><div class="tt">连接地址</div><div class="mono">https://mika.example.com/mcp</div></div></div>
+<div class="acts"><div class="btn">复制连接地址</div></div>
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">授权码</div><div class="code">482 913</div><div class="sub">AI 弹出授权页时输入。用一次就换。</div></div></div>
+<div class="acts"><div class="btn t">换一个</div></div>
+</div>
+<div class="foot">在 AI 的「添加连接器」里粘贴连接地址，弹出的授权页里输入授权码。</div>
+</div></div></div>
+
+<div class="col"><div class="cap">改后</div><div class="capsub">已经授权了两个</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>连接电脑</div><div class="pg">
+<div class="lab" style="padding-top:4px">……上面同前……</div>
+<div class="lab">网页版 AI（claude.ai、ChatGPT 等）</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#globe"/></svg><div class="tx"><div class="tt">连接地址</div><div class="mono">https://mika.example.com/mcp</div></div></div>
+<div class="acts"><div class="btn">复制连接地址</div></div>
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">授权码</div><div class="code">160 557</div><div class="sub">AI 弹出授权页时输入。用一次就换。</div></div></div>
+<div class="acts"><div class="btn t">换一个</div></div>
+</div>
+<div class="lab">已授权的 AI</div>
+<div class="card hl">
+<div class="row flat"><div class="tx"><div class="tt">Claude</div><div class="sub">claude.ai · 12月14日授权 · 3 分钟前用过</div></div><div class="btn red">移除</div></div>
+<div class="row flat"><div class="tx"><div class="tt">ChatGPT</div><div class="sub">chatgpt.com · 12月12日授权 · 2 天前用过</div></div><div class="btn red">移除</div></div>
+<div class="acts" style="padding-left:14px"><div class="btn red">全部撤销</div></div>
+</div>
+<div class="foot">移除后这个 AI 立刻失去访问，要用得重新授权。它交给 Mika 的任务照常留在对话里。</div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>浏览器：授权页（由手机提供，经网关转发）</h2>
+<p class="notes">AI 自报的名字可能是假的，所以名字下面写它授权完要跳回哪个网站（这是 OAuth 里不能伪造的那一项）。页面只说清能做什么、不能做什么，没有勾选项：权限和「复制配置」那种令牌完全一样，唤醒解锁仍按手机上的开关。授权码输错 5 次先锁一分钟。</p>
+<div class="pair">
+<div class="col"><div class="cap">打开时</div>
+<div class="browser"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">mika.example.com/oauth/authorize</div></div>
+<div class="web"><div class="brand">Mika</div>
+<h3>允许「Claude」使用你手机上的 Mika？</h3>
+<div class="who">授权后会回到 <b>claude.ai</b>。不认识这个网站就点拒绝。</div>
+<div class="wcard">
+<div class="wrow"><svg class="ic"><use href="#hand"/></svg><div>把事情交给 Mika 在手机上办，回答它的追问，拿回结果</div></div>
+<div class="wrow"><svg class="ic"><use href="#list"/></svg><div>查看它自己交给 Mika 的任务；看不到你在手机上的对话</div></div>
+<div class="wrow"><svg class="ic"><use href="#key"/></svg><div>付款和需要你确认的步骤仍只能在手机上处理</div></div>
+</div>
+<div class="field"><div class="fl">授权码</div><div class="in ph">000000</div></div>
+<div class="fhelp">在手机 Mika 的 设置 › 连接电脑 › MCP › 远程 里。</div>
+<div class="wbtns"><div class="btn t">拒绝</div><div class="btn">允许</div></div>
+</div></div></div>
+
+<div class="col"><div class="cap">授权码不对</div>
+<div class="browser"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">mika.example.com/oauth/authorize</div></div>
+<div class="web"><div class="brand">Mika</div>
+<h3>允许「Claude」使用你手机上的 Mika？</h3>
+<div class="who">授权后会回到 <b>claude.ai</b>。不认识这个网站就点拒绝。</div>
+<div class="field err"><div class="fl">授权码</div><div class="in">482 931</div></div>
+<div class="ferr">授权码不对。看一下手机上现在显示的那组数字。</div>
+<div class="fhelp">在手机 Mika 的 设置 › 连接电脑 › MCP › 远程 里。</div>
+<div class="wbtns"><div class="btn t">拒绝</div><div class="btn">允许</div></div>
+</div></div></div>
+
+<div class="col"><div class="cap">远程访问关着 / 手机离线</div>
+<div class="browser"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">mika.example.com/oauth/authorize</div></div>
+<div class="web"><div class="brand">Mika</div>
+<div class="done" style="padding:30px 6px"><h3>手机现在连不上</h3><div class="who" style="margin-top:8px">在手机 Mika 的 设置 › 连接电脑 › MCP › 远程 里打开「允许远程访问」，再回到 AI 里重新连接。</div></div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>改动范围</h2>
+<table>
+<tr><th>哪里</th><th>做什么</th></tr>
+<tr><td>手机（core/remote）</td><td>新加授权服务：登记客户端、授权页、发令牌、续期。令牌在手机上校验，和现有访问令牌并列；权限、任务归属和现在经网关的令牌一样。授权码 6 位，用一次就换；授权页只在经网关来的请求上提供。</td></tr>
+<tr><td>手机（设置页）</td><td>远程页加「网页版 AI」一组和「已授权的 AI」列表（上图）。</td></tr>
+<tr><td>网关（companions/relay）</td><td>多转发几条路径（<code>/.well-known/oauth-*</code>、<code>/oauth/*</code>），允许授权页的表单和跳转；不保存任何令牌，还是只转发。</td></tr>
+<tr><td>不变</td><td>现有「复制配置」的令牌方式、USB / Wi-Fi 连接、唤醒解锁的开关。</td></tr>
+</table>
+</section>
+</body></html>

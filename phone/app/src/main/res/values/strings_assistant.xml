@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mika as the default digital assistant: the panel a long press opens, and the row in capsule settings. -->
+    <string name="assistant_hint">Ask Mika…</string>
+    <string name="assistant_this_screen">this screen</string>
+    <string name="assistant_screen_reading">Reading the screen…</string>
+    <string name="assistant_screen_of">The %1$s screen will be sent</string>
+    <string name="assistant_screen_dropped">The %1$s screen won’t be sent</string>
+    <string name="assistant_screen_blocked">Can’t see the %1$s screen</string>
+    <string name="assistant_screen_remove">Don’t send</string>
+    <string name="assistant_screen_add">Send screen</string>
+    <string name="assistant_share_blocked">%1$s isn’t shared with Mika yet</string>
+    <string name="assistant_mic">Hold to talk, tap to dictate</string>
+    <string name="assistant_role_title">Default digital assistant</string>
+    <string name="assistant_role_on">Long-press the power or home button to call Mika with the current screen</string>
+    <string name="assistant_role_off">Set Mika as the default digital assistant to call it with a long press, no capsule needed</string>
+    <string name="assistant_role_held">On</string>
+    <string name="assistant_role_not_held">Off</string>
+    <string name="assistant_role_set_now">Set it with the built-in helper</string>
+    <string name="assistant_role_set_failed">Couldn’t set it. Choose Mika in system settings instead.</string>
+</resources>

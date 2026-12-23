@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">OPPO·OnePlus·realme 휴대전화: 개발자 옵션에서 ‘권한 모니터링 사용 중지’를 켠 뒤 다시 시도하세요.</string>
+    <string name="rec_hint_xiaomi">Xiaomi·Redmi·POCO 휴대전화: 개발자 옵션에서 ‘USB 디버깅(보안 설정)’을 켠 뒤 다시 시도하세요.</string>
+    <string name="rec_hint_generic">개발자 옵션에서 USB 디버깅이나 권한 모니터링과 관련된 보안 스위치(예: ‘USB 디버깅(보안 설정)’, ‘권한 모니터링 사용 중지’)가 있는지 확인하고, 디버깅으로 권한을 줄 수 있게 바꾼 뒤 다시 시도하세요.</string>
+</resources>

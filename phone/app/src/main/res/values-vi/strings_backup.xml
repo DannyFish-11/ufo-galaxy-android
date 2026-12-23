@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backup & data (Settings > Backup & data). English-only initial strings with translatable="false" pending localization. -->
+    <string name="backup_title">Sao lưu &amp; dữ liệu</string>
+    <string name="backup_included_label">Những gì được bao gồm</string>
+    <string name="backup_included_body">Nhà cung cấp và khóa, cuộc trò chuyện, nhân vật, kỹ năng, bộ nhớ, quy trình, lần chạy tác vụ, ứng dụng mini cùng dữ liệu của chúng và cài đặt.</string>
+    <string name="backup_excluded_body">Không bao gồm: ghép nối gỡ lỗi không dây (ghép nối lại sau khi nhập), cài đặt dịch vụ hỗ trợ tiếp cận (bật lại trong Cài đặt Android), không gian làm việc sandbox và tệp đính kèm thư viện tệp. Gói giọng nói ngoại tuyến có dung lượng lớn nên không được sao lưu; hãy tải lại sau khi khôi phục. Bản ghi cuộc gọi trên điện thoại này không được bao gồm. Ảnh chụp màn hình lưu khi chạy tác vụ cũng không được bao gồm.</string>
+    <string name="backup_export">Xuất bản sao lưu</string>
+    <string name="backup_export_sub">Không mã hóa và chứa khóa API của bạn. Đừng chia sẻ</string>
+    <string name="backup_import">Nhập bản sao lưu</string>
+    <string name="backup_exported">Đã lưu bản sao lưu: %1$d tệp.</string>
+    <string name="backup_exported_skipped">Đã lưu bản sao lưu: %1$d tệp. %2$d khóa không thể giải mã và đã bị bỏ ra.</string>
+    <string name="backup_export_failed">Không thể lưu bản sao lưu.</string>
+    <string name="backup_export_too_large">Bản sao lưu vượt quá giới hạn %1$d MB nên chưa được lưu. Hãy xóa các cuộc trò chuyện hoặc ứng dụng mini không còn cần rồi thử lại.</string>
+    <string name="backup_import_failed">Không thể nhập bản sao lưu này.</string>
+    <string name="backup_from_newer_app">Bản sao lưu này đến từ phiên bản Mika mới hơn. Hãy cập nhật Mika trước khi nhập.</string>
+    <string name="backup_import_too_large">Bản sao lưu này vượt quá giới hạn %1$d MB nên không thể nhập.</string>
+    <string name="backup_import_confirm_title">Thay thế dữ liệu hiện tại?</string>
+    <string name="backup_import_confirm_body">Thao tác nhập sẽ thay thế dữ liệu hiện tại trên thiết bị này bằng nội dung bản sao lưu.</string>
+    <string name="backup_replace">Thay thế tất cả</string>
+    <string name="backup_overwrite_confirm_title">Ghi đè các tệp trùng khớp?</string>
+    <string name="backup_overwrite_confirm_body">Khi nhập, các tệp trên thiết bị cũng có trong bản sao lưu sẽ được thay thế, bao gồm toàn bộ các tệp tùy chọn. Nếu bản sao lưu chỉ định ngôn ngữ ứng dụng, ngôn ngữ đó cũng sẽ được áp dụng.</string>
+    <string name="backup_overwrite">Nhập và ghi đè</string>
+    <string name="backup_imported_title">Đã khôi phục bản sao lưu</string>
+    <string name="backup_imported_body">Đã khôi phục %1$d tệp.</string>
+    <string name="backup_after_import_body">Mở lại Mika, ghép nối lại gỡ lỗi không dây, bật lại hỗ trợ tiếp cận, cuối cùng xóa file ZIP sao lưu.</string>
+    <string name="backup_close_app">Đóng Mika</string>
+    <string name="backup_restart_note">Hãy xuất trước khi gỡ cài đặt: khóa API và tài khoản kênh chỉ bản cài này mới mở được.</string>
+    <string name="storage_label">Bộ nhớ</string>
+    <string name="storage_measuring">Đang tính…</string>
+    <string name="storage_total">Tổng %1$s</string>
+    <string name="storage_conversations">Cuộc trò chuyện</string>
+    <string name="storage_runs">Bản ghi lần chạy</string>
+    <string name="storage_workspaces">Không gian làm việc của cuộc trò chuyện</string>
+    <string name="storage_voice_packs">Gói giọng nói ngoại tuyến</string>
+    <string name="storage_mini_apps">Ứng dụng mini</string>
+    <string name="storage_webview">Dữ liệu web</string>
+    <string name="storage_traces">Trace chi tiết</string>
+    <string name="storage_sandbox">Môi trường sandbox</string>
+    <string name="storage_other">Khác</string>
+    <string name="storage_clear_screens">Xóa ảnh chụp màn hình</string>
+    <string name="storage_clear_screens_title">Xóa mọi ảnh chụp màn hình của lần chạy?</string>
+    <string name="storage_clear_screens_body">Các màn hình lưu trong bản ghi lần chạy sẽ bị xóa. Sự kiện và tóm tắt vẫn giữ lại.</string>
+    <string name="storage_clear_web_title">Xóa dữ liệu web?</string>
+    <string name="storage_clear_web_body">Xóa cookie, dữ liệu trang web và bộ nhớ đệm. Bạn sẽ bị đăng xuất khỏi mọi trang web, kể cả những trang Mika dùng cho tác vụ.</string>
+</resources>

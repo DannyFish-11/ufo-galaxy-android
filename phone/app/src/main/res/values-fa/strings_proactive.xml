@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">خواندن اعلان‌ها</string>
+    <string name="proactive_switch">روشن کردن</string>
+    <string name="proactive_listener">شنونده: %1$s</string>
+    <string name="proactive_state_connected">متصل</string>
+    <string name="proactive_state_unbound">جدا شده</string>
+    <string name="proactive_state_unauthorized">بدون دسترسی به اعلان‌ها</string>
+    <string name="proactive_open_access">دادن دسترسی</string>
+    <string name="proactive_counts">امروز: دریافتی %1$d / نگه‌داشته %2$d</string>
+    <string name="proactive_inbox">اعلان‌های اخیر</string>
+    <string name="proactive_inbox_empty">هنوز چیزی نیست</string>
+    <string name="proactive_history_more">+%1$d قدیمی‌تر</string>
+    <string name="proactive_triage_no_model">هیچ مدلی تنظیم نشده است. اول از تنظیمات › مدل یکی را انتخاب کنید.</string>
+    <string name="proactive_triage_counts">در انتظار %1$d · بررسی‌شده %2$d · ناموفق %3$d · در وقفه %4$d</string>
+    <string name="proactive_triage_sending">در حال فرستادن یک دسته</string>
+    <string name="proactive_triage_state_tokens">سهم توکن دسته‌بندی امروز تمام شد. دسته‌بندی فردا ادامه می‌یابد.</string>
+    <string name="proactive_triage_state_calls">سهم درخواست دسته‌بندی امروز تمام شد. دسته‌بندی فردا ادامه می‌یابد.</string>
+    <string name="proactive_triage_state_busy">در انتظار پایان کار در حال اجرا</string>
+    <string name="proactive_triage_state_unreachable">اتصال به مدل برقرار نشد؛ بعداً دوباره تلاش می‌شود.</string>
+    <string name="proactive_triage_retry">یک بار دیگر برای ناموفق‌ها</string>
+    <string name="proactive_triage_budget">امروز %1$s / سقف %2$s توکن، %3$d / %4$d درخواست</string>
+    <string name="proactive_triage_ignore">نادیده</string>
+    <string name="proactive_triage_remember">به خاطر بسپار</string>
+    <string name="proactive_triage_surface">ارزش دیدن</string>
+    <string name="proactive_triage_failed">دسته‌بندی ناموفق</string>
+    <string name="proactive_triage_newer">محتوای جدید، بعداً بررسی می‌شود</string>
+    <string name="proactive_triage_no_verdict">بدون تصمیم</string>
+    <string name="proactive_triage_capped">این برنامه به سقف هشدار امروز رسیده است</string>
+    <string name="notice_hint_title">ارزش دیدن</string>
+    <string name="notice_hint_capsule_desc">Mika، اعلان‌های ارزشمند برای دیدن: %1$d</string>
+    <string name="notice_hint_entry">ارزش دیدن (%1$d)</string>
+    <string name="notice_hint_feedback">دیده‌شده %1$d · رسیدگی‌شده پیش از دیدن %2$d</string>
+    <string name="notice_hint_reason">دلیل: %1$s</string>
+    <string name="notice_talk_title">یادآوری اعلان‌ها · %1$s</string>
+    <string name="notice_talk_intro">%1$d اعلان را که شاید بخواهید ببینید جدا کرده‌ام:</string>
+    <string name="notice_talk_more">%1$d مورد دیگر نشان داده نشده است؛ برای دیدنشان یادآور را دوباره باز کنید.</string>
+    <string name="notice_talk_outro">بگویید به کدام رسیدگی کنم. همین‌جا پاسخ دهید.</string>
+    <string name="proactive_status_working">در حال کار · اعلان‌های دریافتی امروز: %1$d</string>
+    <string name="proactive_apps_unreadable">فهرست برنامه‌هایی که خوانده می‌شوند بارگیری نشد، پس اکنون هیچ‌کدام خوانده نمی‌شود. برنامه‌ها را دوباره انتخاب کنید؛ آنچه پیش‌تر گردآوری شده دست‌نخورده است.</string>
+    <string name="proactive_apps_unsaved">این تغییر ذخیره نشد (ممکن است حافظه پر باشد). دوباره انتخاب کنید. اگر «خوانده نشود» را انتخاب کرده‌اید، خواندن این برنامه از همین حالا متوقف شده است.</string>
+    <string name="proactive_apps_auto_note">هنگام روشن‌کردن، برنامه‌هایی که زیاد پیام می‌گیرند از پیش انتخاب شدند؛ می‌توانید تغییرشان دهید.</string>
+    <string name="proactive_footer">متن اعلان‌ها به مدلی که انتخاب کرده‌اید فرستاده می‌شود؛ متن اصلی رمزگذاری‌شده روی گوشی، حداکثر ۲ روز نگه داشته می‌شود.</string>
+    <string name="proactive_apps_title">کدام برنامه‌ها خوانده شوند</string>
+    <string name="proactive_apps_search">جست‌وجوی برنامه</string>
+    <string name="proactive_apps_reading">در حال خواندن · %1$d</string>
+    <string name="proactive_apps_others">برنامه‌های دیگر · %1$d</string>
+    <string name="proactive_apps_none">لغو همه</string>
+    <string name="proactive_apps_none_body">موضوع‌ها و مخاطبانی که از اعلان‌هایشان فهمیده شده هم پاک می‌شوند.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d برنامه</item>
+        <item quantity="other">%1$d برنامه</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">این %1$d برنامه دیگر خوانده نشود؟</item>
+        <item quantity="other">این %1$d برنامه دیگر خوانده نشوند؟</item>
+    </plurals>
+    <string name="proactive_unauthorized">هنوز دسترسی به اعلان‌ها داده نشده</string>
+    <string name="proactive_grant">اجازه دادن</string>
+    <string name="proactive_diag_title">عیب‌یابی خواندن اعلان‌ها</string>
+</resources>

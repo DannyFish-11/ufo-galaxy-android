@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_edge_reveal">Kapsulni körsitish</string>
+    <string name="capsule_hide_at_edge">Girwekke chaplashqanda aptomatik yoshurush</string>
+    <string name="capsule_hide_fullscreen">Pütün ëkran halitide kapsulni yoshurush</string>
+    <string name="capsule_tile_label">Muka kapsuli</string>
+    <string name="capsule_tile_enabled">Tëz tengshekke qoshushqa yol qoyush</string>
+    <string name="capsule_tile_setup">Mukani ëchip, tëlëfon meshghulatini tengshep bolghandin këyin leylime kapsulni ishliting.</string>
+    <string name="pip_size_smaller">Körünüshni kichiklitish</string>
+    <string name="pip_size_larger">Körünüshni chongaytish</string>
+    <string name="pip_size_reset">Köngüldiki chongluqqa qayturush</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="pocket_mode_summary">Di saku, layar menjadi hitam agar tidak tersentuh dan terkunci saat tugas selesai</string>
+    <string name="pocket_guard_exit">Geser ke kanan untuk keluar</string>
+</resources>

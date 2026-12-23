@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 对话页附件:相机拍的照片、系统分享文件的私有副本、点开已发附件时复制出来的那一份;工作区本身不开放 -->
+<paths>
+    <cache-path name="camera" path="attach/camera/" />
+    <cache-path name="viewing" path="attach/viewing/" />
+    <files-path name="library" path="library-attachments/" />
+    <cache-path name="library-viewing" path="library-viewing/" />
+    <files-path name="shared" path="shared-drafts/" />
+    <!-- 任务交给用户的文件,放在对话里(见 KeptFiles);只读 -->
+    <files-path name="kept" path="conversation-files/" />
+    <!-- 技能分享成 zip 时临时写出的那一份 -->
+    <cache-path name="skill-share" path="skill-share/" />
+</paths>

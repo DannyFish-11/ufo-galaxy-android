@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>聊天页细节 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:22px;max-width:1100px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:28px;flex-wrap:wrap}
+.cap{font-size:13px;font-weight:600;margin-bottom:8px;color:#5F6068}
+.phone{width:376px;height:800px;background:#fff;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.top{position:absolute;left:0;right:0;top:0;z-index:2}
+.topnow{background:linear-gradient(#fff 0,#fff 40%,rgba(255,255,255,0) 100%)}
+.topnew{background:linear-gradient(#fff 0,#fff 62%,rgba(255,255,255,0) 100%);padding-bottom:18px}
+.status{height:34px}
+.bar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;position:relative}
+.glass{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 6px 16px rgba(0,0,0,.07),0 0 0 .5px rgba(0,0,0,.06);height:46px;display:flex;align-items:center}
+.grp{gap:18px;padding:0 13px}
+.mid{position:absolute;left:50%;transform:translateX(-50%);padding:0 18px;font-size:17px;font-weight:500}
+.ttl{position:absolute;left:50%;transform:translateX(-50%);max-width:170px;display:flex;align-items:center;gap:4px;font-size:16px;font-weight:500;white-space:nowrap}
+.scroll{position:absolute;left:0;right:0;bottom:128px;padding:0 16px}
+.time{text-align:center;font-size:12px;color:#9A9BA3;margin:20px 0 14px}
+.urow{display:flex;justify-content:flex-end;margin-bottom:12px}
+.ub{max-width:80%;border-radius:16px;padding:10px 14px;font-size:15px;line-height:21px}
+.ubnow{background:#EBF3FE}
+.ubnew{background:#F2F2F4}
+.ans{font-size:15px;line-height:23.5px;letter-spacing:.2px;color:#2B2E34;margin-bottom:8px}
+.ans p+p,.ans p+ol{margin-top:10px}
+.ans b{color:#1C1C1E;font-weight:600}
+.ans ol{padding-left:22px}.ans li::marker{color:#9A9BA3}
+.ansnow{background:#F4F5F7;border-radius:16px;padding:10px 13px}
+.ansnew{padding:0 2px}
+.ansnew.prog{color:#5F6068;margin-bottom:6px}
+.ansnew + .ansnew:not(.prog){margin-top:4px}
+.cut{}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;color:#5F6068;margin:2px 0 10px}
+.stepnow{padding-left:4px}
+.stepnew{padding-left:2px}
+.ck{width:18px;height:18px;border-radius:9px;background:rgba(46,157,91,.12);display:flex;align-items:center;justify-content:center}
+.see{color:#9A9BA3}
+.sp{flex:1}
+code{font-family:ui-monospace,Menlo,monospace}
+.cnow{background:#E9EBEF;font-size:15px;padding:3px 2px;border-radius:3px}
+.cnew{background:rgba(0,0,0,.045);font-size:13.5px;padding:1px 4px;border-radius:5px}
+.comp{position:absolute;left:12px;right:12px;bottom:14px;background:#fff;border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06);padding:12px 12px 10px 16px;z-index:2}
+.ph{font-size:15.5px;color:#9A9BA3;margin-bottom:12px}
+.crow{display:flex;align-items:center;gap:14px}
+.send{width:40px;height:40px;border-radius:20px;background:#D9D9DE;display:flex;align-items:center;justify-content:center}
+.row2{margin-top:34px}
+.mini{width:376px;background:#fff;border-radius:22px;overflow:hidden;position:relative;height:110px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.mini .top{position:absolute}
+</style></head><body>
+<h1>聊天页细节整理</h1>
+<div class="lead"><ul>
+<li><b>① 回答不垫底</b>:Mika 说的话直接排在页面上,一轮里「进度说明 → 步骤 → 回答」左边对齐成一条线;进度那句用浅一档的字,回答是正文色。</li>
+<li><b>② 你的气泡改中性浅灰</b>:不再是全套里唯一的蓝色。</li>
+<li><b>③ 顶栏中间写对话标题</b>:去掉玻璃底,后面一个小 ⌄ 表示点开能看用量;新对话写「Mika」。左右两组图标的玻璃不动。</li>
+<li><b>④ 行内代码</b>:小一号、底色更淡、左右留一点空,不再一截截深灰条。</li>
+<li><b>⑤ 顶栏下的渐变往下多 18</b>:往上滚的字碰到顶栏前就淡掉,不从玻璃之间露出来。</li>
+</ul></div>
+<div class="grid">
+<div><div class="cap">现在</div><div class="phone"><div class="scroll"><div class="ans ansnow cut"><p>好的，车牌号已经记下，媒体音量也调好了：</p></div><div class="ans ansnow "><p>已确认完成：</p><ol><li>车牌号 <b>沪A12345</b> 已存入记忆（保存成功）。</li><li>媒体音量已从 <b>9</b> 调到 <b>11</b>，调高了两格——刚读取的系统状态显示当前媒体音量档位为 11（范围 0–15）。</li></ol></div><div class="time">昨天 10:46</div><div class="urow"><div class="ub ubnow">看看手机现在蓝牙开着没有，只看不改</div></div><div class="ans ansnow prog">正在查看蓝牙状态，稍等，马上告诉你结果。</div><div class="step stepnow"><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E9D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>查看蓝牙状态 · 办好了</span><span class="sp"></span><span class="see">查看过程 ›</span></div><div class="ans ansnow "><p>手机现在蓝牙是<b>开着的</b>（ON）。</p><p>我通过系统设置和蓝牙服务状态读取确认：<code class="cnow">bluetooth_on = 1</code>，蓝牙服务显示 <code class="cnow">state: ON</code>。全程只读取、未做任何修改。当前没有已连接的蓝牙设备。</p></div></div><div class="top topnow"><div class="status"></div><div class="bar"><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M4 21h16"/></svg></div><div class="glass mid">Mika</div><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div></div><div class="comp"><div class="ph">打字，或按住说话</div><div class="crow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="sp"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg><span class="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div></div></div>
+<div><div class="cap">改后</div><div class="phone"><div class="scroll"><div class="ans ansnew cut"><p>好的，车牌号已经记下，媒体音量也调好了：</p></div><div class="ans ansnew "><p>已确认完成：</p><ol><li>车牌号 <b>沪A12345</b> 已存入记忆（保存成功）。</li><li>媒体音量已从 <b>9</b> 调到 <b>11</b>，调高了两格——刚读取的系统状态显示当前媒体音量档位为 11（范围 0–15）。</li></ol></div><div class="time">昨天 10:46</div><div class="urow"><div class="ub ubnew">看看手机现在蓝牙开着没有，只看不改</div></div><div class="ans ansnew prog">正在查看蓝牙状态，稍等，马上告诉你结果。</div><div class="step stepnew"><span class="ck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E9D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>查看蓝牙状态 · 办好了</span><span class="sp"></span><span class="see">查看过程 ›</span></div><div class="ans ansnew "><p>手机现在蓝牙是<b>开着的</b>（ON）。</p><p>我通过系统设置和蓝牙服务状态读取确认：<code class="cnew">bluetooth_on = 1</code>，蓝牙服务显示 <code class="cnew">state: ON</code>。全程只读取、未做任何修改。当前没有已连接的蓝牙设备。</p></div></div><div class="top topnew"><div class="status"></div><div class="bar"><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M4 21h16"/></svg></div><div class="ttl">记住车牌、调音量<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></div><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div></div><div class="comp"><div class="ph">打字，或按住说话</div><div class="crow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="sp"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg><span class="send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div></div></div>
+</div>
+<div class="grid row2">
+<div><div class="cap">顶栏 · 现在(哪个对话都写 Mika)</div><div class="mini"><div class="top topnow"><div class="status"></div><div class="bar"><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M4 21h16"/></svg></div><div class="glass mid">Mika</div><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div></div></div></div>
+<div><div class="cap">顶栏 · 改后 · 在对话里</div><div class="mini"><div class="top topnew"><div class="status"></div><div class="bar"><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M4 21h16"/></svg></div><div class="ttl">记住车牌、调音量<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></div><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div></div></div></div>
+<div><div class="cap">顶栏 · 改后 · 新对话</div><div class="mini"><div class="top topnew"><div class="status"></div><div class="bar"><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M4 21h16"/></svg></div><div class="ttl">Mika<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></div><div class="glass grp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div></div></div></div>
+</div>
+</body></html>

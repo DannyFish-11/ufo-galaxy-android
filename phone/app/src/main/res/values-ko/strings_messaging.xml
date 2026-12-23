@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">메시징 채널</string>
+    <string name="messaging_channels_intro">WeChat, Telegram, Discord 또는 Slack을 연결해 어느 기기에서나 Mika에게 메시지를 보내고 원격 작업을 실행하세요.</string>
+    <string name="messaging_channels_section">플랫폼</string>
+    <string name="messaging_channels_connected_count">%1$d개 연결됨</string>
+    <string name="messaging_channels_none_connected">연결 안 됨</string>
+    <string name="messaging_wechat_subtitle">WeChat 개인 채팅으로 Mika 제어</string>
+    <string name="messaging_telegram_subtitle">개인 Telegram 봇 DM으로 Mika 제어</string>
+    <string name="channel_unsupported_message">이 유형의 메시지는 아직 지원하지 않습니다. 텍스트나 이미지를 보내 주세요.</string>
+    <string name="channel_confirm_ask">Mika가 먼저 확인할게요: %1$s\n진행하려면 1로 답장하세요. 다른 답장이나 무응답이면 하지 않아요.</string>
+</resources>

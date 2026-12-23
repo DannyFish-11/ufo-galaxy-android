@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">待機 %1$d · メモリ内 %2$d</string>
+    <string name="proactive_learn_state_budget">今日の通知の読み取りの予算を使い切りました。学習は明日再開します。</string>
+    <string name="proactive_learn_state_store">トピックの保存先を今は開けません。あとでもう一度試します。</string>
+    <string name="proactive_learn_state_sending">バッチを送信中</string>
+    <string name="proactive_learn_last">最終学習 %1$s</string>
+    <string name="proactive_learn_never">まだ学習していません</string>
+    <string name="proactive_learn_apps">学習するアプリ</string>
+    <string name="proactive_learn_feed">取得 %1$d · 学習済み %2$d · バッチ %3$d(失敗 %4$d)· 採用 %5$d、却下 %6$d</string>
+    <string name="proactive_learn_contacts_feed">連絡先 %1$d · 名前 %2$d · 連絡先の分類 採用 %3$d、却下 %4$d</string>
+</resources>

@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>Skydive 实时操控 · 独立页（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;min-height:100vh;display:flex;justify-content:center;gap:36px;padding:28px 24px}
+.side{width:290px;padding-top:10px}
+.side h1{font-size:18px;font-weight:600;margin-bottom:8px}
+.side p{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px}
+.side .now{font-size:14px;font-weight:600;margin-bottom:4px}
+.side .what{font-size:13px;color:#5F6068;line-height:1.65;margin-bottom:18px;min-height:120px}
+.side .st{font-size:12px;color:#9A9BA3;margin:14px 0 6px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg button{font:inherit;font-size:13px;text-align:left;padding:8px 12px;border-radius:10px;border:none;background:#fff;color:#1C1C1E;cursor:pointer}
+.seg button.on{background:#1C1C1E;color:#fff}
+.phone{width:360px;height:760px;background:#fff;border-radius:34px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.12);overflow:hidden;position:relative;flex:none}
+svg{display:block}
+@keyframes blink{50%{opacity:.25}}
+.sys{position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:4px 22px 0;font-size:13px;font-weight:500;z-index:9}
+.layer{position:absolute;inset:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;background:#fff}
+.layer.off{transform:translateX(100%);pointer-events:none}
+.layer.under{transform:translateX(-24%);opacity:.6;pointer-events:none}
+/* 顶栏玻璃 */
+.top{position:absolute;top:40px;left:10px;right:10px;height:44px;display:flex;justify-content:space-between;align-items:center;z-index:6}
+.gl{height:44px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 2px 12px rgba(0,0,0,.07);border:.5px solid #ECECEF;display:flex;align-items:center}
+.gl .b{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;cursor:pointer}
+.gl .b:active{background:#F2F2F4}
+.gl svg{width:21px;height:21px}
+.title{font-size:17px;font-weight:600;padding:0 16px;display:flex;align-items:center;gap:7px}
+.title .lv{width:6px;height:6px;border-radius:3px;background:#C7C7CC}
+.title .lv.ok{background:#34C759}
+.title .lv.run{background:#34C759;animation:blink 1.4s infinite}
+/* 菜单 */
+.menu{position:absolute;top:88px;right:10px;width:206px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);border:.5px solid #ECECEF;padding:6px 0;z-index:12;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:.18s}
+.menu.show{opacity:1;transform:none;pointer-events:auto}
+.menu .it{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:15px;cursor:pointer}
+.menu .it:active{background:#F2F2F4}
+.menu .it svg{width:18px;height:18px}
+.menu .sep{height:.5px;background:#ECECEF;margin:4px 0}
+.scrim{position:absolute;inset:0;z-index:11;display:none}
+.scrim.show{display:block}
+/* 聊天页 */
+.msgs{position:absolute;top:100px;left:0;right:0;bottom:84px;padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.ub{align-self:flex-end;max-width:78%;background:#F0F0F2;border-radius:18px;padding:10px 14px;font-size:15px}
+.mk{max-width:88%;font-size:15px;line-height:1.6}
+.comp{position:absolute;left:12px;right:12px;bottom:14px;height:56px;border-radius:28px;background:#fff;border:.5px solid #E6E6EA;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;align-items:center;padding:0 6px 0 16px;gap:10px;z-index:5}
+.comp .in{flex:1;font-size:16px;color:#A0A1A8;cursor:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comp .in.has{color:#1C1C1E}
+.comp .mic{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.comp .mic svg{width:22px;height:22px}
+.comp .mic.on{background:#1C1C1E}.comp .mic.on svg{stroke:#fff}
+.comp .bars{display:none;flex:1;align-items:center;gap:3px;height:30px}
+.comp.listen .bars{display:flex}.comp.listen .in{display:none}
+.comp .bars i{display:block;width:3px;border-radius:2px;background:#1C1C1E;height:4px;transition:height .12s}
+.send{width:44px;height:44px;border-radius:22px;background:#F0F0F2;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.send svg{stroke:#A0A1A8}
+.send.go{background:#1C1C1E}.send.go svg{stroke:#fff}
+/* Skydive 页：舞台 */
+.vwrap{position:absolute;left:57px;top:94px;width:246px;height:532px;overflow:hidden;background:#fff;border-radius:20px;box-shadow:0 0 0 1px #E6E6EA,0 6px 20px rgba(0,0,0,.08);transition:box-shadow .3s,opacity .3s}
+.vwrap.mine{box-shadow:0 0 0 2px #1C1C1E,0 6px 20px rgba(0,0,0,.08)}
+.vwrap.dimmed{opacity:.35}
+.vs{position:absolute;left:0;top:0;width:360px;height:778px;transform-origin:0 0;transform:scale(.6833);cursor:pointer}
+.dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:17px;background:rgba(255,255,255,.55);border:2.5px solid #1C1C1E;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:20;transition:left .42s cubic-bezier(.3,.7,.3,1),top .42s cubic-bezier(.3,.7,.3,1),opacity .25s;pointer-events:none;opacity:0}
+.dot.show{opacity:1}
+.ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:17px;border:2.5px solid #1C1C1E;z-index:19;pointer-events:none;animation:ring .5s ease-out forwards}
+.ring.user{border-color:#9A9BA3}
+@keyframes ring{to{transform:scale(2.2);opacity:0}}
+/* 字幕一行 + 停下 */
+.cap{position:absolute;left:20px;right:20px;bottom:84px;height:40px;display:flex;align-items:center;gap:8px;font-size:14px;color:#5F6068;z-index:5}
+.cap .tx{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap .ld{width:6px;height:6px;border-radius:3px;background:#5F6068;flex:none;animation:blink 1s infinite;display:none}
+.cap.busy .ld{display:block}
+.cap .you{color:#1C1C1E}
+.chip{font:inherit;font-size:13px;font-weight:500;height:30px;padding:0 14px;border-radius:15px;background:#1C1C1E;color:#fff;border:none;cursor:pointer;white-space:nowrap;flex:none}
+.chip.ghost{background:#F0F0F2;color:#1C1C1E}
+.chip.hide{display:none}
+/* 登录 / 出错的空态 */
+.empty{position:absolute;top:96px;left:0;right:0;bottom:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 40px;text-align:center}
+.empty .frame{width:120px;height:250px;border-radius:16px;border:1.5px dashed #D1D1D6;margin-bottom:28px;display:flex;align-items:center;justify-content:center}
+.empty .frame svg{width:34px;height:34px;stroke:#C7C7CC}
+.empty .h{font-size:17px;font-weight:600}
+.empty .d{font-size:14px;color:#5F6068;line-height:1.65;margin-top:8px}
+.empty .btn{margin-top:22px;font:inherit;font-size:15px;font-weight:500;height:46px;padding:0 26px;border-radius:23px;background:#1C1C1E;color:#fff;border:none;cursor:pointer}
+.empty .n{font-size:12px;color:#9A9BA3;margin-top:14px;line-height:1.6}
+/* 底部面板 */
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.14);padding:10px 0 22px;z-index:13;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:#D1D1D6;margin:0 auto 12px}
+.sheet .row{display:flex;align-items:center;padding:13px 20px;font-size:15px;gap:12px;cursor:pointer}
+.sheet .row .sub{font-size:12px;color:#9A9BA3;margin-top:3px}
+.sheet .row .r{margin-left:auto;color:#9A9BA3;font-size:14px}
+.sw2{width:46px;height:28px;border-radius:14px;background:#E5E5EA;position:relative;transition:.2s;margin-left:auto;flex:none}
+.sw2::after{content:'';position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.sw2.on{background:#1C1C1E}.sw2.on::after{left:20px}
+.sheet .row.red{color:#E5484D}
+/* ===== 虚拟屏里的「外卖」App（中性示意，不仿任何真实产品） ===== */
+.app{position:absolute;inset:0;background:#fff;font-size:15px;display:none}
+.app.on{display:block}
+.sb{height:36px}
+.splash{display:flex;align-items:center;justify-content:center;background:#FFF6E5}
+.app.splash.on{display:flex}
+.splash .lg{width:96px;height:96px;border-radius:26px;background:#F5A623;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:700}
+.launcher{background:linear-gradient(#d9dde3,#c6ccd4)}
+.launcher .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 0;padding:120px 20px}
+.launcher .ic{display:flex;flex-direction:column;align-items:center;font-size:12px}
+.launcher .ic i{width:56px;height:56px;border-radius:16px;background:#fff;margin-bottom:6px;opacity:.85}
+.launcher .ic.f i{background:#F5A623;opacity:1}
+.hd{padding:8px 16px 12px;background:#FFF6E5}
+.hd .loc{font-size:15px;font-weight:600;margin-bottom:10px}
+.search{height:44px;border-radius:22px;background:#fff;border:1.5px solid #F5A623;display:flex;align-items:center;padding:0 6px 0 16px;color:#9A9BA3;font-size:15px}
+.search.typed{color:#1C1C1E}
+.search .caret2{width:2px;height:18px;background:#1C1C1E;margin-left:1px;animation:blink .8s infinite;display:none}
+.search.focus .caret2{display:block}
+.search .go{margin-left:auto;background:#F5A623;color:#fff;font-size:14px;padding:6px 14px;border-radius:16px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);padding:16px 10px;text-align:center;font-size:12px;color:#5F6068}
+.cats i{display:block;width:44px;height:44px;border-radius:22px;background:#F2F2F4;margin:0 auto 6px}
+.feed .it{display:flex;gap:12px;padding:12px 16px}
+.feed .it i{width:76px;height:76px;border-radius:12px;background:#EEE;flex:none}
+.feed .it b{font-weight:600}
+.feed .it span{display:block;font-size:12px;color:#9A9BA3;margin-top:6px}
+.res .shop{padding:14px 16px;border-bottom:8px solid #F5F5F7}
+.res .shop b{font-size:16px}
+.res .shop .m{font-size:12px;color:#9A9BA3;margin:4px 0 12px}
+.res .dish{display:flex;gap:12px;align-items:center;padding:8px 0}
+.res .dish i{width:70px;height:70px;border-radius:10px;background:#EFE6DA;flex:none}
+.res .dish .n{font-weight:500}
+.res .dish .p{color:#E5484D;margin-top:8px;font-weight:600}
+.res .dish .add{margin-left:auto;background:#F5A623;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none}
+.vsheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:20px 18px 26px;box-shadow:0 -8px 24px rgba(0,0,0,.12);display:none}
+.vsheet .tt{font-size:17px;font-weight:600;margin-bottom:16px}
+.vsheet .g{font-size:13px;color:#5F6068;margin:12px 0 8px}
+.vsheet .op{display:flex;gap:10px}
+.vsheet .op span{padding:8px 16px;border-radius:16px;background:#F2F2F4;font-size:14px;border:1.5px solid transparent}
+.vsheet .op span.sel{background:#FFF6E5;border-color:#F5A623;color:#B46A00}
+.vsheet .btm{display:flex;align-items:center;margin-top:26px}
+.vsheet .btm .p{font-size:18px;color:#E5484D;font-weight:600}
+.vsheet .btm .ad{margin-left:auto;background:#F5A623;color:#fff;padding:10px 20px;border-radius:20px}
+.cartbar{position:absolute;left:12px;right:12px;bottom:20px;height:52px;border-radius:26px;background:#1C1C1E;color:#fff;display:none;align-items:center;padding:0 6px 0 20px}
+.cartbar .ck{margin-left:auto;background:#F5A623;padding:10px 20px;border-radius:20px}
+.order .bk{padding:10px 16px;font-size:17px;font-weight:600}
+.order .card{margin:10px 14px;background:#F7F7F8;border-radius:14px;padding:14px}
+.order .card .l{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.order .card .s{font-size:12px;color:#9A9BA3}
+.order .pay{position:absolute;left:0;right:0;bottom:0;height:76px;border-top:1px solid #EEE;display:flex;align-items:center;padding:0 16px;background:#fff}
+.order .pay .p{font-size:18px;color:#E5484D;font-weight:600}
+.order .pay .sub{margin-left:auto;background:#F5A623;color:#fff;padding:12px 26px;border-radius:22px;font-size:16px}
+.paid .ok{margin:210px auto 0;width:76px;height:76px;border-radius:38px;background:#F5A623;display:flex;align-items:center;justify-content:center}
+.paid .ok svg{width:40px;height:40px}
+.paid .t{text-align:center;font-size:20px;font-weight:600;margin-top:20px}
+.paid .s{text-align:center;font-size:14px;color:#9A9BA3;margin-top:8px}
+</style></head><body>
+<div class="side">
+  <h1>Skydive 实时操控</h1>
+  <p>独立的一页，不进聊天记录。你一句一句指挥，ChatGPT Skydive 直接在 Mika 的虚拟屏上做，你的手机照常用。点手机里的东西走一遍，也可以用下面的按钮跳到某个状态。</p>
+  <div class="now" id="nowT"></div>
+  <div class="what" id="nowD"></div>
+  <div class="seg" id="seg"></div>
+</div>
+
+<div class="phone" id="phone">
+  <div class="sys"><span>07:32</span><span>5G</span></div>
+
+  <!-- 第一层：聊天页 -->
+  <div class="layer" id="chat">
+    <div class="top"><div class="gl"><div class="b" data-i="menu"></div><div class="b" data-i="edit"></div></div><div class="gl"><span class="title">Mika</span></div><div class="gl"><div class="b" data-i="wave"></div><div class="b" id="more" data-i="more"></div></div></div>
+    <div class="msgs"><div class="ub">明天北京会下雨吗？</div><div class="mk">明天北京多云转小雨，下午 3 点后开始下，出门带把伞。</div></div>
+    <div class="comp"><div class="in">发消息或按住说话</div><div class="mic" data-i="mic"></div><div class="send" data-i="up"></div></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="menu" id="menu">
+      <div class="it" id="mSky"><span data-i="cursor"></span>Skydive 实时操控</div>
+      <div class="sep"></div>
+      <div class="it"><span data-i="clock"></span>通话记录</div>
+      <div class="it"><span data-i="list"></span>这个对话里的事</div>
+      <div class="it"><span data-i="wave"></span>通话设置</div>
+    </div>
+  </div>
+
+  <!-- 第二层：Skydive 页 -->
+  <div class="layer off" id="sky">
+    <div class="top"><div class="gl"><div class="b" id="back" data-i="chevL"></div></div><div class="gl"><span class="title"><i class="lv" id="lv"></i>Skydive</span></div><div class="gl"><div class="b" id="skyMore" data-i="more"></div></div></div>
+
+    <div class="empty" id="signin">
+      <div class="frame"><span data-i="cursor"></span></div>
+      <div class="h">用 ChatGPT Skydive 操控屏幕</div>
+      <div class="d">登录你的 ChatGPT 账号（Plus 及以上），之后说一句或打一句，它就在 Mika 的屏上直接动手。</div>
+      <button class="btn" id="login">用 ChatGPT 登录</button>
+      <div class="n">用的是你的 ChatGPT 额度 · 不是 OpenAI 官方给第三方的接口，可能随时失效</div>
+    </div>
+
+    <div class="empty" id="noplan" style="display:none">
+      <div class="frame"><span data-i="cursor"></span></div>
+      <div class="h">这个账号用不了 Skydive</div>
+      <div class="d">ChatGPT 说这个账号的套餐没有 Skydive。换一个有 Plus 或更高套餐的账号试试。</div>
+      <button class="btn" id="relogin">换个账号</button>
+    </div>
+
+    <div class="vwrap" id="vwrap">
+    <div class="vs" id="vs">
+      <div class="app launcher" data-s="launcher"><div class="sb"></div><div class="grid">
+        <div class="ic"><i></i>电话</div><div class="ic"><i></i>相机</div><div class="ic"><i></i>相册</div><div class="ic"><i></i>设置</div>
+        <div class="ic f"><i id="icF"></i>外卖</div><div class="ic"><i></i>地图</div><div class="ic"><i></i>音乐</div><div class="ic"><i></i>日历</div></div></div>
+      <div class="app splash" data-s="splash"><div class="lg">外</div></div>
+      <div class="app" data-s="home"><div class="sb" style="background:#FFF6E5"></div>
+        <div class="hd"><div class="loc">送至 · 公司</div><div class="search" id="search"><span id="q">搜索商家或商品</span><span class="caret2"></span><span class="go" id="go">搜索</span></div></div>
+        <div class="cats"><div><i></i>美食</div><div><i></i>咖啡</div><div><i></i>甜点</div><div><i></i>超市</div><div><i></i>药品</div></div>
+        <div class="feed"><div class="it"><i></i><div><b>街角面馆</b><span>30 分钟 · 1.2km</span></div></div><div class="it"><i></i><div><b>小林寿司</b><span>35 分钟 · 2.0km</span></div></div><div class="it"><i></i><div><b>山野茶铺</b><span>25 分钟 · 0.8km</span></div></div></div>
+      </div>
+      <div class="app res" data-s="res"><div class="sb"></div>
+        <div style="padding:6px 16px 10px"><div class="search typed">生椰拿铁</div></div>
+        <div class="shop"><b>南门咖啡</b><div class="m">月售 3000+ · 20 分钟 · 0.6km</div>
+          <div class="dish"><i></i><div><div class="n">生椰拿铁</div><div class="p">¥18.9</div></div><span class="add" id="pick">选规格</span></div>
+          <div class="dish"><i></i><div><div class="n">冰美式</div><div class="p">¥14.9</div></div><span class="add">选规格</span></div></div>
+        <div class="shop"><b>转角咖啡</b><div class="m">月售 1200+ · 28 分钟 · 1.4km</div>
+          <div class="dish"><i></i><div><div class="n">生椰拿铁</div><div class="p">¥21.0</div></div><span class="add">选规格</span></div></div>
+        <div class="cartbar" id="cartbar">1 件 · ¥18.9<span class="ck" id="ck">去结算</span></div>
+        <div class="mask" id="mask"></div>
+        <div class="vsheet" id="vsheet"><div class="tt">生椰拿铁</div>
+          <div class="g">温度</div><div class="op"><span class="sel" id="hot">热</span><span id="ice">冰</span></div>
+          <div class="g">糖度</div><div class="op"><span class="sel" id="s0">标准糖</span><span id="s1">少糖</span><span id="s2">不加糖</span></div>
+          <div class="btm"><span class="p">¥18.9</span><span class="ad" id="addc">加入购物车</span></div></div>
+      </div>
+      <div class="app order" data-s="order"><div class="sb"></div><div class="bk">确认订单</div>
+        <div class="card"><div class="s">送至 公司 · 预计 20 分钟</div></div>
+        <div class="card"><b>南门咖啡</b><div class="l"><span>生椰拿铁 <span class="s" id="spec">热 / 标准糖</span></span><span>¥16.9</span></div><div class="l"><span class="s">配送费</span><span>¥2.0</span></div></div>
+        <div class="pay"><span>合计&nbsp;</span><span class="p">¥18.9</span><span class="sub" id="submit">提交订单</span></div>
+      </div>
+      <div class="app paid" data-s="paid"><div class="sb"></div><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="t">支付成功</div><div class="s">南门咖啡 · 预计 20 分钟送达</div></div>
+      <div class="dot" id="dot"></div>
+</div>
+    </div>
+
+    <div class="cap" id="cap"><i class="ld"></i><span class="tx" id="capx"></span><button class="chip hide" id="chip">停下</button></div>
+    <div class="comp" id="scomp"><div class="in" id="sin">告诉 Skydive 做什么</div><div class="bars" id="bars"></div><div class="mic" id="smic" data-i="mic"></div><div class="send" id="ssend" data-i="up"></div></div>
+
+    <div class="scrim" id="scrim2"></div>
+    <div class="sheet" id="sheet"><div class="grab"></div>
+      <div class="row" id="fastRow"><div><div>极速</div><div class="sub">反应更快，额度用得多很多</div></div><div class="sw2" id="fast"></div></div>
+      <div class="row"><div><div>声音</div><div class="sub">放出 Skydive 说的话</div></div><div class="sw2 on" id="voice"></div></div>
+      <div class="row"><div>账号</div><div class="r">you@example.com · Plus</div></div>
+      <div class="row red" id="logout">退出登录</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+class Stop{} let run=0; const w=async(id,ms)=>{await sleep(ms);if(id!==run)throw new Stop()};
+const quiet=e=>{if(!(e instanceof Stop))throw e};
+const IC={
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h12M4 17h8"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h7M15.5 4.5l4 4L9 19H5v-4z"/></svg>',
+ wave:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="#1C1C1E"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>',
+ chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ cursor:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l5.5 15 2.2-6.3L19 10.5z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+ up:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'};
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=IC[e.dataset.i]);
+
+const chat=$('#chat'),sky=$('#sky'),vw=$('#vwrap'),vs=$('#vs'),dot=$('#dot'),cap=$('#cap'),capx=$('#capx'),chip=$('#chip');
+let signed=false,state='',mineTimer=0;
+
+/* 电平条 */
+const bars=$('#bars');for(let i=0;i<28;i++)bars.appendChild(document.createElement('i'));
+setInterval(()=>{[...bars.children].forEach((b,i)=>b.style.height=(4+Math.random()*20*Math.sin(Math.PI*i/27))+'px')},120);
+
+/* 说明 */
+const D={
+ chat:['聊天页右上角 ⋯','菜单最上面一项是「Skydive 实时操控」，点它进独立的一页。Mika 自己做事时也可能把屏幕上的一段交给 Skydive（那是另一条路，在聊天里照常显示）。'],
+ signin:['第一次进来：登录','还没登录 ChatGPT Skydive 时，页面只有这一件事。点「用 ChatGPT 登录」会打开浏览器，登录完自动回到这页。'],
+ ready:['就绪','中间是 Mika 的虚拟屏，和聊天里看到的是同一块。下面一行写此刻的状态，最下面打字或点麦克风说话。顶栏小圆点绿了就是连上了。'],
+ run:['它在做','Skydive 一边看一边点：黑圈是它的手指，落下有一圈波纹；下面一行写它这一步在做什么。右边「停下」随时能按。'],
+ steer:['做的中途插一句','不用等它做完，直接打字或说话。它马上按新的要求改，不用重新开始。'],
+ mine:['你自己点一下','手指碰到这块屏就是你在操作：边框变黑，Skydive 暂停等你；点「交还」它从现在的样子接着做。'],
+ done:['它停在付款前','Skydive 自己在付款、发消息这类事情之前会停。要付就在屏上点，或者告诉它「付吧」。'],
+ noplan:['账号套餐不支持','登录的账号没有 Skydive 时直接说清楚，给一个「换个账号」，不让人在空页面上干等。'],
+ menu:['页面右上角 ⋯','只放这一页的几件事：极速（反应更快、额度多耗很多）、要不要放出 Skydive 的声音、账号和退出登录。']};
+function desc(k){$('#nowT').textContent=D[k][0];$('#nowD').textContent=D[k][1]}
+
+/* 状态按钮 */
+const SEG=[['chat','聊天页 ⋯ 入口'],['signin','第一次：登录'],['ready','就绪'],['run','它在做'],['steer','中途插一句'],['mine','你自己点一下'],['done','停在付款前'],['noplan','套餐不支持'],['menu','页面里的 ⋯']];
+SEG.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>jump(k);$('#seg').appendChild(b)});
+function hl(k){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+
+/* 层 */
+function show(layer){if(layer==='chat'){chat.className='layer';sky.className='layer off'}else{chat.className='layer under';sky.className='layer'}}
+function closeAll(){$('#menu').classList.remove('show');$('#scrim').classList.remove('show');$('#sheet').classList.remove('show');$('#scrim2').classList.remove('show')}
+
+/* 虚拟屏 */
+function screen(n){document.querySelectorAll('#vs .app').forEach(a=>a.classList.toggle('on',a.dataset.s===n))}
+function at(sel){const r=$(sel).getBoundingClientRect(),b=vs.getBoundingClientRect(),k=b.width/360;return[(r.left+r.width/2-b.left)/k,(r.top+r.height/2-b.top)/k]}
+function moveTo(x,y){dot.classList.add('show');dot.style.left=x+'px';dot.style.top=y+'px'}
+function ripple(x,y,u){const r=document.createElement('div');r.className='ring'+(u?' user':'');r.style.left=x+'px';r.style.top=y+'px';vs.appendChild(r);setTimeout(()=>r.remove(),520)}
+async function tap(id,sel,t){step(t);const[x,y]=at(sel);moveTo(x,y);await w(id,520);ripple(x,y);await w(id,240)}
+function step(t){cap.classList.add('busy');capx.innerHTML=t}
+function idleCap(t){cap.classList.remove('busy');capx.innerHTML=t}
+function setChip(t,ghost){if(!t){chip.classList.add('hide');return}chip.textContent=t;chip.classList.toggle('ghost',!!ghost);chip.classList.remove('hide')}
+function lv(k){$('#lv').className='lv'+(k?' '+k:'')}
+function resetApp(){screen('launcher');dot.classList.remove('show');$('#q').textContent='搜索商家或商品';$('#search').classList.remove('typed','focus');$('#mask').style.display='none';$('#vsheet').style.display='none';$('#cartbar').style.display='none';
+  ['#hot','#s0'].forEach(s=>$(s).classList.add('sel'));['#ice','#s1','#s2'].forEach(s=>$(s).classList.remove('sel'));$('#spec').textContent='热 / 标准糖';vw.classList.remove('mine')}
+function clearComp(){$('#sin').textContent='告诉 Skydive 做什么';$('#sin').classList.remove('has');$('#ssend').classList.remove('go')}
+async function typeIn(id,t){const c=$('#sin');c.classList.add('has');$('#ssend').classList.add('go');for(let i=1;i<=t.length;i++){c.textContent=t.slice(0,i);await w(id,60)}await w(id,260);clearComp();capx.innerHTML='<span class="you">'+t+'</span>'}
+
+function ui(k){state=k;
+  const s=k==='signin',n=k==='noplan';
+  $('#signin').style.display=s?'flex':'none';$('#noplan').style.display=n?'flex':'none';
+  vw.style.display=(s||n)?'none':'block';cap.style.display=(s||n)?'none':'flex';$('#scomp').style.display=(s||n)?'none':'flex';
+  $('#skyMore').style.visibility=s?'hidden':'visible';lv(s||n?'':'ok')}
+
+/* 脚本 */
+async function doRun(id,from){
+  lv('run');setChip('停下');
+  if(from<=0){step('打开外卖');const[x,y]=at('#icF');moveTo(x,y);await w(id,520);ripple(x,y);await w(id,240);screen('splash');await w(id,650);screen('home');await w(id,350)}
+  if(from<=1){await tap(id,'#search','点搜索框');$('#search').classList.add('focus');step('输入「生椰拿铁」');const q=$('#q'),t='生椰拿铁';$('#search').classList.add('typed');for(let i=1;i<=t.length;i++){q.textContent=t.slice(0,i);await w(id,150)}await w(id,200);await tap(id,'#go','点搜索');screen('res');await w(id,450)}
+  if(from<=2){await tap(id,'#pick','南门咖啡 · 选规格');$('#mask').style.display='block';$('#vsheet').style.display='block';await w(id,500)}
+}
+async function finish(id,steered){
+  if(steered){await tap(id,'#ice','选「冰」');$('#hot').classList.remove('sel');$('#ice').classList.add('sel');await tap(id,'#s1','选「少糖」');$('#s0').classList.remove('sel');$('#s1').classList.add('sel');$('#spec').textContent='冰 / 少糖'}
+  await tap(id,'#addc','加入购物车');$('#mask').style.display='none';$('#vsheet').style.display='none';$('#cartbar').style.display='flex';await w(id,300);
+  await tap(id,'#ck','去结算');screen('order');await w(id,500);
+  dot.classList.remove('show');setChip('');lv('ok');idleCap('到付款这一步了，要付就点「提交订单」，或者说「付吧」');desc('done');hl('done')}
+
+async function play(k){const id=++run;closeAll();
+  try{
+  if(k==='chat'){show('chat');desc('chat');hl('chat');return}
+  show('sky');
+  if(k==='signin'){signed=false;ui('signin');desc('signin');hl('signin');return}
+  if(k==='noplan'){ui('noplan');desc('noplan');hl('noplan');return}
+  signed=true;ui('ready');resetApp();setChip('');
+  if(k==='ready'){idleCap('说一句或打一句，Skydive 直接在这块屏上做');desc('ready');hl('ready');return}
+  if(k==='menu'){idleCap('说一句或打一句，Skydive 直接在这块屏上做');$('#sheet').classList.add('show');$('#scrim2').classList.add('show');desc('menu');hl('menu');return}
+  if(k==='run'){desc('run');hl('run');await typeIn(id,'帮我在外卖上点一杯生椰拿铁，南门那家');await w(id,500);await doRun(id,0);await w(id,400);await finish(id,false);return}
+  if(k==='steer'){desc('run');hl('steer');capx.textContent='';await doRun(id,1);desc('steer');await typeIn(id,'要冰的，少糖');await w(id,500);step('好，改成冰、少糖');await w(id,700);await finish(id,true);return}
+  if(k==='mine'){desc('run');hl('mine');await doRun(id,0);await mine(id);return}
+  if(k==='done'){screen('order');$('#spec').textContent='冰 / 少糖';await finish(id,false);return}
+  }catch(e){quiet(e)}}
+async function mine(id){run=id;vw.classList.add('mine');lv('ok');setChip('交还',true);dot.classList.remove('show');idleCap('你在操作 · Skydive 等你');desc('mine');hl('mine')}
+function jump(k){play(k)}
+
+/* 交互 */
+$('#more').onclick=()=>{$('#menu').classList.add('show');$('#scrim').classList.add('show')};
+$('#scrim').onclick=closeAll;$('#scrim2').onclick=closeAll;
+$('#mSky').onclick=()=>{closeAll();play(signed?'ready':'signin')};
+$('#back').onclick=()=>{run++;play('chat')};
+$('#skyMore').onclick=()=>{$('#sheet').classList.add('show');$('#scrim2').classList.add('show');desc('menu');hl('menu')};
+$('#fast').onclick=e=>e.currentTarget.classList.toggle('on');$('#voice').onclick=e=>e.currentTarget.classList.toggle('on');
+$('#logout').onclick=()=>{signed=false;play('signin')};
+$('#login').onclick=async()=>{const id=++run;$('#login').textContent='在浏览器里登录…';try{await w(id,1300)}catch(e){return}$('#login').textContent='用 ChatGPT 登录';signed=true;play('ready')};
+$('#relogin').onclick=()=>play('signin');
+$('#sin').onclick=()=>{if(state==='signin')return;if(cap.classList.contains('busy'))play('steer');else play('run')};
+$('#ssend').onclick=$('#sin').onclick;
+$('#smic').onclick=()=>{const c=$('#scomp'),m=$('#smic');const on=!m.classList.contains('on');m.classList.toggle('on',on);c.classList.toggle('listen',on);if(on&&!cap.classList.contains('busy'))idleCap('在听 · 直接说')};
+vs.onclick=e=>{if(state!=='ready')return;const b=vs.getBoundingClientRect(),k=b.width/360;ripple((e.clientX-b.left)/k,(e.clientY-b.top)/k,true);if(chip.textContent!=='交还'&&!chip.classList.contains('hide'))mine(++run)};
+chip.onclick=()=>{if(chip.textContent==='停下'){run++;dot.classList.remove('show');setChip('');lv('ok');idleCap('停了 · 屏上还是刚才的样子')}else{vw.classList.remove('mine');play('steer')}};
+play('chat');
+</script></body></html>

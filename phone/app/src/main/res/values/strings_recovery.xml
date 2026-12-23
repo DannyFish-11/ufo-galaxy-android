@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">On OPPO, OnePlus and realme phones: in Developer options, turn on “Disable permission monitoring”, then try again.</string>
+    <string name="rec_hint_xiaomi">On Xiaomi, Redmi and POCO phones: in Developer options, turn on “USB debugging (Security settings)”, then try again.</string>
+    <string name="rec_hint_generic">In Developer options, look for a security switch related to USB debugging or permission monitoring (such as “USB debugging (Security settings)” or “Disable permission monitoring”), set it to allow debugging to grant permissions, then try again.</string>
+</resources>

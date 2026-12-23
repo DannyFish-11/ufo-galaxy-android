@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_auto_standby_short">待命中</string>
+    <string name="calls_none_added">未新增</string>
+    <string name="calls_not_set">未設定</string>
+    <string name="calls_numbers_count">%1$d 個號碼</string>
+    <string name="calls_scope_all_short">全部來電</string>
+    <string name="calls_scope_strangers_short">陌生號碼</string>
+    <string name="calls_allowlist_empty_short">名單為空</string>
+    <string name="calls_list_count_short">名單內 %1$d 個</string>
+    <string name="calls_task_more">問題、補充情況、不能承諾</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Servidores y grupos</string>
+    <string name="channel_group_allow_title">Permitir menciones en servidores y grupos</string>
+    <string name="channel_group_anyone_title">Permitir a cualquiera al mencionar</string>
+    <string name="channel_group_anyone_sub">Los demás solo pueden chatear; no pueden usar tu teléfono ni tu información personal.</string>
+    <string name="channel_group_phone_others_title">Permitir tareas del teléfono a otros</string>
+    <string name="channel_group_phone_warn_title">¿Permitir que otros controlen tu teléfono?</string>
+    <string name="channel_group_phone_warn_body">Cualquiera del grupo que mencione a Mika podrá abrir apps y hacer tareas en tu teléfono y ver los resultados, y Mika podrá usar tus datos guardados para esa persona. Actívalo solo en grupos pequeños de confianza. Los mensajes de grupo nunca desbloquean tu pantalla.</string>
+    <string name="channel_group_phone_warn_confirm">Permitir</string>
+    <string name="channel_group_setup_title">Cómo configurar en servidores y grupos</string>
+</resources>

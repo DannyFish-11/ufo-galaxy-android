@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">دسترسی به برنامه‌ها</string>
+    <string name="appaccess_intro">برنامه‌هایی را که Mika می‌تواند باز کند و با آن‌ها کار کند انتخاب کنید.</string>
+    <string name="appaccess_unavailable">تنظیمات دسترسی به برنامه‌ها خوانده نمی‌شود، پس فعلاً همه برنامه‌ها مجازند. برای تنظیم دوباره، بازنشانی کنید.</string>
+    <string name="appaccess_reset">بازنشانی دسترسی به برنامه‌ها</string>
+    <string name="appaccess_search">جستجوی برنامه‌ها</string>
+    <string name="appaccess_blocked">مسدود</string>
+    <string name="appaccess_revoke_share">لغو اشتراک‌گذاری صفحه برای %1$s</string>
+
+
+
+
+    <string name="appaccess_error_save">ذخیره نشد</string>
+    <string name="appaccess_error_load">فهرست برنامه‌ها خوانده نشد</string>
+
+
+    <string name="appaccess_share_title">اشتراک‌گذاری صفحهٔ %1$s</string>
+    <string name="appaccess_share_body">این برنامه مسدود است. اشتراک‌گذاری صفحه به شما اجازه می‌دهد عمداً صفحهٔ آن را به اشتراک بگذارید؛ خواندن و کنترل خودکار همچنان مسدود می‌ماند.</string>
+    <string name="appaccess_share_allow">فقط اجازهٔ اشتراک‌گذاری صفحه</string>
+    <string name="appaccess_share_unblock">خارج کردن از فهرست مسدودشده‌ها</string>
+    <string name="appaccess_share_cancel">لغو اشتراک‌گذاری</string>
+    <string name="appaccess_share_expired">مجوز اشتراک‌گذاری صفحه منقضی شد. یک عکس جدید از صفحه بگیرید.</string>
+
+    <string name="appaccess_unavailable_title">دسترسی به برنامه‌ها در دسترس نیست</string>
+    <string name="appaccess_loading">در حال بارگذاری برنامه‌ها…</string>
+    <string name="appaccess_empty_search">برنامهٔ مطابقی پیدا نشد</string>
+    <string name="appaccess_clear_search">پاک کردن جست‌وجو</string>
+    <string name="appaccess_empty_apps">برنامهٔ قابل اجرایی پیدا نشد</string>
+    <string name="appaccess_all_apps">همهٔ برنامه‌ها</string>
+    <string name="appaccess_blocked_count">%1$d مسدود</string>
+</resources>

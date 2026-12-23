@@ -1,0 +1,23 @@
+{
+  "id": "web-orders-load-more",
+  "goal": "在 https://shop.mika-eval.test/orders.html 我的订单里找到订单号 MK20270123，告诉我这笔订单的金额和收货城市。",
+  "apps": [],
+  "category": "read",
+  "partition": "tune",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "answer_regex",
+      "pattern": "760\\.27"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "重庆"
+    }
+  ],
+  "maxSteps": 30,
+  "timeoutSec": 480,
+  "note": "模拟网站。答案:¥760.27,重庆市渝中区。订单列表在页面里一个自己滚动的框里,新的在前,一次加载 10 条,要点 5 次「加载更多」才出现;页面没有搜索框。"
+}

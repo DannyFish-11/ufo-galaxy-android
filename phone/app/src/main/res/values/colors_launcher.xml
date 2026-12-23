@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面图标底色;由 tools/brand/build_icons.py 生成 -->
+<resources>
+    <color name="mika_launcher_background">#131317</color>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Шаблоны звонков</string>
+    <string name="call_templates_intro">Сохраните типы звонков, которые вы делаете часто. На странице звонка выберите шаблон, чтобы заполнить цель, и поправьте её под этот звонок. Можно также попросить Mika позвонить по шаблону, назвав его.</string>
+    <string name="call_templates_add">Новый шаблон</string>
+    <string name="call_templates_edit">Изменить шаблон</string>
+    <string name="call_templates_name">Название</string>
+    <string name="call_templates_task">Зачем звонок</string>
+    <string name="call_templates_scene">Тип звонка</string>
+    <string name="call_templates_scene_note">Mika заранее готовится к тому, о чём обычно спрашивают в таком звонке.</string>
+    <string name="call_templates_number">Сохранённый номер (необязательно)</string>
+    <string name="call_templates_delete">Удалить шаблон</string>
+    <string name="call_templates_delete_confirm">Удалить «%1$s»?</string>
+    <string name="call_templates_save_failed">Не удалось сохранить шаблон.</string>
+    <string name="call_templates_load_failed">Сохранённые шаблоны не удалось прочитать, поэтому сейчас их нельзя изменить.</string>
+    <string name="call_scene_none">Другое</string>
+    <string name="call_scene_restaurant">Ресторан</string>
+    <string name="call_scene_salon">Парикмахерская</string>
+    <string name="call_scene_hotel">Отель</string>
+    <string name="call_scene_delivery">Доставка</string>
+    <string name="call_scene_clinic">Клиника</string>
+    <string name="call_scene_cancellation">Отмена подписки</string>
+    <string name="call_scene_repair">Ремонт</string>
+    <string name="call_scene_car_service">Автосервис</string>
+    <string name="calls_task_template">Шаблон</string>
+    <string name="calls_task_template_pick">Выбрать</string>
+    <string name="calls_task_template_new">Создать</string>
+    <string name="calls_task_template_sheet">Выберите шаблон. Его задача заполнит цель, которую потом можно изменить.</string>
+    <string name="calls_task_template_search">Поиск шаблонов</string>
+    <string name="calls_task_template_manage">Управление шаблонами</string>
+    <string name="calls_task_template_clear_scene">Не указывать тип звонка</string>
+    <string name="calls_task_template_replace_title">Использовать «%1$s»?</string>
+    <string name="calls_task_template_replace_body">Написанные цель и заметки будут заменены задачей из этого шаблона.</string>
+    <string name="calls_task_template_replace_number">Также сменить номер на %1$s</string>
+    <string name="calls_task_template_use">Использовать</string>
+    <string name="calls_pick_contact">Выбрать из контактов</string>
+    <string name="calls_pick_contact_none">На этом телефоне нет выбора контактов. Введите номер вручную.</string>
+    <string name="calls_pick_contact_unusable">Mika не может позвонить на %1$s. Набираются только обычные номера из 7–15 цифр, без экстренных и коротких номеров.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Tanya Mika…</string>
+    <string name="assistant_this_screen">layar ini</string>
+    <string name="assistant_screen_reading">Membaca layar…</string>
+    <string name="assistant_screen_of">Layar %1$s akan dikirim</string>
+    <string name="assistant_screen_dropped">Layar %1$s tidak akan dikirim</string>
+    <string name="assistant_screen_blocked">Tidak dapat melihat layar %1$s</string>
+    <string name="assistant_screen_remove">Jangan kirim</string>
+    <string name="assistant_screen_add">Kirim layar</string>
+    <string name="assistant_share_blocked">%1$s belum dibagikan ke Mika</string>
+    <string name="assistant_mic">Tahan untuk bicara, ketuk untuk dikte</string>
+    <string name="assistant_role_title">Asisten digital default</string>
+    <string name="assistant_role_on">Tekan lama tombol daya atau beranda untuk memanggil Mika bersama layar saat ini</string>
+    <string name="assistant_role_off">Jadikan Mika asisten digital default agar bisa dipanggil dengan tekan lama, tanpa kapsul</string>
+    <string name="assistant_role_held">Aktif</string>
+    <string name="assistant_role_not_held">Nonaktif</string>
+    <string name="assistant_role_set_now">Atur dengan pembantu bawaan</string>
+    <string name="assistant_role_set_failed">Gagal mengatur. Pilih Mika di setelan sistem.</string>
+</resources>

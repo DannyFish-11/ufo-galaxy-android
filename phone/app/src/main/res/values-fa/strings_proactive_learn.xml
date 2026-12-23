@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">در انتظار %1$d · در حافظه %2$d</string>
+    <string name="proactive_learn_state_budget">بودجهٔ امروز خواندن اعلان‌ها تمام شد. یادگیری فردا ادامه می‌یابد.</string>
+    <string name="proactive_learn_state_store">الان نمی‌توان انبار موضوع‌ها را باز کرد. بعداً دوباره امتحان می‌شود.</string>
+    <string name="proactive_learn_state_sending">در حال فرستادن یک دسته</string>
+    <string name="proactive_learn_last">آخرین یادگیری %1$s</string>
+    <string name="proactive_learn_never">هنوز چیزی یاد گرفته نشده</string>
+    <string name="proactive_learn_apps">برنامه‌هایی که از آن‌ها یاد گرفته می‌شود</string>
+    <string name="proactive_learn_feed">دریافت %1$d · یادگرفته %2$d · دسته %3$d (ناموفق %4$d) · موضوع پذیرفته %5$d، رد شده %6$d</string>
+    <string name="proactive_learn_contacts_feed">مخاطبان %1$d · نام‌ها %2$d · دسته‌بندی مخاطب پذیرفته %3$d، ردشده %4$d</string>
+</resources>

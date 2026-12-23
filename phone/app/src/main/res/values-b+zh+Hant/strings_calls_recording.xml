@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">本機通話錄音</string>
+    <string name="calls_recording_note">預設關閉。AI 電話時同時錄下對方和 AI 的聲音，只加密存在這支手機上，不會上傳。在通話記錄裡播放或刪除；刪除通話記錄時錄音一併刪除。許多地方錄音前需要告知對方，請先確認你可以錄。</string>
+    <string name="calls_recording_play">播放錄音</string>
+    <string name="calls_recording_stop">停止</string>
+    <string name="calls_recording_delete">刪除錄音</string>
+</resources>

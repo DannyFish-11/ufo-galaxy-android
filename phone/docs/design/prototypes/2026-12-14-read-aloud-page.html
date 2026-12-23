@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>朗读回答页：现在 vs 改后（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DCDCE1;font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Helvetica Neue",sans-serif;color:#1C1C1E}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit;border:0;outline:0;background:none}
+.bar{max-width:1180px;margin:0 auto;padding:22px 24px 6px}
+.bar h1{font-size:20px;font-weight:600}
+.bar p{font-size:13px;color:#5F6068;margin-top:4px;line-height:1.6}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scen button{background:#fff;border-radius:18px;padding:7px 14px;font-size:13px}
+.scen button.on{background:#1C1C1E;color:#fff}
+.desc{max-width:1180px;margin:12px auto 0;padding:0 24px;font-size:13px;color:#3A3A3F;line-height:1.75}
+.stage{display:flex;justify-content:center;gap:56px;padding:18px 24px 60px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center}
+.col .lab{font-size:14px;font-weight:600;margin-bottom:10px}
+.col .lab span{font-weight:400;color:#8A8B93;font-size:12px;margin-left:6px}
+.device{width:384px;height:820px;border-radius:46px;background:#111;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.phone{width:360px;height:796px;border-radius:36px;overflow:hidden;background:#F2F2F4;position:relative}
+.sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12.5px;font-weight:600}
+.sb i{font-style:normal;font-weight:500;font-size:11.5px}
+.scr{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.scr.in{animation:in .22s ease-out}.scr.out{animation:out .22s ease-out}
+@keyframes in{from{transform:translateX(36px);opacity:.3}}@keyframes out{from{transform:translateX(-36px);opacity:.3}}
+.tb{height:52px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tb .t{font-size:17px;font-weight:600}
+.tb .bk{position:absolute;left:6px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.body{flex:1;overflow-y:auto;padding:0 16px 24px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.intro{font-size:14.5px;color:#5F6068;line-height:22px;padding:4px 4px 12px}
+.lab2{font-size:13px;color:#8A8B93;padding:16px 16px 7px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;position:relative;width:100%}
+.row+.row::before,.row+.ext::before,.ext+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.row.ic+.row::before,.row+.row.ic::before{left:52px}
+button.row:active{background:rgba(0,0,0,.04)}
+.ico{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.tx{flex:1;min-width:0}
+.tt{font-size:15.5px;line-height:21px}
+.sub{font-size:13px;line-height:18px;color:#8A8B93;margin-top:1px}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.chev{flex:none;color:#C2C2C8}
+.mid{font-family:ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;font-size:14.5px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.8px solid #C2C2C8;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:13px;color:#8A8B93;line-height:18px;padding:8px 16px 0}
+.btn{width:100%;height:52px;border-radius:14px;background:#1C1C1E;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:16px}
+.btn.dis{opacity:.4;pointer-events:none}
+.inl{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative}
+.inl .k{font-size:15.5px;flex:none}
+.inl input{flex:1;font-size:15px;min-width:0;text-align:right}
+.inl input::placeholder{color:#A0A1A8}
+.chipw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{height:30px;font-size:13px;padding:0 11px;border-radius:9px;background:#E8E8EB;display:flex;align-items:center}
+.chip.on{background:#1C1C1E;color:#fff}
+.ext{position:relative;padding:4px 16px 14px 48px}
+.try{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:#F0F0F2;font-size:13.5px;flex:none;white-space:nowrap}
+.try.ok{background:rgba(31,157,85,.1);color:#1F9D55}.try.bad{background:rgba(229,72,61,.1);color:#E5483D}
+.try.dis{opacity:.5;pointer-events:none}
+.pic{margin-top:10px;width:176px;height:176px;border-radius:12px;overflow:hidden;background:#F4F1EC}
+.pic svg{display:block}
+.err{font-size:13px;color:#E5483D;margin-top:8px;line-height:18px}
+.oktx{font-size:13px;color:#5F6068;margin-top:8px}
+.other{display:flex;align-items:center;gap:10px;width:100%}
+.other input{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:14px;min-width:0}
+.other input::placeholder{color:#A0A1A8;font-family:inherit}
+.toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;animation:fd .2s;z-index:9;max-width:320px;text-align:center}
+@keyframes fd{from{opacity:0}}
+.spin{width:14px;height:14px;border:2px solid #C2C2C8;border-top-color:#1C1C1E;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style><style>
+.tag{display:inline-flex;align-items:center;height:20px;font-size:11.5px;padding:0 7px;border-radius:6px;background:#EFEFF1;color:#5F6068;margin:6px 5px 0 0}
+.tag.warn{background:rgba(214,138,0,.12);color:#B87400}
+.rec{display:inline-flex;align-items:center;height:19px;font-size:11px;padding:0 7px;border-radius:10px;background:rgba(58,99,214,.1);color:#3A63D6;margin-left:6px;vertical-align:2px;font-family:-apple-system,"PingFang SC",sans-serif}
+.row.dis{opacity:.45;pointer-events:none}
+.heard{font-size:13px;color:#5F6068;margin-top:5px;line-height:18px}
+.err2{font-size:13px;color:#E5483D;margin-top:5px;line-height:18px}
+.bar2{height:4px;border-radius:2px;background:#E6E6EA;margin-top:8px;overflow:hidden}.bar2 i{display:block;height:100%;background:#1C1C1E;transition:width .3s}
+.dimr .radio{opacity:.35}
+.oldbtn{height:30px;border-radius:15px;padding:0 13px;font-size:13px;display:inline-flex;align-items:center;font-weight:500}
+.oldbtn.p{background:#1C1C1E;color:#fff}.oldbtn.t{background:#EFEFF1}.oldbtn.x{background:none}
+.pk{padding:14px 16px 14px;position:relative}
+.pk+.pk::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid rgba(0,0,0,.09)}
+.pk .n{font-size:16px;font-weight:600}
+.pk .m{font-size:13px;color:#8A8B93;margin-top:3px;line-height:18px}
+.pk .st{font-size:13px;color:#5F6068;margin-top:3px}
+.pk .bs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sw{width:46px;height:28px;border-radius:14px;background:#D9D9DE;position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on::after{left:21px}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;z-index:8;animation:fd .15s}
+.dlg{width:290px;background:#fff;border-radius:22px;padding:22px 22px 10px}
+.dlg h3{font-size:17px;font-weight:600}
+.dlg p{font-size:14px;color:#3A3A3F;line-height:21px;margin-top:10px}
+.dlg .acts{display:flex;justify-content:flex-end;gap:4px;margin-top:14px}
+.dlg .acts button{padding:10px 12px;font-size:14.5px;font-weight:500}
+.ring{width:26px;height:26px;border-radius:13px;border:1px solid #D9D9DE;display:flex;align-items:center;justify-content:center;flex:none}
+.desc b{font-weight:600}
+.row.set{padding-left:48px;min-height:44px}
+.row.set .tt{font-size:14.5px}
+.row.set::before{left:48px!important}
+.ok2{font-size:13px;color:#1F9D55;margin-top:5px}
+.notice{background:#fff;border-radius:16px;padding:12px 16px;font-size:13.5px;line-height:20px;color:#3A3A3F;margin-bottom:12px}
+.notice .k{display:inline-block;margin-top:6px;font-weight:600;font-size:13.5px}
+.oldnote{font-size:13px;color:#8A8B93;line-height:18px;padding:8px 4px 0}
+.oldk{font-size:14px;font-weight:500;padding:8px 4px;color:#1C1C1E}
+.btn.sec{background:#E8E8EB;color:#1C1C1E}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;max-height:70%;display:flex;flex-direction:column;animation:up .2s ease-out;z-index:9}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet .hd{width:36px;height:4px;border-radius:2px;background:#C9C9CE;margin:10px auto 6px}
+.sheet .st2{font-size:13px;color:#8A8B93;padding:6px 16px 4px}
+.sheet .ls{overflow-y:auto;padding-bottom:16px}
+.sheet .it{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:48px;position:relative;width:100%;font-size:15px}
+.sheet .it+.it::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid rgba(0,0,0,.09)}
+.sheet .it .tx{flex:1}
+.sheet .it.on .tx{font-weight:600}
+.spk{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:16px;flex:none}
+.spk.on{background:#EFEFF1}
+.mask.b{align-items:flex-end}
+.dlg input.f{width:100%;height:44px;border-radius:10px;background:#F2F2F4;padding:0 12px;margin-top:12px;font-size:15px}
+.chain{padding:10px 16px 14px 52px;font-size:13px;color:#8A8B93;position:relative}
+</style></head><body>
+<div class="bar">
+ <h1>朗读回答页：现在 vs 改后</h1>
+ <p>左边是现在手机上的样子（照荣耀真机画的）；右边是改后。改后和语音输入、图片、视频页一个样子：最上面「不用」（代替「允许 Mika 说话」开关：Mika 不读回答、也不主动说话）；「这台手机」一组是系统语音合成；已接服务商里能朗读的模型一家一组；<b>选中的那一行</b>右边是「听一下」，结果写在按钮上，引擎、音色、语速挂在它下面，换模型跟着换；最下面「添加服务商」。下面一张「什么时候读」放自动朗读和主动说话，页面到这里结束。底部大按钮「说一句测试」和那句说明去掉。<br><b>改后没有「高级设置」</b>：故障转移链挪到 模型 › 高级设置 › 备用模型；流式播放不再是开关，模型支持、语速 1.0 时自动边合成边读；保存音频和图片一样，你在对话里叫它存就直接存，不再有开关和确认；单次最长字数去掉，长回答一律分段读，多长都能读完，不想听点「停止」。<br>两台都能点：选模型、听一下、改音色和语速、开关；左边还能进高级设置。上面切换几种情况。</p>
+ <div class="scen" id="scen"></div>
+</div>
+<div class="desc" id="desc"></div>
+<div class="stage">
+ <div class="col"><div class="lab">现在<span>手机上现在的样子</span></div><div class="device"><div class="phone" id="p-old"></div></div></div>
+ <div class="col"><div class="lab">改后<span>这次要改成的样子</span></div><div class="device"><div class="phone" id="p-new"></div></div></div>
+</div>
+<script>
+const S=(d,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={back:S('<path d="M15 5l-7 7 7 7"/>',24),chev:`<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>`,
+ plus:S('<path d="M12 5v14M5 12h14"/>'),refresh:S('<path d="M19 8a8 8 0 1 0 1 6"/><path d="M19 3v5h-5"/>',16),down:S('<path d="M7 10l5 5 5-5"/>',16),
+ sound:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A63D6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>`,
+ soundN:S('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/>',18),stop:S('<rect x="7" y="7" width="10" height="10" rx="1.5"/>',18),
+ check:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=o=>`<${o.a?'button':'div'} class="row${o.icon?' ic':''}${o.dis?' dis':''}${o.cls?' '+o.cls:''}" ${o.a?`data-a="${o.a}"`:''}>${o.lead||''}${o.icon?`<span class="ico">${o.icon}</span>`:''}<span class="tx"><div class="tt${o.mono?' mid':''}">${o.t}</div>${o.s?`<div class="sub">${o.s}</div>`:''}${o.below||''}</span>${o.v?`<span class="val">${o.v}</span>`:''}${o.right||''}${o.chev?I.chev:''}</${o.a?'button':'div'}>`;
+const card=(...r)=>`<div class="card">${r.join('')}</div>`;
+const lab=t=>`<div class="lab2">${t}</div>`;
+const foot=t=>`<div class="foot">${t}</div>`;
+const radio=on=>`<span class="radio${on?' on':''}"></span>`;
+const tags=a=>a.map(t=>`<span class="tag">${t}</span>`).join('');
+const sw=on=>`<span class="sw${on?' on':''}"></span>`;
+
+// 能朗读的模型(来自 VoiceVendors):系统语音合成 + 聊天服务商带的
+const SYS_VOICES=[['zh-CN','中文（简体）','中文 (简体中文) · zh'],['zh-TW','中文（繁体）','中文 (繁体中文) · zh'],['zh','中文','中文 · zh'],['en-ZA','英文（南非）','英文 (照济文) · en'],['en','英文','英文 · en']];
+const MODELS={
+ system:{name:'Android 系统语音合成',nname:'系统语音合成',src:'这台手机 · 免费',how:'不联网 · 免费',trait:'免费',sys:true},
+ qwen:{p:'bailian',name:'Qwen TTS Flash',src:'来自聊天账号 通义千问 · 阿里云百炼',how:'整段生成后再读 · 按用量计费',trait:'整段生成后再读',voices:['Cherry','Serena','Ethan','Chelsie','Momo','Vivian'],def:'Cherry'},
+ cosy:{p:'siliconflow',name:'CosyVoice2',src:'来自聊天账号 硅基流动',how:'马上开始读 · 按用量计费',trait:'马上开始读',voices:['alex','anna','bella','benjamin','charles','claire'],def:'anna',stream:true}};
+const PROV={bailian:'通义千问 · 阿里云百炼',siliconflow:'硅基流动'};
+const ERR='Key 不对或额度用完了（HTTP 401）。去服务商那里检查 Key。';
+const ERR_OLD='测试失败：HTTP 401 {"code":"InvalidApiKey","message":"Invalid API-key provided."}';
+
+const SCEN=[
+ {t:'现在：只有系统语音',s:{sel:'system',on:true,conn:[]},
+  d:'和你手机上现在一样：只接了 DeepSeek（不能朗读），用系统语音合成。<b>现在</b>：标题叫「声音模型」，入口却叫「朗读回答」；「选择」里只有一行，叠着「这台手机 · 免费」「免费」「已验证」三层；引擎、音色、语速单独一张卡，和上面隔着「更多选择」；行上「听一下」和底部「说一句测试」是两个测试。<b>改后</b>：标题「朗读回答」；「不用」/「这台手机」两张卡；选中的那一行右边「听一下」，下面挂着引擎、音色、语速；一个测试按钮。'},
+ {t:'接了百炼和硅基流动',s:{sel:'cosy',on:true,conn:['bailian','siliconflow']},
+  d:'接了两家能朗读的服务商，在用 CosyVoice2。<b>现在</b>：三个模型挤在「选择」一张卡里，靠副标题「来自聊天账号 …」分；每行都有「听一下」；音色、语速在列表外面另一张卡。<b>改后</b>：一家一组，组名就是服务商；只有选中的那一行有「听一下」和音色、语速；换一个模型，这几行跟着挪过去。<b>现在</b>：「马上开始读」的模型要进高级设置手动打开「流式播放」才真的马上读（默认关）；<b>改后</b>：没有开关，自动就是。'},
+ {t:'不让 Mika 说话',s:{sel:'system',on:false,conn:['bailian']},
+  d:'<b>现在</b>：关掉最上面「允许 Mika 说话」，下面的模型、音色、自动朗读照样全摆着，看不出哪些还有用。<b>改后</b>：选最上面的「不用」，副标题写明 Mika 不读回答、也不主动说话；「什么时候读」整张卡不出现。之前选的模型记着，再点它就回来。'},
+ {t:'试听没成功',s:{sel:'qwen',on:true,conn:['bailian'],fail:true},
+  d:'百炼的 Key 失效了。点「听一下」：<b>现在</b>：那一行下面一长串原始报错，底部大按钮试一次又是另一串。<b>改后</b>：按钮变「没成功」，那一行下面一句人话说明原因和怎么办；再点按钮重试。'},
+ {t:'服务商停用了模型',s:{sel:'system',on:true,conn:[],shut:true},
+  d:'用的模型被服务商停掉后，朗读自动退回系统语音。<b>现在</b>：开关下面一句小字加一个「知道了」按钮，夹在开关和「选择」之间。<b>改后</b>：页面最上面一张提示卡，说清停了哪个、现在用什么，点「知道了」收起。'},
+];
+
+class App{
+ constructor(el,isNew){this.el=el;this.isNew=isNew;el.addEventListener('click',e=>this.click(e))}
+ reset(s){this.s={...s,conn:[...s.conn]};this.voice={};this.speed='1.0';this.engine='系统默认';this.auto=false;this.speak=false;this.stream=false;this.save=true;this.ask=false;this.max='2000';
+  this.test=null;this.big=null;this.fo=false;this.sheet=null;this.dlg=null;this.stack=[{t:'main'}];this.anim='';this.timers&&this.timers.forEach(clearTimeout);this.timers=[];this.render()}
+ get top(){return this.stack[this.stack.length-1]}
+ push(p){this.stack.push(p);this.anim='in';this.render()}
+ pop(){if(this.sheet||this.dlg){this.sheet=null;this.dlg=null;return this.render()}if(this.stack.length>1){this.stack.pop();this.anim='out';this.render()}else this.toast('回到模型页')}
+ toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;this.el.appendChild(d);setTimeout(()=>d.remove(),2200)}
+ later(f,ms){this.timers.push(setTimeout(f,ms))}
+ render(){const keep=this.el.querySelector('.body')?.scrollTop;const r=this[(this.isNew?'n_':'o_')+this.top.t]();
+  this.el.innerHTML=`<div class="sb"><span>01:38</span><i>5G ▂▄▆ 100%</i></div><div class="scr ${this.anim}"><div class="tb"><button class="bk" data-a="back">${I.back}</button><div class="t">${r.title}</div></div><div class="body">${r.body}</div></div>${this.overlay()}`;
+  if(!this.anim&&keep)this.el.querySelector('.body').scrollTop=keep;this.anim=''}
+ models(){return ['system',...this.s.conn.flatMap(p=>Object.keys(MODELS).filter(k=>MODELS[k].p===p))]}
+ curVoice(id){return this.voice[id]??''}
+ voiceLabel(id){const v=this.curVoice(id);if(!v)return'默认';if(MODELS[id].sys){const x=SYS_VOICES.find(a=>a[0]===v);return this.isNew?x[1]:x[2]}return v}
+ // 试听:fail 场景里在线模型失败
+ runTest(id,big){const key=big?'big':'test';this[key]={id,k:'run'};this.render();
+  this.later(()=>{if(!this[key]||this[key].id!==id)return;
+   if(this.s.fail&&!MODELS[id].sys){this[key]={id,k:'bad'};return this.render()}
+   this[key]={id,k:'play'};this.render();
+   this.later(()=>{if(!this[key]||this[key].id!==id)return;this[key]={id,k:'ok'};this.render()},1600)},900)}
+
+ overlay(){
+  if(this.sheet){const sh=this.sheet;let items;
+   if(sh.k==='engine')items=['系统默认','eSpeak NG'].map(e=>`<button class="it${this.engine===e?' on':''}" data-a="eng:${e}"><span class="tx">${e}</span>${this.isNew&&this.engine===e?I.check:''}</button>`).join('');
+   else{const m=MODELS[sh.id],list=m.sys?SYS_VOICES.map(v=>[v[0],this.isNew?v[1]:v[2]]):m.voices.map(v=>[v,v]),cur=this.curVoice(sh.id);
+    items=`<button class="it${!cur?' on':''}" data-a="vpick:"><span class="tx">默认</span>${this.isNew&&!cur?I.check:''}</button>`+list.map(([v,l])=>{const pl=this.aud===v;
+     return `<div class="it${cur===v?' on':''}"><button class="tx" data-a="vpick:${v}" style="height:48px">${l}</button>${this.isNew&&cur===v?I.check:''}<button class="spk${pl?' on':''}" data-a="aud:${v}">${pl?I.stop:(this.isNew?I.soundN:I.sound)}</button></div>`}).join('')}
+   return `<div class="mask b" data-a="shclose"><div class="sheet" data-a="noop"><div class="hd"></div><div class="st2">${sh.k==='engine'?'语音合成引擎':'音色'}</div><div class="ls">${items}</div></div></div>`}
+  if(this.dlg)return `<div class="mask"><div class="dlg"><h3>语速</h3><input class="f" id="spd" value="${this.speed}" inputmode="decimal"><div class="acts"><button data-a="dlgno">取消</button><button data-a="dlgok">完成</button></div></div></div>`;
+  return''}
+
+ /* ================= 现在 ================= */
+ o_main(){const s=this.s,sel=s.sel;let b='';
+  b+=card(row({a:'en',t:'允许 Mika 说话',right:sw(s.on)})+`<div class="foot" style="padding:0 16px 12px">只有点「朗读」时才会合成；自动朗读另开</div>`);
+  if(s.shut)b+=`<div class="oldnote">MiniMax Speech 02 已被服务商停用，朗读已改用系统语音；想换别的模型可以在下面重新选。</div><button class="oldk" data-a="gotit">知道了</button>`;
+  const ch=this.models().map(id=>{const m=MODELS[id],t=this.test&&this.test.id===id?this.test.k:null,act=t==='run'||t==='play';
+   let st='';if(t==='run')st=`<div class="heard" style="color:#8A8B93">正在测试…</div>`;else if(t==='play')st=`<div class="heard">正在说话…</div>`;else if(t==='bad')st=`<div class="err2">${ERR_OLD}</div>`;else if(t==='ok'||m.sys)st=`<div class="ok2">已验证</div>`;
+   return row({a:'pick:'+id,lead:radio(sel===id),t:m.name,mono:true,s:m.src,below:tags([m.trait])+st,right:`<span class="oldbtn ${act?'x':'t'}" data-a="otry:${id}" style="${act?'background:#E8E8EB':''}">${act?'停止':'听一下'}</span>`})});
+  b+=lab('选择')+card(...ch);
+  b+=lab('更多选择')+card(row({a:'more',icon:I.plus,t:'接入其他语音服务',chev:true}));
+  const m=MODELS[sel];
+  b+='<div class="gap"></div>'+card(...(m.sys?[row({a:'engine',t:'语音合成引擎',v:this.engine,chev:true})]:[]),row({a:'voice:'+sel,t:'音色',v:this.voiceLabel(sel),chev:true}),row({a:'speed',t:'语速',v:this.speed,chev:true}));
+  b+='<div class="gap"></div>'+card(row({a:'auto',t:'每条回答自动朗读',right:sw(this.auto)}),row({a:'speak',t:'允许 Mika 主动说话',right:sw(this.speak)}));
+  b+='<div class="gap"></div>'+card(row({a:'adv',t:'高级设置',s:'备援、流式播放、保存音频等',chev:true}));
+  const bg=this.big,act=bg&&(bg.k==='run'||bg.k==='play');
+  b+=`<button class="btn${act?' sec':''}" data-a="big">${act?'停止':'说一句测试'}</button>`;
+  if(bg){if(bg.k==='run')b+=`<div class="foot">正在合成测试语音…</div>`;if(bg.k==='play')b+=`<div class="foot">正在说话…</div><div class="foot">正在播放测试语音。</div>`;if(bg.k==='bad')b+=`<div class="foot">${ERR_OLD}</div>`}
+  b+=`<div class="foot" style="padding-top:10px">点「朗读」时回答会发给语音服务商；自动朗读和主动说话默认关闭。</div>`;
+  return{title:'声音模型',body:b}}
+ o_adv(){let b=card(row({a:'fo',icon:`<span class="ring">${I.refresh}</span>`,t:'<b style="font-weight:600">朗读回答</b> 故障转移链',s:'无备用模型 · 点击配置',right:`<span class="ring">${I.down}</span>`})+(this.fo?row({a:'foadd',icon:I.plus,t:'添加备用模型'})+`<div class="chain">朗读被限流、服务过载或迟迟没有回应时，Mika 会在开始播放前按顺序换下一个模型。备援用它自己的默认音色。</div>`:''));
+  b+='<div class="gap"></div>'+this.advCard(MODELS[this.s.sel].stream);
+  return{title:'高级设置',body:b}}
+ advCard(stream){return card(...(stream?[row({a:'stream',t:'流式播放',s:'需要服务商支持流式音频，语速为 1.0。',right:sw(this.stream)})]:[]),
+   row({a:'save',t:'允许把音频存进音乐库',s:'默认关闭。保存写入 Music/Mika',right:sw(this.save)}),
+   row({a:'ask',t:'每次保存音频前先问我',dis:!this.save,right:sw(this.ask)}),
+   row({a:'max',t:'单次最长字数',v:this.max,chev:true}))+foot('不改这里的设置，Mika 也能正常工作。')}
+
+ /* ================= 改后 ================= */
+ n_main(){const s=this.s,off=!s.on;let b='';
+  if(s.shut)b+=`<div class="notice">MiniMax Speech 02 被服务商停用了，现在用系统语音合成朗读。<br><button class="k" data-a="gotit">知道了</button></div>`;
+  b+=`<div class="intro">Mika 读回答时用哪个声音。</div>`;
+  b+=card(row({a:'off',lead:radio(off),t:'不用',s:'Mika 不读回答，也不主动说话'}));
+  const pill=id=>{const t=this.test&&this.test.id===id?this.test.k:null;
+   if(t==='run')return `<span class="try" data-a="stop:${id}"><span class="spin"></span>在读…</span>`;
+   if(t==='play')return `<span class="try" data-a="stop:${id}">■ 停止</span>`;
+   if(t==='ok')return `<span class="try ok" data-a="try:${id}">✓ 能用</span>`;
+   if(t==='bad')return `<span class="try bad" data-a="try:${id}">没成功</span>`;
+   return `<span class="try" data-a="try:${id}">听一下</span>`};
+  const opt=id=>{const m=MODELS[id],on=!off&&s.sel===id,t=this.test&&this.test.id===id?this.test.k:null;
+   let r=row({a:'pick:'+id,lead:radio(on),t:m.nname||m.name,mono:!m.sys,s:m.how,below:on&&t==='bad'?`<div class="err2">${ERR}</div>`:'',right:on?pill(id):''});
+   if(on){if(m.sys)r+=row({a:'engine',cls:'set',t:'引擎',v:this.engine,chev:true});
+    r+=row({a:'voice:'+id,cls:'set',t:'音色',v:this.voiceLabel(id),chev:true})+row({a:'speed',cls:'set',t:'语速',v:this.speed,chev:true})}
+   return r};
+  b+=lab('这台手机')+card(opt('system'));
+  s.conn.forEach(p=>{b+=lab(PROV[p])+card(...Object.keys(MODELS).filter(k=>MODELS[k].p===p).map(opt))});
+  b+='<div class="gap"></div>'+card(row({a:'add',icon:I.plus,t:'添加服务商',s:'打开目录，已筛好「说」',chev:true}));
+  if(!off)b+=lab('什么时候读')+card(row({a:'auto',t:'每条回答自动朗读',right:sw(this.auto)}),row({a:'speak',t:'允许 Mika 主动说话',s:'Mika 觉得需要时自己说一句',right:sw(this.speak)}));
+  return{title:'朗读回答',body:b}}
+
+ click(e){const n=e.target.closest('[data-a]');if(!n)return;const a=n.dataset.a;e.stopPropagation();const s=this.s;
+  const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),id=i<0?'':a.slice(i+1);
+  switch(k){
+   case 'back':return this.pop();
+   case 'noop':return;
+   case 'shclose':this.sheet=null;this.aud=null;return this.render();
+   case 'en':s.on=!s.on;return this.render();
+   case 'off':s.on=false;this.test=null;return this.render();
+   case 'pick':if(this.isNew&&!s.on){s.on=true}else if(s.sel===id)return;s.sel=id;this.test=null;this.big=null;return this.render();
+   case 'try':return this.runTest(id);
+   case 'stop':this.test=null;return this.render();
+   case 'otry':{const t=this.test;if(t&&t.id===id&&(t.k==='run'||t.k==='play')){this.test=null;return this.render()}return this.runTest(id)}
+   case 'big':{const t=this.big;if(t&&(t.k==='run'||t.k==='play')){this.big=null;return this.render()}return this.runTest(s.sel,true)}
+   case 'engine':this.sheet={k:'engine'};return this.render();
+   case 'eng':if(this.engine!==id){this.engine=id;this.voice.system=''}this.sheet=null;this.test=null;return this.render();
+   case 'voice':this.sheet={k:'voice',id};this.aud=null;return this.render();
+   case 'vpick':this.voice[this.sheet.id]=id;this.sheet=null;this.aud=null;this.test=null;return this.render();
+   case 'aud':this.aud=this.aud===id?null:id;this.render();if(this.aud){const v=id;this.later(()=>{if(this.aud===v){this.aud=null;this.render()}},1800)}return;
+   case 'speed':this.dlg=true;return this.render();
+   case 'dlgno':this.dlg=null;return this.render();
+   case 'dlgok':{const v=parseFloat(this.el.querySelector('#spd').value);if(v>0)this.speed=String(v.toFixed(1));this.dlg=null;this.test=null;return this.render()}
+   case 'auto':this.auto=!this.auto;return this.render();
+   case 'speak':this.speak=!this.speak;return this.render();
+   case 'stream':this.stream=!this.stream;return this.render();
+   case 'save':this.save=!this.save;return this.render();
+   case 'ask':this.ask=!this.ask;return this.render();
+   case 'max':return this.toast('弹出输入框改字数');
+   case 'adv':return this.push({t:'adv'});
+   case 'fo':this.fo=!this.fo;return this.render();
+   case 'foadd':return this.toast('打开备用模型列表');
+   case 'gotit':s.shut=false;return this.render();
+   case 'more':return this.toast('打开「语音服务」页');
+   case 'add':return this.toast('打开服务商目录，已筛好「说」');
+  }}
+}
+const A=[new App(document.getElementById('p-old'),false),new App(document.getElementById('p-new'),true)];
+const sc=document.getElementById('scen');
+function go(i){[...sc.children].forEach((b,j)=>b.classList.toggle('on',i===j));document.getElementById('desc').innerHTML=SCEN[i].d;A.forEach(a=>a.reset(SCEN[i].s))}
+SCEN.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.onclick=()=>go(i);sc.appendChild(b)});
+go(0);
+</script></body></html>

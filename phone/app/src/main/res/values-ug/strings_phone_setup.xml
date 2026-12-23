@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_ready_title">تەييار</string>
+    <string name="calls_ready_standby">ئاپتوماتىك تېلېفون ئېلىش تەييار تۇرۇۋاتىدۇ · قائىدىگە ماس كەلگەن چاقىرىق %1$d سېكۇنت كۈتۈلۈپ ئېلىنىدۇ</string>
+    <string name="calls_ready_manual">AI نى قولدا تېلېفون ئېلىش ياكى تېلېفون قىلىشقا بۇيرۇغىلى بولىدۇ</string>
+    <string name="calls_ready_missing">ئىشلىتىشكە يەنە %1$d قەدەم قالدى</string>
+    <string name="calls_ready_view">كۆرۈش</string>
+    <string name="calls_ready_finish">تاماملاش</string>
+    <string name="calls_step_voice">ئاڭلاش ۋە سۆزلەش</string>
+    <string name="calls_step_voice_missing">تېلېفون ئۈچۈن توردىكى تونۇش ۋە بىرىكتۈرۈش مودېلىنى تاللاڭ</string>
+    <string name="calls_step_phone">تېلېفون ئىجازىتى ۋە ئۇقتۇرۇش</string>
+    <string name="calls_step_phone_sub">سۆزلىشىش ھالىتىنى ئوقۇش، نومۇر بېسىش، كەلگەن چاقىرىق ئۇقتۇرۇشى</string>
+    <string name="calls_step_helper_sub">AI نىڭ تېلېفوندا ئاڭلىشى ۋە سۆزلىشى شۇنىڭغا تايىنىدۇ</string>
+    <string name="calls_step_audio_sub">سۆزلىشىشتىن كېيىن ئاۋاز نورمال ئەمەس دېدىڭىز، باشقا بىر ئۇلاش ئۇسۇلىنى سىناپ بېقىڭ.</string>
+    <string name="calls_step_standby">ئارقا سۇپىدا تەييار تۇرۇش</string>
+    <string name="calls_step_standby_sub">ئېكران قۇلۇپلانغاندا ۋە ئارقا سۇپىدىمۇ ئاپتوماتىك تېلېفون ئالغىلى بولىدۇ</string>
+    <string name="calls_step_go">تەڭشەش</string>
+    <string name="calls_step_change">ئۆزگەرتىش</string>
+    <string name="calls_checklist_title">تەييارلىق تىزىملىكى</string>
+    <string name="calls_checklist_lead">AI تېلېفونىغا كېرەكلىك نەرسىلەرنىڭ ھەممىسى مۇشۇ بەتتە، تەرتىپ بويىچە قىلىپ بولسىڭىزلا ئىشلەتكىلى بولىدۇ.</string>
+    <string name="calls_settings_title">تېلېفون تەڭشىكى</string>
+    <string name="calls_settings_records">خاتىرە</string>
+    <string name="calls_voice_needs_change">ئالماشتۇرۇش كېرەك</string>
+    <string name="calls_disable_sub">كەلگەن چاقىرىق ۋە نومۇر بېسىشنىڭ ھەممىسى سىستېما تېلېفونىغا قايتۇرۇلىدۇ</string>
+    <string name="calls_how_to_talk">تېلېفوننى ئالغاندا قانداق سۆزلەش</string>
+    <string name="calls_stage_listen">ئاڭلاش</string>
+    <string name="calls_stage_think">ئويلاش</string>
+    <string name="calls_stage_speak">سۆزلەش</string>
+    <string name="calls_stage_now">ھازىر: %1$s</string>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">연결됨</string>
+    <string name="telegram_status_connecting">연결 중</string>
+    <string name="telegram_status_paused">일시중지됨</string>
+    <string name="telegram_status_failed">오류</string>
+    <string name="telegram_status_rebind">다시 페어링</string>
+    <string name="telegram_status_disconnected">페어링 안 됨</string>
+
+    <string name="telegram_state_connected">Telegram 봇 활성</string>
+    <string name="telegram_state_connecting">Telegram에 연결 중…</string>
+    <string name="telegram_state_connecting_sub">업데이트 대기 중</string>
+    <string name="telegram_state_paused">Telegram 일시중지됨</string>
+    <string name="telegram_state_paused_sub">재개하려면 Telegram 메시지 수신을 켜세요</string>
+    <string name="telegram_state_failed">연결 오류</string>
+    <string name="telegram_state_unbound">아직 페어링되지 않음</string>
+
+    <string name="telegram_setup_guide_label">빠른 설정</string>
+    <string name="telegram_setup_guide_note">각 사용자가 개인 Telegram 봇을 실행하므로 메시지가 공유 서버를 거치지 않습니다.</string>
+    <string name="telegram_step1_title">1. @BotFather로 봇 만들기</string>
+    <string name="telegram_step1_sub">열기를 눌러 복사된 /newbot을 @BotFather에 보내고 안내에 따라 이름을 정하세요.</string>
+    <string name="telegram_open_botfather">열기</string>
+    <string name="telegram_step2_title">2. HTTP API 토큰 복사</string>
+    <string name="telegram_step2_sub">\@BotFather가 보낸 토큰을 아래에 붙여 넣으세요.</string>
+
+    <string name="telegram_token_label">봇 토큰</string>
+    <string name="telegram_bot_token">API 토큰</string>
+    <string name="telegram_paste">붙여넣기</string>
+    <string name="telegram_token_privacy_note">휴대폰에 안전하게 저장되며 Telegram으로만 직접 전송됩니다.</string>
+    <string name="telegram_verify_and_pair">확인 및 페어링</string>
+    <string name="telegram_verifying">봇 확인 중…</string>
+    <string name="telegram_token_invalid">올바른 Telegram 봇 토큰 형식이 아닙니다 (예: 123456789:ABC…)</string>
+    <string name="telegram_verify_failed">봇 토큰을 확인할 수 없습니다. 네트워크와 토큰을 확인하세요.</string>
+
+    <string name="telegram_pair_step2_label">Telegram 계정 페어링</string>
+    <string name="telegram_pair_qr_hint">Telegram에서 열기를 누른 뒤 Start를 누르세요.</string>
+    <string name="telegram_open_in_telegram">Telegram에서 열기</string>
+    <string name="telegram_copy_pair_link">링크 복사</string>
+    <string name="telegram_pair_failed">페어링에 실패했거나 시간이 초과되었습니다. 다시 시도하세요.</string>
+    <string name="telegram_pair_welcome">Mika와 연결되었습니다! 이제 작업, 질문 또는 이미지를 보낼 수 있습니다.</string>
+
+    <string name="telegram_connection">연결</string>
+    <string name="telegram_receive">Telegram 메시지 수신</string>
+    <string name="telegram_bot_label">봇</string>
+    <string name="telegram_owner_label">페어링된 소유자</string>
+    <string name="telegram_test_send">테스트 보내기</string>
+    <string name="telegram_open_bot_chat">채팅 열기</string>
+    <string name="telegram_test_message">Mika 테스트 메시지입니다. Telegram 전송이 정상 작동 중입니다.</string>
+    <string name="telegram_test_ok">Telegram으로 테스트 메시지를 보냈습니다</string>
+    <string name="telegram_unbind">봇 연결 해제</string>
+    <string name="telegram_unbind_confirm">저장된 봇 토큰을 삭제하고 Telegram 계정 연결을 해제할까요? 언제든 다시 페어링할 수 있습니다.</string>
+    <string name="telegram_action_failed">Telegram 설정을 업데이트하지 못했습니다</string>
+
+    <string name="telegram_capabilities">기능</string>
+    <string name="telegram_supported">지원됨</string>
+    <string name="telegram_cap_text">텍스트 작업 및 후속 응답</string>
+    <string name="telegram_cap_images">이미지 보내기 및 받기</string>
+    <string name="telegram_cap_long_replies">긴 응답 자동 분할 (4096자 이상)</string>
+    <string name="telegram_cap_phone">원격 휴대폰 작업</string>
+    <string name="telegram_footer">개인 채팅: 여기서는 페어링된 내 Telegram 계정만 Mika와 대화할 수 있습니다. 「서버 및 그룹」을 켜지 않으면 그룹 채팅과 다른 사람은 무시됩니다.</string>
+
+    <string name="telegram_notif_title">Mika Telegram 활성</string>
+    <string name="telegram_notif_body">페어링된 Telegram 계정의 비공개 명령 대기 중</string>
+    <string name="telegram_turn_off">끄기</string>
+    <string name="telegram_image_receive_failed">이미지를 받지 못해 작업을 시작하지 않았습니다. 이미지 수나 크기를 줄여 다시 보내주세요.</string>
+    <string name="telegram_group_step1_title">1. 봇을 그룹에 추가</string>
+    <string name="telegram_group_step1_sub">Telegram 그룹에서 그룹 이름 → 멤버 추가를 누르고 봇을 검색해 추가합니다.</string>
+    <string name="telegram_group_step2_title">2. 봇이 멘션을 볼 수 있게 하기</string>
+    <string name="telegram_group_step2_sub">\@BotFather에 /setprivacy를 보내고 봇을 고른 뒤 Disable을 선택하세요.</string>
+    <string name="telegram_group_admin_alt">봇이 그룹의 @멘션을 보게 하는 다른 방법: 봇을 그룹 관리자로 지정하세요.</string>
+    <string name="telegram_group_step3_title">3. 그룹에서 봇 멘션</string>
+    <string name="telegram_group_step3_sub">「@내_봇 + 할 일」을 보내세요.</string>
+</resources>

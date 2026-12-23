@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Template panggilan</string>
+    <string name="call_templates_intro">Simpan jenis panggilan yang sering Anda lakukan. Di halaman panggilan, pilih satu untuk mengisi tujuan, lalu sesuaikan untuk panggilan ini. Anda juga bisa meminta Mika menelepon dengan template berdasarkan namanya.</string>
+    <string name="call_templates_add">Template baru</string>
+    <string name="call_templates_edit">Edit template</string>
+    <string name="call_templates_name">Nama</string>
+    <string name="call_templates_task">Untuk apa panggilan ini</string>
+    <string name="call_templates_scene">Jenis panggilan</string>
+    <string name="call_templates_scene_note">Mika bersiap untuk hal yang biasanya ditanyakan pihak lain pada panggilan jenis ini.</string>
+    <string name="call_templates_number">Nomor tersimpan (opsional)</string>
+    <string name="call_templates_delete">Hapus template</string>
+    <string name="call_templates_delete_confirm">Hapus “%1$s”?</string>
+    <string name="call_templates_save_failed">Template tidak dapat disimpan.</string>
+    <string name="call_templates_load_failed">Template yang tersimpan tidak dapat dibaca, jadi tidak dapat diubah sekarang.</string>
+    <string name="call_scene_none">Lainnya</string>
+    <string name="call_scene_restaurant">Restoran</string>
+    <string name="call_scene_salon">Salon</string>
+    <string name="call_scene_hotel">Hotel</string>
+    <string name="call_scene_delivery">Pengiriman</string>
+    <string name="call_scene_clinic">Klinik</string>
+    <string name="call_scene_cancellation">Batalkan keanggotaan</string>
+    <string name="call_scene_repair">Perbaikan</string>
+    <string name="call_scene_car_service">Servis mobil</string>
+    <string name="calls_task_template">Template</string>
+    <string name="calls_task_template_pick">Pilih</string>
+    <string name="calls_task_template_new">Buat</string>
+    <string name="calls_task_template_sheet">Pilih template. Tugasnya mengisi tujuan, dan Anda masih bisa mengeditnya.</string>
+    <string name="calls_task_template_search">Cari template</string>
+    <string name="calls_task_template_manage">Kelola template</string>
+    <string name="calls_task_template_clear_scene">Jangan gunakan jenis panggilan</string>
+    <string name="calls_task_template_replace_title">Gunakan “%1$s”?</string>
+    <string name="calls_task_template_replace_body">Tujuan dan catatan yang sudah Anda tulis akan diganti dengan tugas template ini.</string>
+    <string name="calls_task_template_replace_number">Ganti juga nomornya menjadi %1$s</string>
+    <string name="calls_task_template_use">Gunakan</string>
+    <string name="calls_pick_contact">Pilih dari kontak</string>
+    <string name="calls_pick_contact_none">Ponsel ini tidak memiliki pemilih kontak. Masukkan nomornya.</string>
+    <string name="calls_pick_contact_unusable">Mika tidak dapat menelepon %1$s. Hanya nomor biasa 7–15 digit yang dapat dihubungi, bukan nomor darurat atau nomor pendek.</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Backup & data (Settings > Backup & data). English-only initial strings with translatable="false" pending localization. -->
+    <string name="backup_title">Backup &amp; data</string>
+    <string name="backup_included_label">What is included</string>
+    <string name="backup_included_body">Providers and keys, chats, personas, skills, memory, workflows, task runs, mini apps and their data, and settings.</string>
+    <string name="backup_excluded_body">Not included: wireless-debugging pairing (re-pair after import), the accessibility service setting (turn it back on in Android Settings), the sandbox workspace, and file library attachments. Offline voice packs are large and are not backed up; download them again after restoring. Call recordings on this phone are not included. Screenshots saved with task runs are not included either.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_export_sub">Not encrypted and includes your API keys. Don\'t share it.</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_exported">Backup saved: %1$d files.</string>
+    <string name="backup_exported_skipped">Backup saved: %1$d files. %2$d keys could not be decrypted and were left out.</string>
+    <string name="backup_export_failed">Could not save the backup.</string>
+    <string name="backup_export_too_large">The backup is larger than the %1$d MB limit, so it was not saved. Delete conversations or mini apps you no longer need, then try again.</string>
+    <string name="backup_import_failed">Could not import this backup.</string>
+    <string name="backup_from_newer_app">This backup comes from a newer version of Mika. Please update Mika before importing it.</string>
+    <string name="backup_import_too_large">This backup is larger than the %1$d MB limit, so it cannot be imported.</string>
+    <string name="backup_import_confirm_title">Replace current data?</string>
+    <string name="backup_import_confirm_body">Importing will replace the current data on this device with the contents of the backup.</string>
+    <string name="backup_replace">Replace all</string>
+    <string name="backup_overwrite_confirm_title">Overwrite matching files?</string>
+    <string name="backup_overwrite_confirm_body">Importing replaces local files that are also in the backup, including entire preference files. It also applies the app language if the backup specifies one.</string>
+    <string name="backup_overwrite">Import and overwrite</string>
+    <string name="backup_imported_title">Backup restored</string>
+    <string name="backup_imported_body">Restored %1$d files.</string>
+    <string name="backup_after_import_body">Reopen Mika, then re-pair wireless debugging, turn accessibility back on, and finally delete the backup ZIP.</string>
+    <string name="backup_close_app">Close Mika</string>
+    <string name="backup_restart_note">Export first, before you uninstall anything: your API keys and channel accounts can only be unlocked by this install.</string>
+    <string name="storage_label">Storage</string>
+    <string name="storage_measuring">Measuring…</string>
+    <string name="storage_total">Total %1$s</string>
+    <string name="storage_conversations">Conversations</string>
+    <string name="storage_runs">Run records</string>
+    <string name="storage_workspaces">Conversation workspaces</string>
+    <string name="storage_voice_packs">Offline voice packs</string>
+    <string name="storage_mini_apps">Mini apps</string>
+    <string name="storage_webview">Web data</string>
+    <string name="storage_traces">Detailed traces</string>
+    <string name="storage_sandbox">Sandbox environment</string>
+    <string name="storage_other">Other</string>
+    <string name="storage_clear_screens">Delete screenshots</string>
+    <string name="storage_clear_screens_title">Delete all run screenshots?</string>
+    <string name="storage_clear_screens_body">The screens saved in run records will be deleted. Events and summaries stay.</string>
+    <string name="storage_clear_web_title">Clear web data?</string>
+    <string name="storage_clear_web_body">Clears cookies, site data and cache. This signs you out of every website, including the ones Mika uses for tasks.</string>
+</resources>

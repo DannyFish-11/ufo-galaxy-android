@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>接一个新的 AI · 按接法排（可点击）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;min-height:100vh;display:flex;flex-wrap:wrap;justify-content:center;gap:36px;padding:28px 24px}
+.side{width:290px;padding-top:10px}
+.side h1{font-size:18px;font-weight:600;margin-bottom:8px}
+.side p{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px}
+.side .now{font-size:14px;font-weight:600;margin-bottom:4px}
+.side .what{font-size:13px;color:#5F6068;line-height:1.65;margin-bottom:22px;min-height:110px}
+.side .st{font-size:12px;color:#9A9BA3;margin-bottom:6px}
+.seg{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.seg button{font:inherit;font-size:13px;text-align:left;padding:8px 12px;border-radius:10px;border:none;background:#fff;color:#1C1C1E;cursor:pointer}
+.seg button.on{background:#1C1C1E;color:#fff}
+.phone{width:360px;height:760px;background:#F2F2F5;border-radius:34px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.12);overflow:hidden;position:relative;flex:none}
+.bar{height:34px}
+.top{height:52px;display:flex;align-items:center;padding:0 12px;font-size:17px;font-weight:600;position:relative}
+.top .back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400}
+.top .t{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.scr{position:absolute;top:86px;bottom:0;left:0;right:0;overflow-y:auto;padding:4px 16px 30px}
+.intro{font-size:13.5px;color:#5F6068;line-height:1.65;padding:4px 6px 14px}
+.lab{font-size:12px;color:#9A9BA3;padding:6px 8px 7px}
+.way{background:#fff;border-radius:16px;padding:15px 16px 16px;margin-bottom:12px;cursor:pointer}
+.way + .alt + .way{margin-top:0}
+.way .wt{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:600;margin-bottom:12px}
+.way .wt svg{width:18px;height:18px;flex:none}
+.alt{text-align:center;font-size:12px;color:#9A9BA3;margin:-4px 0 8px}
+.way.old .prods{font-size:15px;font-weight:600;line-height:1.45;margin-bottom:4px}
+.way.old .how{font-size:12.5px;color:#8A8B93;line-height:1.55;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:10px;margin-top:10px}
+.step:first-of-type{margin-top:0}
+.step .k{width:72px;font-size:12.5px;color:#8A8B93;flex:none}
+.fld{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#F5F5F7;border-radius:11px;padding:0 4px 0 12px;height:40px}
+.fld .v{flex:1;min-width:0;font-size:13px;color:#5F6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld .v.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.fld .v.code{font-size:18px;font-weight:600;color:#1C1C1E;letter-spacing:3px}
+.fld .b{height:32px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:500;cursor:pointer;color:#1C1C1E;white-space:nowrap}
+.fld .b:hover{background:rgba(0,0,0,.06)}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:11.5px;color:#9A9BA3}
+.or::before,.or::after{content:'';flex:1;border-top:.5px solid rgba(0,0,0,.12)}
+.foot{font-size:12px;color:#8A8B93;padding:0 8px 12px;line-height:1.6;margin-top:-4px}
+.hl{outline:2px solid #1C1C1E;outline-offset:2px}
+.toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:18px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+table{border-collapse:collapse;font-size:12px;color:#5F6068;width:100%;margin-top:4px}
+td{padding:5px 4px;border-top:1px solid #d6d6db;vertical-align:top;line-height:1.5}
+td:first-child{color:#1C1C1E;font-weight:600;white-space:nowrap}
+</style></head><body>
+
+<div class="phone">
+ <div class="bar"></div>
+ <div class="top"><div class="back">‹</div><div class="t">接一个新的 AI</div></div>
+ <div class="scr" id="scr"></div>
+ <div class="toast" id="toast"></div>
+</div>
+
+<div class="side">
+ <h1>接一个新的 AI · 按接法排</h1>
+ <p>不再按产品分块（同一个 AI 往往几种接法都行，分不准）。顶上一段话说能接哪些 AI，下面三种接法按用得多少排，说明文字都去掉。点手机上的一块看它是什么。</p>
+ <div class="now" id="now"></div>
+ <div class="what" id="what"></div>
+ <div class="st">对比</div>
+ <div class="seg" id="seg">
+  <button data-v="after" class="on">改后</button>
+  <button data-v="before">现在</button>
+ </div>
+</div>
+
+<script>
+const URL='https://mika-honor.tail1a2b.ts.net/mcp';
+let v='after';
+const fld=(val,btn,cls='',copy=true)=>`<div class="fld"><div class="v ${cls}">${val}</div><div class="b" onclick="event.stopPropagation();toast('${copy?'已复制':'换了一个'}')">${btn}</div></div>`;
+const IC={
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ chat:'<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+const OR='<div class="alt">或</div>';
+const step=(k,f)=>`<div class="step"><div class="k">${k}</div>${f}</div>`;
+
+const W={
+ header:(n)=>`<div class="way" id="w-header" onclick="pick('header')"><div class="wt">${ic('key')}填地址和令牌</div>
+   ${step('服务器网址',fld(URL,'复制','mono'))}
+   ${step('请求头名称',fld('Authorization','复制','mono'))}
+   ${step('请求头的值',fld('Bearer ••••••••3f9a','复制','mono'))}
+   <div class="or">要粘整段配置的</div>
+   ${step('MCP 配置',fld('网址和令牌都在里面','复制'))}</div>`,
+ code:(n)=>`<div class="way" id="w-code" onclick="pick('code')"><div class="wt">${ic('link')}只填网址，授权页输授权码</div>
+   ${step('网址',fld(URL,'复制','mono'))}
+   ${step('授权码',fld('482 913','换一个','code',false))}</div>`,
+ msg:(n)=>`<div class="way" id="w-msg" onclick="pick('msg')"><div class="wt">${ic('chat')}发一段话，让它自己连</div>
+   ${step('连接说明',fld('地址和令牌都在里面','复制'))}</div>`,
+};
+const NOTE={
+ header:['填地址和令牌（原来的第三块）','AI 的 MCP 设置里能填「服务器网址 + 请求头」或粘一段 JSON 的都用这个：WorkBuddy、豆包工作、Cursor、Claude Code / Codex 的配置文件……令牌写在请求头里，每次复制都是给这个 AI 的新令牌。最通用，远程、Wi-Fi 都能用。'],
+ code:['只填网址 + 授权码（原来的第一块）','只给一个「添加连接器」网址框、填不了请求头的网页版 AI 用这个：claude.ai、Claude Desktop、Today。它打开 Mika 的授权页，你输手机上的 6 位授权码，令牌由它自己拿、你碰不到。要先开远程连接（要公网 https 网址）。'],
+ msg:['发一段话（原来的第二块）','能自己动手配置的 Agent 用这个：Manus、Claude Code、Codex。复制一段连接说明贴到对话里，里面有地址和这个 AI 专用的令牌，它照着自己连上。你最省事，但要看那个 AI 会不会照做。'],
+};
+function render(){
+ const s=document.getElementById('scr');
+ if(v==='after'){
+  s.innerHTML=`<div class="intro">claude.ai、Claude Desktop、Today、Manus、Claude Code、Codex、WorkBuddy、豆包工作这些 AI 都能接上 Mika，把事交给手机去办。看它让你填什么，三种接法选一种就行。</div>
+  ${W.header()}${OR}${W.code()}${OR}${W.msg()}`;
+  note();
+ }else{
+  s.innerHTML=`<div class="lab">找到你用的 AI</div>
+  <div class="way old"><div class="prods">claude.ai、Claude Desktop、Today</div><div class="how">在它的「添加连接器」里填网址</div>
+   ${step('1 复制网址',fld(URL,'复制','mono'))}${step('2 授权码',fld('482 913','换一个','code',false))}</div>
+  <div class="foot">授权码用一次就换。</div>
+  <div class="way old"><div class="prods">Manus、Claude Code、Codex</div><div class="how">在对话里发给它，它自己连上</div>
+   ${step('1 连接说明',fld('地址和访问令牌都在里面','复制'))}</div>
+  <div class="foot">说明里带着访问令牌，只发给你自己的 AI。它在哪儿都能连。</div>
+  <div class="way old"><div class="prods">WorkBuddy、豆包工作</div><div class="how">在它的 MCP 或自定义连接器设置里填</div>
+   ${step('1 服务器网址',fld(URL,'复制','mono'))}${step('2 请求头名称',fld('Authorization','复制','mono'))}${step('3 请求头的值',fld('Bearer ••••••••3f9a','复制','mono'))}
+   <div class="or">要粘整段配置的，用这个</div>${step('MCP 配置',fld('网址和请求头都在里面','复制'))}</div>
+  <div class="foot">请求头和配置里带访问令牌，别发给别人。传输类型选 HTTP。</div>
+  <div class="foot">没找到你的 AI？看它让你做什么：只填网址的用第一块，在对话里发一段话的用第二块，要填请求头或配置的用第三块。</div>`;
+  document.getElementById('now').textContent='现在：按产品分三块';
+  document.getElementById('what').textContent='每块标题是产品名，下面一行说怎么接，每块底下一行说明，最底下还有一段「没找到你的 AI？」。产品其实不止一种接法（Claude Code 既能填配置也能发说明），按产品分不准。';
+ }
+}
+let cur=null;
+function pick(k){cur=k;document.querySelectorAll('.way').forEach(e=>e.classList.toggle('hl',e.id==='w-'+k));note()}
+function note(){
+ const N=document.getElementById('now'),Wh=document.getElementById('what');
+ if(cur&&NOTE[cur]){N.textContent=NOTE[cur][0];Wh.textContent=NOTE[cur][1];return}
+ N.textContent='改后：一段话 + 三种接法';
+ Wh.textContent='顶上一段话列出能接的 AI；下面三种接法按用得多少排：填地址和令牌、只填网址 + 授权码、发一段话。三块之间写「或」，标题前是图标不是序号，读起来是三选一，不是三步。块标题直接说要你做什么，不再列产品名；说明文字都去掉。点一块看区别。';
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1100)}
+document.getElementById('seg').onclick=e=>{const x=e.target.dataset.v;if(!x)return;v=x;cur=null;document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()};
+render();
+</script>
+</body></html>

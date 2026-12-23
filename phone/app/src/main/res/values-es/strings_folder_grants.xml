@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">Lectura y escritura</string>
+    <string name="folder_grant_error">No se pudo acceder a la carpeta. Elige una carpeta que se pueda leer e inténtalo de nuevo.</string>
+</resources>

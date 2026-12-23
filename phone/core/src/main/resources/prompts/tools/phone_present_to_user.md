@@ -1,0 +1,1 @@
+Put the app you are working in onto the user's own screen, in front, so they can see or keep using it. Call it as your last screen action: after it the app is no longer on your display. Use it when the user said yes to getting the app back (after phone_take_user_app), or asked to be shown the result in the app.

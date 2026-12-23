@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">Kişilik</string>
+    <string name="persona_default">Varsayılan</string>
+    <string name="persona_default_sub">Mika\'nın her zamanki sesi</string>
+    <string name="persona_prompt">Talimatlar</string>
+    <string name="persona_prompt_hint">Ton, uzunluk, ifade, biçimlendirme…</string>
+    <string name="persona_counter">%1$d karakter</string>
+    <string name="persona_prompt_too_long">Talimatlar çok uzun (en fazla %1$d karakter).</string>
+    <string name="persona_save_failed">Kişilik kaydedilemedi.</string>
+    <string name="persona_style_base">Temel üslup ve ton</string>
+    <string name="persona_base_crisp">Net</string>
+    <string name="persona_base_warm">Samimi</string>
+    <string name="persona_base_playful">Eğlenceli</string>
+    <string name="persona_opt_emoji">Emoji</string>
+    <string name="persona_opt_length">Yanıt uzunluğu</string>
+    <string name="persona_opt_progress">İlerleme notları</string>
+    <string name="persona_level_less">Daha az</string>
+    <string name="persona_level_default">Varsayılan</string>
+    <string name="persona_level_more">Daha çok</string>
+    <string name="persona_length_less">Daha kısa</string>
+    <string name="persona_length_more">Daha ayrıntılı</string>
+    <string name="persona_progress_less">Kısa</string>
+    <string name="persona_progress_more">Ayrıntılı</string>
+    <string name="persona_base_crisp_sub">Önce sonuç, kısa cümleler, nezaket sözleri yok</string>
+    <string name="persona_base_warm_sub">Tanıdık biri gibi doğal; abartısız</string>
+    <string name="persona_base_playful_sub">Biraz daha hafif, esprili</string>
+    <string name="persona_opt_length_about">İş bittikten sonraki yanıtın uzunluğu.</string>
+    <string name="persona_opt_progress_about">Çalışırken her adımın yanındaki satırın ne kadar söylediği.</string>
+    <string name="persona_my_style">Benim tarzım</string>
+    <string name="persona_adjusted">Ayarlandı</string>
+    <string name="persona_applies_note">Yalnızca Mika\'nın konuşma biçimini değiştirir; bir sonraki mesajdan itibaren geçerlidir.</string>
+    <string name="persona_nickname">Takma ad</string>
+    <string name="persona_nickname_about">Mika’nın kendinden söz ederken kullandığı ad. Boş bırakırsanız Mika olur. Uygulamanın adı değişmez.</string>
+    <string name="persona_nickname_invalid">En fazla %1$d karakter: yalnızca harf, rakam ve boşluk.</string>
+</resources>

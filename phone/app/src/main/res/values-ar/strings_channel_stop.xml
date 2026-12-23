@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">تم إيقاف %1$d من المهام في هذه المحادثة.</string>
+    <string name="channel_stop_none">لا توجد مهام قيد التنفيذ أو في الانتظار في هذه المحادثة.</string>
+</resources>

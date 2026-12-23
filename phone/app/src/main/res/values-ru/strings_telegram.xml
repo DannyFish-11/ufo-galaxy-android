@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">Подключено</string>
+    <string name="telegram_status_connecting">Подключение</string>
+    <string name="telegram_status_paused">Приостановлено</string>
+    <string name="telegram_status_failed">Ошибка</string>
+    <string name="telegram_status_rebind">Привязать снова</string>
+    <string name="telegram_status_disconnected">Не привязано</string>
+
+    <string name="telegram_state_connected">Бот Telegram активен</string>
+    <string name="telegram_state_connecting">Подключение к Telegram…</string>
+    <string name="telegram_state_connecting_sub">Ожидание сообщений</string>
+    <string name="telegram_state_paused">Telegram приостановлен</string>
+    <string name="telegram_state_paused_sub">Включите «Принимать сообщения Telegram» для продолжения</string>
+    <string name="telegram_state_failed">Ошибка подключения</string>
+    <string name="telegram_state_unbound">Ещё не привязано</string>
+
+    <string name="telegram_setup_guide_label">Быстрая настройка</string>
+    <string name="telegram_setup_guide_note">Каждый пользователь запускает собственного бота, поэтому сообщения не проходят через общий сервер.</string>
+    <string name="telegram_step1_title">1. Создайте бота через @BotFather</string>
+    <string name="telegram_step1_sub">Нажмите «Открыть», отправьте скопированную /newbot боту @BotFather и задайте имя по подсказкам.</string>
+    <string name="telegram_open_botfather">Открыть</string>
+    <string name="telegram_step2_title">2. Скопируйте токен HTTP API</string>
+    <string name="telegram_step2_sub">Вставьте ниже токен из ответа @BotFather.</string>
+
+    <string name="telegram_token_label">Токен бота</string>
+    <string name="telegram_bot_token">Токен API</string>
+    <string name="telegram_paste">Вставить</string>
+    <string name="telegram_token_privacy_note">Надёжно хранится на телефоне и отправляется только напрямую в Telegram.</string>
+    <string name="telegram_verify_and_pair">Проверить и привязать</string>
+    <string name="telegram_verifying">Проверка бота…</string>
+    <string name="telegram_token_invalid">Непохоже на корректный токен бота Telegram (ожидается 123456789:ABC…)</string>
+    <string name="telegram_verify_failed">Не удалось проверить токен бота. Проверьте сеть и токен.</string>
+
+    <string name="telegram_pair_step2_label">Привязка аккаунта Telegram</string>
+    <string name="telegram_pair_qr_hint">Нажмите «Открыть в Telegram», затем Start.</string>
+    <string name="telegram_open_in_telegram">Открыть в Telegram</string>
+    <string name="telegram_copy_pair_link">Копировать ссылку</string>
+    <string name="telegram_pair_failed">Не удалось привязать или истекло время ожидания. Попробуйте снова.</string>
+    <string name="telegram_pair_welcome">Подключено к Mika! Отправляйте сюда задачи, вопросы или изображения.</string>
+
+    <string name="telegram_connection">Подключение</string>
+    <string name="telegram_receive">Принимать сообщения Telegram</string>
+    <string name="telegram_bot_label">Бот</string>
+    <string name="telegram_owner_label">Владелец</string>
+    <string name="telegram_test_send">Отправить тест</string>
+    <string name="telegram_open_bot_chat">Открыть чат</string>
+    <string name="telegram_test_message">Привет от Mika! Доставка через Telegram работает.</string>
+    <string name="telegram_test_ok">Тестовое сообщение отправлено в Telegram</string>
+    <string name="telegram_unbind">Отвязать бота</string>
+    <string name="telegram_unbind_confirm">Удалить сохранённый токен бота и отвязать аккаунт Telegram? Вы сможете привязать его снова в любое время.</string>
+    <string name="telegram_action_failed">Не удалось обновить настройки Telegram</string>
+
+    <string name="telegram_capabilities">Возможности</string>
+    <string name="telegram_supported">Поддерживается</string>
+    <string name="telegram_cap_text">Текстовые задачи и уточнения</string>
+    <string name="telegram_cap_images">Отправка и получение изображений</string>
+    <string name="telegram_cap_long_replies">Авторазбиение длинных ответов (4096+ симв.)</string>
+    <string name="telegram_cap_phone">Удалённые задачи на телефоне</string>
+    <string name="telegram_footer">Личные чаты: здесь с Mika может говорить только ваш привязанный аккаунт Telegram. Группы и другие люди игнорируются, если не включить «Серверы и группы».</string>
+
+    <string name="telegram_notif_title">Mika Telegram активен</string>
+    <string name="telegram_notif_body">Ожидание личных команд от привязанного аккаунта Telegram</string>
+    <string name="telegram_turn_off">Отключить</string>
+    <string name="telegram_image_receive_failed">Не удалось получить изображения. Задача не запущена; отправьте меньше изображений или меньшего размера.</string>
+    <string name="telegram_group_step1_title">1. Добавьте бота в группу</string>
+    <string name="telegram_group_step1_sub">В группе Telegram нажмите на название группы → Добавить участников, найдите своего бота и добавьте.</string>
+    <string name="telegram_group_step2_title">2. Дайте боту видеть упоминания</string>
+    <string name="telegram_group_step2_sub">Отправьте /setprivacy боту @BotFather, выберите своего бота и нажмите Disable.</string>
+    <string name="telegram_group_admin_alt">Другой способ, чтобы бот видел @упоминания в группе: сделайте его администратором группы.</string>
+    <string name="telegram_group_step3_title">3. Упомяните бота</string>
+    <string name="telegram_group_step3_sub">Напишите «@ваш_бот + что нужно сделать».</string>
+</resources>

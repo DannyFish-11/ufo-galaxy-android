@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_list_title">Modël tizimliki</string>
+    <string name="voice_list_idle">Mulazimet teminligüchidin bu hësabat ishliteleydighan barliq modëllarni ëlish</string>
+    <string name="voice_list_running">Ëliwatidu…</string>
+    <string name="voice_list_done">Mulazimet teminligüchidin %1$d modël ëlindi</string>
+    <string name="voice_list_done_voices">Mulazimet teminligüchidin %1$d modël, %2$d awaz tembiri ëlindi</string>
+    <string name="voice_list_failed">Ëlish meghlup boldi: %1$s</string>
+    <string name="voice_list_failed_note">Töwendiki ichki modëllarni adettikidek ishletkili bolidu, modël ID sini qolda qoshsingizmu bolidu.</string>
+    <string name="voice_list_none">Bu mulazimet teminligüchining ashkara modël tizimliki yoq. Töwendikisi ichki modëllar, bashqa modëllarni ID boyiche qolda qoshqili bolidu.</string>
+    <string name="voice_other_models">Bashqa modëllar · %1$d</string>
+    <string name="voice_other_models_sub">Mulazimet teminligüchi ularning ishlitilish ornini chüshendürmigen, tallap ishlitishtin burun sinap bëqing.</string>
+    <string name="voice_add_model_id">Modël ID sini qolda qoshush</string>
+    <string name="voice_model_id">Modël ID</string>
+    <string name="voice_add">Qoshush</string>
+    <string name="voice_enter_voice_id">Awaz tembiri ID sini qolda kirgüzüsh</string>
+    <string name="voice_voice_id">Awaz tembiri ID</string>
+    <string name="voice_list_refresh">Yëngilash</string>
+</resources>

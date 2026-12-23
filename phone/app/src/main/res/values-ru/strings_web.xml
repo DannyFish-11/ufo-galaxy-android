@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">Войдите в браузере Mika и нажмите «Готово»</string>
+    <string name="web_takeover_waiting">Mika ждёт вас: %1$s</string>
+    <string name="web_reason_security">Проверка безопасности</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">Веб-страница работает в фоне</string>
+    <string name="kept_row_detail">%1$s · закроется через %2$s</string>
+    <string name="kept_close">Закрыть страницу</string>
+    <string name="kept_open_chat">Открыть чат</string>
+    <string name="kept_row_title">Эта страница продолжает работать в фоне</string>
+    <string name="kept_row_close">Закрыть</string>
+    <string name="kept_closed_note">Фоновая страница закрыта (%1$s)</string>
+    <string name="kept_closed_plain">Фоновая страница закрыта</string>
+    <string name="kept_reason_expired">время вышло</string>
+    <string name="kept_reason_memory">система освободила память</string>
+    <string name="kept_reason_crashed">страница аварийно завершилась</string>
+    <string name="kept_reason_user">вы закрыли её</string>
+    <string name="kept_reason_replaced">оставлена другая страница</string>
+    <string name="kept_reason_app_exit">Mika закрыта</string>
+    <string name="kept_chat_sub">1 веб-страница работает в фоне</string>
+    <string name="kept_capsule">Работает фоновая страница</string>
+    <string name="kept_card_title">Фоновая страница</string>
+    <string name="kept_card_left">Осталось %1$s</string>
+    <string name="kept_card_from">Из чата «%1$s»</string>
+    <string name="kept_card_live">Живой просмотр</string>
+    <string name="kept_hm">%1$d ч %2$d мин</string>
+    <string name="kept_h">%1$d ч</string>
+    <string name="kept_m">%1$d мин</string>
+</resources>

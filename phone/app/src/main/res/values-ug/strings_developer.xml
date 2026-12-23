@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">بارىدىغان بەتنى بىۋاسىتە ئېچىش</string>
+    <string name="dev_deep_links_sub">ئۇلانما ئارقىلىق بىۋاسىتە بارىدۇ، قەۋەتمۇ قەۋەت چېكىش كېرەك ئەمەس</string>
+    <string name="dev_grounding">رەسىمگە قاراپ ئورۇن بەلگىلەش دەلىللەندى</string>
+    <string name="dev_grounding_sub">رەسىم كۆرۈش مودېلى %1$s نىڭ توغرا رامكىلايدىغانلىقى ئەمەلىي سىنالغاندىن كېيىن ئېچىڭ؛ تاقاق بولغاندا، ئۇ رامكىلىغان ئورۇن باشقا ئىسپات بولغاندىلا ئاندىن چېكىلىدۇ.</string>
+    <string name="dev_experiments">تەجرىبە</string>
+    <string name="dev_run_log">ئىجرا خاتىرىسى</string>
+    <string name="dev_tools">قوراللار</string>
+    <string name="dev_device_files">تېلېفون ھۆججەتلىرىنى ئەكىرىش</string>
+    <string name="dev_autonomy">ئۆزلۈكىدىن ئىشلەش ھالىتى</string>
+    <string name="dev_autonomy_sub">ئوچۇق بولسا، Mika پۇل تۆلەش، تېلېفون قىلىش، ئەپنى ئۆچۈرۈش ياكى ئەسلىگە قايتۇرۇشتىن بۇرۇنمۇ سورىمايدۇ</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">Persona</string>
+    <string name="persona_default">Default</string>
+    <string name="persona_default_sub">Mika’s usual voice</string>
+    <string name="persona_prompt">Instructions</string>
+    <string name="persona_prompt_hint">Tone, length, phrasing, formatting…</string>
+    <string name="persona_counter">%1$d characters</string>
+    <string name="persona_prompt_too_long">Instructions are too long (max %1$d characters).</string>
+    <string name="persona_save_failed">Couldn’t save the persona.</string>
+    <string name="persona_style_base">Base style and tone</string>
+    <string name="persona_base_crisp">Crisp</string>
+    <string name="persona_base_warm">Friendly</string>
+    <string name="persona_base_playful">Playful</string>
+    <string name="persona_opt_emoji">Emoji</string>
+    <string name="persona_opt_length">Answer length</string>
+    <string name="persona_opt_progress">Progress notes</string>
+    <string name="persona_level_less">Less</string>
+    <string name="persona_level_default">Default</string>
+    <string name="persona_level_more">More</string>
+    <string name="persona_length_less">Shorter</string>
+    <string name="persona_length_more">Longer</string>
+    <string name="persona_progress_less">Brief</string>
+    <string name="persona_progress_more">Detailed</string>
+    <string name="persona_base_crisp_sub">Leads with the result, short sentences, no pleasantries</string>
+    <string name="persona_base_warm_sub">Natural, like someone you know; not gushing</string>
+    <string name="persona_base_playful_sub">Lighter, with a bit of wit</string>
+    <string name="persona_opt_length_about">How long the answer is once the job is done.</string>
+    <string name="persona_opt_progress_about">How much the line next to each step says while it works.</string>
+    <string name="persona_my_style">My style</string>
+    <string name="persona_adjusted">Adjusted</string>
+    <string name="persona_applies_note">Only changes how Mika talks; applies from the next message.</string>
+    <string name="persona_nickname">Nickname</string>
+    <string name="persona_nickname_about">The name Mika uses for itself. Leave empty for Mika. The app is still called Mika.</string>
+    <string name="persona_nickname_invalid">Up to %1$d characters: letters, digits and spaces only.</string>
+</resources>

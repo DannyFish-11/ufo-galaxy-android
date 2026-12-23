@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Vincular una pasarela remota</string>
+    <string name="relay_pair_sub">Crea un código de vinculación en la página web de la pasarela y escribe abajo su dirección y el código.</string>
+    <string name="relay_gateway">Pasarela</string>
+    <string name="relay_code">Código de vinculación</string>
+    <string name="relay_code_hint">Código de un solo uso de tu pasarela</string>
+    <string name="relay_pair">Vincular pasarela</string>
+    <string name="relay_busy">Espera un momento…</string>
+    <string name="relay_enable">Permitir acceso remoto</string>
+    <string name="relay_disabled">Vinculada. El acceso remoto está desactivado</string>
+    <string name="relay_online">Pasarela conectada. Esperando solicitudes de CLI / MCP</string>
+    <string name="relay_connecting">Conectando con la pasarela remota…</string>
+    <string name="relay_offline">Se perdió la conexión. Reconectando automáticamente</string>
+    <string name="relay_unauthorized">La vinculación caducó o se revocó. Vuelve a vincular la pasarela</string>
+    <string name="relay_copy_address">Copiar dirección MCP</string>
+    <string name="relay_client_help">Copia la configuración en tu cliente MCP del ordenador para conectar.</string>
+    <string name="relay_unpair">Desvincular pasarela</string>
+    <string name="relay_unpair_body">Desconecta este teléfono de la pasarela. Se necesita conexión a internet. El token de acceso del teléfono no cambia.</string>
+    <string name="relay_failed">No se pudo completar. Revisa la dirección de la pasarela, la conexión a internet y el código de vinculación. Si falló la desvinculación, el acceso está desactivado; reinténtalo o revoca el teléfono en la pasarela.</string>
+    <string name="relay_pair_rejected">La pasarela rechazó este código de vinculación. Puede ser incorrecto, haber caducado o ya haberse usado. Crea un código nuevo en la pasarela y vuelve a intentarlo.</string>
+    <string name="relay_pair_rate_limited">La pasarela está recibiendo demasiadas solicitudes de vinculación y rechazó esta. Espera un minuto y vuelve a intentarlo.</string>
+    <string name="relay_incompatible">Actualiza Mika y la pasarela a versiones que coincidan</string>
+    <string name="relay_intro">La pasarela reenvía a tu teléfono, para el acceso remoto, las solicitudes de CLI y MCP que normalmente van por Wi-Fi / red local. Despliégala en tu propio servidor público antes de vincular.</string>
+    <string name="relay_web_new_code">Otro código</string>
+    <string name="relay_web_approved">autorizada %1$s</string>
+    <string name="relay_web_used">usada %1$s</string>
+    <string name="relay_web_remove">Quitar</string>
+    <string name="ts_starting">Conectando con Tailscale…</string>
+    <string name="ts_wait_funnel">Sesión iniciada como %1$s; falta el acceso público</string>
+    <string name="ts_failed">Error de conexión, reintentando</string>
+    <string name="ts_login_title">Inicia sesión en Tailscale</string>
+    <string name="ts_login_sub">Inicia sesión o regístrate (gratis) en el navegador. Este teléfono se une a tu red de Tailscale.</string>
+    <string name="ts_login">Iniciar sesión</string>
+    <string name="ts_funnel">Activar</string>
+    <string name="ts_logout">Cerrar sesión en Tailscale</string>
+    <string name="ts_logout_body">Este teléfono sale de tu red de Tailscale, su dirección deja de funcionar y el acceso remoto se desactiva. También se revocan las autorizaciones de las IA web.</string>
+    <string name="ts_cancel">Ahora no</string>
+    <string name="ts_funnel_pending">Falta un paso</string>
+    <string name="ts_funnel_body">Sesión iniciada como %1$s. En la página que se abrió, toca «Enable Funnel» para que este teléfono tenga una dirección pública. Solo hay que hacerlo una vez.</string>
+    <string name="ts_ready_title">Accesible desde cualquier lugar</string>
+    <string name="ts_ready_sub">Mediante Tailscale · %1$s</string>
+    <string name="ts_logout_sub">Desactiva la conexión remota y revoca las autorizaciones de la IA web</string>
+    <string name="relay_use_gateway">Usar tu propio servidor (pasarela propia)</string>
+    <string name="relay_use_tailscale">Usar Tailscale</string>
+</resources>

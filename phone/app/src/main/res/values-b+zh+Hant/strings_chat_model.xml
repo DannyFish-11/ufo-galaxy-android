@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">預設</string>
+    <string name="chat_model_sheet_title">這個對話的主模型</string>
+    <string name="chat_model_sheet_note">只影響這個對話的下一次任務；正在跑的任務保持原來的模型。</string>
+    <string name="chat_model_follow_note">主模型：%1$s</string>
+    <string name="chat_model_follow_none">還沒選主模型</string>
+    <string name="chat_model_group_members">%1$d 個成員</string>
+    <string name="chat_model_more">更多模型</string>
+    <string name="chat_model_unavailable">這個選擇已不可用，下一次任務按設定執行。</string>
+    <string name="chat_model_switch">換模型</string>
+    <string name="chat_model_reset">恢復預設</string>
+    <string name="chat_thinking_switch">思考程度</string>
+    <string name="chat_thinking_title">這個對話的思考程度</string>
+    <string name="chat_thinking_note">只影響這個對話的下一次任務。「預設」跟隨設定裡主模型的思考程度。</string>
+</resources>

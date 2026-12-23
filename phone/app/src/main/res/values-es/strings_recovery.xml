@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">En teléfonos OPPO, OnePlus y realme: en Opciones para desarrolladores, activa «Desactivar supervisión de permisos» y vuelve a intentarlo.</string>
+    <string name="rec_hint_xiaomi">En teléfonos Xiaomi, Redmi y POCO: en Opciones para desarrolladores, activa «Depuración USB (ajustes de seguridad)» y vuelve a intentarlo.</string>
+    <string name="rec_hint_generic">En Opciones para desarrolladores, busca un interruptor de seguridad relacionado con la depuración USB o la supervisión de permisos (como «Depuración USB (ajustes de seguridad)» o «Desactivar supervisión de permisos»), permite que la depuración conceda permisos y vuelve a intentarlo.</string>
+</resources>

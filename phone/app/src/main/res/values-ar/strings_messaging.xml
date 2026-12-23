@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">قنوات المراسلة</string>
+    <string name="messaging_channels_intro">اربط WeChat أو Telegram أو Discord أو Slack لمراسلة Mika وتشغيل المهام عن بُعد من أي جهاز.</string>
+    <string name="messaging_channels_section">المنصات</string>
+    <string name="messaging_channels_connected_count">%1$d متصل</string>
+    <string name="messaging_channels_none_connected">غير متصل</string>
+    <string name="messaging_wechat_subtitle">تحكّم في Mika عبر محادثة WeChat الخاصة</string>
+    <string name="messaging_telegram_subtitle">تحكّم في Mika عبر رسائل بوت Telegram الخاصة</string>
+    <string name="channel_unsupported_message">هذا النوع من الرسائل غير مدعوم بعد. أرسل نصًا أو صورًا.</string>
+    <string name="channel_confirm_ask">يحتاج Mika إلى موافقتك أولًا: %1$s\nردّ بـ 1 للمتابعة؛ أي رد آخر أو عدم الرد يعني لا.</string>
+</resources>

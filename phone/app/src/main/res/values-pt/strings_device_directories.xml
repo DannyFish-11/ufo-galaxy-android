@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Acesso a pastas</string>
+    <string name="device_dirs_group">Pastas que o Mika pode ler</string>
+    <string name="device_dirs_entry">Acesso a pastas</string>
+    <string name="device_dirs_folder">Pastas do dispositivo</string>
+    <string name="device_dirs_add">Adicionar pasta</string>
+    <string name="device_dirs_available">Somente leitura</string>
+    <string name="device_dirs_description">Descrição da pasta</string>
+    <string name="device_dirs_download">Ler arquivos da pasta de downloads</string>
+    <string name="device_dirs_download_note">O Mika pode ler arquivos salvos diretamente em Download, sem incluir subpastas. Requer o assistente integrado.</string>
+    <string name="device_dirs_disconnected">Indisponível até que o assistente integrado se conecte</string>
+    <string name="device_dirs_unreadable">Não é possível ler</string>
+    <string name="device_dirs_repick">Escolher de novo</string>
+    <string name="device_dirs_remove">Remover</string>
+    <string name="device_dirs_save">Salvar</string>
+    <string name="device_dirs_cancel">Cancelar</string>
+    <string name="device_dirs_footer">O Mika pode navegar e pesquisar nas pastas escolhidas. Com permissão de escrita, também pode salvar arquivos de texto.</string>
+    <string name="device_dirs_write_failed">Não foi possível salvar as configurações de pasta. Reinicie o aplicativo e tente novamente.</string>
+    <string name="device_dirs_internal">Armazenamento interno</string>
+    <string name="device_dirs_remove_hint">Remover o acesso do Mika a esta pasta? Os arquivos importados continuarão disponíveis.</string>
+    <string name="device_dirs_allow_write">Permitir gravação</string>
+    <string name="device_dirs_provider_read_only">O sistema só permite a leitura desta pasta.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="one">%1$d pasta</item>
+        <item quantity="many">%1$d pastas</item>
+        <item quantity="other">%1$d pastas</item>
+    </plurals>
+</resources>

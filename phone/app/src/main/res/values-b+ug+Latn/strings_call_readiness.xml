@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_device_allow_notifications">Uqturushqa ijazet bërish</string>
+    <string name="calls_device_allow_phone">Tëlëfon ijazitini bërish</string>
+    <string name="calls_device_open_app_settings">Ep ijazet tengshikini ëchish</string>
+    <string name="calls_device_system_settings_failed">Sistëma tengshikini achqili bolmidi. Android tengshikidin mushu epning tepsilat bëtige kiring.</string>
+    <string name="calls_background_auto_off">Aptomatik tëlëfon ëlish taqaldi</string>
+    <string name="calls_background_lock_screen_note">Ëkran quluplan\'ghanda aptomatik tëlëfon ëlish kërek bolsa, tëlëfon uqturushining qulup ëkranida körünüshige ijazet bëring. Arqa supida teyyar turush da\'im toxtap qalsa, batarëye we arqa supa cheklimisini tekshürüng. Mulazimet ijra boluwatqan teqdirdimu qulup ëkranida tëlëfon ëlishni ayrim delillesh kërek.</string>
+    <string name="calls_background_not_running">Ijra bolmidi · peqet ep körünüp turghan hemde qulup ëchilghandila aptomatik tëlëfon alghili bolidu</string>
+    <string name="calls_background_running">Ijra boluwatidu</string>
+    <string name="calls_background_service">Kelgen chaqiriqqa arqa supida teyyar turush</string>
+    <string name="calls_background_settings">Arqa supa we ëkran qulupi</string>
+    <string name="calls_background_start">Arqa supida teyyar turushni qozghitish</string>
+    <string name="calls_background_starting">Qozghiliwatidu…</string>
+    <string name="calls_device_locked_dial_pending">Ëkran quluplan\'ghanda tëlëfon qilish teyyar turuwatidu</string>
+    <string name="calls_device_locked_dial_remaining">%1$d sëkunt ichide ëkranni quluplang</string>
+    <string name="calls_device_locked_dial_preparing">Ëkran quluplan\'ghanda tëlëfon qilish teyyarliniwatidu</string>
+    <string name="calls_device_locked_dial_cancel">Bikar qilish</string>
+</resources>

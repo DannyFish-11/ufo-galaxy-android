@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">«%1$s» غا قوشۇلدى</string>
+    <string name="desk_tool_answered">«%1$s» غا جاۋاب بېرىلدى</string>
+    <string name="desk_tool_cancelled">«%1$s» بىكار قىلىندى</string>
+    <string name="desk_reply_failed">بايا جاۋاب قايتۇرالمىدىم، يەنە بىر قېتىم دەپ بېقىڭ</string>
+    <string name="desk_thinking">ئويلىنىۋاتىدۇ</string>
+    <string name="desk_phase_running">بېجىرىۋاتىدۇ</string>
+    <string name="desk_phase_queued">ئۆچىرەتتە</string>
+    <string name="desk_phase_queued_at">ئۆچىرەتتە · %1$d-ئورۇندا</string>
+    <string name="desk_phase_needs_you">سىز بىر تەرەپ قىلىشىڭىز كېرەك</string>
+    <string name="desk_phase_done">بېجىرىلدى</string>
+    <string name="desk_phase_failed">بېجىرىلمىدى</string>
+    <string name="desk_phase_cancelled">بىكار قىلىندى</string>
+    <string name="desk_tray_expand">بېجىرىلىۋاتقان ئىشلارنى يېيىش</string>
+    <string name="desk_tray_collapse">بېجىرىلىۋاتقان ئىشلارنى يىغىش</string>
+    <string name="chat_time_yesterday">تۈنۈگۈن %1$s</string>
+    <string name="desk_need_choose">سىز تاللىشىڭىز كېرەك · %1$s</string>
+    <string name="desk_need_answer">سىز جاۋاب بېرىشىڭىز كېرەك · %1$s</string>
+    <string name="desk_need_takeover">سىز ئۆتكۈزۈۋېلىشىڭىز كېرەك · %1$s</string>
+    <string name="desk_need_handle">سىز بىر تەرەپ قىلىشىڭىز كېرەك · %1$s</string>
+    <string name="desk_need_choose_foot">ھېچقايسىسى ئەمەسمۇ؟ تۆۋەنگە بىۋاسىتە يېزىڭ ياكى بېسىپ تۇرۇپ سۆزلەڭ.</string>
+    <string name="desk_need_answer_foot">تۆۋەنگە بىۋاسىتە يېزىڭ ياكى بېسىپ تۇرۇپ سۆزلەڭ.</string>
+    <string name="desk_need_takeover_foot">سىز كۆرۈنۈشتە چېكىپ بولغاندىن كېيىن، مەن داۋاملىق بېجىرىمەن.</string>
+    <string name="desk_need_stop">بۇ ئىشنى توختىتىش</string>
+    <string name="desk_tray_stop">توختىتىش</string>
+    <string name="chat_menu_tasks">بۇ سۆھبەتنىڭ ۋەزىپىلىرى</string>
+    <string name="desk_tasks_empty">بۇ سۆھبەتتە تېخى ئىش تاپشۇرۇلمىدى.</string>
+    <string name="desk_card_earlier">ئالدىدا يەنە %1$d قەدەم بار</string>
+    <string name="desk_card_detail">جەرياننى كۆرۈش ›</string>
+    <string name="desk_pill_many">%1$d ئىش بېجىرىلىۋاتىدۇ</string>
+    <string name="desk_pill_waiting">· %1$d ئىش سىزنى كۈتۈۋاتىدۇ</string>
+    <string name="desk_card_preparing">تەييارلىنىۋاتىدۇ</string>
+</resources>

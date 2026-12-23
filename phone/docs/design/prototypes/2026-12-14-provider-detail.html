@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>服务商详情页</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:900px;line-height:1.75}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:880px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:320px;line-height:1.5}
+.phone{width:320px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding-bottom:18px;position:relative}
+.status{height:26px}
+.top{height:46px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;position:relative}
+.top .back{position:absolute;left:16px;font-size:22px;font-weight:400}
+.pg{padding:2px 14px}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px;display:flex;justify-content:space-between}
+.lab .act{color:#1C1C1E}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:14px}
+.row{display:flex;align-items:center;min-height:46px;padding:8px 14px;gap:10px;position:relative}
+.row + .row::before{content:'';position:absolute;left:14px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.tx{flex:1;min-width:0}
+.tt{font-size:14px}
+.sub{font-size:11.5px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:12.5px;color:#8A8B93;white-space:nowrap}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#1C1C1E}
+.bad{color:#D93636}
+.chev{color:#C4C4CA;font-size:15px}
+.foot{font-size:11.5px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.tags{display:flex;gap:4px;margin-top:4px}
+.t{font-size:10px;color:#6e6e73;background:#f2f2f5;border-radius:6px;padding:1px 6px}
+.pill{font-size:11px;color:#3a3a3c;white-space:nowrap}
+.btnline{background:#fff;border-radius:14px;text-align:center;padding:11px;font-size:13px;font-weight:600;margin-top:12px}
+.dim{opacity:.35}
+.badline{background:#FDECEC;color:#B42318;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;margin-top:8px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 0 14px}
+.grab{width:36px;height:4px;border-radius:2px;background:#D5D5DA;margin:0 auto 12px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.radio{width:18px;height:18px;border-radius:9px;border:1.6px solid #C4C4CA;flex:none}
+.radio.on{border:5.5px solid #1C1C1E}
+table{border-collapse:collapse;font-size:13px;background:#fff;border-radius:14px;overflow:hidden;max-width:900px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+
+<h1>服务商详情页（简化版）</h1>
+<p class="lead">先想清楚：点进一家服务商，通常只为两件事——<b>看它有哪些模型、给模型安排用途</b>，偶尔<b>换一下 Key</b>。<br>
+所以页面只留这三样：<b>Key、模型、删除</b>。地址、备注、多把 Key、每日预算平时用不着，收进「更多设置」。<br>
+「已连接」不单独占一行：能连上就不用说，连不上才在 Key 下面显示红色的一行。</p>
+
+<section>
+<h2>一、现在 vs 简化后</h2>
+<div class="pair">
+
+<div class="col">
+<div class="cap">现在（真机）</div>
+<div class="capsub">6 块：连接、Key 池、预算、模型、测试、删除</div>
+<div class="phone">
+ <div class="status"></div>
+ <div class="top"><span class="back">‹</span>DeepSeek</div>
+ <div class="pg">
+  <div class="lab">连接</div>
+  <div class="card">
+   <div class="row"><div class="tx tt">状态</div><span class="val">已连接</span></div>
+   <div class="row"><div class="tx tt">地址</div><span class="val">api.deepseek.co…</span><span class="chev">›</span></div>
+   <div class="row"><div class="tx tt">账号备注</div><span class="val">未设置</span><span class="chev">›</span></div>
+  </div>
+  <div class="lab">API Key 池 · 1 个 Key<span class="act">显示 Key</span></div>
+  <div class="card">
+   <div class="row"><div class="tx"><div class="tt">Key 1</div><div class="sub">sk-576b…971d</div></div><span class="val">生效中</span></div>
+   <div class="row"><div class="tx"><div class="tt">添加 API Key</div><div class="sub">再添加一个 Key 到轮换池</div></div><span class="chev">›</span></div>
+  </div>
+  <div class="foot">再添加几个 Key，就能自动故障转移轮换。</div>
+  <div class="gap"></div>
+  <div class="card"><div class="row"><div class="tx"><div class="tt">服务商每日 Token 预算</div><div class="sub">不限制</div></div></div></div>
+  <div class="lab">模型<span class="act">↻</span></div>
+  <div class="card">
+   <div class="row"><div class="tx"><div class="mono">deepseek-v4-pro</div><div class="tags"><span class="t">工具调用</span><span class="t">推理</span><span class="t">1M</span></div></div><span class="pill">主模型 轻量模型</span><span class="chev">›</span></div>
+   <div class="row"><div class="tx"><div class="mono">deepseek-flash</div><div class="tags"><span class="t">工具调用</span><span class="t">看图</span><span class="t">推理</span><span class="t">1M</span></div></div><span class="chev">›</span></div>
+   <div class="row"><div class="tx tt">模型名</div><span class="val" style="color:#B5B5BB">例如 deepseek-chat</span><span class="val">使用</span></div>
+  </div>
+  <div class="foot">点按一个模型，选择它的用途。</div>
+  <div class="btnline">测试 deepseek-v4-pro</div>
+  <div class="gap"></div>
+  <div class="card"><div class="row"><span class="bad" style="font-size:14px">删除这个服务商</span></div></div>
+ </div>
+</div>
+</div>
+
+<div class="col">
+<div class="cap">简化后</div>
+<div class="capsub">3 块：Key、模型、更多设置。删除放在最下面</div>
+<div class="phone">
+ <div class="status"></div>
+ <div class="top"><span class="back">‹</span>DeepSeek</div>
+ <div class="pg">
+  <div class="gap"></div>
+  <div class="card">
+   <div class="row"><div class="tx"><div class="tt">API Key</div><div class="sub mono" style="color:#8A8B93;font-size:11.5px">sk-576b…971d</div></div><span class="val" style="color:#1C1C1E">更换</span></div>
+  </div>
+  <div class="lab">模型<span class="act">↻</span></div>
+  <div class="card">
+   <div class="row"><div class="tx"><div class="mono">deepseek-v4-pro</div><div class="tags"><span class="t">工具调用</span><span class="t">推理</span><span class="t">1M</span></div></div><span class="pill">主模型 轻量模型</span><span class="chev">›</span></div>
+   <div class="row"><div class="tx"><div class="mono">deepseek-flash</div><div class="tags"><span class="t">工具调用</span><span class="t">看图</span><span class="t">推理</span><span class="t">1M</span></div></div><span class="chev">›</span></div>
+  </div>
+  <div class="foot">点一个模型，选它用来做什么。</div>
+  <div class="gap"></div>
+  <div class="card">
+   <div class="row"><div class="tx tt">更多设置</div><span class="val">地址、备注、预算</span><span class="chev">›</span></div>
+  </div>
+  <div class="gap"></div>
+  <div class="card"><div class="row"><span class="bad" style="font-size:14px">删除这个服务商</span></div></div>
+ </div>
+</div>
+</div>
+
+<div class="col">
+<div class="cap">连不上时</div>
+<div class="capsub">只有出问题时才显示状态，红色的一行写明原因</div>
+<div class="phone">
+ <div class="status"></div>
+ <div class="top"><span class="back">‹</span>DeepSeek</div>
+ <div class="pg">
+  <div class="gap"></div>
+  <div class="card">
+   <div class="row"><div class="tx"><div class="tt">API Key</div><div class="sub mono" style="color:#8A8B93;font-size:11.5px">sk-576b…971d</div></div><span class="val" style="color:#1C1C1E">更换</span></div>
+  </div>
+  <div class="badline">连不上：API Key 无效（401）。换一把 Key 试试。</div>
+  <div class="lab">模型<span class="act">↻</span></div>
+  <div class="card">
+   <div class="row"><div class="tx"><div class="mono">deepseek-v4-pro</div><div class="tags"><span class="t">工具调用</span><span class="t">推理</span><span class="t">1M</span></div></div><span class="pill">主模型 轻量模型</span><span class="chev">›</span></div>
+   <div class="row"><div class="tx"><div class="mono">deepseek-flash</div><div class="tags"><span class="t">工具调用</span><span class="t">看图</span><span class="t">推理</span><span class="t">1M</span></div></div><span class="chev">›</span></div>
+  </div>
+ </div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>二、点进去的两处</h2>
+<div class="pair">
+
+<div class="col">
+<div class="cap">更多设置</div>
+<div class="capsub">平时用不着的都在这里，一行一项，点了弹出原来的编辑框</div>
+<div class="phone" style="height:430px">
+ <div class="status"></div>
+ <div class="top"><span class="back">‹</span>更多设置</div>
+ <div class="pg">
+  <div class="gap"></div>
+  <div class="card">
+   <div class="row"><div class="tx tt">接口地址</div><span class="val">api.deepseek.com</span><span class="chev">›</span></div>
+   <div class="row"><div class="tx tt">账号备注</div><span class="val">未设置</span><span class="chev">›</span></div>
+   <div class="row"><div class="tx tt">每日 Token 预算</div><span class="val">不限制</span><span class="chev">›</span></div>
+  </div>
+  <div class="lab">备用 Key</div>
+  <div class="card">
+   <div class="row"><div class="tx tt">添加备用 Key</div><span class="chev">›</span></div>
+  </div>
+  <div class="foot">主 Key 被拒或用完时，自动换备用 Key。</div>
+ </div>
+</div>
+</div>
+
+<div class="col">
+<div class="cap">点模型 →「用作」</div>
+<div class="capsub">「测试」从页底挪到这里：给哪个模型安排了用途，就在它这里测</div>
+<div class="phone" style="height:430px">
+ <div class="status"></div>
+ <div class="top"><span class="back">‹</span>DeepSeek</div>
+ <div class="scrim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div style="padding:0 16px 8px"><div class="mono" style="font-size:13px">deepseek-v4-pro</div><div class="sub">DeepSeek · 用作</div></div>
+  <div class="row"><span class="radio on"></span><div class="tx"><div class="tt">主模型</div><div class="sub">正在用</div></div></div>
+  <div class="row"><span class="radio"></span><div class="tx"><div class="tt">看图模型</div><div class="sub">读屏时看截图</div></div></div>
+  <div class="row"><span class="radio on"></span><div class="tx"><div class="tt">轻量模型</div><div class="sub">正在用</div></div></div>
+  <div class="row"><div class="tx tt">测试这个模型</div><span class="chev">›</span></div>
+  <div class="row"><div class="tx tt" style="color:#8A8B93">取消</div></div>
+ </div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>三、改了什么</h2>
+<table>
+<tr><th style="width:150px">原来</th><th>去哪了</th></tr>
+<tr><td>状态 · 已连接</td><td>不再单独占一行；连不上时在 Key 下面显示红色的一行</td></tr>
+<tr><td>地址、账号备注</td><td>放进「更多设置」</td></tr>
+<tr><td>API Key 池</td><td>主页只留一把 Key 加「更换」（现在没有入口能换 Key）；多把 Key 改叫「备用 Key」，放进「更多设置」</td></tr>
+<tr><td>每日 Token 预算</td><td>放进「更多设置」</td></tr>
+<tr><td>手填模型名</td><td>只在一个模型都没列出来时显示；平时在「查看全部」页里</td></tr>
+<tr><td>页底「测试 xxx」</td><td>挪进那个模型的「用作」面板，确认弹窗不变</td></tr>
+</table>
+</section>
+</body></html>

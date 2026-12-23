@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">Arquivos do dispositivo</string>
+    <string name="device_browser_roots">Pastas autorizadas</string>
+    <string name="device_browser_retry">Não foi possível carregar os arquivos</string>
+    <string name="device_browser_empty">Esta pasta está vazia</string>
+    <string name="device_browser_more">Carregar mais</string>
+    <string name="device_browser_add">Adicionar selecionados (%1$d)</string>
+    <string name="device_browser_cancel">Cancelar</string>
+    <string name="device_browser_history">Importações desta conversa</string>
+    <string name="device_browser_show_files">Explorar arquivos</string>
+    <string name="device_browser_history_hint">As cópias do histórico podem ter sido removidas. Consulte a biblioteca de arquivos.</string>
+    <string name="device_browser_search">Pesquisar arquivos</string>
+    <string name="device_browser_truncated">Os resultados podem estar incompletos. Para buscar arquivos remotos, abra a pasta correspondente.</string>
+    <string name="device_browser_manage">Gerenciar pastas</string>
+    <string name="device_browser_no_folders">Adicione uma pasta para escolher arquivos do dispositivo.</string>
+    <string name="device_browser_no_history">Nenhum arquivo importado nesta conversa</string>
+    <string name="device_browser_partial">Alguns itens podem estar ausentes.</string>
+    <string name="device_browser_download">Somente arquivos no nível superior</string>
+</resources>

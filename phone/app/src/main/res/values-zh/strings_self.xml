@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">Mika 的操作</string>
+    <string name="self_notify_channel_desc">Mika 打开或让你看的内容</string>
+    <string name="self_notify_open">查看</string>
+    <string name="self_screen_notice">Mika 想让你看 %1$s</string>
+    <string name="self_file_notice">Mika 有个文件给你看</string>
+    <string name="self_file_failed">打不开这个文件</string>
+    <string name="self_browser_notice">点一下在浏览器中打开 %1$s</string>
+    <string name="self_browser_failed">打不开这个网页</string>
+</resources>

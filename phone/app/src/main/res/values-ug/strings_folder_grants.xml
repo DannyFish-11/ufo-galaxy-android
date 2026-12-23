@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">ئوقۇغىلى ۋە ساقلىغىلى بولىدۇ</string>
+    <string name="folder_grant_error">قىسقۇچقا كىرگىلى بولمىدى، ئوقۇغىلى بولىدىغان قىسقۇچنى قايتا تاللاڭ.</string>
+</resources>

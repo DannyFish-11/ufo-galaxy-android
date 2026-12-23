@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">备份与数据</string>
+    <string name="backup_included_label">包含哪些内容</string>
+    <string name="backup_included_body">服务商与密钥、聊天、人格、技能、记忆、工作流、任务运行记录、小应用及其数据和设置。</string>
+    <string name="backup_excluded_body">不包含：无线调试配对（导入后需重新配对）、无障碍服务开关（需在 Android 设置里重新打开）、沙箱工作区和文件库附件。语音包体积大，不备份，恢复后重新下载。本机的通话录音不在备份里。任务运行存下的截图也不备份。</string>
+    <string name="backup_export">导出备份</string>
+    <string name="backup_export_sub">不加密，含 API 密钥，别分享</string>
+    <string name="backup_import">导入备份</string>
+    <string name="backup_exported">备份已保存：%1$d 个文件。</string>
+    <string name="backup_exported_skipped">备份已保存：%1$d 个文件。有 %2$d 个密钥无法解密，已略过。</string>
+    <string name="backup_export_failed">无法保存备份。</string>
+    <string name="backup_export_too_large">备份超过 %1$d MB 的大小上限，无法导出。删除不再需要的对话或小应用后再试。</string>
+    <string name="backup_import_failed">无法导入这份备份。</string>
+    <string name="backup_from_newer_app">这份备份来自更新的 Mika，请先升级再导入。</string>
+    <string name="backup_import_too_large">这个备份超过 %1$d MB 的大小上限，无法导入。</string>
+    <string name="backup_import_confirm_title">替换当前数据？</string>
+    <string name="backup_import_confirm_body">导入会用备份中的内容替换这台设备上的现有数据。</string>
+    <string name="backup_replace">全部替换</string>
+    <string name="backup_overwrite_confirm_title">覆盖同名文件？</string>
+    <string name="backup_overwrite_confirm_body">导入会替换本机与备份中同名的文件，包括整个偏好文件。如果备份指定了应用语言，也会应用该语言。</string>
+    <string name="backup_overwrite">导入并覆盖</string>
+    <string name="backup_imported_title">备份已恢复</string>
+    <string name="backup_imported_body">已恢复 %1$d 个文件。</string>
+    <string name="backup_after_import_body">重新打开 Mika，再重新配对无线调试、打开无障碍，最后删掉备份 ZIP。</string>
+    <string name="backup_close_app">关闭 Mika</string>
+    <string name="backup_restart_note">卸载前请先导出：API 密钥和渠道账号只有这份安装能解开。</string>
+    <string name="storage_label">存储占用</string>
+    <string name="storage_measuring">正在计算…</string>
+    <string name="storage_total">合计 %1$s</string>
+    <string name="storage_conversations">对话</string>
+    <string name="storage_runs">运行记录</string>
+    <string name="storage_workspaces">对话工作区</string>
+    <string name="storage_voice_packs">离线语音包</string>
+    <string name="storage_mini_apps">小应用</string>
+    <string name="storage_webview">网页数据</string>
+    <string name="storage_traces">详细 Trace</string>
+    <string name="storage_sandbox">沙箱运行环境</string>
+    <string name="storage_other">其他</string>
+    <string name="storage_clear_screens">删除截图</string>
+    <string name="storage_clear_screens_title">删除所有运行截图？</string>
+    <string name="storage_clear_screens_body">运行记录里保存的屏幕画面都会删掉，事件和小结留着。</string>
+    <string name="storage_clear_web_title">清除网页数据？</string>
+    <string name="storage_clear_web_body">清掉 Cookie、网站数据和缓存。会退出所有网站，包括 Mika 办事时用的。</string>
+</resources>

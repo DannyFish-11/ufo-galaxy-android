@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">Thông tin khóa màn hình</string>
+    <string name="device_access_pin_saved">Đã lưu PIN · nhấn để thay thế</string>
+    <string name="device_access_password_saved">Đã lưu mật khẩu · nhấn để thay thế</string>
+    <string name="device_access_blocked">Mở khóa đã tạm dừng · kiểm tra và lưu lại thông tin trên điện thoại này</string>
+    <string name="device_access_clear">Xóa thông tin đã lưu</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Mật khẩu</string>
+    <string name="device_access_value">Thông tin đăng nhập</string>
+    <string name="device_access_value_hint">Nhập khóa màn hình hiện tại của bạn</string>
+    <string name="device_access_repeat">Xác nhận</string>
+    <string name="device_access_repeat_hint">Nhập lại</string>
+    <string name="device_access_pin_hint">Dùng PIN hiện tại gồm 4–16 chữ số. Lưu lại cho phép thử thêm một lần sau khi thất bại.</string>
+    <string name="device_access_password_hint">Dùng mật khẩu hiện tại gồm 4–64 ký tự: chữ cái tiếng Anh, số, dấu cách và ký hiệu ASCII thông dụng. Các ký tự khác và khóa hình vẽ không được hỗ trợ.</string>
+    <string name="device_access_save_failed">Không thể lưu. Kiểm tra bộ nhớ điện thoại và thử lại.</string>
+    <string name="device_local_title">Bật màn hình và mở khóa</string>
+    <string name="device_local_sub">Khi điện thoại đang khóa, tác vụ của chính Mika và tác vụ từ ứng dụng chat, máy tính vẫn tiếp tục được</string>
+    <string name="device_virtual_display_title">Làm việc trên màn hình ảo khi đang khóa</string>
+    <string name="device_virtual_display_sub">Tác vụ tiếp tục dùng ứng dụng trên màn hình ẩn của Mika, không bật màn hình hay mở khóa điện thoại</string>
+    <string name="device_local_credential_missing">Chưa lưu mật khẩu màn hình khóa. Chạm để lưu</string>
+    <string name="device_local_unlock_failed">Tác vụ không thể đánh thức hoặc mở khóa điện thoại. Hãy tự mở khóa, hoặc kiểm tra “Bật màn hình và mở khóa” và thông tin khóa màn hình đã lưu trong Cài đặt › Điều khiển điện thoại.</string>
+    <string name="device_unlock_keys_refused">Tác vụ đã đến màn hình nhập mã PIN hoặc mật khẩu khóa màn hình, nhưng Android từ chối các lần nhấn phím của Mika nên chưa có gì được nhập. Lần này không bị tính là nhập sai; tác vụ sau sẽ thử lại. %1$s</string>
+    <string name="device_local_unlock_paused">Tự động mở khóa đang tạm dừng. Để tiếp tục, hãy lưu lại thông tin khóa màn hình trong Cài đặt › Điều khiển điện thoại.</string>
+    <string name="device_access_unlock_unsupported">Không khả dụng trên điện thoại này · dưới Android 13, Mika không thể nhập PIN hoặc mật khẩu khóa màn hình nên không thể tự chạy khi máy đang khóa. Hãy tự mở khóa trước</string>
+</resources>

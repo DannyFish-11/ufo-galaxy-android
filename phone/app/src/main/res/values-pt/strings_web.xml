@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">Entre no navegador do Mika e toque em “Concluir”</string>
+    <string name="web_takeover_waiting">O Mika está esperando por você: %1$s</string>
+    <string name="web_reason_security">Verificação de segurança</string>
+    <string name="kept_notif_title">Página da web rodando em segundo plano</string>
+    <string name="kept_row_detail">%1$s · fecha em %2$s</string>
+    <string name="kept_close">Fechar página</string>
+    <string name="kept_open_chat">Abrir conversa</string>
+    <string name="kept_row_title">Esta página continua rodando em segundo plano</string>
+    <string name="kept_row_close">Fechar</string>
+    <string name="kept_closed_note">Página em segundo plano fechada (%1$s)</string>
+    <string name="kept_closed_plain">Página em segundo plano fechada</string>
+    <string name="kept_reason_expired">o tempo acabou</string>
+    <string name="kept_reason_memory">recuperada pelo sistema por falta de memória</string>
+    <string name="kept_reason_crashed">a página travou</string>
+    <string name="kept_reason_user">você a fechou</string>
+    <string name="kept_reason_replaced">outra página foi mantida</string>
+    <string name="kept_reason_app_exit">o Mika foi encerrado</string>
+    <string name="kept_chat_sub">1 página da web rodando em segundo plano</string>
+    <string name="kept_capsule">Página em segundo plano rodando</string>
+    <string name="kept_card_title">Página em segundo plano</string>
+    <string name="kept_card_left">Restam %1$s</string>
+    <string name="kept_card_from">Da conversa “%1$s”</string>
+    <string name="kept_card_live">Visualização ao vivo</string>
+    <string name="kept_hm">%1$d h %2$d min</string>
+    <string name="kept_h">%1$d h</string>
+    <string name="kept_m">%1$d min</string>
+</resources>

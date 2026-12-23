@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Bildirimleri okuma</string>
+    <string name="proactive_switch">Aç</string>
+    <string name="proactive_listener">Dinleyici: %1$s</string>
+    <string name="proactive_state_connected">bağlı</string>
+    <string name="proactive_state_unbound">bağsız</string>
+    <string name="proactive_state_unauthorized">bildirim erişimi yok</string>
+    <string name="proactive_open_access">Erişim ver</string>
+    <string name="proactive_counts">Bugün: alınan %1$d / tutulan %2$d</string>
+    <string name="proactive_inbox">Son bildirimler</string>
+    <string name="proactive_inbox_empty">Henüz bir şey yok</string>
+    <string name="proactive_history_more">+%1$d önceki</string>
+    <string name="proactive_triage_no_model">Model kurulmadı. Önce Ayarlar › Model\'de bir tane seçin.</string>
+    <string name="proactive_triage_counts">Bekleyen %1$d · değerlendirilen %2$d · başarısız %3$d · bekleme süresinde %4$d</string>
+    <string name="proactive_triage_sending">bir grup gönderiliyor</string>
+    <string name="proactive_triage_state_tokens">Bugünün değerlendirme token payı tükendi. Değerlendirme yarın devam eder.</string>
+    <string name="proactive_triage_state_calls">Bugünün değerlendirme istek payı tükendi. Değerlendirme yarın devam eder.</string>
+    <string name="proactive_triage_state_busy">Çalışan görevin bitmesi bekleniyor</string>
+    <string name="proactive_triage_state_unreachable">Modele ulaşılamıyor; daha sonra tekrar deneyecek.</string>
+    <string name="proactive_triage_retry">Başarısız olanları bir kez yeniden dene</string>
+    <string name="proactive_triage_budget">Bugün %1$s / sınır %2$s token, %3$d / %4$d istek</string>
+    <string name="proactive_triage_ignore">Yoksay</string>
+    <string name="proactive_triage_remember">Hatırla</string>
+    <string name="proactive_triage_surface">Bakmaya değer</string>
+    <string name="proactive_triage_failed">Değerlendirme başarısız</string>
+    <string name="proactive_triage_newer">yeni içerik, daha sonra tekrar kontrol edilecek</string>
+    <string name="proactive_triage_no_verdict">karar verilmedi</string>
+    <string name="proactive_triage_capped">bu uygulama bugünün uyarı sınırına ulaştı</string>
+    <string name="notice_hint_title">Bakmaya değer</string>
+    <string name="notice_hint_capsule_desc">Mika, bakmaya değer %1$d bildirim</string>
+    <string name="notice_hint_entry">Bakmaya değer (%1$d)</string>
+    <string name="notice_hint_feedback">Görülen %1$d · görmeden önce halledilen %2$d</string>
+    <string name="notice_hint_reason">Neden: %1$s</string>
+    <string name="notice_talk_title">Bildirimler · %1$s</string>
+    <string name="notice_talk_intro">Bakmak isteyebileceğiniz %1$d bildirimi seçtim:</string>
+    <string name="notice_talk_more">%1$d daha listelenmedi; görmek için hatırlatıcıyı tekrar açın.</string>
+    <string name="notice_talk_outro">Hangisini halletmemi istediğinizi söyleyin. Buradan yanıtlayın yeter.</string>
+    <string name="proactive_status_working">Çalışıyor · bugün %1$d bildirim alındı</string>
+    <string name="proactive_apps_unreadable">Okunacak uygulamaların listesi yüklenemedi, bu yüzden hiçbir şey okunmuyor. Uygulamaları yeniden seçin; önceden toplananlar etkilenmez.</string>
+    <string name="proactive_apps_unsaved">Bu değişiklik kaydedilemedi (depolama dolu olabilir). Lütfen yeniden seçin. \“Okunmaz\”ı seçtiyseniz, uygulama artık okunmuyor demektir.</string>
+    <string name="proactive_apps_auto_note">Açarken sık mesaj alan uygulamalar önceden seçildi; değiştirebilirsiniz.</string>
+    <string name="proactive_footer">Bildirim metni seçtiğiniz modele gönderilir; orijinal metin telefonda şifreli olarak en fazla 2 gün saklanır.</string>
+    <string name="proactive_apps_title">Hangi uygulamalar okunsun</string>
+    <string name="proactive_apps_search">Uygulama ara</string>
+    <string name="proactive_apps_reading">Okunuyor · %1$d</string>
+    <string name="proactive_apps_others">Diğer uygulamalar · %1$d</string>
+    <string name="proactive_apps_none">Tümünü kaldır</string>
+    <string name="proactive_apps_none_body">Bildirimlerinden öğrenilen konular ve kişiler de silinir.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">%1$d uygulama artık okunmasın mı?</item>
+        <item quantity="other">Bu %1$d uygulama artık okunmasın mı?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Henüz bildirim erişimi yok</string>
+    <string name="proactive_grant">İzin ver</string>
+    <string name="proactive_diag_title">Bildirim tanılaması</string>
+</resources>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="144" viewBox="0 0 760 144" role="img">
+  <title>Mika가 시간을 아껴 줬다면 Star를 눌러 주세요</title>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD46B"/><stop offset="1" stop-color="#F2A626"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1F27"/><stop offset="1" stop-color="#141920"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2A626" stop-opacity=".22"/><stop offset="1" stop-color="#F2A626" stop-opacity="0"/></radialGradient>
+    <clipPath id="clip"><rect x="10" y="10" width="740" height="124" rx="24"/></clipPath>
+  </defs>
+  <rect x="10" y="10" width="740" height="124" rx="24" fill="url(#bg)"/>
+  <g clip-path="url(#clip)"><circle cx="82" cy="72.0" r="90" fill="url(#glow)"/></g>
+  <rect x="10.5" y="10.5" width="739" height="123" rx="23.5" fill="none" stroke="#3A3424"/>
+  <path d="M82.00,45.00 L90.46,63.35 L110.53,65.73 L95.70,79.45 L99.63,99.27 L82.00,89.40 L64.37,99.27 L68.30,79.45 L53.47,65.73 L73.54,63.35 Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M114.00,31.00 L115.18,34.38 L118.76,34.45 L115.90,36.62 L116.94,40.05 L114.00,38.00 L111.06,40.05 L112.10,36.62 L109.24,34.45 L112.82,34.38 Z" fill="#FFD46B" fill-opacity="0.9"/><path d="M44.00,102.00 L44.94,104.71 L47.80,104.76 L45.52,106.49 L46.35,109.24 L44.00,107.60 L41.65,109.24 L42.48,106.49 L40.20,104.76 L43.06,104.71 Z" fill="#FFD46B" fill-opacity="0.6"/><path d="M122.00,99.00 L122.71,101.03 L124.85,101.07 L123.14,102.37 L123.76,104.43 L122.00,103.20 L120.24,104.43 L120.86,102.37 L119.15,101.07 L121.29,101.03 Z" fill="#FFD46B" fill-opacity="0.5"/>
+  <text x="146" y="58.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans',Tahoma,Helvetica,Arial,sans-serif" font-size="17.0" font-weight="700" letter-spacing="-.2" fill="#F6F4EF">Mika가 시간을 아껴 줬다면 Star를 눌러 주세요</text>
+  <text x="146" y="85.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans',Tahoma,Helvetica,Arial,sans-serif" font-size="14.5" fill="#B9B4A8">저장소 페이지 위쪽의 ★ Star를</text><text x="146" y="105.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans',Tahoma,Helvetica,Arial,sans-serif" font-size="14.5" fill="#B9B4A8">누르면 더 많은 사람이 찾을 수 있어요</text>
+  <rect x="600" y="50.0" width="124" height="44" rx="22" fill="#F6F4EF"/>
+  <path d="M628.00,63.00 L630.54,68.51 L636.56,69.22 L632.11,73.33 L633.29,79.28 L628.00,76.32 L622.71,79.28 L623.89,73.33 L619.44,69.22 L625.46,68.51 Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="644" y="78.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans',Tahoma,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#131317">Star</text>
+  <path fill="none" stroke="#131317" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M697,77.0 L707,67.0 M700,67.0 H707 V74.0"/>
+</svg>

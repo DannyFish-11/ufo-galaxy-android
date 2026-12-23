@@ -1,0 +1,1 @@
+Give workspace files to a file input on the page: pass the ref+snapshotId of the file input (role file) or of the page's own button for choosing files and 1-{{max_files}} paths under {{workspace}}. Files outside the workspace cannot be uploaded; ask the user to send them as chat attachments first.

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">مۇكادىن سوراڭ…</string>
+    <string name="assistant_this_screen">مۇشۇ ئېكران</string>
+    <string name="assistant_screen_reading">ئېكراننى ئوقۇۋاتىدۇ…</string>
+    <string name="assistant_screen_of">%1$s نىڭ مۇشۇ ئېكرانى قوشۇپ ئەۋەتىلىدۇ</string>
+    <string name="assistant_screen_dropped">%1$s نىڭ مۇشۇ ئېكرانى قوشۇلمايدۇ</string>
+    <string name="assistant_screen_blocked">%1$s نىڭ ئېكرانىنى كۆرگىلى بولمايدۇ</string>
+    <string name="assistant_screen_remove">قوشماسلىق</string>
+    <string name="assistant_screen_add">ئېكراننى قوشۇش</string>
+    <string name="assistant_share_blocked">%1$s تېخى مۇكاغا ئېچىۋېتىلمىدى</string>
+    <string name="assistant_mic">بېسىپ تۇرۇپ سۆزلەڭ، بىر چەكسىڭىز تېكىستكە ئايلىنىدۇ</string>
+    <string name="assistant_role_title">كۆڭۈلدىكى رەقەملىك ياردەمچى قىلىپ تەڭشەش</string>
+    <string name="assistant_role_on">توك كۇنۇپكىسى ياكى ئاساسىي ئېكران كۇنۇپكىسىنى ئۇزۇن بېسىپ مۇكانى چاقىرىڭ، نۆۋەتتىكى ئېكرانمۇ قوشۇپ ئەۋەتىلىدۇ</string>
+    <string name="assistant_role_off">مۇكانى كۆڭۈلدىكى رەقەملىك ياردەمچى قىلىپ تەڭشىسىڭىز، ئۇزۇن بېسىپلا چاقىرغىلى بولىدۇ، كاپسۇل كېرەك ئەمەس</string>
+    <string name="assistant_role_held">تەڭشەلگەن</string>
+    <string name="assistant_role_not_held">تەڭشەلمىگەن</string>
+    <string name="assistant_role_set_now">ئىچكى ياردەمچى بىلەن بىر كۇنۇپكىدا تەڭشەش</string>
+    <string name="assistant_role_set_failed">تەڭشەش مۇۋەپپەقىيەتلىك بولمىدى، سىستېما تەڭشىكىدىن مۇكانى تاللاڭ.</string>
+</resources>

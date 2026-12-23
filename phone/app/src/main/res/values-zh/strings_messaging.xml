@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">消息渠道</string>
+    <string name="messaging_channels_intro">连接微信、Telegram、Discord 或 Slack，在任何设备上给 Mika 发消息并远程运行任务。</string>
+    <string name="messaging_channels_section">支持平台</string>
+    <string name="messaging_channels_connected_count">已连接 %1$d 个</string>
+    <string name="messaging_channels_none_connected">未连接</string>
+    <string name="messaging_wechat_subtitle">通过微信私聊控制 Mika</string>
+    <string name="messaging_telegram_subtitle">通过个人 Telegram 机器人私聊控制 Mika</string>
+    <string name="channel_unsupported_message">这类消息暂不支持，请发文字或图片。</string>
+    <string name="channel_confirm_ask">Mika 要先问你一句：%1$s\n回复 1 同意；回别的或不回复就不做。</string>
+</resources>

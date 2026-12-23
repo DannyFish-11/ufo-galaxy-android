@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">通知の読み取り</string>
+    <string name="proactive_switch">オンにする</string>
+    <string name="proactive_listener">リスナー：%1$s</string>
+    <string name="proactive_state_connected">接続中</string>
+    <string name="proactive_state_unbound">解除済み</string>
+    <string name="proactive_state_unauthorized">通知へのアクセス未許可</string>
+    <string name="proactive_open_access">アクセスを許可</string>
+    <string name="proactive_counts">今日 受信 %1$d / 抽出後 %2$d</string>
+    <string name="proactive_inbox">最近の通知</string>
+    <string name="proactive_inbox_empty">まだありません</string>
+    <string name="proactive_history_more">さらに前に %1$d 件</string>
+    <string name="proactive_triage_no_model">モデルが設定されていません。先に 設定 › モデル で選んでください。</string>
+    <string name="proactive_triage_counts">未判定 %1$d · 判定済み %2$d · 失敗 %3$d · 待機中 %4$d</string>
+    <string name="proactive_triage_sending">まとめて送信中</string>
+    <string name="proactive_triage_state_tokens">今日の判定用トークン枠を使い切りました。判定は明日再開します。</string>
+    <string name="proactive_triage_state_calls">今日の判定用リクエスト回数を使い切りました。判定は明日再開します。</string>
+    <string name="proactive_triage_state_busy">実行中のタスクの終了を待っています</string>
+    <string name="proactive_triage_state_unreachable">モデルに接続できません。しばらくしてから自動で再試行します。</string>
+    <string name="proactive_triage_retry">失敗した分をもう一度判定</string>
+    <string name="proactive_triage_budget">今日 %1$s / 上限 %2$s トークン、%3$d / %4$d 回のリクエスト</string>
+    <string name="proactive_triage_ignore">無視</string>
+    <string name="proactive_triage_remember">記録</string>
+    <string name="proactive_triage_surface">知らせる価値あり</string>
+    <string name="proactive_triage_failed">判定に失敗</string>
+    <string name="proactive_triage_newer">新しい内容あり、後で再判定</string>
+    <string name="proactive_triage_no_verdict">判定なし</string>
+    <string name="proactive_triage_capped">このアプリは今日の通知上限に達しました</string>
+    <string name="notice_hint_title">知らせる価値あり</string>
+    <string name="notice_hint_capsule_desc">Mika、知らせる価値のある通知 %1$d 件</string>
+    <string name="notice_hint_entry">知らせる価値あり (%1$d)</string>
+    <string name="notice_hint_feedback">確認済み %1$d · 見る前に処理 %2$d</string>
+    <string name="notice_hint_reason">理由:%1$s</string>
+    <string name="notice_talk_title">通知リマインド · %1$s</string>
+    <string name="notice_talk_intro">通知の中から、確認したほうがよさそうなものを %1$d 件選びました：</string>
+    <string name="notice_talk_more">ほかに %1$d 件あります。もう一度開くと続きを表示します。</string>
+    <string name="notice_talk_outro">どれを対応すればよいか、ここに返信してください。</string>
+    <string name="proactive_status_working">動作中 · 今日の通知 %1$d 件</string>
+    <string name="proactive_apps_unreadable">読むアプリの一覧を読み込めなかったため、いまは何も読んでいません。もう一度選び直してください。これまでに集めた内容には影響しません。</string>
+    <string name="proactive_apps_unsaved">いまの変更を保存できませんでした（ストレージがいっぱいかもしれません）。もう一度選んでください。「読まない」を選んだ場合、そのアプリはすでに読まれていません。</string>
+    <string name="proactive_apps_auto_note">オンにしたときに、メッセージがよく届くアプリを選んであります。変更できます。</string>
+    <string name="proactive_footer">通知のテキストは選んだモデルに送られます。元のテキストは暗号化して端末に最大 2 日保存します。</string>
+    <string name="proactive_apps_title">読むアプリ</string>
+    <string name="proactive_apps_search">アプリを検索</string>
+    <string name="proactive_apps_reading">読んでいる · %1$d</string>
+    <string name="proactive_apps_others">その他のアプリ · %1$d</string>
+    <string name="proactive_apps_none">すべて解除</string>
+    <string name="proactive_apps_none_body">これらの通知から学んだ話題や連絡先も一緒に削除されます。</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="other">%1$d 個</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="other">この %1$d 個のアプリを読まないようにしますか?</item>
+    </plurals>
+    <string name="proactive_unauthorized">通知へのアクセスがまだありません</string>
+    <string name="proactive_grant">許可する</string>
+    <string name="proactive_diag_title">通知の読み取りの診断</string>
+</resources>

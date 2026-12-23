@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Akses folder</string>
+    <string name="device_dirs_group">Folder yang bisa dibaca Mika</string>
+    <string name="device_dirs_entry">Akses folder</string>
+    <string name="device_dirs_folder">Folder perangkat</string>
+    <string name="device_dirs_add">Tambah folder</string>
+    <string name="device_dirs_available">Hanya baca</string>
+    <string name="device_dirs_description">Deskripsi folder</string>
+    <string name="device_dirs_download">Baca file di folder unduhan</string>
+    <string name="device_dirs_download_note">Mika dapat membaca file yang disimpan langsung di Download, tanpa subfolder. Memerlukan asisten bawaan.</string>
+    <string name="device_dirs_disconnected">Tidak tersedia sampai asisten bawaan terhubung</string>
+    <string name="device_dirs_unreadable">Tidak dapat dibaca</string>
+    <string name="device_dirs_repick">Pilih lagi</string>
+    <string name="device_dirs_remove">Hapus</string>
+    <string name="device_dirs_save">Simpan</string>
+    <string name="device_dirs_cancel">Batal</string>
+    <string name="device_dirs_footer">Mika dapat menjelajahi dan mencari file dalam folder pilihan Anda. Dengan izin tulis, Mika juga dapat menyimpan file teks.</string>
+    <string name="device_dirs_write_failed">Pengaturan folder tidak dapat disimpan. Mulai ulang aplikasi dan coba lagi.</string>
+    <string name="device_dirs_internal">Penyimpanan internal</string>
+    <string name="device_dirs_remove_hint">Hapus akses Mika ke folder ini? File yang sudah diimpor tetap tersedia.</string>
+    <string name="device_dirs_allow_write">Izinkan penulisan</string>
+    <string name="device_dirs_provider_read_only">Sistem hanya mengizinkan akses baca ke folder ini.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="other">%1$d folder</item>
+    </plurals>
+</resources>

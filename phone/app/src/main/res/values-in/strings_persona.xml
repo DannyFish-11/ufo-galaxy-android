@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">Persona</string>
+    <string name="persona_default">Default</string>
+    <string name="persona_default_sub">Suara biasa Mika</string>
+    <string name="persona_prompt">Instruksi</string>
+    <string name="persona_prompt_hint">Nada, panjang, susunan kata, format…</string>
+    <string name="persona_counter">%1$d karakter</string>
+    <string name="persona_prompt_too_long">Instruksi terlalu panjang (maks. %1$d karakter).</string>
+    <string name="persona_save_failed">Tidak dapat menyimpan persona.</string>
+    <string name="persona_style_base">Gaya dan nada dasar</string>
+    <string name="persona_base_crisp">Ringkas</string>
+    <string name="persona_base_warm">Ramah</string>
+    <string name="persona_base_playful">Ceria</string>
+    <string name="persona_opt_emoji">Emoji</string>
+    <string name="persona_opt_length">Panjang jawaban</string>
+    <string name="persona_opt_progress">Catatan progres</string>
+    <string name="persona_level_less">Lebih sedikit</string>
+    <string name="persona_level_default">Default</string>
+    <string name="persona_level_more">Lebih banyak</string>
+    <string name="persona_length_less">Lebih pendek</string>
+    <string name="persona_length_more">Lebih panjang</string>
+    <string name="persona_progress_less">Singkat</string>
+    <string name="persona_progress_more">Rinci</string>
+    <string name="persona_base_crisp_sub">Hasil lebih dulu, kalimat pendek, tanpa basa-basi</string>
+    <string name="persona_base_warm_sub">Alami, seperti kenalan; tidak berlebihan</string>
+    <string name="persona_base_playful_sub">Lebih santai, dengan sedikit humor</string>
+    <string name="persona_opt_length_about">Panjang jawaban setelah tugas selesai.</string>
+    <string name="persona_opt_progress_about">Seberapa banyak isi kalimat di samping tiap langkah saat bekerja.</string>
+    <string name="persona_my_style">Gaya saya</string>
+    <string name="persona_adjusted">Disesuaikan</string>
+    <string name="persona_applies_note">Hanya mengubah cara Mika berbicara; berlaku mulai pesan berikutnya.</string>
+    <string name="persona_nickname">Panggilan</string>
+    <string name="persona_nickname_about">Nama yang dipakai Mika untuk menyebut dirinya. Kosongkan untuk Mika. Nama aplikasi tidak berubah.</string>
+    <string name="persona_nickname_invalid">Maksimal %1$d karakter: hanya huruf, angka, dan spasi.</string>
+</resources>

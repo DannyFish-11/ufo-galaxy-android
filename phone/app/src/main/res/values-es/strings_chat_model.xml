@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">Seguir la configuración</string>
+    <string name="chat_model_sheet_title">Modelo principal de este chat</string>
+    <string name="chat_model_sheet_note">Se aplica a la próxima tarea de este chat. La tarea en curso conserva su modelo.</string>
+    <string name="chat_model_follow_note">Modelo principal: %1$s</string>
+    <string name="chat_model_follow_none">No hay modelo principal seleccionado</string>
+    <string name="chat_model_group_members">%1$d miembros</string>
+    <string name="chat_model_more">Más modelos</string>
+    <string name="chat_model_unavailable">Esta opción ya no está disponible; la próxima tarea seguirá la configuración.</string>
+    <string name="chat_model_switch">Cambiar el modelo principal</string>
+    <string name="chat_model_reset">Usar predeterminado</string>
+    <string name="chat_thinking_switch">Nivel de razonamiento</string>
+    <string name="chat_thinking_title">Nivel de razonamiento de este chat</string>
+    <string name="chat_thinking_note">Se aplica a la próxima tarea de este chat. Si sigue la configuración, usa el nivel del modelo principal.</string>
+</resources>

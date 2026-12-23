@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">Чат</string>
+    <string name="vendor_ability_image">Картинки</string>
+    <string name="vendor_ability_video">Видео</string>
+    <string name="vendor_ability_listen">Слушать</string>
+    <string name="vendor_ability_speak">Говорить</string>
+    <string name="vendor_ability_realtime">Реальное время</string>
+    <string name="vendor_ability_search">Поиск</string>
+    <string name="vendor_filter_all">Все</string>
+    <string name="vendor_filter_voice">Голос</string>
+    <string name="vendor_can">Умеет: %1$s</string>
+    <string name="vendor_device">Этот телефон · бесплатно</string>
+    <string name="vendor_search_hint">Найти сервис</string>
+    <string name="vendor_added">Добавлен</string>
+    <string name="vendor_separate">%1$s подключается отдельно</string>
+    <string name="vendor_signin">Войти через аккаунт</string>
+    <string name="vendor_local">Локальные модели</string>
+    <string name="vendor_custom">Свой адрес</string>
+    <string name="vendor_custom_sub">Прокси или свой сервер: адрес и ключ</string>
+    <string name="vendor_none">Ничего не найдено</string>
+    <string name="vendor_unconnected">Умеют, но не добавлены</string>
+    <string name="vendor_custom_url">Свой адрес</string>
+    <string name="vendor_custom_url_hint">Ретранслятор или прокси: введите адрес сами</string>
+    <string name="vendor_test_reads_all">Получит все модели, доступные по этому ключу</string>
+    <string name="vendor_step_listing">Читаем список моделей…</string>
+    <string name="vendor_step_listed">Найдено моделей: %1$d</string>
+    <string name="vendor_step_catalog">Списка моделей нет, используется встроенный список Mika (%1$d)</string>
+    <string name="vendor_step_trying">Проверяем, может ли %1$s вызывать инструменты</string>
+    <string name="vendor_saved_title">Сохранено · моделей: %1$d</string>
+    <string name="vendor_saved_catalog">У этого сервиса нет списка моделей, используется встроенный список Mika.</string>
+    <string name="vendor_saved_main">Основная модель: %1$s</string>
+    <string name="vendor_group_chat">Чат · %1$d</string>
+    <string name="vendor_group_other">Другое · %1$d</string>
+    <string name="vendor_empty">Провайдеров пока нет</string>
+    <string name="vendor_signin_note">Используйте подписку или баланс, за которые уже платите. API-ключ не нужен.</string>
+</resources>

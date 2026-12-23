@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>语音输入页：现在 vs 改后（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DCDCE1;font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Helvetica Neue",sans-serif;color:#1C1C1E}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit;border:0;outline:0;background:none}
+.bar{max-width:1180px;margin:0 auto;padding:22px 24px 6px}
+.bar h1{font-size:20px;font-weight:600}
+.bar p{font-size:13px;color:#5F6068;margin-top:4px;line-height:1.6}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scen button{background:#fff;border-radius:18px;padding:7px 14px;font-size:13px}
+.scen button.on{background:#1C1C1E;color:#fff}
+.desc{max-width:1180px;margin:12px auto 0;padding:0 24px;font-size:13px;color:#3A3A3F;line-height:1.75}
+.stage{display:flex;justify-content:center;gap:56px;padding:18px 24px 60px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center}
+.col .lab{font-size:14px;font-weight:600;margin-bottom:10px}
+.col .lab span{font-weight:400;color:#8A8B93;font-size:12px;margin-left:6px}
+.device{width:384px;height:820px;border-radius:46px;background:#111;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.phone{width:360px;height:796px;border-radius:36px;overflow:hidden;background:#F2F2F4;position:relative}
+.sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12.5px;font-weight:600}
+.sb i{font-style:normal;font-weight:500;font-size:11.5px}
+.scr{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.scr.in{animation:in .22s ease-out}.scr.out{animation:out .22s ease-out}
+@keyframes in{from{transform:translateX(36px);opacity:.3}}@keyframes out{from{transform:translateX(-36px);opacity:.3}}
+.tb{height:52px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tb .t{font-size:17px;font-weight:600}
+.tb .bk{position:absolute;left:6px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.body{flex:1;overflow-y:auto;padding:0 16px 24px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.intro{font-size:14.5px;color:#5F6068;line-height:22px;padding:4px 4px 12px}
+.lab2{font-size:13px;color:#8A8B93;padding:16px 16px 7px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;position:relative;width:100%}
+.row+.row::before,.row+.ext::before,.ext+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.row.ic+.row::before,.row+.row.ic::before{left:52px}
+button.row:active{background:rgba(0,0,0,.04)}
+.ico{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.tx{flex:1;min-width:0}
+.tt{font-size:15.5px;line-height:21px}
+.sub{font-size:13px;line-height:18px;color:#8A8B93;margin-top:1px}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.chev{flex:none;color:#C2C2C8}
+.mid{font-family:ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;font-size:14.5px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.8px solid #C2C2C8;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:13px;color:#8A8B93;line-height:18px;padding:8px 16px 0}
+.btn{width:100%;height:52px;border-radius:14px;background:#1C1C1E;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:16px}
+.btn.dis{opacity:.4;pointer-events:none}
+.inl{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative}
+.inl .k{font-size:15.5px;flex:none}
+.inl input{flex:1;font-size:15px;min-width:0;text-align:right}
+.inl input::placeholder{color:#A0A1A8}
+.chipw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{height:30px;font-size:13px;padding:0 11px;border-radius:9px;background:#E8E8EB;display:flex;align-items:center}
+.chip.on{background:#1C1C1E;color:#fff}
+.ext{position:relative;padding:4px 16px 14px 48px}
+.try{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:#F0F0F2;font-size:13.5px;flex:none;white-space:nowrap}
+.try.ok{background:rgba(31,157,85,.1);color:#1F9D55}.try.bad{background:rgba(229,72,61,.1);color:#E5483D}
+.try.dis{opacity:.5;pointer-events:none}
+.pic{margin-top:10px;width:176px;height:176px;border-radius:12px;overflow:hidden;background:#F4F1EC}
+.pic svg{display:block}
+.err{font-size:13px;color:#E5483D;margin-top:8px;line-height:18px}
+.oktx{font-size:13px;color:#5F6068;margin-top:8px}
+.other{display:flex;align-items:center;gap:10px;width:100%}
+.other input{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:14px;min-width:0}
+.other input::placeholder{color:#A0A1A8;font-family:inherit}
+.toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;animation:fd .2s;z-index:9;max-width:320px;text-align:center}
+@keyframes fd{from{opacity:0}}
+.spin{width:14px;height:14px;border:2px solid #C2C2C8;border-top-color:#1C1C1E;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style><style>
+.tag{display:inline-flex;align-items:center;height:20px;font-size:11.5px;padding:0 7px;border-radius:6px;background:#EFEFF1;color:#5F6068;margin:6px 5px 0 0}
+.tag.warn{background:rgba(214,138,0,.12);color:#B87400}
+.rec{display:inline-flex;align-items:center;height:19px;font-size:11px;padding:0 7px;border-radius:10px;background:rgba(58,99,214,.1);color:#3A63D6;margin-left:6px;vertical-align:2px;font-family:-apple-system,"PingFang SC",sans-serif}
+.row.dis{opacity:.45;pointer-events:none}
+.heard{font-size:13px;color:#5F6068;margin-top:5px;line-height:18px}
+.err2{font-size:13px;color:#E5483D;margin-top:5px;line-height:18px}
+.bar2{height:4px;border-radius:2px;background:#E6E6EA;margin-top:8px;overflow:hidden}.bar2 i{display:block;height:100%;background:#1C1C1E;transition:width .3s}
+.dimr .radio{opacity:.35}
+.oldbtn{height:30px;border-radius:15px;padding:0 13px;font-size:13px;display:inline-flex;align-items:center;font-weight:500}
+.oldbtn.p{background:#1C1C1E;color:#fff}.oldbtn.t{background:#EFEFF1}.oldbtn.x{background:none}
+.pk{padding:14px 16px 14px;position:relative}
+.pk+.pk::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid rgba(0,0,0,.09)}
+.pk .n{font-size:16px;font-weight:600}
+.pk .m{font-size:13px;color:#8A8B93;margin-top:3px;line-height:18px}
+.pk .st{font-size:13px;color:#5F6068;margin-top:3px}
+.pk .bs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sw{width:46px;height:28px;border-radius:14px;background:#D9D9DE;position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on::after{left:21px}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;z-index:8;animation:fd .15s}
+.dlg{width:290px;background:#fff;border-radius:22px;padding:22px 22px 10px}
+.dlg h3{font-size:17px;font-weight:600}
+.dlg p{font-size:14px;color:#3A3A3F;line-height:21px;margin-top:10px}
+.dlg .acts{display:flex;justify-content:flex-end;gap:4px;margin-top:14px}
+.dlg .acts button{padding:10px 12px;font-size:14.5px;font-weight:500}
+.ring{width:26px;height:26px;border-radius:13px;border:1px solid #D9D9DE;display:flex;align-items:center;justify-content:center;flex:none}
+.desc b{font-weight:600}
+</style></head><body>
+<div class="bar">
+ <h1>语音输入页：现在 vs 改后</h1>
+ <p>左边是现在手机上的样子（照真机画的）；右边是改后。改后和图片、视频模型页一个样子：最上面「不用」；「这台手机」一组列出系统识别和<b>下载好的语音包</b>，最后一行「语音包」点进去下载、删除；已接服务商里能听的模型一家一组；选中的那一行右边是「说一句试试」；最下面「添加服务商」。<br>语音包页改后：每项只写名字、能听哪些语言、多大，右边一个按钮（下载 / 取消 / 删除）；去掉从文件导入、复制下载地址、许可证、版本号、占用这些；镜像开关缩成一行放最下面。<br>两台都能点：选模型、说一句试试；进语音包页下载 / 取消 / 删除、开镜像，回来列表跟着变。上面切换几种情况。</p>
+ <div class="scen" id="scen"></div>
+</div>
+<div class="desc" id="desc"></div>
+<div class="stage">
+ <div class="col"><div class="lab">现在<span>手机上现在的样子</span></div><div class="device"><div class="phone" id="p-old"></div></div></div>
+ <div class="col"><div class="lab">改后<span>这次要改成的样子</span></div><div class="device"><div class="phone" id="p-new"></div></div></div>
+</div>
+<script>
+const S=(d,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={back:S('<path d="M15 5l-7 7 7 7"/>',24),chev:`<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>`,
+ plus:S('<path d="M12 5v14M5 12h14"/>'),dl:S('<path d="M12 4v11M7 10l5 5 5-5M5 19h14"/>'),link:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+ refresh:S('<path d="M19 8a8 8 0 1 0 1 6"/><path d="M19 3v5h-5"/>',16),down:S('<path d="M7 10l5 5 5-5"/>',16),
+ pack:S('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16M10 13h4"/>')};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=o=>`<${o.a?'button':'div'} class="row${o.icon?' ic':''}${o.dis?' dis':''}${o.cls?' '+o.cls:''}" ${o.a?`data-a="${o.a}"`:''}>${o.lead||''}${o.icon?`<span class="ico">${o.icon}</span>`:''}<span class="tx"><div class="tt${o.mono?' mid':''}">${o.t}</div>${o.s?`<div class="sub">${o.s}</div>`:''}${o.below||''}</span>${o.v?`<span class="val">${o.v}</span>`:''}${o.right||''}${o.chev?I.chev:''}</${o.a?'button':'div'}>`;
+const card=(...r)=>`<div class="card">${r.join('')}</div>`;
+const lab=t=>`<div class="lab2">${t}</div>`;
+const foot=t=>`<div class="foot">${t}</div>`;
+const radio=on=>`<span class="radio${on?' on':''}"></span>`;
+const tags=a=>a.map(t=>`<span class="tag${t[0]==='!'?' warn':''}">${t.replace('!','')}</span>`).join('');
+// 真实的语音包清单(app/src/main/assets/voice-models/catalog.json)
+const PACKS=[
+ {id:'sensevoice',name:'SenseVoice Small',langs:'中文、英文、日文、韩文、粤语',lic:'FunASR Model License 1.1',mb:240,rec:true},
+ {id:'dolphin',name:'Dolphin Base',langs:'40 种语言',lic:'Apache-2.0',mb:104},
+ {id:'whisper-base',name:'Whisper Base',langs:'99 种语言',lic:'MIT',mb:161},
+ {id:'whisper-small',name:'Whisper Small',langs:'99 种语言',lic:'MIT',mb:375}];
+const P=id=>PACKS.find(p=>p.id===id);
+// 聊天服务商带的语音转文字
+const ONLINE={bailian:['通义千问 · 阿里云百炼',[['fun-asr-realtime','Fun-ASR Realtime','边说边出字'],['paraformer-realtime-v2','Paraformer Realtime v2','边说边出字'],['qwen3-asr-flash','Qwen3 ASR Flash','说完再出字']]],
+ siliconflow:['硅基流动',[['sf-sensevoice','SenseVoice Small','说完再出字']]]};
+const HEARD='明天早上八点提醒我开会';
+const SCEN=[
+ {t:'现在：SenseVoice 已下载、在用',s:{sel:'sensevoice',inst:['sensevoice'],system:true,conn:[]},
+  d:'和你手机上现在一样：只接了 DeepSeek（不能转文字），下载了 SenseVoice 并在用。<b>现在</b>：手机自带、不用、SenseVoice 是同一组单选，却分在两张卡里，「选择」这个小标题没说是什么；「离线语音包」单独一张卡；故障转移链在选了模型后才冒出来。<b>改后</b>：「这台手机」一组里是系统识别和下载好的 SenseVoice，写明差别（边说边出字还是说完再出字、要不要联网、能听哪些语言）；同一张卡最后一行「语音包 · 已下载 1 个」，点进去下载、删除。'},
+ {t:'一个语音包都没下',s:{sel:'system',inst:[],system:true,conn:[]},
+  d:'刚装好、还没下载语音包。<b>现在</b>：「选择」整组不出现，只有一行「离线语音包」。<b>改后</b>：「这台手机」里只有系统识别，下面一行「语音包 · 未下载」，副标题写下载后不联网也能转文字；点进去下载，下好回来它就出现在这一组里能选。'},
+ {t:'下了两个，用 Whisper Base',s:{sel:'whisper-base',inst:['sensevoice','whisper-base'],system:true,conn:[]},
+  d:'下载了 SenseVoice 和 Whisper Base。<b>现在</b>：两个都在「选择」里，长得一模一样（本机 · 离线 / 说完再出字 / 免费），看不出该用哪个。<b>改后</b>：每个写着能听哪些语言，挑说的那种语言能听的就行。'},
+ {t:'接了百炼和硅基流动',s:{sel:'fun-asr-realtime',inst:['sensevoice'],system:true,conn:['bailian','siliconflow']},
+  d:'接了能转文字的服务商。<b>现在</b>：在线模型和语音包混在「选择」一张卡里，靠副标题「来自聊天账号 …」区分。<b>改后</b>：和图片、视频页一样一家一组，组名是服务商；选中那一行右边「说一句试试」，说完按钮变「✓ 能用」，听到的话写在那一行下面。'},
+ {t:'用流量下载',s:{sel:'system',inst:[],system:true,conn:[],metered:true},
+  d:'连的是移动数据或热点时，在语音包页点下载，照旧先问一句「用流量下载？」，两边一样。'},
+ {t:'下载失败',s:{sel:'system',inst:[],system:true,conn:[],fail:true},
+  d:'GitHub 连不上时下载会失败，<b>现在</b>：错误是一长句，还提到从文件导入。<b>改后</b>：那一项下面写「下载没成功。打开下面的『通过镜像下载』再试」，按钮变「重试」，镜像开关就在下面一行。'},
+ {t:'语音包有新版 / 坏了',s:{sel:'sensevoice',inst:['sensevoice','whisper-base'],pst:{sensevoice:'upd','whisper-base':'bad'},system:true,conn:[]},
+  d:'语音包出了新版本、或文件坏了（点「语音包」进去看）。<b>现在</b>：「有新版本，旧版本照常能用」配「更新」「删除」两个按钮；坏了是「已损坏，需要重新下载」配「重新下载」「删除」。<b>改后</b>：有新版是「更新」「删除」（旧版照常能用，也可以不要了）；坏了只有「重新下载」，原因写在那一项下面。'},
+ {t:'手机没有自带识别',s:{sel:'sensevoice',inst:['sensevoice'],system:false,conn:[]},
+  d:'有些手机没装系统的语音识别。<b>现在</b>：「手机自带」灰掉，右边写「没有」。<b>改后</b>：「系统识别」那一行灰掉，副标题写明这台手机没有；其余照常。'},
+];
+
+class App{
+ constructor(el,isNew){this.el=el;this.isNew=isNew;el.addEventListener('click',e=>this.click(e))}
+ reset(s){this.s={...s,conn:[...s.conn]};this.st={};PACKS.forEach(p=>this.st[p.id]=(s.pst&&s.pst[p.id])||(s.inst.includes(p.id)?'ok':'none'));
+  this.mirror=true;this.test=null;this.fo=false;this.dlg=null;this.stack=[{t:'main'}];this.anim='';this.timers&&this.timers.forEach(clearTimeout);this.timers=[];this.render()}
+ get top(){return this.stack[this.stack.length-1]}
+ push(p){this.stack.push(p);this.anim='in';this.render()}
+ pop(){if(this.dlg){this.dlg=null;return this.render()}if(this.stack.length>1){this.stack.pop();this.anim='out';this.render()}else this.toast('回到模型页')}
+ toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;this.el.appendChild(d);setTimeout(()=>d.remove(),2200)}
+ render(){const keep=this.el.querySelector('.body')?.scrollTop;const r=this[(this.isNew?'n_':'o_')+this.top.t]();
+  this.el.innerHTML=`<div class="sb"><span>01:24</span><i>5G ▂▄▆ 100%</i></div><div class="scr ${this.anim}"><div class="tb"><button class="bk" data-a="back">${I.back}</button><div class="t">${r.title}</div></div><div class="body">${r.body}</div></div>${this.dlgView()}`;
+  if(!this.anim&&keep)this.el.querySelector('.body').scrollTop=keep;this.anim=''}
+ dlgView(){const d=this.dlg;if(!d)return'';
+  if(d.k==='metered')return `<div class="mask"><div class="dlg"><h3>用流量下载？</h3><p>这个语音包约 ${P(d.id).mb} MB。现在连的是按流量计费的网络（比如移动数据或热点）。</p><div class="acts"><button data-a="dlgno">取消</button><button data-a="dlgdl">继续下载</button></div></div></div>`;
+  return `<div class="mask"><div class="dlg"><h3>删除语音包？</h3><p>「${P(d.id).name}」会从这台手机上删掉。正在用它时，语音输入${this.isNew?'改用系统识别':'回到「自动」'}。</p><div class="acts"><button data-a="dlgno">取消</button><button data-a="dlgdel" style="color:#E5483D">删除</button></div></div></div>`}
+ later(f,ms){this.timers.push(setTimeout(f,ms))}
+ pick(id){if(this.s.sel===id)return;this.s.sel=id;this.test=null;this.render()}
+ runTest(id){this.test={id,k:'run'};this.render();this.later(()=>{this.test={id,k:'ok'};this.render()},1700)}
+ startDl(id,thenPick){if(this.s.metered&&!this.dlg){this.dlg={k:'metered',id,thenPick};return this.render()}
+  this.dlg=null;this.st[id]=0;this.render();
+  const tick=()=>{if(typeof this.st[id]!=='number')return;
+   if(this.s.fail&&this.st[id]>=40){this.st[id]='fail';return this.render()}
+   this.st[id]+=12;if(this.st[id]>=100){this.st[id]='ok';if(thenPick&&this.isNew){this.s.sel=id;this.test=null;this.toast(`已下载，语音输入用 ${P(id).name}`)}return this.render()}
+   this.render();this.later(tick,320)};this.later(tick,320)}
+ onlineModels(){return this.s.conn.flatMap(p=>ONLINE[p][1].map(m=>({p,id:m[0],name:m[1],how:m[2]})))}
+
+ /* ================= 现在 ================= */
+ o_main(){const s=this.s,sysSel=s.sel==='system';
+  const choice=(id,name,sub,tg)=>{const on=s.sel===id,t=this.test&&this.test.id===id?this.test.k:null;
+   return row({a:'pick:'+id,lead:radio(on),t:name,mono:true,s:sub,below:tags(tg)+(t==='run'?`<div class="heard">正在听，请说一句…</div>`:t==='ok'?`<div class="heard">${HEARD}</div><div class="heard" style="color:#1F9D55">已验证</div>`:''),right:`<span class="try" data-a="otry:${id}">说一句试试</span>`})};
+  const ch=PACKS.filter(p=>['ok','upd','bad'].includes(this.st[p.id])).map(p=>choice(p.id,p.name,'本机 · 离线',['说完再出字','免费']));
+  this.onlineModels().forEach(m=>ch.push(choice(m.id,m.name,'来自聊天账号 '+ONLINE[m.p][0],[m.how])));
+  let b=`<div class="intro">在线服务使用你的服务商额度。</div>`+card(
+   row({a:s.system?'pick:system':'',dis:!s.system,lead:radio(sysSel&&s.system),t:'手机自带',s:s.system?'边说边出字，需要联网':'这台手机没有可用的语音识别',v:s.system?'可用':'没有'}),
+   row({a:'pick:off',lead:radio(s.sel==='off'),t:'不用',s:'输入框和胶囊不能按住说话'}));
+  if(ch.length)b+=lab('选择')+card(...ch);
+  b+='<div class="gap"></div>'+card(row({a:'packs',icon:I.dl,t:'离线语音包',s:'不联网也能转文字',chev:true}));
+  if(s.sel!=='system'&&s.sel!=='off')b+='<div class="gap"></div>'+card(row({a:'fo',icon:`<span class="ring">${I.refresh}</span>`,t:'<b style="font-weight:600">语音输入</b> 故障转移链',s:'无备用模型 · 点击配置',right:`<span class="ring">${I.down}</span>`})+(this.fo?row({a:'foadd',icon:I.plus,t:'添加备用模型'}):''));
+  b+=lab('更多选择')+card(row({a:'more',icon:I.plus,t:'接入其他语音服务',chev:true}))
+   +foot('手机自带的识别免费；在线的选项来自语音服务，选之前可以先说一句试试。');
+  return{title:'语音输入',body:b}}
+
+ /* 现在的离线语音包页 */
+ o_packs(){return this.packsPage()}
+
+ n_packs(){const items=PACKS.map(p=>{const st=this.st[p.id];
+   const name=`${p.name}${p.rec?'<span class="rec">推荐</span>':''}`;
+   const pill=(a,t,c='')=>`<span class="try" data-a="${a}"${c?` style="color:${c}"`:''}>${t}</span>`;
+   if(st==='ok')return row({t:name,s:`${p.langs} · 已下载`,right:pill('del:'+p.id,'删除','#E5483D')});
+   if(st==='upd')return row({t:name,s:`${p.langs} · 有新版本`,right:`<span style="display:flex;gap:6px">${pill('pdl:'+p.id,'更新')}${pill('del:'+p.id,'删除','#E5483D')}</span>`});
+   if(st==='bad')return row({t:name,s:p.langs,below:'<div class="err2">文件损坏了，重新下载就好。</div>',right:pill('pdl:'+p.id,'重新下载')});
+   if(typeof st==='number')return row({t:name,s:`${p.langs} · ${p.mb} MB`,below:`<div class="bar2"><i style="width:${st}%"></i></div>`,right:`<span class="try" data-a="cancel:${p.id}"><span class="prog">${st}%</span> · 取消</span>`});
+   if(st==='fail')return row({t:name,s:`${p.langs} · ${p.mb} MB`,below:'<div class="err2">下载没成功。打开下面的「通过镜像下载」再试。</div>',right:pill('pdl:'+p.id,'重试')});
+   return row({t:name,s:`${p.langs} · ${p.mb} MB`,right:pill('pdl:'+p.id,'下载')})}).join('');
+  return{title:'语音包',body:`<div class="intro">下载后不联网也能把说话转成文字。</div>`+card(items)
+   +'<div class="gap"></div>'+card(row({a:'mirror',t:'通过镜像下载',s:'GitHub 连不上时打开',right:`<span class="sw${this.mirror?' on':''}"></span>`}))}}
+ packsPage(){const items=PACKS.map(p=>{const st=this.st[p.id];
+   let status,btns;
+   if(st==='upd'){status='有新版本，旧版本照常能用';btns=`<span class="oldbtn p" data-a="pdl:${p.id}">更新</span><span class="oldbtn t" data-a="del:${p.id}">删除</span>`}
+   else if(st==='bad'){status='<span style="color:#E5483D">已损坏，需要重新下载</span>';btns=`<span class="oldbtn p" data-a="pdl:${p.id}">重新下载</span><span class="oldbtn t" data-a="del:${p.id}">删除</span>`}
+   else if(st==='ok'){status=`已安装 · 第 1 版 · 占用 ${p.mb} MB`;btns=`<span class="oldbtn t" data-a="del:${p.id}">删除</span><span class="oldbtn x" data-a="redl:${p.id}">重新下载</span>`}
+   else if(typeof st==='number'){status=`下载中 ${st}%`;btns=`<span class="oldbtn t" data-a="cancel:${p.id}">取消下载</span>`}
+   else{status=st==='fail'?'<span style="color:#E5483D">下载没成功，可以重试，或在电脑上下好后从文件导入。</span>':'未下载';btns=`<span class="oldbtn p" data-a="pdl:${p.id}">下载</span><span class="oldbtn t" data-a="imp">从文件导入</span><span class="oldbtn x" data-a="copy">复制下载地址</span>`}
+   return `<div class="pk"><div class="n">${p.name}${p.rec?'<span class="rec">推荐</span>':''}</div><div class="m">${p.langs} · ${p.mb} MB · ${p.lic} 许可</div><div class="st">${status}</div><div class="bs">${btns}</div></div>`}).join('');
+  return{title:'离线语音包',body:`<div class="intro">下载后不联网也能把说话转成文字，声音留在手机上。手机自带识别用不了时，「自动」会用装好的语音包。</div>`
+   +card(row({a:'mirror',icon:I.link,t:'通过镜像下载',right:`<span class="sw${this.mirror?' on':''}"></span>`}))
+   +foot('GitHub 很慢或连不上时打开。镜像由第三方提供，下载完照样核对校验值。和「关于 Mika」里的「使用镜像下载」是同一个开关。')
+   +'<div class="gap"></div>'+card(items)}}
+
+ /* ================= 改后 ================= */
+ n_main(){const s=this.s;
+  const tryPill=id=>{const t=this.test&&this.test.id===id?this.test.k:null;
+   if(t==='run')return `<span class="try" data-a="noop"><span class="spin"></span>在听…</span>`;
+   if(t==='ok')return `<span class="try ok" data-a="try:${id}">✓ 能用</span>`;
+   return `<span class="try" data-a="try:${id}">说一句试试</span>`};
+  const heard=id=>this.test&&this.test.id===id&&this.test.k==='ok'?`<div class="heard">听到：「${HEARD}」</div>`:'';
+  const opt=(id,name,sub,{mono=false,dis=false}={})=>{const on=s.sel===id;
+   return row({a:dis?'':'pick:'+id,dis,lead:radio(on&&!dis),t:name,mono,s:sub,below:on?heard(id):'',right:on&&!dis?tryPill(id):''})};
+  const pack=p=>{const on=s.sel===p.id;
+   return row({a:'pick:'+p.id,lead:radio(on),t:`${p.name}${p.rec?'<span class="rec">推荐</span>':''}`,mono:true,s:`说完再出字 · 不联网 · 免费<br>${p.langs}`,below:on?heard(p.id):'',right:on?tryPill(p.id):''})};
+  const got=PACKS.filter(p=>['ok','upd','bad'].includes(this.st[p.id])),left=PACKS.length-got.length;
+  let b=`<div class="intro">按住说话时，用哪个把你说的话转成文字。</div>`
+   +card(row({a:'pick:off',lead:radio(s.sel==='off'),t:'不用',s:'输入框和胶囊不能按住说话'}))
+   +lab('这台手机')+card(
+     opt('system','系统识别',s.system?'边说边出字 · 要联网 · 免费':'这台手机没有自带的语音识别',{dis:!s.system}),
+     ...got.map(pack),
+     row({a:'packs',icon:I.dl,t:'语音包',s:got.length?`下载、删除 · 还有 ${left} 个可下载`:'下载后不联网也能转文字',v:got.length?`已下载 ${got.length} 个`:'未下载',chev:true}));
+  s.conn.forEach(p=>{b+=lab(ONLINE[p][0])+card(...ONLINE[p][1].map(m=>opt(m[0],m[1],m[2]+' · 按用量计费',{mono:true})))});
+  b+='<div class="gap"></div>'+card(row({a:'add',icon:I.plus,t:'添加服务商',s:'打开目录，已筛好「听」',chev:true}));
+  return{title:'语音输入',body:b}}
+
+ click(e){const n=e.target.closest('[data-a]');if(!n)return;const a=n.dataset.a;e.stopPropagation();const s=this.s;
+  const [k,id]=a.split(':');
+  switch(k){
+   case 'back':return this.pop();
+   case 'noop':return;
+   case 'pick':return this.pick(id);
+   case 'try':return this.runTest(id);
+   case 'otry':s.sel=id;return this.runTest(id);
+   case 'get':return this.startDl(id,true);
+   case 'pdl':case 'redl':return this.startDl(id,false);
+   case 'cancel':this.st[id]='none';return this.render();
+   case 'del':this.dlg={k:'del',id};return this.render();
+   case 'dlgno':this.dlg=null;return this.render();
+   case 'dlgdl':{const d=this.dlg;this.dlg={...d,ok:1};this.startDl(d.id,d.thenPick);return}
+   case 'dlgdel':{const d=this.dlg;this.dlg=null;this.st[d.id]='none';if(s.sel===d.id)s.sel=s.system?'system':'off';this.toast('已删除');return this.render()}
+   case 'mirror':this.mirror=!this.mirror;if(this.mirror)s.fail=false;return this.render();
+   case 'packs':return this.push({t:'packs'});
+   case 'fo':this.fo=!this.fo;return this.render();
+   case 'foadd':return this.toast('打开备用模型列表');
+   case 'imp':return this.toast('打开文件选择器');
+   case 'copy':return this.toast('已复制下载地址。');
+   case 'more':return this.toast('打开「语音服务」页');
+   case 'add':return this.toast('打开服务商目录，已筛好「听」');
+  }}
+}
+const A=[new App(document.getElementById('p-old'),false),new App(document.getElementById('p-new'),true)];
+const sc=document.getElementById('scen');
+function go(i){[...sc.children].forEach((b,j)=>b.classList.toggle('on',i===j));document.getElementById('desc').innerHTML=SCEN[i].d;A.forEach(a=>a.reset(SCEN[i].s));if(SCEN[i].s.fail)A.forEach(a=>a.mirror=false),A.forEach(a=>a.render())}
+SCEN.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.t;b.onclick=()=>go(i);sc.appendChild(b)});
+go(0);
+</script></body></html>

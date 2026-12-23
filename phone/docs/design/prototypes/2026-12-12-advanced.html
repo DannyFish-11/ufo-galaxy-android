@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>高级（第一步）：东西放回该在的地方，高级只留真正高级的</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+h2{font-size:17px;font-weight:600;margin:34px 0 4px}
+.sub2{color:#5F6068;font-size:13.5px;line-height:1.6;max-width:1300px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px;position:relative}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden;position:relative}
+.gap{height:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before,.r+.rr:before,.rr+.r:before,.rr+.rr:before,.r+.field:before,.field+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.rr:before,.rr+.r:before,.r.noic:before{left:20px!important}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.bad .t span{color:#C4352B}
+.r.hl,.rr.hl,.field.hl{background:#FFF7D6}
+.rr{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:14px;font-size:16px;position:relative}
+.rr .t{display:flex;flex-direction:column;gap:2px;flex:1}
+.rr .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.radio{width:22px;height:22px;border-radius:50%;border:1.6px solid #C4C5CB;flex:none}
+.radio.on{border:7px solid #1C1C1E}
+.field{padding:12px 20px 14px;position:relative}
+.field label{font-size:13px;color:#6E6F76;display:block;margin-bottom:8px}
+.field .in{height:44px;border-radius:12px;background:#F2F2F5;padding:0 14px;display:flex;align-items:center;color:#A0A1A8;font-size:15px}
+.field .link{font-size:13.5px;color:#1C1C1E;margin-top:10px;text-decoration:underline}
+.foot{font-size:12.5px;color:#8A8B92;line-height:1.6;padding:10px 20px 14px;background:#F7F7F9}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.dialog{margin:70px 18px 0;background:#fff;border-radius:24px;padding:20px 18px;font-size:14px}
+.dialog h4{font-size:17px;margin-bottom:12px}
+.dialog .dr{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.dialog small{font-size:11.5px;color:#8A8B92;display:block;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
+.chips span{padding:5px 12px;border-radius:14px;font-size:13.5px}
+.chips span.on{background:#1C1C1E;color:#fff}
+.dialog .in{height:40px;border-radius:10px;background:#F2F2F5;margin:8px 0}
+.dialog .btns{display:flex;gap:10px;margin-top:14px}.dialog .btns span{flex:1;text-align:center;background:#F0F0F3;border-radius:14px;padding:10px 0}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.hero{padding:22px 20px 18px;text-align:center}
+.hero .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:#F2F2F5}
+.hero b{display:block;font-size:19px;font-weight:600}
+.hero p{font-size:14px;color:#6E6F76;line-height:1.6;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:23px;font-size:16px;margin-top:16px;background:#EEF0F4}
+.hint{font-size:12.5px;color:#8A8B92;margin-top:10px}
+.pin{position:absolute;right:-2px;width:22px;height:22px;border-radius:50%;background:#E5483D;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #F2F2F5}
+.rel{position:relative}
+.notes{margin-top:30px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+.notes table{border-collapse:collapse;margin-top:6px}
+.notes td,.notes th{border:1px solid #CFCFD6;padding:4px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+</style></head><body>
+<h1>高级（第一步）：东西放回该在的地方，高级只留真正高级的</h1>
+<p class="lead">现在的「高级」按技术类型分了 5 组、7 张卡，装着 9 行，其中好几样是用户平时就会找的：网页搜索、让 Mika 别掉线的几个开关、Mika 能读哪些文件夹、完全退出。这一步只挪位置、不改功能：每样东西搬到用户会去找它的那一页，网页搜索的大弹窗改成子页；「高级」剩两组。子页内部的整理（开发者选项、文件与计算环境、插件页）放第二步。黄底是新挪进来或改了的地方。</p>
+
+<h2>1. 高级</h2>
+<div class="row" id="adv"></div>
+
+<h2>2. 设置首页「模型」组：接收网页搜索</h2>
+<p class="sub2">网页搜索是 Mika 的一项能力，和模型一样是选服务商、填密钥；放在模型下面，一眼能看到它开没开。</p>
+<div class="row" id="home"></div>
+
+<h2>3. 网页搜索：弹窗改成子页</h2>
+<p class="sub2">弹窗里塞了总开关、Google 接地、7 个服务商、密钥、链接和说明，挤成一团。改成子页：开关在顶上，服务商一行一个、各带一句说明，密钥跟着选中的服务商。</p>
+<div class="row" id="search"></div>
+
+<h2>4. 手机操作：接收「恢复与修复」和「手机目录」</h2>
+<p class="sub2">恢复与修复里那几个开关都是「让 Mika 一直能操作这台手机」，和这页说的是同一件事；手机目录是「Mika 能读哪些文件夹」，和「手机数据」同一类。</p>
+<div class="row" id="phone"></div>
+
+<h2>5. 插件：接收环境变量；暂停 Mika：接收完全退出</h2>
+<div class="row" id="misc"></div>
+
+<div class="notes">
+<h4>挪到哪</h4>
+<table>
+<tr><th>现在在「高级」里</th><th>挪到</th><th>理由</th></tr>
+<tr><td>网页搜索（弹窗）</td><td>设置首页「模型」组，接在「模型」后面；改成子页</td><td>是能力，和模型一样选服务商、填密钥</td></tr>
+<tr><td>恢复与修复：从最近任务中隐藏、替我打开无障碍、不受省电限制、重启后自动恢复、自动打开无线调试、了解这几项在做什么</td><td>手机操作页，新组「保持在线」</td><td>都是让 Mika 别掉线；从最近任务中隐藏也是为了不被顺手划掉</td></tr>
+<tr><td>恢复与修复：兼容性自检</td><td>留在「高级」</td><td>出问题时排查用</td></tr>
+<tr><td>手机目录</td><td>手机操作页，接在「手机数据」下面，叫「文件夹」</td><td>都是 Mika 能直接读什么</td></tr>
+<tr><td>环境变量</td><td>插件页里一行</td><td>只给插件脚本和提示词钩子用</td></tr>
+<tr><td>完全退出 Mika</td><td>暂停 Mika 页，暂停卡片下面</td><td>两种「停下 Mika」放一起，区别一眼看清</td></tr>
+</table>
+<h4>不变的</h4>
+<ul>
+<li>每个开关、每个子页做的事都不变；只是入口换了地方。</li>
+<li>设置搜索照旧能搜到每一项，路径跟着换成新位置（比如「设置 › 手机操作」）。</li>
+<li>恢复与修复页不再单独存在；它的状态提示（上次自动重启过无障碍、各品牌的提示）跟着开关一起挪到手机操作页。</li>
+</ul>
+</div>
+
+<script>
+const I={
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9s1.3-6.5 3.8-9z"/>',
+ term:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4"/>',
+ folder:'<path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ power:'<path d="M12 3v8"/><path d="M6.4 6.5a8 8 0 1 0 11.2 0"/>',
+ bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7v13M4 11h3M17 11h3M4 16h3M17 16h3M9 4l1.5 3M15 4l-1.5 3"/>',
+ key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2 2M14 9l1.5 1.5"/>',
+ hand:'<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3 15.5a1.6 1.6 0 0 1 2.4-2.1L8 16"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6A17 17 0 0 0 2.5 12c1 1.5 4.5 6 9.5 6a9.6 9.6 0 0 0 4.4-1.1"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ pause:'<path d="M9 6v12M15 6v12"/>',
+ chats:'<path d="M4 5h12v9H8l-4 3z"/><path d="M16 9h4v9l-3-2h-6v-2"/>',
+ globe2:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>',
+};
+const ic=k=>k?`<svg viewBox="0 0 24 24">${I[k]}</svg>`:'';
+const sw=on=>`<div class="sw ${on?'on':''}"></div>`;
+const r=(k,t,o={})=>`<div class="r ${k?'':'noic'} ${o.hl?'hl':''} ${o.bad?'bad':''}">${ic(k)}<div class="t"><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</div>${o.value?`<span class="v">${o.value}</span>`:''}${o.right||''}${o.chev?'<span class="c">›</span>':''}</div>`;
+const rr=(t,on,sub,hl)=>`<div class="rr ${hl?'hl':''}"><div class="radio ${on?'on':''}"></div><div class="t"><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div></div>`;
+const card=(rows,foot)=>`<div class="card">${rows.join('')}${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+const lab=t=>`<div class="lab">${t}</div>`;
+const gap='<div class="gap"></div>';
+const phone=(title,body)=>`<div class="phone"><div class="top">${title}</div>${body}</div>`;
+const col=(h,cap,ph)=>`<div class="col"><h3>${h}</h3>${ph}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+
+/* 1. 高级 */
+const advBefore=lab('扩展')+card([r('spark','插件',{value:'0 个插件',chev:true})])+gap+card([r('code','环境变量',{chev:true})])
+ +lab('网络')+card([r('link','网络代理',{sub:'调模型、下更新、内置浏览器和命令都走它',value:'未设置',chev:true}),r('globe','网页搜索',{value:'已关闭',chev:true})])
+ +lab('运行环境')+card([r('term','文件与计算环境',{value:'已就绪',chev:true}),r('folder','手机目录',{chev:true})])
+ +lab('维护')+card([r('wrench','恢复与修复',{chev:true})])
+ +lab('开发者')+card([r('code','开发者选项',{chev:true})])+gap
+ +card([r('power','完全退出 Mika',{bad:true,chev:true})],'停止后台任务，收起悬浮胶囊');
+const advAfter=lab('扩展')+card([r('spark','插件',{value:'0 个插件',chev:true}),r('term','文件与计算环境',{value:'已就绪',chev:true}),r('key','Root',{sub:'有 root 的手机才出现',chev:true})])
+ +lab('其他')+card([r('link','网络代理',{value:'未设置',chev:true}),r('bug','兼容性自检',{chev:true,hl:true}),r('code','开发者选项',{chev:true})]);
+document.getElementById('adv').innerHTML=
+ col('现在','5 组、7 张卡、9 行；点下去有的是页、有的是弹窗',phone('高级',advBefore))
+ +col('改后','两组；每行都进子页',phone('高级',advAfter));
+
+/* 2. 首页模型组 */
+document.getElementById('home').innerHTML=
+ col('现在','',phone('设置',lab('模型')+card([r('spark','模型',{value:'DeepSeek',chev:true})])+lab('连接与授权')+card([r('phone','手机操作',{value:'可用',chev:true})])))
+ +col('改后','',phone('设置',lab('模型')+card([r('spark','模型',{value:'DeepSeek',chev:true}),r('globe','网页搜索',{value:'已关闭',chev:true,hl:true})])+lab('连接与授权')+card([r('phone','手机操作',{value:'可用',chev:true})])));
+
+/* 3. 网页搜索 */
+const dlg=`<div class="dim"></div><div class="dialog" style="position:relative">
+<h4>网页搜索</h4>
+<div class="dr">启用网页搜索 ${sw(false)}</div>
+<div class="dr"><div>Google 搜索接地（Gemini）<small>Google 搜索接地在 DeepSeek 上不可用，它需要 Gemini 主模型。</small></div>${sw(false)}</div>
+<small>搜索服务</small>
+<div class="chips"><span>Google Search</span><span class="on">You.com</span><span>Jina</span><span>Exa</span><span>DeepSeek</span><span>SearXNG</span><span>Ollama</span></div>
+<small>不填密钥用免费接口（每天 100 次），填了走付费接口。</small>
+<small style="margin-top:6px">API 密钥（可选）</small><div class="in"></div>
+<div style="color:#3B7CF5;font-size:13.5px">获取 API 密钥</div>
+<small style="margin-top:8px">密钥会加密保存在本机。搜索结果按不可信内容处理。</small>
+<div class="btns"><span>取消</span><span>保存</span></div></div>`;
+const searchPage=card([r(null,'网页搜索',{sub:'让 Mika 能上网查资料',right:sw(true)})])
+ +lab('搜索服务')+card([
+   rr('You.com',true,'不填密钥每天免费 100 次'),
+   rr('Google 搜索接地',false,'要 Gemini 主模型'),
+   rr('DeepSeek',false,'可以和对话共用密钥'),
+   rr('Jina',false,'要密钥'),
+   rr('Exa',false,'要密钥'),
+   rr('Ollama',false,'要密钥（免费账号即可）'),
+   rr('SearXNG',false,'填你自建的实例地址'),
+ ])
+ +lab('You.com')+card([`<div class="field"><label>API 密钥（可选）</label><div class="in">粘贴密钥</div><div class="link">去 You.com 获取</div></div>`],'密钥加密存在本机。');
+document.getElementById('search').innerHTML=
+ col('现在：弹窗','',`<div class="phone" style="height:700px"><div class="top">高级</div>${dlg}</div>`)
+ +col('改后：子页','服务商一行一个；密钥那组跟着选中的服务商变',phone('网页搜索',searchPage));
+
+/* 4. 手机操作 */
+const recBefore=card([r('eyeoff','从最近任务中隐藏',{right:sw(false)})])+gap+card([
+  r('hand','替我打开无障碍',{sub:'上次在 16:07 自动重启过无障碍服务。',right:sw(true)}),
+  r('sun','不受省电限制',{right:sw(true)}),
+  r('wrench','重启后自动恢复',{right:sw(true)}),
+  r('refresh','自动打开无线调试',{right:sw(true)}),
+  r('info','了解这几项在做什么',{chev:true}),
+ ])+gap+card([r('bug','兼容性自检',{chev:true})]);
+const phoneAfter=lab('Mika 怎么操作手机')+card([
+  r('hand','无障碍服务',{value:'已开启'}),
+  r('link','内置助手',{sub:'无线调试',value:'已就绪',chev:true}),
+  r('data','手机数据',{sub:'短信、通话记录等 11 项',value:'可以直接读'}),
+  r('folder','文件夹',{sub:'Alarms',value:'1 个',chev:true,hl:true}),
+ ])
+ +lab('保持在线')+card([
+  r('hand','替我打开无障碍',{sub:'上次在 16:07 自动重启过无障碍服务',right:sw(true),hl:true}),
+  r('sun','不受省电限制',{right:sw(true),hl:true}),
+  r('wrench','重启后自动恢复',{right:sw(true),hl:true}),
+  r('refresh','自动打开无线调试',{right:sw(true),hl:true}),
+  r('eyeoff','从最近任务中隐藏',{right:sw(false),hl:true}),
+  r('info','了解这几项在做什么',{chev:true,hl:true}),
+ ])
+ +lab('操作时')+card([r('phone','自动跳过开屏广告',{right:sw(true)})]);
+document.getElementById('phone').innerHTML=
+ col('现在：恢复与修复（在高级里）','',phone('恢复与修复',recBefore))
+ +col('现在：手机操作','',phone('手机操作',lab('Mika 怎么操作手机')+card([r('hand','无障碍服务',{value:'已开启'}),r('link','内置助手',{sub:'无线调试',value:'已就绪',chev:true}),r('data','手机数据',{sub:'短信、通话记录等 11 项',value:'可以直接读'})])+lab('操作时')+card([r('phone','自动跳过开屏广告',{right:sw(true)})])))
+ +col('改后：手机操作','加「文件夹」一行和「保持在线」一组',phone('手机操作',phoneAfter));
+
+/* 5. 插件 + 暂停 */
+const pluginsAfter=card([r('plus','安装插件',{chev:true}),r('code','环境变量',{sub:'给插件脚本用',value:'0 个',chev:true,hl:true})])
+ +`<div class="lab">还没有插件</div>`;
+const pauseAfter=card([`<div class="hero"><div class="ic">${ic('pause')}</div><b>Mika 运行中</b><p>暂停后不接新任务、不跑计划，直到你恢复。</p><div class="btn">暂停</div><div class="hint">不卸载、不删除任何东西，配对也留着。</div></div>`])
+ +lab('只是现在退出')+card([r('power','完全退出 Mika',{sub:'停下任务、收起悬浮胶囊；下次打开就回来',bad:true,hl:true})])
+ +lab('Mika 用到的')+card([r('hand','无障碍',{value:'已开启'}),r('wrench','无线调试',{value:'已开启'}),r('phone','手机助手',{value:'运行中'})]);
+document.getElementById('misc').innerHTML=
+ col('改后：插件','环境变量从高级挪进来',phone('插件',pluginsAfter))
+ +col('改后：暂停 Mika','完全退出接在暂停卡片下面',phone('暂停 Mika',pauseAfter));
+</script>
+</body></html>

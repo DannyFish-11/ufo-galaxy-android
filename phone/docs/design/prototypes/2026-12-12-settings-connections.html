@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>设置：连接电脑和 MCP 服务器挪到「连接与授权」</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1000px}
+h2{font-size:16px;font-weight:600;margin:28px 0 4px}
+.row{display:flex;gap:26px;flex-wrap:wrap;margin-top:12px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.phone{width:400px;height:640px;background:#F4F4F6;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:14px;color:#6E6F76;padding:16px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.card+.card{margin-top:12px}
+.r{display:flex;align-items:center;height:56px;padding:0 16px 0 20px;gap:16px;font-size:16.5px;position:relative}
+.r+.r:before{content:"";position:absolute;left:64px;right:0;top:0;height:1px;background:#EEEEF0}
+.r .v{margin-left:auto;font-size:15px;color:#8A8B92}
+.r .c{color:#B0B1B7;font-size:20px;margin-left:10px}
+.r.v0 .c{margin-left:auto}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.new{background:#FFF7D6}
+.gone{opacity:.35;text-decoration:line-through}
+.tag{font-size:11.5px;color:#9A6B00;background:#FFF0B3;border-radius:6px;padding:1px 6px;margin-left:8px}
+.notes{margin-top:30px;max-width:1000px;font-size:14px;line-height:1.8;color:#3A3B40}
+.notes li{margin-left:18px}
+</style></head><body>
+<h1>设置：「连接电脑」和「MCP 服务器」挪到「连接与授权」</h1>
+<p class="lead">这两项都是让 Mika 和外面的东西连起来，和「手机操作」「消息渠道」是一类。现在藏在「高级」里，要点两层才找得到。挪到设置首页「连接与授权」的最后两行，「高级」里只剩插件这些真正偏工程的东西。按手机 dp 画，1 像素等于 1dp；黄底是挪过来的行。</p>
+
+<h2>设置首页</h2>
+<div class="row" id="home"></div>
+<h2>高级</h2>
+<div class="row" id="adv"></div>
+
+<div class="notes">
+  <ul>
+    <li><b>设置首页「连接与授权」</b>：手机操作、应用访问、主动能力、消息渠道之后接着「连接电脑」（右边写已开启 / 已关闭）和「MCP 服务器」（右边写共几个）。行尾的值和原来一样。</li>
+    <li><b>高级</b>：原来叫「扩展与连接」的那一组，连接挪走后只剩插件（有 root 的手机还有 root），组名改成「扩展」。其余不动。</li>
+    <li><b>返回</b>：从这两页按返回回到设置首页，不再回到「高级」。</li>
+    <li><b>设置搜索</b>：搜「连接电脑」「MCP」，位置写成「连接与授权」。</li>
+  </ul>
+</div>
+<script>
+const I={
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+ ripple:'<circle cx="12" cy="12" r="1.5"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/>',
+ chats:'<path d="M4 15.5a6 6 0 1 1 3 2.5L4 19z"/><path d="M14 9.5a5 5 0 0 1 6 7l.5 3-3-1"/>',
+ desktop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ spark2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+const row=(ic,t,v,cls='',tag='')=>`<div class="r ${cls} ${v?'':'v0'}"><svg viewBox="0 0 24 24">${I[ic]}</svg><span>${t}${tag}</span>${v?`<span class="v">${v}</span>`:''}<span class="c">›</span></div>`;
+const card=rows=>`<div class="card">${rows.join('')}</div>`;
+const phone=(title,body)=>`<div class="phone"><div class="top">${title}</div>${body}</div>`;
+const homeTop=`<div class="lab">模型</div>${card([row('spark2','模型','DeepSeek')])}<div class="lab">连接与授权</div>`;
+const homeBefore=homeTop+card([row('phone','手机操作','可用'),row('shield','应用访问'),row('ripple','主动能力'),row('chats','消息渠道','未连接')])+`<div class="lab">偏好</div>`+card([row('moon','任务运行')]);
+const homeAfter=homeTop+card([row('phone','手机操作','可用'),row('shield','应用访问'),row('ripple','主动能力'),row('chats','消息渠道','未连接'),row('desktop','连接电脑','已开启','new'),row('link','MCP 服务器','共 0 个','new')])+`<div class="lab">偏好</div>`+card([row('moon','任务运行')]);
+const advTail=card([row('code','环境变量')])+`<div class="lab">网络</div>`+card([row('link','网络代理','未设置'),row('globe','网页搜索','已关闭')])+`<div class="lab">运行环境</div>`+card([row('term','文件与计算环境','已就绪'),row('folder','手机目录')]);
+const advBefore=`<div class="lab">扩展与连接</div>`+card([row('desktop','连接电脑','已开启'),row('link','MCP 服务器','共 0 个'),row('spark','插件','0 个插件')])+advTail;
+const advAfter=`<div class="lab">扩展<span class="tag">原「扩展与连接」</span></div>`+card([row('spark','插件','0 个插件')])+advTail;
+document.getElementById('home').innerHTML=`<div class="col"><h3>现在</h3>${phone('设置',homeBefore)}</div><div class="col"><h3>改后</h3>${phone('设置',homeAfter)}</div>`;
+document.getElementById('adv').innerHTML=`<div class="col"><h3>现在</h3>${phone('高级',advBefore)}</div><div class="col"><h3>改后</h3>${phone('高级',advAfter)}</div>`;
+</script>
+</body></html>

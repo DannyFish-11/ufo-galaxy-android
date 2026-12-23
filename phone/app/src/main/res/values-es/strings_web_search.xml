@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">Búsqueda web</string>
+    <string name="web_search_sub">Permite que Mika busque en internet</string>
+    <string name="web_search_sub_google">Búsqueda integrada del modelo principal Gemini</string>
+    <string name="web_search_sub_you">100 búsquedas gratis al día sin clave</string>
+    <string name="web_search_sub_key">Requiere clave de API</string>
+    <string name="web_search_sub_deepseek">Puede compartir la clave con el chat</string>
+    <string name="web_search_sub_ollama">Requiere clave de API (sirve una cuenta gratis)</string>
+    <string name="web_search_sub_searxng">Tu propia instancia, con salida JSON activada</string>
+    <string name="web_search_provider">Servicio de búsqueda</string>
+    <string name="web_search_searxng_url">URL de la instancia</string>
+    <string name="web_search_api_key_required">Clave de API (obligatoria)</string>
+    <string name="web_search_missing_key">%1$s necesita una clave de API para funcionar.</string>
+    <string name="web_search_get_key">Obtener una clave de API</string>
+    <string name="web_search_api_key">Clave de API (opcional)</string>
+    <string name="web_search_invalid_endpoint">Introduce una URL HTTP o HTTPS sin parámetros de consulta.</string>
+    <string name="web_search_action">Buscar en la web</string>
+    <string name="web_search_google_unavailable_provider">La fundamentación con Google Search no está disponible en %1$s. Requiere un modelo principal de Gemini.</string>
+    <string name="web_search_google_unavailable_none">La fundamentación con Google Search requiere un modelo principal de Gemini en Ajustes › Modelo.</string>
+    <string name="web_search_google_unavailable_value">No disponible</string>
+    <string name="web_search_google_needs_gemini">Disponible cuando el modelo principal sea Gemini</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_task_dial_now">ھازىر تېلېفون قىلىش</string>
+    <string name="calls_task_dial_locked">ئېكران قۇلۇپلانغاندىن كېيىن تېلېفون قىلىش</string>
+    <string name="calls_task_dial_locked_note">45 سېكۇنت ئىچىدە ئېكراننى قۇلۇپلاڭ. مۇكا بۇ قېتىمقى نومۇر، SIM ۋە ۋەزىپە بويىچە بىر قېتىم تېلېفون قىلىپ باقىدۇ، ئۇقتۇرۇشتىن بىكار قىلغىلى بولىدۇ. پەقەت ئېكران ئۆچكەن، تېلېفونغا يەنىلا بىۋاسىتە كىرگىلى بولىدىغان ئەھۋالدا تېلېفون قىلىنمايدۇ.</string>
+    <string name="calls_task_dial_locked_confirm">جەزملەپ، ئېكران قۇلۇپلىنىشىنى كۈتۈش</string>
+</resources>

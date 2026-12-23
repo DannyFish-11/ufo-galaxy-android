@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">Köngüldiki</string>
+    <string name="chat_model_sheet_title">Bu söhbetning asasiy modëli</string>
+    <string name="chat_model_sheet_note">Peqet bu söhbetning këyinki wezipisigila tesir körsitidu; ijra boluwatqan wezipe eslidiki modëlini saqlap qalidu.</string>
+    <string name="chat_model_follow_note">Asasiy modël: %1$s</string>
+    <string name="chat_model_follow_none">Asasiy modël tëxi tallanmidi</string>
+    <string name="chat_model_group_members">%1$d eza</string>
+    <string name="chat_model_more">Tëximu köp modël</string>
+    <string name="chat_model_unavailable">Bu tallashni emdi ishletkili bolmaydu, këyinki wezipe tengshek boyiche ijra qilinidu.</string>
+    <string name="chat_model_switch">Modël almashturush</string>
+    <string name="chat_model_reset">Köngüldikige qayturush</string>
+    <string name="chat_thinking_switch">Oylinish derijisi</string>
+    <string name="chat_thinking_title">Bu söhbetning oylinish derijisi</string>
+    <string name="chat_thinking_note">Peqet bu söhbetning këyinki wezipisigila tesir körsitidu. «Köngüldiki» tengshektiki asasiy modëlning oylinish derijisige egishidu.</string>
+</resources>

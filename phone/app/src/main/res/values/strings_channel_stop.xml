@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">Stopped %1$d task(s) in this chat.</string>
+    <string name="channel_stop_none">No task is running or queued in this chat.</string>
+</resources>

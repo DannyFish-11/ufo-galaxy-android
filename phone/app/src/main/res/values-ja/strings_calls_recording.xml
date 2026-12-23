@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">この端末で通話を録音</string>
+    <string name="calls_recording_note">既定はオフ。AI 通話中に相手と AI の両方の声を録音し、暗号化してこの端末にのみ保存します。アップロードはしません。通話履歴から再生・削除でき、通話を削除すると録音も削除されます。多くの地域では録音前に相手への告知が必要です。録音してよいか確認してください。</string>
+    <string name="calls_recording_play">録音を再生</string>
+    <string name="calls_recording_stop">停止</string>
+    <string name="calls_recording_delete">録音を削除</string>
+</resources>

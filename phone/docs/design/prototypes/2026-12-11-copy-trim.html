@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置页 demo：精简解释文字（第二批）</title>
+<!-- 沿用内置助手页那次的原则：标题和右边的值已经说清楚的，副标题、脚注都去掉；只留用户必须知道、又看不出来的一句；细节收进「详情」。 -->
+<style>
+:root{--bg:#F2F2F6;--card:#fff;--ink:#1C1C1E;--ink2:#5F6068;--ink3:#9A9BA3;--hair:rgba(0,0,0,.07);--fill:rgba(0,0,0,.045);
+  --ok:#1F9D55;--warn:#B8740A;--bad:#D93A3A;--link:#0A7CFF;--page:#E4E4E9;--bezel:#111;--mark:#0A7CFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--ink);font-family:-apple-system,"PingFang SC","Noto Sans SC","Roboto","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 28px 60px}
+h1{font-size:22px;line-height:30px;font-weight:700}
+h2{font-size:18px;line-height:26px;font-weight:700;margin:44px 0 4px}
+h2 small{font-size:13px;font-weight:400;color:var(--ink3);margin-left:8px}
+.lead{font-size:13.5px;line-height:21px;color:var(--ink2);margin:6px 0 14px;max-width:1080px}
+.keepall{display:inline-block;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;margin:0 0 16px;box-shadow:inset 0 0 0 1.5px var(--mark)}
+.ctl{display:flex;gap:18px;align-items:center;margin-bottom:20px;font-size:13px;color:var(--ink2);flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--page);padding:10px 0}
+.seg2{display:inline-flex;background:rgba(0,0,0,.06);border-radius:10px;padding:2px}
+.seg2 button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.seg2 button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.legend span{margin-right:12px}
+.row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-size:13px;font-weight:600;color:var(--ink2)}
+.cap em{font-style:normal;font-weight:400}
+.phone{width:390px;height:844px;border-radius:48px;padding:10px;background:var(--bezel);box-shadow:0 30px 70px rgba(0,0,0,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:600}
+.top{height:50px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;font-size:18px;font-weight:700}
+.top svg{position:absolute;left:14px;top:13px}
+.body{flex:1;overflow-y:auto;padding:0 14px 40px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.navh{position:absolute;bottom:7px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:4px;background:var(--ink);opacity:.85}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gl{font-size:13px;color:var(--ink3);padding:16px 4px 7px}
+.intro{font-size:13.5px;line-height:20px;color:var(--ink2);padding:6px 4px 2px}
+.card{background:var(--card);border-radius:16px;overflow:hidden}
+.r{display:flex;align-items:center;gap:13px;padding:11px 14px;min-height:50px;position:relative}
+.r + .r:before,.sub:before,.acts:before{content:"";position:absolute;top:0;left:49px;right:0;height:1px;background:var(--hair)}
+.r.noi + .r:before,.r.noi:before{left:14px}
+.r .t{flex:1;min-width:0}
+.r .t b{display:block;font-weight:400;font-size:15.5px;line-height:21px}
+.r .t i{display:block;font-style:normal;font-size:12.5px;line-height:17px;color:var(--ink3);margin-top:1px}
+.r.acc b{color:var(--link)}.r.red b{color:var(--bad)}
+.v{font-size:14px;color:var(--ink3);white-space:nowrap}
+.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}.v.warn{color:var(--warn)}
+.chev{color:#C4C4CA;font-size:17px;margin-left:-4px}
+.tag{font-size:12px;color:var(--ok);background:rgba(31,157,85,.1);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tag.g{color:var(--ink3);background:var(--fill)}
+.sbtn{font-size:13px;font-weight:600;background:var(--fill);border-radius:9px;padding:6px 12px;white-space:nowrap}
+.note{font-size:12.5px;line-height:18px;color:var(--ink3);padding:9px 14px 12px;background:var(--card)}
+.outnote{font-size:12.5px;line-height:18px;color:var(--ink3);padding:9px 6px 0}
+.outnote.warn{color:var(--warn)}
+.outnote a,.lnk{color:var(--link);text-decoration:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#D6D6DB;position:relative;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.inp{display:flex;align-items:center;gap:10px;padding:11px 14px;min-height:50px;position:relative}
+.inp + .inp:before{content:"";position:absolute;top:0;left:14px;right:0;height:1px;background:var(--hair)}
+.inp .t{flex:1;min-width:0}
+.inp .t b{display:block;font-size:12px;font-weight:400;color:var(--ink3)}
+.inp .t span{display:block;font-size:15px;color:#B9BAC0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inp .t span.f{color:var(--ink)}
+.inp .tb{font-size:13px;color:var(--link)}
+.acts{display:flex;gap:8px;padding:12px 14px 14px;position:relative}
+.acts:before{left:14px}
+.btn{display:block;margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;text-align:center;padding:12px;font-size:15px;font-weight:600}
+.btn.sec{background:var(--card);color:var(--ink)}
+.btn.dis{opacity:.35}
+.danger{text-align:center;color:var(--bad);font-size:15px;padding:14px}
+.hero{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:6px}
+.hero .h{display:flex;align-items:center;gap:12px}
+.hero .dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,157,85,.12);color:var(--ok);flex:none}
+.hero .dot.n{background:var(--fill);color:var(--ink2)}
+.hero .dot.w{background:rgba(184,116,10,.12);color:var(--warn)}
+.hero .h b{font-size:16.5px;line-height:22px;display:block}
+.hero .h i{font-style:normal;font-size:13px;line-height:18px;color:var(--ink3);display:block;margin-top:1px}
+.hero.w .h i{color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}
+.chip{font-size:13.5px;padding:7px 12px;border-radius:18px;background:var(--card)}
+.chip.on{background:var(--ink);color:#fff}
+.qr{width:150px;height:150px;margin:10px auto;border-radius:10px;background:repeating-conic-gradient(#1C1C1E 0 25%,#fff 0 50%) 0 0/18px 18px;opacity:.85}
+.pcenter{background:var(--card);border-radius:16px;padding:16px;text-align:center}
+.pill{display:inline-block;font-size:12.5px;color:var(--ok);background:rgba(31,157,85,.1);border-radius:12px;padding:3px 10px}
+.cap2{font-size:12.5px;line-height:18px;color:var(--ink2)}
+.sheetbg{position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:10px 20px 34px}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:#D6D6DB;margin:0 auto 14px}
+.sheet h4{text-align:center;font-size:18px;line-height:24px}
+.sheet .bd{font-size:13px;line-height:19px;color:var(--ink2);margin-top:10px}
+.sheet .nt{font-size:12.5px;line-height:18px;border-radius:10px;padding:9px 11px;margin-top:10px;background:var(--fill);color:var(--ink2)}
+.sheet .nt.w{background:rgba(184,116,10,.1);color:var(--warn)}
+.sheet .txt{text-align:center;color:var(--link);font-size:14.5px;margin-top:12px}
+/* 改前模式的标记 */
+s.del{color:var(--bad);text-decoration-thickness:1.5px}
+s.mv{color:#6A5ACD;text-decoration-thickness:1.5px}
+ins{text-decoration:none;display:block;color:var(--ink);background:rgba(10,124,255,.08);border-radius:4px;padding:1px 3px;margin-top:2px}
+.tg{display:inline-block;font-size:10.5px;line-height:15px;font-weight:600;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;font-style:normal}
+.tg.mv{background:rgba(106,90,205,.14);color:#6A5ACD}
+.tg.dl{background:rgba(217,58,58,.12);color:var(--bad)}
+.tg.k{background:var(--fill);color:var(--ink3)}
+.gone{position:relative;outline:1.5px dashed var(--bad);outline-offset:3px;border-radius:12px;opacity:.55;margin-top:4px}
+.gone.mv{outline-color:#6A5ACD}
+.gone > .tg{position:absolute;right:4px;top:4px;z-index:2;opacity:1}
+.new{box-shadow:inset 0 0 0 2px var(--mark);border-radius:10px}
+/* 下面的清单 */
+.notes{background:#fff;border-radius:16px;padding:16px 18px;font-size:13px;line-height:20px;max-width:1240px;margin-top:22px}
+.notes h3{font-size:13.5px;margin:14px 0 6px}
+.notes h3:first-child{margin-top:0}
+.notes ul{padding-left:18px;color:var(--ink2)}
+table.ch{width:100%;border-collapse:collapse;font-size:12.5px;line-height:18px}
+table.ch th{text-align:left;font-weight:600;color:var(--ink3);padding:6px 8px;border-bottom:1px solid var(--hair);white-space:nowrap}
+table.ch td{padding:8px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+table.ch td.k{font:11px/16px ui-monospace,Menlo,monospace;color:var(--ink3);white-space:nowrap}
+table.ch td.o{color:var(--ink2);width:34%}
+table.ch td.n{width:26%}
+table.ch td.w{color:var(--ink2)}
+.act{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.act.del{background:rgba(217,58,58,.12);color:var(--bad)}
+.act.short{background:rgba(10,124,255,.1);color:var(--link)}
+.act.move{background:rgba(106,90,205,.14);color:#6A5ACD}
+.act.keep{background:var(--fill);color:var(--ink3)}
+table.sum{border-collapse:collapse;font-size:13px;margin-top:6px}
+table.sum th,table.sum td{padding:6px 12px;border-bottom:1px solid var(--hair);text-align:left}
+table.sum td.c{text-align:center}
+table.sum th{color:var(--ink3);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>设置页：精简解释文字（第二批）</h1>
+  <p class="lead">沿用内置助手页那次定下的原则：标题和右边的值已经说清楚的，就不再写副标题和脚注；只留用户必须知道、自己又看不出来的那一句；细节收进「详情」。<br>
+  主动能力、来电、任务运行（连同其下的操作节奏、用量上限）、手机目录、内置助手这几页已经另外处理，这次不碰。付款、拨号、不可撤销的重置/清空、配对/口令、root、锁屏相关的确认和说明一律原样保留。</p>
+  <div class="keepall">其他页面没列出的文字不动。</div>
+  <div class="ctl">
+    <span>看 <span class="seg2" id="mode"><button class="on" data-v="after">改后</button><button data-v="before">改前 · 标出改动</button></span></span>
+    <span class="legend"><span><s class="del">红色删除线</s> 删掉</span><span><s class="mv">紫色删除线</s> 收进「详情」</span><span><ins style="display:inline">蓝底</ins> 缩短后的新说法</span><span><span class="tg k">不动</span> 保留原文</span><span><span class="new" style="padding:0 4px">蓝框</span> 改后新出现的「详情」入口</span></span>
+  </div>
+
+  <div class="notes" style="margin-top:0">
+    <h3>这次选了哪 8 页（按页上解释文字的总字数排）</h3>
+    <table class="sum" id="sum"></table>
+    <ul style="margin-top:10px">
+      <li>排序方法：扫 <code>values-zh</code> 里名字以 _sub / _subtitle / _note / _foot(er) / _explain(ation) / _body / _hint / _desc / _intro / _privacy 结尾、超过约 40 字的中文，按用到它的页面加总。三个渠道页共用的「服务器与群聊」一组算进每一页，只在 Telegram 下面列一次。</li>
+      <li>没选进来的较重的页：<b>网页搜索</b>弹窗（每次只显示所选服务的一句）、<b>连接电脑</b>（大多是电脑端的操作步骤和令牌说明，属于配对/口令）、手机操作页里点问题行才弹出的说明（本来就在弹窗里）、开源许可（法律文字）。可以作为下一批。</li>
+    </ul>
+  </div>
+
+  <div id="pages"></div>
+</div>
+<script>
+const P={
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ key:'<circle cx="8" cy="14" r="3.5"/><path d="M10.5 11.5L19 3M16 6l2 2M14 8l2 2"/>',
+ msg:'<path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 3.5V17h0A2.5 2.5 0 014 14.5z"/>',
+ chats:'<path d="M15 9.5V6.5A2.5 2.5 0 0012.5 4h-7A2.5 2.5 0 003 6.5v5A2.5 2.5 0 005.5 14H6v3l3.2-3"/><path d="M11 12.5a2 2 0 012-2h6a2 2 0 012 2v4a2 2 0 01-2 2h-.5V21L15.8 18.5H13a2 2 0 01-2-2z"/>',
+ spark:'<path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/>',
+ person:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ shield:'<path d="M12 3.5l7 2.6v5.4c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6.1z"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c5 0 8.5 4.5 9 6-.3.9-1.4 2.6-3.2 4M6.5 7.6C4.6 9 3.4 10.9 3 12c.6 1.6 4 6 9 6 1.6 0 3-.4 4.2-1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/>',
+ hand:'<path d="M8 13V6.5a1.5 1.5 0 013 0V12M11 11V5a1.5 1.5 0 013 0v6M14 11V6.5a1.5 1.5 0 013 0V14c0 3.6-2.4 6.5-6 6.5-2.4 0-4-1.3-5.2-3.4L4.4 14.6a1.4 1.4 0 012.3-1.5L8 14.6"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 005 5L13 18a2.1 2.1 0 01-3-3l6.5-6.5"/><path d="M14.5 6.5L11 3 3 11l3.5 3.5"/>',
+ refresh:'<path d="M19.5 12a7.5 7.5 0 11-2.2-5.3M19.5 4.5v4h-4"/>',
+ bug:'<rect x="7.5" y="7" width="9" height="12" rx="4.5"/><path d="M12 11v8M4 13h3.5M16.5 13H20M5 8l2.5 1.5M19 8l-2.5 1.5M5 19l2.5-2M19 19l-2.5-2M9.5 7l-1-2.5M14.5 7l1-2.5"/>',
+ download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
+ archive:'<rect x="3.5" y="4.5" width="17" height="4.5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V9M10 13h4"/>',
+ route:'<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 000-6H9a3 3 0 010-6h6.8"/>',
+};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
+const chev='<span class="chev">›</span>';
+const v=(t,c='')=>`<span class="v ${c}">${t}</span>`;
+const gl=t=>`<div class="gl">${t}</div>`;
+const sw=on=>`<span class="sw ${on?'on':''}"></span>`;
+const sbtn=t=>`<span class="sbtn">${t}</span>`;
+const tagS=(t,g)=>`<span class="tag ${g?'g':''}">${t}</span>`;
+const row=(icon,t,sub,right='',cls='')=>`<div class="r ${icon?'':'noi'} ${cls}">${icon?ic(icon):''}<div class="t"><b>${t}</b>${sub?`<i>${sub}</i>`:''}</div>${right}</div>`;
+const inp=(label,ph,right='',filled=false)=>`<div class="inp"><div class="t"><b>${label}</b><span class="${filled?'f':''}">${ph}</span></div>${right}</div>`;
+const card=h=>`<div class="card">${h}</div>`;
+const onote=(h,c='')=>h?`<div class="outnote ${c}">${h}</div>`:'';
+const intro=h=>h?`<div class="intro">${h}</div>`:'';
+const hero=(icon,b,i,tone='')=>`<div class="hero ${tone}"><div class="h"><span class="dot ${tone}">${ic(icon)}</span><div><b>${b}</b>${i?`<i>${i}</i>`:''}</div></div></div>`;
+const shell=(title,body,overlay='')=>`<div class="sb"><span>02:10</span><span>100</span></div><div class="top">${ic('back')}${title}</div><div class="body">${body}</div>${overlay}<div class="navh"></div>`;
+
+let MODE='after';
+const PAGES=[];   // {id,title,why,total,phones:[{cap,render}],items:[], detail:[]}
+const I={};
+function page(o){o.items=[];PAGES.push(o);return o;}
+function it(pg,key,act,old,neu,why){const o={key,act,old,neu,why};pg.items.push(o);I[key]=o;}
+/* 文字：按模式渲染 */
+function X(key){
+  const o=I[key]; if(!o) return '?'+key;
+  if(MODE==='after'){ if(o.act==='del'||o.act==='move') return ''; if(o.act==='short') return o.neu; return o.old; }
+  if(o.act==='del') return `<s class="del">${o.old}</s>`;
+  if(o.act==='move') return `<s class="mv">${o.old}</s><span class="tg mv">→ 详情</span>`;
+  if(o.act==='short') return `<s class="del">${o.old}</s><ins>${o.neu}</ins>`;
+  return `${o.old}<span class="tg k">不动</span>`;
+}
+/* 整块：删掉或收进详情 */
+function G(key,html){
+  const o=I[key];
+  if(MODE==='after') return '';
+  const mv=o.act==='move';
+  return `<div class="gone ${mv?'mv':''}"><span class="tg ${mv?'mv':'dl'}">${mv?'→ 详情':'删掉'}</span>${html}</div>`;
+}
+/* 改后新出现的东西（详情入口） */
+const A=h=>MODE==='after'?`<div class="new">${h}</div>`:'';
+const detailLink=(t='详情 ›')=>A(`<div class="outnote" style="padding:10px 8px"><a>${t}</a></div>`);
+
+/* ================= Telegram ================= */
+const tg=page({id:'tg',title:'Telegram',path:'设置 › 消息渠道 › Telegram',total:'约 780 字（本页 539 + 群聊一组 239）',
+  detail:['消息直连 Telegram 官方接口，不经过第三方服务器；令牌只存在这台手机上。','私聊只认你配对的账号；群聊要打开「服务器与群聊」才会回复。','支持：文本与追问、收发图片、超长回复自动分段、手机自动化与远程解锁。','让机器人看到群里的 @ 的另一种做法：把它设为群管理员。']});
+it(tg,'tg_intro','del','用你自己的私人机器人，在任何设备的 Telegram 上给 Mika 发消息。消息不会经过任何共享服务器。','','上一页这一行已写「通过个人 Telegram 机器人私聊控制 Mika」；「不经过服务器」页上还说了两遍。');
+it(tg,'tg_unbound_sub','del','通过 @BotFather 创建机器人并在下方完成配对','','紧接着就是「快速设置」两步，状态卡只说「尚未配对」就够了。');
+it(tg,'tg_guide_note','move','每位用户使用自己的私有 Telegram 机器人，消息直连官方接口，不经过任何第三方服务器。','','隐私说明，不影响怎么配；收进详情。');
+it(tg,'tg_step1','short','点击打开（会自动复制 /newbot），发给 @BotFather，先起一个显示名称，再起一个以 _bot 结尾的唯一用户名（例如 my_mika_bot）。','点「打开」，把已复制的 /newbot 发给 @BotFather，按提示起名。','起名的规则 @BotFather 自己会提示，不用我们先讲。');
+it(tg,'tg_step2','short','复制 @BotFather 回复的 API 令牌，粘贴到下方并点击「验证并配对」。','把 @BotFather 回复的令牌粘贴到下方。','标题已写「复制 HTTP API 令牌」，按钮就在下面。');
+it(tg,'tg_token_note','move','安全保存在你的手机本地，仅直接发送给 Telegram。','','和上面那句隐私说明合并进详情。');
+it(tg,'tg_qr','short','点击下方「在 Telegram 中打开」（或用其他设备扫码），然后点 Start，即可把机器人锁定为仅你可用。','点「在 Telegram 中打开」，再点 Start。','只留要做的两下；扫码看到二维码就懂，「锁定为仅你可用」放详情那句「只认你配对的账号」。');
+it(tg,'tg_unlock_sub','keep','默认关闭。开启后，当你在 Telegram 发消息且手机处于锁屏状态时，允许 Mika 用已保存的锁屏密码解锁屏幕。','','锁屏相关，不动。');
+it(tg,'tg_unlock_foot','keep','开启远程解锁前，请先在「连接电脑 › 高级设置 › 允许远程亮屏与解锁」保存锁屏 PIN 或密码。','','锁屏相关，不动。');
+it(tg,'cg_note','del','默认关闭。打开后，只有在群聊或服务器频道里有人 @Mika 时它才回复，就回在那里。','','开关本身就显示关着；「@ 了才回复」就是下面那行开关的标题。（三个渠道页共用，一处改三页生效）');
+it(tg,'cg_allow_sub','del','当有人在群聊或服务器频道中 @ Mika 时允许回复','','把标题「允许服务器与群聊 @ 回复」又说了一遍。');
+it(tg,'cg_anyone','short','关闭：群里只有你能叫 Mika。打开：群里任何人 @Mika 都能和它聊天，但 Mika 不会替他们用你的手机，也不会用你的个人信息。','别人只能聊天，不能用你的手机和个人信息。','「关闭时只有你」从标题就看得出；留下看不出来的那半句：别人能做到哪一步。');
+it(tg,'cg_phone','del','关闭：别人只能聊天、让 Mika 上网查资料。打开：别人也能像你一样让 Mika 用你的手机办事。','','标题「允许他人控制手机执行任务」已经说清；打开时会弹确认框讲风险（确认框原样保留）。');
+it(tg,'cg_warn','keep','群里任何 @Mika 的人都能让你的手机打开应用、执行任务并看到结果，Mika 也可能为他们用到你存下的信息。只在信得过的小群里打开。群消息永远不会解锁你的屏幕。','','打开「允许他人控制手机」时的确认框，保护性确认，不动。');
+it(tg,'tg_g2','short','给 @BotFather 发 /setprivacy，选你的机器人，再选 Disable。也可以改成把机器人设为群管理员。','给 @BotFather 发 /setprivacy，选你的机器人，再选 Disable。','只留一种做法；「设为群管理员」放详情。');
+it(tg,'tg_g3','short','发送「@你的机器人 + 要办的事」，或者直接回复它的消息。Mika 会回在群里。','发「@你的机器人 + 要办的事」。','回在群里是自然的结果，不用说。');
+it(tg,'tg_footer','move','私聊：只有你配对的 Telegram 账号能在这里和 Mika 对话。群聊和其他人都会被忽略，除非你打开了「服务器与群聊」。','','规则说明，页上的「已配对机主」和群聊开关已经体现；收进详情。');
+it(tg,'tg_caps','move','「支持能力」整组：文本任务与追问回复 / 收发图片附件 / 超长回复自动分段（4096+ 字符）/ 手机自动化与远程解锁，四行都是「已支持」','','四行全是「已支持」，没有要选的东西，占了半屏；收进详情一句话。');
+it(tg,'tg_unbind','keep','确定移除已保存的机器人令牌并解绑当前 Telegram 账号吗？之后可随时重新配对。','','解绑确认（配对），不动。');
+
+tg.phones=[
+ {cap:'没配对时',render:()=>shell('Telegram',
+   intro(X('tg_intro'))+
+   hero('chats','尚未配对',X('tg_unbound_sub'),'n')+
+   gl('快速设置')+card(row('plus','1. 在 @BotFather 创建机器人',X('tg_step1'),sbtn('打开'))+row('key','2. 复制 HTTP API 令牌',X('tg_step2')))+
+   onote(X('tg_guide_note'))+
+   gl('机器人令牌')+card(inp('API 令牌','123456789:ABCdef...','<span class="tb">粘贴</span>&nbsp;<span class="tb">显示</span>'))+
+   onote(X('tg_token_note'))+
+   `<div class="btn dis">验证并配对</div>`+
+   G('tg_caps',gl('支持能力')+card(row('','文本任务与追问回复','',tagS('已支持'))+row('','收发图片附件','',tagS('已支持'))+row('','超长回复自动分段（4096+ 字符）','',tagS('已支持'))+row('','手机自动化与远程解锁','',tagS('已支持')))+onote(X('tg_footer')))+
+   detailLink())},
+ {cap:'已连接 · 打开了群聊',render:()=>shell('Telegram',
+   intro(X('tg_intro'))+
+   hero('check','Telegram 机器人运行中','@my_mika_bot')+
+   gl('连接设置')+card(row('msg','接收 Telegram 消息','',sw(1))+row('key','允许远程亮屏与解锁',X('tg_unlock_sub'),sw(0))+row('spark','机器人','',v('@my_mika_bot'))+row('chats','已配对机主','',v('@alice'))+`<div class="acts">${sbtn('发送测试消息')}${sbtn('打开对话')}</div>`)+
+   onote(X('tg_unlock_foot'))+
+   `<div class="danger">解绑机器人</div>`+
+   gl('服务器与群聊')+card(row('chats','允许服务器与群聊 @ 回复',X('cg_allow_sub'),sw(1))+row('person','允许群里任何人 @ 使用',X('cg_anyone'),sw(1))+row('phone','允许他人控制手机执行任务',X('cg_phone'),sw(0)))+
+   onote(X('cg_note'))+
+   gl('服务器 / 群聊设置步骤')+card(row('info','1. 把机器人拉进群','在 Telegram 群里点群名 → 添加成员，搜索你的机器人并添加。')+row('info','2. 让机器人看得到 @',X('tg_g2'))+row('info','3. 在群里 @机器人',X('tg_g3')))+
+   G('tg_caps',gl('支持能力')+card(row('','文本任务与追问回复','',tagS('已支持'))+row('','收发图片附件','',tagS('已支持'))+row('','…另两行','',tagS('已支持')))+onote(X('tg_footer')))+
+   detailLink())},
+];
+
+/* ================= Slack ================= */
+const sl=page({id:'sl',title:'Slack',path:'设置 › 消息渠道 › Slack',total:'约 740 字（本页 499 + 群聊一组 239）',
+  detail:['令牌只存在这台手机上，经 Socket Mode 直连 Slack，不需要公网服务器。','私聊只认你配对的账号；频道要打开「服务器与群聊」才会回复。','支持：文字与多轮回复、图片收发与文件、长回复自动分段、远程控制手机任务。','旧应用要收到 @：在 OAuth & Permissions 加 app_mentions:read，在 Event Subscriptions 加 app_mention，再点 Reinstall to Workspace。']});
+it(sl,'sl_intro','del','使用你自己的 Slack 应用在私聊中和 Mika 对话。不需要任何公网服务器。','','上一页这一行已写「通过 Socket Mode 在 Slack 私聊中指挥 Mika」。');
+it(sl,'sl_i1','del','一键复制预设好的 Slack 应用配置，无需手动勾选各项权限。','','标题「复制应用配置」+ 右边「复制」按钮已经说清。');
+it(sl,'sl_i2','short','点击打开 → Create New App → From a manifest，选择工作区、粘贴配置并点 Install to Workspace。','点「打开」→ Create New App → From a manifest，粘贴配置，点 Install to Workspace。','英文菜单名得照写，只去掉「选择工作区」这种页面上自然会做的步骤。');
+it(sl,'sl_i3','keep','在 Basic Information → App-Level Tokens 生成带 connections:write 权限的 xapp- 令牌；在 OAuth & Permissions 复制 xoxb- 令牌。','','两个令牌各在哪拿，看不出来又必须照做，不动。');
+it(sl,'sl_recv','del','在后台保持 Slack 连接以接收你的私聊消息','','标题「接收 Slack 消息」就是这个意思（Telegram、微信这一行本来就没有副标题）。');
+it(sl,'sl_unlock','keep','默认关闭。开启后，当你在 Slack 私聊发消息且手机锁屏时，允许 Mika 用已保存的密码解锁屏幕。','','锁屏相关，不动。');
+it(sl,'sl_g1','short','用 Mika 提供的配置新建的应用已经可以。旧应用：在 Slack 应用后台的 OAuth & Permissions 里加上 app_mentions:read，在 Event Subscriptions 里加上 app_mention，再点 Reinstall to Workspace。','用 Mika 给的配置新建的应用不用改；旧应用的改法见详情。','大多数人走的是前半句；150 字的旧应用改法收进详情。');
+it(sl,'sl_footer','move','私聊：只有你配对的 Slack 账号能在这里和 Mika 对话。工作区频道和其他人都会被忽略，除非你打开了「服务器与群聊」。令牌安全保存在本地。','','同 Telegram：规则在页上已体现，收进详情。');
+it(sl,'sl_caps','move','「能力与安全」整组：文字消息与多轮回复 / 图片收发与文件 / 长回复自动分段 / 远程控制手机任务，四行都是「已支持」','','没有可操作的东西；收进详情一句话。');
+it(sl,'sl_unbind','keep','要清除已保存的 Slack 令牌并断开此渠道吗？','','解绑确认，不动。');
+sl.phones=[
+ {cap:'第 1 步 · 创建应用',render:()=>shell('Slack',
+   intro(X('sl_intro'))+
+   gl('第 1 步 · 创建并验证 Slack 应用')+card(row('info','1. 复制应用配置',X('sl_i1'),sbtn('复制'))+row('info','2. 创建并安装 Slack 应用',X('sl_i2'),sbtn('打开'))+row('key','3. 粘贴两个令牌',X('sl_i3')))+
+   gl('应用与机器人令牌')+card(inp('Bot Token (xoxb-…)','粘贴 xoxb-… 令牌','<span class="tb">粘贴</span>')+inp('App-Level Token (xapp-…)','粘贴 xapp-… 令牌','<span class="tb">粘贴</span>'))+
+   `<div class="btn dis">验证令牌</div>`+
+   G('sl_caps',gl('能力与安全')+card(row('','文字消息与多轮回复','',tagS('已支持'))+row('','图片收发与文件','',tagS('已支持'))+row('','…另两行','',tagS('已支持')))+onote(X('sl_footer')))+
+   detailLink())},
+ {cap:'已连接 · 打开了群聊',render:()=>shell('Slack',
+   intro(X('sl_intro'))+
+   hero('check','已连接','Mika · Acme 工作区')+
+   gl('工作区与权限')+card(row('chats','工作区','',v('Acme'))+row('person','已绑定主人','',v('@alice'))+row('msg','接收 Slack 消息',X('sl_recv'),sw(1))+row('key','远程亮屏与解锁',X('sl_unlock'),sw(0)))+
+   gl('操作')+card(row('msg','发送测试消息','',chev)+row('chats','打开机器人私聊','',chev))+
+   `<div class="danger">解绑 Slack 应用</div>`+
+   gl('服务器与群聊')+card(row('chats','允许服务器与群聊 @ 回复',X('cg_allow_sub'),sw(1))+row('person','允许群里任何人 @ 使用',X('cg_anyone'),sw(0)))+
+   onote(X('cg_note'))+
+   gl('服务器 / 群聊设置步骤')+card(row('info','1. 让应用收得到 @',X('sl_g1'))+row('info','2. 把应用邀请进频道','在频道里发送 /invite @Mika（换成你的应用名）。')+row('info','3. @应用','发送「@Mika + 要办的事」。Mika 会在你那条消息下面的消息列里回复。'))+
+   G('sl_caps',gl('能力与安全')+card(row('','文字消息与多轮回复','',tagS('已支持'))+row('','…另三行','',tagS('已支持')))+onote(X('sl_footer')))+
+   detailLink())},
+];
+
+/* ================= Discord ================= */
+const dc=page({id:'dc',title:'Discord',path:'设置 › 消息渠道 › Discord',total:'约 580 字（本页 342 + 群聊一组 239）',
+  detail:['机器人令牌只存在这台手机上，消息不经过任何共享服务器。','Discord 只允许和你同在一个服务器（或先授权过）的机器人私聊，所以要先把它加进一个你的服务器。','私聊只认你配对的账号；服务器频道要打开「服务器与群聊」才会回复。','支持：文字与多轮回复、图片收发与截图、长回复自动分段、远程控制手机任务。']});
+it(dc,'dc_intro','del','用你自己的 Discord 机器人和 Mika 私聊发任务与图片。消息不会经过任何共享服务器。','','上一页这一行已写「通过自己的机器人私聊指挥 Mika」。');
+it(dc,'dc_i1','short','点击打开并登录，点 New Application 起个名字，进入 Bot 页面，点击 Reset Token 并复制令牌。','打开后：New Application → Bot → Reset Token，复制令牌。','保留英文菜单路径，去掉「登录」「起个名字」这些页面上自然会做的。');
+it(dc,'dc_i3','short','把令牌粘贴到下方并点击验证（私聊不需要勾选任何服务器权限）。','不用勾任何服务器权限。','「粘贴」标题已经写了；留下看不出来的那句：权限不用勾。');
+it(dc,'dc_p1','short','Discord 必须共处同一服务器或先授权应用才允许私聊。点击「添加机器人」，选一个私人服务器并点 Authorize。','点「添加机器人」，选一个你自己的服务器，点 Authorize。','先说做什么；「为什么要先加服务器」放详情。');
+it(dc,'dc_recv','del','在后台保持 Discord 连接以接收你的私聊消息','','标题「接收 Discord 消息」就是这个意思。');
+it(dc,'dc_unlock','keep','默认关闭。开启后，当你在 Discord 私聊发消息且手机锁屏时，允许 Mika 用已保存的密码解锁屏幕。','','锁屏相关，不动。');
+it(dc,'dc_g2','short','机器人要能看到这个频道、能在里面发消息（频道设置 → 权限）。大多数服务器默认就可以。','大多数服务器默认就可以；不行到 频道设置 → 权限 里改。','前半句就是标题「让它能看、能发这个频道」。');
+it(dc,'dc_footer','move','私聊：只有你配对的 Discord 账号能在这里和 Mika 对话。服务器频道和其他人都会被忽略，除非你打开了「服务器与群聊」。机器人令牌安全保存在本地。','','同 Telegram，收进详情。');
+it(dc,'dc_caps','move','「能力与安全」整组：文字消息与多轮回复 / 图片收发与截图 / 长回复自动分段 / 远程控制手机任务，四行都是「已支持」','','同 Telegram，收进详情一句话。');
+it(dc,'dc_unbind','keep','要清除已保存的 Discord Bot Token 并断开此渠道吗？','','解绑确认，不动。');
+dc.phones=[
+ {cap:'第 1 步 · 创建机器人',render:()=>shell('Discord',
+   intro(X('dc_intro'))+
+   gl('第 1 步 · 创建并验证机器人')+card(row('plus','1. 创建 Discord 应用与机器人',X('dc_i1'),sbtn('打开'))+row('key','2. 粘贴机器人令牌',X('dc_i3')))+
+   gl('机器人令牌')+card(inp('机器人令牌','粘贴你的 Discord 机器人令牌','<span class="tb">粘贴</span>'))+
+   `<div class="btn dis">验证令牌</div>`+
+   G('dc_caps',gl('能力与安全')+card(row('','文字消息与多轮回复','',tagS('已支持'))+row('','…另三行','',tagS('已支持')))+onote(X('dc_footer')))+
+   detailLink())},
+ {cap:'第 2 步 · 配对私聊',render:()=>shell('Discord',
+   intro(X('dc_intro'))+
+   gl('第 2 步 · 配对你的 Discord 私聊')+`<div class="pcenter"><span class="pill">已验证机器人：MikaBot</span><div class="qr"></div></div>`+
+   `<div style="height:10px"></div>`+card(row('plus','1. 先把机器人加到私人服务器',X('dc_p1'),sbtn('添加机器人'))+row('key','2. 复制配对指令','',sbtn('复制'))+row('msg','3. 打开私聊并发送','会自动复制配对指令。在 Discord 中点 Message，粘贴并发送。',sbtn('打开私聊')))+
+   onote('正在等待你发送配对私聊…')+
+   gl('服务器 / 群聊设置步骤 <span style="font-size:11px">（已连接后才出现）</span>')+card(row('info','1. 把机器人加进服务器','如果还没加，用配对时的那个「添加机器人」链接，选这个服务器。')+row('info','2. 让它能看、能发这个频道',X('dc_g2'))+row('info','3. 在频道里 @机器人','在那个频道发送「@你的机器人 + 要办的事」。Mika 会回在频道里。'))+
+   gl('账号与权限 <span style="font-size:11px">（已连接后）</span>')+card(row('msg','接收 Discord 消息',X('dc_recv'),sw(1))+row('key','远程亮屏与解锁',X('dc_unlock'),sw(0)))+
+   detailLink())},
+];
+
+/* ================= 微信 ================= */
+const wx=page({id:'wx',title:'微信',path:'设置 › 消息渠道 › 微信',total:'约 260 字',
+  detail:['Mika 不搭中继服务器，但消息仍经过微信后端；云模型按现有配置联网。Bot 凭证用安卓密钥库加密，只存在本机。','首版支持：私聊文字、图片与真实任务；Mika 追问、任务结果与通知。付款确认与手机接管只在手机上做。语音、文件、群聊、多账号后续再做。']});
+it(wx,'wx_how','del','「怎么用」整组：在微信里发送文字或图片，Mika 在手机上执行任务，并把文字和图片结果发回微信。不用电脑，也不用另外搭服务器。','','顶上状态卡已写「绑定后，可以在微信里直接给 Mika 安排任务」/「微信私聊已接入 Mika，可以在微信里安排任务」，绑定前后都重复。');
+it(wx,'wx_qr','keep','在微信中扫描并确认授权。绑定后，打开这个 Bot 的私聊，发送文字或图片。二维码仅用于本次绑定，请勿转发。','','配对二维码「请勿转发」，不动。');
+it(wx,'wx_unlock_sub','keep','仅允许本人绑定微信的私聊任务尝试唤醒并解锁这台手机。','','锁屏相关，不动。');
+it(wx,'wx_unlock_foot','keep','默认关闭，重新绑定后关闭。请先在「连接电脑 › 高级设置」开启「允许远程亮屏与解锁」，并在本机保存锁屏 PIN 或密码（如有）。本开关不会代为开启该权限，也不会使用微信消息中的凭据解锁。','','锁屏相关，不动。');
+it(wx,'wx_footer','move','Mika 不搭建中继服务器，但需要联网；消息仍经过微信后端，云模型按现有配置联网。Bot 凭证使用 Android 密钥库加密，只保存在本机。','','隐私与网络说明，不影响怎么用；收进详情。');
+it(wx,'wx_caps','move','「首版能力」整组：私聊文字、图片与真实任务（支持）/ Mika 追问、任务结果与通知（支持）/ 付款确认与手机接管（手机）/ 语音、文件、群聊、多账号（后续）','','能力清单没有可操作的东西；收进详情，「付款确认只在手机上」在详情里照写。');
+it(wx,'wx_unbind','keep','Mika 将停止接收微信新消息，删除保存在本机的绑定信息，并撤销微信任务的自动解锁授权。','','解除绑定确认，不动。');
+wx.phones=[
+ {cap:'已绑定',render:()=>shell('微信',
+   hero('chats','已连接','微信私聊已接入 Mika，可以在微信里安排任务')+
+   G('wx_how',gl('怎么用')+card(`<div class="note" style="font-size:14px;line-height:21px;color:var(--ink2);padding:14px 16px">${MODE==='after'?'':'在微信里发送文字或图片，Mika 在手机上执行任务，并把文字和图片结果发回微信。不用电脑，也不用另外搭服务器。'}</div>`))+
+   gl('连接')+card(row('msg','接收微信任务','',sw(1))+row('key','允许微信任务唤醒与解锁',X('wx_unlock_sub'),sw(0))+row('chats','绑定账号','',v('当前微信用户'))+row('shield','消息范围','',v('仅本人私聊')))+
+   onote(X('wx_unlock_foot'))+
+   `<div class="btn sec">重新绑定</div><div class="danger">解除绑定</div>`+
+   G('wx_caps',gl('首版能力')+card(row('','私聊文字、图片与真实任务','',tagS('支持'))+row('','Mika 追问、任务结果与通知','',tagS('支持'))+row('','付款确认与手机接管','',tagS('手机',1))+row('','语音、文件、群聊、多账号','',tagS('后续',1)))+onote(X('wx_footer')))+
+   detailLink())},
+];
+
+/* ================= 模型 · 账号登录 ================= */
+const md=page({id:'md',title:'模型 · 账号登录',path:'设置 › 模型 › 用账号登录（登录面板、账号详情）和添加服务商',total:'约 940 字（登录与账号 781 + 添加服务商 155）',
+  detail:['xAI 账号详情的「详情」：调用时提示 403，说明你的订阅档位不能用这个接口，可以改用 xAI 的 API Key。']});
+it(md,'cg_body','short','用你 ChatGPT 套餐里包含的用量（或额度余额）完成 Mika 里符合条件的 AI 请求。ChatGPT Plus 和 Pro 可用。Mika 本身免费，不另外收费。','用你 ChatGPT Plus / Pro 套餐里的额度，Mika 不另外收费。','留下「谁能用、要不要另付钱」，其余是同一个意思的展开。');
+it(md,'cg_welcome','del','Mika 里符合条件的用量会使用你的 ChatGPT 套餐。可以在 ChatGPT 设置里管理用量。','','登录后弹窗的标题「正在使用你的 ChatGPT 套餐」已经说了；「管理用量」在账号详情里有一行。');
+it(md,'cg_plan','short','使用 ChatGPT 套餐额度。Plus 每 5 小时的额度和其他用你套餐的 App 共用；Pro 没有 5 小时的限制。','Plus 每 5 小时的额度和你其他用套餐的 App 共用。','「使用套餐额度」是这一页本身；只留看不出来的共用限制。');
+it(md,'cg_out','del','这台手机上已退出登录。点「使用 ChatGPT 继续」就能接着用套餐；选好的模型都还在。','','状态行写着「已退出登录」，下一行就是「使用 ChatGPT 继续」。');
+it(md,'xai_body','short','用你的 SuperGrok 或 X Premium+ 订阅在 Mika 里用 Grok，不用另外买 API 额度。请求直接发给 xAI。','不用另买 API 额度，请求直接发给 xAI。','点进来的那一行已经写了「用 SuperGrok 或 X Premium+ 订阅」。');
+it(md,'xai_risk','short','这项登录借用 xAI 官方命令行工具的公开登录入口，不是 xAI 专门给 Mika 开的。xAI 可能限制这种用法；有的订阅档位登录成功后仍不能调用（会提示 403），那时请改用 xAI 的 API Key。','借用 xAI 命令行工具的登录入口，xAI 可能限制。提示 403 时请改用 API Key。','风险必须知道，保留（黄底不变），只压成两句。');
+it(md,'xai_in','short','在用你的 xAI / Grok 订阅。额度和这个账号的其他客户端共用。这项登录借用 xAI 官方命令行工具的公开登录入口，风险见登录前的说明。','额度和这个账号的其他客户端共用。','「在用订阅」是状态；风险登录前已经讲过。');
+it(md,'xai_403','move','如果调用时提示 403：说明你的订阅档位不能用这个接口，可以改用 xAI 的 API Key。','','登录前的风险说明已提到 403；这里每次打开都挂一条黄字，改成「详情」里查。');
+it(md,'xai_out','short','这台手机上已退出登录。要连 xAI 那边的授权一起撤掉，到 xAI 账号设置里断开。选好的模型都还在。','要连 xAI 那边的授权一起撤掉，到 xAI 账号设置里断开。','状态行已写「已退出登录」；留下看不出来的那句：对方那边还要自己断开。');
+it(md,'or_body','short','会打开 OpenRouter 的授权页。你同意后，OpenRouter 给 Mika 一把属于你的 Key，用量从你的 OpenRouter 余额里扣，一次就能用上几百个模型。','去 OpenRouter 同意授权，用量从你的 OpenRouter 余额里扣。','钱从哪扣必须说；「几百个模型」点进来那一行已经写了。');
+it(md,'or_note','short','这是 OpenRouter 官方给第三方应用的登录方式。Key 加密存在这台手机上；不想用了，可以在 OpenRouter 的 Keys 页面删掉它。','Key 只加密存在这台手机上。','和 xAI 面板那句「登录信息只加密存在这台手机上」说法一致；怎么删在账号详情里有一行。');
+it(md,'or_in','short','用量从你的 OpenRouter 余额里扣。Key 加密存在这台手机上；不想用了，可以在 OpenRouter 的 Keys 页面删掉名为「Mika」的那把。','用量从你的 OpenRouter 余额里扣。','下一行就是「打开 OpenRouter 的 Keys 页面」。');
+it(md,'or_out','short','这台手机上的 Key 已删掉。OpenRouter 那边的这把 Key 还在，可以在 Keys 页面删掉。选好的模型都还在。','OpenRouter 那边的这把 Key 还在，可以在 Keys 页面删掉。','只留看不出来的：对方那边的 Key 还在。');
+it(md,'save_untested','short','Mika 会按你填的地址和 Key 存下这家服务商，不列模型、也不试调用。Mika 干活需要会调用工具的模型，没测过的这一家可能连不通，也可能不会调用工具。存下之后可以在服务商页「重新测试」。','没测试过，这家可能连不通或不会调用工具。存下后可以在服务商页「重新测试」。','「不测试直接存」弹窗，不是不可撤销操作；只留后果和补救。');
+it(md,'self_host','short','127.0.0.1 是这台手机自己。服务跑在电脑上时，把它换成电脑的局域网地址，并让服务接受局域网的连接（不只本机）。','服务在电脑上时，换成电脑的局域网地址，并让服务接受局域网连接。','两件要做的事都留下，去掉解释。');
+md.phones=[
+ {cap:'OpenRouter 登录面板',render:()=>shell('模型',
+   gl('用账号登录 · 不用填 Key')+card(row('spark','ChatGPT','用 Plus / Pro 套餐的额度',chev)+row('spark','xAI','用 SuperGrok 或 X Premium+ 订阅',chev)+row('spark','OpenRouter','一个账号接几百个模型，用你自己的余额',chev))+
+   gl('填 API Key')+card(row('plus','添加服务商','',chev)),
+   `<div class="sheetbg"></div><div class="sheet"><div class="grab"></div><h4>用 OpenRouter 账号登录</h4><div class="bd">${X('or_body')}</div><div class="nt">${X('or_note')}</div><div class="btn">去 OpenRouter 授权</div><div class="txt">改用 API Key</div></div>`)},
+ {cap:'xAI 账号详情 · 已登录',render:()=>shell('xAI（账号登录）',
+   card(row('','账号','',v('alice@x.com'))+row('','状态','',v('已登录','ok')))+
+   `<div style="height:12px"></div>`+card(row('','设为主模型','Mika 办事时用它',chev)+row('','打开 xAI 账号','',chev,'acc')+row('','退出登录','只清这台手机上的登录信息','','red'))+
+   onote(X('xai_in'))+
+   onote(X('xai_403'),'warn')+
+   detailLink('遇到 403？详情 ›')+
+   gl('模型')+card(row('','grok-4','',v('主模型'))+row('','grok-3-mini','',v('轻量')))+
+   `<div class="outnote" style="padding-top:18px">登录前的面板（同一处）：</div>`+
+   `<div class="card" style="padding:12px 14px;margin-top:6px"><div class="cap2">${X('xai_body')}</div><div class="cap2" style="margin-top:8px;color:var(--warn);background:rgba(184,116,10,.1);border-radius:8px;padding:8px 10px">${X('xai_risk')}</div></div>`)},
+];
+
+/* ================= 决策模型 ================= */
+const jv=page({id:'jv',title:'决策模型 · Jev',path:'设置 › 模型 › 决策模型',total:'约 370 字',
+  detail:['Google 预设走 Gemini Developer API（generativelanguage.googleapis.com），模型 gemini-decision-1；最多 1,000 个问题，256K 上下文。','API 密钥加密存在这台手机上。','主模型、看图模型和轻量模型仍各自配置，不受这里影响。']});
+it(jv,'jv_priv','short','开启后，你的请求、近期对话上下文及候选路线会发送给所配置的服务商，用于判断意图和选择路线。调用失败时会回退到原有模型。主模型、看图模型和轻量模型仍独立配置。','开启后，你的请求和近期对话会发给这家服务商；出错时退回原来的模型。','发了什么给谁必须知道；「其他模型独立配置」放详情。');
+it(jv,'jv_google','short','使用 Gemini Developer API（generativelanguage.googleapis.com），模型为 gemini-decision-1。如不修改，沿用你在「设置 › 模型」里已有的 Gemini API 密钥。每 100 万输入 token 0.10 美元，输出免费，最多 1,000 个问题，256K 上下文。API 密钥加密存储在本机上。','Key 留空就沿用「模型」里的 Gemini 密钥。每 100 万输入 token 0.10 美元，输出免费。','接口和模型 ID 就在上面两个输入框里；留下要不要填 Key 和价钱，其余进详情。');
+it(jv,'jv_ep','short','填写完整的 SystemOne 接口 URL。除本地 HTTP 服务外，必须使用 HTTPS。API Key 在本机加密保存。','填完整的接口 URL；除本机服务外要用 HTTPS。','加密保存放详情。');
+it(jv,'jv_apply','short','保存后，开关与连接设置会在新任务中生效。','保存后从新任务起生效。','同一句话说短。');
+it(jv,'jv_test','short','测试只会向此接口发送固定的问候语和两个选项，不发送你的对话、屏幕或记忆，也不会保存修改或开启服务。','只发一句固定的问候，不发你的对话、屏幕或记忆。','「不保存、不开启」按钮名「测试连接」已经说明。');
+jv.phones=[
+ {cap:'选了 Google 预设',render:()=>shell('决策模型 · Jev',
+   card(row('route','使用决策模型','',sw(0)))+onote(X('jv_priv'))+
+   gl('服务商')+`<div class="chips"><span class="chip on">Google</span><span class="chip">TypeSafe</span><span class="chip">OpenRouter</span><span class="chip">阿里云百炼 Token Plan</span><span class="chip">自定义</span></div>`+
+   `<div style="height:8px"></div>`+card(inp('完整接口','https://generativelanguage.googleapis.com/…')+inp('模型 ID','gemini-decision-1')+inp('API Key','粘贴服务商给的 Key','<span class="tb">显示</span>'))+
+   onote(X('jv_google'))+
+   detailLink()+
+   onote(X('jv_apply'))+
+   `<div class="btn">保存</div><div class="btn sec">测试连接</div>`+
+   onote(X('jv_test')))},
+];
+
+/* ================= 备份与数据 ================= */
+const bk=page({id:'bk',title:'备份与数据',path:'设置 › 备份与数据',total:'约 280 字',
+  detail:['包含：服务商与密钥、聊天、人格、技能、记忆、工作流、任务运行记录、小应用及其数据和设置。','不包含：无线调试配对（导入后需重新配对）、无障碍开关（要在安卓设置里重新打开）、沙箱工作区和文件库附件、语音包（恢复后重新下载）、本机通话录音、任务运行截图和个人模式回放画面。']});
+it(bk,'bk_warn','short','ZIP 文件里包含你的所有机密：API 密钥、OAuth 令牌和服务凭据。请妥善保管、不要分享，导入后即删除。','里面有你的 API 密钥和登录令牌。别分享，导入后删掉。','标题「此备份未加密」+ 这一句就是必须知道的，压短保留（黄色卡片不变）。');
+it(bk,'bk_inc','move','服务商与密钥、聊天、人格、技能、记忆、工作流、任务运行记录、小应用及其数据和设置。','','清单类信息，想查的人点「包含哪些内容」再看。');
+it(bk,'bk_exc','move','不包含：无线调试配对（导入后需重新配对）、无障碍服务开关（需在 Android 设置里重新打开）、沙箱工作区和文件库附件。语音包体积大，不备份，恢复后重新下载。本机的通话录音不在备份里。任务运行存下的截图和个人模式的回放画面也不备份。','','同上；导入后要做的事，导入完成的弹窗里会再说。');
+it(bk,'bk_restart','keep','卸载任何东西之前请先导出：只有当前这份安装才能解密你的数据。','','看不出来又会丢数据的一句，不动。');
+it(bk,'bk_confirm','keep','这台手机已有聊天和服务商。导入后会替换掉它们。','','替换数据的确认（不可撤销），不动。');
+it(bk,'bk_after','short','关闭 Mika 再重新打开，以使用恢复的数据。然后重新配对无线调试、在 Android 设置里重新打开无障碍服务，并删除备份 ZIP 文件。','重新打开 Mika，再重新配对无线调试、打开无障碍，最后删掉备份 ZIP。','导入完成弹窗里的步骤，都要做，只把话说短。');
+bk.phones=[
+ {cap:'备份与数据',render:()=>shell('备份与数据',
+   hero('shield','此备份未加密',X('bk_warn'),'w')+
+   (MODE==='after'
+     ? A(`<div class="card" style="margin-top:12px">${row('info','包含哪些内容','',chev)}</div>`)
+     : gl('包含哪些内容')+`<div class="cap2" style="padding:0 4px">${X('bk_inc')}</div><div class="cap2" style="padding:4px 4px 0">${X('bk_exc')}</div><div style="height:12px"></div>`)+
+   `<div style="height:12px"></div>`+card(row('download','导出备份')+row('archive','导入备份'))+
+   onote(X('bk_restart'))+
+   gl('存储占用 <span style="font-size:11px">（不动）</span>')+card(row('','对话','',v('12 MB'))+row('','对话工作区','',v('340 MB'))+row('','离线语音包','',v('180 MB')))+
+   `<div class="outnote" style="padding-top:18px">导入完成后的弹窗：</div>`+
+   `<div class="card" style="padding:14px 16px;margin-top:6px"><b style="font-size:16px">备份已恢复</b><div class="cap2" style="margin-top:6px">已恢复 128 个文件。</div><div class="cap2" style="margin-top:4px">${X('bk_after')}</div><div class="btn" style="margin-top:12px">关闭 Mika</div></div>`)},
+];
+
+/* ================= 恢复与修复 ================= */
+const rc=page({id:'rc',title:'恢复与修复',path:'设置 › 高级 › 恢复与修复',total:'约 470 字（四段都在「了解这几项在做什么」里）',
+  detail:['四段说明本来就收在「了解这几项在做什么」下面，这次只是把每段压到一两句。']});
+it(rc,'rc_recents','del','不在系统的最近任务列表中显示 Mika。','','标题「从最近任务中隐藏」原话再说一遍。');
+it(rc,'rc_a11y','short','Mika 要用「无障碍」读屏幕上的文字和按钮。打开后,Mika 会替你在系统里打开它自己的无障碍服务,你已经开着的其他无障碍服务不受影响。关掉这里,Mika 会把自己的无障碍服务关掉。','替你开着 Mika 自己的无障碍服务（用来读屏），不动你开着的其他服务。','「关掉这里就关掉它」是开关的本义。');
+it(rc,'rc_batt','short','打开后,Mika 会把自己加进系统的「电池优化」例外名单,系统省电时就不会在后台停掉它,手机操作更不容易断开;可能会多用一点电。关掉这里就恢复系统默认的省电管理。','让系统省电时不在后台停掉 Mika，可能多用一点电。','留下好处和代价。');
+it(rc,'rc_boot','short','手机重启后「无线调试」会自己关掉。打开后,Mika 会在开机时替你重新打开无线调试并自动连上。为此 Mika 需要「修改系统设置」的授权,只用来打开无线调试。只在你信任过的 Wi-Fi 上有效。关掉这里或解除配对,Mika 都会交还这项授权。','开机后替你打开无线调试并连上。要用「修改系统设置」授权，只用在这件事上，只在信任过的 Wi-Fi 上。','要了什么授权、用在哪，必须说清，保留；「怎么交还」是开关的本义。');
+it(rc,'rc_auto','short','断开 Wi-Fi 或重启手机后,系统会把「无线调试」关掉。手机操作平时用不着它,只在重新启动时(比如 Mika 更新之后)要它开着。打开后,遇到这种时候、又连着 Wi-Fi,Mika 会替你打开无线调试并自动连上,但不会替你关掉它。这和「重启后自动恢复」用同一项「修改系统设置」的授权,只在你允许过的 Wi-Fi 上有效。关掉这里,Mika 就不再替你打开。','需要时替你打开无线调试并连上，不会替你关掉。和上一项共用同一个授权。','179 字压成两句：做什么、不做什么、用哪个授权。');
+rc.phones=[
+ {cap:'点开了「了解这几项在做什么」',render:()=>shell('恢复与修复',
+   card(row('eyeoff','从最近任务中隐藏',X('rc_recents'),sw(0)))+
+   `<div style="height:12px"></div>`+
+   card(row('hand','替我打开无障碍','',sw(1))+row('sun','不受省电限制','',sw(1))+row('wrench','重启后自动恢复','',sw(1))+row('refresh','自动打开无线调试','',sw(1))+row('info','了解这几项在做什么','',chev)+
+     `<div class="note">${X('rc_a11y')}</div><div class="note">${X('rc_batt')}</div><div class="note">${X('rc_boot')}</div><div class="note">${X('rc_auto')}</div>`)+
+   `<div style="height:12px"></div>`+card(row('bug','兼容性自检','',chev)))},
+];
+
+/* ================= 渲染 ================= */
+const ACT={del:'删掉',short:'缩短',move:'移到详情',keep:'不动'};
+function renderAll(){
+  const root=document.getElementById('pages');
+  root.innerHTML=PAGES.map(p=>{
+    const phones=p.phones.map((ph,i)=>`<div class="col"><div class="cap">${MODE==='after'?'改后':'改前'} · <em>${ph.cap}</em></div><div class="phone"><div class="scr">${ph.render()}</div></div></div>`).join('');
+    const rows=p.items.map(o=>`<tr><td><span class="act ${o.act}">${ACT[o.act]}</span></td><td class="o">${o.old}</td><td class="n">${o.act==='short'?o.neu:(o.act==='keep'?'<span style="color:var(--ink3)">原样</span>':'—')}</td><td class="w">${o.why}</td></tr>`).join('');
+    const det=p.detail&&p.detail.length?`<h3>「详情」里放什么</h3><ul>${p.detail.map(d=>`<li>${d}</li>`).join('')}</ul>`:'';
+    return `<h2>${p.title}<small>${p.path} · 解释文字 ${p.total}</small></h2>
+      <div class="row">${phones}</div>
+      <div class="notes"><h3>逐条</h3><table class="ch"><tr><th>处理</th><th>现在的原文</th><th>改成</th><th>理由</th></tr>${rows}</table>${det}</div>`;
+  }).join('');
+  // 汇总
+  let T={del:0,short:0,move:0,keep:0};
+  const sum=PAGES.map(p=>{const c={del:0,short:0,move:0,keep:0};p.items.forEach(o=>{c[o.act]++;T[o.act]++;});
+    return `<tr><td><a class="lnk" href="#" onclick="document.querySelectorAll('h2')[${PAGES.indexOf(p)}].scrollIntoView({behavior:'smooth'});return false">${p.title}</a></td><td>${p.total}</td><td class="c">${c.del}</td><td class="c">${c.short}</td><td class="c">${c.move}</td><td class="c">${c.keep}</td></tr>`;}).join('');
+  document.getElementById('sum').innerHTML=`<tr><th>页面</th><th>解释文字</th><th>删掉</th><th>缩短</th><th>移到详情</th><th>不动（列出来说明）</th></tr>${sum}<tr><td><b>合计</b></td><td></td><td class="c"><b>${T.del}</b></td><td class="c"><b>${T.short}</b></td><td class="c"><b>${T.move}</b></td><td class="c"><b>${T.keep}</b></td></tr>`;
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#mode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');MODE=b.dataset.v;renderAll();});
+renderAll();
+</script>
+</body>
+</html>

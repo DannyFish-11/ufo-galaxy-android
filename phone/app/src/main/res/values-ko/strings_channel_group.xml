@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">서버 및 그룹</string>
+    <string name="channel_group_allow_title">서버 및 그룹 멘션 허용</string>
+    <string name="channel_group_anyone_title">누구나 멘션으로 사용 가능</string>
+    <string name="channel_group_anyone_sub">다른 사람은 대화만 할 수 있고 내 휴대폰과 개인 정보는 쓸 수 없어요.</string>
+    <string name="channel_group_phone_others_title">다른 사람의 휴대폰 작업 허용</string>
+    <string name="channel_group_phone_warn_title">다른 사람이 내 휴대폰을 제어하게 할까요?</string>
+    <string name="channel_group_phone_warn_body">그룹에서 Mika를 멘션한 누구나 내 휴대폰에서 앱을 열고 작업을 실행하고 결과를 볼 수 있으며, Mika가 저장된 내 정보를 그 사람을 위해 쓸 수도 있습니다. 믿을 수 있는 작은 그룹에서만 켜세요. 그룹 메시지로는 화면 잠금이 절대 해제되지 않습니다.</string>
+    <string name="channel_group_phone_warn_confirm">허용</string>
+    <string name="channel_group_setup_title">서버 및 그룹 설정 방법</string>
+</resources>

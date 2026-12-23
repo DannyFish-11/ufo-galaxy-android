@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_dtmf_status_label">سۆزلىشىش ھالىتى</string>
+    <string name="calls_dtmf_title">سۆزلىشىش كۇنۇپكىلىرى</string>
+    <string name="calls_dtmf_close">تاقاش</string>
+    <string name="calls_dtmf_batch">ئۇدا كىرگۈزۈش</string>
+    <string name="calls_dtmf_hint">باسسىڭىزلا ئەۋەتىلىدۇ، ئاۋازلىق ئەسكەرتىش بويىچە مەشغۇلات قىلىڭ.</string>
+    <string name="calls_dtmf_batch_hint">ئەڭ كۆپ بولغاندا 32 كۇنۇپكا كىرگۈزۈپ، ئاندىن «ئەۋەتىش» نى چېكىڭ.</string>
+    <string name="calls_dtmf_input">0–9، * ياكى #</string>
+    <string name="calls_dtmf_delete">ئۆچۈرۈش</string>
+    <string name="calls_dtmf_send">ئەۋەتىش</string>
+    <string name="calls_dtmf_sending">ئەۋەتىلىۋاتىدۇ…</string>
+    <string name="calls_dtmf_sent">كۇنۇپكا يوللاندى، قارشى تەرەپنىڭ ئىنكاسى كۈتۈلۈۋاتىدۇ</string>
+    <string name="calls_dtmf_failed">كۇنۇپكىنى يوللاش تاماملانمىدى، قارشى تەرەپنىڭ ئىنكاسىنى كۈتۈپ ئاندىن مەشغۇلات قىلىڭ.</string>
+    <string name="calls_dtmf_invalid">پەقەت 0–9، *، # نىلا قوللايدۇ، ئەڭ كۆپ بولغاندا 32 كۇنۇپكا.</string>
+    <string name="calls_voice_briefing_start">ۋەزىپىنى ئاۋاز بىلەن تاپشۇرۇش</string>
+    <string name="calls_voice_briefing_note">خەنزۇچە ئورتاق تىلدا تاپشۇرۇڭ؛ تاماملىغاندىن كېيىن، ئايرىم ھالدا «%1$s» دېسىڭىزلا ئاندىن تېلېفون قىلىنىدۇ.</string>
+    <string name="calls_voice_briefing_stopped">ئاۋازلىق تاپشۇرۇش ئۈزۈلدى، نومۇر بېسىلمىدى</string>
+    <string name="calls_voice_briefing_authorized">تاپشۇرۇق جەزملەندى، نومۇر بېسىش يوللىنىۋاتىدۇ</string>
+    <string name="calls_voice_briefing_permission_granted">مىكروفونغا ئىجازەت بېرىلدى، باشلاش ئۈچۈن ئاۋازلىق تاپشۇرۇش كۇنۇپكىسىنى قايتا چېكىڭ.</string>
+    <string name="calls_voice_briefing_permission_denied">مىكروفون ئىجازىتىگە ئېرىشەلمىدى؛ ۋەزىپە بېتىدە تېكىستلىك تاپشۇرۇق تولدۇرسىڭىز بولىدۇ.</string>
+    <string name="calls_voice_briefing_incomplete">ئەسلىدىكى تېكىستلىك تاپشۇرۇق تېخى تولۇق ئەمەس، تولۇقلاپ ياكى تازىلاپ ئاندىن باشلاڭ.</string>
+    <string name="calls_voice_briefing_configure">ئاۋۋال تەڭشەكتە ھەقىقىي ۋاقىتلىق ئاۋازنى سەپلەڭ.</string>
+    <string name="calls_owner_ask_title">سۆزلىشىۋاتقان قارشى تەرەپ جاۋابىڭىزنى كۈتۈۋاتىدۇ</string>
+    <string name="calls_owner_ask_reply">جاۋاب بېرىش</string>
+    <string name="calls_owner_ask_hint">جاۋاب مەزمۇنى</string>
+    <string name="calls_transcript_owner_unrelayed">ئىگىسىنىڭ جاۋابى (يەتكۈزۈلمىدى)</string>
+    <string name="calls_owner_ask_channel">سۆزلىشىشتە يوليورۇق سوراش</string>
+    <string name="calls_owner_ask_line">سۆزلىشىۋاتقان قارشى تەرەپ سوراۋاتىدۇ: %1$s\nبىۋاسىتە مۇشۇ يەردە جاۋاب بېرىڭ، مەن قارشى تەرەپكە يەتكۈزىمەن.</string>
+    <string name="calls_owner_ask_notify_off">«سۆزلىشىشتە يوليورۇق سوراش» ئۇقتۇرۇشى تاقالغان، بۇ خىل ئەسكەرتىشلەرنى كۆرەلمەسلىكىڭىز مۇمكىن. سىستېما تەڭشىكى ← ئۇقتۇرۇش تىن ئاچسىڭىز بولىدۇ.</string>
+    <string name="calls_owner_ask_answered">سۆزلىشىشكە يەتكۈزۈش ئۈچۈن تاپشۇرۇلدى.</string>
+    <string name="calls_owner_ask_withdrawn">سۆزلىشىش ئاخىرلاشتى، بۇ سوئال قايتۇرۇۋېلىندى، ئەمدى جاۋاب بېرىشنىڭ ھاجىتى يوق.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">مۇكانىڭ مەشغۇلاتلىرى</string>
+    <string name="self_notify_channel_desc">مۇكا ئاچقان ياكى سىزگە كۆرسەتمەكچى بولغان مەزمۇنلار</string>
+    <string name="self_notify_open">كۆرۈش</string>
+    <string name="self_screen_notice">مۇكا سىزگە %1$s نى كۆرسەتمەكچى</string>
+    <string name="self_file_notice">مۇكانىڭ سىزگە كۆرسىتىدىغان بىر ھۆججىتى بار</string>
+    <string name="self_file_failed">بۇ ھۆججەتنى ئاچقىلى بولمىدى</string>
+    <string name="self_browser_notice">بىر چېكىپ توركۆرگۈدە %1$s نى ئېچىڭ</string>
+    <string name="self_browser_failed">بۇ تور بەتنى ئاچقىلى بولمىدى</string>
+</resources>

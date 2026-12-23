@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">Tanya tentang layar ini</string>
+    <string name="capsule_arc_talk">Bicara</string>
+    <string name="capsule_arc_type">Ketik</string>
+    <string name="capsule_arc_hide">Sembunyikan</string>
+    <string name="capsule_arc_open_shortcuts">Buka pintasan</string>
+    <string name="capsule_arc_new_chat">Obrolan baru</string>
+    <string name="capsule_arc_voice_call">Panggilan suara</string>
+    <string name="capsule_arc_teach">Ajari Mika</string>
+    <string name="capsule_arc_open_mika">Buka Mika</string>
+    <string name="capsule_arc_progress">Lihat progres · %1$s</string>
+    <string name="capsule_arc_result">Lihat hasil · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">Lihat progres</string>
+    <string name="capsule_arc_result_untitled">Lihat hasil · %1$s</string>
+    <string name="capsule_arc_kept_page">Lihat halaman latar belakang</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="other">Lihat pengingat · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">Kirim langsung</string>
+    <string name="capsule_arc_saved_fill">Isi dulu lalu kirim</string>
+    <string name="capsule_arc_saved_empty">Belum ada tugas tersimpan</string>
+    <string name="capsule_arc_saved_add">Tambahkan di Mika</string>
+    <string name="capsule_arc_talk_foot">Terkirim saat Anda selesai bicara · ketuk kapsul untuk kirim sekarang</string>
+    <string name="capsule_entries_title">Pintasan kapsul</string>
+    <string name="capsule_entries_auto">Muncul sendiri</string>
+    <string name="capsule_entries_status">Lihat progres / Lihat hasil</string>
+    <string name="capsule_entries_status_detail">Di atas saat ada tugas berjalan atau baru selesai</string>
+    <string name="capsule_entries_hide_detail">Selalu di bawah</string>
+    <string name="capsule_entries_auto_foot">Mika menempatkan keduanya sendiri. Tidak bisa diganti atau dihapus.</string>
+    <string name="capsule_entries_fixed">Empat pintasan Anda</string>
+    <string name="capsule_entries_fixed_foot">Ketuk baris untuk menggantinya dengan pintasan lain. Seret pegangan untuk mengubah urutan.</string>
+    <string name="capsule_entries_swap">Ganti “%1$s” dengan</string>
+    <string name="capsule_entries_deleted">Tugas tersimpan yang dihapus</string>
+    <string name="capsule_entries_deleted_detail">Untuk sementara “%1$s” ditampilkan di sini. Ketuk untuk memilih yang lain.</string>
+    <string name="capsule_entries_hold_to_talk">Tahan kapsul untuk bicara</string>
+    <string name="capsule_entries_hold_to_talk_foot">Jika nonaktif, menahan kapsul tidak melakukan apa-apa. “Bicara” di pintasan tetap berfungsi.</string>
+</resources>

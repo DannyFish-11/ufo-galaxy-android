@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">Rekam panggilan di ponsel ini</string>
+    <string name="calls_recording_note">Nonaktif secara default. Merekam lawan bicara dan AI selama panggilan AI, menyimpan audio terenkripsi hanya di ponsel ini, dan tidak pernah mengunggahnya. Putar atau hapus rekaman dari riwayat panggilan; menghapus panggilan juga menghapus rekamannya. Di banyak tempat Anda wajib memberi tahu lawan bicara sebelum merekam—pastikan Anda diizinkan.</string>
+    <string name="calls_recording_play">Putar rekaman</string>
+    <string name="calls_recording_stop">Hentikan</string>
+    <string name="calls_recording_delete">Hapus rekaman</string>
+</resources>

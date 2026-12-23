@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>连接电脑页：从「先选技术」改成「先说能做什么，一键交给电脑上的 AI」</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1240px}
+h2{font-size:17px;font-weight:600;margin:34px 0 4px}
+.sub2{color:#5F6068;font-size:13.5px;line-height:1.6;max-width:1240px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:26px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.card+.card{margin-top:12px}
+.note{font-size:12.5px;color:#8A8B92;line-height:1.55;padding:8px 22px 0}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before,.r+.ex:before,.ex+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.r .t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap}
+.r .c{color:#B0B1B7;font-size:20px;margin-left:2px}
+.r.indent{padding-left:58px}
+.r.sel .t>span{font-weight:600}
+.radio{width:20px;height:20px;border-radius:50%;border:1.6px solid #C4C5CB;flex:none;position:relative}
+.sel .radio{border-color:#1C1C1E}
+.sel .radio:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#1C1C1E}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none;cursor:pointer;transition:.15s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.15s}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:20px;background:#3B7CF5;color:#fff;font-size:14.5px;font-weight:500;cursor:pointer}
+.btn.full{display:flex;height:48px;border-radius:24px;font-size:16px}
+.btn.tonal{background:#EEF0F4;color:#1C1C1E}
+.btn.sm{height:32px;padding:0 13px;font-size:13.5px}
+.acts{display:flex;gap:8px;padding:0 20px 14px}
+.cmd{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#F4F4F6;border-radius:10px;padding:10px 12px;margin:0 20px 10px;line-height:1.5;word-break:break-all}
+.hero{padding:20px 20px 18px}
+.hero .ic{width:44px;height:44px;border-radius:14px;background:#F2F2F5;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.hero .ic.ok{background:#E8F5EC}.hero .ic.ok svg{stroke:#1F8A4C}
+.hero .ic.bad{background:#FDECEC}.hero .ic.bad svg{stroke:#C4352B}
+.hero b{display:block;font-size:19px;font-weight:600}
+.hero p{font-size:14px;color:#6E6F76;line-height:1.6;margin-top:6px}
+.hero .btn{margin-top:16px}
+.hero .hint{font-size:12.5px;color:#8A8B92;line-height:1.55;margin-top:10px;text-align:center}
+.step{padding:16px 20px 4px}
+.step b{font-size:15.5px;font-weight:600;display:flex;gap:10px;align-items:center}
+.step b i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#1C1C1E;color:#fff;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.step p{font-size:13px;color:#6E6F76;line-height:1.55;margin:6px 0 10px 32px}
+.step+.step{border-top:1px solid #EEEEF0}
+.step .cmd,.step .acts{margin-left:32px;padding-left:0}
+.step .cmd{margin-right:0}
+.field{display:flex;align-items:center;gap:14px;padding:14px 20px;font-size:15px}
+.field span{width:72px;flex:none}.field em{font-style:normal;color:#B0B1B7}
+.field+.field{border-top:1px solid #EEEEF0}
+.seg{display:flex;background:#E6E6EA;border-radius:12px;margin:0 16px;padding:3px}
+.seg div{flex:1;text-align:center;font-size:14.5px;padding:8px 0;border-radius:10px;color:#3A3B40}
+.seg .on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pin{position:absolute;right:-2px;width:22px;height:22px;border-radius:50%;background:#E5483D;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #F2F2F5}
+.rel{position:relative}
+.variants{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.variants .card{width:330px;margin:0}
+.notes{margin-top:30px;max-width:1240px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+.notes code{font-size:12.5px;background:#fff;border-radius:5px;padding:1px 5px}
+table{border-collapse:collapse;margin-top:6px;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:8px 14px;border-bottom:1px solid #EEEEF0;text-align:left;vertical-align:top}
+th{background:#F7F7F9;font-weight:600}
+</style></head><body>
+<h1>连接电脑页：先说能做什么，一键交给电脑上的 AI</h1>
+<p class="lead">现在的页面一进来就要回答「CLI / Skill 还是 MCP」「USB、Wi-Fi 还是远程」两道技术题，一共 6 种组合，各有一套步骤；开关、端口、隐私、解锁都收在一个假的「高级设置」行下面。改后：顶上一张卡说清楚这是干什么的、现在连上没有，最大的按钮把一段话复制给电脑上的 AI 让它自己装、自己连；要自己动手的人进子页按人话选；开关平铺成「允许电脑」一组。功能一个不删。按手机 dp 画，1 像素等于 1dp，页面画成整页长图（手机上要滑动）。右边「自己动手连」可以点选项看不同步骤，开关也能点。</p>
+
+<h2>现在</h2>
+<p class="sub2">MCP + USB，展开了「高级设置」。红圈编号对应下面「问题」里的编号。</p>
+<div class="row" id="before"></div>
+
+<h2>改后</h2>
+<div class="row" id="after"></div>
+
+<h2>顶部状态卡的几种样子</h2>
+<p class="sub2">设置首页那一行的值跟着它变：还没连过 / 已连上 显示「已开启」，全部开关都关着显示「已关闭」，出错显示「出错了」。</p>
+<div class="variants" id="variants"></div>
+
+<div class="notes">
+<h4>问题 → 改法</h4>
+<ol>
+<li><b>两道技术选择题挡在最前面</b> → 主路不用选：「复制给电脑上的 AI」，由它判断装 Skill、CLI 还是配 MCP。选择题挪进「自己动手连」子页，改成人话：「在电脑上用什么」（终端命令或 Skill / MCP 客户端）、「手机怎么连电脑」（数据线 / 同一个 Wi-Fi / 外网网关），每个选项下一句说明需要什么。</li>
+<li><b>状态说不清</b> → 顶部卡片分「还没连过电脑」（带一句这功能是干什么的）、「已连上电脑 · 上次请求 14:03 · 经 USB」、「电脑访问已关闭」、出错（写原因，带修复按钮）。</li>
+<li><b>最省事的路藏在 CLI 分支里</b> → 升到首屏最大按钮。复制的那段话要扩一下：现在只讲 CLI / Skill，改成「支持 Skill 就装 Skill，否则按 MCP 文档配」，链接 <code>agent-quickstart.md</code> 并补上 MCP 那一节。</li>
+<li><b>「远程」和 USB 并列</b> → 外网网关要自己部署服务器，降到「自己动手连」的第三个选项，配好后在「更多 › 远程网关」里管理。</li>
+<li><b>「高级设置」是假开关行，里面东西混在一起</b> → 拆成两组平铺：「允许电脑」（经 USB、经 Wi-Fi、查看历史记录、远程亮屏与解锁 + 锁屏凭据）和「更多」（访问令牌、端口、连接通知、远程网关）。每行一句短副标题；明文 HTTP 的提醒只在开了 Wi-Fi 时写一次。图标一项一个，不再混用。</li>
+<li><b>「远程任务记录」单独占一张卡排在第二个，没连过时点进去是空的</b> → 还是原来那个独立子页，不在这页上列任务；改叫「电脑交来的任务」，入口挂在状态卡底部（它记的就是「连上之后电脑做了什么」），右边写共几条，电脑开过任务才出现。</li>
+</ol>
+
+<h4>行和文字的对应（功能都在，只是挪位置、改说法）</h4>
+<table>
+<tr><th>现在</th><th>改后</th></tr>
+<tr><td>等待电脑连接 / 请在电脑上完成下方连接步骤</td><td>还没连过电脑 + 一句用途说明 + 「复制给电脑上的 AI」</td></tr>
+<tr><td>已收到电脑请求 / 上次请求 14:03</td><td>已连上电脑 / 上次请求 14:03 · 经 USB</td></tr>
+<tr><td>远程任务记录（单独一张卡）</td><td>状态卡底部一行「电脑交来的任务 · 12 条 ›」，点进去还是原来的子页（有记录才出现）</td></tr>
+<tr><td>电脑端用法 CLI / Skill · MCP；连接方式 USB · Wi-Fi / VPN · 远程</td><td>子页「自己动手连」：在电脑上用什么 × 手机怎么连电脑</td></tr>
+<tr><td>1. 准备电脑端工具 / 复制安装指引</td><td>首屏主按钮「复制给电脑上的 AI」；子页里的「装好 mika 命令」</td></tr>
+<tr><td>高级设置 › 经 USB 连接、Wi-Fi 和私有网络</td><td>允许电脑 › 经 USB 连接、经 Wi-Fi 连接</td></tr>
+<tr><td>高级设置 › 允许电脑查看历史记录</td><td>允许电脑 › 查看历史记录</td></tr>
+<tr><td>高级设置 › 远程亮屏与解锁 › 允许…、锁屏凭据</td><td>允许电脑 › 远程亮屏与解锁（开了才显示锁屏凭据）</td></tr>
+<tr><td>高级设置 › 监听端口、访问令牌、电脑连接通知</td><td>更多 › 端口、访问令牌（开了 Wi-Fi 或网关才显示）、连接通知</td></tr>
+<tr><td>远程（配对网关表单）</td><td>自己动手连 › 外网网关；配好后 更多 › 远程网关</td></tr>
+</table>
+
+<h4>其他</h4>
+<ul>
+<li>设置搜索里「远程任务记录」「允许电脑查看历史记录」「远程亮屏与解锁」照旧能跳到这页的对应行；不用再先展开高级设置。</li>
+<li>提示文字里「设置 › 连接电脑」的路径不变。</li>
+<li>文档 <code>docs/computer.md</code>、<code>docs/mcp.md</code> 里描述手机这页的句子（「在 设置 › 连接电脑 里打开『网络访问』」「顶部先显示『等待电脑连接』」这类）跟着新说法改。</li>
+</ul>
+</div>
+
+<script>
+const I={
+ desktop:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+ usb:'<path d="M12 21V5M12 5l-2.5 3M12 5l2.5 3M12 14l-4-2.5V9M12 17l4-2.5V12"/><circle cx="8" cy="8.5" r="1"/><rect x="15" y="10.5" width="2" height="2"/><circle cx="12" cy="21" r="1"/>',
+ wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".8"/>',
+ history:'<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8M12 8v4l3 2"/>',
+ lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.5" r="1"/>',
+ hash:'<path d="M9 4L7.5 20M16.5 4L15 20M4.5 9h16M3.5 15h16"/>',
+ cloud:'<path d="M7 18.5a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9.5z"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ tools:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ off:'<path d="M12 3v8"/><path d="M6.4 6.5a8 8 0 1 0 11.2 0"/>',
+ warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+};
+const ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const sw=on=>`<div class="sw ${on?'on':''}" onclick="this.classList.toggle('on')"></div>`;
+// row(icon, title, {sub, value, chev, toggle, cls, right})
+const row=(k,t,o={})=>`<div class="r ${o.cls||''}">${k?ic(k):''}<div class="t"><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</div>${o.value?`<span class="v">${o.value}</span>`:''}${o.right||''}${o.toggle!==undefined?sw(o.toggle):''}${o.chev?'<span class="c">›</span>':''}</div>`;
+const card=(rows,extra='')=>`<div class="card ${extra}">${Array.isArray(rows)?rows.join(''):rows}</div>`;
+const lab=t=>`<div class="lab">${t}</div>`;
+const note=t=>`<div class="note">${t}</div>`;
+const phone=(title,body)=>`<div class="phone"><div class="top">${title}</div>${body}</div>`;
+const pin=(n,top)=>`<div class="pin" style="top:${top}px">${n}</div>`;
+const col=(h,cap,ph)=>`<div class="col"><h3>${h}</h3>${ph}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+const step=(n,t,p,inner='')=>`<div class="step"><b><i>${n}</i>${t}</b>${p?`<p>${p}</p>`:''}${inner}</div>`;
+const acts=(...b)=>`<div class="acts">${b.join('')}</div>`;
+const btn=(t,k='')=>`<span class="btn ${k}">${t}</span>`;
+const cmd=t=>`<div class="cmd">${t}</div>`;
+
+/* ---------- 现在 ---------- */
+const oldStep=(t,p,c,b)=>`<div class="card"><div class="step" style="padding-bottom:14px"><b style="font-weight:500">${t}</b><p style="margin-left:0">${p}</p>${c?`<div class="cmd" style="margin:0 0 10px;background:none;padding:0;font-size:15px">${c}</div>`:''}${btn(b,'sm')}</div></div>`;
+const before=`<div class="rel">${pin(2,18)}${card([row('desktop','等待电脑连接',{sub:'请在电脑上完成下方连接步骤'})])}</div>
+<div style="height:12px"></div><div class="rel">${pin(6,18)}${card([row('clock','远程任务记录',{sub:'电脑在这台手机上开过的任务：何时、经哪条路、做什么'})])}</div>
+<div class="rel">${pin(1,24)}${lab('电脑端用法')}</div><div class="seg"><div>CLI / Skill</div><div class="on">MCP</div></div>
+${lab('连接方式')}<div class="rel">${pin(4,8)}<div class="seg"><div class="on">USB（推荐）</div><div>Wi-Fi / VPN</div><div>远程</div></div></div>
+<div style="height:12px"></div>
+${oldStep('1. 在电脑启动连接','手机连接电脑并授权 USB 调试后，在电脑终端运行。','adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh','复制命令')}
+${oldStep('2. 转发连接','在同一台电脑运行，把客户端连接转发到手机。','adb forward tcp:8765 tcp:8765','复制命令')}
+<div class="rel">${pin(3,18)}${oldStep('3. 设置 MCP 客户端','启动命令会在电脑显示地址和令牌。填入客户端并连接，确认顶部请求时间更新。','','复制设置说明')}</div>
+<div style="height:12px"></div><div class="rel">${pin(5,18)}${card([row('gear','收起高级设置')])}</div><div style="height:12px"></div>
+${card([row('link','经 USB 连接',{sub:'USB 访问已开启',toggle:true}),row('desktop','Wi-Fi 和私有网络',{sub:'允许 Wi-Fi 和私有网络访问，每次请求都需要令牌。<br>网络访问使用明文 HTTP，同一网络里的其他设备可能看到通信内容。只建议在可信网络（家里、自己的热点）中开启。',toggle:false}),row('link','监听端口',{sub:'8765'})])}
+${note('端口 8765。手机重启后 USB 访问会关闭。')}<div style="height:12px"></div>
+${card([row('desktop','允许电脑查看历史记录',{toggle:false}),row('bell','电脑连接通知')])}
+${note('允许电脑查看历史记录:连接的电脑可读取所有对话、运行记录和已录制的 Trace 正文，包括脱敏后的模型请求与回复。适用于 USB 和私有网络连接。<br>电脑连接通知:打开安卓系统里只管这一条通知的开关。在那里关掉或折叠它，电脑连接和其他通知照常可用。')}
+${lab('远程亮屏与解锁')}
+${card([row('desktop','允许远程亮屏与解锁',{toggle:false}),row('key','锁屏凭据',{sub:'未设置 · 仅可解除滑动或无密码锁屏'})])}
+${note('持有 MCP 访问令牌的电脑可以唤醒并解锁这台手机。')}
+${note('默认关闭。凭据加密保存在本机，不发送给模型或电脑。凭据尝试失败一次后暂停后续尝试；重启后请先亲手解锁一次。需先完成手机操作设置。')}`;
+document.getElementById('before').innerHTML=col('现在 · MCP + USB，展开高级设置','两组选项共 6 种组合，各一套步骤；高级设置展开后约三屏长',phone('连接电脑',before));
+
+/* ---------- 改后 ---------- */
+const intro='电脑上的 AI 工具（Claude Code、Codex 这类）可以把事情交给手机上的 Mika 去办，查进度、拿结果。';
+const allow=(o)=>lab('允许电脑')+card([
+  row('usb','经 USB 连接',{sub:'数据线连着、开了 USB 调试的电脑',toggle:true}),
+  row('wifi','经 Wi-Fi 连接',{sub:o.wifi?'同一 Wi-Fi 或私有 VPN 里的电脑，要带令牌':'同一 Wi-Fi 或私有 VPN 里的电脑',toggle:o.wifi}),
+  row('history','查看历史记录',{sub:'对话、运行记录和 Trace',toggle:o.hist}),
+  row('lock','远程亮屏与解锁',{sub:'锁屏时也能接电脑交来的任务',toggle:o.unlock}),
+  ...(o.unlock?[row(null,'锁屏凭据',{sub:'已保存 PIN',chev:true,cls:'indent'})]:[]),
+])+note(o.wifi?'Wi-Fi 连接不加密，只在家里、自己的热点这类信得过的网络里开。手机重启后 USB 连接会关上，电脑再连时会自动打开。':'手机重启后 USB 连接会关上，电脑再连时会自动打开。');
+const more=(o)=>lab('更多')+card([
+  ...(o.wifi?[row('key','访问令牌',{sub:'a1b2c3…9f0e',right:`<span class="btn tonal sm">复制</span><span class="btn tonal sm">换一个</span>`})]:[]),
+  row('hash','端口',{value:'8765',chev:true}),
+  row('bell','连接通知',{chev:true}),
+  row('cloud','远程网关',{value:'未配对',chev:true}),
+]);
+
+const first=card(`<div class="hero"><div class="ic">${ic('desktop')}</div><b>还没连过电脑</b><p>${intro}</p>${btn('复制给电脑上的 AI','full')}<div class="hint">发给它，它会自己装好工具、连上这台手机。<br>手机用数据线连着电脑最省事。</div></div>`)
+ +`<div style="height:12px"></div>`+card([row('tools','自己动手连',{sub:'用终端命令或 MCP 客户端，一步步来',chev:true})])
+ +allow({wifi:false,hist:false,unlock:false})+more({wifi:false});
+
+const connected=card(`<div class="hero"><div class="ic ok">${ic('check')}</div><b>已连上电脑</b><p>上次请求 14:03 · 经 USB</p></div>`
+   +`<div class="r" style="border-top:1px solid #EEEEF0">${ic('clock')}<div class="t"><span>电脑交来的任务</span></div><span class="v">12 条</span><span class="c">›</span></div>`)
+ +lab('再连一台电脑')+card([row('copy','复制给电脑上的 AI',{value:'复制'}),row('tools','自己动手连',{chev:true})])
+ +allow({wifi:true,hist:true,unlock:true})+more({wifi:true});
+
+document.getElementById('after').innerHTML=
+ col('改后 · 第一次来','一句话说清楚用途，一个按钮交给电脑上的 AI；开关平铺',phone('连接电脑',first))+
+ col('改后 · 已经连上','状态变绿；「电脑交来的任务」是子页，入口挂在状态卡底部；开了 Wi-Fi 才出现令牌',phone('连接电脑',connected))+
+ col('改后 · 自己动手连（子页，可点）','两个问题都用人话，选完下面换成对应步骤',`<div class="phone" id="manual"></div>`);
+
+/* ---------- 自己动手连（交互） ---------- */
+let S={use:1,via:0,wifi:false};
+const radio=(t,sub,on,fn)=>`<div class="r ${on?'sel':''}" style="cursor:pointer" onclick="${fn}"><div class="radio"></div><div class="t"><span>${t}</span><small>${sub}</small></div></div>`;
+function stepsFor(){
+  const cli=S.use===0;
+  if(S.via===2) return card(`<div class="step" style="padding-bottom:6px"><b><i>1</i>在网关网页生成配对码</b><p>网关要你自己在公网服务器上部署，它把电脑的请求转到手机上。</p></div>`+
+    `<div class="field"><span>网关地址</span><em>https://mika.example.com</em></div><div class="field"><span>配对码</span><em>网关生成的一次性配对码</em></div>`+acts(btn('配对网关','sm'))+
+    `<div class="step"><b><i>2</i>${cli?'在电脑上连接':'添加到 MCP 客户端'}</b><p>配对成功后这里出现${cli?'连接命令和令牌':'「复制配置」'}。</p></div>`);
+  if(S.via===1&&!S.wifi) return card(step(1,'打开「经 Wi-Fi 连接」','电脑和手机要在同一个 Wi-Fi 或私有 VPN 里。连接不加密，只在家里、自己的热点这类网络里开。',acts(`<span class="btn sm" onclick="S.wifi=true;draw()">打开</span>`))+
+    `<div class="step" style="opacity:.4"><b><i>2</i>选电脑能访问的地址</b><p></p></div><div class="step" style="opacity:.4"><b><i>3</i>${cli?'在电脑上连接':'添加到 MCP 客户端'}</b><p></p></div>`);
+  if(S.via===1){
+    const addr=`<div style="margin:0 0 8px 32px">${['192.168.1.23:8765','100.64.0.5:8765（私有 VPN）'].map((a,i)=>`<div class="r ${i?'':'sel'}" style="padding:6px 0;min-height:0;font-size:14px;gap:10px"><div class="radio"></div><span>${a}</span></div>`).join('')}</div>`;
+    return card(step(1,'已打开「经 Wi-Fi 连接」','在上一页「允许电脑」里可以关掉。')+step(2,'选电脑能访问的地址','',addr)+
+      (cli?step(3,'在电脑上连接','先把令牌存进电脑上的一个文件，再运行下面的命令；成功后上一页顶部变成「已连上电脑」。',cmd('mika connect --url http://192.168.1.23:8765 --token-file ~/.mika-token')+acts(btn('复制命令','sm'),btn('复制令牌','sm tonal')))
+          :step(3,'添加到 MCP 客户端','复制的配置里带着地址和令牌，粘到客户端的 MCP 设置里。',acts(btn('复制配置','sm'),btn('看一眼配置','sm tonal')))));
+  }
+  if(cli) return card(step(1,'装好 mika 命令','按安装指南在电脑上装；用 Skill 的话不用另装，它自带同样的脚本。',acts(btn('复制安装指南链接','sm')))+
+    step(2,'插着数据线运行','它会自己打开手机这边的连接，并验证能不能用。',cmd('mika connect')+acts(btn('复制命令','sm'))));
+  return card(step(1,'在电脑上启动连接','手机插着数据线、允许了 USB 调试，在电脑终端运行。',cmd('adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh')+acts(btn('复制命令','sm')))+
+    step(2,'把端口转到手机','在同一台电脑上运行。',cmd('adb forward tcp:8765 tcp:8765')+acts(btn('复制命令','sm')))+
+    step(3,'添加到 MCP 客户端','地址填 http://127.0.0.1:8765/mcp，令牌用第 1 步在电脑上打印出来的那个。',acts(btn('复制设置说明','sm'))));
+}
+function draw(){
+  document.getElementById('manual').innerHTML=`<div class="top">自己动手连</div>`+
+  lab('在电脑上用什么')+card([
+    radio('终端命令或 Skill','mika 命令；Skill 带着同样的脚本',S.use===0,'S.use=0;draw()'),
+    radio('MCP 客户端','Claude Desktop、Cursor 这类支持 MCP 的应用',S.use===1,'S.use=1;draw()')])+
+  lab('手机怎么连电脑')+card([
+    radio('数据线（推荐）','电脑上装了 adb，手机开了 USB 调试',S.via===0,'S.via=0;draw()'),
+    radio('同一个 Wi-Fi','或同一个私有 VPN',S.via===1,'S.via=1;draw()'),
+    radio('外网网关','要自己在服务器上部署网关',S.via===2,'S.via=2;draw()')])+
+  lab('步骤')+stepsFor()+note('做完回到上一页，顶部变成「已连上电脑」就好了。');
+}
+draw();
+
+/* ---------- 状态卡变体 ---------- */
+const hero=(k,cls,t,p,extra='')=>card(`<div class="hero"><div class="ic ${cls}">${ic(k)}</div><b>${t}</b><p>${p}</p>${extra}</div>`);
+document.getElementById('variants').innerHTML=
+ hero('desktop','','还没连过电脑',intro,btn('复制给电脑上的 AI','full'))+
+ hero('check','ok','已连上电脑','上次请求 14:03 · 经 USB')+
+ hero('off','','电脑访问已关闭','下面「允许电脑」里的连接方式都关着，电脑连不上。打开其中一个就行。')+
+ hero('warn','bad','没能开启','端口 8765 被手机上别的服务占着。',`<span class="btn sm" style="margin-top:12px">换个端口</span>`)+
+ hero('cloud','','正在重连远程网关','连接断开了，Mika 会自己重连。');
+</script>
+</body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>没经过前台的任务 · 对话页也用任务卡片 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+h2{font-size:16px;font-weight:600;margin:34px 0 12px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:22px;max-width:1180px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:#5F6068;margin-bottom:8px;width:376px;line-height:1.5;min-height:36px}
+.phone{width:376px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:0 14px 16px;position:relative}
+.bar{height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;margin:0 -14px 6px;border-bottom:.5px solid rgba(0,0,0,.06)}
+.tm{font-size:12px;color:#9A9BA3;text-align:center;margin:6px 0 8px}
+.src{font-size:12px;color:#9A9BA3;text-align:right;margin:2px 4px 4px}
+.ub{margin-left:auto;width:fit-content;max-width:80%;background:#EBF3FE;border-radius:16px;padding:9px 13px;font-size:14px;line-height:20px;margin-bottom:10px}
+.ans{background:#F4F5F7;border-radius:16px;padding:9px 12px;font-size:14px;line-height:22px;color:#2B2E34;margin-bottom:10px;width:fit-content;max-width:100%}
+.ans.wide{width:auto}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden;margin-bottom:10px}
+.card.need{box-shadow:0 0 0 1px #FF9F0A}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
+.mid{flex:1;min-width:0}
+.title{font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.line{font-size:13px;line-height:18px;color:#5F6068;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line.warn{color:#B86E00}
+.clk{font-size:13px;color:#9A9BA3;font-variant-numeric:tabular-nums;flex:none}
+.chev{flex:none;width:16px;height:16px}
+.ft{display:flex;justify-content:space-between;border-top:.5px solid rgba(0,0,0,.07);padding:0 14px}
+.ft span{font-size:13px;line-height:36px;font-weight:500;color:#5F6068}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;position:relative}
+.dot.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;animation:pl 1.6s linear infinite}
+@keyframes pl{from{transform:scale(.5);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.steps{padding:0 14px 8px 14px}
+.st{display:flex;gap:10px;align-items:flex-start;padding:3px 0}
+.st .sd{width:6px;height:6px;border-radius:3px;background:#C7C8CE;margin:7px 1px 0;flex:none}
+.st.cur .sd{background:#1C1C1E}
+.st .tx{flex:1;font-size:13px;line-height:20px;color:#5F6068}
+.st.cur .tx{color:#1C1C1E}
+.st .t{font-size:12px;color:#9A9BA3;line-height:20px;font-variant-numeric:tabular-nums}
+.q{margin:0 14px 10px;background:#F4F5F7;border-radius:12px;padding:10px 12px}
+.q .qt{font-size:13px;line-height:19px;color:#1C1C1E;margin-bottom:8px}
+.q .bt{display:flex;gap:8px;flex-wrap:wrap}
+.q .bt span{font-size:13px;padding:6px 14px;border-radius:15px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.q .bt span.pri{background:#1C1C1E;color:#fff;box-shadow:none}
+.done{display:flex;align-items:center;gap:8px;padding:4px 0 4px 2px;font-size:13px;color:#5F6068;margin-bottom:6px}
+.done .ic{width:18px;height:18px;border-radius:9px;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;flex:none}
+.done .f{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.composer{margin:14px -2px 0;height:44px;border-radius:22px;background:#F4F5F7;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#9A9BA3}
+/* 旧样式 */
+.old-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin:4px 0 6px}
+.old-h i{width:8px;height:8px;border-radius:4px;background:#E5483D}
+.old-btns{display:flex;gap:10px;margin:8px 0 12px}
+.old-btns span{flex:1;text-align:center;font-size:14px;font-weight:600;padding:10px 0;border-radius:12px;background:#F0F0F3}
+.old-btns span.pri{background:#1C1C1E;color:#fff}
+.old-run{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:4px 0 6px}
+.old-run i{width:8px;height:8px;border-radius:4px;background:#0A7CFF}
+.old-run .c{margin-left:auto;font-weight:400;color:#9A9BA3;font-size:12px}
+.old-step{border-left:1.5px solid #D0D1D6;margin-left:3px;padding:2px 0 2px 12px;font-size:13px;line-height:19px}
+.old-step small{display:block;color:#9A9BA3;font-size:12px}
+.old-note{font-size:12px;color:#9A9BA3;margin:8px 0 4px}
+.red{outline:2px dashed #E5483D;outline-offset:3px;border-radius:10px}
+.ann{font-size:12px;color:#5F6068;margin-top:8px;width:376px;line-height:1.6}
+.ann b{color:#1C1C1E}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:7px 12px;text-align:left;border-bottom:.5px solid #E8E8EC;vertical-align:top;line-height:1.5}
+th{background:#F7F7F9;font-weight:600}
+</style></head><body>
+<h1>没经过前台的任务:对话页也画成「气泡 + 任务卡片 + 回话」</h1>
+<div class="lead"><ul>
+<li><b>问题</b>:电脑交来的任务(MCP,比如 Today)、渠道消息、定时任务、悬浮胶囊、浏览器页面提问、小应用 —— 这几个入口不经过前台,任务直接跑在一条看得见的对话里,对话页给这一轮用的还是老的整段运行视图:「已确认目标 x/y」+ 步骤长列、「在后台进行,可以继续用手机」、结束后「没有完成」红点 + 「重新开始 / 从断点继续」。同一个 App 里两套长相。</li>
+<li><b>改法</b>:入口怎么跑一概不动(续聊、回答、停止、MCP 查进度都照旧),只改对话页怎么画这一轮 —— 和前台派出的事一模一样:<b>交来的话</b>是右边的气泡(不是你在这页打的字,气泡上方一行灰字写从哪来);下面<b>同一张任务卡片</b>(在做、排队、要你处理都在卡里);办完收成一行,<b>结果</b>写在下面的灰块里。</li>
+<li><b>删掉</b>:老的运行视图和停止摘要整套。「重新开始 / 从断点继续」两个按钮也不留:想再来,就在下面说「继续」,前台接着办 —— 和前台派的事没办成时一样。</li>
+<li>为什么不把这些任务改成「走前台」:MCP 要能在同一条对话里续聊、按任务编号查进度,渠道要原路回消息;改道会动到这些已经在用的行为。只改画法,零行为风险。</li>
+</ul></div>
+
+<h2>电脑交来的任务(Today → Mika)· 在做</h2>
+<div class="grid">
+<div><div class="cap">现在(真机上看到的)</div><div class="sub">目标当成你的话;下面是老的运行块:蓝点标题、步骤竖线、「查看过程」、后台提示。和前台的任务卡片完全两样。</div>
+<div class="phone"><div class="bar">汽水音乐看广告领VIP</div>
+<div class="ub">打开「汽水音乐」App,找到看广告领取 VIP 的入口,看完广告领取 1 天 VIP 会员。如果需要我本人登录、支付或确认,先停下来告诉我。</div>
+<div class="red">
+<div class="old-run"><i></i>已确认目标 0/2<span class="c">1:00</span></div>
+<div class="old-step">打开「汽水音乐」<small>没成功</small></div>
+<div class="old-step">等另一个任务用完汽水音乐</div>
+<div style="font-size:12px;color:#5F6068;margin:6px 0">查看过程 ›</div>
+<div class="old-note">在后台进行,可以继续用手机。点小画面可以放大看。</div>
+</div>
+<div class="composer">打字插话,或按住说话</div>
+</div></div>
+
+<div><div class="cap">改后</div><div class="sub">气泡上方「电脑交来」;下面就是前台那张卡片:呼吸点、名字(对话标题)、此刻这一步、用时、最近几步、停止 / 查看过程。</div>
+<div class="phone"><div class="bar">汽水音乐看广告领VIP</div>
+<div class="tm">今天 18:20</div>
+<div class="src">电脑交来</div>
+<div class="ub">打开「汽水音乐」App,找到看广告领取 VIP 的入口,看完广告领取 1 天 VIP 会员。如果需要我本人登录、支付或确认,先停下来告诉我。</div>
+<div class="card">
+<div class="hd"><span class="dot pulse" style="background:#1C1C1E;color:#1C1C1E"></span><div class="mid"><span class="title">汽水音乐看广告领VIP</span><div class="line">点 我的 · 领会员</div></div><span class="clk">1:02</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M7 14l5-5 5 5"/></svg></div>
+<div class="steps">
+<div class="st"><span class="sd"></span><span class="tx">打开 汽水音乐</span><span class="t">0:08</span></div>
+<div class="st"><span class="sd"></span><span class="tx">点 我的</span><span class="t">0:41</span></div>
+<div class="st cur"><span class="sd"></span><span class="tx">点 我的 · 领会员</span><span class="t">0:58</span></div>
+</div>
+<div class="ft"><span>停止</span><span>查看过程 ›</span></div>
+</div>
+<div class="composer">问 Mika</div>
+</div></div>
+
+<div><div class="cap">改后 · 要你处理</div><div class="sub">问题和按钮在卡里,和前台的事一样;同意、接管、解锁也是这一块。只有这时带橙色。</div>
+<div class="phone"><div class="bar">汽水音乐看广告领VIP</div>
+<div class="src">电脑交来</div>
+<div class="ub">打开「汽水音乐」App,找到看广告领取 VIP 的入口,看完广告领取 1 天 VIP 会员。……</div>
+<div class="card need">
+<div class="hd"><span class="dot pulse" style="background:#FF9F0A;color:#FF9F0A"></span><div class="mid"><span class="title">汽水音乐看广告领VIP</span><div class="line warn">要先登录吗?</div></div><span class="clk">1:40</span></div>
+<div class="q"><div class="qt">「汽水音乐」要求先登录才能领会员。要我用手机号验证码登录,还是先停下?</div>
+<div class="bt"><span class="pri">用验证码登录</span><span>先停下</span></div></div>
+<div class="ft"><span>停止</span><span>查看过程 ›</span></div>
+</div>
+<div class="composer">问 Mika</div>
+</div></div>
+</div>
+
+<h2>电脑交来的任务 · 办完以后</h2>
+<div class="grid">
+<div><div class="cap">现在 · 没办成</div><div class="sub">红点「没有完成」+ 原因 + 两个大按钮。</div>
+<div class="phone"><div class="bar">汽水音乐看广告领VIP</div>
+<div class="ub">打开「汽水音乐」App,找到看广告领取 VIP 的入口……</div>
+<div class="red">
+<div class="old-h"><i></i>没有完成</div>
+<div class="ans wide">「汽水音乐」现在被另一个任务占用:返回 app_in_use_by_other_task,等待 60 秒后仍超时未释放,无法进入 App。因此找到看广告领 VIP 的入口(目标1)和看完广告领取 1 天 VIP(目标2)都还没做,进度 0/2。</div>
+<div class="old-btns"><span>重新开始</span><span class="pri">从断点继续</span></div>
+</div>
+<div class="composer">问 Mika</div>
+</div></div>
+
+<div><div class="cap">改后 · 没办成</div><div class="sub">卡片收成一行「✕ 名字 · 没办成」,原因写在下面的灰块里。想再来就直接说。</div>
+<div class="phone"><div class="bar">汽水音乐看广告领VIP</div>
+<div class="src">电脑交来</div>
+<div class="ub">打开「汽水音乐」App,找到看广告领取 VIP 的入口……</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span class="f">汽水音乐看广告领VIP · 没办成</span><span>查看过程</span></div>
+<div class="ans wide">「汽水音乐」现在被另一个任务占用:返回 app_in_use_by_other_task,等待 60 秒后仍超时未释放,无法进入 App。因此找到看广告领 VIP 的入口(目标1)和看完广告领取 1 天 VIP(目标2)都还没做,进度 0/2。</div>
+<div class="composer">问 Mika</div>
+</div></div>
+
+<div><div class="cap">改后 · 办好了,接着在这条对话里说</div><div class="sub">办好收成「✓ 名字 · 办好了」,回答在灰块里。你在这页接着说,前台回话、派新的一件,上下两段长得一样。</div>
+<div class="phone"><div class="bar">汽水音乐看广告领VIP</div>
+<div class="src">电脑交来</div>
+<div class="ub">打开「汽水音乐」App,找到看广告领取 VIP 的入口……</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">汽水音乐看广告领VIP · 办好了</span><span>查看过程</span></div>
+<div class="ans">领到了:看完 30 秒广告,汽水音乐 VIP 已延长 1 天,到期时间 12 月 16 日 18:22。</div>
+<div class="ub">明天这个时候再领一次</div>
+<div class="ans">好,明天 18:20 我再去领一次,到时候告诉你结果。</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">设定明天领汽水音乐VIP · 办好了</span><span>查看过程</span></div>
+<div class="composer">问 Mika</div>
+</div></div>
+</div>
+
+<h2>其他入口:只差气泡上方那行来源</h2>
+<div class="grid">
+<div><div class="cap">定时任务到点</div><div class="sub">每到点一次就是一轮:「定时任务」+ 当时交给任务的话 + 卡片。</div>
+<div class="phone"><div class="bar">每天早上看天气</div>
+<div class="tm">今天 8:00</div>
+<div class="src">定时任务</div>
+<div class="ub">查一下今天北京的天气,要带伞就提醒我</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">每天早上看天气 · 办好了</span><span>查看过程</span></div>
+<div class="ans">北京今天多云转小雨,14–19℃,下午 3 点后有雨,记得带伞。</div>
+</div></div>
+
+<div><div class="cap">渠道发来(微信 / 飞书 / Telegram…)</div><div class="sub">来源写渠道名;结果照旧原路回消息,对话页这边同样是卡片。</div>
+<div class="phone"><div class="bar">微信 · 文件传输助手</div>
+<div class="src">从微信发来</div>
+<div class="ub">帮我把今天的步数截个图发给我</div>
+<div class="card">
+<div class="hd"><span class="dot" style="background:#C7C8CE"></span><div class="mid"><span class="title">截今天的步数</span><div class="line">排队中 · 前面还有 1 件</div></div></div>
+<div class="ft"><span>停止</span><span>查看过程 ›</span></div>
+</div>
+</div></div>
+
+<div><div class="cap">悬浮胶囊 / 浏览器页面提问</div><div class="sub">本来就是你自己打的字,不加来源行;浏览器那条气泡照旧带「网页 · 网站」。</div>
+<div class="phone"><div class="bar">关掉蓝牙</div>
+<div class="ub">关掉蓝牙</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">关掉蓝牙 · 办好了</span><span>查看过程</span></div>
+<div class="ans">蓝牙已关。</div>
+</div></div>
+</div>
+
+<h2>来源那一行写什么</h2>
+<table>
+<tr><th>入口</th><th>气泡上方</th><th>备注</th></tr>
+<tr><td>电脑交来(MCP)</td><td>电脑交来</td><td>沿用「设置 › 连接电脑」里已经在用的说法</td></tr>
+<tr><td>渠道消息</td><td>从{渠道名}发来</td><td>微信、飞书、Telegram、Discord……</td></tr>
+<tr><td>定时任务 / 条件触发</td><td>定时任务</td><td></td></tr>
+<tr><td>小应用</td><td>小应用「{名字}」</td><td>小应用里点「问 Mika」、接受建议</td></tr>
+<tr><td>悬浮胶囊、浏览器页面提问、在这页打的字</td><td>(不加)</td><td>都是你自己打的</td></tr>
+</table>
+<div class="ann" style="width:auto;max-width:1100px;margin-top:14px">
+<b>不变的</b>:任务怎么跑、在哪条对话里跑、MCP 的续聊和查进度、渠道回消息、小画面、侧栏「进行中」、「查看过程」页(看全部步骤、截图)。插话照旧是气泡下面一行小字。<br>
+<b>删掉的</b>:对话页里老的运行块(目标清单、步骤竖线、后台提示)、结束摘要(「没有完成」「已停止」标题、「重新开始 / 从断点继续」)、排队 / 等解锁 / 要你回答这几张旧样式的卡;13 种语言里只有它们用的文案和对应测试。问题卡、同意 / 接管的那一块前台卡片里还在用,保留。
+</div>
+</body></html>

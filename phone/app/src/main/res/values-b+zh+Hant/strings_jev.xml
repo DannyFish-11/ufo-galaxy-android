@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">決策模型 · Jev</string>
+    <string name="jev_enabled">使用決策模型</string>
+    <string name="jev_privacy">開啟後，你的請求和近期對話會傳給這家服務商；出錯時退回原本的模型。</string>
+    <string name="jev_provider">服務商</string>
+    <string name="jev_endpoint">完整介面</string>
+    <string name="jev_model">模型 ID</string>
+    <string name="jev_endpoint_note">填完整的介面 URL；除本機服務外要用 HTTPS。</string>
+    <string name="jev_invalid">請填寫有效介面與模型 ID。開啟或測試還需要 API Key。</string>
+    <string name="jev_apply_note">儲存後從新任務起生效。</string>
+    <string name="jev_test">測試連線</string>
+    <string name="jev_test_note">只傳一句固定的問候，不傳你的對話、螢幕或記憶。</string>
+    <string name="jev_details">Google 預設走 Gemini Developer API（generativelanguage.googleapis.com），模型 gemini-decision-1；最多 1,000 個問題，256K 上下文。API 金鑰加密存在這支手機上。主模型、看圖模型和輕量模型仍各自設定，不受這裡影響。</string>
+    <string name="jev_test_success">連線成功，合成測試選擇正確。</string>
+    <string name="jev_test_failed">測試失敗，請檢查介面、模型、API Key 和網路。</string>
+    <string name="jev_saved">已儲存，新任務將使用這些設定。</string>
+    <string name="jev_save_failed">儲存失敗，原先儲存的設定維持不變。</string>
+    <string name="jev_google_endpoint_note">Key 留空就沿用「模型」裡的 Gemini 金鑰。每 100 萬輸入 token 0.10 美元，輸出免費。</string>
+    <string name="jev_aiplatform_unsupported">不支援 Google Cloud AI Platform 端點（aiplatform.googleapis.com）。請改用 Gemini Developer API（generativelanguage.googleapis.com）和 Gemini API 金鑰。</string>
+</resources>

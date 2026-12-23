@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">Abrir directamente la página de destino</string>
+    <string name="dev_deep_links_sub">Va directo con un enlace</string>
+    <string name="dev_grounding">Localización visual verificada</string>
+    <string name="dev_grounding_sub">Actívalo cuando el modelo de visión %1$s se haya probado y localice las cosas con precisión; desactivado, las posiciones que marca necesitan otra comprobación antes de que Mika toque.</string>
+    <string name="dev_experiments">Experimentos</string>
+    <string name="dev_run_log">Registros de ejecución</string>
+    <string name="dev_tools">Herramientas</string>
+    <string name="dev_device_files">Importar archivos del dispositivo</string>
+    <string name="dev_autonomy">Modo autónomo</string>
+    <string name="dev_autonomy_sub">Activado, Mika no pregunta antes de pagar, llamar ni desinstalar o restablecer apps</string>
+</resources>

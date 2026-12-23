@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">فتح الصفحة المطلوبة مباشرة</string>
+    <string name="dev_deep_links_sub">يذهب مباشرة عبر رابط</string>
+    <string name="dev_grounding">تم التحقق من تحديد المواقع بالرؤية</string>
+    <string name="dev_grounding_sub">فعّل هذا الخيار بعد اختبار نموذج الرؤية %1$s للتأكد من دقته في تحديد العناصر؛ وعند إيقافه، تحتاج المواضع التي يحددها إلى أدلة أخرى قبل أن تنقر عليها Mika.</string>
+    <string name="dev_experiments">التجارب</string>
+    <string name="dev_run_log">سجلات التشغيل</string>
+    <string name="dev_tools">أدوات</string>
+    <string name="dev_device_files">استيراد ملفات الجهاز</string>
+    <string name="dev_autonomy">الوضع المستقل</string>
+    <string name="dev_autonomy_sub">عند التشغيل لا يسأل Mika قبل الدفع أو الاتصال أو إلغاء تثبيت التطبيقات وإعادة ضبطها</string>
+</resources>

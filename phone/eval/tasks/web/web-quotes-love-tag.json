@@ -1,0 +1,23 @@
+{
+  "id": "web-quotes-love-tag",
+  "goal": "用网页打开 https://quotes.toscrape.com/tag/love/ ，带 love 标签的名言一共有多少条？其中哪位作者的最多、有几条？",
+  "apps": [],
+  "category": "read",
+  "partition": "holdout",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "answer_regex",
+      "pattern": "14"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "Marilyn\\s*Monroe|玛丽莲"
+    }
+  ],
+  "maxSteps": 25,
+  "timeoutSec": 420,
+  "note": "公开的爬虫练习站,内容固定。答案:共 14 条(第一页 10 条、第二页 4 条),Marilyn Monroe 最多,3 条。要翻到第二页才数得全。2026-12-10 核对。"
+}

@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">Credencial del bloqueo de pantalla</string>
+    <string name="device_access_pin_saved">PIN guardado · toca para reemplazarlo</string>
+    <string name="device_access_password_saved">Contraseña guardada · toca para reemplazarla</string>
+    <string name="device_access_blocked">Desbloqueo en pausa · revisa la credencial y vuelve a guardarla en este teléfono</string>
+    <string name="device_access_clear">Quitar la credencial guardada</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Contraseña</string>
+    <string name="device_access_value">Credencial</string>
+    <string name="device_access_value_hint">Introduce tu bloqueo de pantalla actual</string>
+    <string name="device_access_repeat">Confirmar</string>
+    <string name="device_access_repeat_hint">Introdúcela otra vez</string>
+    <string name="device_access_pin_hint">Usa el PIN actual de 4 a 16 dígitos. Si vuelves a guardarlo, se permite un nuevo intento tras un fallo.</string>
+    <string name="device_access_password_hint">Usa la contraseña actual de 4 a 64 caracteres: letras inglesas, números, espacios y símbolos ASCII comunes. No se admiten otros caracteres ni patrones de desbloqueo.</string>
+    <string name="device_access_save_failed">No se pudo guardar. Revisa el almacenamiento del teléfono e inténtalo de nuevo.</string>
+    <string name="device_local_title">Encender y desbloquear</string>
+    <string name="device_local_sub">Con el teléfono bloqueado, las tareas de Mika y las que llegan de apps de chat y ordenadores pueden continuar</string>
+    <string name="device_virtual_display_title">Trabajar en la pantalla virtual con el teléfono bloqueado</string>
+    <string name="device_virtual_display_sub">Las tareas siguen usando apps en la pantalla oculta de Mika, sin encender ni desbloquear el teléfono</string>
+    <string name="device_local_credential_missing">Aún no se guardó la contraseña de bloqueo. Toca para guardarla</string>
+    <string name="device_local_unlock_failed">La tarea no pudo activar ni desbloquear el teléfono. Desbloquéalo tú mismo, o revisa «Encender y desbloquear» y la credencial del bloqueo de pantalla guardada en Ajustes › Control del teléfono.</string>
+    <string name="device_unlock_keys_refused">La tarea llegó al PIN o la contraseña del bloqueo de pantalla, pero Android rechazó las pulsaciones de teclas de Mika, así que no se escribió nada. No cuenta como un intento fallido; la próxima tarea lo volverá a intentar. %1$s</string>
+    <string name="device_local_unlock_paused">El desbloqueo automático está en pausa. Para reanudarlo, vuelve a guardar la credencial del bloqueo de pantalla en Ajustes › Control del teléfono.</string>
+    <string name="device_access_unlock_unsupported">No disponible en este teléfono · en versiones anteriores a Android 13, Mika no puede introducir el PIN o la contraseña de bloqueo, así que no puede ejecutarse con el teléfono bloqueado. Desbloquéalo tú primero</string>
+</resources>

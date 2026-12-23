@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">Mushu ëkranni sorash</string>
+    <string name="capsule_arc_talk">Sözlesh</string>
+    <string name="capsule_arc_type">Xet yëzish</string>
+    <string name="capsule_arc_hide">Yoshurush</string>
+    <string name="capsule_arc_open_shortcuts">Kirish ëghizlirini yëyish</string>
+    <string name="capsule_arc_new_chat">Yëngi söhbet</string>
+    <string name="capsule_arc_voice_call">Awazliq sözlishish</string>
+    <string name="capsule_arc_teach">Mukagha ögitish</string>
+    <string name="capsule_arc_open_mika">Mukani ëchish</string>
+    <string name="capsule_arc_progress">Ilgirileshni körüsh · %1$s</string>
+    <string name="capsule_arc_result">Netijini körüsh · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">Ilgirileshni körüsh</string>
+    <string name="capsule_arc_result_untitled">Netijini körüsh · %1$s</string>
+    <string name="capsule_arc_kept_page">Arqa supidiki tor betni körüsh</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="one">Eskertishni körüsh · %1$d dane</item>
+        <item quantity="other">Eskertishni körüsh · %1$d dane</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">Biwasite ewetish</string>
+    <string name="capsule_arc_saved_fill">Awwal toldurup andin ewetish</string>
+    <string name="capsule_arc_saved_empty">Tëxi da\'im ishlitilidighan wezipe yoq</string>
+    <string name="capsule_arc_saved_add">Mukagha kirip qoshush</string>
+    <string name="capsule_arc_talk_foot">Sözlep bolghanda aptomatik ewetilidu, kapsulni cheksingiz derhal ewetilidu</string>
+    <string name="capsule_entries_title">Kapsul ëchilghandin këyinki kirish ëghizliri</string>
+    <string name="capsule_entries_auto">Aptomatik körünidu</string>
+    <string name="capsule_entries_status">Ilgirileshni körüsh / netijini körüsh</string>
+    <string name="capsule_entries_status_detail">Wezipe dawamlishiwatqanda yaki emdila tamamlan\'ghanda, eng üstide körünidu</string>
+    <string name="capsule_entries_hide_detail">Hemishe eng astida turidu</string>
+    <string name="capsule_entries_auto_foot">Bu ikkisini Muka ehwalgha qarap orunlashturidu, almashturghilimu, öchürgilimu bolmaydu.</string>
+    <string name="capsule_entries_fixed">Muqim töt dane</string>
+    <string name="capsule_entries_fixed_foot">Bir qurni chëkip bashqa kirish ëghizigha almashturung; tutquchni bësip turup üsti-astigha sörep, tertipni tengsheng.</string>
+    <string name="capsule_entries_swap">«%1$s» ni buninggha almashturush</string>
+    <string name="capsule_entries_deleted">Öchürülgen da\'im ishlitilidighan wezipe</string>
+    <string name="capsule_entries_deleted_detail">Yelpügüchsiman tizimlikte waqtinche «%1$s» ornigha ishlitilidu, bashqisigha almashturush üchün bu yerni chëking</string>
+    <string name="capsule_entries_hold_to_talk">Kapsulni uzun bësip biwasite sözlesh</string>
+    <string name="capsule_entries_hold_to_talk_foot">Taqalghandin këyin kapsulni uzun bassingiz hëch ish bolmaydu; yelpügüchsiman tizimliktiki «sözlesh» ni adettikidek ishletkili bolidu.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">Xaraktër</string>
+    <string name="persona_default">Köngüldiki</string>
+    <string name="persona_default_sub">Mukaning adettiki sözlesh usuli</string>
+    <string name="persona_prompt">Körsetme</string>
+    <string name="persona_prompt_hint">Teleppuz, uzunluq, söz ishlitish, format……</string>
+    <string name="persona_counter">%1$d herp</string>
+    <string name="persona_prompt_too_long">Körsetme bek uzun (eng köp bolghanda %1$d herp).</string>
+    <string name="persona_save_failed">Xaraktërni saqlash meghlup boldi.</string>
+    <string name="persona_style_base">Asasiy uslub we teleppuz</string>
+    <string name="persona_base_crisp">Ixcham</string>
+    <string name="persona_base_warm">Dostane</string>
+    <string name="persona_base_playful">Janliq</string>
+    <string name="persona_opt_emoji">Chiray ipade belgiliri</string>
+    <string name="persona_opt_length">Jawab uzunluqi</string>
+    <string name="persona_opt_progress">Ilgirilesh chüshendürüshi</string>
+    <string name="persona_level_less">Azraq</string>
+    <string name="persona_level_default">Köngüldiki</string>
+    <string name="persona_level_more">Köprek</string>
+    <string name="persona_length_less">Tëximu qisqa</string>
+    <string name="persona_length_more">Tëximu tepsiliy</string>
+    <string name="persona_progress_less">Qisqa</string>
+    <string name="persona_progress_more">Tepsiliy</string>
+    <string name="persona_base_crisp_sub">Awwal netije ëytilidu, jümliler qisqa, tekellup yoq</string>
+    <string name="persona_base_warm_sub">Tonush ademdek tebi\'iy, heddidin ziyade qizghin emes</string>
+    <string name="persona_base_playful_sub">Sel yënikrek, azraq shoxluq qoshsimu bolidu</string>
+    <string name="persona_opt_length_about">Ish pütkendin këyinki jawabning qanchilik uzun yëzilidighanliqi.</string>
+    <string name="persona_opt_progress_about">Ish bëjiriwatqanda her bir qedemning yënidiki jümlining qanchilik yëzilidighanliqi.</string>
+    <string name="persona_my_style">Mëning uslubum</string>
+    <string name="persona_adjusted">Tengsheldi</string>
+    <string name="persona_applies_note">Peqet Mukaning qandaq sözlishinila özgertidu, këyinki uchurdin bashlap küchke ige bolidu.</string>
+    <string name="persona_nickname">Atilishi</string>
+    <string name="persona_nickname_about">Muka özini tilgha alghanda ishlitidighan isim, bosh qaldurulsa «Muka» bolidu. Epning nami özgermeydu.</string>
+    <string name="persona_nickname_invalid">Eng köp bolghanda %1$d herp, peqet xet, reqem we boshluqnila ishletkili bolidu.</string>
+</resources>

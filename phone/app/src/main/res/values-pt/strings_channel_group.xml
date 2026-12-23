@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Servidores e grupos</string>
+    <string name="channel_group_allow_title">Permitir menções em servidores e grupos</string>
+    <string name="channel_group_anyone_title">Permitir qualquer pessoa na menção</string>
+    <string name="channel_group_anyone_sub">Os outros só podem conversar; não podem usar seu telefone nem suas informações pessoais.</string>
+    <string name="channel_group_phone_others_title">Permitir tarefas no celular para outros</string>
+    <string name="channel_group_phone_warn_title">Permitir que outros controlem seu celular?</string>
+    <string name="channel_group_phone_warn_body">Qualquer pessoa do grupo que mencionar a Mika poderá abrir apps e fazer tarefas no seu celular e ver os resultados, e a Mika poderá usar suas informações salvas para ela. Ligue só em grupos pequenos de confiança. Mensagens de grupo nunca desbloqueiam sua tela.</string>
+    <string name="channel_group_phone_warn_confirm">Permitir</string>
+    <string name="channel_group_setup_title">Como configurar em servidores e grupos</string>
+</resources>

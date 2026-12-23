@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Ghép nối cổng từ xa</string>
+    <string name="relay_pair_sub">Tạo mã ghép nối trên trang web của cổng, rồi nhập địa chỉ và mã của nó bên dưới.</string>
+    <string name="relay_gateway">Cổng</string>
+    <string name="relay_code">Mã ghép nối</string>
+    <string name="relay_code_hint">Mã dùng một lần từ cổng của bạn</string>
+    <string name="relay_pair">Ghép nối cổng</string>
+    <string name="relay_busy">Vui lòng chờ…</string>
+    <string name="relay_enable">Cho phép truy cập từ xa</string>
+    <string name="relay_disabled">Đã ghép nối. Truy cập từ xa đang tắt</string>
+    <string name="relay_online">Đã kết nối cổng. Đang chờ yêu cầu CLI / MCP</string>
+    <string name="relay_connecting">Đang kết nối tới cổng từ xa…</string>
+    <string name="relay_offline">Mất kết nối. Đang tự động kết nối lại</string>
+    <string name="relay_unauthorized">Ghép nối đã hết hạn hoặc bị thu hồi. Hãy ghép nối cổng lại</string>
+    <string name="relay_copy_address">Sao chép địa chỉ MCP</string>
+    <string name="relay_client_help">Sao chép cấu hình vào ứng dụng MCP trên máy tính để kết nối.</string>
+    <string name="relay_unpair">Hủy ghép nối cổng</string>
+    <string name="relay_unpair_body">Ngắt kết nối điện thoại này khỏi cổng. Cần có kết nối internet. Token truy cập của điện thoại giữ nguyên.</string>
+    <string name="relay_failed">Không thể hoàn tất. Kiểm tra địa chỉ cổng, kết nối internet và mã ghép nối. Nếu hủy ghép nối thất bại, quyền truy cập đã tắt; thử lại hoặc thu hồi điện thoại trên cổng.</string>
+    <string name="relay_pair_rejected">Cổng đã từ chối mã ghép nối này. Mã có thể sai, đã hết hạn hoặc đã được dùng. Hãy tạo mã mới trên cổng rồi thử lại.</string>
+    <string name="relay_pair_rate_limited">Cổng đang nhận quá nhiều yêu cầu ghép nối nên đã từ chối yêu cầu này. Hãy chờ một phút rồi thử lại.</string>
+    <string name="relay_incompatible">Cập nhật Mika và cổng lên phiên bản khớp nhau</string>
+    <string name="relay_intro">Cổng chuyển tiếp các yêu cầu CLI và MCP thường gửi qua Wi-Fi / LAN tới điện thoại của bạn để truy cập từ xa. Hãy triển khai nó trên máy chủ công cộng của riêng bạn trước khi ghép nối.</string>
+    <string name="relay_web_new_code">Mã khác</string>
+    <string name="relay_web_approved">ủy quyền %1$s</string>
+    <string name="relay_web_used">dùng %1$s</string>
+    <string name="relay_web_remove">Gỡ</string>
+    <string name="ts_starting">Đang kết nối Tailscale…</string>
+    <string name="ts_wait_funnel">Đã đăng nhập %1$s, chưa bật truy cập công khai</string>
+    <string name="ts_failed">Lỗi kết nối, đang thử lại</string>
+    <string name="ts_login_title">Đăng nhập Tailscale</string>
+    <string name="ts_login_sub">Đăng nhập hoặc đăng ký (miễn phí) trong trình duyệt. Điện thoại này sẽ vào mạng Tailscale của bạn.</string>
+    <string name="ts_login">Đăng nhập</string>
+    <string name="ts_funnel">Bật</string>
+    <string name="ts_logout">Đăng xuất Tailscale</string>
+    <string name="ts_logout_body">Điện thoại này rời mạng Tailscale của bạn, địa chỉ ngừng hoạt động và truy cập từ xa tắt. Quyền đã cấp cho AI trên web cũng bị thu hồi.</string>
+    <string name="ts_cancel">Để sau</string>
+    <string name="ts_funnel_pending">Còn một bước</string>
+    <string name="ts_funnel_body">Đã đăng nhập bằng %1$s. Trên trang vừa mở, nhấn “Enable Funnel” để điện thoại này có địa chỉ công khai. Chỉ cần làm một lần.</string>
+    <string name="ts_ready_title">Kết nối được từ bất cứ đâu</string>
+    <string name="ts_ready_sub">Qua Tailscale · %1$s</string>
+    <string name="ts_logout_sub">Tắt kết nối từ xa và thu hồi ủy quyền của AI trên web</string>
+    <string name="relay_use_gateway">Dùng máy chủ riêng (cổng tự triển khai)</string>
+    <string name="relay_use_tailscale">Dùng Tailscale thay thế</string>
+</resources>

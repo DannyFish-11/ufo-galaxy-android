@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">Ожидают %1$d · в памяти %2$d</string>
+    <string name="proactive_learn_state_budget">Сегодняшний бюджет чтения уведомлений исчерпан. Обучение продолжится завтра.</string>
+    <string name="proactive_learn_state_store">Хранилище тем сейчас недоступно. Попытка будет повторена позже.</string>
+    <string name="proactive_learn_state_sending">отправляется пакет</string>
+    <string name="proactive_learn_last">последнее обучение %1$s</string>
+    <string name="proactive_learn_never">пока ничего не изучено</string>
+    <string name="proactive_learn_apps">Приложения для обучения</string>
+    <string name="proactive_learn_feed">Получено %1$d · изучено %2$d · пакетов %3$d (сбоев %4$d) · тем принято %5$d, отклонено %6$d</string>
+    <string name="proactive_learn_contacts_feed">Контакты %1$d · имена %2$d · классификаций контактов принято %3$d, отклонено %4$d</string>
+</resources>

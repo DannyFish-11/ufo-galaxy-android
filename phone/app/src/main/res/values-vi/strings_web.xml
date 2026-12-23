@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">Đăng nhập trong trình duyệt của Mika, rồi nhấn “Xong”</string>
+    <string name="web_takeover_waiting">Mika đang đợi bạn: %1$s</string>
+    <string name="web_reason_security">Kiểm tra bảo mật</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">Trang web đang chạy nền</string>
+    <string name="kept_row_detail">%1$s · đóng sau %2$s</string>
+    <string name="kept_close">Đóng trang</string>
+    <string name="kept_open_chat">Mở trò chuyện</string>
+    <string name="kept_row_title">Trang này tiếp tục chạy nền</string>
+    <string name="kept_row_close">Đóng</string>
+    <string name="kept_closed_note">Đã đóng trang nền (%1$s)</string>
+    <string name="kept_closed_plain">Đã đóng trang nền</string>
+    <string name="kept_reason_expired">đã hết thời gian</string>
+    <string name="kept_reason_memory">hệ thống thu hồi để lấy bộ nhớ</string>
+    <string name="kept_reason_crashed">trang bị lỗi và đóng</string>
+    <string name="kept_reason_user">bạn đã đóng</string>
+    <string name="kept_reason_replaced">một trang khác được giữ lại</string>
+    <string name="kept_reason_app_exit">Mika đã thoát</string>
+    <string name="kept_chat_sub">1 trang web đang chạy nền</string>
+    <string name="kept_capsule">Trang nền đang chạy</string>
+    <string name="kept_card_title">Trang nền</string>
+    <string name="kept_card_left">Còn %1$s</string>
+    <string name="kept_card_from">Từ cuộc trò chuyện “%1$s”</string>
+    <string name="kept_card_live">Xem trực tiếp</string>
+    <string name="kept_hm">%1$d giờ %2$d phút</string>
+    <string name="kept_h">%1$d giờ</string>
+    <string name="kept_m">%1$d phút</string>
+</resources>

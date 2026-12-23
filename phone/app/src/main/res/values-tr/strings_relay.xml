@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Bir uzak ağ geçidi eşleştir</string>
+    <string name="relay_pair_sub">Ağ geçidi web sayfasında bir eşleştirme kodu oluşturun, sonra adresini ve kodu aşağıya girin.</string>
+    <string name="relay_gateway">Ağ geçidi</string>
+    <string name="relay_code">Eşleştirme kodu</string>
+    <string name="relay_code_hint">Ağ geçidinizden tek kullanımlık kod</string>
+    <string name="relay_pair">Ağ geçidini eşleştir</string>
+    <string name="relay_busy">Lütfen bekleyin…</string>
+    <string name="relay_enable">Uzak erişime izin ver</string>
+    <string name="relay_disabled">Eşleştirildi. Uzak erişim kapalı</string>
+    <string name="relay_online">Ağ geçidi bağlı. CLI / MCP istekleri bekleniyor</string>
+    <string name="relay_connecting">Uzak ağ geçidine bağlanılıyor…</string>
+    <string name="relay_offline">Bağlantı koptu. Otomatik yeniden bağlanılıyor</string>
+    <string name="relay_unauthorized">Eşleştirmenin süresi doldu veya iptal edildi. Ağ geçidini yeniden eşleştirin</string>
+    <string name="relay_copy_address">MCP adresini kopyala</string>
+    <string name="relay_client_help">Bağlanmak için yapılandırmayı bilgisayardaki MCP istemcinize kopyalayın.</string>
+    <string name="relay_unpair">Ağ geçidi eşleştirmesini kaldır</string>
+    <string name="relay_unpair_body">Bu telefonun ağ geçidiyle bağlantısını kesin. İnternet bağlantısı gerekir. Telefon erişim belirteci değişmeden kalır.</string>
+    <string name="relay_failed">Tamamlanamadı. Ağ geçidi adresini, internet bağlantısını ve eşleştirme kodunu kontrol edin. Eşleştirmeyi kaldırma başarısız olduysa erişim kapalıdır; yeniden deneyin veya telefona erişimi ağ geçidinde iptal edin.</string>
+    <string name="relay_pair_rejected">Ağ geçidi bu eşleştirme kodunu reddetti. Kod yanlış, süresi dolmuş veya daha önce kullanılmış olabilir. Ağ geçidinde yeni bir kod oluşturup yeniden deneyin.</string>
+    <string name="relay_pair_rate_limited">Ağ geçidine gelen eşleştirme istekleri çok fazla olduğu için bu istek reddedildi. Bir dakika bekleyip yeniden deneyin.</string>
+    <string name="relay_incompatible">Mika\'yı ve ağ geçidini eşleşen sürümlere güncelleyin</string>
+    <string name="relay_intro">Ağ geçidi, normalde Wi-Fi / LAN üzerinden gönderilen CLI ve MCP isteklerini uzak erişim için telefonunuza iletir. Eşleştirmeden önce kendi genel sunucunuza dağıtın.</string>
+    <string name="relay_web_new_code">Yeni kod</string>
+    <string name="relay_web_approved">yetki: %1$s</string>
+    <string name="relay_web_used">kullanım: %1$s</string>
+    <string name="relay_web_remove">Kaldır</string>
+    <string name="ts_starting">Tailscale’e bağlanıyor…</string>
+    <string name="ts_wait_funnel">%1$s olarak giriş yapıldı, genel erişim henüz açık değil</string>
+    <string name="ts_failed">Bağlantı hatası, yeniden deneniyor</string>
+    <string name="ts_login_title">Tailscale’e giriş yap</string>
+    <string name="ts_login_sub">Tarayıcıda giriş yap veya kaydol (ücretsiz). Bu telefon Tailscale ağına katılır.</string>
+    <string name="ts_login">Giriş yap</string>
+    <string name="ts_funnel">Aç</string>
+    <string name="ts_logout">Tailscale’den çıkış yap</string>
+    <string name="ts_logout_body">Bu telefon Tailscale ağından çıkar, adresi çalışmaz olur ve uzaktan erişim kapanır. Web yapay zekâ yetkileri de iptal edilir.</string>
+    <string name="ts_cancel">Şimdi değil</string>
+    <string name="ts_funnel_pending">Bir adım kaldı</string>
+    <string name="ts_funnel_body">%1$s olarak giriş yapıldı. Açılan sayfada “Enable Funnel”a dokunun; bu telefonun herkese açık bir adresi olur. Bunu yalnızca bir kez yaparsınız.</string>
+    <string name="ts_ready_title">Her yerden erişilebilir</string>
+    <string name="ts_ready_sub">Tailscale üzerinden · %1$s</string>
+    <string name="ts_logout_sub">Uzaktan bağlantıyı kapatır ve web yapay zekâ yetkilerini iptal eder</string>
+    <string name="relay_use_gateway">Kendi sunucunu kullan (kendi ağ geçidin)</string>
+    <string name="relay_use_tailscale">Bunun yerine Tailscale kullan</string>
+</resources>

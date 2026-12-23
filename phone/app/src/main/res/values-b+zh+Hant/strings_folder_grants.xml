@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">可讀取和儲存</string>
+    <string name="folder_grant_error">無法存取資料夾，請重新選擇可讀取的資料夾。</string>
+</resources>

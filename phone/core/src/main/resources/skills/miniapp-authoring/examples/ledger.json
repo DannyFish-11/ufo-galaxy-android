@@ -1,0 +1,48 @@
+{
+  "manifest": {
+    "schema": 1,
+    "name": "账本",
+    "description": "记录日常花销，按分类和月份看汇总",
+    "forMika": "用户说花了多少钱、买了什么时用「记一笔」；问花销、预算时用「汇总」。金额单位是元。",
+    "tables": {
+      "entries": {
+        "columns": {
+          "amount": {"type": "money", "required": true},
+          "category": {"type": "enum", "values": ["吃饭", "交通", "购物", "其他"], "default": "其他"},
+          "note": {"type": "text"},
+          "at": {"type": "time", "default": "now"}
+        }
+      }
+    },
+    "actions": {
+      "add": {"title": "记一笔", "kind": "insert", "table": "entries"},
+      "remove": {"title": "删除", "kind": "delete", "table": "entries"},
+      "summary": {
+        "title": "汇总",
+        "kind": "aggregate",
+        "table": "entries",
+        "groupBy": ["category"],
+        "sum": ["amount"],
+        "filters": {"from": "at >=", "to": "at <="}
+      }
+    },
+    "feeds": [
+      {
+        "id": "bank",
+        "title": "银行扣款通知自动记账",
+        "on": {"notification": {"apps": [], "match": "(支出|消费|扣款)\\D*(?<amount>\\d+(\\.\\d+)?)元"}},
+        "then": "add",
+        "fill": {"category": "其他"}
+      }
+    ],
+    "uses": ["ai"],
+    "ui": "ui/index.html"
+  },
+  "files": [
+    {
+      "path": "ui/index.html",
+      "content": "<!doctype html>\n<html lang=\"zh\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>账本</title>\n  <link rel=\"stylesheet\" href=\"https://lib.mika.local/1/mika-ui.css\">\n  <script src=\"https://lib.mika.local/1/mika-ui.js\"></script>\n</head>\n<body>\n  <mika-stat label=\"本月花销\" format=\"money\"\n    query=\"SELECT coalesce(sum(amount), 0) / 100.0 FROM entries WHERE at >= strftime('%s', 'now', 'localtime', 'start of month', 'utc') * 1000\"></mika-stat>\n  <mika-form table=\"entries\" action=\"add\" fields=\"amount,category,note\"></mika-form>\n  <mika-chart kind=\"pie\" x=\"category\" y=\"total\"\n    query=\"SELECT category, sum(amount) / 100.0 AS total FROM entries WHERE at >= strftime('%s', 'now', 'localtime', 'start of month', 'utc') * 1000 GROUP BY category\"></mika-chart>\n  <mika-list delete=\"remove\" item=\"{{category}} · {{amount}} 元 · {{note}}\"\n    query=\"SELECT _id, _source, category, amount / 100.0 AS amount, note FROM entries ORDER BY at DESC LIMIT 100\"></mika-list>\n</body>\n</html>\n"
+    }
+  ],
+  "note": "新建账本"
+}

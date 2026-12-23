@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">알림 읽기</string>
+    <string name="proactive_switch">켜기</string>
+    <string name="proactive_listener">리스너: %1$s</string>
+    <string name="proactive_state_connected">연결됨</string>
+    <string name="proactive_state_unbound">연결 해제됨</string>
+    <string name="proactive_state_unauthorized">알림 접근 권한 없음</string>
+    <string name="proactive_open_access">권한 허용</string>
+    <string name="proactive_counts">오늘 받음 %1$d / 선별 후 %2$d</string>
+    <string name="proactive_inbox">최근 알림</string>
+    <string name="proactive_inbox_empty">아직 없음</string>
+    <string name="proactive_history_more">이전 %1$d개 더</string>
+    <string name="proactive_triage_no_model">설정된 모델이 없습니다. 먼저 설정 › 모델에서 선택하세요.</string>
+    <string name="proactive_triage_counts">대기 %1$d · 판정됨 %2$d · 실패 %3$d · 쿨다운 %4$d</string>
+    <string name="proactive_triage_sending">묶음 전송 중</string>
+    <string name="proactive_triage_state_tokens">오늘 판정용 토큰 몫을 다 썼습니다. 내일 판정을 다시 시작합니다.</string>
+    <string name="proactive_triage_state_calls">오늘 판정용 요청 횟수를 다 썼습니다. 내일 판정을 다시 시작합니다.</string>
+    <string name="proactive_triage_state_busy">실행 중인 작업이 끝나기를 기다리는 중</string>
+    <string name="proactive_triage_state_unreachable">모델에 연결할 수 없습니다. 잠시 후 자동으로 다시 시도합니다.</string>
+    <string name="proactive_triage_retry">실패한 항목 한 번 더 판정</string>
+    <string name="proactive_triage_budget">오늘 %1$s / 한도 %2$s 토큰, 요청 %3$d / %4$d회</string>
+    <string name="proactive_triage_ignore">무시</string>
+    <string name="proactive_triage_remember">기억</string>
+    <string name="proactive_triage_surface">알릴 만함</string>
+    <string name="proactive_triage_failed">판정 실패</string>
+    <string name="proactive_triage_newer">새 내용 있음, 나중에 다시 판정</string>
+    <string name="proactive_triage_no_verdict">판정 없음</string>
+    <string name="proactive_triage_capped">이 앱은 오늘 알림 한도에 도달함</string>
+    <string name="notice_hint_title">알릴 만함</string>
+    <string name="notice_hint_capsule_desc">Mika, 알릴 만한 알림 %1$d개</string>
+    <string name="notice_hint_entry">알릴 만함 (%1$d)</string>
+    <string name="notice_hint_feedback">확인함 %1$d · 보기 전에 처리함 %2$d</string>
+    <string name="notice_hint_reason">이유: %1$s</string>
+    <string name="notice_talk_title">알림 리마인드 · %1$s</string>
+    <string name="notice_talk_intro">알림 중에서 확인해 보면 좋을 %1$d개를 골랐습니다:</string>
+    <string name="notice_talk_more">%1$d개가 더 있습니다. 다시 열면 이어서 보여 줍니다.</string>
+    <string name="notice_talk_outro">어느 것을 처리할지 여기에 답장해 주세요.</string>
+    <string name="proactive_status_working">작동 중 · 오늘 받은 알림 %1$d개</string>
+    <string name="proactive_apps_unreadable">읽을 앱 목록을 불러오지 못해 지금은 아무것도 읽지 않습니다. 앱을 다시 선택해 주세요. 이전에 모은 내용에는 영향이 없습니다.</string>
+    <string name="proactive_apps_unsaved">방금 변경한 내용을 저장하지 못했습니다(저장 공간이 가득 찼을 수 있습니다). 다시 선택해 주세요. ‘읽지 않음’을 선택했다면 그 앱은 이미 읽지 않고 있습니다.</string>
+    <string name="proactive_apps_auto_note">켤 때 메시지를 자주 받는 앱을 미리 골라 두었습니다. 바꿀 수 있습니다.</string>
+    <string name="proactive_footer">알림 텍스트는 선택한 모델로 보내집니다. 원문은 암호화해 휴대전화에 최대 2일 저장합니다.</string>
+    <string name="proactive_apps_title">읽을 앱</string>
+    <string name="proactive_apps_search">앱 검색</string>
+    <string name="proactive_apps_reading">읽는 중 · %1$d</string>
+    <string name="proactive_apps_others">다른 앱 · %1$d</string>
+    <string name="proactive_apps_none">모두 해제</string>
+    <string name="proactive_apps_none_body">이 앱들의 알림에서 알게 된 주제와 연락처도 함께 삭제됩니다.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="other">%1$d개</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="other">이 앱 %1$d개를 더 이상 읽지 않을까요?</item>
+    </plurals>
+    <string name="proactive_unauthorized">아직 알림 접근 권한이 없습니다</string>
+    <string name="proactive_grant">권한 부여</string>
+    <string name="proactive_diag_title">알림 읽기 진단</string>
+</resources>

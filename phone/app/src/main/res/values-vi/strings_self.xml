@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">Hành động của Mika</string>
+    <string name="self_notify_channel_desc">Những gì Mika mở hoặc yêu cầu bạn xem</string>
+    <string name="self_notify_open">Xem</string>
+    <string name="self_screen_notice">Mika muốn cho bạn xem %1$s</string>
+    <string name="self_file_notice">Mika có một tệp muốn cho bạn xem</string>
+    <string name="self_file_failed">Không thể mở tệp đó</string>
+    <string name="self_browser_notice">Nhấn để mở %1$s trong trình duyệt của bạn</string>
+    <string name="self_browser_failed">Không thể mở trang đó</string>
+</resources>

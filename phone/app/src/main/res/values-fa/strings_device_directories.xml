@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">دسترسی به پوشه‌ها</string>
+    <string name="device_dirs_group">پوشه‌هایی که Mika می‌تواند بخواند</string>
+    <string name="device_dirs_entry">دسترسی به پوشه‌ها</string>
+    <string name="device_dirs_folder">پوشه‌های دستگاه</string>
+    <string name="device_dirs_add">افزودن پوشه</string>
+    <string name="device_dirs_available">فقط خواندنی</string>
+    <string name="device_dirs_description">توضیحات پوشه</string>
+    <string name="device_dirs_download">خواندن فایل‌های پوشه دانلود</string>
+    <string name="device_dirs_download_note">Mika می‌تواند فایل‌هایی را که مستقیم در Download ذخیره شده‌اند بخواند. زیرپوشه‌ها شامل نمی‌شوند. به دستیار داخلی نیاز دارد.</string>
+    <string name="device_dirs_disconnected">فعلاً در دسترس نیست، دستیار داخلی را متصل کنید</string>
+    <string name="device_dirs_unreadable">خواندن ممکن نیست</string>
+    <string name="device_dirs_repick">دوباره انتخاب کنید</string>
+    <string name="device_dirs_remove">حذف</string>
+    <string name="device_dirs_save">ذخیره</string>
+    <string name="device_dirs_cancel">لغو</string>
+    <string name="device_dirs_footer">Mika می‌تواند پوشه‌های انتخابی را مرور و جستجو کند. با مجوز نوشتن می‌تواند فایل‌های متنی را نیز در آن‌ها ذخیره کند.</string>
+    <string name="device_dirs_write_failed">ذخیره تنظیمات پوشه ممکن نشد. برنامه را دوباره باز کنید و دوباره تلاش کنید.</string>
+    <string name="device_dirs_internal">حافظه داخلی</string>
+    <string name="device_dirs_remove_hint">دسترسی Mika به این پوشه برداشته شود؟ فایل‌های واردشده همچنان در دسترس خواهند بود.</string>
+    <string name="device_dirs_allow_write">اجازهٔ نوشتن</string>
+    <string name="device_dirs_provider_read_only">سیستم فقط اجازهٔ خواندن این پوشه را می‌دهد.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="one">%1$d پوشه</item>
+        <item quantity="other">%1$d پوشه</item>
+    </plurals>
+</resources>

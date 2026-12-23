@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">ئۇقتۇرۇشلارنى ئوقۇش</string>
+    <string name="proactive_switch">ئېچىش</string>
+    <string name="proactive_listener">ئاڭلاش: %1$s</string>
+    <string name="proactive_state_connected">ئۇلاندى</string>
+    <string name="proactive_state_unbound">باغلىنىش بىكار قىلىندى</string>
+    <string name="proactive_state_unauthorized">ئىجازەت بېرىلمىگەن</string>
+    <string name="proactive_open_access">ئىجازەت بېرىشكە بېرىش</string>
+    <string name="proactive_counts">بۈگۈن %1$d تاپشۇرۇۋېلىندى / سۈزۈلگەندىن كېيىن %2$d</string>
+    <string name="proactive_inbox">يېقىنقى ئۇقتۇرۇشلار</string>
+    <string name="proactive_inbox_empty">تېخى يوق</string>
+    <string name="proactive_history_more">تېخىمۇ بۇرۇنقىلىرىدىن يەنە %1$d بار</string>
+    <string name="proactive_triage_no_model">تېخى مودېل سەپلەنمىگەن، ئاۋۋال تەڭشەك › مودېل دىن تاللاڭ.</string>
+    <string name="proactive_triage_counts">ھۆكۈم كۈتۈۋاتقىنى %1$d · ھۆكۈم قىلىنغىنى %2$d · مەغلۇپ بولغىنى %3$d · سوۋۇتۇلۇۋاتقىنى %4$d</string>
+    <string name="proactive_triage_sending">بىر تۈركۈم ئەۋەتىلىۋاتىدۇ</string>
+    <string name="proactive_triage_state_tokens">بۈگۈنكى ھۆكۈم قىلىش Token چېكى تۈگىدى، ئەتە داۋاملىق ھۆكۈم قىلىنىدۇ.</string>
+    <string name="proactive_triage_state_calls">بۈگۈنكى ھۆكۈم قىلىش تەلەپ قېتىم سانى تۈگىدى، ئەتە داۋاملىق ھۆكۈم قىلىنىدۇ.</string>
+    <string name="proactive_triage_state_busy">نۆۋەتتىكى ۋەزىپىنىڭ ئاخىرلىشىشىنى كۈتۈۋاتىدۇ</string>
+    <string name="proactive_triage_state_unreachable">ھۆكۈم قىلىشقا ئىشلىتىلىدىغان مودېلغا ئۇلانغىلى بولمىدى، بىر ئازدىن كېيىن ئاپتوماتىك قايتا سىنايدۇ.</string>
+    <string name="proactive_triage_retry">ھۆكۈم قىلىش مەغلۇپ بولغانلىرىنى قايتا سىناش</string>
+    <string name="proactive_triage_budget">بۈگۈن %1$s ئىشلىتىلدى / چېكى %2$s Token، %3$d / %4$d قېتىم تەلەپ</string>
+    <string name="proactive_triage_ignore">نەزەردىن ساقىت قىلىش</string>
+    <string name="proactive_triage_remember">خاتىرىلەش</string>
+    <string name="proactive_triage_surface">ئەسكەرتىشكە ئەرزىيدۇ</string>
+    <string name="proactive_triage_failed">ھۆكۈم قىلىش مەغلۇپ بولدى</string>
+    <string name="proactive_triage_newer">يېڭى مەزمۇن بار، سەل تۇرۇپ قايتا ھۆكۈم قىلىنىدۇ</string>
+    <string name="proactive_triage_no_verdict">ھۆكۈم بېرىلمىدى</string>
+    <string name="proactive_triage_capped">بۈگۈن بۇ ئەپنىڭ ئەسكەرتىشلىرى چەككە يەتتى</string>
+    <string name="notice_hint_title">ئەسكەرتىشكە ئەرزىيدۇ</string>
+    <string name="notice_hint_capsule_desc">مۇكا، ئەسكەرتىشكە ئەرزىيدىغان %1$d ئۇقتۇرۇش</string>
+    <string name="notice_hint_entry">ئەسكەرتىشكە ئەرزىيدۇ (%1$d)</string>
+    <string name="notice_hint_feedback">كۆرۈلگىنى %1$d · كۆرمەيلا بىر تەرەپ قىلىنغىنى %2$d</string>
+    <string name="notice_hint_reason">سەۋەبى: %1$s</string>
+    <string name="notice_talk_title">ئۇقتۇرۇش ئەسكەرتىشى · %1$s</string>
+    <string name="notice_talk_intro">ئۇقتۇرۇشلار ئىچىدىن %1$d نى تاللاپ چىقتىم، بىر كۆرۈپ بېقىشىڭىز كېرەك بولۇشى مۇمكىن:</string>
+    <string name="notice_talk_more">يەنە %1$d ئۇقتۇرۇش تىزىلمىدى، ئەسكەرتىشنى يەنە بىر چەكسىڭىز داۋامىنى كۆرەلەيسىز.</string>
+    <string name="notice_talk_outro">قايسىسىنى بىر تەرەپ قىلىشىمنى خالىسىڭىز، بىۋاسىتە جاۋاب يازسىڭىزلا بولىدۇ.</string>
+    <string name="proactive_status_working">ئىشلەۋاتىدۇ · بۈگۈن %1$d ئۇقتۇرۇش تاپشۇرۇۋېلىندى</string>
+    <string name="proactive_apps_unreadable">قايسى ئەپلەرنى ئوقۇش تىزىملىكىنى ئوقۇغىلى بولمىدى، ھازىر ھېچقايسىسى ئوقۇلمايدۇ. قايتىدىن بىر تاللاپ چىقسىڭىزلا بولىدۇ؛ ئىلگىرى يىغىنچاقلانغان مەزمۇنلار تەسىرگە ئۇچرىمايدۇ.</string>
+    <string name="proactive_apps_unsaved">بايىقى ئۆزگەرتىشنى ساقلىغىلى بولمىدى (ساقلاش بوشلۇقى توشقان بولۇشى مۇمكىن). يەنە بىر قېتىم تاللاڭ. ئەگەر «ئوقۇماسلىق» نى تاللىغان بولسىڭىز، بۇ ئەپ ئاللىقاچان ئوقۇلمايدىغان بولدى.</string>
+    <string name="proactive_apps_auto_note">ئاچقاندا دائىم ئۇچۇر ئەۋەتىدىغان ئەپلەر ئالدىن تاللاپ قويۇلدى، ئۆزگەرتسىڭىز بولىدۇ.</string>
+    <string name="proactive_footer">ئۇقتۇرۇش تېكىستى سىز تاللىغان مودېلغا ئەۋەتىلىدۇ؛ ئەسلى تېكىست تېلېفوندا شىفىرلىنىپ ئەڭ كۆپ 2 كۈن ساقلىنىدۇ.</string>
+    <string name="proactive_apps_title">قايسى ئەپلەر ئوقۇلىدۇ</string>
+    <string name="proactive_apps_search">ئەپ ئىزدەش</string>
+    <string name="proactive_apps_reading">ئوقۇلۇۋاتىدۇ · %1$d</string>
+    <string name="proactive_apps_others">باشقا ئەپلەر · %1$d</string>
+    <string name="proactive_apps_none">ھەممىسىنى بىكار قىلىش</string>
+    <string name="proactive_apps_none_body">ئۇلارنىڭ ئۇقتۇرۇشلىرىدىن ئۆگەنگەن تېمىلار ۋە ئالاقىداشلارمۇ بىللە ئۆچۈرۈلىدۇ.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d ئەپ</item>
+        <item quantity="other">%1$d ئەپ</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">بۇ %1$d ئەپ ئەمدى ئوقۇلمىسۇنمۇ؟</item>
+        <item quantity="other">بۇ %1$d ئەپ ئەمدى ئوقۇلمىسۇنمۇ؟</item>
+    </plurals>
+    <string name="proactive_unauthorized">ئۇقتۇرۇشلارنى ئوقۇش ئىجازىتى تېخى يوق</string>
+    <string name="proactive_grant">ئىجازەت بېرىش</string>
+    <string name="proactive_diag_title">ئۇقتۇرۇش ئوقۇش دىياگنوزى</string>
+</resources>

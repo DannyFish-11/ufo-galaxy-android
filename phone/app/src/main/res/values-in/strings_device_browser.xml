@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">File perangkat</string>
+    <string name="device_browser_roots">Folder yang diizinkan</string>
+    <string name="device_browser_retry">Gagal memuat file</string>
+    <string name="device_browser_empty">Folder ini kosong</string>
+    <string name="device_browser_more">Muat lainnya</string>
+    <string name="device_browser_add">Tambahkan pilihan (%1$d)</string>
+    <string name="device_browser_cancel">Batal</string>
+    <string name="device_browser_history">Impor percakapan ini</string>
+    <string name="device_browser_show_files">Jelajahi file</string>
+    <string name="device_browser_history_hint">Salinan dalam riwayat mungkin telah dihapus. Lihat pustaka file.</string>
+    <string name="device_browser_search">Cari file</string>
+    <string name="device_browser_truncated">Hasil mungkin tidak lengkap. Untuk mencari file cloud, buka folder terkait.</string>
+    <string name="device_browser_manage">Kelola folder</string>
+    <string name="device_browser_no_folders">Tambahkan folder untuk memilih file dari perangkat.</string>
+    <string name="device_browser_no_history">Belum ada file yang diimpor di percakapan ini</string>
+    <string name="device_browser_partial">Beberapa item mungkin tidak ditampilkan.</string>
+    <string name="device_browser_download">Hanya file di tingkat teratas</string>
+</resources>

@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>服务商填 Key 页</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:920px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:880px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);padding-bottom:18px}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.search{height:38px;border-radius:12px;background:#fff;color:#9A9BA3;font-size:14px;display:flex;align-items:center;padding:0 12px;margin-bottom:12px}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:12px;position:relative}
+.row + .row::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.ok{color:#2F9E5E}.warn{color:#C27A00}
+.chev{color:#C4C4CA;font-size:16px}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.6px solid #C4C4CA;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.statcard{background:#fff;border-radius:16px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:15px}
+.statcard i{width:9px;height:9px;border-radius:5px;background:#2F9E5E;flex:none}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.gone{outline:2px dashed #9A9BA3;outline-offset:2px;opacity:.45;border-radius:16px}
+.tag{font-size:11px;color:#E5484D;font-weight:600;padding:8px 8px 0}
+.tag.grey{color:#8A8B93}
+.dim{opacity:.4}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:920px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+
+.fold{background:#FAFAFB}
+.fold .row::before{left:46px}
+.chev.down{transform:rotate(90deg);display:inline-block}
+.statcard.bad i{background:#D93636}
+.statcard .s2{font-size:12px;color:#8A8B93;margin-top:2px}
+.mini{height:30px;padding:0 12px;border-radius:10px;background:#F2F2F5;font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.sub.warn{color:#C27A00}
+
+.hint{display:flex;align-items:center;gap:10px;background:#FFF6E5;border-radius:12px;padding:10px 12px;font-size:13px;color:#8A5A00;margin-top:8px}
+.hint b{font-weight:600}
+.hint .go{margin-left:auto;white-space:nowrap;font-weight:600}
+.sub.warn{color:#C27A00}
+.flash{background:#EEF3FF}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:2px 2px 10px}
+.chip{font-size:11px;padding:4px 10px;border-radius:12px;background:#fff;color:#3a3a3c}
+.chip.on{background:#111;color:#fff}
+.srch{background:#fff;border-radius:12px;padding:9px 12px;font-size:12px;color:#8e8e93;margin:2px 0 10px;display:flex;gap:8px;align-items:center}
+.srch svg{width:14px;height:14px;fill:none;stroke:#8e8e93;stroke-width:1.8}
+.av{width:26px;height:26px;border-radius:8px;background:#f2f2f5;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#3a3a3c;flex:none;margin-right:10px}
+.cap2{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.ct{font-size:10px;color:#6e6e73;background:#f2f2f5;border-radius:6px;padding:1px 6px}
+.ok2{color:#1f8a4c}.bad2{color:#d4462e}
+.btn{background:#111;color:#fff;border-radius:14px;text-align:center;padding:11px;font-size:13px;margin:12px 0 4px}
+.btn2{background:#fff;color:#111;border-radius:14px;text-align:center;padding:11px;font-size:13px;margin:8px 0 4px}
+.field{background:#fff;border-radius:14px;padding:11px 14px;font-size:12px;display:flex;justify-content:space-between;margin-bottom:8px}
+.field span:last-child{color:#8e8e93}
+.mk{display:inline-block;width:16px;text-align:center;margin-right:6px}
+.plan td,.plan th{vertical-align:top}
+.tagu{font-size:10px;color:#6e6e73;margin-left:6px}
+.done{background:#fff;border-radius:14px;padding:12px 14px;font-size:12px;line-height:1.6;margin-top:10px}
+
+.keybox{background:#fff;border-radius:16px;padding:14px;margin-bottom:8px}
+.keybox .k{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.keybox .k span{font-weight:400;font-size:11px;color:#8e8e93}
+.keybox .in{background:#f2f2f5;border-radius:10px;padding:12px;color:#8e8e93;font-size:12px;min-height:34px}
+.keybox .in.f{color:#111}
+.link{font-size:11.5px;color:#111;margin:8px 2px 0;text-decoration:underline}
+.hint{font-size:11px;color:#8e8e93;margin:4px 4px 10px;line-height:1.5}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#6e6e73;word-break:break-all}
+.step{font-size:12px;padding:6px 2px;display:flex;gap:8px}
+.ok2{color:#1f8a4c}.run{color:#8e8e93}
+.dis{opacity:.45}
+.tag{font-size:10px;color:#6e6e73;background:#f2f2f5;border-radius:6px;padding:1px 6px;margin-right:3px}
+
+.grp{background:#fff;border-radius:16px;margin-bottom:8px;overflow:hidden}
+.gr{padding:11px 14px;border-top:0.5px solid #ececf0;font-size:12.5px}
+.gr:first-child{border-top:0}
+.gr .l{font-size:11px;color:#8e8e93;margin-bottom:5px;display:flex;justify-content:space-between}
+.gr .v{color:#111}
+.gr .ph{color:#aeaeb2}
+.gr .edit{background:#f2f2f5;border-radius:8px;padding:8px 10px}
+.gr.key .edit{min-height:30px}
+.chip.c{border:1px dashed #c7c7cc;background:transparent}
+.chip.on.c{background:#111;border-color:#111;color:#fff}
+.pg .hint{background:none;padding:0}
+.small{font-size:11.5px;color:#111;text-align:center;margin:6px 0 2px;text-decoration:underline}
+</style></head><body>
+<h1>服务商填 Key 页</h1>
+<p class="lead">只改从目录点一家进去的那一页。三件事：<b>API Key 放最前面</b>；<b>接口地址显示出来</b>，放在次要位置；<b>测试并保存拿到这把 Key 下的全部模型</b>，存好后给你看。红虚线是改动的地方。</p>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="desk" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 6H16a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h7.8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></symbol>
+<symbol id="alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M4.5 5.5l3-2.5M19.5 5.5l-3-2.5"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-12.2 3.1L4 13.5a1.5 1.5 0 0 1 2.6-1.5L9 14.5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5h7.5a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></symbol>
+<symbol id="ripple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.5 5.5 0 0 0 0 8M16 8a5.5 5.5 0 0 1 0 8M5 5a9.5 9.5 0 0 0 0 14M19 5a9.5 9.5 0 0 1 0 14"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2 2 0 0 1-3-3z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M6 4h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol><symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol><symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol><symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol><symbol id="apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.3-2.5L4 14.5a1.5 1.5 0 0 1 2.5-1.6L8 15"/></symbol><symbol id="checks" viewBox="0 0 24 24"><path d="M4 7l2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8"/></symbol><symbol id="terminal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 10l2.5 2-2.5 2M12 15h4"/></symbol><symbol id="cube" viewBox="0 0 24 24"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5"/></symbol><symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5L19 4M16 7l2 2"/></symbol><symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.5A4 4 0 0 1 17 18z"/></symbol><symbol id="code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol><symbol id="doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.3.7-3.9 3.7 1 5.3L12 16.2 7.2 18.7l1-5.3-3.9-3.7 5.3-.7z"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="fplus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></symbol><symbol id="handset" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol><symbol id="cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M9 7l1.5-2h3L15 7"/></symbol><symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/></symbol><symbol id="clip" viewBox="0 0 24 24"><path d="M16 7l-7 7a2 2 0 0 0 3 3l7-7a4 4 0 0 0-6-6l-7 7a6 6 0 0 0 9 9l6-6"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+<symbol id="phonebox" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+</defs></svg><section><h2>一、页面：地址、Key、备注是一组</h2><p class="notes">胶囊照现在这样放最上面，切换方便；最后多一个「自定义地址」。胶囊下面一句话说这个选项是什么。下面一张卡片把这一组放在一起：接口地址 → API Key → 账号备注。点胶囊，卡片里的接口地址跟着变；选「自定义地址」时地址变成可以填的框。申请链接在卡片下面，然后是「测试并保存」。</p><div class="pair"><div class="col"><div class="cap">现在</div><div class="capsub">看不到地址；备注在 Key 上面；两个按钮</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>智谱</div><div class="pg"><div class="chips"><span class="chip on">智谱</span><span class="chip">智谱 Coding Plan</span></div><div class="field"><span>账号备注</span><span>选填，比如：工作、个人</span></div><div class="field" style="display:block"><div>API Key <span style="float:right;color:#111">显示</span></div><div style="background:#f2f2f5;border-radius:10px;padding:10px;margin-top:8px;color:#8e8e93">在此粘贴 API Key<br>（多个 Key 用逗号或换行分隔，会自动轮换）</div><div style="margin-top:8px;font-size:11px;color:#111">去官网申请 Key</div></div><div class="lab" style="color:#111">手动填写模型名</div><div class="btn2 dis">测试并保存</div><div class="btn2 dis" style="background:#e9e9ee">不测试，直接保存</div><div class="foot">获取并保存服务商的模型列表。还没有主模型时，再让推荐的模型试调用一次工具，通过才设为主模型。</div></div></div></div><div class="col"><div class="cap">改后 · 智谱</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>智谱</div><div class="pg"><div class="chips"><span class="chip on ">智谱</span><span class="chip  ">智谱 Coding Plan</span><span class="chip  c">自定义地址</span></div><div class="hint" style="margin-top:-4px">按量付费：聊天、看图、出图、视频都能用</div><div class="grp"><div class="gr"><div class="l">接口地址</div><div class="url">https://open.bigmodel.cn/api/paas/v4</div></div><div class="gr key"><div class="l"><span>API Key</span><span style="color:#111">显示</span></div><div class="edit ph">粘贴 API Key</div></div><div class="gr"><div class="l">账号备注</div><div class="ph">选填，比如：工作、个人</div></div></div><div class="link" style="margin:0 4px 4px">去智谱开放平台申请 Key ↗</div><div class="btn">测试并保存</div><div class="hint" style="text-align:center">会读出这把 Key 能用的全部模型</div><div class="small">列表里没有要的？手填模型名</div></div></div></div><div class="col"><div class="cap">改后 · 点 Coding Plan</div><div class="capsub">只换地址和那句说明</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>智谱</div><div class="pg"><div class="chips"><span class="chip  ">智谱</span><span class="chip on ">智谱 Coding Plan</span><span class="chip  c">自定义地址</span></div><div class="hint" style="margin-top:-4px">Coding Plan 套餐的 Key：只能聊天</div><div class="grp"><div class="gr"><div class="l">接口地址</div><div class="url">https://open.bigmodel.cn/api/coding/paas/v4</div></div><div class="gr key"><div class="l"><span>API Key</span><span style="color:#111">显示</span></div><div class="edit ph">粘贴 API Key</div></div><div class="gr"><div class="l">账号备注</div><div class="ph">选填，比如：工作、个人</div></div></div><div class="link" style="margin:0 4px 4px">去智谱开放平台申请 Key ↗</div><div class="btn">测试并保存</div><div class="hint" style="text-align:center">会读出这把 Key 能用的全部模型</div><div class="small">列表里没有要的？手填模型名</div></div></div></div><div class="col"><div class="cap">改后 · 自定义地址</div><div class="capsub">地址变成可以填</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>智谱</div><div class="pg"><div class="chips"><span class="chip  ">智谱</span><span class="chip  ">智谱 Coding Plan</span><span class="chip on c">自定义地址</span></div><div class="hint" style="margin-top:-4px">中转、代理：地址自己填</div><div class="grp"><div class="gr"><div class="l">接口地址</div><div class="edit"><span class="url" style="color:#111">https://relay.example.com/v1</span></div></div><div class="gr key"><div class="l"><span>API Key</span><span style="color:#111">显示</span></div><div class="edit ph">粘贴 API Key</div></div><div class="gr"><div class="l">账号备注</div><div class="ph">选填，比如：工作、个人</div></div></div><div class="link" style="margin:0 4px 4px">去智谱开放平台申请 Key ↗</div><div class="btn">测试并保存</div><div class="hint" style="text-align:center">会读出这把 Key 能用的全部模型</div><div class="small">列表里没有要的？手填模型名</div></div></div></div></div></section><section><p class="notes" style="margin-top:-8px">
+<b>顺序为什么这样</b>：接口地址在 Key 上面，是因为它跟着胶囊走，先看到「连的是哪」再粘 Key；Key 是唯一要填的，框最大；备注选填，放在组里最后。<br>
+<b>地址怎么显示</b>：选预设时是一行灰字，写全地址，不能改（要改就点「自定义地址」）；选「自定义地址」时是输入框，默认带上当前预设的地址，方便在它基础上改。<br>
+<b>只有一个地址的服务商</b>（比如 Kimi、DeepSeek）：胶囊只剩一个预设 + 「自定义地址」两个。<br>
+<b>按钮</b>：只留「测试并保存」；「不测试，直接保存」只在测试失败时出现在失败原因下面。手填模型名改成按钮下面一行小字。页底长说明去掉，换成按钮下面一句。</p></section><section><h2>二、测试并保存：拿到全部模型</h2><p class="notes"></p><div class="pair"><div class="col"><div class="cap">测试中</div><div class="capsub">步骤写在按钮下面</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>智谱</div><div class="pg"><div class="chips"><span class="chip on ">智谱</span><span class="chip  ">智谱 Coding Plan</span><span class="chip  c">自定义地址</span></div><div class="hint" style="margin-top:-4px">按量付费：聊天、看图、出图、视频都能用</div><div class="grp"><div class="gr"><div class="l">接口地址</div><div class="url">https://open.bigmodel.cn/api/paas/v4</div></div><div class="gr key"><div class="l"><span>API Key</span><span style="color:#111">显示</span></div><div class="edit ">••••••••••••a91c</div></div><div class="gr"><div class="l">账号备注</div><div class="ph">选填，比如：工作、个人</div></div></div><div class="link" style="margin:0 4px 4px">去智谱开放平台申请 Key ↗</div><div class="btn" style="opacity:.6">测试中…</div><div class="card" style="padding:8px 14px"><div class="step"><span class="ok2">✓</span>Key 能用</div><div class="step"><span class="ok2">✓</span>读到 41 个模型</div><div class="step"><span class="run">…</span>试 glm-5 调用工具（还没设主模型）</div></div></div></div></div><div class="col"><div class="cap">存好之后</div><div class="capsub">全部模型，分能聊天和别的用途</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>智谱</div><div class="pg"><div class="done"><b>已保存 · 41 个模型</b><br>主模型还没设：先用 <b>glm-5</b>（刚试过，能调工具）。</div><div class="lab">能聊天 · 18</div><div class="card"><div class="row "><div class="tx"><div class="tt">glm-5</div><div class="sub"><span class="tag">工具调用</span><span class="tag">推理</span><span class="tag">200K</span></div></div><span class="val ">主模型</span></div><div class="row "><div class="tx"><div class="tt">glm-5v</div><div class="sub"><span class="tag">工具调用</span><span class="tag">看图</span></div></div></div><div class="row "><div class="tx"><div class="tt">glm-4.6-flash</div><div class="sub"><span class="tag">工具调用</span></div></div></div><div class="row "><div class="tx"><div class="tt">… 其余 15 个</div></div></div></div><div class="lab">别的用途 · 23</div><div class="card"><div class="row "><div class="tx"><div class="tt">cogview-4</div><div class="sub">出图</div></div></div><div class="row "><div class="tx"><div class="tt">cogvideox-3</div><div class="sub">视频</div></div></div><div class="row "><div class="tx"><div class="tt">embedding-3</div><div class="sub">向量</div></div></div><div class="row "><div class="tx"><div class="tt">… 其余 20 个</div></div></div></div><div class="btn">完成</div></div></div></div><div class="col"><div class="cap">这家列不出模型</div><div class="capsub">用内置清单补上，不再卡住要你手填</div><div class="phone"><div class="status"></div><div class="top" style="position:relative"><span class="back">‹</span>火山方舟 Coding Plan</div><div class="pg"><div class="done"><b>已保存 · 19 个模型</b><br>这家不提供模型列表，用的是 Mika 内置的清单（来自 models.dev）。<br>主模型还没设：先用 <b>doubao-seed-1.6</b>（刚试过，能调工具）。</div><div class="lab">能聊天 · 19</div><div class="card"><div class="row "><div class="tx"><div class="tt">doubao-seed-1.6</div></div><span class="val ">主模型</span></div><div class="row "><div class="tx"><div class="tt">doubao-seed-1.6-flash</div></div></div><div class="row "><div class="tx"><div class="tt">… 其余 17 个</div></div></div><div class="row "><svg class="ic"><use href="#plus"/></svg><div class="tx"><div class="tt">手填一个模型名</div></div></div></div><div class="btn">完成</div></div></div></div></div></section><section><p class="notes" style="margin-top:-8px">
+<b>现在怎么做的</b>：点测试并保存，调这家的模型列表接口（GET /models），列到的全部存下（只去掉接口写明 Mika 调不了的），没主模型时试一个能不能调工具，然后<b>直接退回服务商列表</b>。所以模型其实都拿到了，只是你看不到：要点进详情，详情也只露 3 个。<br>
+<b>列不出时更糟</b>：火山方舟 Coding Plan、百炼 Token Plan 这类不提供列表的，现在停在表单上，要你自己手填一个模型名才能存。可 Mika 本来就内置了这几家的模型清单（models.dev 那份，火山 19 个、Token Plan 82 个），只用来补上下文长度、能不能看图，没用来补列表。<br>
+<b>改后</b>：<br>
+1. 测试中把每一步写出来：Key 能不能用、读到几个模型、在试哪个当主模型。<br>
+2. 存好后留在这一页给结果：一共几个模型、主模型设成了谁；全部模型分「能聊天」「别的用途」两组列出。点「完成」回到服务商列表。<br>
+3. 列表接口列不出时，用内置清单当这家的模型列表，照样存下、照样试主模型；结果里写明来自内置清单。内置清单也没有这家（比如自定义接口），才请你手填。</p></section>
+<section><h2>三、不动的</h2><p class="notes">目录页、服务商列表、详情页、测试的规则（怎么挑主模型、怎么试工具）、Key 加密、多把 Key 轮换都不动。本地模型的表单不动。</p></section>
+<section><h2>四、顺手要修的</h2><p class="notes">返回时闪出旧大表单（残影）：页面滑出时表单已被清空，退出中的页面照着清空后的状态重画。这一页改的时候一起修：页面记住自己是哪一家，清空放到页面离开之后。</p></section>
+</body></html>

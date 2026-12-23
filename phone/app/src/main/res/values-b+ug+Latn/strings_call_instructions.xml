@@ -1,0 +1,29 @@
+<resources>
+    <string name="call_instructions_title">Tëlëfon ëlish tapshuruqliri</string>
+    <string name="call_instructions_intro">Saqlan\'ghan tapshuruqlar këyinki tëlëfonlarda ishlitilidu. AI sözlishishi teyyarlan\'ghanda, küchke ige barliq tapshuruqlar tallan\'ghan awaz mulazimitige ewetilidu, tëlëfon axirida ëlinmighan teqdirdimu shundaq. Tëlëfon qilghuchining sözi tapshuruqni özgertelmeydu.</string>
+    <string name="call_instructions_add">Tapshuruq qoshush</string>
+    <string name="call_instructions_empty">Yardemchining qandaq jawab bëreleydighanliqini we yene nëmilerni ëniq sorash këreklikini yëzing. Özgertish këyinki tëlëfondin bashlap küchke ige bolidu.</string>
+    <string name="call_instructions_heading">Mawzu</string>
+    <string name="call_instructions_situation">Mas këlidighan ehwal</string>
+    <string name="call_instructions_response">Bir terep qilish usuli</string>
+    <string name="call_instructions_save">Tapshuruqni saqlash</string>
+    <string name="call_instructions_cancel">Bikar qilish</string>
+    <string name="call_instructions_edit">Tehrirlesh</string>
+    <string name="call_instructions_delete">Öchürüsh</string>
+    <string name="call_instructions_delete_confirm">Bu tapshuruqni öchüremsiz? Këyinki tëlëfonlarda emdi ishlitilmeydu.</string>
+    <string name="call_instructions_expiry">Inawetlik mudditi</string>
+    <string name="call_instructions_forever">Uzun muddet inawetlik</string>
+    <string name="call_instructions_today">Bügün inawetlik</string>
+    <string name="call_instructions_two_hours">Ikki sa\'et</string>
+    <string name="call_instructions_expired">Mudditi toshti</string>
+    <string name="call_instructions_saved">Mushu üskünige saqlandi</string>
+    <string name="call_instructions_failed">Saqlash meghlup boldi, deslepki nusxa saqlap qëlindi.</string>
+    <string name="call_instructions_presets">Köp uchraydighan ehwallardin bashlash</string>
+    <string name="call_instructions_delivery">Yollanma we tamaq yetküzüsh</string>
+    <string name="call_instructions_delivery_when">Yollanma yetküzgüchi yaki tamaq yetküzgüchi tëlëfon qilghanda</string>
+    <string name="call_instructions_delivery_reply">Buyumning qeyerge qoyulidighanliqini, qayturup tëlëfon qilish kërek-kërek emeslikini ëniq sorang; tapshurulmighan adrës we ishik kontrolluqini perez qilmang, wakaliten ijazetmu bermeng.</string>
+    <string name="call_instructions_business">Tijaret sürüshtürüshi</string>
+    <string name="call_instructions_business_when">Xëridar mehsulat, mulazimet yaki aldin zakaz toghrisida sorighanda</string>
+    <string name="call_instructions_business_reply">Ëhtiyaj, san yaki kütken waqit hemde alaqilishish usulini ëniq sorap, qaldurghan sözini xatirileng; baha yaki aldin zakazning muweppeqiyetlik bolghanliqi heqqide özingizche wede bermeng.</string>
+    <string name="call_instructions_review_limit">Jawabni közdin kechürüp, 800 herp ichige ixchamlighandin këyin saqlang.</string>
+</resources>

@@ -1,0 +1,1 @@
+Take over the app the user has open on their screen right now, on the page they are on, and continue in it on your display. From your next call on you also get the tools that read and operate the phone screen.

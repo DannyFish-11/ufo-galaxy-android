@@ -1,0 +1,1 @@
+Run a command in the phone's own Android shell (shell UID, through the connected shell helper): pm, settings, dumpsys, am, cmd, getprop, id and the like. This is the device itself, not run_command's Linux sandbox. From your next call on you also get the tools that read and operate the phone screen.

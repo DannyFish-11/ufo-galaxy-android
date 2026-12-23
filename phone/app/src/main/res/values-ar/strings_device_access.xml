@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">بيانات اعتماد قفل الشاشة</string>
+    <string name="device_access_pin_saved">حُفظ PIN · انقر للاستبدال</string>
+    <string name="device_access_password_saved">حُفظت كلمة المرور · انقر للاستبدال</string>
+    <string name="device_access_blocked">أُوقف إلغاء القفل مؤقتًا · تحقّق من بيانات الاعتماد واحفظها مجددًا على هذا الهاتف</string>
+    <string name="device_access_clear">إزالة بيانات الاعتماد المحفوظة</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">كلمة المرور</string>
+    <string name="device_access_value">بيانات الاعتماد</string>
+    <string name="device_access_value_hint">أدخل قفل الشاشة الحالي</string>
+    <string name="device_access_repeat">تأكيد</string>
+    <string name="device_access_repeat_hint">أعد إدخاله</string>
+    <string name="device_access_pin_hint">استخدم رمز PIN الحالي المكوّن من 4–16 رقمًا. يتيح الحفظ مرة أخرى محاولة جديدة واحدة بعد الفشل.</string>
+    <string name="device_access_password_hint">استخدم كلمة المرور الحالية المكوّنة من 4–64 محرفًا: حروف إنجليزية وأرقام ومسافات ورموز ASCII الشائعة. المحارف الأخرى وقفل النمط غير مدعومين.</string>
+    <string name="device_access_save_failed">تعذّر الحفظ. تحقّق من مساحة تخزين الهاتف وحاول مرة أخرى.</string>
+    <string name="device_local_title">إيقاظ الهاتف وفتح قفله</string>
+    <string name="device_local_sub">عندما يكون الهاتف مقفلًا، تواصل مهام Mika ومهام تطبيقات الدردشة وأجهزة الكمبيوتر عملها</string>
+    <string name="device_virtual_display_title">العمل على الشاشة الافتراضية أثناء القفل</string>
+    <string name="device_virtual_display_sub">تواصل المهام استخدام التطبيقات على شاشة Mika المخفية، دون إيقاظ الهاتف أو فتح قفله</string>
+    <string name="device_local_credential_missing">لم تُحفظ كلمة مرور قفل الشاشة بعد. اضغط لحفظها</string>
+    <string name="device_local_unlock_failed">تعذّر على المهمة إيقاظ الهاتف أو إلغاء قفله. ألغِ قفله بنفسك، أو تحقّق من «إيقاظ الهاتف وفتح قفله» وبيانات اعتماد قفل الشاشة المحفوظة ضمن الإعدادات › التحكم بالهاتف.</string>
+    <string name="device_unlock_keys_refused">وصلت المهمة إلى رمز PIN أو كلمة مرور قفل الشاشة، لكن Android رفض ضغطات المفاتيح من Mika، فلم يُكتب شيء. لا يُحتسب ذلك محاولة خاطئة؛ وستحاول المهمة التالية مجددًا. %1$s</string>
+    <string name="device_local_unlock_paused">فتح القفل التلقائي متوقف مؤقتًا. لاستئنافه، احفظ بيانات اعتماد قفل الشاشة مجددًا ضمن الإعدادات › التحكم بالهاتف.</string>
+    <string name="device_access_unlock_unsupported">غير متاح على هذا الهاتف · في الإصدارات الأقدم من Android 13 لا يستطيع Mika إدخال رمز PIN أو كلمة مرور قفل الشاشة، لذا لا يمكنه العمل والهاتف مقفل. افتح القفل بنفسك أولًا</string>
+</resources>

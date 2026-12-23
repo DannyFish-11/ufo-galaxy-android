@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="confirm_note">Pul xejleydighan meshghulatlar her qëtim sizning qoshulushingizni telep qilidu.</string>
+    <string name="confirm_pay">Pul tölesh</string>
+    <string name="confirm_delete">Öchürüsh</string>
+    <string name="confirm_clear_app_data">%1$s ning barliq sanliq melumatlirini tazilash</string>
+    <string name="confirm_uninstall_app">%1$s ni chiqiriwëtish</string>
+    <string name="confirm_order">Zakaz qilish</string>
+    <string name="confirm_submit">Tapshurush</string>
+    <string name="confirm_other">Bashqa meshghulatlar</string>
+    <string name="confirm_root">root buyruqi</string>
+    <string name="confirm_root_where">Pütün tëlëfon (root)</string>
+    <string name="confirm_title">Sizning qoshulushingiz kërek: %1$s</string>
+    <string name="confirm_in_app">%1$s da</string>
+    <string name="confirm_target">Obyëkt: %1$s</string>
+    <string name="confirm_content">Mezmun: %1$s</string>
+    <string name="confirm_allow_task">Bu qëtimqi wezipe ichide hemmisige yol qoyush</string>
+</resources>

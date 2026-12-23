@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">アプリのアクセス</string>
+    <string name="appaccess_intro">Mika が開いて操作できるアプリを選びます。</string>
+    <string name="appaccess_unavailable">アプリのアクセス設定を読み取れないため、今はすべてのアプリを許可しています。リセットすると設定し直せます。</string>
+    <string name="appaccess_reset">アプリのアクセスをリセット</string>
+    <string name="appaccess_search">アプリを検索</string>
+    <string name="appaccess_blocked">ブロック中</string>
+    <string name="appaccess_revoke_share">%1$s の画面共有を取り消す</string>
+
+
+
+
+    <string name="appaccess_error_save">保存できませんでした</string>
+    <string name="appaccess_error_load">アプリ一覧を読み取れませんでした</string>
+
+
+    <string name="appaccess_share_title">%1$s の画面を共有</string>
+    <string name="appaccess_share_body">このアプリはブロックされています。画面共有を使うと、あなたの意思でこのアプリを共有できます。自動での読み取りと操作はブロックされたままです。</string>
+    <string name="appaccess_share_allow">画面共有だけを許可</string>
+    <string name="appaccess_share_unblock">ブロックを解除</string>
+    <string name="appaccess_share_cancel">共有をやめる</string>
+    <string name="appaccess_share_expired">画面共有の権限の期限が切れました。もう一度スクリーンショットを撮ってください。</string>
+
+    <string name="appaccess_unavailable_title">アプリのアクセス設定を利用できません</string>
+    <string name="appaccess_loading">アプリを読み込み中…</string>
+    <string name="appaccess_empty_search">一致するアプリはありません</string>
+    <string name="appaccess_clear_search">検索をクリア</string>
+    <string name="appaccess_empty_apps">起動できるアプリが見つかりません</string>
+    <string name="appaccess_all_apps">すべてのアプリ</string>
+    <string name="appaccess_blocked_count">%1$d 個を無効化</string>
+</resources>

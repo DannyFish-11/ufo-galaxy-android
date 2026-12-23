@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">سۆھبەت</string>
+    <string name="vendor_ability_image">رەسىم چىقىرىش</string>
+    <string name="vendor_ability_video">سىن</string>
+    <string name="vendor_ability_listen">ئاڭلاش</string>
+    <string name="vendor_ability_speak">سۆزلەش</string>
+    <string name="vendor_ability_realtime">ھەقىقىي ۋاقىتلىق</string>
+    <string name="vendor_ability_search">ئىزدەش</string>
+    <string name="vendor_filter_all">ھەممىسى</string>
+    <string name="vendor_filter_voice">ئاۋاز</string>
+    <string name="vendor_can">ئىشلىتىش ئورنى: %1$s</string>
+    <string name="vendor_device">بۇ تېلېفون · ھەقسىز</string>
+    <string name="vendor_search_hint">مۇلازىمەت تەمىنلىگۈچى نامىنى ئىزدەش</string>
+    <string name="vendor_added">ئۇلانغان</string>
+    <string name="vendor_separate">%1$s نى ئايرىم بىر قېتىم ئۇلاش كېرەك</string>
+    <string name="vendor_signin">ھېسابات بىلەن كىرىش</string>
+    <string name="vendor_local">يەرلىك مودېل</string>
+    <string name="vendor_custom">ئىختىيارىي ئۇلانما</string>
+    <string name="vendor_custom_sub">ئۆتكۈزگۈچ، ئۆزى قۇرغان: ئادرېس ۋە Key نى تولدۇرۇڭ</string>
+    <string name="vendor_none">تېپىلمىدى</string>
+    <string name="vendor_unconnected">قىلالايدۇ، تېخى ئۇلانمىغان</string>
+    <string name="vendor_custom_url">ئىختىيارىي ئادرېس</string>
+    <string name="vendor_custom_url_hint">ئۆتكۈزگۈچ، ۋاكالەتچى: ئادرېسنى ئۆزىڭىز تولدۇرۇڭ</string>
+    <string name="vendor_test_reads_all">بۇ Key ئىشلىتەلەيدىغان بارلىق مودېللار ئوقۇلىدۇ</string>
+    <string name="vendor_step_listing">مودېل تىزىملىكى ئوقۇلۇۋاتىدۇ…</string>
+    <string name="vendor_step_listed">%1$d مودېل ئوقۇلدى</string>
+    <string name="vendor_step_catalog">بۇ مۇلازىمەت تەمىنلىگۈچى مودېل تىزىملىكى بەرمەيدۇ، مۇكانىڭ ئىچكى %1$d مودېلى ئىشلىتىلىدۇ</string>
+    <string name="vendor_step_trying">%1$s نىڭ قورال چاقىرالايدىغان-چاقىرالمايدىغانلىقى سىنىلىۋاتىدۇ</string>
+    <string name="vendor_saved_title">ساقلاندى · %1$d مودېل</string>
+    <string name="vendor_saved_catalog">بۇ مۇلازىمەت تەمىنلىگۈچى مودېل تىزىملىكى بەرمەيدۇ، مۇكانىڭ ئىچكى تىزىملىكى ئىشلىتىلدى.</string>
+    <string name="vendor_saved_main">ئاساسىي مودېل: %1$s</string>
+    <string name="vendor_group_chat">سۆھبەتلىشەلەيدۇ · %1$d</string>
+    <string name="vendor_group_other">باشقا ئىشلىتىش ئورۇنلىرى · %1$d</string>
+    <string name="vendor_empty">تېخى مۇلازىمەت تەمىنلىگۈچى يوق</string>
+    <string name="vendor_signin_note">سېتىۋالغان مۇشتەرىلىكىڭىز ياكى قالدۇقىڭىزنى ئىشلىتىدۇ، Key تولدۇرۇش ھاجەتسىز.</string>
+</resources>

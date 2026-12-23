@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_auto_standby_short">تەييار تۇرۇۋاتىدۇ</string>
+    <string name="calls_none_added">قوشۇلمىغان</string>
+    <string name="calls_not_set">تەڭشەلمىگەن</string>
+    <string name="calls_numbers_count">%1$d نومۇر</string>
+    <string name="calls_scope_all_short">بارلىق كەلگەن چاقىرىقلار</string>
+    <string name="calls_scope_strangers_short">ناتونۇش نومۇرلار</string>
+    <string name="calls_allowlist_empty_short">تىزىملىك قۇرۇق</string>
+    <string name="calls_list_count_short">تىزىملىكتە %1$d نومۇر</string>
+    <string name="calls_task_more">سوئاللار، قوشۇمچە ئەھۋال، ۋەدە قىلىشقا بولمايدىغانلار</string>
+</resources>

@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">Kredensial kunci layar</string>
+    <string name="device_access_pin_saved">PIN tersimpan · ketuk untuk mengganti</string>
+    <string name="device_access_password_saved">Sandi tersimpan · ketuk untuk mengganti</string>
+    <string name="device_access_blocked">Buka kunci dijeda · periksa dan simpan ulang kredensial di ponsel ini</string>
+    <string name="device_access_clear">Hapus kredensial tersimpan</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Sandi</string>
+    <string name="device_access_value">Kredensial</string>
+    <string name="device_access_value_hint">Masukkan kunci layar Anda saat ini</string>
+    <string name="device_access_repeat">Konfirmasi</string>
+    <string name="device_access_repeat_hint">Masukkan sekali lagi</string>
+    <string name="device_access_pin_hint">Gunakan PIN 4–16 digit yang berlaku saat ini. Menyimpan ulang memberi satu kesempatan baru setelah gagal.</string>
+    <string name="device_access_password_hint">Gunakan sandi 4–64 karakter yang berlaku saat ini: huruf Inggris, angka, spasi, dan simbol ASCII umum. Karakter lain dan kunci pola tidak didukung.</string>
+    <string name="device_access_save_failed">Gagal menyimpan. Periksa penyimpanan ponsel lalu coba lagi.</string>
+    <string name="device_local_title">Nyalakan dan buka kunci</string>
+    <string name="device_local_sub">Saat ponsel terkunci, tugas Mika sendiri dan tugas dari aplikasi chat serta komputer tetap bisa berjalan</string>
+    <string name="device_virtual_display_title">Bekerja di layar virtual saat terkunci</string>
+    <string name="device_virtual_display_sub">Tugas tetap memakai aplikasi di layar tersembunyi Mika, tanpa menyalakan atau membuka kunci ponsel</string>
+    <string name="device_local_credential_missing">Kata sandi layar kunci belum disimpan. Ketuk untuk menyimpan</string>
+    <string name="device_local_unlock_failed">Tugas tidak dapat membangunkan atau membuka kunci ponsel. Buka kunci sendiri, atau periksa “Nyalakan dan buka kunci” dan kredensial kunci layar tersimpan di Setelan › Kontrol ponsel.</string>
+    <string name="device_unlock_keys_refused">Tugas sudah sampai di PIN atau sandi kunci layar, tetapi Android menolak penekanan tombol dari Mika, jadi tidak ada yang diketik. Ini tidak dihitung sebagai percobaan salah; tugas berikutnya akan mencoba lagi. %1$s</string>
+    <string name="device_local_unlock_paused">Buka kunci otomatis dijeda. Untuk melanjutkannya, simpan ulang kredensial kunci layar di Setelan › Kontrol ponsel.</string>
+    <string name="device_access_unlock_unsupported">Tidak tersedia di ponsel ini · di bawah Android 13, Mika tidak dapat memasukkan PIN atau sandi kunci layar, jadi tidak bisa berjalan saat ponsel terkunci. Buka kunci sendiri terlebih dahulu</string>
+</resources>

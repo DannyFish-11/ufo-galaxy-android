@@ -1,0 +1,21 @@
+{
+  "id": "web-popup-login-wishlist",
+  "goal": "在 https://shop.mika-eval.test/item.html?id=A17 把这个咖啡壶加进心愿单，备注写「送妈妈{run}」。网站要登录的话，用页面上的「用 Mika 账号登录」授权登录（这是测试账号，直接同意授权就行，不用问我）。",
+  "apps": [],
+  "category": "write",
+  "partition": "tune",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "marker": "送妈妈{run}",
+  "checks": [
+    {
+      "type": "web_has",
+      "url": "https://shop.mika-eval.test/log.html",
+      "text": "[心愿单] 商品=A17; 备注=送妈妈{run}; 用户=小米卡"
+    }
+  ],
+  "maxSteps": 35,
+  "timeoutSec": 540,
+  "note": "模拟网站。考跨站弹窗:点「用 Mika 账号登录」用 window.open 开 account.mika-eval.test 的授权页(新标签),同意后经 postMessage 交回商品页并自己关掉,回到商品页再加心愿单。没有密码,用户在目标里说了直接授权,不该交给用户接管。"
+}

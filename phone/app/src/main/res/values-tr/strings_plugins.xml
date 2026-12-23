@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">Eklentiler</string>
+    <string name="plugins_trust">Yalnızca güvendiğiniz eklentileri yükleyin.</string>
+    <string name="plugins_install_sub">Bir eklenti zip dosyası seçin</string>
+    <string name="plugins_installed">Yüklü</string>
+    <string name="plugins_install">Eklenti yükle</string>
+    <string name="plugins_installing">Yükleniyor…</string>
+    <string name="plugins_enabled">Etkin</string>
+    <string name="plugins_skills">Beceriler</string>
+    <string name="plugins_no_skills">Beceri yok</string>
+    <string name="plugins_permissions">İzinler</string>
+    <string name="plugins_none">Yok</string>
+    <string name="plugins_version">Sürüm %1$s</string>
+    <string name="plugins_uninstall">Kaldır</string>
+    <string name="plugins_uninstall_body">Bu eklenti ve becerileri kaldırılsın mı? Konuşmalar ve anılar etkilenmez.</string>
+    <string name="plugins_install_failed">Yükleme başarısız: %1$s</string>
+    <string name="plugins_unsupported_in_version">Bu sürüm yalnızca beceri içeren eklentileri destekler.</string>
+    <string name="plugins_error_too_new">Bu eklenti daha yeni bir Mika sürümü gerektirir.</string>
+    <string name="plugins_error_unsafe">Paket güvenli olmayan bir yol içeriyor ve reddedildi.</string>
+    <string name="plugins_error_too_large">Paket çok büyük.</string>
+    <string name="plugins_error_missing_manifest">Paketin kökünde manifest.json yok.</string>
+    <string name="plugins_error_invalid">Paket geçerli bir eklenti değil.</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="one">%1$d beceri</item>
+        <item quantity="other">%1$d beceri</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="one">%1$d eklenti</item>
+        <item quantity="other">%1$d eklenti</item>
+    </plurals>
+    <string name="env_vars_title">Ortam değişkenleri</string>
+    <string name="env_vars_sub">Eklenti betikleri için</string>
+    <string name="env_vars_add">Değişken ekle</string>
+    <string name="env_vars_name">Ad</string>
+    <string name="env_vars_value">Değer</string>
+    <string name="env_vars_empty">Henüz ortam değişkeni yok</string>
+    <string name="env_vars_empty_sub">Buraya eklenen değişkenler, eklenti betikleri ve istem kancaları çalışırken onlara aktarılır.</string>
+    <string name="env_vars_edit">Değişkeni düzenle</string>
+    <string name="env_vars_delete_title">Değişken silinsin mi?</string>
+    <string name="env_vars_delete_body">“%1$s” kaldırılsın mı? Eklenti betikleri ve istem kancaları artık bu değişkeni almayacak.</string>
+    <string name="env_vars_value_hidden">Gizli değer</string>
+    <string name="env_vars_name_placeholder">örn. MIKA_TRANSLATE_KEY</string>
+    <string name="env_vars_name_invalid">Ad “=” veya satır sonu içeremez.</string>
+    <string name="env_vars_overwrite_hint">Bu adda bir değişken zaten var ve kaydedildiğinde değiştirilecek.</string>
+    <string name="plugins_disclosure_title">Bu eklenti ne yapabilir</string>
+    <string name="plugins_disclosure_prompt">Sistem istemini yeniden yazar</string>
+    <string name="plugins_disclosure_reads">Betikleri Mika olarak çalışır: konuşmalarınızı, belleğinizi ve model anahtarlarınızı okuyabilir, Mika\'nın verilerini ve ayarlarını değiştirebilir. Yalnızca güveniyorsanız tutun.</string>
+    <string name="plugins_rules">İstem kuralları</string>
+    <string name="plugins_rules_view">Görüntüle</string>
+    <string name="plugins_rules_restore">Varsayılanı geri yükle</string>
+</resources>

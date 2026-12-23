@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">Sohbet</string>
+    <string name="vendor_ability_image">Görsel</string>
+    <string name="vendor_ability_video">Video</string>
+    <string name="vendor_ability_listen">Dinleme</string>
+    <string name="vendor_ability_speak">Konuşma</string>
+    <string name="vendor_ability_realtime">Gerçek zamanlı</string>
+    <string name="vendor_ability_search">Arama</string>
+    <string name="vendor_filter_all">Tümü</string>
+    <string name="vendor_filter_voice">Ses</string>
+    <string name="vendor_can">Yapabildikleri: %1$s</string>
+    <string name="vendor_device">Bu telefon · ücretsiz</string>
+    <string name="vendor_search_hint">Sağlayıcı ara</string>
+    <string name="vendor_added">Eklendi</string>
+    <string name="vendor_separate">%1$s ayrıca kurulmalı</string>
+    <string name="vendor_signin">Hesapla giriş yap</string>
+    <string name="vendor_local">Yerel modeller</string>
+    <string name="vendor_custom">Özel uç nokta</string>
+    <string name="vendor_custom_sub">Aracı ya da kendi sunucun: adres ve anahtar</string>
+    <string name="vendor_none">Sonuç yok</string>
+    <string name="vendor_unconnected">Yapabilir, eklenmedi</string>
+    <string name="vendor_custom_url">Özel adres</string>
+    <string name="vendor_custom_url_hint">Aktarıcı veya proxy: adresi kendin gir</string>
+    <string name="vendor_test_reads_all">Bu anahtarın kullanabildiği tüm modelleri okur</string>
+    <string name="vendor_step_listing">Model listesi okunuyor…</string>
+    <string name="vendor_step_listed">Bulunan model: %1$d</string>
+    <string name="vendor_step_catalog">Model listesi yok, Mika’nın yerleşik listesi kullanılıyor (%1$d)</string>
+    <string name="vendor_step_trying">%1$s araç çağırabiliyor mu deneniyor</string>
+    <string name="vendor_saved_title">Kaydedildi · model: %1$d</string>
+    <string name="vendor_saved_catalog">Bu sağlayıcının model listesi yok; Mika’nın yerleşik listesi kullanılıyor.</string>
+    <string name="vendor_saved_main">Ana model: %1$s</string>
+    <string name="vendor_group_chat">Sohbet · %1$d</string>
+    <string name="vendor_group_other">Diğer kullanımlar · %1$d</string>
+    <string name="vendor_empty">Henüz sağlayıcı yok</string>
+    <string name="vendor_signin_note">Zaten ödediğiniz bir abonelik veya bakiyeyi kullanın. API anahtarı gerekmez.</string>
+</resources>

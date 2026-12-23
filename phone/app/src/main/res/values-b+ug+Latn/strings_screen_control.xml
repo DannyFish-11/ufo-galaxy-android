@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_control_hint">Muka meshghulat qiliwatidu · chëkip ötküzüwëling</string>
+    <string name="screen_control_wait">Nöwettiki heriketning axirlishishini kütüwatidu…</string>
+    <string name="screen_control_active">Siz meshghulat qiliwatisiz · chëkip qayturup bëring</string>
+    <string name="screen_control_failed">Hazirche meshghulat qilghili bolmaydu yaki körünüsh özgirip ketti, qayta sinang.</string>
+    <string name="screen_control_resume">Mukani dawamlashturush</string>
+    <string name="screen_control_start">Özüm meshghulat qilay</string>
+    <string name="pip_control_hint">Muka meshghulat qiliwatidu · ötküzüwëlingdin keyin özingiz chëkip siring</string>
+    <string name="pip_control_active">Siz meshghulat qiliwatisiz · ékranni chëkisïngiz meshghulat bolidu</string>
+    <string name="screen_control_text">Tallan\'ghan kirgüzüsh ramkisigha kirgüzüsh</string>
+    <string name="screen_control_send_text">Tëkist kirgüzüsh</string>
+    <string name="screen_resize_panes">Iston kenglikini tengshesh</string>
+</resources>

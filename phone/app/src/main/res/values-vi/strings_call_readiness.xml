@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_device_allow_notifications">Cho phép thông báo</string>
+    <string name="calls_device_allow_phone">Cho phép quyền điện thoại</string>
+    <string name="calls_device_open_app_settings">Mở cài đặt quyền của ứng dụng</string>
+    <string name="calls_device_system_settings_failed">Không mở được cài đặt hệ thống. Hãy mở trang thông tin ứng dụng trong Cài đặt Android.</string>
+    <string name="calls_background_auto_off">Trả lời tự động đang tắt</string>
+    <string name="calls_background_lock_screen_note">Đối với cuộc gọi đến, hãy cho phép thông báo cuộc gọi trên màn hình khóa. Nếu chế độ chờ cứ dừng, hãy kiểm tra cài đặt pin và nền. Dịch vụ đang chạy không đảm bảo cuộc gọi có thể được trả lời khi đang khóa.</string>
+    <string name="calls_background_not_running">Đã dừng · trả lời tự động chỉ hoạt động khi ứng dụng hiển thị và đã mở khóa</string>
+    <string name="calls_background_running">Đang chạy</string>
+    <string name="calls_background_service">Chờ cuộc gọi đến</string>
+    <string name="calls_background_settings">Nền và màn hình khóa</string>
+    <string name="calls_background_start">Bắt đầu chờ ở nền</string>
+    <string name="calls_background_starting">Đang bắt đầu…</string>
+    <string name="calls_device_locked_dial_pending">Quay số sau khi khóa</string>
+    <string name="calls_device_locked_dial_remaining">Khóa điện thoại trong vòng %1$d giây</string>
+    <string name="calls_device_locked_dial_preparing">Đang chuẩn bị cuộc gọi trên màn hình khóa</string>
+    <string name="calls_device_locked_dial_cancel">Hủy</string>
+</resources>

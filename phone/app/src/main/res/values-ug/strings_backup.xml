@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">زاپاسلاش ۋە سانلىق مەلۇمات</string>
+    <string name="backup_included_label">قايسى مەزمۇنلارنى ئۆز ئىچىگە ئالىدۇ</string>
+    <string name="backup_included_body">مۇلازىمەت تەمىنلىگۈچىلەر ۋە ئاچقۇچلار، سۆھبەتلەر، خاراكتېرلەر، ماھارەتلەر، ئەسلىمىلەر، خىزمەت ئېقىملىرى، ۋەزىپە ئىجرا خاتىرىلىرى، كىچىك ئەپلەر ۋە ئۇلارنىڭ سانلىق مەلۇماتى ھەم تەڭشەكلىرى.</string>
+    <string name="backup_excluded_body">ئۆز ئىچىگە ئالمايدۇ: سىمسىز سازلاش جۈپلىشى (ئەكىرگەندىن كېيىن قايتا جۈپلەش كېرەك)، قولايلىق مۇلازىمىتى ئالماشتۇرغۇچى (Android تەڭشىكىدىن قايتا ئېچىش كېرەك)، قۇم ساندۇقى خىزمەت رايونى ۋە ھۆججەت ئامبىرىدىكى قوشۇمچە ھۆججەتلەر. ئاۋاز بولاقلىرىنىڭ ھەجمى چوڭ بولغاچقا زاپاسلانمايدۇ، ئەسلىگە كەلتۈرگەندىن كېيىن قايتا چۈشۈرۈلىدۇ. مۇشۇ ئۈسكۈنىدىكى سۆزلىشىش ئۈنلىرى زاپاستا يوق. ۋەزىپە ئىجراسىدا ساقلانغان ئېكران كەسمىلىرىمۇ زاپاسلانمايدۇ.</string>
+    <string name="backup_export">زاپاسنى چىقىرىش</string>
+    <string name="backup_export_sub">شىفىرلانمايدۇ، API ئاچقۇچلىرىنى ئۆز ئىچىگە ئالىدۇ، ھەمبەھىرلىمەڭ</string>
+    <string name="backup_import">زاپاسنى ئەكىرىش</string>
+    <string name="backup_exported">زاپاس ساقلاندى: %1$d ھۆججەت.</string>
+    <string name="backup_exported_skipped">زاپاس ساقلاندى: %1$d ھۆججەت. %2$d ئاچقۇچنىڭ شىفىرىنى يەشكىلى بولمىغاچقا، ئاتلاپ ئۆتۈلدى.</string>
+    <string name="backup_export_failed">زاپاسنى ساقلىغىلى بولمىدى.</string>
+    <string name="backup_export_too_large">زاپاس %1$d MB لىق چوڭلۇق چېكىدىن ئېشىپ كەتتى، چىقارغىلى بولمايدۇ. ئەمدى كېرەك بولمايدىغان سۆھبەت ياكى كىچىك ئەپلەرنى ئۆچۈرۈپ قايتا سىناڭ.</string>
+    <string name="backup_import_failed">بۇ زاپاسنى ئەكىرگىلى بولمىدى.</string>
+    <string name="backup_from_newer_app">بۇ زاپاس مۇكانىڭ تېخىمۇ يېڭى نەشرىدىن كەلگەن، ئاۋۋال يېڭىلاپ ئاندىن ئەكىرىڭ.</string>
+    <string name="backup_import_too_large">بۇ زاپاس %1$d MB لىق چوڭلۇق چېكىدىن ئېشىپ كەتتى، ئەكىرگىلى بولمايدۇ.</string>
+    <string name="backup_import_confirm_title">نۆۋەتتىكى سانلىق مەلۇماتنى ئالماشتۇرامسىز؟</string>
+    <string name="backup_import_confirm_body">ئەكىرگەندە بۇ ئۈسكۈنىدىكى مەۋجۇت سانلىق مەلۇمات زاپاستىكى مەزمۇن بىلەن ئالماشتۇرۇلىدۇ.</string>
+    <string name="backup_replace">ھەممىسىنى ئالماشتۇرۇش</string>
+    <string name="backup_overwrite_confirm_title">ئوخشاش ناملىق ھۆججەتلەر قاپلىۋېتىلسۇنمۇ؟</string>
+    <string name="backup_overwrite_confirm_body">ئەكىرگەندە مۇشۇ ئۈسكۈنىدىكى زاپاستىكى بىلەن ئوخشاش ناملىق ھۆججەتلەر، جۈملىدىن پۈتۈن مايىللىق ھۆججىتى ئالماشتۇرۇلىدۇ. زاپاستا ئەپ تىلى بەلگىلەنگەن بولسا، شۇ تىلمۇ قوللىنىلىدۇ.</string>
+    <string name="backup_overwrite">ئەكىرىش ۋە قاپلاش</string>
+    <string name="backup_imported_title">زاپاس ئەسلىگە كەلتۈرۈلدى</string>
+    <string name="backup_imported_body">%1$d ھۆججەت ئەسلىگە كەلتۈرۈلدى.</string>
+    <string name="backup_after_import_body">مۇكانى قايتا ئېچىڭ، ئاندىن سىمسىز سازلاشنى قايتا جۈپلەڭ، قولايلىق مۇلازىمىتىنى ئېچىڭ، ئاخىرىدا زاپاس ZIP نى ئۆچۈرۈڭ.</string>
+    <string name="backup_close_app">مۇكانى تاقاش</string>
+    <string name="backup_restart_note">چىقىرىۋېتىشتىن بۇرۇن ئاۋۋال زاپاسنى چىقىرىڭ: API ئاچقۇچلىرى ۋە قانال ھېساباتلىرىنىڭ شىفىرىنى پەقەت مۇشۇ قاچىلانمىلا يېشەلەيدۇ.</string>
+    <string name="storage_label">ساقلاش بوشلۇقى ئىگىلىشى</string>
+    <string name="storage_measuring">ھېسابلىنىۋاتىدۇ…</string>
+    <string name="storage_total">جەمئىي %1$s</string>
+    <string name="storage_conversations">سۆھبەتلەر</string>
+    <string name="storage_runs">ئىجرا خاتىرىلىرى</string>
+    <string name="storage_workspaces">سۆھبەت خىزمەت رايونلىرى</string>
+    <string name="storage_voice_packs">تورسىز ئاۋاز بولاقلىرى</string>
+    <string name="storage_mini_apps">كىچىك ئەپلەر</string>
+    <string name="storage_webview">تور بەت سانلىق مەلۇماتى</string>
+    <string name="storage_traces">تەپسىلىي Trace</string>
+    <string name="storage_sandbox">قۇم ساندۇقى ئىجرا مۇھىتى</string>
+    <string name="storage_other">باشقا</string>
+    <string name="storage_clear_screens">ئېكران كەسمىلىرىنى ئۆچۈرۈش</string>
+    <string name="storage_clear_screens_title">بارلىق ئىجرا ئېكران كەسمىلىرىنى ئۆچۈرەمسىز؟</string>
+    <string name="storage_clear_screens_body">ئىجرا خاتىرىلىرىدە ساقلانغان ئېكران كۆرۈنۈشلىرىنىڭ ھەممىسى ئۆچۈرۈلىدۇ، ھادىسىلەر ۋە خۇلاسىلەر ساقلاپ قېلىنىدۇ.</string>
+    <string name="storage_clear_web_title">تور بەت سانلىق مەلۇماتىنى تازىلامسىز؟</string>
+    <string name="storage_clear_web_body">Cookie، تور بېكەت سانلىق مەلۇماتى ۋە غەملەك تازىلىنىدۇ. بارلىق تور بېكەتلەردىن چېكىنىلىدۇ، مۇكا ئىش بېجىرگەندە ئىشلىتىدىغانلىرىمۇ شۇنىڭ ئىچىدە.</string>
+</resources>

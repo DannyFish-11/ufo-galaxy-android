@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Awaz bolaqliri</string>
+    <string name="voice_packs_lead">Chüshürgendin këyin torgha ulanmisimu sözni tëkistke aylandurghili bolidu.</string>
+    <string name="voice_packs_entry_sub">Chüshürgendin këyin torgha ulanmisimu tëkistke aylandurghili bolidu</string>
+    <string name="voice_pack_recommended">Tewsiye</string>
+    <string name="voice_pack_languages_count">%1$d xil til</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">Chüshürülmigen</string>
+    <string name="voice_pack_status_downloading">Chüshürülüwatidu</string>
+    <string name="voice_pack_status_downloading_percent">Chüshürülüwatidu %1$d%%</string>
+    <string name="voice_pack_status_corrupt">Höjjet buzulup qaldi, qayta chüshürsingizla bolidu.</string>
+    <string name="voice_pack_download">Chüshürüsh</string>
+    <string name="voice_pack_redownload">Qayta chüshürüsh</string>
+    <string name="voice_pack_update">Yëngilash</string>
+    <string name="voice_pack_cancel">Bikar qilish</string>
+    <string name="voice_pack_delete">Öchürüsh</string>
+    <string name="voice_pack_download_failed">Chüshürüsh muweppeqiyetlik bolmidi, qayta sinang.</string>
+    <string name="voice_pack_mirror">Eynek bëket arqiliq chüshürüsh</string>
+    <string name="voice_pack_mirror_note">GitHub ulanmighanda ëching</string>
+    <string name="voice_pack_download_failed_mirror_off">Chüshürüsh muweppeqiyetlik bolmidi. Töwendiki eynek bëket almashturghuchini ëchip qayta sinang.</string>
+    <string name="voice_pack_metered_title">Köchme tor ëqimi bilen chüshüremsiz?</string>
+    <string name="voice_pack_metered_body">Bu awaz boliqi texminen %1$s. Hazir ulan\'ghini ëqim miqdari boyiche heq ëlinidighan tor (mesilen, köchme sanliq melumat yaki qiziq nuqta).</string>
+    <string name="voice_pack_metered_confirm">Chüshürüshni dawamlashturush</string>
+    <string name="voice_pack_delete_title">Awaz boliqini öchüremsiz?</string>
+    <string name="voice_pack_delete_body">«%1$s» bu tëlëfondin öchürülidu. U ishlitiliwatqan bolsa, awazliq kirgüzüsh sistëma tonushigha yaki bashqa awaz boliqigha almishidu.</string>
+    <string name="voice_pack_no_space">Boshluq yetmeydu: %1$s kërek, peqet %2$s qaldi.</string>
+    <string name="voice_pack_unsupported">Bu üskünide bu awaz boliqini ijra qilghili bolmaydu.</string>
+    <string name="voice_pack_not_started">Chüshürüshni bashlighili bolmidi: alliqachan chüshürülüwatqan yaki ekiriliwatqan bolushi, yaki ishletkili bolidighan chüshürüsh adrësi bolmasliqi mumkin.</string>
+    <string name="voice_pack_delete_failed">Toluq öchürgili bolmidi, sel turup qayta sinang.</string>
+    <string name="voice_pack_needs_download">Chüshürüsh kërek</string>
+    <string name="voice_pack_corrupt_error">Awaz boliqi buzulghan, qayta chüshürüng</string>
+    <string name="voice_on_device_failed">Torsiz tonush meghlup boldi, qayta sinang</string>
+    <string name="voice_go_voice_packs">Torsiz awaz boliqini chüshürüsh</string>
+    <string name="voice_packs_entry_manage">Chüshürüsh, öchürüsh</string>
+    <string name="voice_packs_entry_more">Yene %1$d danisini chüshürgili bolidu</string>
+    <string name="voice_packs_installed">%1$d dane chüshürüldi</string>
+    <string name="voice_pack_row_installed">%1$s · chüshürüldi</string>
+    <string name="voice_pack_row_update">%1$s · yëngi neshri bar</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · bikar qilish</string>
+    <string name="voice_pack_retry">Qayta sinash</string>
+</resources>

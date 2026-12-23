@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">語音包</string>
+    <string name="voice_packs_lead">下載後不連網也能把說話轉成文字。</string>
+    <string name="voice_packs_entry_sub">下載後不連網也能轉文字</string>
+    <string name="voice_pack_recommended">推薦</string>
+    <string name="voice_pack_languages_count">%1$d 種語言</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">未下載</string>
+    <string name="voice_pack_status_downloading">下載中</string>
+    <string name="voice_pack_status_downloading_percent">下載中 %1$d%%</string>
+    <string name="voice_pack_status_corrupt">檔案損壞了，重新下載就好。</string>
+    <string name="voice_pack_download">下載</string>
+    <string name="voice_pack_redownload">重新下載</string>
+    <string name="voice_pack_update">更新</string>
+    <string name="voice_pack_cancel">取消</string>
+    <string name="voice_pack_delete">刪除</string>
+    <string name="voice_pack_download_failed">下載沒成功，再試一次。</string>
+    <string name="voice_pack_mirror">透過鏡像下載</string>
+    <string name="voice_pack_mirror_note">GitHub 連不上時打開</string>
+    <string name="voice_pack_download_failed_mirror_off">下載沒成功。打開下面的鏡像開關再試。</string>
+    <string name="voice_pack_metered_title">用行動數據下載？</string>
+    <string name="voice_pack_metered_body">這個語音包約 %1$s。現在連的是按流量計費的網路（例如行動數據或熱點）。</string>
+    <string name="voice_pack_metered_confirm">繼續下載</string>
+    <string name="voice_pack_delete_title">刪除語音包？</string>
+    <string name="voice_pack_delete_body">「%1$s」會從這支手機上刪掉。正在用它時，語音輸入換回系統辨識或別的語音包。</string>
+    <string name="voice_pack_no_space">空間不夠：需要 %1$s，只剩 %2$s。</string>
+    <string name="voice_pack_unsupported">這台裝置跑不了這個語音包。</string>
+    <string name="voice_pack_not_started">沒能開始下載：可能已經在下載或匯入，或者沒有可用的下載網址。</string>
+    <string name="voice_pack_delete_failed">沒能刪乾淨，稍後再試。</string>
+    <string name="voice_pack_needs_download">需要下載</string>
+    <string name="voice_pack_corrupt_error">語音包已損壞，請重新下載</string>
+    <string name="voice_on_device_failed">離線辨識失敗，請重試</string>
+    <string name="voice_go_voice_packs">下載離線語音包</string>
+    <string name="voice_packs_entry_manage">下載、刪除</string>
+    <string name="voice_packs_entry_more">還有 %1$d 個可下載</string>
+    <string name="voice_packs_installed">已下載 %1$d 個</string>
+    <string name="voice_pack_row_installed">%1$s · 已下載</string>
+    <string name="voice_pack_row_update">%1$s · 有新版本</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · 取消</string>
+    <string name="voice_pack_retry">重試</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">Aguardando %1$d · na memória %2$d</string>
+    <string name="proactive_learn_state_budget">O orçamento de hoje para ler notificações acabou. O aprendizado continua amanhã.</string>
+    <string name="proactive_learn_state_store">Não é possível abrir o armazenamento de temas agora. Vai tentar de novo mais tarde.</string>
+    <string name="proactive_learn_state_sending">enviando um lote</string>
+    <string name="proactive_learn_last">último aprendizado %1$s</string>
+    <string name="proactive_learn_never">nada aprendido ainda</string>
+    <string name="proactive_learn_apps">Apps de onde aprender</string>
+    <string name="proactive_learn_feed">Recebidas %1$d · aprendidas %2$d · lotes %3$d (falhas %4$d) · temas aceitos %5$d, rejeitados %6$d</string>
+    <string name="proactive_learn_contacts_feed">Contatos %1$d · nomes %2$d · classificações de contato aceitas %3$d, rejeitadas %4$d</string>
+</resources>

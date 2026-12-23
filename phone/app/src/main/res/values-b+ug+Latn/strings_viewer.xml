@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_no_open_app">Bu höjjetni achalaydighan ep yoq</string>
+    <string name="viewer_no_share_app">Bu höjjetni hembehirliyeleydighan ep yoq</string>
+    <string name="viewer_open_elsewhere">Bashqa ep bilen ëchish</string>
+    <string name="viewer_unsupported">Bu höjjetni Muka ichide körgili bolmaydu.</string>
+    <string name="viewer_read_error">Bu höjjetni oqughanda xataliq körüldi.</string>
+    <string name="viewer_page">%1$d-bet</string>
+    <string name="viewer_truncated">Höjjet chongraq bolghachqa, peqet aldinqi bir qismila körsitildi.</string>
+    <string name="viewer_find">Höjjet ichidin izdesh</string>
+    <string name="viewer_find_hint">Höjjet mezmunini izdesh</string>
+    <string name="viewer_find_prev">Aldinqisi</string>
+    <string name="viewer_find_next">Këyinkisi</string>
+    <string name="viewer_find_close">Izdeshni taqash</string>
+    <string name="viewer_find_no_matches">Mas këlidighan netije yoq</string>
+    <string name="viewer_copy">Hemmini köchürüsh</string>
+    <string name="viewer_copied">Köchürüldi</string>
+    <string name="viewer_copied_part">Köchürüldi, peqet aldinqi bir qisminila öz ichige alidu</string>
+    <string name="viewer_copy_failed">Mezmun bek chong, köchürgili bolmaydu</string>
+    <string name="viewer_save_to_phone">Tëlëfon\'gha saqlash</string>
+    <string name="viewer_saved_to_phone">Download/Mika qisquchigha saqlandi</string>
+    <string name="viewer_save_failed">Tëlëfon\'gha saqlighili bolmidi</string>
+</resources>

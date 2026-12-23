@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">جفت‌سازی درگاه راه دور</string>
+    <string name="relay_pair_sub">در صفحهٔ وب درگاه یک کد جفت‌سازی بسازید، سپس نشانی و کد را در زیر وارد کنید.</string>
+    <string name="relay_gateway">درگاه</string>
+    <string name="relay_code">کد جفت‌سازی</string>
+    <string name="relay_code_hint">کد یک‌بارمصرف درگاه شما</string>
+    <string name="relay_pair">جفت‌سازی درگاه</string>
+    <string name="relay_busy">لطفاً صبر کنید…</string>
+    <string name="relay_enable">اجازهٔ دسترسی از راه دور</string>
+    <string name="relay_disabled">جفت شد. دسترسی از راه دور خاموش است</string>
+    <string name="relay_online">درگاه متصل است. در انتظار درخواست‌های CLI / MCP</string>
+    <string name="relay_connecting">در حال اتصال به درگاه راه دور…</string>
+    <string name="relay_offline">اتصال قطع شد. اتصال دوباره به‌صورت خودکار</string>
+    <string name="relay_unauthorized">جفت‌سازی منقضی یا لغو شده است. دوباره درگاه را جفت کنید</string>
+    <string name="relay_copy_address">کپی نشانی MCP</string>
+    <string name="relay_client_help">برای اتصال، تنظیمات را در کلاینت MCP رایانهٔ خود کپی کنید.</string>
+    <string name="relay_unpair">لغو جفت‌سازی درگاه</string>
+    <string name="relay_unpair_body">اتصال این گوشی به درگاه را قطع می‌کند. اتصال اینترنت لازم است. توکن دسترسی گوشی تغییر نمی‌کند.</string>
+    <string name="relay_failed">عملیات کامل نشد. نشانی درگاه، اتصال اینترنت و کد جفت‌سازی را بررسی کنید. اگر لغو جفت‌سازی ناموفق بود، دسترسی خاموش است؛ دوباره تلاش کنید یا دسترسی گوشی را در درگاه لغو کنید.</string>
+    <string name="relay_pair_rejected">درگاه این کد جفت‌سازی را رد کرد. ممکن است اشتباه، منقضی یا قبلاً استفاده‌شده باشد. در درگاه کد تازه‌ای بسازید و دوباره تلاش کنید.</string>
+    <string name="relay_pair_rate_limited">درگاه درخواست‌های جفت‌سازی زیادی دریافت می‌کند و این درخواست را رد کرد. یک دقیقه صبر کنید و دوباره تلاش کنید.</string>
+    <string name="relay_incompatible">میکا و درگاه را به نسخه‌های سازگار به‌روزرسانی کنید</string>
+    <string name="relay_intro">درگاه درخواست‌های CLI و MCP را که معمولاً از طریق Wi-Fi / LAN ارسال می‌شوند، برای دسترسی از راه دور به گوشی شما منتقل می‌کند. پیش از جفت‌سازی، آن را روی سرور عمومی خود راه‌اندازی کنید.</string>
+    <string name="relay_web_new_code">کد دیگر</string>
+    <string name="relay_web_approved">مجوز %1$s</string>
+    <string name="relay_web_used">استفاده %1$s</string>
+    <string name="relay_web_remove">حذف</string>
+    <string name="ts_starting">در حال اتصال به Tailscale…</string>
+    <string name="ts_wait_funnel">با %1$s وارد شده‌اید، دسترسی عمومی هنوز روشن نیست</string>
+    <string name="ts_failed">خطای اتصال، در حال تلاش دوباره</string>
+    <string name="ts_login_title">ورود به Tailscale</string>
+    <string name="ts_login_sub">در مرورگر وارد شوید یا ثبت‌نام کنید (رایگان). این گوشی به شبکهٔ Tailscale شما می‌پیوندد.</string>
+    <string name="ts_login">ورود</string>
+    <string name="ts_funnel">روشن کردن</string>
+    <string name="ts_logout">خروج از Tailscale</string>
+    <string name="ts_logout_body">این گوشی از شبکهٔ Tailscale شما خارج می‌شود، نشانی‌اش کار نمی‌کند و دسترسی از راه دور خاموش می‌شود. مجوزهای هوش مصنوعی وب هم لغو می‌شوند.</string>
+    <string name="ts_cancel">فعلاً نه</string>
+    <string name="ts_funnel_pending">یک قدم مانده</string>
+    <string name="ts_funnel_body">با %1$s وارد شده‌اید. در صفحه‌ای که باز شد «Enable Funnel» را بزنید تا این گوشی نشانی عمومی بگیرد. فقط یک بار لازم است.</string>
+    <string name="ts_ready_title">از هر جا در دسترس است</string>
+    <string name="ts_ready_sub">از طریق Tailscale · %1$s</string>
+    <string name="ts_logout_sub">اتصال از راه دور را خاموش و مجوزهای هوش مصنوعی وب را لغو می‌کند</string>
+    <string name="relay_use_gateway">استفاده از سرور خودتان (درگاه شخصی)</string>
+    <string name="relay_use_tailscale">استفاده از Tailscale به‌جای آن</string>
+</resources>

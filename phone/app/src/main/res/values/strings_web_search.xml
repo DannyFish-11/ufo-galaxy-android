@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">Web search</string>
+    <string name="web_search_sub">Lets Mika look things up online</string>
+    <string name="web_search_sub_google">Built into your Gemini main model</string>
+    <string name="web_search_sub_you">100 free searches a day without a key</string>
+    <string name="web_search_sub_key">Needs an API key</string>
+    <string name="web_search_sub_deepseek">Can share the key with chat</string>
+    <string name="web_search_sub_ollama">Needs an API key (a free account works)</string>
+    <string name="web_search_sub_searxng">Your own instance, with JSON output on</string>
+    <string name="web_search_provider">Search service</string>
+    <string name="web_search_searxng_url">Instance URL</string>
+    <string name="web_search_api_key_required">API key (required)</string>
+    <string name="web_search_missing_key">%1$s needs an API key to work.</string>
+    <string name="web_search_get_key">Get an API key</string>
+    <string name="web_search_api_key">API key (optional)</string>
+    <string name="web_search_invalid_endpoint">Enter an HTTP or HTTPS URL without query parameters.</string>
+    <string name="web_search_action">Search the web</string>
+    <string name="web_search_google_unavailable_provider">Google Search grounding is not available on %1$s. It requires a Gemini main model.</string>
+    <string name="web_search_google_unavailable_none">Google Search grounding requires a Gemini main model in Settings › Model.</string>
+    <string name="web_search_google_unavailable_value">Unavailable</string>
+    <string name="web_search_google_needs_gemini">Available once your main model is Gemini</string>
+</resources>

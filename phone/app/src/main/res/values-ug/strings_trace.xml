@@ -1,0 +1,36 @@
+<resources>
+    <string name="trace_switch">تەپسىلىي Trace خاتىرىلەش</string>
+    <string name="trace_switch_detail">تەلەپ تېكىستىنى ئۆز ئىچىگە ئالىدۇ، شەخسىي مەخپىيەتلىك بولۇشى مۇمكىن</string>
+    <string name="trace_storage_limit">Trace ساقلاش چېكى</string>
+    <string name="trace_storage_hint">توشقاندا ئاۋۋال ئەڭ بۇرۇنقىلىرى ئۆچۈرۈلىدۇ</string>
+    <string name="trace_storage_value">%1$d MiB</string>
+    <string name="trace_title">تەپسىلىي Trace</string>
+    <string name="trace_partial">قىسمەن خاتىرە</string>
+    <string name="trace_recorded">مۇشۇ ئۈسكۈنىدە خاتىرىلەندى</string>
+    <string name="trace_unknown">مەلۇم قىلىنمىدى</string>
+    <string name="trace_ok">مۇۋەپپەقىيەتلىك بولدى</string>
+    <string name="trace_error">مەغلۇپ بولدى</string>
+    <string name="trace_cancelled">بىكار قىلىندى</string>
+    <string name="trace_attempt">%1$d-قەدەم · %2$d-قېتىملىق ئۇرۇنۇش · %3$s</string>
+    <string name="trace_tool">%1$d-قەدەم · %2$s</string>
+    <string name="trace_counts">كىرگۈزۈش %1$s · غەملەكتىن ئوقۇش %2$s · ماس كەلمىگىنى %3$s · چىقىرىش %4$s</string>
+    <string name="trace_largest">ئەڭ كۆپ ماس كەلمىگىنى</string>
+    <string name="trace_diff">تۇنجى پەرق: %1$s</string>
+    <string name="trace_no_body">تەلەپ تېكىستى توپلانمىدى</string>
+    <string name="trace_attach">سەزگۈر ئۇچۇرى چىقىرىۋېتىلگەن تېكىستنى قوشۇش</string>
+    <string name="trace_attach_hint">پەقەت يەرلىك ZIP ئىچىگىلا قوشۇلىدۇ، ساقلاشتىن بۇرۇن يۇقىرىدا تېكىستنى تەكشۈرگىلى بولىدۇ.</string>
+    <string name="trace_save">بۇ قېتىمقى Trace نى ساقلاش</string>
+    <string name="trace_saved">Trace ساقلاندى</string>
+    <string name="trace_failed">Trace نى چىقىرىش مەغلۇپ بولدى</string>
+    <string name="trace_send">OTLP/HTTP ئارقىلىق ئەۋەتىش</string>
+    <string name="trace_network_hint">پەقەت بۇ قېتىمقى Trace نىڭ دىئاگنوز مېتا سانلىق مەلۇماتىلا ئەۋەتىلىدۇ.</string>
+    <string name="trace_endpoint">قوبۇل قىلىش ئادرېسى</string>
+    <string name="trace_endpoint_hint">ئاممىۋى تور ئادرېسىدا HTTPS ئىشلىتىلىدۇ. مۇشۇ ئۈسكۈنە ۋە يەرلىك توردا HTTP ئىشلەتكىلى بولىدۇ.</string>
+    <string name="trace_header_name">دەلىللەش بېشىنىڭ نامى</string>
+    <string name="trace_header_value">دەلىللەش قىممىتى (ئىختىيارىي)</string>
+    <string name="trace_sent">قوبۇل قىلغۇچى تەرەپ قوبۇل قىلدى</string>
+    <string name="trace_sent_warning">قوبۇل قىلغۇچى تەرەپ قوبۇل قىلدى ھەمدە ئەسكەرتىش قايتۇردى</string>
+    <string name="trace_rejected">قوبۇل قىلغۇچى تەرەپ %1$d span نى رەت قىلدى</string>
+    <string name="trace_http_error">قوبۇل قىلغۇچى تەرەپ HTTP %1$d نى قايتۇردى</string>
+    <string name="trace_send_failed">ئەۋەتىش مەغلۇپ بولدى</string>
+</resources>

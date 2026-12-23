@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">По настройкам</string>
+    <string name="chat_model_sheet_title">Основная модель этого чата</string>
+    <string name="chat_model_sheet_note">Применяется к следующей задаче в этом чате. Текущая задача сохраняет свою модель.</string>
+    <string name="chat_model_follow_note">Основная модель: %1$s</string>
+    <string name="chat_model_follow_none">Основная модель не выбрана</string>
+    <string name="chat_model_group_members">Участников: %1$d</string>
+    <string name="chat_model_more">Другие модели</string>
+    <string name="chat_model_unavailable">Этот вариант больше недоступен; следующая задача будет по настройкам.</string>
+    <string name="chat_model_switch">Сменить основную модель</string>
+    <string name="chat_model_reset">Вернуть по умолчанию</string>
+    <string name="chat_thinking_switch">Глубина размышлений</string>
+    <string name="chat_thinking_title">Глубина размышлений для этого чата</string>
+    <string name="chat_thinking_note">Действует на следующую задачу в этом чате. По настройкам — как у основной модели.</string>
+</resources>

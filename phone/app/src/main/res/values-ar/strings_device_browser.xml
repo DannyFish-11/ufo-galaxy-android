@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">ملفات الجهاز</string>
+    <string name="device_browser_roots">المجلدات المصرح بها</string>
+    <string name="device_browser_retry">تعذر تحميل الملفات</string>
+    <string name="device_browser_empty">هذا المجلد فارغ</string>
+    <string name="device_browser_more">تحميل المزيد</string>
+    <string name="device_browser_add">إضافة المحدد (%1$d)</string>
+    <string name="device_browser_cancel">إلغاء</string>
+    <string name="device_browser_history">واردات هذه المحادثة</string>
+    <string name="device_browser_show_files">تصفح الملفات</string>
+    <string name="device_browser_history_hint">قد تكون النسخ في السجل قد حذفت. افتح مكتبة الملفات لعرضها.</string>
+    <string name="device_browser_search">البحث عن الملفات</string>
+    <string name="device_browser_truncated">قد تكون النتائج غير مكتملة. للعثور على الملفات السحابية، ابحث داخل المجلد المعني.</string>
+    <string name="device_browser_manage">إدارة المجلدات</string>
+    <string name="device_browser_no_folders">أضف مجلدًا لاختيار ملفات من جهازك.</string>
+    <string name="device_browser_no_history">لم يتم استيراد ملفات في هذه المحادثة بعد</string>
+    <string name="device_browser_partial">قد لا تظهر بعض العناصر.</string>
+    <string name="device_browser_download">الملفات الموجودة مباشرة في المجلد فقط</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小应用页面分享、打开的文件:data/files 里的那份先复制到这里再交出去;系统清理缓存时一并清掉 -->
+<paths>
+    <cache-path name="miniapp" path="miniapp-share/" />
+</paths>

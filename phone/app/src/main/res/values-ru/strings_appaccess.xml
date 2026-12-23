@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">Доступ к приложениям</string>
+    <string name="appaccess_intro">Выберите, какие приложения Mika может открывать и использовать.</string>
+    <string name="appaccess_unavailable">Не удаётся прочитать настройки доступа к приложениям, поэтому пока разрешены все приложения. Сбросьте их, чтобы настроить заново.</string>
+    <string name="appaccess_reset">Сбросить доступ к приложениям</string>
+    <string name="appaccess_search">Поиск приложений</string>
+    <string name="appaccess_blocked">Заблокировано</string>
+    <string name="appaccess_revoke_share">Отозвать показ экрана для «%1$s»</string>
+
+
+
+
+    <string name="appaccess_error_save">Не удалось сохранить</string>
+    <string name="appaccess_error_load">Не удалось прочитать список приложений</string>
+
+
+    <string name="appaccess_share_title">Показать экран приложения «%1$s»</string>
+    <string name="appaccess_share_body">Это приложение заблокировано. Показ экрана позволяет вам показать его сознательно; автоматическое чтение и управление остаются заблокированными.</string>
+    <string name="appaccess_share_allow">Разрешить только показ экрана</string>
+    <string name="appaccess_share_unblock">Убрать из заблокированных</string>
+    <string name="appaccess_share_cancel">Отменить показ</string>
+    <string name="appaccess_share_expired">Разрешение на показ экрана истекло. Сделайте новый снимок экрана.</string>
+
+    <string name="appaccess_unavailable_title">Доступ к приложениям недоступен</string>
+    <string name="appaccess_loading">Загрузка приложений…</string>
+    <string name="appaccess_empty_search">Подходящих приложений нет</string>
+    <string name="appaccess_clear_search">Очистить поиск</string>
+    <string name="appaccess_empty_apps">Запускаемые приложения не найдены</string>
+    <string name="appaccess_all_apps">Все приложения</string>
+    <string name="appaccess_blocked_count">Заблокировано: %1$d</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">チャット</string>
+    <string name="vendor_ability_image">画像</string>
+    <string name="vendor_ability_video">動画</string>
+    <string name="vendor_ability_listen">聞く</string>
+    <string name="vendor_ability_speak">話す</string>
+    <string name="vendor_ability_realtime">リアルタイム</string>
+    <string name="vendor_ability_search">検索</string>
+    <string name="vendor_filter_all">すべて</string>
+    <string name="vendor_filter_voice">音声</string>
+    <string name="vendor_can">できること：%1$s</string>
+    <string name="vendor_device">この端末 · 無料</string>
+    <string name="vendor_search_hint">サービス名で検索</string>
+    <string name="vendor_added">追加済み</string>
+    <string name="vendor_separate">%1$sは別途設定が必要</string>
+    <string name="vendor_signin">アカウントでログイン</string>
+    <string name="vendor_local">ローカルモデル</string>
+    <string name="vendor_custom">カスタム接続</string>
+    <string name="vendor_custom_sub">中継・自前サーバー：URL とキーを入力</string>
+    <string name="vendor_none">見つかりません</string>
+    <string name="vendor_unconnected">対応・未追加</string>
+    <string name="vendor_custom_url">カスタムURL</string>
+    <string name="vendor_custom_url_hint">中継・プロキシ：アドレスを自分で入力</string>
+    <string name="vendor_test_reads_all">このキーで使えるすべてのモデルを読み込みます</string>
+    <string name="vendor_step_listing">モデル一覧を読み込み中…</string>
+    <string name="vendor_step_listed">%1$d 個のモデルを取得</string>
+    <string name="vendor_step_catalog">モデル一覧がないため、Mika 内蔵の %1$d 個を使用</string>
+    <string name="vendor_step_trying">%1$s がツールを呼び出せるか試しています</string>
+    <string name="vendor_saved_title">保存しました · モデル %1$d 個</string>
+    <string name="vendor_saved_catalog">このサービスにはモデル一覧がないため、Mika 内蔵の一覧を使っています。</string>
+    <string name="vendor_saved_main">メインモデル：%1$s</string>
+    <string name="vendor_group_chat">チャット · %1$d</string>
+    <string name="vendor_group_other">その他の用途 · %1$d</string>
+    <string name="vendor_empty">まだプロバイダーがありません</string>
+    <string name="vendor_signin_note">すでに支払っているサブスクリプションや残高を使います。API キーは不要です。</string>
+</resources>

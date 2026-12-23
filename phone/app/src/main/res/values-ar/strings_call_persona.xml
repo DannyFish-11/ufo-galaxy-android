@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">شخصية المكالمات</string>
+    <string name="call_persona_none_sub">تتحدث Mika بأسلوبها المعتاد</string>
+    <string name="call_persona_none">بلا شخصية</string>
+    <string name="call_persona_intro">في المكالمات باللغة الصينية، يمكن أن يتحدث Mika بالشخصية التي تختارها ويستخدم البيانات الشخصية التي تسمح بها. تُستخدم في المكالمات الصينية فقط، ولا تتغير المكالمات بلغات أخرى.</string>
+    <string name="call_persona_honest">إذا سُئل بجدية هل هو روبوت، يقول Mika بصدق إنه ذكاء اصطناعي.</string>
+    <string name="call_persona_owner_name">كيف نناديك</string>
+    <string name="call_persona_owner_name_empty">غير محدد</string>
+    <string name="call_persona_owner_name_note">كيف يشير إليك Mika في المكالمات، مثل اسم العائلة مع لقب. يُستبدل {owner} في بطاقات الشخصية بهذا.</string>
+    <string name="call_persona_cards">بطاقات الشخصية</string>
+    <string name="call_persona_card_add">بطاقة شخصية جديدة</string>
+    <string name="call_persona_card_edit">تعديل بطاقة الشخصية</string>
+    <string name="call_persona_card_delete">حذف</string>
+    <string name="call_persona_card_note">يُرسل نص البطاقة إلى النموذج كما هو، لذا اكتبه بالصينية. يُستبدل {owner} بطريقة مناداتك. تُركَّب العبارات الشائعة أدناه أثناء الاتصال، واترك أي عبارة فارغة ليرتجلها النموذج.</string>
+    <string name="call_persona_card_name">الاسم</string>
+    <string name="call_persona_card_who">الشخصية (العمر والطباع واللوازم الكلامية)</string>
+    <string name="call_persona_card_examples">حوار نموذجي (اختياري)</string>
+    <string name="call_persona_card_lines">عبارات شائعة</string>
+    <string name="call_persona_card_hear">عند السؤال هل الصوت مسموع</string>
+    <string name="call_persona_card_wait">عند طلب الانتظار</string>
+    <string name="call_persona_card_whoami">عند السؤال من المتصل</string>
+    <string name="call_persona_card_thinking">قبل التفكير</string>
+    <string name="call_persona_card_okay">قبل الإجابة</string>
+    <string name="call_persona_profile">بياناتك</string>
+    <string name="call_persona_profile_note">لا تُعطى للنموذج إلا البيانات المفعّلة، وفي المكالمات التي تبدؤها أنت فقط. وتُعد الفارغة غير محددة.</string>
+    <string name="call_persona_profile_empty">غير معبأ</string>
+    <string name="call_persona_profile_add">إضافة بند</string>
+    <string name="call_persona_profile_edit">تعديل البند</string>
+    <string name="call_persona_profile_key">الاسم</string>
+    <string name="call_persona_profile_value">المحتوى</string>
+    <string name="call_persona_profile_delete">حذف هذا البند</string>
+    <string name="call_persona_save_failed">تعذّر الحفظ. حاول مرة أخرى.</string>
+    <string name="call_persona_load_failed">تعذّرت قراءة إعدادات الشخصية المحفوظة، لذا لا يمكن تغييرها الآن.</string>
+</resources>

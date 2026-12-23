@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">應用程式存取</string>
+    <string name="appaccess_intro">選擇 Mika 能打開和操作的 App。</string>
+    <string name="appaccess_unavailable">應用程式存取設定無法讀取，目前先全部允許。重設後可以重新設定。</string>
+    <string name="appaccess_reset">重設應用程式存取</string>
+    <string name="appaccess_search">搜尋 App</string>
+    <string name="appaccess_blocked">已禁用</string>
+    <string name="appaccess_revoke_share">撤銷 %1$s 的螢幕分享許可</string>
+
+
+
+
+    <string name="appaccess_error_save">儲存失敗</string>
+    <string name="appaccess_error_load">讀取應用程式清單失敗</string>
+
+
+    <string name="appaccess_share_title">分享 %1$s 的螢幕</string>
+    <string name="appaccess_share_body">此應用程式已禁用。螢幕分享許可只用於你主動分享，自動讀取和操作仍然禁止。</string>
+    <string name="appaccess_share_allow">允許僅分享螢幕</string>
+    <string name="appaccess_share_unblock">允許此應用程式</string>
+    <string name="appaccess_share_cancel">取消分享</string>
+    <string name="appaccess_share_expired">螢幕分享許可已失效，請重新截圖</string>
+
+    <string name="appaccess_unavailable_title">應用程式存取設定無法使用</string>
+    <string name="appaccess_loading">正在讀取應用程式清單…</string>
+    <string name="appaccess_empty_search">沒有符合的應用程式</string>
+    <string name="appaccess_clear_search">清除搜尋</string>
+    <string name="appaccess_empty_apps">找不到可啟動的應用程式</string>
+    <string name="appaccess_all_apps">全部 App</string>
+    <string name="appaccess_blocked_count">已停用 %1$d 個</string>
+</resources>

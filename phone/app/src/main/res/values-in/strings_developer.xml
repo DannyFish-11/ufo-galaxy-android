@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">Buka halaman tujuan secara langsung</string>
+    <string name="dev_deep_links_sub">Langsung lewat tautan</string>
+    <string name="dev_grounding">Penentuan posisi visual terverifikasi</string>
+    <string name="dev_grounding_sub">Aktifkan setelah model visual %1$s teruji menemukan posisi dengan akurat; jika nonaktif, posisi yang ditandainya perlu bukti lain sebelum Mika mengetuk.</string>
+    <string name="dev_experiments">Eksperimen</string>
+    <string name="dev_run_log">Catatan eksekusi</string>
+    <string name="dev_tools">Alat</string>
+    <string name="dev_device_files">Impor file perangkat</string>
+    <string name="dev_autonomy">Mode otonom</string>
+    <string name="dev_autonomy_sub">Saat aktif, Mika tidak bertanya sebelum membayar, menelepon, atau mencopot dan mereset aplikasi</string>
+</resources>

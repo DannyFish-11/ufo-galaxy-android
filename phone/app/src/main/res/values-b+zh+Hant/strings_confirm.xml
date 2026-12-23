@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="confirm_note">花錢的操作每次都要你同意。</string>
+    <string name="confirm_pay">付款</string>
+    <string name="confirm_delete">刪除</string>
+    <string name="confirm_clear_app_data">清除「%1$s」的所有資料</string>
+    <string name="confirm_uninstall_app">解除安裝「%1$s」</string>
+    <string name="confirm_order">下單</string>
+    <string name="confirm_submit">提交</string>
+    <string name="confirm_other">其他操作</string>
+    <string name="confirm_root">root 指令</string>
+    <string name="confirm_root_where">整部手機（root）</string>
+    <string name="confirm_title">要你同意：%1$s</string>
+    <string name="confirm_in_app">在 %1$s</string>
+    <string name="confirm_target">目標：%1$s</string>
+    <string name="confirm_content">內容：%1$s</string>
+    <string name="confirm_allow_task">本次任務內都允許</string>
+</resources>

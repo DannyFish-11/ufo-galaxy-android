@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>图片、视频模型页：现在 vs 改后（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DCDCE1;font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Helvetica Neue",sans-serif;color:#1C1C1E}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit;border:0;outline:0;background:none}
+.bar{max-width:1180px;margin:0 auto;padding:22px 24px 6px}
+.bar h1{font-size:20px;font-weight:600}
+.bar p{font-size:13px;color:#5F6068;margin-top:4px;line-height:1.6}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scen button{background:#fff;border-radius:18px;padding:7px 14px;font-size:13px}
+.scen button.on{background:#1C1C1E;color:#fff}
+.desc{max-width:1180px;margin:12px auto 0;padding:0 24px;font-size:13px;color:#3A3A3F;line-height:1.75}
+.stage{display:flex;justify-content:center;gap:56px;padding:18px 24px 60px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center}
+.col .lab{font-size:14px;font-weight:600;margin-bottom:10px}
+.col .lab span{font-weight:400;color:#8A8B93;font-size:12px;margin-left:6px}
+.device{width:384px;height:820px;border-radius:46px;background:#111;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.phone{width:360px;height:796px;border-radius:36px;overflow:hidden;background:#F2F2F4;position:relative}
+.sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12.5px;font-weight:600}
+.sb i{font-style:normal;font-weight:500;font-size:11.5px}
+.scr{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.scr.in{animation:in .22s ease-out}.scr.out{animation:out .22s ease-out}
+@keyframes in{from{transform:translateX(36px);opacity:.3}}@keyframes out{from{transform:translateX(-36px);opacity:.3}}
+.tb{height:52px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tb .t{font-size:17px;font-weight:600}
+.tb .bk{position:absolute;left:6px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.body{flex:1;overflow-y:auto;padding:0 16px 24px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.intro{font-size:14.5px;color:#5F6068;line-height:22px;padding:4px 4px 12px}
+.lab2{font-size:13px;color:#8A8B93;padding:16px 16px 7px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;position:relative;width:100%}
+.row+.row::before,.row+.ext::before,.ext+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.row.ic+.row::before,.row+.row.ic::before{left:52px}
+button.row:active{background:rgba(0,0,0,.04)}
+.ico{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.tx{flex:1;min-width:0}
+.tt{font-size:15.5px;line-height:21px}
+.sub{font-size:13px;line-height:18px;color:#8A8B93;margin-top:1px}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.chev{flex:none;color:#C2C2C8}
+.mid{font-family:ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;font-size:14.5px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.8px solid #C2C2C8;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:13px;color:#8A8B93;line-height:18px;padding:8px 16px 0}
+.btn{width:100%;height:52px;border-radius:14px;background:#1C1C1E;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:16px}
+.btn.dis{opacity:.4;pointer-events:none}
+.inl{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative}
+.inl .k{font-size:15.5px;flex:none}
+.inl input{flex:1;font-size:15px;min-width:0;text-align:right}
+.inl input::placeholder{color:#A0A1A8}
+.chipw{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{height:30px;font-size:13px;padding:0 11px;border-radius:9px;background:#E8E8EB;display:flex;align-items:center}
+.chip.on{background:#1C1C1E;color:#fff}
+.ext{position:relative;padding:4px 16px 14px 48px}
+.try{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:#F0F0F2;font-size:13.5px;flex:none;white-space:nowrap}
+.try.ok{background:rgba(31,157,85,.1);color:#1F9D55}.try.bad{background:rgba(229,72,61,.1);color:#E5483D}
+.try.dis{opacity:.5;pointer-events:none}
+.pic{margin-top:10px;width:176px;height:176px;border-radius:12px;overflow:hidden;background:#F4F1EC}
+.pic svg{display:block}
+.err{font-size:13px;color:#E5483D;margin-top:8px;line-height:18px}
+.oktx{font-size:13px;color:#5F6068;margin-top:8px}
+.other{display:flex;align-items:center;gap:10px;width:100%}
+.other input{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:14px;min-width:0}
+.other input::placeholder{color:#A0A1A8;font-family:inherit}
+.toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;animation:fd .2s;z-index:9;max-width:320px;text-align:center}
+@keyframes fd{from{opacity:0}}
+.spin{width:14px;height:14px;border:2px solid #C2C2C8;border-top-color:#1C1C1E;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style></head><body>
+<div class="bar">
+ <h1>图片、视频模型页：现在 vs 改后</h1>
+ <p>左边是现在手机上的样子：先选「服务」，再在下面填模型名；还没接的几家一直列着；「添加图片服务」「添加视频服务」是另一套接入。右边是改后：已接服务商里能做的模型直接单选，选中的那一行右边一个「试画 / 试生成」，结果写在按钮上，不显示画面。图片、视频两页一个样子。<br>两台都能点。点一家「还没接」的服务商会模拟接好（真实会进它的填 Key 页）。</p>
+ <div class="scen" id="scen"></div>
+</div>
+<div class="desc" id="desc"></div>
+<div class="stage">
+ <div class="col"><div class="lab">现在<span>手机上现在的样子</span></div><div class="device"><div class="phone" id="p-old"></div></div></div>
+ <div class="col"><div class="lab">改后<span>这次要改成的样子</span></div><div class="device"><div class="phone" id="p-new"></div></div></div>
+</div>
+<script>
+const S=(d,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={back:S('<path d="M15 5l-7 7 7 7"/>',24),chev:`<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>`,
+ plus:S('<path d="M12 5v14M5 12h14"/>'),trash:S('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>').replace('#1C1C1E','#E5483D'),
+ img:S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.5"/><path d="M5 18l5-5 4 4 2-2 3 3"/>'),
+ key:S('<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l3 3M14 9l2 2"/>'),
+ brush:S('<path d="M14 4l6 6-8 8H6v-6z"/><path d="M11 7l6 6"/>',16)};
+const APPLE=`<svg width="176" height="176" viewBox="0 0 176 176"><rect width="176" height="176" fill="#F4F1EC"/><rect y="118" width="176" height="58" fill="#E8E2D8"/><ellipse cx="90" cy="128" rx="44" ry="8" fill="#D6CEC1"/><path d="M88 58c-14-10-46-6-46 28 0 26 20 44 34 44 6 0 9-3 12-3s6 3 12 3c14 0 34-18 34-44 0-34-32-38-46-28z" fill="#D6372C"/><path d="M60 78c4-10 12-14 18-14" stroke="#F08A80" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 58c0-10 3-18 8-22" stroke="#6B4A2B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 44c8-8 20-8 24-4-6 8-16 10-24 4z" fill="#5E9B3A"/></svg>`;
+const DIR={bailian:['通义千问 · 阿里云百炼','聊天 · 出图 · 视频 · 听 · 说','DashScope',['wan2.7-image','wan2.7-image-pro','qwen-image-2.0','qwen-image-2.0-pro']],
+ ark:['火山方舟','聊天 · 出图 · 视频 · 听 · 说 · 实时','Seedream',['doubao-seedream-5-5-261028']],
+ zhipu:['智谱','聊天 · 出图 · 视频 · 听 · 说','BigModel',['glm-image','cogview-4-250304','cogview-3-flash']],
+ siliconflow:['硅基流动','聊天 · 出图 · 视频 · 听 · 说','SiliconFlow',['Qwen/Qwen-Image','Kwai-Kolors/Kolors','Qwen/Qwen-Image-Edit-2509']],
+ minimax:['MiniMax','聊天 · 出图 · 视频 · 说','MiniMax',['image-01']],
+ openai:['OpenAI','聊天 · 出图 · 视频 · 听 · 说 · 实时','OpenAI Images',['gpt-image-1','gpt-image-1-mini']],
+ gemini:['Google Gemini','聊天 · 出图 · 听 · 说 · 搜索','Gemini 图像',['gemini-2.5-flash-image']],
+ xai:['xAI','聊天 · 出图','xAI',['grok-imagine-image-2.0']]};
+const VDIR={bailian:['通义千问 · 阿里云百炼','聊天 · 出图 · 视频 · 听 · 说','dashscope-wan',['wan2.7-t2v','wan2.7-i2v']],
+ ark:['火山方舟','聊天 · 出图 · 视频 · 听 · 说 · 实时','火山方舟 Seedance',['doubao-seedance-2-0-260128','doubao-seedance-1-0-lite-t2v']],
+ kling:['可灵','视频','kling',['kling-4.0','kling-v2-5-turbo']],
+ zhipu:['智谱','聊天 · 出图 · 视频 · 听 · 说','zhipu-cogvideo',['cogvideox-3','cogvideox-flash']],
+ siliconflow:['硅基流动','聊天 · 出图 · 视频 · 听 · 说','siliconflow-video',['Wan-AI/Wan2.2-T2V-A14B','Wan-AI/Wan2.2-I2V-A14B']],
+ minimax:['MiniMax','聊天 · 出图 · 视频 · 说','minimax-hailuo',['MiniMax-Hailuo-2.3','MiniMax-Hailuo-02']],
+ openai:['OpenAI','聊天 · 出图 · 视频 · 听 · 说 · 实时','OpenAI Videos',['sora-2','sora-2-pro']]};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const row=o=>`<${o.a?'button':'div'} class="row${o.icon?' ic':''}" ${o.a?`data-a="${o.a}"`:''} ${o.d||''}>${o.lead||''}${o.icon?`<span class="ico">${o.icon}</span>`:''}<span class="tx"><div class="tt"${o.tc?` style="color:${o.tc}"`:''}>${o.t}</div>${o.s?`<div class="sub">${o.s}</div>`:''}</span>${o.v?`<span class="val">${o.v}</span>`:''}${o.right||''}${o.chev?I.chev:''}</${o.a?'button':'div'}>`;
+const card=(...r)=>`<div class="card">${r.join('')}</div>`;
+const lab=t=>`<div class="lab2">${t}</div>`;
+const foot=t=>`<div class="foot">${t}</div>`;
+const radio=on=>`<span class="radio${on?' on':''}"></span>`;
+
+class App{
+ constructor(el,isNew){this.el=el;this.isNew=isNew;el.addEventListener('click',e=>this.click(e));el.addEventListener('input',e=>this.input(e))}
+ reset(s){
+   this.conn=['deepseek',...(s.conn||[])];
+   this.kind=s.kind||'img';this.D=this.kind==='img'?DIR:VDIR;
+   this.legacy=!!s.legacy; // a relay added via 添加图片服务 earlier
+   this.sel=s.sel?{...s.sel}:null; // {p, m}
+   this.model=s.sel?s.sel.m:''; this.test=null; this.other={};
+   this.stack=[{t:'image'}];this.anim='';this.render()}
+ get top(){return this.stack[this.stack.length-1]}
+ push(p){this.stack.push(p);this.anim='in';this.render()}
+ pop(){if(this.stack.length>1){this.stack.pop();this.anim='out';this.render()}else this.toast('回到模型页')}
+ toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;this.el.appendChild(d);setTimeout(()=>d.remove(),2000)}
+ render(){const keep=this.keep?this.el.querySelector('.body')?.scrollTop:null;
+   const f=document.activeElement&&this.el.contains(document.activeElement)?document.activeElement.dataset.f:null;
+   const r=this[(this.isNew?'n_':'o_')+this.top.t](this.top);
+   this.el.innerHTML=`<div class="sb"><span>00:50</span><i>5G ▂▄▆ 100%</i></div><div class="scr ${this.anim}"><div class="tb"><button class="bk" data-a="back">${I.back}</button><div class="t">${r.title}</div></div><div class="body">${r.body}</div></div>`;
+   this.anim='';if(keep!=null)this.el.querySelector('.body').scrollTop=keep;this.keep=false;
+   if(f){const n=this.el.querySelector(`[data-f="${f}"]`);if(n){n.focus();const l=n.value.length;n.setSelectionRange(l,l)}}}
+ canDraw(){return this.conn.filter(id=>this.D[id])}
+ unconnected(){return Object.keys(this.D).filter(id=>!this.conn.includes(id))}
+ testView(){const t=this.test;if(!t)return'';
+   if(t==='run')return `<div class="oktx" style="display:flex;align-items:center;gap:8px"><span class="spin"></span>正在画…</div>`;
+   if(t==='err')return `<div class="err">没画出来：模型名「${esc(this.model)}」这家不认识（服务商原话：model not found）</div>`;
+   return this.isNew?`<div class="pic">${APPLE}</div><div class="oktx">「白桌上的一个红苹果」· 1024 × 1024 · 用时 6 秒</div>`:`<div class="foot" style="padding-left:4px">服务商返回了图片。</div>`}
+
+ /* ================= OLD ================= */
+ o_image(){
+   const D=this.D,img=this.kind==='img';const elig=this.canDraw();
+   let b=`<div class="intro">${img?'选一个能出图的服务、填上模型，Mika 就能在对话里生成图片。图片留在当前对话的工作区里。':'选一个能生成视频的服务、填上模型，Mika 就能按你的描述生成短视频。时长、比例在对话里说就行；每段视频由服务商计费。'}</div>`+lab('服务')
+    +card(row({lead:radio(!this.sel),t:'不使用',s:img?'Mika 不生成图片':'Mika 不生成视频',a:'osel',d:'data-p=""'}),
+      ...elig.map(id=>row({lead:radio(this.sel&&this.sel.p===id),t:D[id][0],s:'接口：'+D[id][2],a:'osel',d:`data-p="${id}"`})),
+      ...(this.legacy?[row({lead:radio(this.sel&&this.sel.p==='relay'),t:'relay.example.com',s:'接口：'+(img?'OpenAI Images':'kling'),a:'osel',d:'data-p="relay"'})]:[]),
+      row({icon:I.plus,t:img?'添加图片服务':'添加视频服务',s:img?'只做生图的服务、中转站':'只做视频的服务、中转站',chev:1,a:'na'}));
+   if(!this.sel){b+=lab('能做、还没接')+card(...this.unconnected().filter(id=>id!=='kling').map(id=>row({t:D[id][0],s:'能用来：'+D[id][1],chev:1,a:'connect',d:`data-p="${id}"`})),row({t:'更多能做这件事的服务商',chev:1,a:'na'}));}
+   else{const offered=img&&this.sel.p!=='relay'?D[this.sel.p][3]:[];
+     b+=`<div class="gap"></div>`+card(`<div class="inl"><span class="k">模型</span><input data-f="model" placeholder="${img?(offered[0]||'gpt-image-1'):(D[this.sel.p]?.[3][0]||'kling-4.0')}" value="${esc(this.model)}"></div>`);
+     if(offered.length>1)b+=`<div class="chipw">${offered.map(m=>`<button class="chip${m===this.model?' on':''}" data-a="ochip" data-m="${m}">${m}</button>`).join('')}</div>`;
+     b+=`<button class="btn${this.model?'':' dis'}" data-a="test">${img?'生成一张测试图':'生成一段测试视频'}</button>`
+      +(this.test==='run'?foot(img?'正在生成测试图…':'正在生成测试视频，可能要几分钟…'):this.test==='err'?`<div class="foot" style="color:#E5483D">测试失败：model not found</div>`:this.test?foot(img?'服务商返回了图片。':'服务商返回了视频。'):img?'':foot('会真的生成一段最短的视频，服务商会计费，可能要几分钟。'));
+     if(this.sel.p==='relay')b+=`<div class="gap"></div>`+card(row({icon:I.trash,t:img?'删除这个图片服务':'删除这个视频服务',tc:'#E5483D',a:'na'}));}
+   return{title:img?'图片模型':'视频模型',body:b}}
+
+ /* ================= NEW ================= */
+ n_image(){
+   const D=this.D,img=this.kind==='img';const elig=this.canDraw();const has=elig.length||this.legacy;
+   let b=`<div class="intro">${img?'选一个能出图的模型，Mika 就能在对话里生成图片。图片留在当前对话的工作区里。':'选一个能生成视频的模型，Mika 就能按你的描述生成短视频。时长、比例在对话里说就行；每段视频由服务商计费。'}</div>`
+    +card(row({lead:radio(!this.sel),t:'不使用',s:img?'Mika 不生成图片':'Mika 不生成视频',a:'nsel',d:'data-p="" data-m=""'}));
+   const group=(id,name,models)=>{const other=this.other[id];const custom=this.sel&&this.sel.p===id&&!models.includes(this.sel.m);
+     return lab(name)+card(...models.map(m=>this.mrow(id,m)),
+       other!=null?`<div class="row"><span class="radio${custom?' on':''}"></span><div class="other"><input data-f="other-${id}" placeholder="填模型名" value="${esc(other)}">${custom?this.pill():`<button class="val" style="color:#0A7CFF;font-size:14px" data-a="useother" data-p="${id}">使用</button>`}</div></div>`+(custom?this.note():'')
+         :row({t:'<span style="color:#5F6068;font-size:14.5px">其他模型名</span>',a:'openother',d:`data-p="${id}"`}))};
+   elig.forEach(id=>{b+=group(id,D[id][0],D[id][3])});
+   if(this.legacy)b+=group('relay','relay.example.com',[img?'gpt-image-1':'kling-4.0']);
+   if(!has)b+=foot(img?'已接的服务商里还没有能出图的。':'已接的服务商里还没有能做视频的。')+lab(img?'能出图、还没接':'能做视频、还没接')+card(...this.unconnected().slice(0,5).map(id=>row({t:D[id][0],s:'能用来：'+D[id][1],chev:1,a:'connect',d:`data-p="${id}"`})));
+   b+='<div class="gap"></div>'+card(row({icon:I.plus,t:'添加服务商',s:`打开目录，已筛好「${img?'出图':'视频'}」`,chev:1,a:'na2'}));
+   return{title:img?'图片模型':'视频模型',body:b}}
+ pill(){const img=this.kind==='img',t=this.test;
+   if(t==='run')return `<span class="try dis"><span class="spin"></span>${img?'在画':'生成中'}</span>`;
+   if(t==='ok')return `<span class="try ok" data-a="test">✓ 能用</span>`;
+   if(t==='err')return `<span class="try bad" data-a="test">没成功</span>`;
+   return `<span class="try" data-a="test" style="cursor:pointer">${img?'试画':'试生成'}</span>`}
+ note(){const img=this.kind==='img';
+   if(this.test==='err')return `<div class="ext" style="padding-left:48px;padding-top:0"><div class="err" style="margin-top:0">模型名「${esc(this.model)}」这家不认识（服务商原话：model not found）</div></div>`;
+   if(!img&&!this.test)return `<div class="ext" style="padding-left:48px;padding-top:0"><div class="sub" style="margin:0">试生成会真的做一段最短的视频，服务商计费，可能要几分钟。</div></div>`;
+   if(!img&&this.test==='run')return `<div class="ext" style="padding-left:48px;padding-top:0"><div class="sub" style="margin:0">可能要几分钟，可以先离开这页。</div></div>`;
+   return ''}
+ mrow(id,m){const on=this.sel&&this.sel.p===id&&this.sel.m===m;
+   return row({lead:radio(on),t:`<span class="mid">${m}</span>`,a:'nsel',d:`data-p="${id}" data-m="${m}"`,right:on?this.pill():''})+(on?this.note():'')}
+
+ input(e){const f=e.target.dataset.f;if(!f)return;
+   if(f==='model'){this.model=e.target.value;this.test=null;const b=this.el.querySelector('[data-a="test"]');b&&b.classList.toggle('dis',!this.model)}
+   else if(f.startsWith('other-'))this.other[f.slice(6)]=e.target.value}
+ click(e){const b=e.target.closest('[data-a]');if(!b||!this.el.contains(b))return;const a=b.dataset.a;
+   switch(a){
+    case 'back':this.pop();break;
+    case 'na':this.toast('原型里没展开这一页');break;
+    case 'na2':this.toast('打开「添加服务商」目录，已筛好「出图」');break;
+    case 'connect':{const id=b.dataset.p;this.conn.push(id);this.toast(`模拟：已接好 ${this.D[id][0]}（真实会先进它的填 Key 页）`);this.keep=true;this.render();break}
+    case 'osel':{const p=b.dataset.p;if(!p){this.sel=null}else{const off=p==='relay'||this.kind!=='img'?[]:DIR[p][3];if(off.length&&!off.includes(this.model))this.model=off[0];this.sel={p,m:this.model}}this.test=null;this.keep=true;this.render();break}
+    case 'ochip':this.model=b.dataset.m;this.test=null;this.keep=true;this.render();break;
+    case 'nsel':this.sel=b.dataset.p?{p:b.dataset.p,m:b.dataset.m}:null;this.model=this.sel?this.sel.m:'';this.test=null;this.keep=true;this.render();break;
+    case 'openother':this.other[b.dataset.p]='';this.keep=true;this.render();this.el.querySelector(`[data-f="other-${b.dataset.p}"]`).focus();break;
+    case 'useother':{const id=b.dataset.p,v=(this.other[id]||'').trim();if(!v){this.toast('先填模型名');break}this.sel={p:id,m:v};this.model=v;this.test=null;this.keep=true;this.render();break}
+    case 'test':{const bad=this.model&&!this.model.match(/image|cogview|seedream|kolors|wan|grok|gemini|seedance|cogvideo|hailuo|kling|sora/i);this.test='run';this.keep=true;this.render();
+      setTimeout(()=>{this.test=bad?'err':'ok';this.keep=true;this.render()},this.kind==='img'?1100:1800);break}
+   }}
+}
+const SC=[
+ {n:'图片 ① 只接了 DeepSeek',d:'DeepSeek 不能出图。左边：「服务」里只有「不使用」和「添加图片服务」，下面列满 8 家还没接的。右边：一句「还没有能出图的」，列 5 家能出图的，最下面「添加服务商」进目录。两边都点「智谱」：左边接好后要先选「智谱」这一家，再在下面填或点模型名；右边智谱的三个模型直接出现，点一个就选上。'},
+ {n:'图片 ② 已接智谱',conn:['zhipu'],d:'左边：只要没选，「能做、还没接」的列表一直在，副标题写「接口：BigModel」。右边：智谱一组列出三个出图模型，「还没接」的列表不再出现。点一个模型，它那一行右边出现「试画」。'},
+ {n:'图片 ③ 选好、试画',conn:['zhipu'],sel:{p:'zhipu',m:'cogview-4-250304'},d:'左边：选中后下面是模型输入框、三个名字标签、一个大按钮「生成一张测试图」，结果一句话写在下面。右边：试画就在选中那一行的右边，点了按钮变「在画」，画好变绿色「✓ 能用」，失败变红色「没成功」，原因写在这一行下面。在「其他模型名」里填个错名字点「使用」再试画，看失败的样子。'},
+ {n:'图片 ④ 以前加过图片服务',legacy:1,sel:{p:'relay',m:'gpt-image-1'},d:'以前用「添加图片服务」加过一个中转站。左边：它是「服务」里的一项，选中时底下有「删除这个图片服务」。右边：升级后它是服务商列表里的一家，这里和别家一样是一组模型，选着的照旧选着；要删去服务商详情里删。'},
+ {n:'视频 ① 只接了 DeepSeek',kind:'vid',d:'和图片页同一个样子。左边：「添加视频服务」加 6 家还没接的。右边：列 5 家能做视频的（含只做视频的可灵），点一家模拟接好，它的视频模型直接出现。'},
+ {n:'视频 ② 已接可灵、试生成',kind:'vid',conn:['kling'],sel:{p:'kling',m:'kling-4.0'},d:'左边：选「可灵」后只有一个模型输入框（视频没有名字标签），大按钮「生成一段测试视频」，下面一句会计费。右边：可灵一组两个模型，选中的那行右边「试生成」，下面一行小字说会计费、要几分钟；点了变「生成中」，完成变「✓ 能用」。'},
+ {n:'视频 ③ 以前加过视频服务',kind:'vid',legacy:1,sel:{p:'relay',m:'kling-4.0'},d:'和图片 ④ 一样：以前加过的视频服务升级后是服务商里的一家，这里是一组模型，没有删除按钮。'},
+];
+const apps={old:new App(document.getElementById('p-old'),false),new:new App(document.getElementById('p-new'),true)};
+function load(i){document.querySelectorAll('#scen button').forEach((b,j)=>b.classList.toggle('on',i===j));document.getElementById('desc').innerHTML=SC[i].d;apps.old.reset(SC[i]);apps.new.reset(SC[i])}
+document.getElementById('scen').innerHTML=SC.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+document.getElementById('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
+load(0);
+</script></body></html>

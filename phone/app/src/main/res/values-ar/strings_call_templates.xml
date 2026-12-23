@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">قوالب المكالمات</string>
+    <string name="call_templates_intro">احفظ أنواع المكالمات التي تجريها كثيرًا. في صفحة الاتصال، اختر قالبًا لملء الهدف ثم عدّله لهذه المكالمة. يمكنك أيضًا أن تطلب من Mika الاتصال باستخدام قالب باسمه.</string>
+    <string name="call_templates_add">قالب جديد</string>
+    <string name="call_templates_edit">تعديل القالب</string>
+    <string name="call_templates_name">الاسم</string>
+    <string name="call_templates_task">الغرض من المكالمة</string>
+    <string name="call_templates_scene">نوع المكالمة</string>
+    <string name="call_templates_scene_note">تستعد Mika مسبقًا لما يسأل عنه الطرف الآخر عادةً في هذا النوع من المكالمات.</string>
+    <string name="call_templates_number">رقم محفوظ (اختياري)</string>
+    <string name="call_templates_delete">حذف القالب</string>
+    <string name="call_templates_delete_confirm">هل تريد حذف «%1$s»؟</string>
+    <string name="call_templates_save_failed">تعذّر حفظ القالب.</string>
+    <string name="call_templates_load_failed">تعذّرت قراءة القوالب المحفوظة، لذا لا يمكن تغييرها الآن.</string>
+    <string name="call_scene_none">أخرى</string>
+    <string name="call_scene_restaurant">مطعم</string>
+    <string name="call_scene_salon">صالون شعر</string>
+    <string name="call_scene_hotel">فندق</string>
+    <string name="call_scene_delivery">توصيل</string>
+    <string name="call_scene_clinic">عيادة</string>
+    <string name="call_scene_cancellation">إلغاء اشتراك</string>
+    <string name="call_scene_repair">إصلاح</string>
+    <string name="call_scene_car_service">صيانة السيارة</string>
+    <string name="calls_task_template">القالب</string>
+    <string name="calls_task_template_pick">اختيار</string>
+    <string name="calls_task_template_new">إنشاء</string>
+    <string name="calls_task_template_sheet">اختر قالبًا. تملأ مهمته الهدف، ويمكنك تعديله بعد ذلك.</string>
+    <string name="calls_task_template_search">البحث في القوالب</string>
+    <string name="calls_task_template_manage">إدارة القوالب</string>
+    <string name="calls_task_template_clear_scene">عدم استخدام نوع مكالمة</string>
+    <string name="calls_task_template_replace_title">هل تريد استخدام «%1$s»؟</string>
+    <string name="calls_task_template_replace_body">سيُستبدل الهدف والملاحظات التي كتبتها بمهمة هذا القالب.</string>
+    <string name="calls_task_template_replace_number">تغيير الرقم أيضًا إلى %1$s</string>
+    <string name="calls_task_template_use">استخدام</string>
+    <string name="calls_pick_contact">اختيار من جهات الاتصال</string>
+    <string name="calls_pick_contact_none">لا يتوفر في هذا الهاتف منتقي جهات اتصال. أدخل الرقم يدويًا.</string>
+    <string name="calls_pick_contact_unusable">لا تستطيع Mika الاتصال بـ %1$s. يمكن الاتصال بالأرقام العادية من 7 إلى 15 رقمًا فقط، وليس بأرقام الطوارئ أو الأرقام القصيرة.</string>
+</resources>

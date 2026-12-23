@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">از Mika بپرسید…</string>
+    <string name="assistant_this_screen">این صفحه</string>
+    <string name="assistant_screen_reading">در حال خواندن صفحه…</string>
+    <string name="assistant_screen_of">صفحهٔ %1$s فرستاده می‌شود</string>
+    <string name="assistant_screen_dropped">صفحهٔ %1$s فرستاده نمی‌شود</string>
+    <string name="assistant_screen_blocked">صفحهٔ %1$s دیده نمی‌شود</string>
+    <string name="assistant_screen_remove">نفرست</string>
+    <string name="assistant_screen_add">فرستادن صفحه</string>
+    <string name="assistant_share_blocked">%1$s هنوز با Mika هم‌رسانی نشده است</string>
+    <string name="assistant_mic">برای صحبت نگه دارید، برای دیکته ضربه بزنید</string>
+    <string name="assistant_role_title">دستیار دیجیتال پیش‌فرض</string>
+    <string name="assistant_role_on">دکمهٔ روشن/خاموش یا صفحهٔ اصلی را نگه دارید تا Mika همراه صفحهٔ فعلی باز شود</string>
+    <string name="assistant_role_off">Mika را دستیار دیجیتال پیش‌فرض کنید تا بدون کپسول با نگه‌داشتن دکمه باز شود</string>
+    <string name="assistant_role_held">روشن</string>
+    <string name="assistant_role_not_held">خاموش</string>
+    <string name="assistant_role_set_now">تنظیم با دستیار داخلی</string>
+    <string name="assistant_role_set_failed">تنظیم نشد. Mika را در تنظیمات سیستم انتخاب کنید.</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_prepare">Arka plan kurulumu</string>
+    <string name="notif_preparing">Mika hazırlanıyor</string>
+    <string name="notif_result_title">Mika görev sonucu</string>
+    <string name="parallel_needs_14">Telefonu aynı anda birkaç görev için kullanmak Android 14 veya üstü gerektirir</string>
+    <string name="parallel_low_ram">Bu telefonda az bellek var, bu yüzden aynı anda tek bir uygulama kullanılır</string>
+    <string name="skill_suspended">Bu beceri son zamanlarda çalışmıyor, bu yüzden duraklatıldı: %1$s</string>
+    <string name="skill_verified">Beceri işe yaradı, artık normal kullanımda: %1$s</string>
+    <string name="recovered_result">Kurtarılan görev sonucu</string>
+    <string name="recover_delivery_failed">Son görev bitti, ancak sonuç bildirimi başarısız oldu. Sohbeti kontrol edin.</string>
+    <string name="recover_maybe_delivered">Son sonuç zaten teslim edilmiş olabilir. İki kez yapmamak için önce sohbeti kontrol edin.</string>
+    <plurals name="recover_images_failed">
+        <item quantity="one">Son görevin metin sonucu iletildi, ancak %1$d görsel gönderilemedi. Sohbeti kontrol edin.</item>
+        <item quantity="other">Son görevin metin sonucu iletildi, ancak %1$d görsel gönderilemedi. Sohbeti kontrol edin.</item>
+    </plurals>
+    <string name="recover_interrupted_turn">Görev kesildi. Yeniden başlatabilirsiniz.</string>
+    <string name="recover_interrupted">%1$s: kesildi, sohbette yeniden başlatabilirsiniz</string>
+    <string name="gate_pick_app">\“%1$s\” hangisinin kullanılacağını soruyor. Lütfen ekranda seçin</string>
+    <string name="gate_pick_system">Sistem hangisinin kullanılacağını soruyor. Lütfen ekranda seçin</string>
+    <string name="gate_finish_app">\“%1$s\” ekranda size ihtiyaç duyuyor. Bitince Devam et\'e dokunun</string>
+    <string name="gate_finish_unknown">Yeni açılan uygulama ekranda size ihtiyaç duyuyor. Bitince Devam et\'e dokunun</string>
+    <string name="gate_moved_away">Bu uygulamayı siz açtınız. Bitince Devam et\'e dokunun</string>
+    <string name="gate_moved_away_gave_up">Bu uygulamayı siz açtınız. %1$d dakika boyunca Devam et\'e dokanulmadı, bu yüzden görev durdu.</string>
+    <string name="gate_move_back_failed">Uygulama Mika\'nın ekranına geri taşınamadı. Yeniden denemek için Devam et\'e dokunun</string>
+    <string name="gate_shell_down">Telefon kontrolü bağlantısı koptu. Yeniden bağlanınca Devam et\'e dokunun (veya Ayarlar\'da düzeltin)</string>
+    <plurals name="queue_ahead">
+        <item quantity="one">Sırada: %1$d görev önde</item>
+        <item quantity="other">Sırada: %1$d görev önde</item>
+    </plurals>
+    <string name="fail_no_main_model">Henüz kullanılabilir ana model yok. Ayarlar\'da araç çağıran bir model ekleyin.</string>
+    <string name="fail_model_untested">Ana model henüz %1$s üzerinde bir testi geçmedi. Ayarlar › Model › %1$s\'e gidin ve kontrol etmek için \“Tekrar test et\”e dokunun.</string>
+    <string name="fail_no_web">Bu cihazda web kullanılamıyor, bu yüzden koşul denetimi çalışamaz</string>
+    <string name="task_waiting_display">Sırada: diğer görev bitince başlar</string>
+    <string name="task_waiting_seat">“%1$s” telefonla işini bitirene kadar bekleniyor</string>
+    <string name="task_waiting_seat_other">Başka bir görev telefonla işini bitirene kadar bekleniyor</string>
+    <string name="task_no_phone_helper">Telefon kontrolü hazır değil. Mika\'da \“Telefon kontrolünü kur\”u tamamlayın. Web ve dosya görevleri etkilenmez.</string>
+    <string name="task_no_a11y">Mika\'nın erişilebilirlik hizmeti kapalı. Sistem ayarlarında Erişilebilirlik altında Mika\'yı açın.</string>
+    <string name="task_a11y_not_running">Mika\'nın erişilebilirlik hizmeti etkin, ancak Android onu bağlamadı. Sistem ayarlarında Erişilebilirlik altında Mika\'yı kapatıp yeniden açın. Android engelliyorsa, önce Mika\'nın uygulama bilgisinde kısıtlı ayarlara izin verin.</string>
+    <string name="task_error">Görev hatası: %1$s</string>
+    <string name="task_app_blocked">\“%1$s\” devre dışı, bu yüzden Mika onu okuyamıyor veya çalıştıramıyor. Ayarlar › Telefon kontrolü › Uygulama erişimi\'nde izin verin ve tekrar deneyin.</string>
+    <string name="task_app_this_app">Bu uygulama</string>
+    <string name="task_app_protected">Bu ekranı kendiniz halletmeniz gerekiyor; Mika onu otomatikleştiremez.</string>
+    <string name="task_app_unverified">Hangi uygulamanın önde olduğu doğrulanamadı, bu yüzden daha fazla işlem yapılmadı. Tekrar deneyin ya da önce hedef uygulamayı açın.</string>
+    <string name="task_condition_interrupted">Koşul denetimi kesildi</string>
+    <string name="task_check_unfinished">Zamanlanmış denetim bitmedi: %1$s</string>
+    <string name="task_may_make_sound">Bu uygulama ses çıkarabilir</string>
+    <string name="task_notif_title">Mika: %1$s</string>
+    <plurals name="task_active">
+        <item quantity="one">%1$d görev çalışıyor</item>
+        <item quantity="other">%1$d görev çalışıyor</item>
+    </plurals>
+    <plurals name="task_behind">
+        <item quantity="one">%1$d görev daha size ihtiyaç duyuyor</item>
+        <item quantity="other">%1$d görev daha size ihtiyaç duyuyor</item>
+    </plurals>
+    <string name="task_interrupted">Görev kesildi. Yeniden başlatabilirsiniz</string>
+    <string name="task_takeover_queued">Önce diğer görevin devrini bitirin, sonra bu</string>
+    <string name="task_too_old">Telefon uygulama kontrolü Android 12 veya üstü gerektirir. Sohbet, web ve korumalı alan görevleri yine de kullanılabilir.</string>
+    <string name="task_shell_died">Telefon kontrolü yardımcısının bağlantısı koptu ve sanal ekran kapandı. Yeniden bağlanınca tekrar deneyin.</string>
+    <string name="task_running">Çalışıyor</string>
+    <string name="channel_task_accepted">Mika düşünüyor…</string>
+    <string name="task_step_note">Adım %1$d: %2$s</string>
+    <string name="task_wait_unlock">Kilit açılması bekleniyor</string>
+    <string name="task_wait_unlock_body">Telefonunuzun kilidini açınca devam eder</string>
+    <string name="task_done">Görev tamamlandı</string>
+    <string name="task_reason">Neden: %1$s</string>
+    <string name="task_not_done">Görev bitmedi</string>
+    <string name="task_stopped">Görev durduruldu</string>
+    <string name="task_stopped_body">Bu görevi siz durdurdunuz</string>
+    <string name="gate_user_on_page">Sayfayı siz kullanıyorsunuz, bu yüzden Mika durakladı</string>
+    <string name="task_no_phone_helper_usb">Telefon yardımcısı durdu (genellikle telefon yeniden başladığında). Mika\'yı açın ve USB başlatma komutunu tekrar çalıştırın; \“Telefon kontrolünü kur\”da kopyalayabilirsiniz. Web ve dosya görevleri etkilenmez.</string>
+    <string name="screens_preview">Canlı ekranı göster</string>
+    <string name="screens_hide_preview">Canlı ekranı gizle</string>
+    <string name="screens_waiting">Bekleniyor</string>
+    <string name="screens_needs_you">Size ihtiyaç duyuyor</string>
+    <string name="trigger_failed_streak">Zamanlanmış görev art arda %1$d kez başarısız oldu</string>
+    <string name="trigger_failed_streak_hint">Bu planı Zamanlanmış görevler sayfasından duraklatabilir veya değiştirebilirsiniz.</string>
+    <string name="chip_thinking">Düşünüyor</string>
+    <string name="chip_take_over">Devral</string>
+    <string name="task_no_phone_helper_shizuku">Telefon kontrolü hazır değil. Shizuku\'yu başlatın ve Mika\'ya izin verin (veya Ayarlar\'daki Telefon kontrolünü kontrol edin). Web ve dosya görevleri etkilenmez.</string>
+    <string name="task_video_submitted">Video işi gönderildi</string>
+    <string name="task_video_queued">Video işi sırada</string>
+    <string name="task_video_running">Video oluşturuluyor…</string>
+    <string name="skill_learned_trial">Mika bir beceri öğrendi, şimdi deneniyor: %1$s</string>
+</resources>

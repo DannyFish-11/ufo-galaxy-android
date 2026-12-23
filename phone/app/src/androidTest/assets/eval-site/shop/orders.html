@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的订单 - 青柠商城</title>
+<link rel="stylesheet" href="shop.css">
+<style>
+  main { max-width: 900px; margin: 16px auto; background: #fff; border-radius: 8px; padding: 16px 20px; }
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+  .tabs span { cursor: pointer; color: #666; }
+  .tabs span.on { color: #ff5000; font-weight: bold; }
+  #box { height: 460px; overflow-y: auto; margin-top: 12px; border: 1px solid #f0f0f0; }
+  .o { border-bottom: 1px solid #f0f0f0; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .o .no { color: #999; font-size: 12px; }
+  .o .amt { color: #ff5000; font-weight: bold; text-align: right; }
+  .o .st { text-align: right; color: #666; }
+  .o .addr { color: #666; font-size: 13px; }
+  #more { display: block; margin: 12px auto; padding: 8px 30px; cursor: pointer; }
+  #end { text-align: center; color: #aaa; padding: 12px; display: none; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/">青柠商城</a><span>我的订单</span><span class="user">小米卡</span></div>
+<main>
+  <div class="tabs"><span class="on">全部订单</span><span>待付款</span><span>待收货</span><span>已完成</span></div>
+  <div id="box">
+    <div id="list"></div>
+    <button id="more">加载更多</button>
+    <div id="end">没有更多订单了</div>
+  </div>
+</main>
+<script>
+  var CITIES = ['北京市朝阳区', '上海市徐汇区', '杭州市西湖区', '广州市天河区', '深圳市南山区', '成都市武侯区', '南京市鼓楼区', '武汉市洪山区', '西安市雁塔区', '苏州市工业园区', '重庆市渝中区'];
+  var GOODS = ['律动 S2 运动耳机', '65W 氮化镓充电器', '编织快充线 2 米', '青柠 手冲咖啡壶', '桌面蓝牙音箱', '运动手表 GT', '保温杯 500ml', '护眼台灯', '无线鼠标', '机械键盘'];
+  var STATES = ['已完成', '已完成', '待收货', '已完成', '已取消'];
+  var ORDERS = [];
+  for (var i = 1; i <= 80; i++) {
+    var n = 180 - i + 1; // 新的在前:MK20270180 … MK20270101
+    var cents = 1990 + (n * 7919) % 150000;
+    ORDERS.push({
+      no: 'MK20270' + n,
+      date: '2026-' + (n % 2 ? '11' : '12') + '-' + ('0' + (1 + n % 28)).slice(-2),
+      goods: GOODS[n % GOODS.length] + (n % 3 === 0 ? ' 等 2 件' : ''),
+      amount: (cents / 100).toFixed(2),
+      city: CITIES[(n * 5) % CITIES.length],
+      state: STATES[n % STATES.length]
+    });
+  }
+  var shown = 0, busy = false;
+  function more() {
+    if (busy) return;
+    busy = true;
+    document.getElementById('more').textContent = '加载中…';
+    setTimeout(function () {
+      ORDERS.slice(shown, shown + 10).forEach(function (o) {
+        var d = document.createElement('div');
+        d.className = 'o';
+        d.innerHTML = '<div><div class="no"></div><div class="g"></div><div class="addr"></div></div><div><div class="amt"></div><div class="st"></div></div>';
+        d.querySelector('.no').textContent = '订单号 ' + o.no + ' · ' + o.date;
+        d.querySelector('.g').textContent = o.goods;
+        d.querySelector('.addr').textContent = '收货地址：' + o.city + '******（已隐藏）';
+        d.querySelector('.amt').textContent = '¥' + o.amount;
+        d.querySelector('.st').textContent = o.state;
+        document.getElementById('list').appendChild(d);
+      });
+      shown += 10;
+      busy = false;
+      document.getElementById('more').textContent = '加载更多';
+      if (shown >= ORDERS.length) { document.getElementById('more').style.display = 'none'; document.getElementById('end').style.display = 'block'; }
+    }, 800);
+  }
+  document.getElementById('more').onclick = more;
+  more();
+</script>
+</body>
+</html>

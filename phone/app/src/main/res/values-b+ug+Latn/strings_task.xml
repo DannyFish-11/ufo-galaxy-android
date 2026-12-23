@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_prepare">Arqa supa teyyarliqi</string>
+    <string name="notif_preparing">Muka teyyarliniwatidu</string>
+    <string name="notif_result_title">Muka wezipe netijisi</string>
+    <string name="parallel_needs_14">Tëlëfonni teng meshghulat qilish üchün Android 14 yaki uningdin yëngi sistëma kërek</string>
+    <string name="parallel_low_ram">Bu tëlëfonning ichki saqlighuchi kichikrek, bir qëtimda peqet birla ep meshghulat qilinidu</string>
+    <string name="skill_suspended">Bu maharet yëqindin buyan ünüm bermigechke, waqitliq ishlitishtin toxtitildi: %1$s</string>
+    <string name="skill_verified">Bu maharet bilen ish pütti, resmiy maharetke özgertildi: %1$s</string>
+    <string name="recovered_result">Eslige keltürülgen wezipe netijisi</string>
+    <string name="recover_delivery_failed">Aldinqi wezipe tamamlandi, lëkin netije uqturushini yetküzüsh meghlup boldi; söhbettin körüng</string>
+    <string name="recover_maybe_delivered">Aldinqi netije yetküzülüp bolghan bolushi mumkin, tekrar bir terep qilishtin saqlinish üchün awwal söhbettin körüng</string>
+    <plurals name="recover_images_failed">
+        <item quantity="one">Aldinqi wezipining tëkist netijisi yetküzüldi, lëkin %1$d resimni ewetkili bolmidi; söhbettin körüng</item>
+        <item quantity="other">Aldinqi wezipining tëkist netijisi yetküzüldi, lëkin %1$d resimni ewetkili bolmidi; söhbettin körüng</item>
+    </plurals>
+    <string name="recover_interrupted_turn">Wezipe üzülüp qaldi, qaytidin bashlisingiz bolidu.</string>
+    <string name="recover_interrupted">%1$s: ijra üzülüp qaldi, söhbette qaytidin bashlisingiz bolidu</string>
+    <string name="gate_pick_app">«%1$s» qaysisini ishlitishni sorawatidu, ëkrandin tallang</string>
+    <string name="gate_pick_system">Sistëma qaysisini ishlitishni sorawatidu, ëkrandin tallang</string>
+    <string name="gate_finish_app">«%1$s» ni ëkranda siz bir terep qilishingiz kërek, bir terep qilip bolghandin këyin «dawamlashturush» ni chëking</string>
+    <string name="gate_finish_unknown">Baya ëchilghan epni ëkranda siz bir terep qilishingiz kërek, bir terep qilip bolghandin këyin «dawamlashturush» ni chëking</string>
+    <string name="gate_moved_away">Siz bu epni achtingiz, ishlitip bolghandin këyin «dawamlashturush» ni chëking</string>
+    <string name="gate_moved_away_gave_up">Siz bu epni achtingiz, %1$d minut kütüldi, hëchkim «dawamlashturush» ni chekmigechke wezipe toxtitildi</string>
+    <string name="gate_move_back_failed">Epni Mukaning ëkranigha qayturup yötkigili bolmidi, «dawamlashturush» ni chëkip yene bir qëtim sinang</string>
+    <string name="gate_shell_down">Tëlëfon meshghulati üzülüp qaldi, u qayta ulan\'ghandin (yaki tengshektin bir terep qilghandin) këyin «dawamlashturush» ni chëking</string>
+    <plurals name="queue_ahead">
+        <item quantity="one">Öchrette: aldida yene %1$d wezipe bar</item>
+        <item quantity="other">Öchrette: aldida yene %1$d wezipe bar</item>
+    </plurals>
+    <string name="fail_no_main_model">Tëxi ishletkili bolidighan asasiy modël yoq: tengshektin qoral chaqirishni qollaydighan bir modël qoshung.</string>
+    <string name="fail_model_untested">Asasiy modël %1$s de tëxi sinaqtin ötmidi. Tengshek › Modël › %1$s ge bërip «qayta sinash» ni chëkip, uni ishletkili bolidighan-bolmaydighanliqini tekshürüng.</string>
+    <string name="fail_no_web">Üskünide ishletkili bolidighan tor bet iqtidari yoq, shert tekshürüshini ijra qilghili bolmaydu</string>
+    <string name="task_waiting_display">Öchrette: bashqa bir wezipe pütkendin këyin bashlinidu</string>
+    <string name="task_waiting_seat">«%1$s» ning tëlëfonni ishlitip bolushini kütüwatidu</string>
+    <string name="task_waiting_seat_other">Bashqa bir wezipining tëlëfonni ishlitip bolushini kütüwatidu</string>
+    <string name="task_no_phone_helper">Tëlëfon meshghulati tëxi teyyar emes: Mukada «tëlëfon meshghulatini tengshesh» ni tamamlang. Tor bet we höjjet türidiki ishlar tesirge uchrimaydu.</string>
+    <string name="task_no_a11y">Mukaning qolayliq mulazimiti ëchilmighan: sistëma tengshikidiki qolayliq iqtidaridin Mukani ëching.</string>
+    <string name="task_a11y_not_running">Mukaning qolayliq mulazimiti ëchilghan, lëkin Android uninggha tëxi ulanmidi. Sistëma tengshikidiki qolayliq iqtidaridin Mukani taqap qayta ëching; eger Android ëchishni tossa, awwal Mukaning ep uchuridin cheklen\'gen tengsheklerge ijazet bëring.</string>
+    <string name="task_error">Wezipide xataliq körüldi: %1$s</string>
+    <string name="task_app_blocked">«%1$s» cheklen\'gen qilip tengshelgen, Muka uni aptomatik oquyalmaydu yaki meshghulat qilalmaydu. Tengshek › Tëlëfon meshghulati › Ep ziyariti din ijazet bergendin këyin qayta sinang.</string>
+    <string name="task_app_this_app">Bu ep</string>
+    <string name="task_app_protected">Bu körünme yüzni özingiz meshghulat qilishingiz kërek, Muka aptomatik bir terep qilalmaydu.</string>
+    <string name="task_app_unverified">Nöwettiki epning qaysi ikenlikini jezmligili bolmidi, bu qëtim meshghulat dawamlashturulmidi. Qayta sinang yaki awwal nishan epni ëching.</string>
+    <string name="task_condition_interrupted">Shert tekshürüshi üzülüp qaldi</string>
+    <string name="task_check_unfinished">Qerellik tekshürüsh tamamlanmidi: %1$s</string>
+    <string name="task_may_make_sound">Bu ep awaz chiqirishi mumkin</string>
+    <string name="task_notif_title">Muka: %1$s</string>
+    <plurals name="task_active">
+        <item quantity="one">%1$d wezipe dawamlishiwatidu</item>
+        <item quantity="other">%1$d wezipe dawamlishiwatidu</item>
+    </plurals>
+    <plurals name="task_behind">
+        <item quantity="one">Yene %1$d wezipe bir terep qilishingizni kütüwatidu</item>
+        <item quantity="other">Yene %1$d wezipe bir terep qilishingizni kütüwatidu</item>
+    </plurals>
+    <string name="task_interrupted">Wezipe ijrasi üzülüp qaldi, qaytidin bashlisingiz bolidu</string>
+    <string name="task_takeover_queued">Awwal bashqa bir wezipining ötküzüwëlishi bir terep qilinidu, andin bu wezipe bir terep qilinidu</string>
+    <string name="task_too_old">Tëlëfon eplirini meshghulat qilishqa Android 12 we uningdin yuqiri neshr kërek. Yenila söhbetlishish, tor bet we qum sanduqini ishlitishke bolidu.</string>
+    <string name="task_shell_died">Tëlëfon meshghulat yardemchisi üzülüp qaldi, mewhum ëkranmu shuning bilen taqaldi; u qayta ulan\'ghandin këyin qayta sinang</string>
+    <string name="task_running">Ijra boluwatidu</string>
+    <string name="chip_thinking">Oyliniwatidu</string>
+    <string name="chip_take_over">Ötküzüwëlishingizni kütüwatidu</string>
+    <string name="channel_task_accepted">Muka oyliniwatidu…</string>
+    <string name="task_step_note">%1$d-qedem: %2$s</string>
+    <string name="task_wait_unlock">Qulup ëchilishini kütüwatidu</string>
+    <string name="task_wait_unlock_body">Tëlëfonning qulupi ëchilghandin këyin aptomatik dawamlishidu</string>
+    <string name="task_done">Wezipe tamamlandi</string>
+    <string name="task_reason">Sewebi: %1$s</string>
+    <string name="task_not_done">Wezipe tamamlanmidi</string>
+    <string name="task_stopped">Wezipe toxtitildi</string>
+    <string name="task_stopped_body">Siz bu wezipini toxtattingiz</string>
+    <string name="gate_user_on_page">Siz meshghulat qiliwatisiz, Muka waqitliq toxtidi</string>
+    <string name="task_no_phone_helper_usb">Tëlëfon yardemchisi toxtap qaldi (köpinche tëlëfon qayta qozghitilghan): Mukani ëchip, USB qozghitish buyruqini yene bir qëtim ijra qiling, buyruqni «tëlëfon meshghulatini tengshesh» tin köchürgili bolidu. Tor bet we höjjet türidiki ishlar tesirge uchrimaydu.</string>
+    <string name="screens_preview">Körünüshni körüsh</string>
+    <string name="screens_hide_preview">Körünüshni yighish</string>
+    <string name="screens_waiting">Kütüwatidu</string>
+    <string name="screens_needs_you">Bir terep qilishingizni kütüwatidu</string>
+    <string name="trigger_failed_streak">Qerellik wezipe uda %1$d qëtim meghlup boldi</string>
+    <string name="trigger_failed_streak_hint">Qerellik wezipe bëtidin bu pilanni waqitliq toxtatsingiz yaki özgertsingiz bolidu.</string>
+    <string name="task_no_phone_helper_shizuku">Tëlëfon kontrolluqi tëxi teyyar emes. Awwal Shizuku ni qozghitip Mukagha ijazet bëring (yaki «Tengshek › Tëlëfon meshghulati» din tekshürüng). Tor bet we höjjet wezipiliri tesirge uchrimaydu.</string>
+    <string name="task_video_submitted">Sin wezipisi tapshuruldi</string>
+    <string name="task_video_queued">Sin wezipisi öchrette</string>
+    <string name="task_video_running">Sin hasil qiliniwatidu…</string>
+    <string name="skill_learned_trial">Muka bir maharetni ögendi, awwal sinap ishlitilidu: %1$s</string>
+</resources>

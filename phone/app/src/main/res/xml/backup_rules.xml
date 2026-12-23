@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  换手机时随安卓的备份 / 设备迁移带走的数据:除了下面排除的,App 私有目录里的都带(对话、工作流、清单、记忆、技能、
+  人设、通话记录、设置……,这些现在都是明文存的,见 PlainData)。
+  排除:用密钥库密钥加密的秘密(密钥不出本机,换机后解不开;换机后重新填)、只服务本机的东西、体积大能重新下载的。
+  和 data_extraction_rules.xml(安卓 12 起)保持同一份清单。
+-->
+<full-backup-content>
+    <!-- 服务商 API Key -->
+    <exclude domain="file" path="settings/provider-keys.json" />
+    <exclude domain="file" path="settings/provider-headers.json" />
+    <!-- 网络代理(可能带账号密码) -->
+    <exclude domain="file" path="settings/net-proxy.bin" />
+    <exclude domain="file" path="settings/container-proxy.bin" />
+    <!-- MCP 访问令牌 -->
+    <exclude domain="file" path="settings/mcp-token.bin" />
+    <!-- 外部 MCP 服务的令牌 -->
+    <exclude domain="file" path="settings/mcp-server-secrets.bin" />
+    <!-- 远程中继凭据 -->
+    <exclude domain="file" path="settings/remote-relay.bin" />
+    <!-- 网页版 AI 授权 -->
+    <exclude domain="file" path="settings/remote-oauth.bin" />
+    <!-- 锁屏解锁凭据 -->
+    <exclude domain="file" path="settings/device-access.bin" />
+    <!-- 决策模型的 Key -->
+    <exclude domain="file" path="settings/decision-model.bin" />
+    <!-- 项目环境变量(常放密钥) -->
+    <exclude domain="file" path="projects/env/" />
+    <!-- 聊天渠道的账号令牌 -->
+    <exclude domain="file" path="wechat/account.enc" />
+    <exclude domain="file" path="telegram/account.enc" />
+    <exclude domain="file" path="discord/account.enc" />
+    <exclude domain="file" path="slack/account.enc" />
+    <exclude domain="file" path="settings/skydive.bin" />
+    <!-- 通知原文,最多留两天,加密的缓存 -->
+    <exclude domain="file" path="proactive/journal.bin" />
+    <!-- 通话录音:加密、体积大 -->
+    <exclude domain="file" path="call-recordings/" />
+    <!-- Linux 环境:体积大,换机重装 -->
+    <exclude domain="file" path="sandbox/" />
+    <!-- 离线语音包:换机重新下载 -->
+    <exclude domain="file" path="voice-models/" />
+    <!-- 体积大 -->
+    <exclude domain="file" path="library-attachments/" />
+    <!-- 实时通话的凭据、本机的后台待机授权 -->
+    <exclude domain="sharedpref" path="mika_call_settings.xml" />
+    <!-- 语音服务的凭据 -->
+    <exclude domain="sharedpref" path="mika_call_voice_profiles.xml" />
+    <!-- 语音模型账号 -->
+    <exclude domain="sharedpref" path="mika_voice_model_accounts.xml" />
+    <!-- 剪贴板临时备份(加密、只服务本机) -->
+    <exclude domain="sharedpref" path="task_recovery.xml" />
+    <!-- 网页登录状态(Cookie)和网页缓存:登录凭据、体积大 -->
+    <exclude domain="root" path="app_webview/" />
+    <exclude domain="file" path="runs/" />
+    <exclude domain="external" path="runs/" />
+</full-backup-content>

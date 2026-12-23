@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">リモートゲートウェイをペア設定</string>
+    <string name="relay_pair_sub">ゲートウェイのウェブページでペア設定コードを作成し、そのアドレスとコードを下に入力してください。</string>
+    <string name="relay_gateway">ゲートウェイ</string>
+    <string name="relay_code">ペア設定コード</string>
+    <string name="relay_code_hint">ゲートウェイで発行したワンタイムコード</string>
+    <string name="relay_pair">ゲートウェイをペア設定</string>
+    <string name="relay_busy">お待ちください…</string>
+    <string name="relay_enable">リモートアクセスを許可</string>
+    <string name="relay_disabled">ペア設定済み。リモートアクセスはオフです</string>
+    <string name="relay_online">ゲートウェイに接続済み。CLI / MCP のリクエストを待っています</string>
+    <string name="relay_connecting">リモートゲートウェイに接続しています…</string>
+    <string name="relay_offline">接続が切れました。自動で再接続します</string>
+    <string name="relay_unauthorized">ペア設定の期限が切れたか、取り消されました。ゲートウェイをもう一度ペア設定してください</string>
+    <string name="relay_copy_address">MCP アドレスをコピー</string>
+    <string name="relay_client_help">接続するには、パソコンの MCP クライアントに設定をコピーしてください。</string>
+    <string name="relay_unpair">ゲートウェイのペア設定を解除</string>
+    <string name="relay_unpair_body">このスマホをゲートウェイから切断します。インターネット接続が必要です。スマホのアクセストークンは変わりません。</string>
+    <string name="relay_failed">完了できませんでした。ゲートウェイのアドレス、インターネット接続、ペア設定コードを確認してください。ペア設定の解除に失敗した場合、アクセスはオフになっています。もう一度試すか、ゲートウェイでこのスマホを取り消してください。</string>
+    <string name="relay_pair_rejected">ゲートウェイがこのペア設定コードを拒否しました。間違っているか、期限切れか、既に使用されています。ゲートウェイで新しいコードを作成して、もう一度お試しください。</string>
+    <string name="relay_pair_rate_limited">ゲートウェイへのペア設定のリクエストが多すぎるため、今回は拒否されました。1 分待ってからもう一度お試しください。</string>
+    <string name="relay_incompatible">Mika とゲートウェイを、対応するバージョンにアップデートしてください</string>
+    <string name="relay_intro">ゲートウェイは、通常 Wi-Fi / LAN で送られる CLI と MCP のリクエストを、リモートアクセス用にスマホへ転送します。ペア設定の前に、ご自身の公開サーバーに設置してください。</string>
+    <string name="relay_web_new_code">別のコード</string>
+    <string name="relay_web_approved">%1$s に認可</string>
+    <string name="relay_web_used">%1$s に使用</string>
+    <string name="relay_web_remove">削除</string>
+    <string name="ts_starting">Tailscale に接続中…</string>
+    <string name="ts_wait_funnel">%1$s でログイン済み、公開アクセスはまだです</string>
+    <string name="ts_failed">接続エラー、再試行中</string>
+    <string name="ts_login_title">Tailscale にログイン</string>
+    <string name="ts_login_sub">ブラウザでログインまたは登録（無料）します。このスマホがあなたの Tailscale ネットワークに加わります。</string>
+    <string name="ts_login">ログイン</string>
+    <string name="ts_funnel">オンにする</string>
+    <string name="ts_logout">Tailscale からログアウト</string>
+    <string name="ts_logout_body">このスマホは Tailscale ネットワークから外れ、アドレスは使えなくなり、リモートアクセスはオフになります。Web 版 AI の認可も取り消されます。</string>
+    <string name="ts_cancel">今はしない</string>
+    <string name="ts_funnel_pending">あと 1 ステップ</string>
+    <string name="ts_funnel_body">%1$s でログインしました。開いたページで「Enable Funnel」をタップすると、このスマホに公開アドレスが付きます。一度だけで済みます。</string>
+    <string name="ts_ready_title">どこからでもつながります</string>
+    <string name="ts_ready_sub">Tailscale 経由 · %1$s</string>
+    <string name="ts_logout_sub">リモート接続をオフにし、ウェブ版 AI の認可も取り消します</string>
+    <string name="relay_use_gateway">自分のサーバーを使う（セルフホストのゲートウェイ）</string>
+    <string name="relay_use_tailscale">代わりに Tailscale を使う</string>
+</resources>

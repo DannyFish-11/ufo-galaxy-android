@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Acceso a carpetas</string>
+    <string name="device_dirs_group">Carpetas que Mika puede leer</string>
+    <string name="device_dirs_entry">Acceso a carpetas</string>
+    <string name="device_dirs_folder">Carpetas del dispositivo</string>
+    <string name="device_dirs_add">Añadir carpeta</string>
+    <string name="device_dirs_available">Solo lectura</string>
+    <string name="device_dirs_description">Descripción de la carpeta</string>
+    <string name="device_dirs_download">Leer archivos de Descargas</string>
+    <string name="device_dirs_download_note">Mika puede leer los archivos guardados directamente en Download, sin incluir las subcarpetas. Requiere el asistente integrado.</string>
+    <string name="device_dirs_disconnected">No disponible hasta que se conecte el asistente integrado</string>
+    <string name="device_dirs_unreadable">No se puede leer</string>
+    <string name="device_dirs_repick">Elegir de nuevo</string>
+    <string name="device_dirs_remove">Quitar</string>
+    <string name="device_dirs_save">Guardar</string>
+    <string name="device_dirs_cancel">Cancelar</string>
+    <string name="device_dirs_footer">Mika puede explorar las carpetas que elijas y buscar en ellas. Con permiso de escritura, también puede guardar archivos de texto.</string>
+    <string name="device_dirs_write_failed">No se pudieron guardar los ajustes de carpetas. Reinicia la aplicación y vuelve a intentarlo.</string>
+    <string name="device_dirs_internal">Almacenamiento interno</string>
+    <string name="device_dirs_remove_hint">¿Quitar el acceso de Mika a esta carpeta? Los archivos importados seguirán disponibles.</string>
+    <string name="device_dirs_allow_write">Permitir escritura</string>
+    <string name="device_dirs_provider_read_only">El sistema solo permite leer esta carpeta.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="one">%1$d carpeta</item>
+        <item quantity="many">%1$d carpetas</item>
+        <item quantity="other">%1$d carpetas</item>
+    </plurals>
+</resources>

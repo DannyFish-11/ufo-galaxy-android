@@ -1,0 +1,9 @@
+<resources>
+    <string name="calls_record_brief">Bu qëtimqi wezipe tapshuruqi</string>
+    <string name="calls_record_goal">Nëmini ishqa ashurmaqchi</string>
+    <string name="calls_record_questions">Nëmini choqum ëniq sorash kërek</string>
+    <string name="calls_record_context">Qoshumche ehwal</string>
+    <string name="calls_record_constraints">Wede qilishqa yaki ijra qilishqa bolmaydighan ishlar</string>
+    <string name="calls_record_reuse">Mushu tapshuruq bilen yëngi wezipe qurush</string>
+    <string name="calls_record_result_unconfirmed">Sözlishish axirlashti, nishanning emelge ashqan-ashmighanliqini so\'al-jawabtin tekshürüng; «bir terep qilindi» dep belge qoyush nishanning orundalghanliqini bildürmeydu.</string>
+</resources>

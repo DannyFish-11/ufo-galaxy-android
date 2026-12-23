@@ -1,0 +1,25 @@
+Anthropic	https://api.anthropic.com
+Cloudflare Workers AI	https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1
+DeepSeek	https://api.deepseek.com
+Gemini	https://generativelanguage.googleapis.com
+Groq	https://api.groq.com/openai/v1
+Kimi	https://api.moonshot.cn/v1
+LM Studio	http://127.0.0.1:1234/v1
+MiniMax	https://api.minimax.cn/v1
+Mistral	https://api.mistral.ai/v1
+Ollama	http://127.0.0.1:11434/v1
+OpenAI	https://api.openai.com/v1
+OpenCode Go	https://opencode.ai/zen/go/v1
+OpenRouter	https://openrouter.ai/api/v1
+xAI	https://api.x.ai/v1
+智谱	https://open.bigmodel.cn/api/paas/v4
+智谱 Coding Plan	https://open.bigmodel.cn/api/coding/paas/v4
+火山方舟	https://ark.cn-beijing.volces.com/api/v3
+火山方舟 Coding Plan	https://ark.cn-beijing.volces.com/api/coding/v3
+火山方舟 Agent Plan	https://ark.cn-beijing.volces.com/api/plan/v3
+百度千帆	https://qianfan.baidubce.com/v2
+硅基流动	https://api.siliconflow.cn/v1
+腾讯混元	https://tokenhub.tencentmaas.com/v1
+通义千问	https://dashscope.aliyuncs.com/compatible-mode/v1
+阶跃星辰	https://api.stepfun.com/v1
+阿里云百炼 Token Plan	https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1

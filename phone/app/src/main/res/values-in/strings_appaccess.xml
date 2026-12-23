@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">Akses aplikasi</string>
+    <string name="appaccess_intro">Pilih aplikasi yang boleh dibuka dan dioperasikan Mika.</string>
+    <string name="appaccess_unavailable">Pengaturan akses aplikasi tidak bisa dibaca, jadi semua aplikasi diizinkan untuk sementara. Reset untuk mengaturnya lagi.</string>
+    <string name="appaccess_reset">Reset akses aplikasi</string>
+    <string name="appaccess_search">Cari aplikasi</string>
+    <string name="appaccess_blocked">Diblokir</string>
+    <string name="appaccess_revoke_share">Cabut berbagi layar untuk %1$s</string>
+
+
+
+
+    <string name="appaccess_error_save">Gagal menyimpan</string>
+    <string name="appaccess_error_load">Gagal membaca daftar aplikasi</string>
+
+
+    <string name="appaccess_share_title">Bagikan layar %1$s</string>
+    <string name="appaccess_share_body">Aplikasi ini diblokir. Berbagi layar memungkinkan Anda membagikannya dengan sengaja; pembacaan dan pengoperasian otomatis tetap diblokir.</string>
+    <string name="appaccess_share_allow">Izinkan berbagi layar saja</string>
+    <string name="appaccess_share_unblock">Hapus dari daftar blokir</string>
+    <string name="appaccess_share_cancel">Batalkan berbagi</string>
+    <string name="appaccess_share_expired">Izin berbagi layar sudah kedaluwarsa. Ambil tangkapan layar baru.</string>
+
+    <string name="appaccess_unavailable_title">Akses aplikasi tidak tersedia</string>
+    <string name="appaccess_loading">Memuat aplikasi…</string>
+    <string name="appaccess_empty_search">Tidak ada aplikasi yang cocok</string>
+    <string name="appaccess_clear_search">Hapus pencarian</string>
+    <string name="appaccess_empty_apps">Tidak ada aplikasi yang dapat dijalankan</string>
+    <string name="appaccess_all_apps">Semua aplikasi</string>
+    <string name="appaccess_blocked_count">%1$d diblokir</string>
+</resources>

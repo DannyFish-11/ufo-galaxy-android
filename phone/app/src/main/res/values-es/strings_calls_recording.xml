@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">Grabar llamadas en este teléfono</string>
+    <string name="calls_recording_note">Desactivado de forma predeterminada. Graba a la otra persona y a la IA durante las llamadas con IA, guarda el audio cifrado solo en este teléfono y nunca lo sube. Reproduce o borra la grabación desde el historial de la llamada; al borrar la llamada se borra su grabación. En muchos lugares hay que avisar a la otra persona antes de grabar; asegúrate de que puedes hacerlo.</string>
+    <string name="calls_recording_play">Reproducir grabación</string>
+    <string name="calls_recording_stop">Detener</string>
+    <string name="calls_recording_delete">Borrar grabación</string>
+</resources>

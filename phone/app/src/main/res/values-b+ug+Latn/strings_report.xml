@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_title">Wezipe doklati</string>
+    <string name="report_no_answer">Bu qëtimqi wezipide axirqi jawab saqlanmighan.</string>
+    <string name="report_screens">Muhim betler</string>
+    <string name="report_view_step">%1$d-qedem · munasip qayta qoyushni körüsh</string>
+    <string name="report_local_note">Xatire mushu üskünide saqlinidu, ëkran kesmiside bet mezmuni bolushi mumkin; yëqinqi 30 qëtimliq wezipini saqlap qëlish qa\'idisi qollinilidu.</string>
+    <string name="playback_title">Meshghulatni qayta qoyush</string>
+    <string name="playback_empty">Bu qëtimqi wezipide ëkran kesmisi xatirilenmigen.</string>
+    <string name="playback_legacy">Kona xatiride peqet ëkran kesmisila bar, meshghulat belgisi yoq.</string>
+    <string name="playback_approximate">Ya oq siyrish yönilishini bildüridu, emeliy tëgish nuqtisini bildürmeydu.</string>
+    <string name="playback_marks">Qizil chember: chëkilgen orun · ya oq: siyrish yönilishi</string>
+    <string name="playback_progress">Qayta qoyush ilgirilishi</string>
+    <string name="playback_pause">Waqitliq toxtitish</string>
+    <string name="playback_play">Qayta qoyushni bashlash</string>
+    <string name="playback_previous">Aldinqi qedem</string>
+    <string name="playback_next">Këyinki qedem</string>
+    <string name="playback_image">Wezipe xatirisining ëkran kesmisi</string>
+    <string name="playback_missing">Ëkran kesmisi saqlanmighan yaki taziliwëtilgen</string>
+    <string name="report_export">Chiqirish</string>
+    <string name="report_copy_markdown">Markdown qilip köchürüsh</string>
+    <string name="report_copy_text">Sap tëkist qilip köchürüsh</string>
+    <string name="report_share">Doklatni hembehirlesh</string>
+    <string name="report_share_text">Sap tëkist</string>
+    <string name="report_share_txt">TXT höjjiti</string>
+    <string name="report_share_md">Markdown höjjiti</string>
+    <string name="report_share_docx">Word höjjiti</string>
+    <string name="report_share_failed">Hembehirlesh meghlup boldi, qayta sinang yaki awwal doklatni chiqiring.</string>
+    <string name="report_share_too_long">Doklat bek uzun, tëkist halitide hembehirlesh meghlup boldi; TXT, Markdown yaki Word höjjiti arqiliq hembehirleng.</string>
+    <string name="report_copied">Doklat köchürüldi</string>
+    <string name="report_saved">Doklat saqlandi</string>
+    <string name="report_save_failed">Saqlash meghlup boldi, xatire we saqlash ornini tekshürüp qayta sinang.</string>
+    <string name="report_close">Taqash</string>
+    <string name="report_final_page">Axirlashqan chaghdiki bet</string>
+    <string name="playback_stage_start">Wezipini bashlash</string>
+    <string name="playback_stage_input">Kirgüzüsh we izdesh</string>
+    <string name="playback_skipped">Ishletkili bolmaydighan %1$d ëkran kesmisi atlap ötüldi.</string>
+    <string name="playback_no_mark">Bu qëtimqi meshghulatta orun belgisi saqlanmighan.</string>
+    <string name="playback_error_unknown">Xataliq körüldi: konkrët sewebi xatirilenmigen.</string>
+    <string name="playback_result">Meshghulat netijisi</string>
+    <string name="playback_element_click">Qizil chember ëlëmënt ornining sixëmisi, emeliy tëgish nuqtisini bildürmeydu.</string>
+</resources>

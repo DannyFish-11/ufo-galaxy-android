@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>远程连接：内置 Tailscale（免服务器）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:960px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:920px}
+.pair{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);padding-bottom:18px}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.seg{display:flex;background:#E6E6EA;border-radius:10px;padding:2px;margin:4px 0 12px}
+.seg span{flex:1;text-align:center;font-size:13px;padding:6px 0;border-radius:8px;color:#5F6068}
+.seg span.on{background:#fff;color:#1C1C1E;font-weight:600}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:12px;position:relative}
+.row + .row::before,.row + .acts::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sp{width:20px;flex:none}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.6px solid #C4C4CA;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.acts{display:flex;gap:8px;padding:4px 14px 12px 46px;position:relative;flex-wrap:wrap}
+.btn{height:32px;padding:0 14px;border-radius:16px;background:#1C1C1E;color:#fff;font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.btn.t{background:#EDEDF0;color:#1C1C1E}
+.btn.x{background:none;color:#1C1C1E;padding:0 4px}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.code{font-size:24px;font-weight:600;letter-spacing:2px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#5F6068;word-break:break-all}
+.steps{padding:4px 14px 12px 46px;font-size:13px;line-height:1.7;color:#3A3A40}
+.steps li{margin-left:16px}
+.dot{width:8px;height:8px;border-radius:4px;background:#2F9E5E;flex:none}
+.dot.wait{background:#C27A00}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.tag{font-size:11px;color:#E5484D;font-weight:600;padding:8px 8px 0}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:960px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+</defs></svg>
+
+<h1>远程连接：内置 Tailscale，不用买服务器</h1>
+<p class="lead">现在远程连 Mika 要自己租服务器、买域名、用 Docker 部署网关。改后远程页先选连法：<b>用 Tailscale</b>（新的，默认推荐）或 <b>自建网关</b>（现有的，保持不变）。<br>
+选 Tailscale 时，Mika 在手机里跑一个 Tailscale 节点：用户登录自己的免费 Tailscale 账号，在 Tailscale 网页上点一下「Enable Funnel」，手机就有了一个公网 https 地址（形如 <code>https://mika.tailxxxx.ts.net</code>）。后面的东西全部沿用：电脑上的 MCP 客户端照样复制配置，网页版 AI 照样用授权码。<br>
+已在 Honor（电信 Wi-Fi，无代理）实测：登录、开 Funnel、从国内和国外经公网访问手机都通，每次请求约 2–3 秒（含建立加密）。红虚线是新的。</p>
+
+<section>
+<h2>用户要做的事</h2>
+<table>
+<tr><th>步骤</th><th>在哪</th><th>做什么</th></tr>
+<tr><td>1</td><td>手机：设置 › 连接电脑 › 更多 › 远程</td><td>点「去登录」（「用 Tailscale」和「允许远程访问」都已默认选好）</td></tr>
+<tr><td>2</td><td>浏览器（Mika 自动打开）</td><td>登录 Tailscale（可用 GitHub、Google、Microsoft 账号，免费）</td></tr>
+<tr><td>3</td><td>浏览器（Mika 自动打开）</td><td>点「Enable Funnel」，一下</td></tr>
+<tr><td>4</td><td>手机</td><td>出现地址，复制给电脑上的 AI，或粘贴到网页版 AI 的「添加连接器」</td></tr>
+</table>
+</section>
+
+<section>
+<h2>手机：远程页的三个状态</h2>
+<p class="notes">顶部新加「连法」二选一。「允许远程访问」和「允许远程唤醒和解锁」都默认开着，进来就开始连，不用先找开关。选 Tailscale 时，开关下面那一行随状态变：没登录给「登录 Tailscale」，没开公网给「开启公网访问」，都好了给地址。登录和开公网都打开浏览器，回到 Mika 自动刷新。「网页版 AI」一组和上一版相同，地址换成 Tailscale 的。</p>
+<div class="pair">
+
+<div class="col"><div class="cap">① 第一次进来</div><div class="capsub">「允许远程访问」默认开着，直接等登录</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>远程</div><div class="pg">
+<div class="seg"><span class="on">MCP</span><span>CLI / Skill</span></div>
+<div class="tag">新加</div>
+<div class="lab">连法</div>
+<div class="card hl">
+<div class="row"><div class="radio on"></div><div class="tx"><div class="tt">用 Tailscale</div><div class="sub">不用服务器和域名。需要一个免费的 Tailscale 账号。</div></div></div>
+<div class="row"><div class="radio"></div><div class="tx"><div class="tt">自建网关</div><div class="sub">部署在自己的服务器上，见部署说明。</div></div></div>
+</div>
+<div style="height:12px"></div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#link"/></svg><div class="tx"><div class="tt">允许远程访问</div><div class="sub">等你登录 Tailscale</div></div><div class="sw"></div></div>
+<div class="row"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">登录 Tailscale</div><div class="sub">在浏览器里登录或注册（免费），这台手机会加入你的 Tailscale 网络。</div></div></div>
+<div class="acts"><div class="btn">去登录</div></div>
+</div>
+<div class="foot">claude.ai、ChatGPT 和外面的电脑会经公网找到这台手机；每个请求仍要访问令牌或授权。不想要可以关掉。</div>
+</div></div></div>
+
+<div class="col"><div class="cap">② 要开公网</div><div class="capsub">登录好了，Funnel 还没开</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>远程</div><div class="pg">
+<div class="seg"><span class="on">MCP</span><span>CLI / Skill</span></div>
+<div class="lab">连法</div>
+<div class="card">
+<div class="row"><div class="radio on"></div><div class="tx"><div class="tt">用 Tailscale</div></div></div>
+<div class="row"><div class="radio"></div><div class="tx"><div class="tt">自建网关</div></div></div>
+</div>
+<div style="height:12px"></div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#link"/></svg><div class="tx"><div class="tt">允许远程访问</div><div class="sub">已登录 wangzan101@github，还差公网访问</div></div><div class="sw"></div></div>
+<div class="row"><svg class="ic"><use href="#globe"/></svg><div class="tx"><div class="tt">开启公网访问</div><div class="sub">在打开的网页上点「Enable Funnel」。只要做一次。</div></div></div>
+<div class="acts"><div class="btn">去开启</div></div>
+</div>
+</div></div></div>
+
+<div class="col"><div class="cap">③ 就绪</div><div class="capsub">之后每次打开都是这样</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>远程</div><div class="pg">
+<div class="seg"><span class="on">MCP</span><span>CLI / Skill</span></div>
+<div class="lab">连法</div>
+<div class="card">
+<div class="row"><div class="radio on"></div><div class="tx"><div class="tt">用 Tailscale</div></div></div>
+<div class="row"><div class="radio"></div><div class="tx"><div class="tt">自建网关</div></div></div>
+</div>
+<div style="height:12px"></div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#link"/></svg><div class="tx"><div class="tt">允许远程访问</div><div class="sub">已连上，等待请求</div></div><div class="sw"></div></div>
+<div class="row hl"><div class="sp"></div><div class="tx"><div class="tt">允许远程唤醒和解锁</div><div class="sub">手机锁着屏时，AI 也能亮屏、解锁后接着操作。</div></div><div class="sw"></div></div>
+<div class="row"><div class="sp"></div><div class="tx"><div class="tt">地址</div><div class="mono">https://mika.tail9bf8a8.ts.net/mcp</div></div></div>
+<div class="acts"><div class="btn">复制 MCP 地址</div><div class="btn t">复制配置</div></div>
+<div class="acts" style="padding-top:0"><div class="btn x">退出 Tailscale</div></div>
+</div>
+<div class="lab">网页版 AI（claude.ai、ChatGPT 等）</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">授权码</div><div class="sub">AI 弹出授权页时输入。用一次就换。</div></div><div class="code">160 557</div></div>
+<div class="acts"><div class="btn t">换一个</div></div>
+</div>
+<div class="foot">在 AI 的「添加连接器」里粘贴上面的地址，弹出的授权页里输入授权码。</div>
+</div></div></div>
+</div>
+<p class="notes" style="margin-top:14px">③ 里把上一版「网页版 AI」组里单独的「连接地址」行去掉了，和上面的「复制 MCP 地址」是同一个地址，不再重复。</p>
+</section>
+
+<section>
+<h2>怎么实现（不涉及界面的部分）</h2>
+<table>
+<tr><th>哪里</th><th>做什么</th></tr>
+<tr><td>手机里的网关</td><td>把现有网关程序（companions/relay）编成安卓版随安装包发（约 22 MB，arm64）。它在手机里跑：一头是 Tailscale 的公网 https 入口，一头只在本机 127.0.0.1 上等 Mika 连进来。Mika 用和自建网关完全相同的通道连它，所以授权、令牌、唤醒解锁开关、网页版 AI 全部沿用，不另写一套。</td></tr>
+<tr><td>安卓网络</td><td>安卓不让普通程序读网卡和 DNS，由 Mika 把当前网络、DNS 告诉它，切 Wi-Fi/流量时更新（参考 droidpod 的做法，MIT 许可，署名）。</td></tr>
+<tr><td>登录状态</td><td>Tailscale 的登录状态存在 Mika 自己的目录里；「退出 Tailscale」清掉它，网页版 AI 的授权一并撤销。</td></tr>
+<tr><td>构建</td><td>Gradle 里加一步用 Go 交叉编译（CI 已经装了 Go，跑网关测试用）。</td></tr>
+<tr><td>默认值</td><td>远程访问和唤醒解锁都改成默认开。唤醒解锁不再要求同时打开「允许远程亮屏与解锁」，这一个开关说了算。已经手动关掉的用户保持关。</td></tr>
+<tr><td>不变</td><td>自建网关、USB、Wi-Fi 连法都照旧。</td></tr>
+</table>
+</section>
+</body></html>

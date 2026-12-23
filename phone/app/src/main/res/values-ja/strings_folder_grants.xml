@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">読み書き可能</string>
+    <string name="folder_grant_error">フォルダにアクセスできません。読み取り可能なフォルダを選んでください。</string>
+</resources>

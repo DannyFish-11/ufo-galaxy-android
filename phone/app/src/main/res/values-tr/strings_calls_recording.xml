@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">Aramaları bu telefona kaydet</string>
+    <string name="calls_recording_note">Varsayılan olarak kapalı. Yapay zekâ aramalarında karşı tarafı ve yapay zekâyı birlikte kaydeder, sesi yalnızca bu telefonda şifreli saklar ve hiçbir yere yüklemez. Kaydı arama geçmişinden oynatın veya silin; aramayı silmek kaydı da siler. Birçok yerde kayıttan önce karşı tarafı bilgilendirmek gerekir; kaydetmeye izniniz olduğundan emin olun.</string>
+    <string name="calls_recording_play">Kaydı oynat</string>
+    <string name="calls_recording_stop">Durdur</string>
+    <string name="calls_recording_delete">Kaydı sil</string>
+</resources>

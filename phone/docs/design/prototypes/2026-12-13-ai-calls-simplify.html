@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>AI 电话简化</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:920px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:880px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);padding-bottom:18px}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.search{height:38px;border-radius:12px;background:#fff;color:#9A9BA3;font-size:14px;display:flex;align-items:center;padding:0 12px;margin-bottom:12px}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:12px;position:relative}
+.row + .row::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.ok{color:#2F9E5E}.warn{color:#C27A00}
+.chev{color:#C4C4CA;font-size:16px}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.6px solid #C4C4CA;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.statcard{background:#fff;border-radius:16px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:15px}
+.statcard i{width:9px;height:9px;border-radius:5px;background:#2F9E5E;flex:none}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.gone{outline:2px dashed #9A9BA3;outline-offset:2px;opacity:.45;border-radius:16px}
+.tag{font-size:11px;color:#E5484D;font-weight:600;padding:8px 8px 0}
+.tag.grey{color:#8A8B93}
+.dim{opacity:.4}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:920px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+<style>
+.seg{display:flex;background:#E4E4E9;border-radius:10px;padding:2px;margin:4px 0 10px;font-size:13px}
+.seg span{flex:1;text-align:center;padding:6px 0;border-radius:8px;color:#5F6068}
+.seg span.on{background:#fff;color:#1C1C1E;font-weight:600}
+.btn{height:44px;border-radius:12px;background:#1C1C1E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:12px}
+.btn.lite{background:#fff;color:#1C1C1E}
+.input{color:#9A9BA3}
+.bad{color:#D93636;text-align:center;justify-content:center}
+.dlg{background:#fff;border-radius:22px;padding:18px 16px;margin:40px 6px}
+.dlg h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.fld{font-size:12px;color:#5F6068;margin:10px 4px 4px}
+.box{background:#F2F2F5;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;min-height:40px}
+.hint{font-size:11px;color:#9A9BA3;margin:4px 4px 0}
+.dbtn{display:flex;gap:10px;margin-top:16px}.dbtn span{flex:1;height:40px;border-radius:12px;background:#F2F2F5;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cardtx{font-size:12px;color:#8A8B93;line-height:1.5;margin-top:3px}
+.inuse{font-size:12px;color:#5F6068;white-space:nowrap}
+</style>
+<h1>AI 电话：交代 AI 的地方收成三处，技术开关由 Mika 定</h1>
+<p class="lead">AI 电话的主线是清楚的：接听、拨打、记录三个页签，加一个电话设置。复杂在于「交代 AI 怎么说」散在四个地方（开场白弹窗里的「通话目的与说明」、给 AI 交代、通话人设、通话模板），同一项出现两次（通话语音、SIM 卡），还有几项用户判断不了的技术开关（预备台词、专注事情本身、手机通话音频、最长秒数）。<br>改后：接起来怎么说只剩开场白、给 AI 交代、通话人设三行，各管一件事；技术开关由 Mika 定；重复的只留一处；平时没问题的不常驻。灰虚线是要去掉的，红虚线是改后的样子。</p>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M4 12a8 7 0 1 1 4 6l-4 1.5 1.2-3.5A6.8 6.8 0 0 1 4 12z"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+</defs></svg>
+
+<section>
+<h2>1. 接听页</h2>
+<p class="notes">「接哪些来电」和「接听等待」点开本来就是同一个弹窗，合成一行，等几秒写在行尾。「接起来怎么说」三行各管一件事：开场白只是第一句话；给 AI 交代是这段时间要 AI 怎么办（原来开场白弹窗里的「通话目的与说明」并进来，成为一条长期有效的交代）；通话人设是用什么口吻说。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>AI 电话</div><div class="pg">
+<div class="seg"><span class="on">接听</span><span>拨打</span><span>记录</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#bell"/></svg><div class="tx"><div class="tt">自动接听来电</div></div><span class="sw off"></span></div>
+<div class="row"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">接哪些来电</div></div><span class="val">陌生号码</span><span class="chev">›</span></div>
+<div class="row gone" style="border-radius:0"><svg class="ic"><use href="#clock"/></svg><div class="tx"><div class="tt">接听等待</div></div><span class="val">3 秒</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#heart"/></svg><div class="tx"><div class="tt">始终由本人接听</div></div><span class="val">未添加</span><span class="chev">›</span></div>
+</div>
+<p class="foot">第一次 AI 接完电话，会问你一句双方声音是否正常；不正常就自动关掉。</p>
+<div class="lab">接起来怎么说</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#msg"/></svg><div class="tx"><div class="tt">开场白</div></div><span class="val">已设置</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#doc"/></svg><div class="tx"><div class="tt">给 AI 交代</div></div><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">通话人设</div></div><span class="val">已关闭</span><span class="chev">›</span></div>
+</div>
+<p class="foot">通话音频只在 AI 接听时发给语音服务，默认不录音。</p>
+</div></div></div>
+<div class="col"><div class="cap">改后</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>AI 电话</div><div class="pg">
+<div class="seg"><span class="on">接听</span><span>拨打</span><span>记录</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#bell"/></svg><div class="tx"><div class="tt">自动接听来电</div></div><span class="sw off"></span></div>
+<div class="row hl" style="border-radius:0"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">接哪些来电</div></div><span class="val">陌生号码 · 等 3 秒</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#heart"/></svg><div class="tx"><div class="tt">始终由本人接听</div></div><span class="val">未添加</span><span class="chev">›</span></div>
+</div>
+<p class="foot">第一次 AI 接完电话，会问你一句双方声音是否正常；不正常就自动关掉。</p>
+<div class="lab">接起来怎么说</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#msg"/></svg><div class="tx"><div class="tt">开场白</div><div class="sub">您好，我是 Mika AI 电话助手。请问有什么需要我转告？</div></div><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#doc"/></svg><div class="tx"><div class="tt">给 AI 交代</div></div><span class="val">1 条</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">通话人设</div></div><span class="val">不用人设</span><span class="chev">›</span></div>
+</div>
+<p class="foot">通话音频只在 AI 接听时发给语音服务，默认不录音。</p>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>2. 点「开场白」</h2>
+<p class="notes">现在点开是「通话配置」弹窗，三项里只有第一项是开场白：「通话目的与说明」挪进给 AI 交代，「AI 最长秒数」由 Mika 定为 600 秒（10 分钟），不再让用户填 0 或 15–600 的数字。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div><div class="pg">
+<div class="dlg"><h3>通话配置</h3>
+<div class="fld">开场白</div><div class="box">您好，我是 Mika AI 电话助手。请问有什么需要我转告？</div>
+<div class="hint">按填写的内容播报；留空则等对方先开口。</div>
+<div class="gone" style="border-radius:12px">
+<div class="fld">通话目的与说明</div><div class="box"></div>
+<div class="fld">AI 最长秒数（0 为不限，15–600）</div><div class="box">600</div>
+</div>
+<div class="dbtn"><span>取消</span><span>保存</span></div>
+</div></div></div></div>
+<div class="col"><div class="cap">改后</div>
+<div class="phone"><div class="status"></div><div class="pg">
+<div class="dlg hl"><h3>开场白</h3>
+<div class="box">您好，我是 Mika AI 电话助手。请问有什么需要我转告？</div>
+<div class="hint">接起来先说这句；留空则等对方先开口。</div>
+<div class="dbtn"><span>取消</span><span>保存</span></div>
+</div></div></div></div>
+</div>
+</section>
+
+<section>
+<h2>3. 给 AI 交代</h2>
+<p class="notes">页面不变（新增交代、有效期、常见场景都留着）。以前在「通话目的与说明」里写过内容的，升级后变成这里一条长期有效的交代，内容不丢；没写过的不多出东西。</p>
+<div class="pair">
+<div class="col"><div class="cap">改后（以前写过「通话目的与说明」）</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>接听交代</div><div class="pg">
+<p class="foot" style="padding-top:0">已保存的交代用于后续电话。准备 AI 通话时会将全部生效交代发给所选语音服务，即使电话最终未接起。来电者的话不能修改交代。</p>
+<div class="btn">新增交代</div>
+<div class="lab">在用</div>
+<div class="card hl">
+<div class="row"><div class="tx"><div class="tt">问清楚是谁、什么事，重要的记下来转告我</div><div class="sub">一直有效 · 由原来的「通话目的与说明」转来</div></div><span class="chev">›</span></div>
+</div>
+<div class="lab">从常见场景开始</div>
+<div class="card">
+<div class="row"><div class="tx"><div class="tt">快递外卖</div><div class="sub">快递员或外卖骑手来电</div></div><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">业务询问</div><div class="sub">客户询问商品、服务或预约</div></div><span class="chev">›</span></div>
+</div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>4. 通话人设</h2>
+<p class="notes">「按人设说话」开关改成人设卡里的第一张「不用人设」，选哪张就是哪张，不用先开开关再选卡。「预备台词」「专注事情本身」由 Mika 定为开，不再放出来。怎么称呼你、机主资料不变。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>通话人设</div><div class="pg">
+<div class="card gone">
+<div class="row"><div class="tx"><div class="tt">按人设说话</div></div><span class="sw off"></span></div>
+<div class="row"><div class="tx"><div class="tt">预备台词</div><div class="sub">外拨带任务的标准通话里，拨号时先写好来意和常见回应，对方说完由决策服务选一句直接播。</div></div><span class="sw"></span></div>
+<div class="row"><div class="tx"><div class="tt">专注事情本身</div><div class="sub">标准通话里只接明显是对 Mika 说、和这件事有关的话，不接旁人说话和电视声。</div></div><span class="sw"></span></div>
+</div>
+<div class="gap"></div>
+<div class="card"><div class="row"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">怎么称呼你</div></div><span class="val">未填</span><span class="chev">›</span></div></div>
+<div class="lab">人设卡</div>
+<div class="card">
+<div class="row"><div class="tx"><div class="tt">温柔亲切</div><div class="cardtx">二十三四岁的女生，{owner}的 AI 秘书……</div></div><span class="inuse">在用</span></div>
+<div class="row"><div class="tx"><div class="tt">干练利落</div><div class="cardtx">二十八九岁的女生，{owner}的 AI 秘书……</div></div></div>
+</div>
+</div></div></div>
+<div class="col"><div class="cap">改后</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>通话人设</div><div class="pg">
+<div class="card"><div class="row"><svg class="ic"><use href="#person"/></svg><div class="tx"><div class="tt">怎么称呼你</div></div><span class="val">未填</span><span class="chev">›</span></div></div>
+<div class="lab">人设卡</div>
+<div class="card hl">
+<div class="row"><span class="radio on"></span><div class="tx"><div class="tt">不用人设</div><div class="cardtx">用 Mika 平常的说法</div></div></div>
+<div class="row"><span class="radio"></span><div class="tx"><div class="tt">温柔亲切</div><div class="cardtx">二十三四岁的女生，{owner}的 AI 秘书……</div></div></div>
+<div class="row"><span class="radio"></span><div class="tx"><div class="tt">干练利落</div><div class="cardtx">二十八九岁的女生，{owner}的 AI 秘书……</div></div></div>
+</div>
+<p class="foot">只用于中文电话。被认真问是不是机器人时，Mika 会如实说自己是 AI。</p>
+<div class="lab">机主资料</div>
+<div class="card"><div class="row"><div class="tx"><div class="tt dim">（逐项开关，不变）</div></div></div></div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>5. 拨打页</h2>
+<p class="notes">「通话语音」和电话设置里那一行打开的是同一页，拨打页不再放。「拨出 SIM 卡」只在双卡手机上出现；单卡手机没得选，不占一行（现在的测试机没插卡也显示「未设置」）。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>AI 电话</div><div class="pg">
+<div class="seg"><span>接听</span><span class="on">拨打</span><span>记录</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#phone"/></svg><div class="tx"><div class="tt input">电话号码</div></div></div>
+<div class="row"><svg class="ic"><use href="#doc"/></svg><div class="tx"><div class="tt input">例如：确认周五有没有空位，并记下价格。</div></div></div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt">通话模板</div><div class="sub">去新建</div></div><span class="chev">›</span></div>
+</div>
+<div class="gap"></div>
+<div class="card"><div class="row"><svg class="ic"><use href="#plus"/></svg><div class="tx"><div class="tt">问题、补充情况、不能承诺</div></div><span class="chev">⌄</span></div></div>
+<div class="lab">本次通话</div>
+<div class="card gone">
+<div class="row"><svg class="ic"><use href="#mic"/></svg><div class="tx"><div class="tt">通话语音</div></div><span class="val">跟随语音设置</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#phone"/></svg><div class="tx"><div class="tt">拨出 SIM 卡</div></div><span class="val warn">未设置</span><span class="chev">›</span></div>
+</div>
+<div class="btn">核对本次任务</div>
+</div></div></div>
+<div class="col"><div class="cap">改后 · 单卡</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>AI 电话</div><div class="pg">
+<div class="seg"><span>接听</span><span class="on">拨打</span><span>记录</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#phone"/></svg><div class="tx"><div class="tt input">电话号码</div></div></div>
+<div class="row"><svg class="ic"><use href="#doc"/></svg><div class="tx"><div class="tt input">例如：确认周五有没有空位，并记下价格。</div></div></div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt">通话模板</div><div class="sub">去新建</div></div><span class="chev">›</span></div>
+</div>
+<div class="gap"></div>
+<div class="card"><div class="row"><svg class="ic"><use href="#plus"/></svg><div class="tx"><div class="tt">问题、补充情况、不能承诺</div></div><span class="chev">⌄</span></div></div>
+<div class="btn hl">核对本次任务</div>
+</div></div></div>
+<div class="col"><div class="cap">改后 · 双卡</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>AI 电话</div><div class="pg">
+<div class="seg"><span>接听</span><span class="on">拨打</span><span>记录</span></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#phone"/></svg><div class="tx"><div class="tt input">电话号码</div></div></div>
+<div class="row"><svg class="ic"><use href="#doc"/></svg><div class="tx"><div class="tt input">例如：确认周五有没有空位，并记下价格。</div></div></div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt">通话模板</div><div class="sub">去新建</div></div><span class="chev">›</span></div>
+</div>
+<div class="gap"></div>
+<div class="card"><div class="row"><svg class="ic"><use href="#plus"/></svg><div class="tx"><div class="tt">问题、补充情况、不能承诺</div></div><span class="chev">⌄</span></div></div>
+<div class="gap"></div>
+<div class="card hl"><div class="row"><svg class="ic"><use href="#phone"/></svg><div class="tx"><div class="tt">拨出 SIM 卡</div></div><span class="val">卡 1 · 中国移动</span><span class="chev">›</span></div></div>
+<div class="btn">核对本次任务</div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>6. 电话设置</h2>
+<p class="notes">「准备清单」平时只写「全部完成」，缺东西时 AI 电话页顶上本来就有提示卡，点它进清单，所以这里不再常驻。「手机通话音频」（直连 / 转接）用户判断不了，挪进准备清单：只有声音检查说不正常时才出现。「默认拨号 SIM」只在双卡手机上出现。摘要和录音的开关都留着（通话内容私密，录音还常要先告知对方）。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>电话设置</div><div class="pg">
+<div class="lab">声音</div>
+<div class="card"><div class="row"><svg class="ic"><use href="#mic"/></svg><div class="tx"><div class="tt">通话语音</div></div><span class="val">跟随语音设置</span><span class="chev">›</span></div></div>
+<div class="lab">这台手机</div>
+<div class="card">
+<div class="gone" style="border-radius:0">
+<div class="row"><svg class="ic"><use href="#check"/></svg><div class="tx"><div class="tt">准备清单</div></div><span class="val">全部完成</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#sound"/></svg><div class="tx"><div class="tt">手机通话音频</div></div><span class="val">直连电话音频</span><span class="chev">›</span></div>
+</div>
+<div class="row"><svg class="ic"><use href="#phone"/></svg><div class="tx"><div class="tt">默认拨号 SIM</div></div><span class="val">不指定默认 SIM</span><span class="chev">⌄</span></div>
+</div>
+<div class="lab">记录</div>
+<div class="card"><div class="row"><svg class="ic"><use href="#spark"/></svg><div class="tx"><div class="tt">生成通话摘要、待办和消息草稿</div></div><span class="sw"></span></div></div>
+<div class="gap"></div>
+<div class="card"><div class="row"><svg class="ic"><use href="#sound"/></svg><div class="tx"><div class="tt">本机通话录音</div></div><span class="sw off"></span></div></div>
+<div class="gap"></div>
+<div class="card"><div class="row bad"><div class="tt" style="color:#D93636">停用 AI 电话</div></div></div>
+</div></div></div>
+<div class="col"><div class="cap">改后 · 单卡</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>电话设置</div><div class="pg">
+<div class="card hl"><div class="row"><svg class="ic"><use href="#mic"/></svg><div class="tx"><div class="tt">通话语音</div></div><span class="val">跟随语音设置</span><span class="chev">›</span></div></div>
+<div class="lab">记录</div>
+<div class="card"><div class="row"><svg class="ic"><use href="#spark"/></svg><div class="tx"><div class="tt">生成通话摘要、待办和消息草稿</div></div><span class="sw"></span></div></div>
+<p class="foot">开启后，通话转写会发送给当前选定的 AI 模型服务进行总结；原文仍加密保存在本机。</p>
+<div class="gap"></div>
+<div class="card"><div class="row"><svg class="ic"><use href="#sound"/></svg><div class="tx"><div class="tt">本机通话录音</div></div><span class="sw off"></span></div></div>
+<p class="foot">默认关。很多地方录音前需要告知对方，请先确认你可以录。</p>
+<div class="gap"></div>
+<div class="card"><div class="row bad"><div class="tt" style="color:#D93636">停用 AI 电话</div></div></div>
+<p class="foot">来电和拨号全部交回系统电话</p>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>7. 改动范围</h2>
+<table>
+<tr><th>地方</th><th>改成</th></tr>
+<tr><td>接听页</td><td>「接听等待」一行去掉，秒数写进「接哪些来电」行尾（弹窗本来就能改）；开场白一行下面直接写出开场白；给 AI 交代写有几条在用</td></tr>
+<tr><td>开场白</td><td>弹窗只编辑开场白一句话</td></tr>
+<tr><td>通话目的与说明</td><td>不再单独存在；以前写过的升级时转成一条一直有效的交代，通话时照旧交给 AI</td></tr>
+<tr><td>AI 最长秒数</td><td>不放出来，Mika 定为 600 秒；以前设过别的值的按 600</td></tr>
+<tr><td>通话人设</td><td>去掉「按人设说话」开关，人设卡第一张是「不用人设」；去掉「预备台词」「专注事情本身」，固定为开</td></tr>
+<tr><td>拨打页</td><td>去掉「通话语音」；「拨出 SIM 卡」只在双卡时出现</td></tr>
+<tr><td>电话设置</td><td>去掉「准备清单」「手机通话音频」两行；「默认拨号 SIM」只在双卡时出现</td></tr>
+<tr><td>准备清单</td><td>从顶上的「需要处理」提示卡进；声音检查说不正常时，清单里多一项「手机通话音频」</td></tr>
+<tr><td>不变</td><td>自动接听开关、接哪些来电、始终由本人接听、通话模板、记录页、摘要和录音开关、停用 AI 电话、交代的有效期和常见场景</td></tr>
+</table>
+</section>
+</body></html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">اسأل Mika…</string>
+    <string name="assistant_this_screen">هذه الشاشة</string>
+    <string name="assistant_screen_reading">جارٍ قراءة الشاشة…</string>
+    <string name="assistant_screen_of">سيتم إرسال شاشة %1$s</string>
+    <string name="assistant_screen_dropped">لن يتم إرسال شاشة %1$s</string>
+    <string name="assistant_screen_blocked">تعذّر رؤية شاشة %1$s</string>
+    <string name="assistant_screen_remove">لا ترسل</string>
+    <string name="assistant_screen_add">أرسل الشاشة</string>
+    <string name="assistant_share_blocked">لم تتم مشاركة %1$s مع Mika بعد</string>
+    <string name="assistant_mic">اضغط مطولاً للتحدث، وانقر للإملاء</string>
+    <string name="assistant_role_title">المساعد الرقمي الافتراضي</string>
+    <string name="assistant_role_on">اضغط مطولاً على زر التشغيل أو زر الشاشة الرئيسية لاستدعاء Mika مع الشاشة الحالية</string>
+    <string name="assistant_role_off">اجعل Mika المساعد الرقمي الافتراضي لاستدعائه بضغطة مطولة دون الكبسولة</string>
+    <string name="assistant_role_held">مفعّل</string>
+    <string name="assistant_role_not_held">غير مفعّل</string>
+    <string name="assistant_role_set_now">اضبطه بالمساعد المدمج</string>
+    <string name="assistant_role_set_failed">تعذّر الضبط. اختر Mika من إعدادات النظام.</string>
+</resources>

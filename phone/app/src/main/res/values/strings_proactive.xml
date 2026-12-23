@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Read notifications</string>
+    <string name="proactive_switch">Turn on</string>
+    <string name="proactive_listener">Listener: %1$s</string>
+    <string name="proactive_state_connected">connected</string>
+    <string name="proactive_state_unbound">unbound</string>
+    <string name="proactive_state_unauthorized">no notification access</string>
+    <string name="proactive_open_access">Grant access</string>
+    <string name="proactive_counts">Today: received %1$d / kept %2$d</string>
+    <string name="proactive_inbox">Recent notifications</string>
+    <string name="proactive_inbox_empty">Nothing yet</string>
+    <string name="proactive_history_more">+%1$d earlier</string>
+    <string name="proactive_triage_no_model">No model is set up. Choose one in Settings › Model first.</string>
+    <string name="proactive_triage_counts">Pending %1$d · judged %2$d · failed %3$d · cooling down %4$d</string>
+    <string name="proactive_triage_sending">sending a batch</string>
+    <string name="proactive_triage_state_tokens">Today\'s triage token share is used up. Triage resumes tomorrow.</string>
+    <string name="proactive_triage_state_calls">Today\'s triage request share is used up. Triage resumes tomorrow.</string>
+    <string name="proactive_triage_state_busy">Waiting for the running task to finish</string>
+    <string name="proactive_triage_state_unreachable">Can\'t reach the model; will try again later.</string>
+    <string name="proactive_triage_retry">Retry the failed ones once</string>
+    <string name="proactive_triage_budget">Today %1$s / limit %2$s tokens, %3$d / %4$d requests</string>
+    <string name="proactive_triage_ignore">Ignore</string>
+    <string name="proactive_triage_remember">Remember</string>
+    <string name="proactive_triage_surface">Worth a look</string>
+    <string name="proactive_triage_failed">Triage failed</string>
+    <string name="proactive_triage_newer">new content, will check again later</string>
+    <string name="proactive_triage_no_verdict">no decision given</string>
+    <string name="proactive_triage_capped">this app reached today\'s alert limit</string>
+    <string name="notice_hint_title">Worth a look</string>
+    <string name="notice_hint_capsule_desc">Mika, %1$d notifications worth a look</string>
+    <string name="notice_hint_entry">Worth a look (%1$d)</string>
+    <string name="notice_hint_feedback">Seen %1$d · handled before seeing %2$d</string>
+    <string name="notice_hint_reason">Why: %1$s</string>
+    <string name="notice_talk_title">Notifications · %1$s</string>
+    <string name="notice_talk_intro">I picked out %1$d notifications you may want to look at:</string>
+    <string name="notice_talk_more">%1$d more are not listed; open the reminder again to see them.</string>
+    <string name="notice_talk_outro">Tell me which one you want me to handle. Just reply here.</string>
+    <string name="proactive_status_working">Working · %1$d notifications received today</string>
+    <string name="proactive_apps_unreadable">The list of apps to read could not be loaded, so nothing is being read. Choose the apps again; what was gathered before is not affected.</string>
+    <string name="proactive_apps_unsaved">That change could not be saved (storage may be full). Please choose it again. If you chose “Not read”, the app is already no longer being read.</string>
+    <string name="proactive_apps_auto_note">Apps that often get messages were picked when you turned this on. You can change them.</string>
+    <string name="proactive_footer">Notification text is sent to the model you chose; the original text is stored encrypted on the phone for up to 2 days.</string>
+    <string name="proactive_apps_title">Which apps to read</string>
+    <string name="proactive_apps_search">Search apps</string>
+    <string name="proactive_apps_reading">Reading · %1$d</string>
+    <string name="proactive_apps_others">Other apps · %1$d</string>
+    <string name="proactive_apps_none">Deselect all</string>
+    <string name="proactive_apps_none_body">Topics and contacts learned from their notifications will be deleted too.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">Stop reading %1$d app?</item>
+        <item quantity="other">Stop reading these %1$d apps?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Notification access is off</string>
+    <string name="proactive_grant">Grant</string>
+    <string name="proactive_diag_title">Notification diagnostics</string>
+</resources>

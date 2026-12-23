@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对话页改版 demo:任务卡回到对话里</title>
+<!--
+  对话页第二阶段改版 demo(2026-12-11)。颜色、字号、圆角取自 app/ui/theme(Colors.kt / Tokens.kt),
+  「改前」照现在的 DeskTray、NeedCard、AgentPip 画,「改后」是提议的样子。左边切场景,上面切改前 / 改后。
+-->
+<style>
+:root{
+  --bg:#FFFFFF;--surface:#FFFFFF;--fill:rgba(0,0,0,.039);--ink:#1C1C1E;--ink2:#5F6068;--ink3:#9A9BA3;
+  --hair:rgba(0,0,0,.07);--edge:rgba(0,0,0,.05);--accent:#0A7CFF;--accentSoft:rgba(10,124,255,.10);--userBub:#EBF4FF;
+  --ok:#1F9D55;--okSoft:rgba(31,157,85,.12);--warn:#B86E00;--warnSolid:#FF9F0A;--warnSoft:rgba(255,159,10,.12);
+  --bad:#E5483D;--answer:#F4F5F7;--neutralSoft:rgba(0,0,0,.043);
+  --glass:rgba(255,255,255,.86);--glassEdge:rgba(0,0,0,.06);--float:0 6px 22px rgba(0,0,0,.09),0 1px 3px rgba(0,0,0,.05);
+  --page:#E8E8EC;--pageInk:#1C1C1E;--pageInk2:#5F6068;--pageCard:#fff;--bezel:#111;
+}
+:root[data-theme="dark"]{
+  --bg:#0E0E10;--surface:#1A1A1D;--fill:rgba(255,255,255,.059);--ink:#F2F2F4;--ink2:#A4A5AD;--ink3:#6C6D75;
+  --hair:rgba(255,255,255,.08);--edge:rgba(255,255,255,.06);--accent:#3D97FF;--accentSoft:rgba(61,151,255,.16);--userBub:#14273D;
+  --ok:#3CCF7A;--okSoft:rgba(60,207,122,.14);--warn:#FFB340;--warnSolid:#FF9F0A;--warnSoft:rgba(255,159,10,.16);
+  --bad:#FF6961;--answer:#1C1C1F;--neutralSoft:rgba(255,255,255,.07);
+  --glass:rgba(26,26,29,.86);--glassEdge:rgba(255,255,255,.08);--float:0 6px 22px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.3);
+  --page:#050506;--pageInk:#F2F2F4;--pageInk2:#A4A5AD;--pageCard:#151517;--bezel:#2a2a2e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--pageInk);font-family:-apple-system,"PingFang SC","Noto Sans SC","Roboto","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block;flex:none}
+
+.wrap{display:grid;grid-template-columns:250px auto minmax(260px,340px);gap:28px;justify-content:center;align-items:start;padding:24px 20px 40px;min-height:100vh}
+.side{position:sticky;top:24px}
+.side h1{font-size:18px;font-weight:700;margin-bottom:4px}
+.side .sub{font-size:12.5px;color:var(--pageInk2);line-height:18px;margin-bottom:14px}
+.grp{font-size:11.5px;color:var(--pageInk2);font-weight:600;letter-spacing:.04em;margin:14px 0 6px}
+.sc{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px;margin-bottom:2px}
+.sc b{display:block;font-size:13.5px;font-weight:600;line-height:19px}
+.sc span{display:block;font-size:11.5px;color:var(--pageInk2);line-height:16px;margin-top:1px}
+.sc:hover{background:rgba(127,127,127,.10)}
+.sc.on{background:var(--pageCard);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(127,127,127,.14)}
+.seg button{flex:1;padding:7px 0;border-radius:9px;font-size:13px}
+.seg button.on{background:var(--pageCard);box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.notes{position:sticky;top:24px;background:var(--pageCard);border-radius:16px;padding:16px 16px 14px;font-size:13px;line-height:20px}
+.notes h2{font-size:15px;font-weight:700;margin-bottom:2px}
+.notes .d{color:var(--pageInk2);font-size:12.5px;margin-bottom:10px}
+.notes h3{font-size:12px;color:var(--pageInk2);font-weight:600;margin:12px 0 4px}
+.notes ul{padding-left:16px}
+.notes li{margin-bottom:4px}
+.notes .askl li::marker{content:"？ ";color:#FF9F0A;font-weight:700}
+.notes .bad li::marker{content:"✕ ";color:#E5483D;font-weight:700}
+.notes .good li::marker{content:"✓ ";color:#1F9D55;font-weight:700}
+.notes .try{margin-top:10px;padding-top:10px;border-top:1px solid rgba(127,127,127,.18);font-size:12px;color:var(--pageInk2)}
+.modebar{display:flex;justify-content:center;margin-bottom:12px}
+.modebar .seg{width:260px}
+
+.phone{width:390px;height:844px;border-radius:48px;padding:10px;background:var(--bezel);box-shadow:0 30px 70px rgba(0,0,0,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:22px}
+.status{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 28px;font-size:14px;font-weight:600;z-index:30}
+.navh{position:absolute;bottom:7px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:4px;background:var(--ink);opacity:.85;z-index:40}
+.feed{position:absolute;inset:0;overflow-y:auto;padding:100px 16px 0;scrollbar-width:none;scroll-behavior:smooth}
+.feed::-webkit-scrollbar{display:none}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:.5px solid var(--glassEdge);box-shadow:var(--float)}
+.top{position:absolute;left:0;right:0;top:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:20}
+.tgrp{display:flex;border-radius:22px;padding:2px}
+.rb{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.tpill{height:40px;padding:0 18px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tpill b{font-size:16px;line-height:20px;font-weight:500}
+.tpill i{font-style:normal;font-size:11px;line-height:13px;color:var(--ink3)}
+.tpill i.w{color:var(--warn)}
+.topfade{position:absolute;left:0;right:0;top:0;height:104px;background:linear-gradient(var(--bg) 55%,transparent);z-index:15;pointer-events:none}
+
+.tm{text-align:center;font-size:12px;line-height:17px;color:var(--ink3);margin:14px 0 8px}
+.urow{display:flex;justify-content:flex-end;margin:12px 0 10px}
+.ububble{max-width:80%;background:var(--userBub);border-radius:16px 16px 6px 16px;padding:10px 14px}
+.reply{background:var(--answer);border-radius:16px 16px 16px 6px;padding:11px 14px;margin-bottom:8px;width:fit-content;max-width:100%}
+.reply.full{width:auto}
+.reply p+p{margin-top:6px}
+.reply b{font-weight:600}
+.reply .meta{font-size:12px;color:var(--ink3);margin-top:6px}
+
+/* 改后:任务卡 */
+.tcard{background:var(--surface);border:.5px solid var(--edge);border-radius:16px;margin:2px 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden;transition:border-color .2s}
+:root[data-theme="dark"] .tcard{box-shadow:none;border-color:rgba(255,255,255,.08)}
+.tcard.need{border-color:var(--warnSolid);box-shadow:0 0 0 3px var(--warnSoft)}
+.th{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.th .ti{flex:1;min-width:0}
+.th .t1{display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:600}
+.th .t2{font-size:13px;line-height:18px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.th .t2.w{color:var(--warn)}
+.clock{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.chev{color:var(--ink3);transition:transform .2s}
+.tag{font-size:11px;line-height:16px;padding:0 7px;border-radius:6px;font-weight:500}
+.tag.run{background:var(--accentSoft);color:var(--accent)}
+.tag.need{background:var(--warnSoft);color:var(--warn)}
+.tag.ok{background:var(--okSoft);color:var(--ok)}
+.tag.q{background:var(--neutralSoft);color:var(--ink2)}
+.tb{padding:0 14px 4px}
+.steps{position:relative;padding:2px 0 6px}
+.st{display:flex;gap:10px;font-size:13px;line-height:18px;padding:3px 0 5px;position:relative}
+.st .dot{width:8px;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.st .dot i{width:7px;height:7px;border-radius:50%;background:var(--ink3);opacity:.55}
+.st .dot u{width:1px;flex:1;background:var(--hair);margin-top:4px;text-decoration:none}
+.st .tx{flex:1;color:var(--ink2)}
+.st.cur .dot i{background:var(--accent);opacity:1;box-shadow:0 0 0 3px var(--accentSoft)}
+.st.cur .tx{color:var(--ink)}
+.st.wait .dot i{background:var(--warnSolid);opacity:1;box-shadow:0 0 0 3px var(--warnSoft)}
+.st.wait .tx{color:var(--warn)}
+.st .c{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ask{background:var(--warnSoft);border-radius:12px;padding:10px 12px;margin:2px 0 10px}
+.ask .q{font-size:14.5px;line-height:21px;font-weight:600}
+.ask .qd{font-size:13px;line-height:19px;color:var(--ink2);margin-top:2px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{height:36px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;background:var(--fill);color:var(--ink)}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.small{height:32px;font-size:13px}
+.tf{display:flex;justify-content:space-between;border-top:.5px solid var(--hair);padding:2px 14px}
+.tf button{font-size:13px;font-weight:500;padding:8px 0}
+.tf .stop{color:var(--bad)}
+.tf .det{color:var(--accent)}
+.done1{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--ink2);padding:2px 2px 8px}
+.done1 .ck{width:18px;height:18px;border-radius:50%;background:var(--okSoft);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.done1 a{color:var(--accent);cursor:pointer;margin-left:auto}
+
+/* 动画点 */
+.pdot{width:9px;height:9px;border-radius:50%;background:var(--accent);position:relative;flex:none}
+.pdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--accent);opacity:.0;animation:ring 1.6s infinite}
+.pdot.need{background:var(--warnSolid)}
+.pdot.need::after{border-color:var(--warnSolid);animation:breath 1.6s infinite}
+.pdot.q{background:var(--ink3)}
+.pdot.q::after{display:none}
+@keyframes ring{0%{opacity:.6;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes breath{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+/* 底部 */
+.bottom{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:0 12px 22px;background:linear-gradient(transparent,var(--bg) 30%)}
+.composer{border-radius:24px;padding:10px 10px 8px 16px}
+.composer .ph{color:var(--ink3);font-size:15.5px;line-height:22px;padding:2px 0 8px}
+.composer .row{display:flex;align-items:center;gap:6px}
+.composer .row .sp{flex:1}
+.cbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.cbtn.send{background:var(--fill);color:var(--ink3)}
+.cbtn.stop{background:var(--ink);color:var(--bg)}
+/* 改后:滚出视野时的一行提示 */
+.pill{display:none;align-items:center;gap:8px;height:38px;padding:0 12px 0 14px;border-radius:19px;margin:0 auto 8px;width:fit-content;max-width:100%;font-size:13px;cursor:pointer}
+.pill.show{display:flex}
+.pill .pt{font-weight:600;white-space:nowrap}
+.pill .ps{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.pill.need .ps{color:var(--warn)}
+/* 改前:DeskTray */
+.tray{border-radius:18px;margin-bottom:8px;overflow:hidden}
+.tray .bar{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px 0 14px;cursor:pointer;font-size:13px}
+.tray .bar .nm{font-weight:600;white-space:nowrap}
+.tray .bar .now{flex:1;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .bar .now.w{color:var(--warn)}
+.tray .plus{background:var(--neutralSoft);border-radius:8px;padding:0 6px;font-size:11px;color:var(--ink2)}
+.tray .panel{border-top:.5px solid var(--hair);max-height:330px;overflow:auto;padding:4px 14px 6px}
+.tray .tt{display:flex;align-items:center;gap:8px;padding-top:8px;font-size:15px;font-weight:600}
+.tray .goal{font-size:12px;color:var(--ink3);margin-top:2px}
+.oldneed{background:var(--surface);border:.5px solid var(--edge);border-radius:16px;padding:14px;margin:6px 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.oldneed .h{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--warn);font-weight:600}
+.oldneed .q{font-size:15px;font-weight:600;margin-top:6px}
+.oldneed .qd{font-size:13px;color:var(--ink2);margin-top:2px}
+/* 小画面 */
+.pip{position:absolute;width:96px;height:172px;border-radius:14px;background:linear-gradient(160deg,#FFD84D,#FFB02E 40%,#fff 41%,#f4f4f4);border:2px solid var(--ok);z-index:18;box-shadow:var(--float);overflow:hidden}
+.pip.need{border-color:var(--warnSolid);box-shadow:0 0 0 4px var(--warnSoft),var(--float)}
+.pip .lbl{position:absolute;left:6px;bottom:6px;font-size:10px;line-height:14px;color:#fff;background:rgba(0,0,0,.55);padding:0 5px;border-radius:5px}
+.pip .mt{position:absolute;left:8px;right:8px;top:10px;height:12px;border-radius:4px;background:rgba(0,0,0,.18)}
+.pip .ml{position:absolute;left:8px;right:8px;height:26px;border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sbtn{position:absolute;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:19;color:var(--ink2)}
+.menu{position:absolute;right:12px;top:92px;width:190px;border-radius:16px;padding:6px 0;z-index:25;font-size:15px}
+.menu div{padding:10px 16px}
+.menu div.x{color:var(--ink3);text-decoration:line-through}
+.hl{outline:2px dashed #FF9F0A;outline-offset:3px;border-radius:12px}
+.callout{position:absolute;z-index:50;background:#FF9F0A;color:#fff;font-size:11.5px;line-height:15px;font-weight:600;padding:3px 7px;border-radius:7px;pointer-events:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <h1>对话页改版 demo</h1>
+    <div class="sub">把任务进度和「要你处理」放回发起它的那一轮里。左边切场景,手机上方切改前 / 改后,卡片和按钮都能点。</div>
+    <div class="grp">一件事从头到尾</div>
+    <button class="sc" data-s="working"><b>1. 在办</b><span>派出去以后,进度在哪</span></button>
+    <button class="sc" data-s="scrolled"><b>2. 往上翻历史时</b><span>任务卡滚出了屏幕</span></button>
+    <button class="sc" data-s="need"><b>3. 要你确认</b><span>付款前要你点同意</span></button>
+    <button class="sc" data-s="done"><b>4. 办好了</b><span>过程收起,结果接在下面</span></button>
+    <div class="grp">更复杂的情况</div>
+    <button class="sc" data-s="multi"><b>5. 两件事一起办</b><span>一件在跑、一件等你</span></button>
+    <button class="sc" data-s="menu"><b>6. 顶栏与 ⋯ 菜单</b><span>去掉重复的入口</span></button>
+    <div class="grp">外观</div>
+    <div class="seg" id="theme"><button data-t="light" class="on">浅色</button><button data-t="dark">深色</button></div>
+  </div>
+
+  <div>
+    <div class="modebar"><div class="seg" id="mode"><button data-m="before">改前(现在)</button><button data-m="after" class="on">改后(提议)</button></div></div>
+    <div class="phone"><div class="scr" id="scr"></div></div>
+  </div>
+
+  <div class="notes" id="notes"></div>
+</div>
+
+<script>
+const I = {
+  menu:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+  edit:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  phone:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
+  more:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>',
+  plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  mic:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+  up:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  down:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  right:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  check:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  stopsq:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+};
+
+const COFFEE = {
+  id:'coffee', title:'美团 · 点咖啡', goal:'瑞幸生椰拿铁,少冰,送到公司',
+  steps:[['打开美团','0:03'],['搜索「瑞幸」','0:09'],['选好生椰拿铁 · 大杯 · 少冰','0:21'],['填好公司地址','0:33'],['到结算页','0:41']],
+  ask:{q:'要付款 ¥19.90,同意吗?',d:'瑞幸咖啡(科技园店)· 生椰拿铁 大杯 少冰 × 1 · 送到 腾讯大厦 B 座'},
+};
+const TICKET = {
+  id:'ticket', title:'12306 · 查车票', goal:'周五晚上深圳北到长沙南的高铁',
+  steps:[['打开 12306','0:04'],['选好出发和到达','0:15'],['查周五 18:00 后的车次','0:27']],
+};
+
+let S = { scene:'working', mode:'after', open:{coffee:true,ticket:false}, trayOpen:false, menu:false };
+
+const history = () => `
+  <div class="tm">昨天 21:30</div>
+  <div class="urow"><div class="ububble">明天深圳天气怎么样</div></div>
+  <div class="reply">明天深圳多云转小雨,22–27℃,傍晚有阵雨,出门带把伞。</div>
+  <div class="urow"><div class="ububble">帮我把这周五晚上的会议改到下午 4 点</div></div>
+  <div class="reply full"><p>改好了:周五「季度复盘」从 19:00 改到 <b>16:00</b>,已经通知了参会的 6 个人。</p></div>
+  <div class="tm">今天 14:02</div>
+  <div class="urow"><div class="ububble">总结一下这篇文章的要点</div></div>
+  <div class="reply full"><p>三点:<b>一</b>、端侧模型够用的场景越来越多;<b>二</b>、真正的门槛在长任务的可靠性;<b>三</b>、交互要让人随时能接管。</p></div>`;
+
+function stepsHtml(t, state){
+  const n = t.steps.length;
+  return '<div class="steps">' + t.steps.map((s,i)=>{
+    const last = i===n-1;
+    const cls = last ? (state==='need'?'wait':'cur') : '';
+    return `<div class="st ${cls}"><div class="dot"><i></i>${last?'':'<u></u>'}</div><div class="tx">${s[0]}</div><div class="c">${s[1]}</div></div>`;
+  }).join('') + '</div>';
+}
+
+/* ---------- 改后:任务卡 ---------- */
+function taskCard(t, state){
+  if (state==='done') return `
+    <div class="done1"><span class="ck">${I.check}</span>${t.title} · 办好了 · ${t.steps.length+2} 步 · 1:24<a onclick="toast('进运行记录(时间线)')">查看过程 ›</a></div>`;
+  const open = S.open[t.id];
+  const need = state==='need';
+  const tag = need?'<span class="tag need">等你确认</span>':(state==='queued'?'<span class="tag q">排队中</span>':'<span class="tag run">进行中</span>');
+  const now = need ? '要付款 ¥19.90,等你点同意' : (state==='queued'?'等前一件用完手机':t.steps[t.steps.length-1][0]);
+  return `
+  <div class="tcard ${need?'need':''}" id="card-${t.id}">
+    <div class="th" onclick="toggle('${t.id}')">
+      <span class="pdot ${need?'need':(state==='queued'?'q':'')}"></span>
+      <div class="ti"><div class="t1">${t.title} ${tag}</div><div class="t2 ${need?'w':''}">${now}</div></div>
+      <span class="clock">0:4${need?'6':'1'}</span>
+      <span class="chev" style="transform:rotate(${open?180:0}deg)">${I.chev}</span>
+    </div>
+    ${need ? `<div class="tb"><div class="ask"><div class="q">${t.ask.q}</div><div class="qd">${t.ask.d}</div>
+        <div class="btns"><button class="btn pri" onclick="go('done')">只同意这一次</button><button class="btn" onclick="toast('任务停在这里,Mika 会说明没付款')">不同意</button></div></div></div>` : ''}
+    ${open ? `<div class="tb">${stepsHtml(t,state)}</div>` : ''}
+    <div class="tf"><button class="stop" onclick="toast('停止这件事')">停止</button><button class="det" onclick="toast('进运行记录(详细过程)')">查看过程 ›</button></div>
+  </div>`;
+}
+
+/* ---------- 改前:DeskTray + 末尾 NeedCard ---------- */
+function oldTray(tasks){
+  const head = tasks[0];
+  const need = head.state==='need';
+  const now = need?'等你确认付款':head.t.steps[head.t.steps.length-1][0];
+  return `<div class="tray glass" id="tray">
+    <div class="bar" onclick="S.trayOpen=!S.trayOpen;render()">
+      <span class="pdot ${need?'need':''}"></span><span class="nm">${head.t.title}</span><span class="now ${need?'w':''}">${now}</span>
+      ${tasks.length>1?`<span class="plus">+${tasks.length-1}</span>`:''}<span class="clock">0:41</span>
+      <span class="chev" style="transform:rotate(${S.trayOpen?180:0}deg)">${I.chev}</span>
+    </div>
+    ${S.trayOpen ? `<div class="panel">${tasks.map(x=>`
+      <div class="tt">${x.t.title}<span class="tag ${x.state==='need'?'need':'run'}">${x.state==='need'?'等你':'进行中'}</span></div>
+      <div class="goal">${x.t.goal}</div>${stepsHtml(x.t,x.state)}
+      <div class="tf" style="padding:2px 0;border:0"><button class="stop">停止</button><button class="det">查看详细过程 ›</button></div>`).join('<div style="border-top:.5px solid var(--hair);margin:4px 0"></div>')}</div>` : ''}
+  </div>`;
+}
+function oldNeed(t){
+  return `<div class="oldneed" id="oldneed"><div class="h"><span class="pdot need"></span>要你确认 · ${t.title}</div>
+    <div class="q">${t.ask.q}</div><div class="qd">${t.ask.d}</div>
+    <div class="btns"><button class="btn pri" onclick="go('done')">只同意这一次</button><button class="btn">不同意</button></div></div>`;
+}
+
+/* ---------- 拼页面 ---------- */
+function screen(){
+  const after = S.mode==='after';
+  const sc = S.scene;
+  let feed = '', bottomExtra = '', pip = '', sbtn = '', sub = '';
+  const coffeeState = sc==='need'||sc==='multi' ? 'need' : (sc==='done' ? 'done' : 'run');
+
+  const coffeeTurn = (state) => `
+    <div class="tm">今天 22:31</div>
+    <div class="urow"><div class="ububble">帮我在美团点一杯瑞幸生椰拿铁,少冰,送到公司</div></div>
+    <div class="reply">好的,我去美团帮你点。</div>
+    ${after ? taskCard(COFFEE, state) : ''}
+    ${state==='done' ? `<div class="reply full"><p>下好单了:瑞幸生椰拿铁 大杯 少冰,<b>¥19.90</b>,预计 <b>23:05</b> 送到腾讯大厦 B 座前台。</p></div>` : ''}`;
+  const ticketTurn = () => `
+    <div class="urow"><div class="ububble">顺便查下周五晚上深圳北到长沙南的高铁</div></div>
+    <div class="reply">好,我同时去 12306 查。</div>
+    ${after ? taskCard(TICKET, 'run') : ''}`;
+
+  if (sc==='menu') {
+    feed = history() + coffeeTurn('done');
+  } else if (sc==='multi') {
+    feed = history() + coffeeTurn('need') + ticketTurn();
+  } else {
+    feed = history() + coffeeTurn(coffeeState);
+  }
+  const needNow = coffeeState==='need' && sc!=='menu';
+  if (!after) {
+    if (needNow) feed += oldNeed(COFFEE);
+    const tasks = sc==='multi' ? [{t:COFFEE,state:'need'},{t:TICKET,state:'run'}] : (coffeeState==='done'||sc==='menu' ? [] : [{t:COFFEE,state:coffeeState}]);
+    if (tasks.length) bottomExtra = oldTray(tasks);
+    if (tasks.length) pip = `<div class="pip ${needNow?'need':''}" style="right:14px;bottom:${S.trayOpen?420:150}px"><div class="mt"></div><div class="ml" style="top:34px"></div><div class="ml" style="top:66px"></div><div class="ml" style="top:98px"></div><span class="lbl">美团</span></div>`;
+    sbtn = sc==='scrolled' ? `<button class="sbtn glass" style="left:50%;margin-left:-18px;bottom:${S.trayOpen?420:150}px" onclick="toBottom()">${I.down}</button>` : '';
+    sub = needNow ? '<i class="w">等你处理</i>' : (coffeeState==='run' ? '<i>正在操作 美团</i>' : '');
+  } else {
+    feed += '<div style="height:8px"></div>';
+    bottomExtra = `<div class="pill glass" id="pill" onclick="toCard()"></div>`;
+    const live = sc!=='done' && sc!=='menu';
+    if (live) pip = `<div class="pip ${needNow?'need':''}" style="right:14px;top:104px;width:72px;height:128px"><div class="mt"></div><div class="ml" style="top:28px;height:20px"></div><div class="ml" style="top:54px;height:20px"></div><span class="lbl">美团</span></div>`;
+    sbtn = `<button class="sbtn glass" id="sbtn" style="left:50%;margin-left:-18px;bottom:126px;display:none" onclick="toBottom()">${I.down}</button>`;
+    sub = needNow ? '<i class="w">等你确认 · 美团</i>' : (coffeeState==='run' ? '<i>正在操作 美团</i>' : '');
+  }
+  feed += '<div style="height:150px"></div>';
+
+  const working = coffeeState!=='done' && sc!=='menu';
+  const menu = sc==='menu' && S.menu ? (after
+      ? `<div class="menu glass"><div>通话记录</div><div>这个对话里的事</div><div>通话设置</div></div>`
+      : `<div class="menu glass"><div class="hl" style="margin:0 6px">新对话</div><div>通话记录</div><div>这个对话里的事</div><div>通话设置</div></div>`) : '';
+  return `
+    <div class="status"><span>22:31</span><span>5G ▮▮▮ 100</span></div>
+    <div class="feed" id="feed">${feed}</div>
+    <div class="topfade"></div>
+    <div class="top">
+      <div class="tgrp glass"><button class="rb">${I.menu}</button><button class="rb">${I.edit}</button></div>
+      <div class="tpill glass"><b>Mika</b>${sub}</div>
+      <div class="tgrp glass"><button class="rb">${I.phone}</button><button class="rb" onclick="S.menu=!S.menu;render()">${I.more}</button></div>
+    </div>
+    ${menu}
+    ${pip}${sbtn}
+    <div class="bottom">
+      ${bottomExtra}
+      <div class="composer glass"><div class="ph">${working?'补充或改要求…':'打字,或按住说话'}</div>
+        <div class="row"><button class="cbtn">${I.plus}</button><span class="sp"></span><button class="cbtn">${I.mic}</button>
+        ${working?`<button class="cbtn stop">${I.stopsq}</button>`:`<button class="cbtn send">${I.up}</button>`}</div></div>
+    </div>
+    <div class="navh"></div>`;
+}
+
+/* ---------- 说明 ---------- */
+const NOTES = {
+  working:{t:'1. 在办', d:'派出去以后,用户眼睛在对话里,进度就该在对话里。',
+    before:['进度在输入栏上方的玻璃条里,和发起它的那句话隔着整屏','展开后最高 330dp,加上输入框、键盘,底部能占到半屏多','小画面停在右下、输入栏上方,和进度条、回到底部按钮抢同一块地方'],
+    after:['「好的,我去美团帮你点」下面直接接一张任务卡:状态点、名字、此刻这一步、用时','点卡头展开 / 收起步骤;底部「停止」「查看过程」','输入栏上方什么都不加,底部高度固定','小画面挪到右上(顶栏下面),缩小一号,不再和输入栏抢位置'],
+    ask:['小画面放右上会不会挡住长回答的右上角?(可拖,记住位置照旧)'], tryit:'点任务卡的卡头,展开 / 收起步骤。'},
+  scrolled:{t:'2. 往上翻历史时', d:'任务卡滚出屏幕后,用一行提示把人带回去,而不是一直占着底部。',
+    before:['进度条一直在,不管你在看哪里','回到底部按钮为了躲小画面,位置会跳'],
+    after:['只有任务卡不在屏幕上时,输入栏上方才浮出一行胶囊:状态点 · 名字 · 此刻这一步 · 用时','点胶囊滚回那张卡;卡片回到屏幕里胶囊自己消失','回到底部按钮固定在正中、输入栏上方,不再躲来躲去'],
+    ask:[], tryit:'在手机里上下滚动:卡片离开屏幕时胶囊出现,点它滚回卡片。'},
+  need:{t:'3. 要你确认', d:'「要你处理」只在一个主位置:那件事自己的卡片上。',
+    before:['同一件事同时出现在 4 处:进度条橙字、列表末尾的问题卡、小画面橙框、关掉小画面后的橙色按钮','问题卡排在列表末尾,离那件事的卡片很远;好几件时分不清是哪件在问'],
+    after:['任务卡自己变成橙色描边,问题和按钮就在卡里,一眼知道是哪件事在问','顶栏小字写「等你确认 · 美团」;卡片滚出屏幕时底部胶囊变橙','小画面只保留橙框,不再另出一个橙色按钮'],
+    ask:['付款确认要不要额外弹到屏幕中间?现在提议只在卡里,靠橙框和顶栏提醒'], tryit:'点「只同意这一次」,看办好后的样子。'},
+  done:{t:'4. 办好了', d:'过程收成一行,结果接在后面。',
+    before:['结果是一块灰底回复;过程只能从「这个对话里的事」或运行记录里找'],
+    after:['任务卡收成一行:✓ 美团 · 点咖啡 · 办好了 · 7 步 · 1:24 · 查看过程 ›','结果回复紧接在下面,和平时聊天一样','输入栏恢复成发送键'],
+    ask:['没办成 / 被停止时同样收成一行(灰色角标),原因写在下面的回复里——需要另做 demo 吗?'], tryit:'点「查看过程 ›」。'},
+  multi:{t:'5. 两件事一起办', d:'每件事待在自己那一轮下面,互不挤。',
+    before:['进度条只显示第一件,别的写成「+1」,要展开才看得到','问题卡在末尾,看不出是哪件在问'],
+    after:['两张任务卡各在各的那一轮下面:咖啡等你确认(橙),车票在跑(蓝)','卡片都滚出屏幕时,底部胶囊写「2 件在办 · 1 件等你」,点它先滚到等你的那张','排队等手机的那件写「排队中 · 等前一件用完手机」'],
+    ask:[], tryit:'往上滚,看底部胶囊怎么合并两件事。'},
+  menu:{t:'6. 顶栏与 ⋯ 菜单', d:'只删真正重复的入口,别的不动。',
+    before:['「新对话」有三处:顶栏铅笔、⋯ 菜单第一项、侧栏'],
+    after:['⋯ 菜单去掉「新对话」(顶栏铅笔和侧栏都还在)','顶栏电话图标是「和 Mika 语音通话」,侧栏「AI 电话」是让 AI 给别人打电话,两者不是重复,保留','输入栏里的模型标签和「＋」面板里的「换模型」先不动,等你定'],
+    ask:['输入栏里的模型标签要不要只留在「＋」面板里?'], tryit:'点右上角 ⋯ 看菜单;切到「改前」对比。'},
+};
+function notes(){
+  const n = NOTES[S.scene];
+  const list = (cls, arr) => arr.length ? `<ul class="${cls}">${arr.map(x=>`<li>${x}</li>`).join('')}</ul>` : '';
+  return `<h2>${n.t}</h2><div class="d">${n.d}</div>
+    <h3>现在的问题</h3>${list('bad', n.before)}
+    <h3>改成这样</h3>${list('good', n.after)}
+    ${n.ask.length?`<h3>想听你的意见</h3>${list("askl", n.ask)}`:''}
+    <div class="try">试试:${n.tryit}</div>`;
+}
+
+/* ---------- 交互 ---------- */
+function render(){
+  document.getElementById('scr').innerHTML = screen();
+  document.getElementById('notes').innerHTML = notes();
+  document.querySelectorAll('.sc').forEach(b=>b.classList.toggle('on', b.dataset.s===S.scene));
+  document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on', b.dataset.m===S.mode));
+  const feed = document.getElementById('feed');
+  feed.style.scrollBehavior='auto';
+  if (S.scene==='scrolled') feed.scrollTop = 0;
+  else if (S.scene==='multi' && S.mode==='after') feed.scrollTop = 0;
+  else feed.scrollTop = feed.scrollHeight;
+  feed.style.scrollBehavior='';
+  feed.onscroll = watch; watch();
+}
+function visible(el){
+  const f = document.getElementById('feed').getBoundingClientRect(), r = el.getBoundingClientRect();
+  return r.bottom > f.top + 100 && r.top < f.bottom - 150;
+}
+function watch(){
+  const feed = document.getElementById('feed');
+  const sb = document.getElementById('sbtn');
+  if (sb) sb.style.display = feed.scrollTop + feed.clientHeight < feed.scrollHeight - 40 ? 'flex' : 'none';
+  const pill = document.getElementById('pill'); if (!pill) return;
+  const cards = [...document.querySelectorAll('.tcard')];
+  const hidden = cards.filter(c=>!visible(c));
+  // 回到底部按钮在胶囊出现时让到它上面,不叠在一起
+  if (sb) sb.style.bottom = (cards.length && hidden.length) ? '172px' : '126px';
+  if (!cards.length || hidden.length===0) { pill.classList.remove('show'); return; }
+  const needs = hidden.filter(c=>c.classList.contains('need'));
+  const target = needs[0] || hidden[0];
+  pill.dataset.target = target.id;
+  pill.classList.toggle('need', needs.length>0);
+  if (hidden.length>1) pill.innerHTML = `<span class="pdot ${needs.length?'need':''}"></span><span class="pt">${hidden.length} 件在办</span>${needs.length?`<span class="ps">· ${needs.length} 件等你</span>`:''}${I.right}`;
+  else {
+    const t = target.id==='card-coffee'?COFFEE:TICKET;
+    pill.innerHTML = `<span class="pdot ${needs.length?'need':''}"></span><span class="pt">${t.title}</span><span class="ps">${needs.length?'等你确认付款':t.steps[t.steps.length-1][0]}</span><span class="clock">0:41</span>${I.right}`;
+  }
+  pill.classList.add('show');
+}
+function toCard(){ const id = document.getElementById('pill').dataset.target; document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'}); }
+function toBottom(){ const f=document.getElementById('feed'); f.scrollTo({top:f.scrollHeight,behavior:'smooth'}); }
+function toggle(id){ S.open[id]=!S.open[id]; const f=document.getElementById('feed'); const y=f.scrollTop; document.getElementById('scr').innerHTML=screen(); const g=document.getElementById('feed'); g.style.scrollBehavior='auto'; g.scrollTop=y; g.style.scrollBehavior=''; g.onscroll=watch; watch(); }
+function go(s){ S.scene=s; S.trayOpen=false; S.menu=false; render(); }
+function toast(t){
+  const el=document.createElement('div'); el.className='callout'; el.textContent=t;
+  el.style.left='50%'; el.style.transform='translateX(-50%)'; el.style.bottom='200px';
+  document.getElementById('scr').appendChild(el); setTimeout(()=>el.remove(),1400);
+}
+document.querySelectorAll('.sc').forEach(b=>b.onclick=()=>{ S.menu = b.dataset.s==='menu'; S.scene=b.dataset.s; S.trayOpen=false; render(); });
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; S.trayOpen=false; render(); });
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{
+  document.documentElement.dataset.theme=b.dataset.t;
+  document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">資料夾存取</string>
+    <string name="device_dirs_group">Mika 能讀的資料夾</string>
+    <string name="device_dirs_entry">資料夾存取</string>
+    <string name="device_dirs_folder">資料夾</string>
+    <string name="device_dirs_add">新增資料夾</string>
+    <string name="device_dirs_available">唯讀</string>
+    <string name="device_dirs_description">資料夾簡介</string>
+    <string name="device_dirs_download">讀取下載資料夾裡的檔案</string>
+    <string name="device_dirs_download_note">允許 Mika 讀取直接儲存在 Download 的檔案，不含子資料夾。需要內建助手。</string>
+    <string name="device_dirs_disconnected">暫時無法使用，需連接內建助手</string>
+    <string name="device_dirs_unreadable">無法讀取</string>
+    <string name="device_dirs_repick">重新選擇</string>
+    <string name="device_dirs_remove">移除</string>
+    <string name="device_dirs_save">儲存</string>
+    <string name="device_dirs_cancel">取消</string>
+    <string name="device_dirs_footer">Mika 可以瀏覽和搜尋你選的資料夾。有寫入權限時，也能在裡面儲存文字檔。</string>
+    <string name="device_dirs_write_failed">無法儲存目錄設定，請重新啟動應用程式後再試。</string>
+    <string name="device_dirs_internal">內部儲存空間</string>
+    <string name="device_dirs_remove_hint">移除後，Mika 將失去這個資料夾的存取權。已匯入的檔案仍可使用。</string>
+    <string name="device_dirs_allow_write">允許寫入</string>
+    <string name="device_dirs_provider_read_only">系統只允許讀取這個資料夾。</string>
+    <plurals name="device_dirs_count">
+        <item quantity="other">%1$d 個</item>
+    </plurals>
+</resources>

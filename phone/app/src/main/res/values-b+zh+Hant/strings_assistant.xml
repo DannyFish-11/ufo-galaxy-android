@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">問問 Mika…</string>
+    <string name="assistant_this_screen">這一屏</string>
+    <string name="assistant_screen_reading">正在讀取螢幕…</string>
+    <string name="assistant_screen_of">會帶上 %1$s 這一屏</string>
+    <string name="assistant_screen_dropped">不帶 %1$s 這一屏</string>
+    <string name="assistant_screen_blocked">看不到 %1$s 的螢幕</string>
+    <string name="assistant_screen_remove">不帶</string>
+    <string name="assistant_screen_add">帶上螢幕</string>
+    <string name="assistant_share_blocked">%1$s 還沒開放給 Mika</string>
+    <string name="assistant_mic">按住說話，點一下轉文字</string>
+    <string name="assistant_role_title">設為預設數位助理</string>
+    <string name="assistant_role_on">長按電源鍵或主畫面鍵叫出 Mika，帶上目前螢幕</string>
+    <string name="assistant_role_off">把 Mika 設為預設數位助理，長按就能叫出，不用膠囊</string>
+    <string name="assistant_role_held">已設定</string>
+    <string name="assistant_role_not_held">未設定</string>
+    <string name="assistant_role_set_now">用內建助手一鍵設定</string>
+    <string name="assistant_role_set_failed">沒設定成功，請在系統設定裡選 Mika。</string>
+</resources>

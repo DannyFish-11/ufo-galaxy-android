@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>添加服务商：其他接法的位置（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DCDCE1;font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Helvetica Neue",sans-serif;color:#1C1C1E}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit;border:0;outline:0;background:none}
+.bar{max-width:1180px;margin:0 auto;padding:22px 24px 6px}
+.bar h1{font-size:20px;font-weight:600}
+.bar p{font-size:13px;color:#5F6068;margin-top:4px;line-height:1.6}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.ctl button{background:#fff;border-radius:18px;padding:7px 14px;font-size:13px}
+.ctl button.on{background:#1C1C1E;color:#fff}
+.ctl .sep{width:1px;height:22px;background:#B9B9C0;margin:0 6px}
+.ctl .cap{font-size:13px;color:#5F6068}
+.desc{max-width:1180px;margin:12px auto 0;padding:0 24px;font-size:13px;color:#3A3A3F;line-height:1.75}
+.stage{display:flex;justify-content:center;gap:56px;padding:18px 24px 60px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center}
+.col .lab{font-size:14px;font-weight:600;margin-bottom:10px}
+.col .lab span{font-weight:400;color:#8A8B93;font-size:12px;margin-left:6px}
+.device{width:384px;height:820px;border-radius:46px;background:#111;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.phone{width:360px;height:796px;border-radius:36px;overflow:hidden;background:#F2F2F4;position:relative}
+.sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12.5px;font-weight:600}
+.sb i{font-style:normal;font-weight:500;font-size:11.5px}
+.scr{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.tb{height:52px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tb .t{font-size:17px;font-weight:600}
+.tb .bk{position:absolute;left:6px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.body{flex:1;overflow-y:auto;padding:0 16px 24px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.lab2{font-size:13px;color:#8A8B93;padding:16px 16px 7px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;position:relative;width:100%}
+.row+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.row.ic+.row::before,.row+.row.ic::before{left:52px}
+button.row:active{background:rgba(0,0,0,.04)}
+.ico{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.tx{flex:1;min-width:0}
+.tt{font-size:15.5px;line-height:21px}
+.sub{font-size:13px;line-height:18px;color:#8A8B93;margin-top:1px}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.chev{flex:none;color:#C2C2C8}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;height:42px;padding:0 14px;margin:4px 0 10px}
+.srch input{flex:1;font-size:15.5px;min-width:0}
+.srch input::placeholder{color:#A0A1A8}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:17px;background:#fff;font-size:14.5px;display:flex;align-items:center}
+.chip.on{background:#1C1C1E;color:#fff}
+.tiles{display:flex;gap:8px;margin-bottom:2px}
+.tile{flex:0 0 calc((100% - 16px) / 3);height:40px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:0 6px}
+.tile:active{background:#ECECEF}
+.tile svg{flex:none}
+.tile .n{font-size:13.5px;color:#1C1C1E;white-space:nowrap;letter-spacing:-.1px}
+.more{justify-content:center;color:#0A7CFF;font-size:15px;min-height:46px}
+.empty{font-size:13px;color:#8A8B93;padding:20px 16px;text-align:center}
+.toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;animation:fd .2s;z-index:9;max-width:320px;text-align:center}
+@keyframes fd{from{opacity:0}}
+.fold{position:absolute;left:0;right:0;height:0;border-top:2px dashed #E5483D;z-index:5;pointer-events:none}
+.fold span{position:absolute;right:10px;top:-20px;font-size:11px;color:#E5483D;background:#F2F2F4;padding:0 4px}
+</style></head><body>
+<div class="bar">
+ <h1>添加服务商：其他接法的位置</h1>
+ <p>左边是现在：用账号登录、本地模型、自定义接口排在全部服务商的最后，筛出图、视频、语音、搜索时整块不出现。右边是改后：三种接法挪到列表上面，一行三块，跟着标签变。<br>
+ 红色虚线是一进来第一屏的底边。两台都能点、能搜、能换标签。服务商列表全部列出，靠搜索和标签缩小范围。</p>
+ <div class="ctl" id="ctl"></div>
+</div>
+<div class="desc" id="desc"></div>
+<div class="stage">
+ <div class="col"><div class="lab">现在<span>手机上现在的样子</span></div><div class="device"><div class="phone" id="p-old"></div></div></div>
+ <div class="col"><div class="lab">改后<span>这次要改成的样子</span></div><div class="device"><div class="phone" id="p-new"></div></div></div>
+</div>
+<script>
+const S=(d,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={back:S('<path d="M15 5l-7 7 7 7"/>',24),chev:`<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>`,
+ search:S('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',18),
+ person:S('<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'),
+ dev:S('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+ link:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')};
+const C='聊天',IM='出图',V='视频',L='听',SP='说',RT='实时',SE='搜索',VI='看图';
+const VENDORS=[
+ ['DeepSeek',[C,SE]],['通义千问 · 阿里云百炼',[C,VI,IM,V,L,SP,RT]],['火山方舟',[C,VI,IM,V,L,SP,RT]],['智谱',[C,VI,IM,V,L,SP,SE]],['Kimi',[C,VI,SE]],
+ ['硅基流动',[C,VI,IM,V,L,SP]],['MiniMax',[C,IM,V,SP]],['阶跃星辰',[C,VI,L,SP]],['腾讯混元 · 腾讯云',[C,VI,IM,L,SP]],['百度千帆',[C,VI,IM]],
+ ['小米 MiMo',[C,SP]],['讯飞',[L,SP]],['OpenAI',[C,VI,IM,V,L,SP,RT]],['Google Gemini',[C,VI,IM,L,SP,SE]],['Anthropic',[C,VI]],
+ ['xAI',[C,VI,IM]],['Mistral',[C,VI]],['Groq',[C,L,SP]],['OpenRouter',[C,VI]],['OpenCode Go',[C]],['Cloudflare Workers AI',[C,IM]],
+ ['Azure 语音',[L,SP]],['ElevenLabs',[L,SP]],['Deepgram',[L,SP]],['可灵',[V]],['You.com',[SE]],['Exa',[SE]],['Jina',[SE]],['Ollama 网页搜索',[SE]]];
+const FILTERS=[['全部',null],['聊天',[C]],['出图',[IM]],['视频',[V]],['语音',[L,SP,RT]],['搜索',[SE]]];
+const WAYS={signin:['用账号登录','不用填 Key',I.person,[C]],local:['本地模型','Ollama · LM Studio',I.dev,[C]],custom:['自定义接口','中转、自建',I.link,[C,IM,V]]};
+const SI={signin:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',local:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',custom:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const small=k=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SI[k]}</svg>`;
+const row=o=>`<button class="row${o.icon?' ic':''}${o.cls?' '+o.cls:''}" data-a="${o.a}" ${o.d||''}>${o.icon?`<span class="ico">${o.icon}</span>`:''}<span class="tx"><div class="tt">${o.t}</div>${o.s?`<div class="sub">${o.s}</div>`:''}</span>${o.v?`<span class="val">${o.v}</span>`:''}${I.chev}</button>`;
+
+class App{
+ constructor(el,isNew){this.el=el;this.isNew=isNew;el.addEventListener('click',e=>this.click(e));el.addEventListener('input',e=>{if(e.target.dataset.f==='q'){this.q=e.target.value;this.render(true)}})}
+ reset(f,fold){this.f=f;this.q='';this.fold=fold;this.open=false;this.render()}
+ toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;this.el.appendChild(d);setTimeout(()=>d.remove(),1800)}
+ list(){const ab=FILTERS.find(x=>x[0]===this.f)[1];const q=this.q.trim().toLowerCase();
+   return VENDORS.filter(([n,a])=>(!ab||a.some(x=>ab.includes(x)))&&(!q||n.toLowerCase().includes(q)))}
+ vrow(n,a){return row({t:n,s:'能用来：'+a.filter(x=>x!==VI).join(' · '),v:n==='DeepSeek'?'已接':'',a:'v',d:`data-n="${n}"`})}
+ ways(){const ab=FILTERS.find(x=>x[0]===this.f)[1];return Object.entries(WAYS).filter(([,w])=>!ab||w[3].some(x=>ab.includes(x)))}
+ render(typing){
+   const keep=typing?this.el.querySelector('.body')?.scrollTop:null;
+   const L=this.list();
+   let b=`<div class="srch">${I.search}<input data-f="q" placeholder="搜服务商名字" value="${this.q}"></div><div class="chips">${FILTERS.map(([n])=>`<button class="chip${n===this.f?' on':''}" data-a="f" data-f="${n}">${n}</button>`).join('')}</div>`;
+   if(this.isNew){
+     const w=this.ways();
+     if(w.length&&!this.q)b+=`<div class="tiles">${w.map(([k,[n,s,ic]])=>`<button class="tile" data-a="w" data-k="${k}">${small(k)}<span class="n">${n}</span></button>`).join('')}</div>`+(w.length<3?'':'')+`<div class="lab2" style="padding-top:14px">服务商 · ${L.length} 家</div>`;
+     else if(L.length)b+=`<div class="lab2" style="padding-top:4px">服务商 · ${L.length} 家</div>`;
+     const cut=this.fold&&!this.q&&!this.open&&L.length>10?8:L.length;
+     b+=L.length?`<div class="card">${L.slice(0,cut).map(([n,a])=>this.vrow(n,a)).join('')}${cut<L.length?`<button class="row more" data-a="open">展开其余 ${L.length-cut} 家</button>`:''}</div>`:`<div class="empty">没有叫「${this.q}」的服务商</div>`+(this.ways().some(([k])=>k==='custom')?`<div class="card">${row({icon:I.link,t:'用自定义接口接它',s:'填它的地址和 Key',a:'w',d:'data-k="custom"'})}</div>`:'');
+   }else{
+     b+=L.length?`<div class="card">${L.map(([n,a])=>this.vrow(n,a)).join('')}</div>`:`<div class="empty">没有叫「${this.q}」的服务商</div>`;
+     if(!this.q&&(this.f==='全部'||this.f==='聊天'))b+=`<div class="lab2">其他接法</div><div class="card">${Object.entries(WAYS).map(([k,[n,s,ic]])=>row({icon:ic,t:n,s:k==='custom'?'中转、自建：填地址和 Key':s,a:'w',d:`data-k="${k}"`})).join('')}</div>`;
+   }
+   this.el.innerHTML=`<div class="sb"><span>00:20</span><i>5G ▂▄▆ 100%</i></div><div class="scr"><div class="tb"><button class="bk" data-a="back">${I.back}</button><div class="t">添加服务商</div></div><div class="body">${b}<div class="fold" style="top:${796-30-52}px"><span>第一屏底边</span></div></div></div>`;
+   const body=this.el.querySelector('.body');body.style.position='relative';
+   if(keep!=null){body.scrollTop=keep;const i=body.querySelector('input');i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+ }
+ click(e){const b=e.target.closest('[data-a]');if(!b||!this.el.contains(b))return;const a=b.dataset.a;
+   if(a==='f'){this.f=b.dataset.f;this.open=false;this.render()}
+   else if(a==='open'){this.open=true;const t=this.el.querySelector('.body').scrollTop;this.render();this.el.querySelector('.body').scrollTop=t}
+   else if(a==='v')this.toast(b.dataset.n==='DeepSeek'?'已接：打开它的详情':`进「${b.dataset.n}」的填 Key 页`);
+   else if(a==='w')this.toast({signin:'弹出账号登录（ChatGPT、OpenRouter…）',local:'进本地模型页（Ollama | LM Studio）',custom:'进自定义接口页（用来做：聊天 / 出图 / 视频）'}[b.dataset.k]);
+   else if(a==='back')this.toast('回到进来的那一页');
+ }
+}
+const SC=[
+ {n:'① 从服务商页进来',f:'全部',d:'左边：29 家排完才是「其他接法」，一进来看不到，要往下滑近三屏。右边：搜索框、标签下面就是一行三个小按钮——用账号登录、本地模型、自定义接口，第一眼就在，只占一行；再下面是「服务商 · 29 家」。'},
+ {n:'② 从图片模型页进来（已筛出图）',f:'出图',d:'左边：筛「出图」后「其他接法」整块不出现，只能出图的中转站没处接。右边：只留「自定义接口」一个按钮（登录、本地模型不能出图，不显示），点进去可以选「用来做：出图」。'},
+ {n:'③ 从语音页进来（已筛语音）',f:'语音',d:'两边都没有其他接法：三种接法都接不了语音，右边这一行也不出现，直接是服务商列表。'},
+ {n:'④ 搜一家目录里没有的',f:'全部',q:'zenmux',d:'在搜索框里输一个目录里没有的名字。左边：只说找不到。右边：找不到时给一行「用自定义接口接它」。（右边搜索时上面那一行三块会收起来，让结果顶上来。）'},
+];
+const apps={old:new App(document.getElementById('p-old'),false),new:new App(document.getElementById('p-new'),true)};
+let cur=0,fold=false;
+function load(){const s=SC[cur];document.getElementById('desc').innerHTML=s.d;apps.old.reset(s.f,fold);apps.new.reset(s.f,fold);
+ if(s.q){for(const k of ['old','new']){apps[k].q=s.q;apps[k].render()}}
+ document.getElementById('ctl').innerHTML=SC.map((x,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${x.n}</button>`).join('')}
+document.getElementById('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!=null)cur=+b.dataset.i;if(b.dataset.fold!=null)fold=b.dataset.fold==='1';load()});
+load();
+</script></body></html>

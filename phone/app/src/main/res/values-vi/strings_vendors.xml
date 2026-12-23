@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">Trò chuyện</string>
+    <string name="vendor_ability_image">Tạo ảnh</string>
+    <string name="vendor_ability_video">Video</string>
+    <string name="vendor_ability_listen">Nghe</string>
+    <string name="vendor_ability_speak">Nói</string>
+    <string name="vendor_ability_realtime">Thời gian thực</string>
+    <string name="vendor_ability_search">Tìm kiếm</string>
+    <string name="vendor_filter_all">Tất cả</string>
+    <string name="vendor_filter_voice">Giọng nói</string>
+    <string name="vendor_can">Dùng được cho: %1$s</string>
+    <string name="vendor_device">Điện thoại này · miễn phí</string>
+    <string name="vendor_search_hint">Tìm nhà cung cấp</string>
+    <string name="vendor_added">Đã thêm</string>
+    <string name="vendor_separate">%1$s cần thiết lập riêng</string>
+    <string name="vendor_signin">Đăng nhập bằng tài khoản</string>
+    <string name="vendor_local">Mô hình cục bộ</string>
+    <string name="vendor_custom">Điểm cuối tùy chỉnh</string>
+    <string name="vendor_custom_sub">Trung chuyển hoặc tự lưu trữ: nhập địa chỉ và key</string>
+    <string name="vendor_none">Không tìm thấy</string>
+    <string name="vendor_unconnected">Làm được, chưa thêm</string>
+    <string name="vendor_custom_url">Địa chỉ tùy chỉnh</string>
+    <string name="vendor_custom_url_hint">Trung chuyển, proxy: tự nhập địa chỉ</string>
+    <string name="vendor_test_reads_all">Đọc mọi mô hình mà khóa này dùng được</string>
+    <string name="vendor_step_listing">Đang đọc danh sách mô hình…</string>
+    <string name="vendor_step_listed">Tìm thấy %1$d mô hình</string>
+    <string name="vendor_step_catalog">Không có danh sách mô hình, dùng danh sách có sẵn của Mika (%1$d)</string>
+    <string name="vendor_step_trying">Đang thử %1$s có gọi được công cụ không</string>
+    <string name="vendor_saved_title">Đã lưu · %1$d mô hình</string>
+    <string name="vendor_saved_catalog">Nhà cung cấp này không có danh sách mô hình, dùng danh sách có sẵn của Mika.</string>
+    <string name="vendor_saved_main">Mô hình chính: %1$s</string>
+    <string name="vendor_group_chat">Trò chuyện · %1$d</string>
+    <string name="vendor_group_other">Mục đích khác · %1$d</string>
+    <string name="vendor_empty">Chưa có nhà cung cấp</string>
+    <string name="vendor_signin_note">Dùng gói đăng ký hoặc số dư bạn đã trả. Không cần API key.</string>
+</resources>

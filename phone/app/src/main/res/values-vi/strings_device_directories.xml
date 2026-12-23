@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Quyền truy cập thư mục</string>
+    <string name="device_dirs_group">Thư mục Mika đọc được</string>
+    <string name="device_dirs_entry">Quyền truy cập thư mục</string>
+    <string name="device_dirs_folder">Thư mục trên thiết bị</string>
+    <string name="device_dirs_add">Thêm thư mục</string>
+    <string name="device_dirs_available">Chỉ đọc</string>
+    <string name="device_dirs_description">Mô tả thư mục</string>
+    <string name="device_dirs_download">Đọc tệp trong thư mục tải xuống</string>
+    <string name="device_dirs_download_note">Cho phép Mika đọc các tệp lưu trực tiếp trong Download, không gồm thư mục con. Cần trợ lý tích hợp.</string>
+    <string name="device_dirs_disconnected">Tạm thời không dùng được. Hãy kết nối trợ lý tích hợp</string>
+    <string name="device_dirs_unreadable">Không đọc được</string>
+    <string name="device_dirs_repick">Chọn lại</string>
+    <string name="device_dirs_remove">Gỡ</string>
+    <string name="device_dirs_save">Lưu</string>
+    <string name="device_dirs_cancel">Hủy</string>
+    <string name="device_dirs_footer">Mika có thể duyệt và tìm kiếm trong các thư mục bạn chọn. Nếu có quyền ghi, Mika cũng có thể lưu tệp văn bản.</string>
+    <string name="device_dirs_write_failed">Không thể lưu cài đặt thư mục. Khởi động lại ứng dụng và thử lại.</string>
+    <string name="device_dirs_internal">Bộ nhớ trong</string>
+    <string name="device_dirs_remove_hint">Xóa quyền truy cập của Mika vào thư mục này? Các tệp đã nhập vẫn dùng được.</string>
+    <string name="device_dirs_allow_write">Cho phép ghi</string>
+    <string name="device_dirs_provider_read_only">Hệ thống chỉ cho phép đọc thư mục này.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="other">%1$d thư mục</item>
+    </plurals>
+</resources>

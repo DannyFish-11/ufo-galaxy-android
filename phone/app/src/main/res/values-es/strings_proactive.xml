@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Leer notificaciones</string>
+    <string name="proactive_switch">Activar</string>
+    <string name="proactive_listener">Escucha: %1$s</string>
+    <string name="proactive_state_connected">conectada</string>
+    <string name="proactive_state_unbound">desvinculada</string>
+    <string name="proactive_state_unauthorized">sin acceso a notificaciones</string>
+    <string name="proactive_open_access">Conceder acceso</string>
+    <string name="proactive_counts">Hoy: recibidas %1$d / conservadas %2$d</string>
+    <string name="proactive_inbox">Notificaciones recientes</string>
+    <string name="proactive_inbox_empty">Aún no hay nada</string>
+    <string name="proactive_history_more">+%1$d anteriores</string>
+    <string name="proactive_triage_no_model">No hay ningún modelo configurado. Elige uno primero en Ajustes › Modelo.</string>
+    <string name="proactive_triage_counts">Pendientes %1$d · clasificadas %2$d · fallidas %3$d · en pausa %4$d</string>
+    <string name="proactive_triage_sending">enviando un lote</string>
+    <string name="proactive_triage_state_tokens">La parte de tokens para clasificar de hoy se agotó. La clasificación sigue mañana.</string>
+    <string name="proactive_triage_state_calls">La parte de solicitudes para clasificar de hoy se agotó. La clasificación sigue mañana.</string>
+    <string name="proactive_triage_state_busy">Esperando a que termine la tarea en curso</string>
+    <string name="proactive_triage_state_unreachable">No se puede conectar con el modelo; se reintentará más tarde.</string>
+    <string name="proactive_triage_retry">Reintentar una vez las fallidas</string>
+    <string name="proactive_triage_budget">Hoy %1$s / límite %2$s tokens, %3$d / %4$d solicitudes</string>
+    <string name="proactive_triage_ignore">Ignorar</string>
+    <string name="proactive_triage_remember">Recordar</string>
+    <string name="proactive_triage_surface">Vale la pena verla</string>
+    <string name="proactive_triage_failed">Clasificación fallida</string>
+    <string name="proactive_triage_newer">contenido nuevo, se revisará más tarde</string>
+    <string name="proactive_triage_no_verdict">sin decisión</string>
+    <string name="proactive_triage_capped">esta app alcanzó el límite de avisos de hoy</string>
+    <string name="notice_hint_title">Vale la pena verlas</string>
+    <string name="notice_hint_capsule_desc">Mika, %1$d notificaciones que vale la pena ver</string>
+    <string name="notice_hint_entry">Vale la pena verlas (%1$d)</string>
+    <string name="notice_hint_feedback">Vistas %1$d · atendidas sin verlas %2$d</string>
+    <string name="notice_hint_reason">Por qué: %1$s</string>
+    <string name="notice_talk_title">Avisos de notificaciones · %1$s</string>
+    <string name="notice_talk_intro">He elegido %1$d notificaciones que quizá quieras ver:</string>
+    <string name="notice_talk_more">Hay %1$d más que no se muestran; vuelve a abrir el aviso para verlas.</string>
+    <string name="notice_talk_outro">Dime cuál quieres que atienda. Responde aquí.</string>
+    <string name="proactive_status_working">En marcha · %1$d notificaciones recibidas hoy</string>
+    <string name="proactive_apps_unreadable">No se pudo cargar la lista de apps que se leen, así que ahora no se lee ninguna. Vuelve a elegirlas; lo que ya se había reunido no se ve afectado.</string>
+    <string name="proactive_apps_unsaved">No se pudo guardar ese cambio (puede que el almacenamiento esté lleno). Vuelve a elegirlo. Si elegiste «No leer», la app ya ha dejado de leerse.</string>
+    <string name="proactive_apps_auto_note">Al activarlo se eligieron las apps que suelen recibir mensajes. Puedes cambiarlas.</string>
+    <string name="proactive_footer">El texto de las notificaciones se envía al modelo que elegiste; el texto original se guarda cifrado en el teléfono, como máximo 2 días.</string>
+    <string name="proactive_apps_title">Qué apps leer</string>
+    <string name="proactive_apps_search">Buscar apps</string>
+    <string name="proactive_apps_reading">Leyendo · %1$d</string>
+    <string name="proactive_apps_others">Otras apps · %1$d</string>
+    <string name="proactive_apps_none">Quitar todo</string>
+    <string name="proactive_apps_none_body">También se borrarán los temas y contactos aprendidos de sus notificaciones.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">¿Dejar de leer %1$d app?</item>
+        <item quantity="many">¿Dejar de leer estas %1$d apps?</item>
+        <item quantity="other">¿Dejar de leer estas %1$d apps?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Aún no hay acceso a las notificaciones</string>
+    <string name="proactive_grant">Conceder</string>
+    <string name="proactive_diag_title">Diagnóstico de notificaciones</string>
+</resources>

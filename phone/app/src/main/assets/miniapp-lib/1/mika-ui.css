@@ -1,0 +1,356 @@
+/*
+ * Mika 小应用组件库第 1 版的样式（设计稿 §8.2）。
+ * 颜色、字体、圆角读宿主注入在 :root 上的 --mika-bg/--mika-fg/--mika-accent/--mika-radius/--mika-font；
+ * 没注入时用下面的缺省值，深浅色跟随 prefers-color-scheme。不加载任何网络字体、图片。
+ * 组件内部只用 --mk-* 这一层，宿主的变量永远优先。页面基础样式用 :where()，页面自己的 CSS 一写就盖过。
+ */
+:root {
+  --mk-bg: var(--mika-bg, #fcfcfb);
+  --mk-fg: var(--mika-fg, #1b1b1d);
+  --mk-accent: var(--mika-accent, #2a78d6);
+  --mk-radius: var(--mika-radius, 12px);
+  --mk-font: var(--mika-font, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif);
+  --mk-line: rgba(128, 128, 128, 0.28);
+  --mk-surface: rgba(128, 128, 128, 0.08);
+  --mk-danger: #c62828;
+  /* 饼图的分类色，固定顺序 */
+  --mk-c1: #2a78d6; --mk-c2: #eb6834; --mk-c3: #1baf7a; --mk-c4: #eda100;
+  --mk-c5: #e87ba4; --mk-c6: #008300; --mk-c7: #6250d6; --mk-c8: #e34948;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mk-bg: var(--mika-bg, #1a1a19);
+    --mk-fg: var(--mika-fg, #f0efec);
+    --mk-accent: var(--mika-accent, #5b9cf0);
+    --mk-line: rgba(160, 160, 160, 0.3);
+    --mk-surface: rgba(160, 160, 160, 0.1);
+    --mk-danger: #ef6c6c;
+    --mk-c1: #3987e5; --mk-c2: #d95926; --mk-c3: #199e70; --mk-c4: #c98500;
+    --mk-c5: #d55181; --mk-c6: #0ca30c; --mk-c7: #9085e9; --mk-c8: #e66767;
+  }
+}
+
+:where(html) {
+  background: var(--mk-bg);
+  color: var(--mk-fg);
+  font-family: var(--mk-font);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(body) {
+  margin: 0;
+  padding: 16px;
+  background: var(--mk-bg);
+  color: var(--mk-fg);
+}
+
+:where(h1, h2, h3) {
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+
+:where(h3) { font-size: 1rem; }
+
+mika-list, mika-form, mika-stat, mika-chart, mika-checklist, mika-calendar, mika-empty, mika-ask {
+  display: block;
+  margin: 0 0 16px;
+  font-family: var(--mk-font);
+  color: var(--mk-fg);
+}
+
+mika-source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+mika-source-badge[hidden] { display: none; }
+
+.mk-error {
+  color: var(--mk-danger);
+  font-size: 0.875rem;
+  padding: 4px 0;
+}
+.mk-error[hidden] { display: none; }
+
+.mk-empty {
+  padding: 20px 12px;
+  text-align: center;
+  opacity: 0.65;
+  border: 1px dashed var(--mk-line);
+  border-radius: var(--mk-radius);
+}
+
+/* 按钮 */
+.mk-primary, .mk-secondary, .mk-ask, .mk-del, .mk-link, .mk-badge, .mk-cal-nav, .mk-row-text, .mk-cal-day {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { cursor: default; opacity: 0.6; }
+
+.mk-primary {
+  background: var(--mk-accent);
+  color: var(--mk-bg);
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--mk-radius);
+  min-height: 44px;
+}
+.mk-secondary {
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius);
+  padding: 8px 14px;
+}
+
+/* 列表 */
+.mk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius);
+  overflow: hidden;
+}
+.mk-row + .mk-row { border-top: 1px solid var(--mk-line); }
+.mk-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  min-height: 24px;
+}
+.mk-row-text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.mk-row-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0 12px 10px;
+  font-size: 0.875rem;
+}
+.mk-row-details[hidden] { display: none; }
+.mk-row-details dt { opacity: 0.65; }
+.mk-row-details dd { margin: 0; overflow-wrap: anywhere; }
+.mk-del {
+  flex: none;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+  padding: 4px 6px;
+}
+.mk-del.mk-armed { color: var(--mk-danger); opacity: 1; font-weight: 600; }
+
+/* 来源标记 */
+.mk-badge {
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  white-space: nowrap;
+}
+.mk-badge:disabled { opacity: 1; cursor: default; }
+.mk-badge-pop[hidden] { display: none; }
+.mk-link {
+  color: var(--mk-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 表单 */
+.mk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius);
+}
+.mk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mk-field-label { font-size: 0.8125rem; opacity: 0.75; }
+.mk-field input:not([type="checkbox"]), .mk-field select, .mk-field textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--mk-surface);
+  border: 1px solid var(--mk-line);
+  border-radius: calc(var(--mk-radius) * 0.66);
+  padding: 9px 10px;
+  min-height: 22px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.mk-field input:focus, .mk-field select:focus, .mk-field textarea:focus {
+  outline: 2px solid var(--mk-accent);
+  outline-offset: -1px;
+}
+.mk-switch {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.mk-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: var(--mk-line);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.mk-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.mk-switch input:checked { background: var(--mk-accent); }
+.mk-switch input:checked::after { transform: translateX(18px); }
+.mk-file-name { font-size: 0.875rem; overflow-wrap: anywhere; }
+.mk-form .mk-primary { align-self: flex-start; }
+
+/* 大数字 */
+.mk-stat {
+  padding: 14px 16px;
+  border-radius: var(--mk-radius);
+  background: var(--mk-surface);
+}
+.mk-stat-value {
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mk-stat-label { font-size: 0.875rem; opacity: 0.7; margin-top: 2px; }
+
+/* 图 */
+.mk-chart-canvas { display: block; max-width: 100%; }
+.mk-chart-tip { min-height: 1.3em; font-size: 0.8125rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.mk-legend {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+.mk-legend-item { display: flex; align-items: center; gap: 8px; }
+.mk-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.mk-legend-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mk-legend-value { opacity: 0.75; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 打勾清单 */
+.mk-check {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.mk-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--mk-accent);
+}
+.mk-check-text { overflow-wrap: anywhere; }
+.mk-done .mk-check-text { text-decoration: line-through; opacity: 0.55; }
+
+/* 月历 */
+.mk-cal {
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius);
+  padding: 8px;
+}
+.mk-cal-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; }
+.mk-cal-title { font-weight: 600; }
+.mk-cal-nav { font-size: 1.4rem; line-height: 1; width: 36px; height: 36px; border-radius: 50%; }
+.mk-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.mk-cal-wd { text-align: center; font-size: 0.75rem; opacity: 0.6; padding: 2px 0; }
+.mk-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  min-height: 52px;
+  padding: 3px;
+  border-radius: calc(var(--mk-radius) * 0.5);
+  text-align: left;
+  overflow: hidden;
+}
+.mk-cal-num { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.mk-today .mk-cal-num { color: var(--mk-accent); font-weight: 700; }
+.mk-selected { background: var(--mk-surface); outline: 1px solid var(--mk-line); }
+.mk-cal-item, .mk-cal-more {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mk-cal-item {
+  background: var(--mk-accent);
+  color: var(--mk-bg);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+.mk-cal-more { opacity: 0.65; }
+.mk-cal-detail { margin: 8px 4px 2px; padding-left: 18px; font-size: 0.875rem; }
+
+/* 跑一个动作；这台手机跑不了时置灰并写明原因 */
+.mk-run { min-height: 44px; }
+.mk-run-why { margin-left: 10px; font-size: 0.8125rem; opacity: 0.7; }
+
+/* 派 Mika 去办 */
+.mk-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 8px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--mk-accent);
+  border-radius: 999px;
+  color: var(--mk-accent);
+  font-weight: 600;
+}
+.mk-ask-mark {
+  background: var(--mk-accent);
+  color: var(--mk-bg);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 3px 8px;
+}

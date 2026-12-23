@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">Oqughili we saqlighili bolidu</string>
+    <string name="folder_grant_error">Qisquchqa kirgili bolmidi, oqughili bolidighan qisquchni qayta tallang.</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Образ в звонках</string>
+    <string name="call_persona_none_sub">Mika говорит как обычно</string>
+    <string name="call_persona_none">Без образа</string>
+    <string name="call_persona_intro">В звонках на китайском Mika может говорить в выбранном вами образе и использовать разрешённые вами личные данные. Работает только в звонках на китайском; звонки на других языках не меняются.</string>
+    <string name="call_persona_honest">Если всерьёз спросят, не робот ли это, Mika честно скажет, что это ИИ.</string>
+    <string name="call_persona_owner_name">Как к вам обращаться</string>
+    <string name="call_persona_owner_name_empty">Не задано</string>
+    <string name="call_persona_owner_name_note">Как Mika называет вас в звонках, например фамилия с обращением. {owner} в карточках заменяется этим.</string>
+    <string name="call_persona_cards">Карточки образов</string>
+    <string name="call_persona_card_add">Новая карточка</string>
+    <string name="call_persona_card_edit">Изменить карточку</string>
+    <string name="call_persona_card_delete">Удалить</string>
+    <string name="call_persona_card_note">Текст карточки передаётся модели как есть, поэтому пишите по-китайски. {owner} заменяется обращением к вам. Частые фразы ниже синтезируются во время набора; пустую модель придумает сама.</string>
+    <string name="call_persona_card_name">Название</string>
+    <string name="call_persona_card_who">Образ (возраст, характер, любимые словечки)</string>
+    <string name="call_persona_card_examples">Пример диалога (необязательно)</string>
+    <string name="call_persona_card_lines">Частые фразы</string>
+    <string name="call_persona_card_hear">Когда спрашивают, слышно ли</string>
+    <string name="call_persona_card_wait">Когда просят подождать</string>
+    <string name="call_persona_card_whoami">Когда спрашивают, кто звонит</string>
+    <string name="call_persona_card_thinking">Перед тем как подумать</string>
+    <string name="call_persona_card_okay">Перед ответом</string>
+    <string name="call_persona_profile">Ваши данные</string>
+    <string name="call_persona_profile_note">Модели передаются только включённые данные и только в звонках, которые начинаете вы. Пустые считаются незаданными.</string>
+    <string name="call_persona_profile_empty">Не заполнено</string>
+    <string name="call_persona_profile_add">Добавить пункт</string>
+    <string name="call_persona_profile_edit">Изменить пункт</string>
+    <string name="call_persona_profile_key">Название</string>
+    <string name="call_persona_profile_value">Содержание</string>
+    <string name="call_persona_profile_delete">Удалить пункт</string>
+    <string name="call_persona_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
+    <string name="call_persona_load_failed">Не удалось прочитать сохранённые настройки образа, поэтому сейчас их нельзя изменить.</string>
+</resources>

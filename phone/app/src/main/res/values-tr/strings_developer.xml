@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">Hedef sayfayı doğrudan aç</string>
+    <string name="dev_deep_links_sub">Bağlantıyla doğrudan gider</string>
+    <string name="dev_grounding">Görüntü konumlandırma doğrulandı</string>
+    <string name="dev_grounding_sub">Görüntü modeli %1$s, şeyleri doğru konumlandırmak için test edildikten sonra bir kez açın; kapalıyken işaretlediği konumlar, Mika dokunmadan önce başka kanıt gerektirir.</string>
+    <string name="dev_experiments">Deneyler</string>
+    <string name="dev_run_log">Çalıştırma kayıtları</string>
+    <string name="dev_tools">Araçlar</string>
+    <string name="dev_device_files">Cihaz dosyalarını içe aktar</string>
+    <string name="dev_autonomy">Otonom mod</string>
+    <string name="dev_autonomy_sub">Açıkken Mika ödeme, arama, uygulama kaldırma veya sıfırlamadan önce sormaz</string>
+</resources>

@@ -1,0 +1,36 @@
+<resources>
+    <string name="trace_switch">Tepsiliy Trace xatirilesh</string>
+    <string name="trace_switch_detail">Telep tëkistini öz ichige alidu, shexsiy mexpiyetlik bolushi mumkin</string>
+    <string name="trace_storage_limit">Trace saqlash chëki</string>
+    <string name="trace_storage_hint">Toshqanda awwal eng burunqiliri öchürülidu</string>
+    <string name="trace_storage_value">%1$d MiB</string>
+    <string name="trace_title">Tepsiliy Trace</string>
+    <string name="trace_partial">Qismen xatire</string>
+    <string name="trace_recorded">Mushu üskünide xatirilendi</string>
+    <string name="trace_unknown">Melum qilinmidi</string>
+    <string name="trace_ok">Muweppeqiyetlik boldi</string>
+    <string name="trace_error">Meghlup boldi</string>
+    <string name="trace_cancelled">Bikar qilindi</string>
+    <string name="trace_attempt">%1$d-qedem · %2$d-qëtimliq urunush · %3$s</string>
+    <string name="trace_tool">%1$d-qedem · %2$s</string>
+    <string name="trace_counts">Kirgüzüsh %1$s · ghemlektin oqush %2$s · mas kelmigini %3$s · chiqirish %4$s</string>
+    <string name="trace_largest">Eng köp mas kelmigini</string>
+    <string name="trace_diff">Tunji perq: %1$s</string>
+    <string name="trace_no_body">Telep tëkisti toplanmidi</string>
+    <string name="trace_attach">Sezgür uchuri chiqiriwëtilgen tëkistni qoshush</string>
+    <string name="trace_attach_hint">Peqet yerlik ZIP ichigila qoshulidu, saqlashtin burun yuqirida tëkistni tekshürgili bolidu.</string>
+    <string name="trace_save">Bu qëtimqi Trace ni saqlash</string>
+    <string name="trace_saved">Trace saqlandi</string>
+    <string name="trace_failed">Trace ni chiqirish meghlup boldi</string>
+    <string name="trace_send">OTLP/HTTP arqiliq ewetish</string>
+    <string name="trace_network_hint">Peqet bu qëtimqi Trace ning di\'agnoz mëta sanliq melumatila ewetilidu.</string>
+    <string name="trace_endpoint">Qobul qilish adrësi</string>
+    <string name="trace_endpoint_hint">Ammiwi tor adrësida HTTPS ishlitilidu. Mushu üsküne we yerlik torda HTTP ishletkili bolidu.</string>
+    <string name="trace_header_name">Delillesh bëshining nami</string>
+    <string name="trace_header_value">Delillesh qimmiti (ixtiyariy)</string>
+    <string name="trace_sent">Qobul qilghuchi terep qobul qildi</string>
+    <string name="trace_sent_warning">Qobul qilghuchi terep qobul qildi hemde eskertish qayturdi</string>
+    <string name="trace_rejected">Qobul qilghuchi terep %1$d span ni ret qildi</string>
+    <string name="trace_http_error">Qobul qilghuchi terep HTTP %1$d ni qayturdi</string>
+    <string name="trace_send_failed">Ewetish meghlup boldi</string>
+</resources>

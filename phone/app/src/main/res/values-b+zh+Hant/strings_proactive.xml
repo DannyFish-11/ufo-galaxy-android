@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">讀取通知</string>
+    <string name="proactive_switch">開啟</string>
+    <string name="proactive_listener">監聽：%1$s</string>
+    <string name="proactive_state_connected">已連接</string>
+    <string name="proactive_state_unbound">已解綁</string>
+    <string name="proactive_state_unauthorized">未授權</string>
+    <string name="proactive_open_access">去授權</string>
+    <string name="proactive_counts">今天 收到 %1$d / 篩後 %2$d</string>
+    <string name="proactive_inbox">最近的通知</string>
+    <string name="proactive_inbox_empty">還沒有</string>
+    <string name="proactive_history_more">更早還有 %1$d 則</string>
+    <string name="proactive_triage_no_model">尚未設定模型，請先在 設定 › 模型 裡選擇。</string>
+    <string name="proactive_triage_counts">待判定 %1$d · 已判定 %2$d · 失敗 %3$d · 冷卻中 %4$d</string>
+    <string name="proactive_triage_sending">正在傳送一批</string>
+    <string name="proactive_triage_state_tokens">今天判定的 Token 額度已用完，明天繼續判定。</string>
+    <string name="proactive_triage_state_calls">今天判定的請求次數已用完，明天繼續判定。</string>
+    <string name="proactive_triage_state_busy">等目前的任務結束</string>
+    <string name="proactive_triage_state_unreachable">連不上判定用的模型，過一陣自動再試。</string>
+    <string name="proactive_triage_retry">判定失敗的再試一次</string>
+    <string name="proactive_triage_budget">今天已用 %1$s / 上限 %2$s Token，%3$d / %4$d 次請求</string>
+    <string name="proactive_triage_ignore">忽略</string>
+    <string name="proactive_triage_remember">記下</string>
+    <string name="proactive_triage_surface">值得提醒</string>
+    <string name="proactive_triage_failed">判定失敗</string>
+    <string name="proactive_triage_newer">有新內容，稍後再判</string>
+    <string name="proactive_triage_no_verdict">沒有給出判定</string>
+    <string name="proactive_triage_capped">今天這個 App 的提示已達上限</string>
+    <string name="notice_hint_title">值得提醒</string>
+    <string name="notice_hint_capsule_desc">Mika，%1$d 則值得提醒</string>
+    <string name="notice_hint_entry">值得提醒（%1$d）</string>
+    <string name="notice_hint_feedback">看過 %1$d · 沒看就處理了 %2$d</string>
+    <string name="notice_hint_reason">理由：%1$s</string>
+    <string name="notice_talk_title">通知提醒 · %1$s</string>
+    <string name="notice_talk_intro">我從通知裡挑出 %1$d 則，可能需要你看一下：</string>
+    <string name="notice_talk_more">另有 %1$d 則沒有列出，再點一次提醒接著看。</string>
+    <string name="notice_talk_outro">想讓我處理哪一則，直接回覆就行。</string>
+    <string name="proactive_status_working">正在運作 · 今天收到 %1$d 則通知</string>
+    <string name="proactive_apps_unreadable">讀哪些 App 的名單讀不出來了，現在一個都不讀。重新選一遍即可；之前歸納出的內容不受影響。</string>
+    <string name="proactive_apps_unsaved">剛才的變更沒能存下來（儲存空間可能已滿）。請再選一次。選的是「不讀」的話，這個 App 已經先不讀了。</string>
+    <string name="proactive_apps_auto_note">開啟時先選好了常發訊息的 App，可以改。</string>
+    <string name="proactive_footer">通知文字會傳給你選的模型；原文加密存在手機上，最多 2 天。</string>
+    <string name="proactive_apps_title">讀哪些 App</string>
+    <string name="proactive_apps_search">搜尋 App</string>
+    <string name="proactive_apps_reading">在讀 · %1$d</string>
+    <string name="proactive_apps_others">其他 App · %1$d</string>
+    <string name="proactive_apps_none">全部取消</string>
+    <string name="proactive_apps_none_body">從它們的通知裡學到的話題和聯絡人也會一起刪掉。</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="other">%1$d 個</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="other">不再讀這 %1$d 個 App？</item>
+    </plurals>
+    <string name="proactive_unauthorized">還沒有讀取通知的權限</string>
+    <string name="proactive_grant">授權</string>
+    <string name="proactive_diag_title">讀取通知診斷</string>
+</resources>

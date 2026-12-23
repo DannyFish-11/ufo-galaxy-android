@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">اطلاعات قفل صفحه</string>
+    <string name="device_access_pin_saved">رمز عددی ذخیره شده · برای جایگزینی بزنید</string>
+    <string name="device_access_password_saved">گذرواژه ذخیره شده · برای جایگزینی بزنید</string>
+    <string name="device_access_blocked">باز کردن قفل متوقف شده · اطلاعات قفل را در این گوشی بررسی و دوباره ذخیره کنید</string>
+    <string name="device_access_clear">حذف اطلاعات قفل ذخیره‌شده</string>
+    <string name="device_access_pin">رمز عددی</string>
+    <string name="device_access_password">گذرواژه</string>
+    <string name="device_access_value">اطلاعات قفل</string>
+    <string name="device_access_value_hint">رمز فعلی قفل صفحه را وارد کنید</string>
+    <string name="device_access_repeat">تأیید</string>
+    <string name="device_access_repeat_hint">دوباره آن را وارد کنید</string>
+    <string name="device_access_pin_hint">از رمز عددی فعلی ۴ تا ۱۶ رقمی استفاده کنید. ذخیرهٔ دوباره پس از خطا یک تلاش جدید را مجاز می‌کند.</string>
+    <string name="device_access_password_hint">از گذرواژهٔ فعلی ۴ تا ۶۴ نویسه‌ای استفاده کنید: حروف انگلیسی، اعداد، فاصله و نمادهای رایج ASCII. نویسه‌های دیگر و قفل الگویی پشتیبانی نمی‌شوند.</string>
+    <string name="device_access_save_failed">ذخیره نشد. فضای ذخیره‌سازی گوشی را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="device_local_title">روشن کردن و باز کردن قفل</string>
+    <string name="device_local_sub">وقتی گوشی قفل است، کارهای خود Mika و کارهایی که از پیام‌رسان‌ها و رایانه می‌رسند ادامه پیدا می‌کنند</string>
+    <string name="device_virtual_display_title">کار روی نمایشگر مجازی در حالت قفل</string>
+    <string name="device_virtual_display_sub">کارها همچنان برنامه‌ها را روی نمایشگر پنهان Mika استفاده می‌کنند، بدون روشن کردن یا باز کردن قفل گوشی</string>
+    <string name="device_local_credential_missing">رمز صفحه قفل هنوز ذخیره نشده است. برای ذخیره ضربه بزنید</string>
+    <string name="device_local_unlock_failed">کار نتوانست صفحهٔ گوشی را روشن یا قفل آن را باز کند. خودتان قفل را باز کنید، یا «روشن کردن و باز کردن قفل» و اطلاعات قفل صفحهٔ ذخیره‌شده را در تنظیمات › کنترل گوشی بررسی کنید.</string>
+    <string name="device_unlock_keys_refused">کار به صفحهٔ PIN یا گذرواژهٔ قفل صفحه رسید، اما Android فشردن کلیدهای Mika را رد کرد و چیزی وارد نشد. این تلاش اشتباه حساب نمی‌شود و کار بعدی دوباره امتحان می‌کند. %1$s</string>
+    <string name="device_local_unlock_paused">باز کردن قفل خودکار متوقف است. برای از سرگیری، اطلاعات قفل صفحه را دوباره در تنظیمات › کنترل گوشی ذخیره کنید.</string>
+    <string name="device_access_unlock_unsupported">در این گوشی در دسترس نیست · در نسخه‌های پایین‌تر از Android 13، Mika نمی‌تواند پین یا رمز قفل صفحه را وارد کند، پس وقتی گوشی قفل است نمی‌تواند خودکار اجرا شود. اول خودتان قفل را باز کنید</string>
+</resources>

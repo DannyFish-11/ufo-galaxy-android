@@ -1,0 +1,1 @@
+Make a picture from a text brief; it is written under /workspace/out/images/ and shown in the chat. Use image_edit to change an existing image. image_save puts a picture in the gallery (when the user allowed it); the image tools also cover preparing it for a web file control.

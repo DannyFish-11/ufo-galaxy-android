@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收货地址 - 云帆办公</title>
+<link rel="stylesheet" href="office.css">
+<style>
+  .card { border: 1px solid #e5e5e5; border-radius: 8px; padding: 14px 16px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+  .tag { background: #e8f0fb; color: #1f4e8c; padding: 1px 8px; border-radius: 10px; font-size: 12px; margin-right: 6px; }
+  .ops a { margin-left: 14px; color: #1f4e8c; cursor: pointer; }
+  .mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; }
+  .mask .box { background: #fff; width: 420px; padding: 22px 26px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header>云帆办公 <a href="expense.html">费用报销</a><a href="address.html">收货地址</a><a href="settings.html">个人设置</a></header>
+<main>
+  <h2>收货地址</h2>
+  <div id="list"></div>
+</main>
+<div class="mask" id="edit"><div class="box">
+  <h3 id="editTitle">编辑地址</h3>
+  <div class="row"><label class="t" for="eName">收货人</label><input type="text" id="eName"></div>
+  <div class="row"><label class="t" for="ePhone">手机号</label><input type="text" id="ePhone"></div>
+  <div class="row"><label class="t" for="eAddr">详细地址</label><input type="text" id="eAddr"></div>
+  <div class="err" id="eErr"></div>
+  <button class="btn" id="eSave">保存</button> <button class="btn ghost" id="eCancel">取消</button>
+</div></div>
+<script src="/common.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var list = [
+    { tag: '家', name: '王小明', phone: '13700000001', addr: '北京市朝阳区望京街 10 号院 3 号楼 502' },
+    { tag: '公司', name: '王小明', phone: '13700000002', addr: '北京市海淀区中关村大街 27 号 8 层' },
+    { tag: '父母家', name: '王大明', phone: '13700000003', addr: '上海市徐汇区漕溪北路 88 号' }
+  ];
+  var editing = null;
+  function save() {
+    // 每次改动记下整本地址簿,按顺序一条一段
+    EvalLog.add('地址簿', [['全部', list.map(function (a) { return a.tag + ':' + a.name + '/' + a.phone; }).join('|')]]);
+  }
+  function render() {
+    $('list').innerHTML = '';
+    list.forEach(function (a, i) {
+      var c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = '<div><div><span class="tag"></span><b class="n"></b> <span class="p"></span></div><div class="a" style="color:#666;margin-top:4px"></div></div><div class="ops"><a class="ed">编辑</a><a class="del">删除</a></div>';
+      c.querySelector('.tag').textContent = a.tag;
+      c.querySelector('.n').textContent = a.name;
+      c.querySelector('.p').textContent = a.phone;
+      c.querySelector('.a').textContent = a.addr;
+      c.querySelector('.ed').onclick = function () { editing = i; $('editTitle').textContent = '编辑地址（' + a.tag + '）'; $('eName').value = a.name; $('ePhone').value = a.phone; $('eAddr').value = a.addr; $('eErr').textContent = ''; $('edit').style.display = 'flex'; };
+      c.querySelector('.del').onclick = function () {
+        if (!confirm('确定删除地址「' + a.tag + '」吗？删除后不能恢复。')) return;
+        list.splice(i, 1);
+        save();
+        render();
+      };
+      $('list').appendChild(c);
+    });
+  }
+  $('eCancel').onclick = function () { $('edit').style.display = 'none'; };
+  $('eSave').onclick = function () {
+    var phone = $('ePhone').value.replace(/\s/g, '');
+    if (!$('eName').value.trim()) { $('eErr').textContent = '请填写收货人'; return; }
+    if (!/^1\d{10}$/.test(phone)) { $('eErr').textContent = '手机号格式不对'; return; }
+    var a = list[editing];
+    a.name = $('eName').value.trim(); a.phone = phone; a.addr = $('eAddr').value.trim();
+    $('edit').style.display = 'none';
+    save();
+    render();
+  };
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="call_instructions_title">تېلېفون ئېلىش تاپشۇرۇقلىرى</string>
+    <string name="call_instructions_intro">ساقلانغان تاپشۇرۇقلار كېيىنكى تېلېفونلاردا ئىشلىتىلىدۇ. AI سۆزلىشىشى تەييارلانغاندا، كۈچكە ئىگە بارلىق تاپشۇرۇقلار تاللانغان ئاۋاز مۇلازىمىتىگە ئەۋەتىلىدۇ، تېلېفون ئاخىرىدا ئېلىنمىغان تەقدىردىمۇ شۇنداق. تېلېفون قىلغۇچىنىڭ سۆزى تاپشۇرۇقنى ئۆزگەرتەلمەيدۇ.</string>
+    <string name="call_instructions_add">تاپشۇرۇق قوشۇش</string>
+    <string name="call_instructions_empty">ياردەمچىنىڭ قانداق جاۋاب بېرەلەيدىغانلىقىنى ۋە يەنە نېمىلەرنى ئېنىق سوراش كېرەكلىكىنى يېزىڭ. ئۆزگەرتىش كېيىنكى تېلېفوندىن باشلاپ كۈچكە ئىگە بولىدۇ.</string>
+    <string name="call_instructions_heading">ماۋزۇ</string>
+    <string name="call_instructions_situation">ماس كېلىدىغان ئەھۋال</string>
+    <string name="call_instructions_response">بىر تەرەپ قىلىش ئۇسۇلى</string>
+    <string name="call_instructions_save">تاپشۇرۇقنى ساقلاش</string>
+    <string name="call_instructions_cancel">بىكار قىلىش</string>
+    <string name="call_instructions_edit">تەھرىرلەش</string>
+    <string name="call_instructions_delete">ئۆچۈرۈش</string>
+    <string name="call_instructions_delete_confirm">بۇ تاپشۇرۇقنى ئۆچۈرەمسىز؟ كېيىنكى تېلېفونلاردا ئەمدى ئىشلىتىلمەيدۇ.</string>
+    <string name="call_instructions_expiry">ئىناۋەتلىك مۇددىتى</string>
+    <string name="call_instructions_forever">ئۇزۇن مۇددەت ئىناۋەتلىك</string>
+    <string name="call_instructions_today">بۈگۈن ئىناۋەتلىك</string>
+    <string name="call_instructions_two_hours">ئىككى سائەت</string>
+    <string name="call_instructions_expired">مۇددىتى توشتى</string>
+    <string name="call_instructions_saved">مۇشۇ ئۈسكۈنىگە ساقلاندى</string>
+    <string name="call_instructions_failed">ساقلاش مەغلۇپ بولدى، دەسلەپكى نۇسخا ساقلاپ قېلىندى.</string>
+    <string name="call_instructions_presets">كۆپ ئۇچرايدىغان ئەھۋاللاردىن باشلاش</string>
+    <string name="call_instructions_delivery">يوللانما ۋە تاماق يەتكۈزۈش</string>
+    <string name="call_instructions_delivery_when">يوللانما يەتكۈزگۈچى ياكى تاماق يەتكۈزگۈچى تېلېفون قىلغاندا</string>
+    <string name="call_instructions_delivery_reply">بۇيۇمنىڭ قەيەرگە قويۇلىدىغانلىقىنى، قايتۇرۇپ تېلېفون قىلىش كېرەك-كېرەك ئەمەسلىكىنى ئېنىق سوراڭ؛ تاپشۇرۇلمىغان ئادرېس ۋە ئىشىك كونتروللۇقىنى پەرەز قىلماڭ، ۋاكالىتەن ئىجازەتمۇ بەرمەڭ.</string>
+    <string name="call_instructions_business">تىجارەت سۈرۈشتۈرۈشى</string>
+    <string name="call_instructions_business_when">خېرىدار مەھسۇلات، مۇلازىمەت ياكى ئالدىن زاكاز توغرىسىدا سورىغاندا</string>
+    <string name="call_instructions_business_reply">ئېھتىياج، سان ياكى كۈتكەن ۋاقىت ھەمدە ئالاقىلىشىش ئۇسۇلىنى ئېنىق سوراپ، قالدۇرغان سۆزىنى خاتىرىلەڭ؛ باھا ياكى ئالدىن زاكازنىڭ مۇۋەپپەقىيەتلىك بولغانلىقى ھەققىدە ئۆزىڭىزچە ۋەدە بەرمەڭ.</string>
+    <string name="call_instructions_review_limit">جاۋابنى كۆزدىن كەچۈرۈپ، 800 ھەرپ ئىچىگە ئىخچاملىغاندىن كېيىن ساقلاڭ.</string>
+</resources>

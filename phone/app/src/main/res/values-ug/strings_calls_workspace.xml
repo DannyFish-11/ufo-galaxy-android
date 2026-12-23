@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_default_sim_settings">كۆڭۈلدىكى نومۇر بېسىش SIM كارتىسى</string>
+    <string name="calls_device_and_permissions">ئۈسكۈنە ۋە ئىجازەت</string>
+    <string name="calls_nav_receive">تېلېفون ئېلىش</string>
+    <string name="calls_nav_task">تېلېفون قىلىش</string>
+    <string name="calls_rule_delay_summary">تېلېفون ئېلىشنى كۈتۈش: %1$d سېكۇنت</string>
+    <string name="calls_rule_scope">قايسى كەلگەن چاقىرىقلار ئېلىنىدۇ</string>
+    <string name="calls_sim_ask_each_time">كۆڭۈلدىكى SIM بەلگىلەنمەيدۇ</string>
+    <string name="calls_task_back_to_edit">قايتىپ ئۆزگەرتىش</string>
+    <string name="calls_task_confirm_dial">جەزملەپ تېلېفون قىلىش</string>
+    <string name="calls_task_confirm_note">مۇكا ۋەزىپە جەدۋىلىنى پەقەت مۇشۇ بىر تېلېفون ئۈچۈنلا ئىشلىتىدۇ. جەزملىگەندىن كېيىن تاللانغان SIM بىلەن نومۇر بېسىلىدۇ، ئالاقە تىجارەتچىسى ۋە ھەقىقىي ۋاقىتلىق ئاۋاز ھەققى چىقىشى مۇمكىن.</string>
+    <string name="calls_task_constraints">نېمىلەرگە ۋەدە بېرىشكە بولمايدۇ</string>
+    <string name="calls_task_context">قوشۇمچە ئەھۋال</string>
+    <string name="calls_task_goal">بۇ قېتىم نېمە ئىشنى پۈتتۈرۈش كېرەك؟ (چوقۇم تولدۇرۇلىدۇ)</string>
+    <string name="calls_task_goal_example">مەسىلەن: جۈمە كۈنى بوش ئورۇن بار-يوقلۇقىنى جەزملەپ، باھاسىنى خاتىرىلەش.</string>
+    <string name="calls_task_limit">%1$d / %2$d ھەرپ</string>
+    <string name="calls_task_number_hint">7–15 خانىلىق ئادەتتىكى تېلېفون نومۇرىنى تولدۇرۇڭ.</string>
+    <string name="calls_task_one_off">ۋەزىپە جەدۋىلى پەقەت مۇشۇ بىر تېلېفونغىلا ئىشلىتىلىدۇ. سۆزلىشىش ئاخىرلاشقاندىن كېيىن خاتىرىدىن ۋەزىپە ۋە سۆزلىشىشنى كۆرگىلى بولىدۇ.</string>
+    <string name="calls_task_pick_sim">بۇ قېتىم ئىشلىتىدىغان SIM نى تاللاڭ</string>
+    <string name="calls_task_questions">ئېنىق سوراشقا تېگىشلىك سوئاللار</string>
+    <string name="calls_task_question_add">سوئال قوشۇش</string>
+    <string name="calls_task_question_remove">سوئالنى ئۆچۈرۈش: %1$s</string>
+    <string name="calls_task_questions_limit">ئەڭ كۆپ بولغاندا %1$d سوئال، ھەر بىرى %2$d ھەرپتىن ئېشىپ كەتمەيدۇ.</string>
+    <string name="calls_task_replace_action">دەسلەپكى نۇسخىنى ئالماشتۇرۇش</string>
+    <string name="calls_task_replace_note">خاتىرىدىكى ۋەزىپە نۆۋەتتىكى دەسلەپكى نۇسخىنىڭ ئورنىغا قويۇلىدۇ. بۇ مەشغۇلاتتا نومۇر بېسىلمايدۇ.</string>
+    <string name="calls_task_replace_title">نۆۋەتتىكى دەسلەپكى نۇسخىنى ئالماشتۇرامسىز؟</string>
+    <string name="calls_task_review">بۇ قېتىمقى ۋەزىپىنى سېلىشتۇرۇپ تەكشۈرۈش</string>
+    <string name="calls_task_review_blocked">نومۇر بېسىشتىن بۇرۇن ئۈسكۈنىنىڭ تەييار ئىكەنلىكىنى، باشقا سۆزلىشىش يوقلۇقىنى جەزملەش ھەمدە SIM نى تاللاش كېرەك.</string>
+    <string name="calls_contacts_tab">ئالاقىداشلار</string>
+    <string name="calls_manual_tab">قولدا كىرگۈزۈش</string>
+    <string name="calls_contacts_search">ئىسىم ياكى نومۇر ئىزدەش</string>
+    <string name="calls_contacts_permission">مۇكانىڭ ئالاقىداشلارنى ئوقۇشىغا ئىجازەت بەرسىڭىزلا، ئالاقىداش نومۇرىنى تاللىغىلى بولىدۇ. بىۋاسىتە قولدا كىرگۈزسىڭىزمۇ بولىدۇ.</string>
+    <string name="calls_contacts_empty">ئالاقىداشلاردا تاللىغىلى بولىدىغان تېلېفون نومۇرى يوق.</string>
+    <string name="calls_contacts_failed">ئالاقىداشلارنى ئوقۇش مەغلۇپ بولدى.</string>
+</resources>

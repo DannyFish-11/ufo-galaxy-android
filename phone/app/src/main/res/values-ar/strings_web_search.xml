@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">بحث الويب</string>
+    <string name="web_search_sub">يتيح لـ Mika البحث على الإنترنت</string>
+    <string name="web_search_sub_google">البحث المدمج في نموذج Gemini الرئيسي</string>
+    <string name="web_search_sub_you">100 بحث مجاني يوميًا بدون مفتاح</string>
+    <string name="web_search_sub_key">يتطلب مفتاح API</string>
+    <string name="web_search_sub_deepseek">يمكن مشاركة المفتاح مع المحادثة</string>
+    <string name="web_search_sub_ollama">يتطلب مفتاح API (يكفي حساب مجاني)</string>
+    <string name="web_search_sub_searxng">نسختك الخاصة مع تفعيل مخرجات JSON</string>
+    <string name="web_search_provider">خدمة البحث</string>
+    <string name="web_search_searxng_url">عنوان المثيل</string>
+    <string name="web_search_api_key_required">مفتاح API (مطلوب)</string>
+    <string name="web_search_missing_key">يحتاج %1$s إلى مفتاح API ليعمل.</string>
+    <string name="web_search_get_key">احصل على مفتاح API</string>
+    <string name="web_search_api_key">مفتاح API (اختياري)</string>
+    <string name="web_search_invalid_endpoint">أدخل عنوان URL باستخدام HTTP أو HTTPS من دون معاملات استعلام.</string>
+    <string name="web_search_action">البحث في الويب</string>
+    <string name="web_search_google_unavailable_provider">ربط نتائج Google Search غير متاح على %1$s. يتطلب نموذج Gemini رئيسيًا.</string>
+    <string name="web_search_google_unavailable_none">يتطلب ربط نتائج Google Search نموذج Gemini رئيسيًا في الإعدادات › النموذج.</string>
+    <string name="web_search_google_unavailable_value">غير متاح</string>
+    <string name="web_search_google_needs_gemini">متاح عندما يصبح النموذج الرئيسي Gemini</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">Ikuti pengaturan</string>
+    <string name="chat_model_sheet_title">Model utama untuk chat ini</string>
+    <string name="chat_model_sheet_note">Berlaku untuk tugas berikutnya di chat ini. Tugas yang sedang berjalan tetap memakai modelnya.</string>
+    <string name="chat_model_follow_note">Model utama: %1$s</string>
+    <string name="chat_model_follow_none">Belum ada model utama dipilih</string>
+    <string name="chat_model_group_members">%1$d anggota</string>
+    <string name="chat_model_more">Model lainnya</string>
+    <string name="chat_model_unavailable">Pilihan ini tidak tersedia lagi; tugas berikutnya mengikuti pengaturan.</string>
+    <string name="chat_model_switch">Ganti model utama</string>
+    <string name="chat_model_reset">Pakai bawaan</string>
+    <string name="chat_thinking_switch">Tingkat berpikir</string>
+    <string name="chat_thinking_title">Tingkat berpikir untuk chat ini</string>
+    <string name="chat_thinking_note">Berlaku untuk tugas berikutnya di chat ini. Saat mengikuti pengaturan, memakai tingkat model utama.</string>
+</resources>

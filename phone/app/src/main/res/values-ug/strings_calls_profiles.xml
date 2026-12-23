@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">ھەقىقىي ۋاقىتلىق ئاۋاز مۇلازىمىتى</string>
+    <string name="calls_voice_profiles_intro">بىر قانچە يۈرۈش ھەقىقىي ۋاقىتلىق ئاۋاز سەپلىمىسىنى ساقلىغىلى بولىدۇ. تېلېفون ئېلىش ۋە تېلېفون قىلىشتا كۆڭۈلدىكى ھالەتتە ئوخشاش بىر يۈرۈش ئىشلىتىلىدۇ، ئايرىم بىر قېتىملىق تېلېفون قىلىشتا باشقىسىنى تاللىغىلى بولىدۇ.</string>
+    <string name="calls_voice_selected">نۆۋەتتىكى كۆڭۈلدىكى سەپلىمە</string>
+    <string name="calls_voice_status_untested">ئۇلىنىش سىنالمىدى</string>
+    <string name="calls_voice_status_tested">ئۇلىنىش سىنالدى</string>
+    <string name="calls_voice_select">كۆڭۈلدىكى قىلىش</string>
+    <string name="calls_voice_delete">سەپلىمىنى ئۆچۈرۈش</string>
+    <string name="calls_voice_delete_confirm">«%1$s» ۋە مۇشۇ ئۈسكۈنىدە ساقلانغان كىملىك ئۇچۇرىنى ئۆچۈرەمسىز؟ مەۋجۇت سۆزلىشىش خاتىرىلىرى ئۆچۈرۈلمەيدۇ.</string>
+    <string name="calls_voice_test">ئۇلىنىشنى سىناش</string>
+    <string name="calls_voice_testing">سىنىلىۋاتىدۇ…</string>
+    <string name="calls_voice_add">ھەقىقىي ۋاقىتلىق ئاۋاز سەپلىمىسى قوشۇش</string>
+    <string name="calls_voice_edit">ھەقىقىي ۋاقىتلىق ئاۋاز سەپلىمىسىنى تەھرىرلەش</string>
+    <string name="calls_voice_name">سەپلىمە نامى</string>
+    <string name="calls_voice_endpoint">ئۇلانما ئادرېسى (wss)</string>
+    <string name="calls_voice_model">ھەقىقىي ۋاقىتلىق سۆھبەت مودېلى</string>
+    <string name="calls_voice_default_name">كۆڭۈلدىكى ھەقىقىي ۋاقىتلىق ئاۋاز</string>
+    <string name="calls_voice_protocol">بىر گەۋدىلەشكەن ھەقىقىي ۋاقىتلىق ئاۋاز: تونۇش، سۆھبەت ۋە ئاۋاز چىقىرىشنى ئوخشاش بىر مۇلازىمەت تاماملايدۇ.</string>
+    <string name="calls_voice_credentials_keep">بوش قالدۇرۇلسا ساقلانغان كىملىك ئۇچۇرى ساقلاپ قېلىنىدۇ؛ يېڭى كىملىك ئۇچۇرى تولدۇرۇلسا ئەسلىدىكى قىممەتنىڭ ئورنىنى ئالىدۇ ھەمدە ئۇلىنىشنى قايتا سىناش كېرەك بولىدۇ.</string>
+</resources>

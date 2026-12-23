@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">يىراقتىكى تور ئۆتكىلىنى جۈپلەش</string>
+    <string name="relay_pair_sub">تور ئۆتكىلىنىڭ تور بېتىدە جۈپلەش كودى ھاسىل قىلىپ، ئاندىن تۆۋەندىكى ئۇچۇرلارنى تولدۇرۇڭ.</string>
+    <string name="relay_gateway">تور ئۆتكىلى ئادرېسى</string>
+    <string name="relay_code">جۈپلەش كودى</string>
+    <string name="relay_code_hint">تور ئۆتكىلى ھاسىل قىلغان بىر قېتىملىق جۈپلەش كودى</string>
+    <string name="relay_pair">تور ئۆتكىلىنى جۈپلەش</string>
+    <string name="relay_busy">سەل كۈتۈڭ…</string>
+    <string name="relay_enable">يىراقتىن زىيارەت قىلىشقا ئىجازەت بېرىش</string>
+    <string name="relay_disabled">جۈپلەندى، يىراقتىن زىيارەت قىلىش ئېچىلمىدى</string>
+    <string name="relay_online">تور ئۆتكىلى ئۇلاندى، CLI / MCP تەلىپىنى كۈتۈۋاتىدۇ</string>
+    <string name="relay_connecting">يىراقتىكى تور ئۆتكىلىگە ئۇلىنىۋاتىدۇ…</string>
+    <string name="relay_offline">ئۇلىنىش ئۈزۈلدى، ئاپتوماتىك قايتا ئۇلىنىۋاتىدۇ</string>
+    <string name="relay_unauthorized">جۈپلەش ئىناۋەتسىز بولدى ياكى بىكار قىلىندى، تور ئۆتكىلىنى قايتا جۈپلەڭ</string>
+    <string name="relay_copy_address">MCP ئادرېسىنى كۆچۈرۈش</string>
+    <string name="relay_client_help">سەپلىمىنى كومپيۇتېردىكى MCP خېرىدار پروگراممىسىغا كۆچۈرسىڭىزلا ئۇلىغىلى بولىدۇ.</string>
+    <string name="relay_unpair">تور ئۆتكىلى جۈپلىشىنى بىكار قىلىش</string>
+    <string name="relay_unpair_body">بۇ تېلېفون بىلەن تور ئۆتكىلىنىڭ جۈپلىشى ئۈزۈلىدۇ، تور ئۇلىنىشى كېرەك. تېلېفوننىڭ زىيارەت بەلگىسى (token) ئۆزگەرمەيدۇ.</string>
+    <string name="relay_failed">تاماملانمىدى، تور ئۆتكىلى ئادرېسى، تور ۋە جۈپلەش كودىنى تەكشۈرۈڭ. جۈپلەشنى بىكار قىلىش مەغلۇپ بولغاندا، يىراقتىن زىيارەت قىلىش تاقىلىپ بولغان بولىدۇ؛ قايتا سىناڭ ياكى تور ئۆتكىلىدە بۇ تېلېفوننى بىكار قىلىڭ.</string>
+    <string name="relay_pair_rejected">تور ئۆتكىلى بۇ جۈپلەش كودىنى رەت قىلدى: خاتا تولدۇرۇلغان، مۇددىتى ئۆتكەن ياكى ئىشلىتىلىپ بولغان بولۇشى مۇمكىن. تور ئۆتكىلىدە جۈپلەش كودىنى قايتا ھاسىل قىلىپ ئاندىن سىناڭ.</string>
+    <string name="relay_pair_rate_limited">تور ئۆتكىلى تاپشۇرۇۋالغان جۈپلەش تەلىپى بەك كۆپ بولغاچقا، بۇ قېتىمقىسى رەت قىلىندى. بىر مىنۇت كۈتۈپ قايتا سىناڭ.</string>
+    <string name="relay_incompatible">مۇكا بىلەن تور ئۆتكىلىنى ماس كېلىدىغان نەشرگە يېڭىلاڭ</string>
+    <string name="relay_intro">تور ئۆتكىلى ئەسلىدە Wi-Fi / يەرلىك تور ئارقىلىق ئەۋەتىلىدىغان CLI ۋە MCP تەلەپلىرىنى تېلېفونغا يوللاپ بېرىپ، يىراقتىن زىيارەت قىلىشنى ئەمەلگە ئاشۇرىدۇ. ئىشلىتىشتىن بۇرۇن، تور ئۆتكىلىنى ئۆزىڭىزنىڭ ئاممىۋى تور مۇلازىمېتىرىغا ئورۇنلاشتۇرۇشىڭىز كېرەك.</string>
+    <string name="relay_web_new_code">ئالماشتۇرۇش</string>
+    <string name="relay_web_approved">ئىجازەت بېرىلگەن ۋاقىت: %1$s</string>
+    <string name="relay_web_used">ئىشلىتىلگەن ۋاقىت: %1$s</string>
+    <string name="relay_web_remove">چىقىرىۋېتىش</string>
+    <string name="ts_starting">Tailscale غا ئۇلىنىۋاتىدۇ…</string>
+    <string name="ts_wait_funnel">كىرىلدى: %1$s. ئاممىۋى توردىن زىيارەت قىلىش تېخى ئېچىلمىدى</string>
+    <string name="ts_failed">ئۇلىنىشتا خاتالىق كۆرۈلدى، قايتا سىنىلىۋاتىدۇ</string>
+    <string name="ts_login_title">Tailscale غا كىرىش</string>
+    <string name="ts_login_sub">توركۆرگۈدە كىرىڭ ياكى ھەقسىز تىزىملىتىڭ، بۇ تېلېفون Tailscale تورىغا قوشۇلىدۇ.</string>
+    <string name="ts_login">كىرىش</string>
+    <string name="ts_funnel">ئېچىش</string>
+    <string name="ts_logout">Tailscale دىن چىقىش</string>
+    <string name="ts_logout_body">بۇ تېلېفون Tailscale تورىدىن چىقىدۇ، ئادرېس ئىناۋەتسىز بولىدۇ ۋە يىراقتىن زىيارەت قىلىش تاقىلىدۇ؛ تور بەتتىكى AI غا بېرىلگەن ئىجازەتمۇ بىكار قىلىنىدۇ.</string>
+    <string name="ts_cancel">ھازىرچە ئاچماسلىق</string>
+    <string name="ts_funnel_pending">يەنە بىر قەدەم قالدى</string>
+    <string name="ts_funnel_body">كىرىلدى: %1$s. ئېچىلغان تور بەتتىكى «Enable Funnel» نى چېكىڭ، بۇ تېلېفون ئاممىۋى تور ئادرېسىغا ئېرىشىدۇ. پەقەت بىر قېتىم قىلىش كۇپايە.</string>
+    <string name="ts_ready_title">ھەر قانداق يەردىن ئۇلىنىشقا بولىدۇ</string>
+    <string name="ts_ready_sub">Tailscale ئارقىلىق · %1$s</string>
+    <string name="ts_logout_sub">يىراقتىن ئۇلىنىش تاقىلىدۇ؛ تور بەتتىكى AI غا بېرىلگەن ئىجازەتمۇ بىكار قىلىنىدۇ</string>
+    <string name="relay_use_gateway">ئۆز مۇلازىمېتىرىڭىزنى ئىشلىتىش (ئۆزىڭىز قۇرغان تور ئۆتكىلى)</string>
+    <string name="relay_use_tailscale">Tailscale غا ئالماشتۇرۇش</string>
+</resources>

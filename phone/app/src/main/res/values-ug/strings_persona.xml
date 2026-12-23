@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">خاراكتېر</string>
+    <string name="persona_default">كۆڭۈلدىكى</string>
+    <string name="persona_default_sub">مۇكانىڭ ئادەتتىكى سۆزلەش ئۇسۇلى</string>
+    <string name="persona_prompt">كۆرسەتمە</string>
+    <string name="persona_prompt_hint">تەلەپپۇز، ئۇزۇنلۇق، سۆز ئىشلىتىش، فورمات……</string>
+    <string name="persona_counter">%1$d ھەرپ</string>
+    <string name="persona_prompt_too_long">كۆرسەتمە بەك ئۇزۇن (ئەڭ كۆپ بولغاندا %1$d ھەرپ).</string>
+    <string name="persona_save_failed">خاراكتېرنى ساقلاش مەغلۇپ بولدى.</string>
+    <string name="persona_style_base">ئاساسىي ئۇسلۇب ۋە تەلەپپۇز</string>
+    <string name="persona_base_crisp">ئىخچام</string>
+    <string name="persona_base_warm">دوستانە</string>
+    <string name="persona_base_playful">جانلىق</string>
+    <string name="persona_opt_emoji">چىراي ئىپادە بەلگىلىرى</string>
+    <string name="persona_opt_length">جاۋاب ئۇزۇنلۇقى</string>
+    <string name="persona_opt_progress">ئىلگىرىلەش چۈشەندۈرۈشى</string>
+    <string name="persona_level_less">ئازراق</string>
+    <string name="persona_level_default">كۆڭۈلدىكى</string>
+    <string name="persona_level_more">كۆپرەك</string>
+    <string name="persona_length_less">تېخىمۇ قىسقا</string>
+    <string name="persona_length_more">تېخىمۇ تەپسىلىي</string>
+    <string name="persona_progress_less">قىسقا</string>
+    <string name="persona_progress_more">تەپسىلىي</string>
+    <string name="persona_base_crisp_sub">ئاۋۋال نەتىجە ئېيتىلىدۇ، جۈملىلەر قىسقا، تەكەللۇپ يوق</string>
+    <string name="persona_base_warm_sub">تونۇش ئادەمدەك تەبىئىي، ھەددىدىن زىيادە قىزغىن ئەمەس</string>
+    <string name="persona_base_playful_sub">سەل يېنىكرەك، ئازراق شوخلۇق قوشسىمۇ بولىدۇ</string>
+    <string name="persona_opt_length_about">ئىش پۈتكەندىن كېيىنكى جاۋابنىڭ قانچىلىك ئۇزۇن يېزىلىدىغانلىقى.</string>
+    <string name="persona_opt_progress_about">ئىش بېجىرىۋاتقاندا ھەر بىر قەدەمنىڭ يېنىدىكى جۈملىنىڭ قانچىلىك يېزىلىدىغانلىقى.</string>
+    <string name="persona_my_style">مېنىڭ ئۇسلۇبۇم</string>
+    <string name="persona_adjusted">تەڭشەلدى</string>
+    <string name="persona_applies_note">پەقەت مۇكانىڭ قانداق سۆزلىشىنىلا ئۆزگەرتىدۇ، كېيىنكى ئۇچۇردىن باشلاپ كۈچكە ئىگە بولىدۇ.</string>
+    <string name="persona_nickname">ئاتىلىشى</string>
+    <string name="persona_nickname_about">مۇكا ئۆزىنى تىلغا ئالغاندا ئىشلىتىدىغان ئىسىم، بوش قالدۇرۇلسا «مۇكا» بولىدۇ. ئەپنىڭ نامى ئۆزگەرمەيدۇ.</string>
+    <string name="persona_nickname_invalid">ئەڭ كۆپ بولغاندا %1$d ھەرپ، پەقەت خەت، رەقەم ۋە بوشلۇقنىلا ئىشلەتكىلى بولىدۇ.</string>
+</resources>

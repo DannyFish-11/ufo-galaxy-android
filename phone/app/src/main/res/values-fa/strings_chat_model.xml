@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">پیروی از تنظیمات</string>
+    <string name="chat_model_sheet_title">مدل اصلی این گفتگو</string>
+    <string name="chat_model_sheet_note">برای کار بعدی در این گفتگو اعمال می‌شود. کار در حال اجرا مدل خود را نگه می‌دارد.</string>
+    <string name="chat_model_follow_note">مدل اصلی: %1$s</string>
+    <string name="chat_model_follow_none">مدل اصلی انتخاب نشده است</string>
+    <string name="chat_model_group_members">%1$d عضو</string>
+    <string name="chat_model_more">مدل‌های بیشتر</string>
+    <string name="chat_model_unavailable">این انتخاب دیگر در دسترس نیست؛ کار بعدی از تنظیمات پیروی می‌کند.</string>
+    <string name="chat_model_switch">تغییر مدل اصلی</string>
+    <string name="chat_model_reset">استفاده از پیش‌فرض</string>
+    <string name="chat_thinking_switch">میزان تفکر</string>
+    <string name="chat_thinking_title">میزان تفکر این گفتگو</string>
+    <string name="chat_thinking_note">فقط روی کار بعدی این گفتگو اثر دارد. با پیروی از تنظیمات، میزان مدل اصلی به کار می‌رود.</string>
+</resources>

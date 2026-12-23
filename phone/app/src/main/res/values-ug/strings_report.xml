@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_title">ۋەزىپە دوكلاتى</string>
+    <string name="report_no_answer">بۇ قېتىمقى ۋەزىپىدە ئاخىرقى جاۋاب ساقلانمىغان.</string>
+    <string name="report_screens">مۇھىم بەتلەر</string>
+    <string name="report_view_step">%1$d-قەدەم · مۇناسىپ قايتا قويۇشنى كۆرۈش</string>
+    <string name="report_local_note">خاتىرە مۇشۇ ئۈسكۈنىدە ساقلىنىدۇ، ئېكران كەسمىسىدە بەت مەزمۇنى بولۇشى مۇمكىن؛ يېقىنقى 30 قېتىملىق ۋەزىپىنى ساقلاپ قېلىش قائىدىسى قوللىنىلىدۇ.</string>
+    <string name="playback_title">مەشغۇلاتنى قايتا قويۇش</string>
+    <string name="playback_empty">بۇ قېتىمقى ۋەزىپىدە ئېكران كەسمىسى خاتىرىلەنمىگەن.</string>
+    <string name="playback_legacy">كونا خاتىرىدە پەقەت ئېكران كەسمىسىلا بار، مەشغۇلات بەلگىسى يوق.</string>
+    <string name="playback_approximate">يا ئوق سىيرىش يۆنىلىشىنى بىلدۈرىدۇ، ئەمەلىي تېگىش نۇقتىسىنى بىلدۈرمەيدۇ.</string>
+    <string name="playback_marks">قىزىل چەمبەر: چېكىلگەن ئورۇن · يا ئوق: سىيرىش يۆنىلىشى</string>
+    <string name="playback_progress">قايتا قويۇش ئىلگىرىلىشى</string>
+    <string name="playback_pause">ۋاقىتلىق توختىتىش</string>
+    <string name="playback_play">قايتا قويۇشنى باشلاش</string>
+    <string name="playback_previous">ئالدىنقى قەدەم</string>
+    <string name="playback_next">كېيىنكى قەدەم</string>
+    <string name="playback_image">ۋەزىپە خاتىرىسىنىڭ ئېكران كەسمىسى</string>
+    <string name="playback_missing">ئېكران كەسمىسى ساقلانمىغان ياكى تازىلىۋېتىلگەن</string>
+    <string name="report_export">چىقىرىش</string>
+    <string name="report_copy_markdown">Markdown قىلىپ كۆچۈرۈش</string>
+    <string name="report_copy_text">ساپ تېكىست قىلىپ كۆچۈرۈش</string>
+    <string name="report_share">دوكلاتنى ھەمبەھىرلەش</string>
+    <string name="report_share_text">ساپ تېكىست</string>
+    <string name="report_share_txt">TXT ھۆججىتى</string>
+    <string name="report_share_md">Markdown ھۆججىتى</string>
+    <string name="report_share_docx">Word ھۆججىتى</string>
+    <string name="report_share_failed">ھەمبەھىرلەش مەغلۇپ بولدى، قايتا سىناڭ ياكى ئاۋۋال دوكلاتنى چىقىرىڭ.</string>
+    <string name="report_share_too_long">دوكلات بەك ئۇزۇن، تېكىست ھالىتىدە ھەمبەھىرلەش مەغلۇپ بولدى؛ TXT، Markdown ياكى Word ھۆججىتى ئارقىلىق ھەمبەھىرلەڭ.</string>
+    <string name="report_copied">دوكلات كۆچۈرۈلدى</string>
+    <string name="report_saved">دوكلات ساقلاندى</string>
+    <string name="report_save_failed">ساقلاش مەغلۇپ بولدى، خاتىرە ۋە ساقلاش ئورنىنى تەكشۈرۈپ قايتا سىناڭ.</string>
+    <string name="report_close">تاقاش</string>
+    <string name="report_final_page">ئاخىرلاشقان چاغدىكى بەت</string>
+    <string name="playback_stage_start">ۋەزىپىنى باشلاش</string>
+    <string name="playback_stage_input">كىرگۈزۈش ۋە ئىزدەش</string>
+    <string name="playback_skipped">ئىشلەتكىلى بولمايدىغان %1$d ئېكران كەسمىسى ئاتلاپ ئۆتۈلدى.</string>
+    <string name="playback_no_mark">بۇ قېتىمقى مەشغۇلاتتا ئورۇن بەلگىسى ساقلانمىغان.</string>
+    <string name="playback_error_unknown">خاتالىق كۆرۈلدى: كونكرېت سەۋەبى خاتىرىلەنمىگەن.</string>
+    <string name="playback_result">مەشغۇلات نەتىجىسى</string>
+    <string name="playback_element_click">قىزىل چەمبەر ئېلېمېنت ئورنىنىڭ سىخېمىسى، ئەمەلىي تېگىش نۇقتىسىنى بىلدۈرمەيدۇ.</string>
+</resources>

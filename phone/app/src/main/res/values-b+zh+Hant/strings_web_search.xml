@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">網頁搜尋</string>
+    <string name="web_search_sub">讓 Mika 能上網查資料</string>
+    <string name="web_search_sub_google">用 Gemini 主模型內建的搜尋</string>
+    <string name="web_search_sub_you">不填金鑰每天免費 100 次</string>
+    <string name="web_search_sub_key">需要 API 金鑰</string>
+    <string name="web_search_sub_deepseek">可以和對話共用金鑰</string>
+    <string name="web_search_sub_ollama">需要 API 金鑰，免費帳號即可</string>
+    <string name="web_search_sub_searxng">填自建實例位址，要開 JSON 輸出</string>
+    <string name="web_search_provider">搜尋服務</string>
+    <string name="web_search_searxng_url">實例位址</string>
+    <string name="web_search_api_key_required">API 金鑰（必填）</string>
+    <string name="web_search_missing_key">%1$s 需要 API 金鑰才能使用。</string>
+    <string name="web_search_get_key">取得 API 金鑰</string>
+    <string name="web_search_api_key">API 金鑰（可選）</string>
+    <string name="web_search_invalid_endpoint">請輸入不含查詢參數的 HTTP 或 HTTPS 網址。</string>
+    <string name="web_search_action">搜尋網頁</string>
+    <string name="web_search_google_unavailable_provider">Google 搜尋接地在 %1$s 上不可用，它需要 Gemini 主模型。</string>
+    <string name="web_search_google_unavailable_none">Google 搜尋接地需要在「設定 › 模型」裡設定 Gemini 主模型。</string>
+    <string name="web_search_google_unavailable_value">不可用</string>
+    <string name="web_search_google_needs_gemini">主模型換成 Gemini 後可用</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">Tìm kiếm web</string>
+    <string name="web_search_sub">Cho Mika tra cứu trên mạng</string>
+    <string name="web_search_sub_google">Tìm kiếm tích hợp của mô hình chính Gemini</string>
+    <string name="web_search_sub_you">Miễn phí 100 lần/ngày không cần khóa</string>
+    <string name="web_search_sub_key">Cần khóa API</string>
+    <string name="web_search_sub_deepseek">Có thể dùng chung khóa với trò chuyện</string>
+    <string name="web_search_sub_ollama">Cần khóa API (tài khoản miễn phí là được)</string>
+    <string name="web_search_sub_searxng">Máy chủ tự dựng, bật đầu ra JSON</string>
+    <string name="web_search_provider">Dịch vụ tìm kiếm</string>
+    <string name="web_search_searxng_url">URL của instance</string>
+    <string name="web_search_api_key_required">Khóa API (bắt buộc)</string>
+    <string name="web_search_missing_key">%1$s cần khóa API để hoạt động.</string>
+    <string name="web_search_get_key">Lấy khóa API</string>
+    <string name="web_search_api_key">Khóa API (tùy chọn)</string>
+    <string name="web_search_invalid_endpoint">Nhập URL HTTP hoặc HTTPS không có tham số truy vấn.</string>
+    <string name="web_search_action">Tìm kiếm web</string>
+    <string name="web_search_google_unavailable_provider">Grounding bằng Google Search không khả dụng trên %1$s. Nó yêu cầu mô hình chính Gemini.</string>
+    <string name="web_search_google_unavailable_none">Grounding bằng Google Search yêu cầu mô hình chính Gemini trong Cài đặt › Mô hình.</string>
+    <string name="web_search_google_unavailable_value">Không khả dụng</string>
+    <string name="web_search_google_needs_gemini">Dùng được khi mô hình chính là Gemini</string>
+</resources>

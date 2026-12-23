@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">فایل‌های دستگاه</string>
+    <string name="device_browser_roots">پوشه‌های مجاز</string>
+    <string name="device_browser_retry">بارگیری فایل‌ها ممکن نشد</string>
+    <string name="device_browser_empty">این پوشه خالی است</string>
+    <string name="device_browser_more">بارگذاری بیشتر</string>
+    <string name="device_browser_add">افزودن موارد انتخاب‌شده (%1$d)</string>
+    <string name="device_browser_cancel">لغو</string>
+    <string name="device_browser_history">واردات این گفتگو</string>
+    <string name="device_browser_show_files">مرور فایل‌ها</string>
+    <string name="device_browser_history_hint">ممکن است نسخه‌های تاریخچه حذف شده باشند. کتابخانه فایل را بررسی کنید.</string>
+    <string name="device_browser_search">جستجوی فایل‌ها</string>
+    <string name="device_browser_truncated">ممکن است نتایج کامل نباشند. برای یافتن فایل‌های ابری در پوشه مربوطه جستجو کنید.</string>
+    <string name="device_browser_manage">مدیریت پوشه‌ها</string>
+    <string name="device_browser_no_folders">برای انتخاب فایل‌های دستگاه، یک پوشه اضافه کنید.</string>
+    <string name="device_browser_no_history">هنوز فایلی به این گفتگو وارد نشده است</string>
+    <string name="device_browser_partial">ممکن است برخی موارد نمایش داده نشوند.</string>
+    <string name="device_browser_download">فقط فایل‌های سطح اول</string>
+</resources>

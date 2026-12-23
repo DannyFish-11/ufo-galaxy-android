@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">Каналы связи</string>
+    <string name="messaging_channels_intro">Подключите WeChat, Telegram, Discord или Slack, чтобы писать Mika и запускать задачи удалённо с любого устройства.</string>
+    <string name="messaging_channels_section">Платформы</string>
+    <string name="messaging_channels_connected_count">Подключено: %1$d</string>
+    <string name="messaging_channels_none_connected">Не подключено</string>
+    <string name="messaging_wechat_subtitle">Управление Mika из личного чата WeChat</string>
+    <string name="messaging_telegram_subtitle">Управление Mika через личные сообщения бота Telegram</string>
+    <string name="channel_unsupported_message">Такие сообщения пока не поддерживаются. Отправьте текст или изображения.</string>
+    <string name="channel_confirm_ask">Mika сначала нужно ваше согласие: %1$s\nОтветьте 1, чтобы продолжить; любой другой ответ или его отсутствие означает «нет».</string>
+</resources>

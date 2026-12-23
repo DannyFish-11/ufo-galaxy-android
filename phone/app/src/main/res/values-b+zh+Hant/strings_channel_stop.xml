@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">已停止這個對話裡的 %1$d 個任務。</string>
+    <string name="channel_stop_none">這個對話裡沒有正在進行或排隊的任務。</string>
+</resources>

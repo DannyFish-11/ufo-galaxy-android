@@ -1,0 +1,8 @@
+<resources>
+    <string name="relock_guard_title">Wezipe tëlëfonning qulupini achti</string>
+    <string name="relock_guard_body">Wezipe axirlashqandin këyin Muka tëlëfonni aptomatik qayta quluplaydu. Eger Muka tasadipiy toxtap qalsa, tëlëfonning quluplan\'ghan-quluplanmighanliqini tekshürüng.</string>
+    <string name="relock_failed_title">Tëlëfon tëxi quluplanmighan bolushi mumkin</string>
+    <string name="relock_failed_body">Muka tëlëfonning qayta quluplan\'ghanliqini jezmliyelmidi, tekshürüp, ëkranni qolda quluplang.</string>
+    <string name="unlock_recovery_title">Wezipini dawamlashturush üchün tëlëfon qulupini ëching</string>
+    <string name="unlock_recovery_body">Wezipe dawamida tëlëfon ëkrani quluplandi, aptomatik qulup ëchish muweppeqiyetlik bolmidi. Qulupni qolda ëching, wezipe dawamlishidu.</string>
+</resources>

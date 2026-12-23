@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">Với điện thoại OPPO, OnePlus và realme: trong Tùy chọn cho nhà phát triển, bật “Tắt giám sát quyền” rồi thử lại.</string>
+    <string name="rec_hint_xiaomi">Với điện thoại Xiaomi, Redmi và POCO: trong Tùy chọn cho nhà phát triển, bật “Gỡ lỗi USB (Cài đặt bảo mật)” rồi thử lại.</string>
+    <string name="rec_hint_generic">Trong Tùy chọn cho nhà phát triển, hãy tìm công tắc bảo mật liên quan đến gỡ lỗi USB hoặc giám sát quyền (ví dụ “Gỡ lỗi USB (Cài đặt bảo mật)” hoặc “Tắt giám sát quyền”), cho phép gỡ lỗi cấp quyền rồi thử lại.</string>
+</resources>

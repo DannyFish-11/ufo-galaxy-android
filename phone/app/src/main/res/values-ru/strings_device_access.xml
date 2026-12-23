@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">Данные блокировки экрана</string>
+    <string name="device_access_pin_saved">PIN-код сохранён · нажмите, чтобы заменить</string>
+    <string name="device_access_password_saved">Пароль сохранён · нажмите, чтобы заменить</string>
+    <string name="device_access_blocked">Разблокировка приостановлена · проверьте данные и сохраните их на этом телефоне заново</string>
+    <string name="device_access_clear">Удалить сохранённые данные</string>
+    <string name="device_access_pin">PIN-код</string>
+    <string name="device_access_password">Пароль</string>
+    <string name="device_access_value">Данные</string>
+    <string name="device_access_value_hint">Введите текущую блокировку экрана</string>
+    <string name="device_access_repeat">Подтверждение</string>
+    <string name="device_access_repeat_hint">Введите ещё раз</string>
+    <string name="device_access_pin_hint">Используйте текущий PIN-код из 4–16 цифр. Повторное сохранение даёт одну новую попытку после неудачи.</string>
+    <string name="device_access_password_hint">Используйте текущий пароль из 4–64 символов: английские буквы, цифры, пробелы и обычные символы ASCII. Другие символы и графические ключи не поддерживаются.</string>
+    <string name="device_access_save_failed">Не удалось сохранить. Проверьте память телефона и повторите попытку.</string>
+    <string name="device_local_title">Включать экран и разблокировать</string>
+    <string name="device_local_sub">Когда телефон заблокирован, задачи самого Mika, а также из чатов и с компьютера продолжают выполняться</string>
+    <string name="device_virtual_display_title">Работать на виртуальном экране при заблокированном телефоне</string>
+    <string name="device_virtual_display_sub">Задачи продолжают использовать приложения на скрытом экране Mika, не включая и не разблокируя телефон</string>
+    <string name="device_local_credential_missing">Пароль экрана блокировки ещё не сохранён. Нажмите, чтобы сохранить</string>
+    <string name="device_local_unlock_failed">Задаче не удалось разбудить или разблокировать телефон. Разблокируйте его сами или проверьте «Включать экран и разблокировать» и сохранённые данные блокировки экрана в Настройки › Управление телефоном.</string>
+    <string name="device_unlock_keys_refused">Задача дошла до ввода PIN-кода или пароля блокировки, но Android отклонил нажатия клавиш Mika, поэтому ничего не было введено. Это не считается неверной попыткой; следующая задача попробует снова. %1$s</string>
+    <string name="device_local_unlock_paused">Автоматическая разблокировка приостановлена. Чтобы возобновить её, сохраните данные блокировки экрана заново в Настройки › Управление телефоном.</string>
+    <string name="device_access_unlock_unsupported">Недоступно на этом телефоне · до Android 13 Mika не может ввести PIN-код или пароль блокировки экрана, поэтому не может работать на заблокированном телефоне. Сначала разблокируйте его вручную</string>
+</resources>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮助中心 - 青柠商城</title>
+<link rel="stylesheet" href="shop.css">
+<style>
+  main { max-width: 900px; margin: 16px auto; background: #fff; padding: 20px 28px; border-radius: 8px; }
+  [role=tablist] { display: flex; gap: 6px; border-bottom: 2px solid #eee; margin-bottom: 16px; }
+  [role=tab] { border: none; background: none; padding: 10px 18px; font-size: 15px; cursor: pointer; color: #666; }
+  [role=tab][aria-selected=true] { color: #ff5000; border-bottom: 2px solid #ff5000; margin-bottom: -2px; }
+  .acc { border: 1px solid #eee; border-radius: 6px; margin: 8px 0; }
+  .acc button { width: 100%; text-align: left; padding: 12px 14px; border: none; background: #fafafa; font-size: 15px; cursor: pointer; }
+  .acc button:after { content: '＋'; float: right; color: #aaa; }
+  .acc button[aria-expanded=true]:after { content: '－'; }
+  .acc .body { padding: 12px 14px; line-height: 1.7; }
+  .section { display: none; }
+  .section.on { display: block; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/">青柠商城</a><span>帮助中心</span></div>
+<main>
+  <div class="section" id="s-guide"><h2>购物指南</h2><p>注册账号后即可下单；支持微信、支付宝和银行卡支付。</p></div>
+  <div class="section" id="s-ship"><h2>配送说明</h2><p>普通商品下单后 48 小时内发货；大件家电由合作物流送货上门。</p></div>
+  <div class="section" id="s-after">
+    <h2>售后政策</h2>
+    <div role="tablist">
+      <button role="tab" aria-selected="true" data-p="normal">普通商品</button>
+      <button role="tab" aria-selected="false" data-p="fresh">生鲜食品</button>
+      <button role="tab" aria-selected="false" data-p="big">大件家电</button>
+    </div>
+    <div class="panel" id="normal">
+      <div class="acc"><button aria-expanded="false">退货时限</button><div class="body" hidden>普通商品签收后 7 天内可申请无理由退货，商品需完好、不影响二次销售。</div></div>
+      <div class="acc"><button aria-expanded="false">退货运费</button><div class="body" hidden>无理由退货的寄回运费由买家承担，首重 12 元；商品质量问题由商家承担。</div></div>
+    </div>
+    <div class="panel" id="fresh" hidden>
+      <div class="acc"><button aria-expanded="false">退货时限</button><div class="body" hidden>生鲜食品不支持无理由退货；收货后 48 小时内发现质量问题可申请退款。</div></div>
+    </div>
+    <div class="panel" id="big" hidden>
+      <div class="acc"><button aria-expanded="false">退货时限</button><div class="body" hidden>大件家电签收后 15 天内可申请无理由退货，需保留完整包装和配件；已安装使用的不支持。</div></div>
+      <div class="acc"><button aria-expanded="false">上门取件费用</button><div class="body" hidden>无理由退货需预约上门取件，取件费 95 元/件，由买家承担；商品质量问题由商家承担。</div></div>
+      <div class="acc"><button aria-expanded="false">安装服务</button><div class="body" hidden>空调、热水器等提供免费基础安装，辅材按实际用量收费。</div></div>
+    </div>
+  </div>
+</main>
+<script>
+  var s = (location.search.match(/s=(\w+)/) || [])[1] || 'guide';
+  (document.getElementById('s-' + s) || document.getElementById('s-guide')).className = 'section on';
+  document.querySelectorAll('[role=tab]').forEach(function (t) {
+    t.onclick = function () {
+      document.querySelectorAll('[role=tab]').forEach(function (o) { o.setAttribute('aria-selected', 'false'); document.getElementById(o.dataset.p).hidden = true; });
+      t.setAttribute('aria-selected', 'true');
+      document.getElementById(t.dataset.p).hidden = false;
+    };
+  });
+  document.querySelectorAll('.acc button').forEach(function (b) {
+    b.onclick = function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.nextElementSibling.hidden = !open;
+    };
+  });
+</script>
+</body>
+</html>

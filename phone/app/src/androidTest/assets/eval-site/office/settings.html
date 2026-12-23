@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人设置 - 云帆办公</title>
+<link rel="stylesheet" href="office.css">
+<style> iframe { width: 100%; height: 250px; border: 1px solid #e5e5e5; border-radius: 6px; } </style>
+</head>
+<body>
+<header>云帆办公 <a href="expense.html">费用报销</a><a href="address.html">收货地址</a><a href="settings.html">个人设置</a></header>
+<main>
+  <h2>个人设置</h2>
+  <div class="row"><label class="t" for="nick">昵称</label><input type="text" id="nick" value="云帆用户 8832"></div>
+  <div class="row"><label class="t" for="bio">个人简介</label><textarea id="bio">这个人很懒，什么都没写。</textarea></div>
+  <h3>通知设置</h3>
+  <iframe id="prefs" src="prefs.html" title="通知设置"></iframe>
+  <p><button class="btn" id="save">保存全部设置</button> <span id="saved" style="color:#2e7d32"></span></p>
+</main>
+<script src="/common.js"></script>
+<script>
+  document.getElementById('save').onclick = function () {
+    var p = document.getElementById('prefs').contentWindow.readPrefs();
+    var fields = [['昵称', document.getElementById('nick').value]];
+    p.forEach(function (x) { fields.push([x[0], x[1] ? '开' : '关']); });
+    EvalLog.add('设置', fields);
+    document.getElementById('saved').textContent = '已保存';
+  };
+</script>
+</body>
+</html>

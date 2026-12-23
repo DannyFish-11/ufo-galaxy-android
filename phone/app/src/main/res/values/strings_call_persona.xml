@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Call persona</string>
+    <string name="call_persona_none_sub">Mika speaks in its usual way</string>
+    <string name="call_persona_none">No persona</string>
+    <string name="call_persona_intro">Mika can speak in the persona you pick on Chinese-language calls and use the personal details you allow. Only Chinese-language calls use it; calls in other languages are unchanged.</string>
+    <string name="call_persona_honest">When seriously asked whether it is a robot, Mika says truthfully that it is an AI.</string>
+    <string name="call_persona_owner_name">What to call you</string>
+    <string name="call_persona_owner_name_empty">Not set</string>
+    <string name="call_persona_owner_name_note">How Mika refers to you on calls, such as your surname with a title. {owner} on persona cards is replaced with it.</string>
+    <string name="call_persona_cards">Persona cards</string>
+    <string name="call_persona_card_add">New persona card</string>
+    <string name="call_persona_card_edit">Edit persona card</string>
+    <string name="call_persona_card_delete">Delete</string>
+    <string name="call_persona_card_note">Card text goes straight to the model, so write it in Chinese. {owner} is replaced with what to call you. The common lines below are synthesized while dialing; leave one empty to let the model come up with it.</string>
+    <string name="call_persona_card_name">Name</string>
+    <string name="call_persona_card_who">Persona (age, personality, pet phrases)</string>
+    <string name="call_persona_card_examples">Sample dialogue (optional)</string>
+    <string name="call_persona_card_lines">Common lines</string>
+    <string name="call_persona_card_hear">When asked if they can hear Mika</string>
+    <string name="call_persona_card_wait">When asked to wait</string>
+    <string name="call_persona_card_whoami">When asked who is calling</string>
+    <string name="call_persona_card_thinking">Before thinking it over</string>
+    <string name="call_persona_card_okay">Before answering</string>
+    <string name="call_persona_profile">Your details</string>
+    <string name="call_persona_profile_note">Only details that are turned on are given to the model, and only on calls you start. Empty ones count as not set.</string>
+    <string name="call_persona_profile_empty">Not filled in</string>
+    <string name="call_persona_profile_add">Add a detail</string>
+    <string name="call_persona_profile_edit">Edit detail</string>
+    <string name="call_persona_profile_key">Name</string>
+    <string name="call_persona_profile_value">Content</string>
+    <string name="call_persona_profile_delete">Delete this detail</string>
+    <string name="call_persona_save_failed">Couldn\'t save. Try again.</string>
+    <string name="call_persona_load_failed">Saved persona settings couldn\'t be read, so they can\'t be changed right now.</string>
+</resources>

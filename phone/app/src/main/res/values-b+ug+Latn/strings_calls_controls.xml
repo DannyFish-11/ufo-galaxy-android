@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_dtmf_status_label">Sözlishish haliti</string>
+    <string name="calls_dtmf_title">Sözlishish kunupkiliri</string>
+    <string name="calls_dtmf_close">Taqash</string>
+    <string name="calls_dtmf_batch">Uda kirgüzüsh</string>
+    <string name="calls_dtmf_hint">Bassingizla ewetilidu, awazliq eskertish boyiche meshghulat qiling.</string>
+    <string name="calls_dtmf_batch_hint">Eng köp bolghanda 32 kunupka kirgüzüp, andin «ewetish» ni chëking.</string>
+    <string name="calls_dtmf_input">0–9, * yaki #</string>
+    <string name="calls_dtmf_delete">Öchürüsh</string>
+    <string name="calls_dtmf_send">Ewetish</string>
+    <string name="calls_dtmf_sending">Ewetiliwatidu…</string>
+    <string name="calls_dtmf_sent">Kunupka yollandi, qarshi terepning inkasi kütülüwatidu</string>
+    <string name="calls_dtmf_failed">Kunupkini yollash tamamlanmidi, qarshi terepning inkasini kütüp andin meshghulat qiling.</string>
+    <string name="calls_dtmf_invalid">Peqet 0–9, *, # nila qollaydu, eng köp bolghanda 32 kunupka.</string>
+    <string name="calls_voice_briefing_start">Wezipini awaz bilen tapshurush</string>
+    <string name="calls_voice_briefing_note">Xenzuche ortaq tilda tapshurung; tamamlighandin këyin, ayrim halda «%1$s» dësingizla andin tëlëfon qilinidu.</string>
+    <string name="calls_voice_briefing_stopped">Awazliq tapshurush üzüldi, nomur bësilmidi</string>
+    <string name="calls_voice_briefing_authorized">Tapshuruq jezmlendi, nomur bësish yolliniwatidu</string>
+    <string name="calls_voice_briefing_permission_granted">Mikrofon\'gha ijazet bërildi, bashlash üchün awazliq tapshurush kunupkisini qayta chëking.</string>
+    <string name="calls_voice_briefing_permission_denied">Mikrofon ijazitige ërishelmidi; wezipe bëtide tëkistlik tapshuruq toldursingiz bolidu.</string>
+    <string name="calls_voice_briefing_incomplete">Eslidiki tëkistlik tapshuruq tëxi toluq emes, toluqlap yaki tazilap andin bashlang.</string>
+    <string name="calls_voice_briefing_configure">Awwal tengshekte heqiqiy waqitliq awazni sepleng.</string>
+    <string name="calls_owner_ask_title">Sözlishiwatqan qarshi terep jawabingizni kütüwatidu</string>
+    <string name="calls_owner_ask_reply">Jawab bërish</string>
+    <string name="calls_owner_ask_hint">Jawab mezmuni</string>
+    <string name="calls_transcript_owner_unrelayed">Igisining jawabi (yetküzülmidi)</string>
+    <string name="calls_owner_ask_channel">Sözlishishte yolyoruq sorash</string>
+    <string name="calls_owner_ask_line">Sözlishiwatqan qarshi terep sorawatidu: %1$s\nBiwasite mushu yerde jawab bëring, men qarshi terepke yetküzimen.</string>
+    <string name="calls_owner_ask_notify_off">«Sözlishishte yolyoruq sorash» uqturushi taqalghan, bu xil eskertishlerni körelmeslikingiz mumkin. Sistëma tengshiki ← uqturush tin achsingiz bolidu.</string>
+    <string name="calls_owner_ask_answered">Sözlishishke yetküzüsh üchün tapshuruldi.</string>
+    <string name="calls_owner_ask_withdrawn">Sözlishish axirlashti, bu so\'al qayturuwëlindi, emdi jawab bërishning hajiti yoq.</string>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">متصل</string>
+    <string name="telegram_status_connecting">در حال اتصال</string>
+    <string name="telegram_status_paused">متوقف</string>
+    <string name="telegram_status_failed">خطا</string>
+    <string name="telegram_status_rebind">جفت‌سازی مجدد</string>
+    <string name="telegram_status_disconnected">متصل نشده</string>
+
+    <string name="telegram_state_connected">ربات Telegram فعال است</string>
+    <string name="telegram_state_connecting">در حال اتصال به Telegram…</string>
+    <string name="telegram_state_connecting_sub">در انتظار پیام‌ها</string>
+    <string name="telegram_state_paused">Telegram متوقف شد</string>
+    <string name="telegram_state_paused_sub">برای ادامه، دریافت پیام‌های Telegram را روشن کنید</string>
+    <string name="telegram_state_failed">خطای اتصال</string>
+    <string name="telegram_state_unbound">هنوز متصل نشده</string>
+
+    <string name="telegram_setup_guide_label">راه‌اندازی سریع</string>
+    <string name="telegram_setup_guide_note">هر کاربر ربات خصوصی خود را اجرا می‌کند تا پیام‌ها هرگز از سرور مشترک عبور نکنند.</string>
+    <string name="telegram_step1_title">1. ساخت ربات با @BotFather</string>
+    <string name="telegram_step1_sub">روی «باز کردن» بزنید، ‎/newbot کپی‌شده را برای ‎@BotFather بفرستید و طبق راهنما نام بگذارید.</string>
+    <string name="telegram_open_botfather">باز کردن</string>
+    <string name="telegram_step2_title">2. کپی توکن HTTP API</string>
+    <string name="telegram_step2_sub">توکنی را که ‎@BotFather پاسخ می‌دهد پایین جای‌گذاری کنید.</string>
+
+    <string name="telegram_token_label">توکن ربات</string>
+    <string name="telegram_bot_token">توکن API</string>
+    <string name="telegram_paste">جای‌گذاری</string>
+    <string name="telegram_token_privacy_note">به‌صورت امن در گوشی شما ذخیره می‌شود و فقط مستقیماً به Telegram ارسال می‌گردد.</string>
+    <string name="telegram_verify_and_pair">بررسی و اتصال</string>
+    <string name="telegram_verifying">در حال بررسی ربات…</string>
+    <string name="telegram_token_invalid">این شبیه یک توکن معتبر ربات Telegram نیست (فرمت مورد انتظار: 123456789:ABC…)</string>
+    <string name="telegram_verify_failed">بررسی توکن ربات ممکن نشد. شبکه و توکن را بررسی کنید.</string>
+
+    <string name="telegram_pair_step2_label">اتصال حساب Telegram</string>
+    <string name="telegram_pair_qr_hint">روی «باز کردن در Telegram» و سپس Start بزنید.</string>
+    <string name="telegram_open_in_telegram">باز کردن در Telegram</string>
+    <string name="telegram_copy_pair_link">کپی لینک</string>
+    <string name="telegram_pair_failed">اتصال ناموفق بود یا زمان تمام شد. دوباره تلاش کنید.</string>
+    <string name="telegram_pair_welcome">به Mika متصل شد! هر کار، پرسش یا تصویری را اینجا بفرستید.</string>
+
+    <string name="telegram_connection">اتصال</string>
+    <string name="telegram_receive">دریافت پیام‌های Telegram</string>
+    <string name="telegram_bot_label">ربات</string>
+    <string name="telegram_owner_label">مالک متصل</string>
+    <string name="telegram_test_send">ارسال آزمایشی</string>
+    <string name="telegram_open_bot_chat">باز کردن گفت‌وگو</string>
+    <string name="telegram_test_message">سلام از Mika! ارسال Telegram به‌درستی کار می‌کند.</string>
+    <string name="telegram_test_ok">پیام آزمایشی به Telegram ارسال شد</string>
+    <string name="telegram_unbind">قطع اتصال ربات</string>
+    <string name="telegram_unbind_confirm">توکن ذخیره‌شده حذف و اتصال حساب Telegram قطع شود؟ هر زمان می‌توانید دوباره متصل کنید.</string>
+    <string name="telegram_action_failed">به‌روزرسانی تنظیمات Telegram انجام نشد</string>
+
+    <string name="telegram_capabilities">قابلیت‌ها</string>
+    <string name="telegram_supported">پشتیبانی می‌شود</string>
+    <string name="telegram_cap_text">کارهای متنی و پاسخ‌های پیگیری</string>
+    <string name="telegram_cap_images">ارسال و دریافت تصویر</string>
+    <string name="telegram_cap_long_replies">تقسیم خودکار پاسخ‌های طولانی (بیش از 4096 نویسه)</string>
+    <string name="telegram_cap_phone">کارهای از راه دور گوشی</string>
+    <string name="telegram_footer">گفتگوهای خصوصی: اینجا فقط حساب Telegram جفت‌شده شما می‌تواند با Mika گفتگو کند. گروه‌ها و دیگران نادیده گرفته می‌شوند، مگر اینکه «سرورها و گروه‌ها» را روشن کنید.</string>
+
+    <string name="telegram_notif_title">Mika Telegram فعال است</string>
+    <string name="telegram_notif_body">در حال گوش دادن به دستورهای خصوصی حساب Telegram متصل</string>
+    <string name="telegram_turn_off">خاموش کردن</string>
+    <string name="telegram_image_receive_failed">دریافت تصاویر ناموفق بود و کاری شروع نشد. لطفاً تصاویر کمتر یا کوچک‌تر بفرستید.</string>
+    <string name="telegram_group_step1_title">1. ربات را به گروه اضافه کنید</string>
+    <string name="telegram_group_step1_sub">در گروه Telegram روی نام گروه بزنید ← افزودن عضو، ربات خود را جستجو و اضافه کنید.</string>
+    <string name="telegram_group_step2_title">2. بگذارید ربات منشن‌ها را ببیند</string>
+    <string name="telegram_group_step2_sub">‎/setprivacy را برای ‎@BotFather بفرستید، ربات خود را انتخاب کنید و Disable را بزنید.</string>
+    <string name="telegram_group_admin_alt">راه دیگر برای اینکه ربات ‎@ها را در گروه ببیند: آن را مدیر گروه کنید.</string>
+    <string name="telegram_group_step3_title">3. ربات را منشن کنید</string>
+    <string name="telegram_group_step3_sub">‎@your_bot و کاری را که می‌خواهید بنویسید.</string>
+</resources>

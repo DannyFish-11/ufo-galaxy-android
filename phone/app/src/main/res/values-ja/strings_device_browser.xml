@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">端末のファイル</string>
+    <string name="device_browser_roots">許可済みフォルダー</string>
+    <string name="device_browser_retry">ファイルを読み込めません</string>
+    <string name="device_browser_empty">このフォルダは空です</string>
+    <string name="device_browser_more">さらに読み込む</string>
+    <string name="device_browser_add">選択したファイルを追加（%1$d）</string>
+    <string name="device_browser_cancel">キャンセル</string>
+    <string name="device_browser_history">この会話のインポート履歴</string>
+    <string name="device_browser_show_files">ファイルを参照</string>
+    <string name="device_browser_history_hint">履歴内のコピーは削除されている場合があります。ファイルライブラリで確認できます。</string>
+    <string name="device_browser_search">ファイルを検索</string>
+    <string name="device_browser_truncated">結果が一部のみの可能性があります。クラウドのファイルは該当フォルダ内で検索してください。</string>
+    <string name="device_browser_manage">フォルダを管理</string>
+    <string name="device_browser_no_folders">フォルダを追加すると、ここで端末のファイルを選べます。</string>
+    <string name="device_browser_no_history">この会話にはまだファイルを取り込んでいません</string>
+    <string name="device_browser_partial">一部の項目が表示されていない可能性があります。</string>
+    <string name="device_browser_download">直下のファイルのみ</string>
+</resources>

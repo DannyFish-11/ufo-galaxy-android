@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>首次打开 · 配置模型：主模型放在哪</title>
+<style>
+  :root{--bg:#f2f2f4;--card:#fff;--ink:#1c1c1e;--ink2:#8a8a8e;--ink3:#aeaeb2;--line:#ececef;--accent:#2f7cf6;--warn:#c27a12}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#e7e7ea;color:var(--ink);padding:28px 24px 60px}
+  h1{font-size:22px;font-weight:700}
+  .sub{color:#555;font-size:14px;margin:6px 0 22px;line-height:1.6;max-width:1060px}
+  .flow{display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap}
+  .col{flex:0 0 330px}
+  .label{font-size:14px;font-weight:700;margin-bottom:8px}
+  .label small{font-weight:400;color:#666;font-size:12px;margin-left:6px}
+  .phone{width:330px;height:690px;background:var(--bg);border-radius:34px;border:8px solid #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .status{height:28px;font-size:11px;display:flex;justify-content:space-between;padding:8px 20px 0;color:#222;flex:none}
+  .scroll{flex:1;overflow-y:auto;padding:0 14px 12px}
+  .scroll::-webkit-scrollbar{display:none}
+  .top{display:flex;align-items:center;height:44px;padding:0 14px;flex:none;position:relative}
+  .top .t{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:16px;pointer-events:none}
+  .back{font-size:22px;color:#222}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;margin-top:10px}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .row .m{flex:1;min-width:0}
+  .row .n{font-size:15px}
+  .row .d{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.45}
+  .chev{color:var(--ink3);font-size:16px}
+  .val{color:var(--ink2);font-size:13px;text-align:right}
+  .val.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink)}
+  .tile{width:30px;height:30px;border-radius:9px;background:#f1f1f3;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .tile.acc{background:#e8f0fe;color:var(--accent)}
+  .bottom{padding:8px 14px 10px;flex:none}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#d0d0d4}
+  .dots i.on{width:16px;background:var(--accent)}
+  .btn{background:#1c1c1e;color:#fff;border-radius:14px;height:46px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+  .btn.off{color:#8d8d92}
+  .btn.text{background:none;color:var(--ink);font-weight:500;height:40px;margin-top:2px}
+  .lead{font-size:12.5px;color:var(--ink2);line-height:1.55;margin:2px 2px 10px}
+  .search{background:#e6e6ea;border-radius:12px;height:38px;display:flex;align-items:center;padding:0 12px;color:var(--ink3);font-size:14px}
+  .chips{display:flex;gap:7px;margin-top:10px;overflow:hidden}
+  .chip{background:#fff;border-radius:16px;padding:6px 13px;font-size:13px;white-space:nowrap}
+  .chip.on{background:#1c1c1e;color:#fff}
+  .ways{display:flex;gap:6px;margin-top:10px}
+  .way{flex:1;background:#fff;border-radius:12px;padding:9px 4px;font-size:12px;text-align:center;white-space:nowrap}
+  .note{font-size:11.5px;color:var(--ink2);margin:8px 14px 0;line-height:1.5}
+  .note.warn{color:var(--warn)}
+  .pick{font-size:13px;font-weight:600;margin:6px 14px 0}
+  .mark{outline:2px dashed var(--accent);outline-offset:3px;border-radius:14px}
+  .gone{position:relative;margin-top:10px;border:2px dashed #d94b3d;border-radius:16px;padding:10px 12px;font-size:12px;color:#d94b3d;background:rgba(217,75,61,.05)}
+  .hint{font-size:12px;color:#555;margin-top:10px;line-height:1.6}
+  .notes{max-width:1060px;background:#fff;border-radius:16px;padding:18px 22px;margin-top:26px;font-size:14px;line-height:1.75}
+  .notes h2{font-size:16px;margin:10px 0 4px}
+  .notes h2:first-child{margin-top:0}
+  .notes li{margin-left:18px}
+  .scrollbadge{position:absolute;right:16px;top:100px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px}
+</style>
+</head>
+<body>
+<h1>首次打开 · 配置模型：「主模型」放在哪</h1>
+<p class="sub">现在「主模型 / 看图模型」这张卡在近三十家服务商列表的最底下，要滑五屏才看到。可是还没连服务商时这张卡什么也选不了（写着「先添加一个服务商」），连好一家以后主模型又是自动选好的。所以改法是：<b>没连服务商时不放这张卡，连好以后它就紧跟在服务商下面，一屏就能看到</b>。手机里可以上下滚。底部的「稍后再说」是上一个 demo 的改动，一起画上了。</p>
+
+<div class="flow">
+
+<!-- 现在 -->
+<div class="col">
+  <div class="label">现在 · 还没连服务商<small>卡在最底下</small></div>
+  <div class="phone">
+    <div class="status"><span>02:20</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+    <div class="scroll">
+      <div class="lead">Mika 用你自己的模型服务来思考。先连一家服务商，再给每件事选模型。</div>
+      <div class="search">⌕ 搜服务商名字</div>
+      <div class="chips"><span class="chip on">全部</span><span class="chip">聊天</span><span class="chip">出图</span><span class="chip">视频</span><span class="chip">语音</span></div>
+      <div class="ways"><span class="way">用账号登录</span><span class="way">本地模型</span><span class="way">自定义接口</span></div>
+      <div class="card">
+        <div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">能用来：聊天 · 搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">通义千问 · 阿里云百炼</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">火山方舟</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">智谱</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Kimi</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">硅基流动</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">MiniMax</div><div class="d">能用来：聊天 · 出图 · 视频 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">阶跃星辰</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">腾讯混元 · 腾讯云</div><div class="d">能用来：聊天 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">百度千帆</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">OpenAI</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Google Gemini</div><div class="d">能用来：聊天 · 出图 · 听 · 说 · 搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Anthropic</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">xAI</div><div class="d">能用来：聊天 · 出图 · 视频</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Mistral</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Groq</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">OpenRouter</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">……另外 12 家</div><div class="d">OpenCode Go、Cloudflare、ElevenLabs、可灵、You.com……</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="card mark">
+        <div class="row"><div class="tile">✦</div><div class="m"><div class="n">主模型</div><div class="d">先添加一个服务商</div></div><span class="val">未设置</span><span class="chev">›</span></div>
+        <div class="row"><div class="tile">◉</div><div class="m"><div class="n">看图模型</div><div class="d">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+      </div>
+      <div class="note" style="text-align:center">只有主模型必须选，看图模型可以以后再说。</div>
+    </div>
+    <div class="scrollbadge">往下滑到底 ↓</div>
+    <div class="bottom">
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+      <div class="btn off">下一步</div>
+    </div>
+  </div>
+  <div class="hint">滑到最底下才看到虚线框里的卡；这时它还选不了，点进去也只会让你先添加服务商。</div>
+</div>
+
+<!-- 改后 A -->
+<div class="col">
+  <div class="label">改后 · 还没连服务商<small>只做一件事：选一家</small></div>
+  <div class="phone">
+    <div class="status"><span>02:20</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+    <div class="scroll">
+      <div class="lead mark" style="padding:2px 4px">Mika 用你自己的模型服务来思考。先连一家服务商，连好后会自动选好主模型。</div>
+      <div class="search">⌕ 搜服务商名字</div>
+      <div class="chips"><span class="chip on">全部</span><span class="chip">聊天</span><span class="chip">出图</span><span class="chip">视频</span><span class="chip">语音</span></div>
+      <div class="ways"><span class="way">用账号登录</span><span class="way">本地模型</span><span class="way">自定义接口</span></div>
+      <div class="card">
+        <div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">能用来：聊天 · 搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">通义千问 · 阿里云百炼</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">火山方舟</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">智谱</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Kimi</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">硅基流动</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">MiniMax</div><div class="d">能用来：聊天 · 出图 · 视频 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">……其余照旧</div><div class="d">列表本身不动</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="gone">原来列表最底下的「主模型 / 看图模型」卡和那句「只有主模型必须选…」，这时不放了：还没服务商，什么也选不了。</div>
+    </div>
+    <div class="bottom">
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+      <div class="btn off">下一步</div>
+      <div class="btn text">稍后再说</div>
+    </div>
+  </div>
+  <div class="hint">开头那句改一下，说明连好以后主模型会自动选，不用自己再找。</div>
+</div>
+
+<!-- 改后 B -->
+<div class="col">
+  <div class="label">改后 · 连好一家以后<small>主模型就在第二张卡</small></div>
+  <div class="phone">
+    <div class="status"><span>02:24</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+    <div class="scroll">
+      <div class="lead">Mika 用你自己的模型服务来思考。先连一家服务商，连好后会自动选好主模型。</div>
+      <div class="card">
+        <div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">已连接 · 6 个模型 · 主模型在用</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="tile acc">＋</div><div class="m"><div class="n">添加服务商</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="note">API Key 只保存在这台手机上，加密存放。</div>
+      <div class="card mark">
+        <div class="row"><div class="tile">✦</div><div class="m"><div class="n">主模型</div><div class="d">DeepSeek</div></div><span class="val mono">deepseek-v4-pro</span><span class="chev">›</span></div>
+        <div class="row"><div class="tile">◉</div><div class="m"><div class="n">看图模型</div><div class="d">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+      </div>
+      <div class="note">只有主模型必须选，看图模型可以以后再说。</div>
+    </div>
+    <div class="bottom">
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+      <div class="btn">下一步</div>
+      <div class="btn text">稍后再说</div>
+    </div>
+  </div>
+  <div class="hint">这一屏和现在连好后的样子一样（服务商卡下面就是主模型卡），不改。连好以后目录收起来了，主模型本来就在一屏里。</div>
+</div>
+
+<!-- 改后 C -->
+<div class="col">
+  <div class="label">改后 · 连好了但推荐模型没试通过<small>也不改</small></div>
+  <div class="phone">
+    <div class="status"><span>02:24</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+    <div class="scroll">
+      <div class="lead">Mika 用你自己的模型服务来思考。先连一家服务商，连好后会自动选好主模型。</div>
+      <div class="card">
+        <div class="row"><div class="m"><div class="n">Kimi</div><div class="d">已连接 · 9 个模型</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="tile acc">＋</div><div class="m"><div class="n">添加服务商</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="note warn">推荐的模型没试通过：额度不足。可以换一个模型试试。</div>
+      <div class="pick">选主模型</div>
+      <div class="note">API Key 只保存在这台手机上，加密存放。</div>
+      <div class="card">
+        <div class="row"><div class="tile">✦</div><div class="m"><div class="n">主模型</div><div class="d">点这里选一个</div></div><span class="val">未设置</span><span class="chev">›</span></div>
+        <div class="row"><div class="tile">◉</div><div class="m"><div class="n">看图模型</div><div class="d">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+      </div>
+      <div class="note">只有主模型必须选，看图模型可以以后再说。</div>
+    </div>
+    <div class="bottom">
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+      <div class="btn off">下一步</div>
+      <div class="btn text">稍后再说</div>
+    </div>
+  </div>
+  <div class="hint">没试通过时说原因、给「选主模型」，这是现在就有的；主模型卡同样在一屏里。（红字原因是示意，实际是服务商返回的错误。）</div>
+</div>
+
+</div>
+
+<div class="notes">
+  <h2>改动（只在首次打开的配置模型这一页）</h2>
+  <ul>
+    <li><b>还没连服务商时，不放「主模型 / 看图模型」卡，也不放下面那句「只有主模型必须选…」</b>。这时它选不了，放在最底下只会让人以为还漏了一步。</li>
+    <li><b>开头那句改成「先连一家服务商，连好后会自动选好主模型」</b>：现在写的「再给每件事选模型」，让人以为还要自己一个个选；其实连好一家，Mika 会先让推荐的模型试调用一次，通过了就自动设为主模型。13 种语言跟着改。</li>
+  </ul>
+  <h2>不改的</h2>
+  <ul>
+    <li>连好一家以后，页面已经是「服务商卡 → 主模型卡」，一屏看得全，照旧。</li>
+    <li>推荐的模型没试通过时的原因和「选主模型」，照旧。</li>
+    <li>设置 › 模型页（不是首次打开时）不动。</li>
+  </ul>
+  <h2>考虑过、没选的</h2>
+  <ul>
+    <li>把主模型卡挪到列表最上面：还没服务商时，最上面放一张选不了的卡，挡住真正要点的服务商列表。</li>
+    <li>把「主模型：xxx」写进底部「下一步」旁边：连好以后它本来就在一屏里，没必要再多一处。</li>
+  </ul>
+</div>
+</body>
+</html>

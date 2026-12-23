@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Чтение уведомлений</string>
+    <string name="proactive_switch">Включить</string>
+    <string name="proactive_listener">Слушатель: %1$s</string>
+    <string name="proactive_state_connected">подключён</string>
+    <string name="proactive_state_unbound">отключён</string>
+    <string name="proactive_state_unauthorized">нет доступа к уведомлениям</string>
+    <string name="proactive_open_access">Дать доступ</string>
+    <string name="proactive_counts">Сегодня: получено %1$d / оставлено %2$d</string>
+    <string name="proactive_inbox">Недавние уведомления</string>
+    <string name="proactive_inbox_empty">Пока ничего</string>
+    <string name="proactive_history_more">Ещё раньше: %1$d</string>
+    <string name="proactive_triage_no_model">Модель не настроена. Сначала выберите её в Настройки › Модель.</string>
+    <string name="proactive_triage_counts">Ожидают %1$d · оценено %2$d · ошибок %3$d · в паузе %4$d</string>
+    <string name="proactive_triage_sending">отправляется пакет</string>
+    <string name="proactive_triage_state_tokens">Доля токенов для сортировки на сегодня исчерпана. Сортировка продолжится завтра.</string>
+    <string name="proactive_triage_state_calls">Доля запросов для сортировки на сегодня исчерпана. Сортировка продолжится завтра.</string>
+    <string name="proactive_triage_state_busy">Ожидание завершения текущей задачи</string>
+    <string name="proactive_triage_state_unreachable">Нет связи с моделью; попытка повторится позже.</string>
+    <string name="proactive_triage_retry">Повторить неудавшиеся один раз</string>
+    <string name="proactive_triage_budget">Сегодня %1$s / лимит %2$s токенов, запросов: %3$d / %4$d</string>
+    <string name="proactive_triage_ignore">Пропустить</string>
+    <string name="proactive_triage_remember">Запомнить</string>
+    <string name="proactive_triage_surface">Стоит показать</string>
+    <string name="proactive_triage_failed">Ошибка сортировки</string>
+    <string name="proactive_triage_newer">есть новое, проверим позже</string>
+    <string name="proactive_triage_no_verdict">нет решения</string>
+    <string name="proactive_triage_capped">у приложения исчерпан дневной лимит уведомлений</string>
+    <string name="notice_hint_title">Стоит показать</string>
+    <string name="notice_hint_capsule_desc">Mika, уведомлений, которые стоит показать: %1$d</string>
+    <string name="notice_hint_entry">Стоит показать (%1$d)</string>
+    <string name="notice_hint_feedback">Просмотрено %1$d · закрыто до просмотра %2$d</string>
+    <string name="notice_hint_reason">Почему: %1$s</string>
+    <string name="notice_talk_title">Напоминания об уведомлениях · %1$s</string>
+    <string name="notice_talk_intro">Я выбрал уведомления, на которые стоит взглянуть (%1$d):</string>
+    <string name="notice_talk_more">Ещё %1$d не показаны — откройте напоминание ещё раз, чтобы увидеть их.</string>
+    <string name="notice_talk_outro">Скажите, каким из них мне заняться. Просто ответьте здесь.</string>
+    <string name="proactive_status_working">Работает · сегодня получено уведомлений: %1$d</string>
+    <string name="proactive_apps_unreadable">Не удалось прочитать список приложений, поэтому сейчас не читается ни одно. Выберите приложения заново; уже собранное не затронуто.</string>
+    <string name="proactive_apps_unsaved">Не удалось сохранить это изменение (возможно, память заполнена). Выберите ещё раз. Если вы выбрали «Не читать», приложение уже не читается.</string>
+    <string name="proactive_apps_auto_note">При включении уже выбраны приложения, в которые часто приходят сообщения. Можно изменить.</string>
+    <string name="proactive_footer">Текст уведомлений отправляется выбранной вами модели; исходный текст хранится на телефоне в зашифрованном виде не дольше 2 дней.</string>
+    <string name="proactive_apps_title">Какие приложения читать</string>
+    <string name="proactive_apps_search">Поиск приложений</string>
+    <string name="proactive_apps_reading">Читаются · %1$d</string>
+    <string name="proactive_apps_others">Другие приложения · %1$d</string>
+    <string name="proactive_apps_none">Снять все</string>
+    <string name="proactive_apps_none_body">Темы и контакты, узнанные из их уведомлений, тоже будут удалены.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложения</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">Больше не читать %1$d приложение?</item>
+        <item quantity="few">Больше не читать %1$d приложения?</item>
+        <item quantity="many">Больше не читать %1$d приложений?</item>
+        <item quantity="other">Больше не читать %1$d приложения?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Нет доступа к уведомлениям</string>
+    <string name="proactive_grant">Разрешить</string>
+    <string name="proactive_diag_title">Диагностика уведомлений</string>
+</resources>

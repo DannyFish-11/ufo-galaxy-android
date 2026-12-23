@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_credential">화면 잠금 정보</string>
+    <string name="device_access_pin_saved">PIN 저장됨 · 눌러서 바꾸기</string>
+    <string name="device_access_password_saved">비밀번호 저장됨 · 눌러서 바꾸기</string>
+    <string name="device_access_blocked">잠금 해제 일시 중지됨 · 이 휴대전화에서 잠금 정보를 다시 확인하고 저장하세요</string>
+    <string name="device_access_clear">저장된 잠금 정보 삭제</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">비밀번호</string>
+    <string name="device_access_value">잠금 정보</string>
+    <string name="device_access_value_hint">현재 화면 잠금을 입력하세요</string>
+    <string name="device_access_repeat">확인</string>
+    <string name="device_access_repeat_hint">한 번 더 입력하세요</string>
+    <string name="device_access_pin_hint">현재 쓰는 4~16자리 PIN을 입력하세요. 실패한 뒤 다시 저장하면 한 번 더 시도할 수 있어요.</string>
+    <string name="device_access_password_hint">현재 쓰는 4~64자 비밀번호를 입력하세요. 영문, 숫자, 공백, 일반 ASCII 기호만 쓸 수 있어요. 그 밖의 문자와 패턴 잠금은 지원하지 않아요.</string>
+    <string name="device_access_save_failed">저장하지 못했어요. 휴대전화 저장 공간을 확인하고 다시 시도하세요.</string>
+    <string name="device_local_title">화면 켜기 및 잠금 해제</string>
+    <string name="device_local_sub">휴대전화가 잠겨 있어도 Mika 자체 작업, 채팅 앱과 컴퓨터에서 온 작업을 이어서 할 수 있어요</string>
+    <string name="device_virtual_display_title">잠금 상태에서도 가상 화면으로 작업</string>
+    <string name="device_virtual_display_sub">작업은 화면을 켜거나 잠금을 해제하지 않고 Mika의 숨겨진 가상 화면에서 이어서 합니다</string>
+    <string name="device_local_credential_missing">잠금 화면 비밀번호가 아직 저장되지 않았습니다. 눌러서 저장하세요</string>
+    <string name="device_local_unlock_failed">작업이 휴대전화를 깨우거나 잠금을 해제하지 못했어요. 직접 잠금을 해제하거나, 설정 › 휴대전화 제어에서 “화면 켜기 및 잠금 해제” 스위치와 저장된 화면 잠금 정보를 확인하세요.</string>
+    <string name="device_unlock_keys_refused">작업이 화면 잠금 PIN/비밀번호 화면까지 갔지만 Android가 Mika의 키 입력을 거부해서 아무것도 입력되지 않았어요. 잘못 입력한 것으로 치지 않으며, 다음 작업에서 다시 시도해요. %1$s</string>
+    <string name="device_local_unlock_paused">자동 잠금 해제가 일시 중지되었어요. 설정 › 휴대전화 제어에서 화면 잠금 정보를 다시 저장하면 다시 시작됩니다.</string>
+    <string name="device_access_unlock_unsupported">이 휴대전화에서는 사용할 수 없음 · Android 13 미만에서는 화면 잠금 PIN이나 비밀번호를 자동으로 입력할 수 없어 잠금 상태에서 자동 실행할 수 없습니다. 먼저 직접 잠금을 해제하세요</string>
+</resources>

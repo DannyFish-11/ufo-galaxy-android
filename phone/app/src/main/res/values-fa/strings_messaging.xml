@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">کانال‌های پیام‌رسان</string>
+    <string name="messaging_channels_intro">WeChat، Telegram، Discord یا Slack را متصل کنید تا از هر دستگاهی به Mika پیام دهید و کارها را از راه دور اجرا کنید.</string>
+    <string name="messaging_channels_section">پلتفرم‌ها</string>
+    <string name="messaging_channels_connected_count">%1$d متصل</string>
+    <string name="messaging_channels_none_connected">متصل نیست</string>
+    <string name="messaging_wechat_subtitle">کنترل Mika از چت خصوصی WeChat</string>
+    <string name="messaging_telegram_subtitle">کنترل Mika از طریق پیام خصوصی ربات Telegram</string>
+    <string name="channel_unsupported_message">این نوع پیام هنوز پشتیبانی نمی‌شود. لطفاً متن یا تصویر بفرستید.</string>
+    <string name="channel_confirm_ask">Mika اول به تأیید تو نیاز دارد: %1$s\nبرای ادامه ۱ را بفرست؛ هر پاسخ دیگر یا پاسخ ندادن یعنی نه.</string>
+</resources>

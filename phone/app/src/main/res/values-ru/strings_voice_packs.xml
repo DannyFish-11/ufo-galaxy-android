@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Голосовые пакеты</string>
+    <string name="voice_packs_lead">Скачайте пакет, чтобы переводить речь в текст без интернета.</string>
+    <string name="voice_packs_entry_sub">После загрузки работает без интернета</string>
+    <string name="voice_pack_recommended">Рекомендуется</string>
+    <string name="voice_pack_languages_count">Языков: %1$d</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">Не загружен</string>
+    <string name="voice_pack_status_downloading">Загрузка</string>
+    <string name="voice_pack_status_downloading_percent">Загрузка: %1$d %%</string>
+    <string name="voice_pack_status_corrupt">Файлы повреждены — скачайте заново.</string>
+    <string name="voice_pack_download">Загрузить</string>
+    <string name="voice_pack_redownload">Загрузить заново</string>
+    <string name="voice_pack_update">Обновить</string>
+    <string name="voice_pack_cancel">Отмена</string>
+    <string name="voice_pack_delete">Удалить</string>
+    <string name="voice_pack_download_failed">Не удалось скачать. Попробуйте ещё раз.</string>
+    <string name="voice_pack_mirror">Загружать через зеркала</string>
+    <string name="voice_pack_mirror_note">Включите, если GitHub не открывается</string>
+    <string name="voice_pack_download_failed_mirror_off">Не удалось скачать. Включите зеркало ниже и попробуйте снова.</string>
+    <string name="voice_pack_metered_title">Загрузить через мобильный интернет?</string>
+    <string name="voice_pack_metered_body">Размер этого голосового пакета около %1$s. Сейчас вы в лимитной сети (например, мобильный интернет или точка доступа).</string>
+    <string name="voice_pack_metered_confirm">Всё равно загрузить</string>
+    <string name="voice_pack_delete_title">Удалить голосовой пакет?</string>
+    <string name="voice_pack_delete_body">«%1$s» будет удалён с этого телефона. Если он используется, голосовой ввод перейдёт на системное распознавание или другой пакет.</string>
+    <string name="voice_pack_no_space">Недостаточно места: нужно %1$s, свободно только %2$s.</string>
+    <string name="voice_pack_unsupported">Это устройство не может запустить этот голосовой пакет.</string>
+    <string name="voice_pack_not_started">Не удалось начать загрузку: возможно, загрузка или импорт уже идут, или нет доступной ссылки.</string>
+    <string name="voice_pack_delete_failed">Не удалось удалить всё. Попробуйте позже.</string>
+    <string name="voice_pack_needs_download">Нужно загрузить</string>
+    <string name="voice_pack_corrupt_error">Голосовой пакет повреждён. Загрузите его заново.</string>
+    <string name="voice_on_device_failed">Не удалось распознать речь офлайн. Повторите попытку.</string>
+    <string name="voice_go_voice_packs">Загрузить офлайн-голосовой пакет</string>
+    <string name="voice_packs_entry_manage">Скачать, удалить</string>
+    <string name="voice_packs_entry_more">Ещё доступно: %1$d</string>
+    <string name="voice_packs_installed">Скачано: %1$d</string>
+    <string name="voice_pack_row_installed">%1$s · Скачан</string>
+    <string name="voice_pack_row_update">%1$s · Есть новая версия</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · Отмена</string>
+    <string name="voice_pack_retry">Повторить</string>
+</resources>

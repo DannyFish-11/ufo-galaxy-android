@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>侧栏更新按钮 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:26px;max-width:1180px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:#5F6068;margin-bottom:8px;width:360px;line-height:1.5;min-height:36px}
+.phone{width:360px;height:470px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);position:relative}
+.status{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600}
+/* 侧栏刊头 */
+.head{height:68px;display:flex;align-items:center;padding:0 16px 0 24px}
+.logo{width:28px;height:28px;border-radius:8px;background:#1C1C1E;display:flex;align-items:center;justify-content:center}
+.logo i{width:12px;height:9px;border-radius:2px 2px 4px 4px;background:#fff}
+.word{font-size:20px;font-weight:500;margin-left:10px}
+.sp{flex:1}
+.gear{width:48px;height:48px;border-radius:24px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.gear .rd{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:6px;background:#E5483D;border:2px solid #fff}
+.upd{height:36px;border-radius:18px;background:#1C1C1E;color:#fff;display:flex;align-items:center;gap:6px;padding:0 14px 0 11px;font-size:14px;font-weight:500;margin-right:10px;flex:none}
+.upd.ring{outline:2px dashed #0A7CFF;outline-offset:4px}
+.entries{padding:10px 0 0}
+.en{display:flex;align-items:center;gap:16px;height:52px;padding:0 24px;font-size:16px}
+.en svg{flex:none}
+.sec{font-size:13px;color:#9A9BA3;padding:18px 24px 6px}
+.cv{height:44px;display:flex;align-items:center;padding:0 24px;font-size:15px;color:#2B2E34}
+/* 底部弹出 */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 22px}
+.grab{width:36px;height:4px;border-radius:2px;background:#D5D6DB;margin:0 auto 14px}
+.st{font-size:18px;font-weight:600}
+.ss{font-size:13px;color:#9A9BA3;margin-top:3px}
+.notes{background:#F4F5F7;border-radius:12px;padding:11px 12px;margin-top:12px;font-size:13px;line-height:21px;color:#5F6068}
+.btn{height:46px;border-radius:23px;background:#1C1C1E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;margin-top:14px}
+.btn.prog{background:#ECEDF0;color:#1C1C1E;position:relative;overflow:hidden}
+.btn.prog b{position:absolute;left:0;top:0;bottom:0;width:42%;background:#D7D8DD}
+.btn.prog span{position:relative;font-weight:500}
+.later{text-align:center;font-size:13px;color:#9A9BA3;padding:12px 0 0}
+.hint{font-size:12px;color:#9A9BA3;margin-top:8px;line-height:1.5;text-align:center}
+/* 关于页 */
+.pg{background:#F2F2F6;height:100%}
+.pgt{height:56px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600;gap:10px}
+.gc{background:#fff;border-radius:16px;margin:8px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:15px}
+.row+.row{border-top:.5px solid rgba(0,0,0,.08)}
+.row .rv{margin-left:auto;font-size:13px;color:#9A9BA3}
+.row .d2{font-size:12px;color:#9A9BA3;margin-top:2px}
+.sw{margin-left:auto;width:44px;height:26px;border-radius:13px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:10px;background:#fff}
+.ann{font-size:12px;color:#5F6068;margin-top:8px;width:360px;line-height:1.6}
+.ann b{color:#1C1C1E}
+.strike{color:#E5483D}
+</style></head><body>
+<h1>侧栏更新按钮 + 自动更新默认打开</h1>
+<div class="lead"><ul>
+<li><b>有新版时，侧栏顶部、设置齿轮左边出现一个黑色「更新」按钮</b>：侧栏里唯一一块实心黑色，一打开侧栏就能看到；写的是字不是图标，一看就知道点了是干什么。没有新版时不显示，刊头和现在一样。</li>
+<li><b>装好之前一直在</b>：点「以后再说」不会让它消失，想更新时随时能找到；装上新版后自动消失。</li>
+<li><b>齿轮上的红点不再表示有更新</b>：红点只留给「手机设置没做完」这类要处理的问题，不再一个红点表示三种意思。</li>
+<li><b>自动更新默认打开</b>：连着 Wi-Fi 时后台下载，所以大多数人点「更新」时安装包已经下好了，再点「安装更新」就行；没连 Wi-Fi 的点进去自己选下不下。<b>安装前一定会问</b>，不会自己装。</li>
+<li>聊天页顶部那条「Mika x 已下载 · 安装更新」提示条保留，作为第一次通知；没看到也没关系，侧栏里的按钮一直在。</li>
+</ul></div>
+
+<div class="grid">
+  <div>
+    <div class="cap">现在（对照）</div>
+    <div class="sub">有新版时只有齿轮右上角一个小红点，和「设置没做完」「有技能待确认」是同一个点。</div>
+    <div class="phone">
+      <div class="status"><span>10:23</span><span>100%</span></div>
+      <div class="head"><div class="logo"><i></i></div><div class="word">Mika</div><div class="sp"></div>
+        <div class="gear"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="rd"></span></div>
+      </div>
+      <div class="entries" id="ent1"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">改后 · 有新版</div>
+    <div class="sub">齿轮左边多一个黑色「更新」按钮。齿轮不再因为有新版显示红点。</div>
+    <div class="phone">
+      <div class="status"><span>10:23</span><span>100%</span></div>
+      <div class="head"><div class="logo"><i></i></div><div class="word">Mika</div><div class="sp"></div>
+        <div class="upd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>更新</div>
+        <div class="gear"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+      </div>
+      <div class="entries" id="ent2"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">点「更新」· 已在 Wi-Fi 下自动下好（最常见）</div>
+    <div class="sub">直接是「安装更新」，点了进系统安装页确认。</div>
+    <div class="phone">
+      <div class="status"><span>10:23</span><span>100%</span></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="st">发现新版本 0.1.59</div>
+        <div class="ss">当前 0.1.58 · 12 月 12 日发布 · 已下载</div>
+        <div class="notes">· 侧栏顶部新增「更新」按钮<br>· 任务卡片写它实际在做什么<br>· 取消任务后把已做到哪带回对话</div>
+        <div class="btn">安装更新</div>
+        <div class="later">以后再说</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">点「更新」· 还没下好（没连 Wi-Fi）</div>
+    <div class="sub">按钮写明大小，用户自己决定用流量下；下载中按钮变成进度条，下完变「安装更新」。</div>
+    <div class="phone">
+      <div class="status"><span>10:23</span><span>100%</span></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="st">发现新版本 0.1.59</div>
+        <div class="ss">当前 0.1.58 · 12 月 12 日发布</div>
+        <div class="notes">· 侧栏顶部新增「更新」按钮<br>· 任务卡片写它实际在做什么<br>· 取消任务后把已做到哪带回对话</div>
+        <div class="btn">下载更新 · 38 MB</div>
+        <div class="hint">连上 Wi-Fi 会自动下载</div>
+        <div class="later">以后再说</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">下载中</div>
+    <div class="sub">同一个弹窗，按钮里显示进度；关掉弹窗下载也继续。</div>
+    <div class="phone">
+      <div class="status"><span>10:23</span><span>100%</span></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="st">发现新版本 0.1.59</div>
+        <div class="ss">当前 0.1.58 · 12 月 12 日发布</div>
+        <div class="notes">· 侧栏顶部新增「更新」按钮<br>· 任务卡片写它实际在做什么<br>· 取消任务后把已做到哪带回对话</div>
+        <div class="btn prog"><b></b><span>正在下载 42%</span></div>
+        <div class="later">以后再说</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cap">关于页 · 自动更新默认打开</div>
+    <div class="sub">新装和以前没动过这个开关的人都是开着的；以前自己关掉的人保持关闭。</div>
+    <div class="phone">
+      <div class="pg">
+        <div class="status"><span>10:23</span><span>100%</span></div>
+        <div class="pgt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>关于 Mika</div>
+        <div class="gc">
+          <div class="row">检查更新<span class="rv">0.1.59 可更新 ›</span></div>
+          <div class="row"><div>自动更新<div class="d2">连着 Wi-Fi 时后台下载，装前会问</div></div><span class="sw"></span></div>
+        </div>
+        <div class="gc">
+          <div class="row">更新说明<span class="rv">›</span></div>
+          <div class="row">反馈问题<span class="rv">›</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const ic={
+ star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ doc:'<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M9 12h6M9 15.5h6"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'};
+const rows=[['star','常用任务'],['clock','定时任务'],['doc','文件'],['grid','更多 ›']];
+const html=rows.map(([k,t])=>`<div class="en"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round">${ic[k]}</svg>${t}</div>`).join('')+
+ '<div class="sec">最近</div><div class="cv">比较两款蓝牙耳机价格</div><div class="cv">明早 7 点的闹钟</div>';
+document.getElementById('ent1').innerHTML=html;document.getElementById('ent2').innerHTML=html;
+</script>
+</body></html>

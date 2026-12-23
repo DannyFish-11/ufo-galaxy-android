@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>手机操作：去掉「一键全部授权」，连上内置助手就自动授好；开屏广告开关挪到任务运行</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+h2{font-size:17px;font-weight:600;margin:30px 0 4px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;min-height:520px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px;position:relative}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden;position:relative}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap}
+.r .v.ok{color:#1F8A4C}.r .v.warn{color:#B8730A}.r .v.bad{color:#C4352B}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.hl{background:#FFF7D6}
+.foot{font-size:12.5px;color:#8A8B92;line-height:1.6;padding:10px 20px 14px;background:#F7F7F9}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.pin{position:absolute;right:-2px;width:22px;height:22px;border-radius:50%;background:#E5483D;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #F2F2F5}
+.rel{position:relative}
+.notes{margin-top:30px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+</style></head><body>
+<h1>手机操作：去掉「一键全部授权」，连上内置助手就自动授好</h1>
+<p class="lead">Mika 读短信、联系人这类数据前，本来就会先经内置助手补授权，所以按钮是多余的；它还像状态又像按钮，点了没反馈，内置助手没连上时白点。改后这页只回答两件事：Mika 能不能操作这台手机，能不能直接读手机数据。内置助手一连上就在后台把权限一次补齐，界面写的就是真的。「自动跳过开屏广告」挪到「任务运行 › 操作时」。按手机 dp 画，红圈对应下面的问题编号，黄底是改了的地方。</p>
+
+<h2>手机操作页</h2>
+<div class="row" id="page"></div>
+
+<h2>任务运行 › 操作时（接收挪过来的开关）</h2>
+<div class="row" id="work"></div>
+
+<div class="notes">
+<h4>问题 → 改法</h4>
+<ol>
+<li><b>「一键全部授权」像状态又像按钮</b>：标题是动作，右边是状态，点了没有「授权中」、做完也不说结果。→ 去掉按钮。内置助手连上时，Mika 在后台一次补齐；平时用到某类数据时照旧先补再读（现在就这样）。</li>
+<li><b>说明里的「这些数据」看不到是哪些</b>。→ 行的副标题直接写「短信、通话记录、联系人等 11 项」。说明脚注去掉。</li>
+<li><b>内置助手没连上时点了白点</b>，缺几项时还标成橙色，好像坏了。→ 状态只跟内置助手走：连着写「可以直接读」；没连时副标题写「先连上内置助手，才能直接读」，点了去内置助手页；这台手机本来没有的那类（比如健康）不数、不提，不算出问题。</li>
+<li><b>三组 4 行，「操作时」一组只有一个开关</b>。→「自动跳过开屏广告」是 Mika 操作手机时的行为，和常亮、静音、关动画同类，挪到「任务运行 › 操作时」；这页剩两组。</li>
+</ol>
+<h4>不变的</h4>
+<ul>
+<li>无障碍、内置助手两行和现在一样；内置助手页不动。</li>
+<li>授不上的权限照旧不影响原来的用法：Mika 打开对应的 App 去做。</li>
+<li>从设置搜索「开屏广告」「手机数据」照旧能定位到。</li>
+</ul>
+</div>
+
+<script>
+const I={
+ hand:'<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3 15.5a1.6 1.6 0 0 1 2.4-2.1L8 16"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ mute:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/>',
+ touch:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.8-2.4L4.5 15.5a1.6 1.6 0 0 1 2.4-2.1L9 15"/>',
+ skip:'<path d="M5 6l8 6-8 6z"/><path d="M17 6v12"/>',
+};
+const ic=k=>k?`<svg viewBox="0 0 24 24">${I[k]}</svg>`:'';
+const sw=on=>`<div class="sw ${on?'on':''}"></div>`;
+const r=(k,t,o={})=>`<div class="r ${o.hl?'hl':''}">${ic(k)}<div class="t"><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</div>${o.value?`<span class="v ${o.tone||''}">${o.value}</span>`:''}${o.right||''}${o.chev?'<span class="c">›</span>':''}</div>`;
+const card=(rows,foot)=>`<div class="card">${rows.join('')}${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+const lab=t=>`<div class="lab">${t}</div>`;
+const pin=(n,top)=>`<div class="pin" style="top:${top}px">${n}</div>`;
+const rel=(p,h)=>`<div class="rel">${p}${h}</div>`;
+const phone=(title,body)=>`<div class="phone"><div class="top">${title}</div>${body}</div>`;
+const col=(h,cap,ph)=>`<div class="col"><h3>${h}</h3>${ph}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+
+const statusRows=(ready)=>[
+  r('hand','无障碍服务',{value:'已开启'}),
+  r('link','内置助手',{sub:ready?'无线调试':null,value:ready?'已就绪':'未连接',tone:ready?'':'bad',chev:true}),
+];
+const before=lab('状态')+card(statusRows(true))
+ +lab('手机数据')+rel(pin(1,18)+pin(2,70),card([r('shield','一键全部授权',{value:'已全部授权',tone:'ok'})],'授权后 Mika 直接读写这些数据；不授权时照样经各 App 的界面去做。'))
+ +lab('操作时')+rel(pin(4,18),card([r('phone','自动跳过开屏广告',{right:sw(true)})]));
+const beforeMissing=lab('状态')+card(statusRows(false))
+ +lab('手机数据')+rel(pin(3,26),card([r('shield','一键全部授权',{sub:'没授权：短信、通话记录、联系人',value:'8/11',tone:'warn'})],'授权后 Mika 直接读写这些数据；不授权时照样经各 App 的界面去做。'))
+ +lab('操作时')+card([r('phone','自动跳过开屏广告',{right:sw(true)})]);
+
+const DATA='短信、通话记录、联系人等 11 项';
+const after=lab('Mika 怎么操作手机')+card(statusRows(true))
+ +lab('手机数据')+card([r('data','手机数据',{sub:DATA,value:'可以直接读',hl:true})]);
+const afterOff=lab('Mika 怎么操作手机')+card(statusRows(false))
+ +lab('手机数据')+card([r('data','手机数据',{sub:'先连上内置助手，才能直接读',chev:true,hl:true})]);
+const afterLack=lab('Mika 怎么操作手机')+card(statusRows(true))
+ +lab('手机数据')+card([r('data','手机数据',{sub:'短信、通话记录、联系人等 10 项',value:'可以直接读',hl:true})]);
+
+document.getElementById('page').innerHTML=
+ col('现在 · 都授好了','按钮和状态挤在一行，点了没反应',phone('手机操作',before))
+ +col('现在 · 内置助手没连','点了白点；缺的几项标成橙色',phone('手机操作',beforeMissing))
+ +col('改后 · 内置助手连着','两组；权限在后台已补齐',phone('手机操作',after))
+ +col('改后 · 内置助手没连','写清要先连，点了去内置助手页',phone('手机操作',afterOff))
+ +col('改后 · 这台手机没有健康数据','只数这台手机有的，没有的不提',phone('手机操作',afterLack));
+
+document.getElementById('work').innerHTML=
+ col('任务运行 › 操作时','开屏广告开关接在「直接操作小画面」后面',phone('任务运行',lab('操作时')+card([
+   r('sun','屏幕保持常亮',{right:sw(true)}),
+   r('mute','被操作的 App 静音',{right:sw(true)}),
+   r('spark','关掉系统动画',{sub:'整台手机生效，做完还原',right:sw(false)}),
+   r('touch','直接操作小画面',{sub:'在对话里的小窗上点、滑',right:sw(true)}),
+   r('skip','自动跳过开屏广告',{right:sw(true),hl:true}),
+   r('phone','同时操作手机',{value:'− 2 个 +'}),
+ ])));
+</script>
+</body></html>

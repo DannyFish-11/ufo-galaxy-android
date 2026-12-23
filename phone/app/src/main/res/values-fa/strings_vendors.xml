@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">گفتگو</string>
+    <string name="vendor_ability_image">تصویر</string>
+    <string name="vendor_ability_video">ویدیو</string>
+    <string name="vendor_ability_listen">شنیدن</string>
+    <string name="vendor_ability_speak">گفتن</string>
+    <string name="vendor_ability_realtime">بی‌درنگ</string>
+    <string name="vendor_ability_search">جستجو</string>
+    <string name="vendor_filter_all">همه</string>
+    <string name="vendor_filter_voice">صدا</string>
+    <string name="vendor_can">به کار می‌آید برای: %1$s</string>
+    <string name="vendor_device">این گوشی · رایگان</string>
+    <string name="vendor_search_hint">جستجوی سرویس</string>
+    <string name="vendor_added">افزوده شد</string>
+    <string name="vendor_separate">%1$s جداگانه راه‌اندازی می‌شود</string>
+    <string name="vendor_signin">ورود با حساب</string>
+    <string name="vendor_local">مدل‌های محلی</string>
+    <string name="vendor_custom">نشانی سفارشی</string>
+    <string name="vendor_custom_sub">واسط یا سرور خودتان: نشانی و کلید</string>
+    <string name="vendor_none">چیزی پیدا نشد</string>
+    <string name="vendor_unconnected">می‌تواند، افزوده نشده</string>
+    <string name="vendor_custom_url">نشانی دلخواه</string>
+    <string name="vendor_custom_url_hint">رله یا پراکسی: نشانی را خودتان وارد کنید</string>
+    <string name="vendor_test_reads_all">همهٔ مدل‌هایی که این کلید می‌تواند استفاده کند خوانده می‌شود</string>
+    <string name="vendor_step_listing">در حال خواندن فهرست مدل‌ها…</string>
+    <string name="vendor_step_listed">تعداد مدل‌ها: %1$d</string>
+    <string name="vendor_step_catalog">فهرست مدل ندارد؛ فهرست داخلی Mika استفاده می‌شود (%1$d)</string>
+    <string name="vendor_step_trying">بررسی اینکه %1$s می‌تواند ابزار صدا بزند</string>
+    <string name="vendor_saved_title">ذخیره شد · مدل‌ها: %1$d</string>
+    <string name="vendor_saved_catalog">این ارائه‌دهنده فهرست مدل ندارد، فهرست داخلی Mika استفاده می‌شود.</string>
+    <string name="vendor_saved_main">مدل اصلی: %1$s</string>
+    <string name="vendor_group_chat">گفتگو · %1$d</string>
+    <string name="vendor_group_other">کاربردهای دیگر · %1$d</string>
+    <string name="vendor_empty">هنوز ارائه‌دهنده‌ای نیست</string>
+    <string name="vendor_signin_note">از اشتراک یا اعتباری که از قبل پرداخت کرده‌اید استفاده کنید. کلید API لازم نیست.</string>
+</resources>

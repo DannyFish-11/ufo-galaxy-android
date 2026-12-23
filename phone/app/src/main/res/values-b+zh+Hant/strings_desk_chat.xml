@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">已加到「%1$s」</string>
+    <string name="desk_tool_answered">已回覆「%1$s」</string>
+    <string name="desk_tool_cancelled">已取消「%1$s」</string>
+    <string name="desk_reply_failed">剛才沒能回話，再說一次試試</string>
+    <string name="desk_thinking">在想</string>
+    <string name="desk_phase_running">在辦</string>
+    <string name="desk_phase_queued">排隊中</string>
+    <string name="desk_phase_queued_at">排隊中 · 第 %1$d 個</string>
+    <string name="desk_phase_needs_you">要你處理</string>
+    <string name="desk_phase_done">辦好了</string>
+    <string name="desk_phase_failed">沒辦成</string>
+    <string name="desk_phase_cancelled">已取消</string>
+    <string name="desk_tray_expand">展開在辦的事</string>
+    <string name="desk_tray_collapse">收起在辦的事</string>
+    <string name="chat_time_yesterday">昨天 %1$s</string>
+    <string name="desk_need_choose">要你選 · %1$s</string>
+    <string name="desk_need_answer">要你回答 · %1$s</string>
+    <string name="desk_need_takeover">要你接管 · %1$s</string>
+    <string name="desk_need_handle">要你處理 · %1$s</string>
+    <string name="desk_need_choose_foot">都不是？直接在下面打字或按住說。</string>
+    <string name="desk_need_answer_foot">直接在下面打字或按住說。</string>
+    <string name="desk_need_takeover_foot">你在畫面裡點完，我接著往下辦。</string>
+    <string name="desk_need_stop">停止這件事</string>
+    <string name="desk_tray_stop">停止</string>
+    <string name="chat_menu_tasks">本對話任務</string>
+    <string name="desk_tasks_empty">這個對話裡還沒派過事。</string>
+    <string name="desk_card_earlier">前面還有 %1$d 步</string>
+    <string name="desk_card_detail">查看過程 ›</string>
+    <string name="desk_pill_many">%1$d 件在辦</string>
+    <string name="desk_pill_waiting">· %1$d 件等你</string>
+    <string name="desk_card_preparing">正在準備</string>
+</resources>

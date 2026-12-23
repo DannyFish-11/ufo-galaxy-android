@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_completed_notification_channel">AI تېلېفونى ئاخىرلاشقانلىق ئۇقتۇرۇشى</string>
+    <string name="calls_completed_notification_title">AI تېلېفونغا جاۋاب بەردى</string>
+    <string name="calls_completed_notification_title_outgoing">AI نىڭ تېلېفون قىلىشى ئاخىرلاشتى</string>
+    <string name="calls_completed_notification_text">سۆزلىشىش تەپسىلاتىنى كۆرۈش ئۈچۈن چېكىڭ</string>
+    <string name="calls_summary_enable">سۆزلىشىش خۇلاسىسى، قىلىدىغان ئىشلار ۋە ئۇچۇرنىڭ دەسلەپكى نۇسخىسىنى ھاسىل قىلىش</string>
+    <string name="calls_summary_cloud_consent">ئېچىلغاندىن كېيىن، سۆزلىشىشنىڭ تېكىستكە ئايلاندۇرۇلغان نۇسخىسى خۇلاسىلەش ئۈچۈن نۆۋەتتە تاللانغان AI مودېل مۇلازىمىتىگە ئەۋەتىلىدۇ؛ ئەسلى تېكىست يەنىلا مۇشۇ تېلېفوندا شىفىرلىنىپ ساقلىنىدۇ. تاقالغاندا تېكىست نۇسخىسى ئەۋەتىلمەيدۇ.</string>
+    <string name="calls_summary_failed">خۇلاسە ھاسىل قىلىش مەغلۇپ بولدى، مۇشۇ سۆزلىشىش تەپسىلاتىدا قايتا سىنىغىلى بولىدۇ.</string>
+    <string name="calls_summary_generating">خۇلاسە ھاسىل قىلىۋاتىدۇ…</string>
+    <string name="calls_summary_retry">خۇلاسىنى قايتا سىناش</string>
+    <string name="calls_summary_purpose">سۆزلىشىش مەقسىتى</string>
+    <string name="calls_summary_highlights">سۆزلىشىشنىڭ مۇھىم نۇقتىلىرى</string>
+    <string name="calls_summary_conclusion">يەكۈن</string>
+    <string name="calls_summary_uncertainties">جەزملەنمىگەن ئىشلار</string>
+    <string name="calls_summary_actions">قىلىدىغان ئىشلار ۋە ھالىتى</string>
+    <string name="calls_summary_pending">بىر تەرەپ قىلىنىشنى كۈتۈۋاتىدۇ</string>
+    <string name="calls_summary_done">تاماملاندى</string>
+    <string name="calls_summary_unknown">جەزملىنىشنى كۈتۈۋاتىدۇ</string>
+</resources>

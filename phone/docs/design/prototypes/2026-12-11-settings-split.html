@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置瘦身 demo：我的东西进侧栏，设置只放配置</title>
+<!--
+  问题：设置首页约 25 行，功能（定时任务、文件、小应用……）、连接授权、偏好混在一起。
+  规则：侧栏放「我的东西」（会回来看、里面是自己的内容）；设置只放「改一次就不管」的配置；功能自己的配置进它自己的页面。
+-->
+<style>
+:root{
+  --bg:#FFFFFF;--fill:rgba(0,0,0,.039);--ink:#1C1C1E;--ink2:#5F6068;--ink3:#9A9BA3;--hair:rgba(0,0,0,.07);
+  --accent:#0A7CFF;--ok:#1F9D55;--okSoft:rgba(31,157,85,.12);--grouped:#F2F2F6;--card:#fff;
+  --page:#E8E8EC;--pageInk:#1C1C1E;--pageInk2:#5F6068;--pageCard:#fff;--bezel:#111;
+  --mv:#FF9F0A;--mvSoft:rgba(255,159,10,.14);--new:#0A7CFF;--newSoft:rgba(10,124,255,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--pageInk);font-family:-apple-system,"PingFang SC","Noto Sans SC","Roboto","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1800px;margin:0 auto;padding:28px 28px 60px}
+h1{font-size:22px;line-height:30px;font-weight:700}
+.lead{font-size:13.5px;line-height:21px;color:var(--pageInk2);margin:6px 0 18px;max-width:980px}
+.rule{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.rule div{background:var(--pageCard);border-radius:14px;padding:10px 14px;font-size:13px;line-height:19px;max-width:330px}
+.rule b{display:block;font-size:13.5px;margin-bottom:2px}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:34px}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-size:13px;font-weight:600;color:var(--pageInk2)}
+.cap em{font-style:normal;font-weight:400}
+.seg{display:inline-flex;background:rgba(0,0,0,.06);border-radius:10px;padding:2px}
+.seg button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 12px;border-radius:8px;cursor:pointer;color:var(--pageInk)}
+.seg button.on{background:var(--pageCard);box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.phone{width:390px;height:844px;border-radius:48px;padding:10px;background:var(--bezel);box-shadow:0 30px 70px rgba(0,0,0,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:22px}
+.sb{position:relative;z-index:5;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:600}
+.navh{position:absolute;bottom:7px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:4px;background:var(--ink);opacity:.85;z-index:40}
+.scroll{position:absolute;top:44px;bottom:0;left:0;right:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* 侧栏 */
+.drawer{position:absolute;top:0;bottom:0;left:0;width:328px;background:var(--bg);z-index:2}
+.peek{position:absolute;top:0;bottom:0;left:328px;right:0;background:#fafafa;border-left:1px solid var(--hair)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 10px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.logo i{width:34px;height:34px;border-radius:10px;background:#111;display:block;position:relative}
+.logo i:after{content:"";position:absolute;left:8px;top:10px;width:18px;height:12px;border:3px solid #fff;border-top:0;border-radius:0 0 3px 3px}
+.circ{width:40px;height:40px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center}
+.tiles3{display:flex;gap:8px;padding:2px 12px 10px}
+.tiles3 div{flex:1;height:70px;border-radius:14px;background:var(--fill);padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 12px 8px}
+.grid div{height:62px;border-radius:13px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11.5px;line-height:14px;color:var(--ink)}
+.grid svg.i{width:20px;height:20px}
+.dl{padding:2px 8px 4px;display:flex;flex-direction:column;gap:3px}
+.dl div{display:flex;align-items:center;gap:12px;height:44px;padding:0 10px;border-radius:12px;font-size:15px}
+.dl svg.i{width:20px;height:20px;color:var(--ink2)}
+.search{margin:2px 12px 8px;height:42px;border-radius:12px;border:1px solid var(--hair);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink3);font-size:15px}
+.search svg.i{width:18px;height:18px}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink3);padding:12px 18px 4px}
+.lbl span{color:var(--ink2);font-size:13px}
+.rec div{display:flex;justify-content:space-between;padding:0 18px;height:46px;align-items:center;font-size:16px}
+.rec div i{font-style:normal;color:var(--ink3);font-size:13px}
+.foot{position:absolute;bottom:0;left:0;right:0;height:78px;background:var(--bg);border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;padding:0 18px 14px}
+.foot b{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px}
+.foot span{font-size:13px;color:var(--ink2)}
+.foot span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+/* 设置 */
+.scr.set{background:var(--grouped)}
+.set .scroll{background:var(--grouped)}
+.th{display:flex;align-items:center;height:48px;padding:0 14px;font-size:17px;font-weight:600;justify-content:center;position:relative}
+.th svg{position:absolute;left:14px}
+.ssearch{margin:4px 14px 10px;height:38px;border-radius:11px;background:var(--card);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink3);font-size:15px}
+.ssearch svg.i{width:18px;height:18px}
+.state{margin:0 14px 4px;height:52px;border-radius:14px;background:var(--card);display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:600}
+.gl{font-size:13px;color:var(--ink3);padding:16px 26px 6px}
+.card{margin:0 14px;background:var(--card);border-radius:16px;overflow:hidden}
+.r{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 14px 0 16px;position:relative}
+.r+.r:before{content:"";position:absolute;top:0;left:52px;right:0;height:1px;background:var(--hair)}
+.r .t{flex:1;font-size:15.5px;padding:12px 0}
+.r .t small{display:block;font-size:12px;line-height:16px;color:var(--ink3);margin-top:2px}
+.r .v{font-size:14px;color:var(--ink3)}
+.r .ch{color:var(--ink3);font-size:18px;line-height:1}
+.sw{width:42px;height:26px;border-radius:13px;background:#111;position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw.off{background:#E3E3E8}.sw.off:after{right:auto;left:3px}
+.r.mv{background:var(--mvSoft)}
+.r.mv .tag{font-size:11px;color:#9A5A00;background:rgba(255,159,10,.18);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.hl{background:var(--newSoft)!important}
+.pad{height:40px}
+/* 去向表 */
+table{border-collapse:collapse;background:var(--pageCard);border-radius:16px;overflow:hidden;font-size:13px;line-height:19px;width:100%;max-width:1100px}
+th,td{text-align:left;padding:8px 14px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:top}
+th{font-size:12px;color:var(--pageInk2);font-weight:600;background:rgba(0,0,0,.02)}
+td.k{white-space:nowrap;font-weight:600}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:8px;white-space:nowrap}
+.p-d{background:var(--newSoft);color:#0A5FC2}.p-s{background:rgba(0,0,0,.05);color:#444}.p-f{background:var(--mvSoft);color:#9A5A00}
+h2{font-size:16px;margin:4px 0 10px}
+.legend{font-size:12.5px;color:var(--pageInk2);margin-bottom:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>设置瘦身：我的东西进侧栏，设置只放配置</h1>
+  <p class="lead">现在设置首页约 25 行，平时要用的功能（定时任务、文件、小应用、常用任务、记忆）和开通一次就不管的配置混在一起。改后：设置首页 17 行，全是配置；功能挪到侧栏；三个功能自己的配置项挪进它自己的页面。「高级」里面不动。</p>
+  <div class="rule">
+    <div><b>侧栏 = 我的东西</b>会回来看、里面是自己的内容：对话、项目、定时任务、小应用、文件、常用任务、记忆，以及浏览器、教 Mika、AI 电话。</div>
+    <div><b>设置 = 改一次就不管</b>模型、连接与授权、偏好、数据与隐私、系统。新功能默认不进设置首页。</div>
+    <div><b>功能的配置跟着功能走</b>小应用目录仓库进小应用页；跳过开屏广告进手机操作；启动时打开个人助手进个人助手页。</div>
+  </div>
+
+  <div class="row">
+    <div class="col"><div class="cap">侧栏 · <em>现在</em></div><div class="phone"><div class="scr" id="drawerNow"></div></div></div>
+    <div class="col">
+      <div class="cap">侧栏 · <em>改后</em> &nbsp;<span class="seg" id="dseg"><button class="on" data-v="grid">A 格子</button><button data-v="list">B 列表</button></span></div>
+      <div class="phone"><div class="scr" id="drawerNew"></div></div>
+    </div>
+    <div class="col"><div class="cap">设置 · <em>现在（橙色 = 要挪走的）</em></div><div class="phone"><div class="scr set" id="setNow"></div></div></div>
+    <div class="col"><div class="cap">设置 · <em>改后</em></div><div class="phone"><div class="scr set" id="setNew"></div></div></div>
+  </div>
+
+  <h2>每一项去哪儿</h2>
+  <div class="legend">去向：<i style="background:var(--newSoft)"></i>侧栏 <i style="background:rgba(0,0,0,.06)"></i>留在设置（可能换组） <i style="background:var(--mvSoft)"></i>进功能自己的页面</div>
+  <table id="map"><tr><th>设置里现在这一行</th><th>现在在哪</th><th>去哪</th><th>为什么</th></tr></table>
+</div>
+
+<script>
+const P={
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ clip:'<path d="M20 11.5l-7.8 7.8a5 5 0 01-7.1-7.1l8.2-8.2a3.3 3.3 0 014.7 4.7l-8.2 8.2a1.7 1.7 0 01-2.4-2.4l7.4-7.4"/>',
+ chats:'<path d="M4 6.5A2.5 2.5 0 016.5 4h7A2.5 2.5 0 0116 6.5v4a2.5 2.5 0 01-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 014 10.5z"/><path d="M16 9h1.5A2.5 2.5 0 0120 11.5v4a2.5 2.5 0 01-2 2.4V20l-3-2h-3a2.5 2.5 0 01-2.4-1.8"/>',
+ ripple:'<circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8"/>',
+ apps:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>',
+ moon:'<path d="M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z"/>',
+ bubble:'<path d="M12 4a8 8 0 00-6.9 12L4 20l4.1-1.1A8 8 0 1012 4z"/>',
+ bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/>',
+ heart:'<path d="M12 19.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10-7.5 10z"/>',
+ archive:'<rect x="3.5" y="4.5" width="17" height="4.5" rx="1"/><path d="M5 9v9.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V9M10 13h4"/>',
+ shield:'<path d="M12 3.5l7 2.6v5.4c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.1z"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0112 6c5 0 8.5 4.5 9 6-.3.8-1.3 2.4-2.9 3.8M6.4 7.5C4.6 8.8 3.4 10.6 3 12c.5 1.5 4 6 9 6 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 015.2 5.2l-2.3-.6-1.6 1.6.6 2.3a4 4 0 01-5.2-5.2L5 15.9 8.1 19l6.2-6.2"/>',
+ power:'<path d="M12 3.5v8M7 6.3a7.5 7.5 0 1010 0"/>',
+ info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
+ hand:'<path d="M8 13V6.5a1.5 1.5 0 013 0V11M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7.5c0 3.6-2.6 6.5-6 6.5-2.3 0-3.7-1-5-3l-2.2-3.6a1.5 1.5 0 012.6-1.5L8 13"/>',
+ handset:'<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 006 6l1.5-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/>',
+ edit:'<path d="M4 20h16M6 16.5L15.5 7l2.5 2.5L8.5 19H6z"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.3 1.6-1.4 2.4 1.4 2.4-2.3 1.6-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.3-1.6 1.4-2.4-1.4-2.4 2.3-1.6.6-2.7 2.7.6z"/>',
+ star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
+const sb='<div class="sb"><span>00:22</span><span>100</span></div>';
+const recent=['查看手机电量','查看设置各项状态','屏幕亮度调整','查看电池电量','每日八点天气查询计划','明早6点查手机电量','每日早8点天气提醒','应用存储占用排名','青柠商城售后政策查询','快递上门取件预约'];
+const recHtml=n=>'<div class="rec">'+recent.slice(0,n).map((t,i)=>`<div>${t}<i>${i?'昨天':'0:16'}</i></div>`).join('')+'</div>';
+const foot=`<div class="foot"><b>${ic('gear')}设置</b><span>一切就绪</span></div>`;
+const head=`<div class="dh"><div class="logo"><i></i>Mika</div><div class="circ">${ic('edit')}</div></div>`;
+
+function drawerNow(){
+  return sb+`<div class="peek"></div><div class="drawer" style="top:44px">${head}
+  <div class="tiles3"><div>${ic('globe')}浏览器</div><div>${ic('hand')}教 Mika</div><div>${ic('handset')}AI 电话</div></div>
+  <div class="search">${ic('search')}搜索对话</div>
+  <div class="lbl">项目<span>＋ 新建项目</span></div>
+  <div class="lbl">最近</div>${recHtml(10)}${foot}</div><div class="navh"></div>`;
+}
+const mine=[['clock','定时任务'],['apps','小应用'],['clip','文件'],['star','常用任务'],['heart','记忆与技能']];
+const tools=[['globe','浏览器'],['hand','教 Mika'],['handset','AI 电话']];
+function drawerNew(mode){
+  let top;
+  if(mode==='grid'){
+    const cell=([i,t],moved)=>`<div${moved?' class="hl"':''}>${ic(i)}${t}</div>`;
+    top=`<div class="grid">${[...mine.slice(0,4).map(m=>cell(m,1)),...tools.map(m=>cell(m,0)),cell(mine[4],1)].join('')}</div>`;
+  }else{
+    top=`<div class="tiles3"><div>${ic('globe')}浏览器</div><div>${ic('hand')}教 Mika</div><div>${ic('handset')}AI 电话</div></div>
+    <div class="dl">${mine.map(([i,t])=>`<div class="hl">${ic(i)}${t}</div>`).join('')}</div>`;
+  }
+  return sb+`<div class="peek"></div><div class="drawer" style="top:44px">${head}${top}
+  <div class="search">${ic('search')}搜索对话</div>
+  <div class="lbl">项目<span>＋ 新建项目</span></div>
+  <div class="lbl">最近</div>${recHtml(mode==='grid'?8:5)}${foot}</div><div class="navh"></div>`;
+}
+
+// [icon, 名字, 值或控件, 去向标记]  控件: '>' 箭头, 'on'/'off' 开关
+const now=[
+ ['模型',[['spark','模型','DeepSeek']]],
+ ['能力',[['phone','手机操作','可用'],['clock','定时任务','',1],['clip','文件','',1],['chats','消息渠道','未连接'],['ripple','主动能力',''],['apps','小应用','',1],['globe','小应用目录仓库','未设置',2]]],
+ ['偏好',[['moon','任务运行',''],['bubble','悬浮胶囊','一直显示'],['globe','语言与外观','跟随系统'],['chats','人格','默认'],['bell','通知','正常'],['spark','启动时打开个人助手','off',2],['phone','自动跳过开屏广告','on',2]]],
+ ['数据',[['heart','记忆与技能','',1],['archive','备份与数据',''],['archive','自动归档对话','已关闭'],['bubble','常用任务','',1],['shield','应用访问',''],['shield','短信验证码登录',''],['eyeoff','保留运行截图','on']]],
+ ['高级',[['wrench','高级','']]],
+ [null,[['power','暂停 Mika','运行中']]],
+ [null,[['info','关于 Mika','0.1.58']]],
+];
+const after=[
+ ['模型',[['spark','模型','DeepSeek']]],
+ ['连接与授权',[['phone','手机操作','可用'],['shield','应用访问',''],['shield','短信验证码登录',''],['ripple','主动能力',''],['chats','消息渠道','未连接']]],
+ ['偏好',[['moon','任务运行',''],['bubble','悬浮胶囊','一直显示'],['globe','语言与外观','跟随系统'],['chats','人格','默认'],['bell','通知','正常']]],
+ ['数据与隐私',[['archive','备份与数据',''],['archive','自动归档对话','已关闭'],['eyeoff','保留运行截图','on']]],
+ ['系统',[['wrench','高级',''],['power','暂停 Mika','运行中'],['info','关于 Mika','0.1.58']]],
+];
+const tagTxt={1:'→ 侧栏',2:'→ 功能页'};
+function rows(list,mark){
+  return list.map(([i,t,v,m])=>{
+    const ctl=v==='on'?'<span class="sw"></span>':v==='off'?'<span class="sw off"></span>':`<span class="v">${v||''}</span><span class="ch">›</span>`;
+    const mv=mark&&m;
+    return `<div class="r${mv?' mv':''}">${ic(i)}<div class="t">${t}</div>${mv?`<span class="tag">${tagTxt[m]}</span>`:''}${ctl}</div>`;
+  }).join('');
+}
+function settings(groups,mark){
+  const n=groups.reduce((a,g)=>a+g[1].length,0);
+  return sb+`<div class="scroll"><div class="th">${ic('back')}设置</div>
+  <div class="ssearch">${ic('search')}搜索设置</div>
+  <div class="state">${ic('check')}一切就绪</div>
+  ${groups.map(([g,l])=>(g?`<div class="gl">${g}</div>`:'<div style="height:12px"></div>')+`<div class="card">${rows(l,mark)}</div>`).join('')}
+  <div class="gl" style="text-align:center;padding-top:22px">首页共 ${n} 行</div><div class="pad"></div></div><div class="navh"></div>`;
+}
+
+const map=[
+ ['定时任务','能力','d','侧栏','用户自己建的一批任务，会回来看、改、停'],
+ ['文件','能力','d','侧栏','用户自己的文件库'],
+ ['小应用','能力','d','侧栏','用户自己的小应用，天天会打开'],
+ ['常用任务','数据','d','侧栏','用户存下来的任务，点一下就用'],
+ ['记忆与技能','数据','d','侧栏','Mika 知道的、学会的，用户会回来看和删'],
+ ['个人助手','能力（开关开着才显示）','d','侧栏','独立的对话入口，和对话同一层'],
+ ['小应用目录仓库','能力','f','小应用页底部','只跟小应用有关的一项配置'],
+ ['启动时打开个人助手','偏好','f','个人助手页','只跟个人助手有关'],
+ ['自动跳过开屏广告','偏好','f','手机操作页','属于 Mika 替你操作手机的行为'],
+ ['手机操作','能力','s','连接与授权','开通无障碍、手机助手，开好就不管'],
+ ['应用访问','数据','s','连接与授权','哪些 App 让 Mika 碰，是授权不是数据'],
+ ['短信验证码登录','数据','s','连接与授权','是一项授权'],
+ ['主动能力','能力','s','连接与授权','主要是读哪些 App 的通知、隐私确认'],
+ ['消息渠道','能力','s','连接与授权','接微信、Telegram 等，接好就不管'],
+ ['任务运行 / 悬浮胶囊 / 语言与外观 / 人格 / 通知','偏好','s','偏好（不变）','偏好'],
+ ['备份与数据 / 自动归档对话 / 保留运行截图','数据','s','数据与隐私','真正的数据项留下，组名补上「隐私」'],
+ ['高级 / 暂停 Mika / 关于 Mika','三个独立块','s','系统（合成一组）','少三块卡片，页面更整齐；高级里面不动'],
+];
+const pill={d:'<span class="pill p-d">侧栏</span>',s:'<span class="pill p-s">设置</span>',f:'<span class="pill p-f">功能页</span>'};
+document.getElementById('map').insertAdjacentHTML('beforeend',map.map(([k,a,t,b,w])=>`<tr><td class="k">${k}</td><td>${a}</td><td>${pill[t]} ${b}</td><td>${w}</td></tr>`).join(''));
+
+document.getElementById('drawerNow').innerHTML=drawerNow();
+document.getElementById('setNow').innerHTML=settings(now,true);
+document.getElementById('setNew').innerHTML=settings(after,false);
+const dn=document.getElementById('drawerNew');
+function showDrawer(v){dn.innerHTML=drawerNew(v);document.querySelectorAll('#dseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+document.querySelectorAll('#dseg button').forEach(b=>b.onclick=()=>showDrawer(b.dataset.v));
+showDrawer('grid');
+</script>
+</body>
+</html>

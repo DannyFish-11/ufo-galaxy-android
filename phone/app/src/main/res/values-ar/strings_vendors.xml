@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">دردشة</string>
+    <string name="vendor_ability_image">صور</string>
+    <string name="vendor_ability_video">فيديو</string>
+    <string name="vendor_ability_listen">استماع</string>
+    <string name="vendor_ability_speak">نطق</string>
+    <string name="vendor_ability_realtime">فوري</string>
+    <string name="vendor_ability_search">بحث</string>
+    <string name="vendor_filter_all">الكل</string>
+    <string name="vendor_filter_voice">صوت</string>
+    <string name="vendor_can">يصلح لـ: %1$s</string>
+    <string name="vendor_device">هذا الهاتف · مجاني</string>
+    <string name="vendor_search_hint">ابحث عن مزوّد</string>
+    <string name="vendor_added">مُضاف</string>
+    <string name="vendor_separate">%1$s يحتاج إعدادًا منفصلًا</string>
+    <string name="vendor_signin">تسجيل الدخول بحساب</string>
+    <string name="vendor_local">نماذج محلية</string>
+    <string name="vendor_custom">واجهة مخصصة</string>
+    <string name="vendor_custom_sub">وسيط أو خادم خاص: أدخل العنوان والمفتاح</string>
+    <string name="vendor_none">لا نتائج</string>
+    <string name="vendor_unconnected">يستطيع، غير مُضاف</string>
+    <string name="vendor_custom_url">عنوان مخصص</string>
+    <string name="vendor_custom_url_hint">وسيط أو وكيل: اكتب العنوان بنفسك</string>
+    <string name="vendor_test_reads_all">يقرأ كل النماذج التي يمكن لهذا المفتاح استخدامها</string>
+    <string name="vendor_step_listing">جارٍ قراءة قائمة النماذج…</string>
+    <string name="vendor_step_listed">عدد النماذج: %1$d</string>
+    <string name="vendor_step_catalog">لا توجد قائمة نماذج، تُستخدم قائمة Mika المدمجة (%1$d)</string>
+    <string name="vendor_step_trying">نجرّب هل يستطيع %1$s استدعاء الأدوات</string>
+    <string name="vendor_saved_title">تم الحفظ · النماذج: %1$d</string>
+    <string name="vendor_saved_catalog">هذا المزوّد لا يوفّر قائمة نماذج، لذا تُستخدم قائمة Mika المدمجة.</string>
+    <string name="vendor_saved_main">النموذج الرئيسي: %1$s</string>
+    <string name="vendor_group_chat">دردشة · %1$d</string>
+    <string name="vendor_group_other">استخدامات أخرى · %1$d</string>
+    <string name="vendor_empty">لا يوجد مزوّدون بعد</string>
+    <string name="vendor_signin_note">استخدم اشتراكًا أو رصيدًا تدفع له بالفعل. لا حاجة إلى مفتاح API.</string>
+</resources>

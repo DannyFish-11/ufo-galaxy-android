@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">Em celulares OPPO, OnePlus e realme: nas Opções do desenvolvedor, ative “Desativar monitoramento de permissões” e tente de novo.</string>
+    <string name="rec_hint_xiaomi">Em celulares Xiaomi, Redmi e POCO: nas Opções do desenvolvedor, ative “Depuração USB (configurações de segurança)” e tente de novo.</string>
+    <string name="rec_hint_generic">Nas Opções do desenvolvedor, procure um interruptor de segurança ligado à depuração USB ou ao monitoramento de permissões (como “Depuração USB (configurações de segurança)” ou “Desativar monitoramento de permissões”), permita que a depuração conceda permissões e tente de novo.</string>
+</resources>

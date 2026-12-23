@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">Ditambahkan ke “%1$s”</string>
+    <string name="desk_tool_answered">Dijawab di “%1$s”</string>
+    <string name="desk_tool_cancelled">“%1$s” dibatalkan</string>
+    <string name="desk_reply_failed">Barusan tidak bisa membalas. Coba ulangi?</string>
+    <string name="desk_thinking">Berpikir</string>
+    <string name="desk_phase_running">Dikerjakan</string>
+    <string name="desk_phase_queued">Antre</string>
+    <string name="desk_phase_queued_at">Antre · ke-%1$d</string>
+    <string name="desk_phase_needs_you">Perlu kamu</string>
+    <string name="desk_phase_done">Selesai</string>
+    <string name="desk_phase_failed">Tidak berhasil</string>
+    <string name="desk_phase_cancelled">Dibatalkan</string>
+    <string name="desk_tray_expand">Tampilkan tugas</string>
+    <string name="desk_tray_collapse">Sembunyikan tugas</string>
+    <string name="chat_time_yesterday">Kemarin %1$s</string>
+    <string name="desk_need_choose">Pilih satu · %1$s</string>
+    <string name="desk_need_answer">Perlu jawabanmu · %1$s</string>
+    <string name="desk_need_takeover">Ambil alih · %1$s</string>
+    <string name="desk_need_handle">Perlu kamu · %1$s</string>
+    <string name="desk_need_choose_foot">Bukan semuanya? Ketik di bawah atau tahan untuk bicara.</string>
+    <string name="desk_need_answer_foot">Ketik di bawah atau tahan untuk bicara.</string>
+    <string name="desk_need_takeover_foot">Setelah kamu selesai di layar, aku lanjutkan.</string>
+    <string name="desk_need_stop">Hentikan tugas ini</string>
+    <string name="desk_tray_stop">Hentikan</string>
+    <string name="chat_menu_tasks">Tugas di obrolan ini</string>
+    <string name="desk_tasks_empty">Belum ada tugas yang dikirim di obrolan ini.</string>
+    <string name="desk_card_earlier">%1$d langkah sebelumnya</string>
+    <string name="desk_card_detail">Lihat proses ›</string>
+    <string name="desk_pill_many">%1$d sedang berjalan</string>
+    <string name="desk_pill_waiting">· %1$d perlu Anda</string>
+    <string name="desk_card_preparing">Bersiap</string>
+</resources>

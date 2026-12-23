@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">قىسقۇچ زىيارىتى</string>
+    <string name="device_dirs_group">مۇكا ئوقۇيالايدىغان قىسقۇچلار</string>
+    <string name="device_dirs_entry">قىسقۇچ زىيارىتى</string>
+    <string name="device_dirs_folder">تېلېفون قىسقۇچلىرى</string>
+    <string name="device_dirs_add">قىسقۇچ قوشۇش</string>
+    <string name="device_dirs_available">ئوقۇغىلى بولىدۇ</string>
+    <string name="device_dirs_description">قىسقۇچ تونۇشتۇرۇشى</string>
+    <string name="device_dirs_download">چۈشۈرۈش قىسقۇچىدىكى ھۆججەتلەرنى ئوقۇش</string>
+    <string name="device_dirs_download_note">مۇكا پەقەت Download دىكى بىۋاسىتە ساقلانغان ھۆججەتلەرنى ئوقۇيدۇ. تارماق قىسقۇچلار ئۆز ئىچىگە ئالمايدۇ. ئىچكى ياردەمچى كېرەك.</string>
+    <string name="device_dirs_disconnected">ئىچكى ياردەمچى ئۇلانغانغا قەدەر ئىشلىتىلمەيدۇ</string>
+    <string name="device_dirs_unreadable">ئوقۇغىلى بولمايدۇ</string>
+    <string name="device_dirs_repick">قايتا تاللاش</string>
+    <string name="device_dirs_remove">چىقىرىۋېتىش</string>
+    <string name="device_dirs_save">ساقلاش</string>
+    <string name="device_dirs_cancel">بىكار قىلىش</string>
+    <string name="device_dirs_footer">تاللانغان قىسقۇچلارنى مۇكا ئوقۇيالايدۇ؛ يېزىشقا ئىجازەت بېرىلگەنلىرىگە تېكىستنىمۇ ساقلىيالايدۇ.</string>
+    <string name="device_dirs_write_failed">مۇندەرىجە تەڭشىكىنى ساقلىغىلى بولمىدى، ئەپنى قايتا قوزغىتىپ قايتا سىناڭ.</string>
+    <string name="device_dirs_internal">ئىچكى ساقلىغۇچ</string>
+    <string name="device_dirs_remove_hint">بۇ قىسقۇچقا بولغان زىيارەت ئىجازىتىنى چىقىرىۋېتەمسىز؟ ئاللىبۇرۇن ئەكىرگەن ھۆججەتلەر يەنىلا ئىشلىتىلىدۇ.</string>
+    <string name="device_dirs_allow_write">يېزىشقا ئىجازەت بېرىش</string>
+    <string name="device_dirs_provider_read_only">سىستېما بۇ قىسقۇچنى پەقەت ئوقۇشقىلا ئىجازەت بېرىدۇ.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="one">%1$d قىسقۇچ</item>
+        <item quantity="other">%1$d قىسقۇچ</item>
+    </plurals>
+</resources>

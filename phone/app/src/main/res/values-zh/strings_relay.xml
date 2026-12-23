@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">配对远程网关</string>
+    <string name="relay_pair_sub">在网关网页生成配对码，再填写下方信息。</string>
+    <string name="relay_gateway">网关地址</string>
+    <string name="relay_code">配对码</string>
+    <string name="relay_code_hint">网关生成的一次性配对码</string>
+    <string name="relay_pair">配对网关</string>
+    <string name="relay_busy">请稍候…</string>
+    <string name="relay_enable">允许远程访问</string>
+    <string name="relay_disabled">已配对，远程访问未开启</string>
+    <string name="relay_online">网关已连接，等待 CLI / MCP 请求</string>
+    <string name="relay_connecting">正在连接远程网关…</string>
+    <string name="relay_offline">连接已断开，正在自动重连</string>
+    <string name="relay_unauthorized">配对已失效或被撤销，请重新配对网关</string>
+    <string name="relay_copy_address">复制 MCP 地址</string>
+    <string name="relay_client_help">将配置复制到电脑上的 MCP 客户端即可连接。</string>
+    <string name="relay_unpair">解除网关配对</string>
+    <string name="relay_unpair_body">断开此手机与网关的配对，需要网络连接。手机访问令牌保持不变。</string>
+    <string name="relay_failed">未能完成，请检查网关地址、网络和配对码。解除配对失败时，远程访问已关闭；请重试或在网关撤销这台手机。</string>
+    <string name="relay_pair_rejected">网关拒绝了该配对码：可能填错、已过期或已被使用。请在网关重新生成配对码后再试。</string>
+    <string name="relay_pair_rate_limited">网关收到的配对请求太多，拒绝了这一次。请等一分钟后再试。</string>
+    <string name="relay_incompatible">请将 Mika 与网关更新到匹配的版本</string>
+    <string name="relay_intro">网关将原本通过 Wi-Fi / 局域网发送的 CLI 和 MCP 请求转发到手机，实现远程访问。使用前，需在自有公网服务器上部署网关。</string>
+    <string name="relay_web_new_code">换一个</string>
+    <string name="relay_web_approved">%1$s授权</string>
+    <string name="relay_web_used">%1$s用过</string>
+    <string name="relay_web_remove">移除</string>
+    <string name="ts_starting">正在连接 Tailscale…</string>
+    <string name="ts_wait_funnel">已登录 %1$s，还差公网访问</string>
+    <string name="ts_failed">连接出错，正在重试</string>
+    <string name="ts_login_title">登录 Tailscale</string>
+    <string name="ts_login_sub">在浏览器里登录或注册（免费），这台手机会加入你的 Tailscale 网络。</string>
+    <string name="ts_login">去登录</string>
+    <string name="ts_funnel">去开启</string>
+    <string name="ts_logout">退出 Tailscale</string>
+    <string name="ts_logout_body">这台手机会退出你的 Tailscale 网络，地址随之失效，远程访问关上；网页版 AI 的授权一并撤销。</string>
+    <string name="ts_cancel">先不开</string>
+    <string name="ts_funnel_pending">还差一步</string>
+    <string name="ts_funnel_body">已登录 %1$s。在打开的网页上点「Enable Funnel」，这台手机就有公网地址了。只要做一次。</string>
+    <string name="ts_ready_title">任何地方都能连</string>
+    <string name="ts_ready_sub">经 Tailscale · %1$s</string>
+    <string name="ts_logout_sub">远程连接关掉，网页版 AI 的授权一起撤销</string>
+    <string name="relay_use_gateway">用自己的服务器（自建网关）</string>
+    <string name="relay_use_tailscale">改用 Tailscale</string>
+</resources>

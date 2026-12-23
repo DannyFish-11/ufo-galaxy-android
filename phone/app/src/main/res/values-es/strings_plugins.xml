@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">Plugins</string>
+    <string name="plugins_trust">Instala solo plugins de confianza.</string>
+    <string name="plugins_install_sub">Elige un zip de plugin</string>
+    <string name="plugins_installed">Instalados</string>
+    <string name="plugins_install">Instalar plugin</string>
+    <string name="plugins_installing">Instalando…</string>
+    <string name="plugins_enabled">Activado</string>
+    <string name="plugins_skills">Habilidades</string>
+    <string name="plugins_no_skills">Sin habilidades</string>
+    <string name="plugins_permissions">Permisos</string>
+    <string name="plugins_none">Ninguno</string>
+    <string name="plugins_version">Versión %1$s</string>
+    <string name="plugins_uninstall">Desinstalar</string>
+    <string name="plugins_uninstall_body">¿Quitar este plugin y sus habilidades? Las conversaciones y los recuerdos no se ven afectados.</string>
+    <string name="plugins_install_failed">Error de instalación: %1$s</string>
+    <string name="plugins_unsupported_in_version">Esta versión solo admite plugins que contienen habilidades.</string>
+    <string name="plugins_error_too_new">Este plugin necesita una versión más reciente de Mika.</string>
+    <string name="plugins_error_unsafe">El paquete contiene una ruta no segura y fue rechazado.</string>
+    <string name="plugins_error_too_large">El paquete es demasiado grande.</string>
+    <string name="plugins_error_missing_manifest">El paquete no tiene manifest.json en su raíz.</string>
+    <string name="plugins_error_invalid">El paquete no es un plugin válido.</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="one">%1$d habilidad</item>
+        <item quantity="many">%1$d habilidades</item>
+        <item quantity="other">%1$d habilidades</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="one">%1$d plugin</item>
+        <item quantity="many">%1$d plugins</item>
+        <item quantity="other">%1$d plugins</item>
+    </plurals>
+    <string name="env_vars_title">Variables de entorno</string>
+    <string name="env_vars_sub">Para scripts de plugins</string>
+    <string name="env_vars_add">Añadir variable</string>
+    <string name="env_vars_name">Nombre</string>
+    <string name="env_vars_value">Valor</string>
+    <string name="env_vars_empty">Aún no hay variables de entorno</string>
+    <string name="env_vars_empty_sub">Las variables añadidas aquí se pasan a los scripts de plugins y a los ganchos de indicación cuando se ejecutan.</string>
+    <string name="env_vars_edit">Editar variable</string>
+    <string name="env_vars_delete_title">¿Eliminar variable?</string>
+    <string name="env_vars_delete_body">¿Quitar «%1$s»? Los scripts de plugins y los ganchos de indicación dejarán de recibirla.</string>
+    <string name="env_vars_value_hidden">Valor oculto</string>
+    <string name="env_vars_name_placeholder">p. ej., MIKA_TRANSLATE_KEY</string>
+    <string name="env_vars_name_invalid">El nombre no puede contener «=» ni saltos de línea.</string>
+    <string name="env_vars_overwrite_hint">Ya existe una variable con este nombre y se reemplazará.</string>
+    <string name="plugins_disclosure_title">Qué puede hacer este complemento</string>
+    <string name="plugins_disclosure_prompt">Reescribe la indicación del sistema</string>
+    <string name="plugins_disclosure_reads">Sus scripts se ejecutan como Mika: pueden leer tus conversaciones, memoria y claves de modelo, y cambiar los datos y ajustes de Mika. Consérvalo solo si confías en él.</string>
+    <string name="plugins_rules">Reglas de indicación</string>
+    <string name="plugins_rules_view">Ver</string>
+    <string name="plugins_rules_restore">Restaurar predeterminado</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">Read and write</string>
+    <string name="folder_grant_error">Could not access the folder. Choose a readable folder and try again.</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">通话人设</string>
+    <string name="call_persona_none_sub">用 Mika 平常的说法</string>
+    <string name="call_persona_none">不用人设</string>
+    <string name="call_persona_intro">中文电话里，Mika 可以按你选的人设说话，并用上你允许的个人资料。只用于中文电话，其他语言的电话不受影响。</string>
+    <string name="call_persona_honest">被认真问是不是机器人时，Mika 会如实说自己是 AI。</string>
+    <string name="call_persona_owner_name">怎么称呼你</string>
+    <string name="call_persona_owner_name_empty">未填</string>
+    <string name="call_persona_owner_name_note">电话里提到你时怎么说，比如姓加先生、女士。人设卡里的 {owner} 会换成它。</string>
+    <string name="call_persona_cards">人设卡</string>
+    <string name="call_persona_card_add">新建人设卡</string>
+    <string name="call_persona_card_edit">编辑人设卡</string>
+    <string name="call_persona_card_delete">删除</string>
+    <string name="call_persona_card_note">卡上的文字会直接交给模型，请用中文写；{owner} 会换成你的称呼。下面的常用句拨号时就先合成好，空着的由模型现想。</string>
+    <string name="call_persona_card_name">名称</string>
+    <string name="call_persona_card_who">人设（年龄、性格、口头语）</string>
+    <string name="call_persona_card_examples">说话样本（可选）</string>
+    <string name="call_persona_card_lines">常用句</string>
+    <string name="call_persona_card_hear">对方问听不听得到</string>
+    <string name="call_persona_card_wait">对方让稍等</string>
+    <string name="call_persona_card_whoami">对方问你是谁</string>
+    <string name="call_persona_card_thinking">想一下时先说</string>
+    <string name="call_persona_card_okay">接话时先说</string>
+    <string name="call_persona_profile">机主资料</string>
+    <string name="call_persona_profile_note">只有打开的项会告诉模型，而且只在你自己发起的电话里用；空着的当没有。</string>
+    <string name="call_persona_profile_empty">未填</string>
+    <string name="call_persona_profile_add">添加一项</string>
+    <string name="call_persona_profile_edit">修改资料</string>
+    <string name="call_persona_profile_key">名称</string>
+    <string name="call_persona_profile_value">内容</string>
+    <string name="call_persona_profile_delete">删除这项</string>
+    <string name="call_persona_save_failed">没能保存，请再试一次。</string>
+    <string name="call_persona_load_failed">已存的人设设置读不出来，暂时不能修改。</string>
+</resources>

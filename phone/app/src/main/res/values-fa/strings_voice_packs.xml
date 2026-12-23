@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">بسته‌های صوتی</string>
+    <string name="voice_packs_lead">با دانلود، بدون اینترنت هم گفتار به متن تبدیل می‌شود.</string>
+    <string name="voice_packs_entry_sub">پس از دانلود بدون اینترنت کار می‌کند</string>
+    <string name="voice_pack_recommended">پیشنهادی</string>
+    <string name="voice_pack_languages_count">%1$d زبان</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">دانلود نشده</string>
+    <string name="voice_pack_status_downloading">در حال دانلود</string>
+    <string name="voice_pack_status_downloading_percent">در حال دانلود %1$d%%</string>
+    <string name="voice_pack_status_corrupt">فایل‌ها خراب‌اند؛ دوباره دانلود کنید.</string>
+    <string name="voice_pack_download">دانلود</string>
+    <string name="voice_pack_redownload">دانلود دوباره</string>
+    <string name="voice_pack_update">به‌روزرسانی</string>
+    <string name="voice_pack_cancel">لغو</string>
+    <string name="voice_pack_delete">حذف</string>
+    <string name="voice_pack_download_failed">دانلود نشد. دوباره امتحان کنید.</string>
+    <string name="voice_pack_mirror">دانلود از طریق آینه‌ها</string>
+    <string name="voice_pack_mirror_note">اگر GitHub وصل نشد روشن کنید</string>
+    <string name="voice_pack_download_failed_mirror_off">دانلود نشد. آینهٔ پایین را روشن کنید و دوباره امتحان کنید.</string>
+    <string name="voice_pack_metered_title">با اینترنت همراه دانلود شود؟</string>
+    <string name="voice_pack_metered_body">حجم این بستهٔ صوتی حدود %1$s است. به شبکه‌ای با حجم محدود (مانند اینترنت همراه یا هات‌اسپات) وصل هستید.</string>
+    <string name="voice_pack_metered_confirm">با این حال دانلود شود</string>
+    <string name="voice_pack_delete_title">بستهٔ صوتی حذف شود؟</string>
+    <string name="voice_pack_delete_body">«%1$s» از این گوشی حذف می‌شود. اگر در حال استفاده است، ورودی صوتی به تشخیص سیستم یا بستهٔ دیگری می‌رود.</string>
+    <string name="voice_pack_no_space">فضای کافی نیست: %1$s لازم است و فقط %2$s آزاد است.</string>
+    <string name="voice_pack_unsupported">این دستگاه نمی‌تواند این بستهٔ صوتی را اجرا کند.</string>
+    <string name="voice_pack_not_started">دانلود شروع نشد: شاید از قبل در حال دانلود یا وارد کردن باشد، یا پیوند دانلود قابل‌استفاده‌ای نیست.</string>
+    <string name="voice_pack_delete_failed">همه چیز حذف نشد. بعداً دوباره امتحان کنید.</string>
+    <string name="voice_pack_needs_download">نیاز به دانلود</string>
+    <string name="voice_pack_corrupt_error">بستهٔ صوتی خراب است. لطفاً دوباره دانلودش کنید.</string>
+    <string name="voice_on_device_failed">تشخیص آفلاین ناموفق بود. دوباره امتحان کنید.</string>
+    <string name="voice_go_voice_packs">دانلود بستهٔ صوتی آفلاین</string>
+    <string name="voice_packs_entry_manage">دانلود، حذف</string>
+    <string name="voice_packs_entry_more">%1$d بستهٔ دیگر برای دانلود</string>
+    <string name="voice_packs_installed">%1$d دانلودشده</string>
+    <string name="voice_pack_row_installed">%1$s · دانلودشده</string>
+    <string name="voice_pack_row_update">%1$s · نسخهٔ جدید</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · لغو</string>
+    <string name="voice_pack_retry">تلاش دوباره</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">Acceso a apps</string>
+    <string name="appaccess_intro">Elige qué apps puede abrir y usar Mika.</string>
+    <string name="appaccess_unavailable">No se pueden leer los ajustes de acceso a apps, así que por ahora se permiten todas. Restablécelos para configurarlos de nuevo.</string>
+    <string name="appaccess_reset">Restablecer acceso a apps</string>
+    <string name="appaccess_search">Buscar apps</string>
+    <string name="appaccess_blocked">Bloqueada</string>
+    <string name="appaccess_revoke_share">Revocar el uso compartido de pantalla de %1$s</string>
+
+
+
+
+    <string name="appaccess_error_save">No se pudo guardar</string>
+    <string name="appaccess_error_load">No se pudo leer la lista de apps</string>
+
+
+    <string name="appaccess_share_title">Compartir la pantalla de %1$s</string>
+    <string name="appaccess_share_body">Esta app está bloqueada. Compartir pantalla te permite compartirla a propósito; la lectura y el manejo automáticos siguen bloqueados.</string>
+    <string name="appaccess_share_allow">Permitir solo compartir pantalla</string>
+    <string name="appaccess_share_unblock">Quitar de bloqueadas</string>
+    <string name="appaccess_share_cancel">Cancelar el uso compartido</string>
+    <string name="appaccess_share_expired">El permiso para compartir pantalla caducó. Haz una captura nueva.</string>
+
+    <string name="appaccess_unavailable_title">Acceso a apps no disponible</string>
+    <string name="appaccess_loading">Cargando apps…</string>
+    <string name="appaccess_empty_search">No hay apps que coincidan</string>
+    <string name="appaccess_clear_search">Borrar búsqueda</string>
+    <string name="appaccess_empty_apps">No se encontraron apps ejecutables</string>
+    <string name="appaccess_all_apps">Todas las apps</string>
+    <string name="appaccess_blocked_count">%1$d bloqueadas</string>
+</resources>

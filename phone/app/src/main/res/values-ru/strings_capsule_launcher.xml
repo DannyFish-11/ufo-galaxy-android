@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">Спросить об этом экране</string>
+    <string name="capsule_arc_talk">Сказать</string>
+    <string name="capsule_arc_type">Написать</string>
+    <string name="capsule_arc_hide">Скрыть</string>
+    <string name="capsule_arc_open_shortcuts">Открыть ярлыки</string>
+    <string name="capsule_arc_new_chat">Новый чат</string>
+    <string name="capsule_arc_voice_call">Голосовой звонок</string>
+    <string name="capsule_arc_teach">Научить Mika</string>
+    <string name="capsule_arc_open_mika">Открыть Mika</string>
+    <string name="capsule_arc_progress">Ход работы · %1$s</string>
+    <string name="capsule_arc_result">Результат · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">Ход работы</string>
+    <string name="capsule_arc_result_untitled">Результат · %1$s</string>
+    <string name="capsule_arc_kept_page">Фоновая страница</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="one">Напоминания · %1$d</item>
+        <item quantity="few">Напоминания · %1$d</item>
+        <item quantity="many">Напоминания · %1$d</item>
+        <item quantity="other">Напоминания · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">Отправить сразу</string>
+    <string name="capsule_arc_saved_fill">Заполнить и отправить</string>
+    <string name="capsule_arc_saved_empty">Сохранённых задач пока нет</string>
+    <string name="capsule_arc_saved_add">Добавить в Mika</string>
+    <string name="capsule_arc_talk_foot">Отправится, когда вы замолчите · нажмите на капсулу, чтобы отправить сразу</string>
+    <string name="capsule_entries_title">Ярлыки капсулы</string>
+    <string name="capsule_entries_auto">Появляются сами</string>
+    <string name="capsule_entries_status">Смотреть ход / Смотреть результат</string>
+    <string name="capsule_entries_status_detail">Вверху, пока задача выполняется или только что завершилась</string>
+    <string name="capsule_entries_hide_detail">Всегда внизу</string>
+    <string name="capsule_entries_auto_foot">Эти два пункта Mika расставляет сам. Их нельзя заменить или удалить.</string>
+    <string name="capsule_entries_fixed">Четыре ваших ярлыка</string>
+    <string name="capsule_entries_fixed_foot">Нажмите на строку, чтобы заменить ярлык. Перетащите маркер, чтобы изменить порядок.</string>
+    <string name="capsule_entries_swap">Заменить «%1$s» на</string>
+    <string name="capsule_entries_deleted">Удалённая сохранённая задача</string>
+    <string name="capsule_entries_deleted_detail">Пока вместо неё показывается «%1$s». Нажмите, чтобы выбрать другой.</string>
+    <string name="capsule_entries_hold_to_talk">Удерживать капсулу, чтобы сказать</string>
+    <string name="capsule_entries_hold_to_talk_foot">Если выключено, удержание капсулы ничего не делает. «Сказать» в ярлыках работает как прежде.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">Открывать нужную страницу напрямую</string>
+    <string name="dev_deep_links_sub">Сразу по ссылке</string>
+    <string name="dev_grounding">Привязка к экрану проверена</string>
+    <string name="dev_grounding_sub">Включите, когда проверено, что модель зрения %1$s точно находит элементы; пока выключено, перед нажатием на отмеченные ею места Mika нужны другие подтверждения.</string>
+    <string name="dev_experiments">Эксперименты</string>
+    <string name="dev_run_log">Журнал запусков</string>
+    <string name="dev_tools">Инструменты</string>
+    <string name="dev_device_files">Импорт файлов устройства</string>
+    <string name="dev_autonomy">Автономный режим</string>
+    <string name="dev_autonomy_sub">Включено — Mika не спрашивает перед оплатой, звонком, удалением или сбросом приложений</string>
+</resources>

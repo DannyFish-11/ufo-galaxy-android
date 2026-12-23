@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">Ayarları izliyor</string>
+    <string name="chat_model_sheet_title">Bu sohbetin ana modeli</string>
+    <string name="chat_model_sheet_note">Bu sohbetteki sonraki görev için geçerlidir. Çalışan görev modelini korur.</string>
+    <string name="chat_model_follow_note">Ana model: %1$s</string>
+    <string name="chat_model_follow_none">Ana model seçilmedi</string>
+    <string name="chat_model_group_members">%1$d üye</string>
+    <string name="chat_model_more">Daha fazla model</string>
+    <string name="chat_model_unavailable">Bu seçim artık kullanılamıyor; sonraki görev Ayarları izler.</string>
+    <string name="chat_model_switch">Ana modeli değiştir</string>
+    <string name="chat_model_reset">Varsayılana dön</string>
+    <string name="chat_thinking_switch">Düşünme düzeyi</string>
+    <string name="chat_thinking_title">Bu sohbetin düşünme düzeyi</string>
+    <string name="chat_thinking_note">Bu sohbetteki bir sonraki göreve uygulanır. Ayarları izlerken ana modelin düzeyi kullanılır.</string>
+</resources>

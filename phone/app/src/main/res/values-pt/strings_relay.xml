@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Parear um gateway remoto</string>
+    <string name="relay_pair_sub">Crie um código de pareamento na página web do gateway e digite abaixo o endereço e o código.</string>
+    <string name="relay_gateway">Gateway</string>
+    <string name="relay_code">Código de pareamento</string>
+    <string name="relay_code_hint">Código de uso único do seu gateway</string>
+    <string name="relay_pair">Parear gateway</string>
+    <string name="relay_busy">Aguarde…</string>
+    <string name="relay_enable">Permitir acesso remoto</string>
+    <string name="relay_disabled">Pareado. O acesso remoto está desativado</string>
+    <string name="relay_online">Gateway conectado. Aguardando solicitações da CLI / MCP</string>
+    <string name="relay_connecting">Conectando ao gateway remoto…</string>
+    <string name="relay_offline">Conexão perdida. Reconectando automaticamente</string>
+    <string name="relay_unauthorized">O pareamento expirou ou foi revogado. Pareie o gateway de novo</string>
+    <string name="relay_copy_address">Copiar endereço MCP</string>
+    <string name="relay_client_help">Copie a configuração para o seu cliente MCP no computador para conectar.</string>
+    <string name="relay_unpair">Desparear gateway</string>
+    <string name="relay_unpair_body">Desconecta este celular do gateway. É necessária conexão com a internet. O token de acesso do celular não muda.</string>
+    <string name="relay_failed">Não foi possível concluir. Verifique o endereço do gateway, a conexão com a internet e o código de pareamento. Se o despareamento falhou, o acesso está desativado; tente de novo ou revogue o celular no gateway.</string>
+    <string name="relay_pair_rejected">O gateway rejeitou este código de pareamento. Ele pode estar errado, ter expirado ou já ter sido usado. Crie um novo código no gateway e tente novamente.</string>
+    <string name="relay_pair_rate_limited">O gateway está recebendo pedidos de pareamento demais e recusou este. Espere um minuto e tente novamente.</string>
+    <string name="relay_incompatible">Atualize o Mika e o gateway para versões compatíveis</string>
+    <string name="relay_intro">O gateway encaminha para o seu celular, para acesso remoto, as solicitações da CLI e do MCP que normalmente passam por Wi-Fi / rede local. Instale-o no seu próprio servidor público antes de parear.</string>
+    <string name="relay_web_new_code">Outro código</string>
+    <string name="relay_web_approved">autorizada %1$s</string>
+    <string name="relay_web_used">usada %1$s</string>
+    <string name="relay_web_remove">Remover</string>
+    <string name="ts_starting">Conectando ao Tailscale…</string>
+    <string name="ts_wait_funnel">Conectado como %1$s; falta o acesso público</string>
+    <string name="ts_failed">Erro de conexão, tentando de novo</string>
+    <string name="ts_login_title">Entrar no Tailscale</string>
+    <string name="ts_login_sub">Entre ou cadastre-se (grátis) no navegador. Este celular entra na sua rede Tailscale.</string>
+    <string name="ts_login">Entrar</string>
+    <string name="ts_funnel">Ativar</string>
+    <string name="ts_logout">Sair do Tailscale</string>
+    <string name="ts_logout_body">Este celular sai da sua rede Tailscale, o endereço para de funcionar e o acesso remoto é desligado. As autorizações das IAs web também são revogadas.</string>
+    <string name="ts_cancel">Agora não</string>
+    <string name="ts_funnel_pending">Falta um passo</string>
+    <string name="ts_funnel_body">Conectado como %1$s. Na página que abriu, toque em “Enable Funnel” para este celular ganhar um endereço público. Só precisa fazer isso uma vez.</string>
+    <string name="ts_ready_title">Acessível de qualquer lugar</string>
+    <string name="ts_ready_sub">Via Tailscale · %1$s</string>
+    <string name="ts_logout_sub">Desativa a conexão remota e revoga as autorizações da IA web</string>
+    <string name="relay_use_gateway">Usar seu próprio servidor (gateway próprio)</string>
+    <string name="relay_use_tailscale">Usar o Tailscale</string>
+</resources>

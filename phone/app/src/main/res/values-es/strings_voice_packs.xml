@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Paquetes de voz</string>
+    <string name="voice_packs_lead">Descarga uno para pasar la voz a texto sin internet.</string>
+    <string name="voice_packs_entry_sub">Funciona sin conexión tras descargar</string>
+    <string name="voice_pack_recommended">Recomendado</string>
+    <string name="voice_pack_languages_count">%1$d idiomas</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">No descargado</string>
+    <string name="voice_pack_status_downloading">Descargando</string>
+    <string name="voice_pack_status_downloading_percent">Descargando %1$d %%</string>
+    <string name="voice_pack_status_corrupt">Los archivos están dañados; vuelve a descargarlos.</string>
+    <string name="voice_pack_download">Descargar</string>
+    <string name="voice_pack_redownload">Volver a descargar</string>
+    <string name="voice_pack_update">Actualizar</string>
+    <string name="voice_pack_cancel">Cancelar</string>
+    <string name="voice_pack_delete">Eliminar</string>
+    <string name="voice_pack_download_failed">No se pudo descargar. Inténtalo de nuevo.</string>
+    <string name="voice_pack_mirror">Descargar con réplicas</string>
+    <string name="voice_pack_mirror_note">Actívalo si GitHub no conecta</string>
+    <string name="voice_pack_download_failed_mirror_off">No se pudo descargar. Activa el espejo de abajo e inténtalo de nuevo.</string>
+    <string name="voice_pack_metered_title">¿Descargar con datos móviles?</string>
+    <string name="voice_pack_metered_body">Este paquete de voz ocupa unos %1$s. Estás en una red de uso medido (como datos móviles o un punto de acceso).</string>
+    <string name="voice_pack_metered_confirm">Descargar igualmente</string>
+    <string name="voice_pack_delete_title">¿Eliminar el paquete de voz?</string>
+    <string name="voice_pack_delete_body">Se quitará «%1$s» de este teléfono. Si lo usas, la entrada de voz pasa al reconocimiento del sistema u otro paquete.</string>
+    <string name="voice_pack_no_space">No hay espacio suficiente: necesita %1$s y solo quedan %2$s.</string>
+    <string name="voice_pack_unsupported">Este dispositivo no puede usar este paquete de voz.</string>
+    <string name="voice_pack_not_started">No se pudo iniciar la descarga: puede que ya se esté descargando o importando, o que no haya un enlace válido.</string>
+    <string name="voice_pack_delete_failed">No se pudo eliminar todo. Inténtalo más tarde.</string>
+    <string name="voice_pack_needs_download">Hay que descargar</string>
+    <string name="voice_pack_corrupt_error">El paquete de voz está dañado. Vuelve a descargarlo.</string>
+    <string name="voice_on_device_failed">Falló el reconocimiento sin conexión. Inténtalo de nuevo.</string>
+    <string name="voice_go_voice_packs">Descargar un paquete de voz sin conexión</string>
+    <string name="voice_packs_entry_manage">Descargar, eliminar</string>
+    <string name="voice_packs_entry_more">%1$d más disponibles</string>
+    <string name="voice_packs_installed">%1$d descargados</string>
+    <string name="voice_pack_row_installed">%1$s · Descargado</string>
+    <string name="voice_pack_row_update">%1$s · Nueva versión</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · Cancelar</string>
+    <string name="voice_pack_retry">Reintentar</string>
+</resources>

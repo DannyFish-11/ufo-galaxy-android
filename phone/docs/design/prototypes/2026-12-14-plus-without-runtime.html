@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>不支持运行环境的手机也有「+」</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:920px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:880px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);padding-bottom:18px}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.search{height:38px;border-radius:12px;background:#fff;color:#9A9BA3;font-size:14px;display:flex;align-items:center;padding:0 12px;margin-bottom:12px}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:12px;position:relative}
+.row + .row::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.ok{color:#2F9E5E}.warn{color:#C27A00}
+.chev{color:#C4C4CA;font-size:16px}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.6px solid #C4C4CA;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.statcard{background:#fff;border-radius:16px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:15px}
+.statcard i{width:9px;height:9px;border-radius:5px;background:#2F9E5E;flex:none}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.gone{outline:2px dashed #9A9BA3;outline-offset:2px;opacity:.45;border-radius:16px}
+.tag{font-size:11px;color:#E5484D;font-weight:600;padding:8px 8px 0}
+.tag.grey{color:#8A8B93}
+.dim{opacity:.4}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:920px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+
+.fold{background:#FAFAFB}
+.fold .row::before{left:46px}
+.chev.down{transform:rotate(90deg);display:inline-block}
+.statcard.bad i{background:#D93636}
+.statcard .s2{font-size:12px;color:#8A8B93;margin-top:2px}
+.mini{height:30px;padding:0 12px;border-radius:10px;background:#F2F2F5;font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.sub.warn{color:#C27A00}
+
+.hint{display:flex;align-items:center;gap:10px;background:#FFF6E5;border-radius:12px;padding:10px 12px;font-size:13px;color:#8A5A00;margin-top:8px}
+.hint b{font-weight:600}
+.hint .go{margin-left:auto;white-space:nowrap;font-weight:600}
+.sub.warn{color:#C27A00}
+.flash{background:#EEF3FF}
+</style><style>
+.dr{background:#fff;min-height:100%;padding:6px 4px}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 12px}
+.dh b{font-size:15px;display:flex;align-items:center;gap:6px}.logo{width:18px;height:18px;border-radius:5px;background:#111}
+.pen{width:30px;height:30px;border-radius:50%;border:1px solid #e5e5ea;display:flex;align-items:center;justify-content:center;font-size:13px}
+.nv{display:flex;align-items:center;gap:12px;padding:8px 12px;font-size:13px}
+.nv svg{width:16px;height:16px;fill:none;stroke:#111;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mb{background:#f2f2f5;border-radius:12px;margin:2px 4px}
+.mh{color:#8e8e93;font-size:10px;margin-left:auto}
+.sl{color:#8e8e93;font-size:10px;padding:10px 12px 4px;display:flex;justify-content:space-between}
+.cv{font-size:12px;padding:6px 12px;color:#111}
+.cv.p{padding-left:30px}
+.x{text-decoration:line-through;color:#c7c7cc}.x svg{stroke:#c7c7cc}
+.chat{background:#fff;min-height:320px;display:flex;flex-direction:column}
+.chat .sp{flex:1}
+.inp{margin:10px;border:1px solid #e5e5ea;border-radius:18px;padding:10px 12px;font-size:12px;line-height:1.5}
+.cur{display:inline-block;width:1px;height:12px;background:#111;vertical-align:middle}
+.edbtn{position:absolute;right:14px;top:0;font-size:12px}
+.top{position:relative}
+.cmp{margin:10px;border:1px solid #e5e5ea;border-radius:18px;padding:10px 12px;font-size:12px;color:#8e8e93;background:#fff}
+.cmpb{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:#111;font-size:16px}
+.send{width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.sheet{background:#F2F2F5;border-radius:18px 18px 0 0;padding:8px 10px 14px;margin-top:8px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.hd{width:34px;height:4px;border-radius:2px;background:#c7c7cc;margin:0 auto 10px}
+.tiles{display:flex;justify-content:space-around;padding:8px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px}
+.tile svg{width:18px;height:18px;fill:none;stroke:#111;stroke-width:1.7}
+.dimmed{flex:1;background:rgba(0,0,0,.25)}
+.miss{border:1.5px dashed #c33;border-radius:12px;padding:6px;color:#c33;font-size:11px;text-align:center;margin:0 10px}
+</style></head><body>
+<h1>不支持运行环境的手机也有「+」</h1>
+<p class="lead">现在输入栏的「+」只在支持运行环境（只支持 64 位 ARM，也就是 arm64）的手机上出现。不支持的手机上「+」整个不见了，连带换模型、思考程度、教 Mika、技能、常用任务、剪贴板这些和运行环境无关的功能都找不到。改后：「+」所有手机都有；不支持运行环境时，面板第一块只留「剪贴板」，相机、相册、文件、最近照片和「手机文件」不出现，下面一句说清为什么。支持的手机上什么都不变。红虚线是新的样子。</p>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="desk" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8.2 6H16a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h7.8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></symbol>
+<symbol id="alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 1.5M4.5 5.5l3-2.5M19.5 5.5l-3-2.5"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-12.2 3.1L4 13.5a1.5 1.5 0 0 1 2.6-1.5L9 14.5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4.5l2 2.5h7.5a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></symbol>
+<symbol id="ripple" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.5 5.5 0 0 0 0 8M16 8a5.5 5.5 0 0 1 0 8M5 5a9.5 9.5 0 0 0 0 14M19 5a9.5 9.5 0 0 1 0 14"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2 2 0 0 1-3-3z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M6 4h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 4.5h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol><symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol><symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol><symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol><symbol id="apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.3-2.5L4 14.5a1.5 1.5 0 0 1 2.5-1.6L8 15"/></symbol><symbol id="checks" viewBox="0 0 24 24"><path d="M4 7l2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8"/></symbol><symbol id="terminal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 10l2.5 2-2.5 2M12 15h4"/></symbol><symbol id="cube" viewBox="0 0 24 24"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5"/></symbol><symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5L19 4M16 7l2 2"/></symbol><symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.5A4 4 0 0 1 17 18z"/></symbol><symbol id="code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol><symbol id="doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.3.7-3.9 3.7 1 5.3L12 16.2 7.2 18.7l1-5.3-3.9-3.7 5.3-.7z"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="fplus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></symbol><symbol id="handset" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol><symbol id="cam" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M9 7l1.5-2h3L15 7"/></symbol><symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/></symbol><symbol id="clip" viewBox="0 0 24 24"><path d="M16 7l-7 7a2 2 0 0 0 3 3l7-7a4 4 0 0 0-6-6l-7 7a6 6 0 0 0 9 9l6-6"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></symbol></defs></svg><section><h2>输入栏和「+」面板</h2><p class="notes">现在的手机几乎都是 arm64，受影响的主要是老的 32 位手机和 x86 的模拟器。在支持的手机上面板和今天一模一样（左一）。</p><div class="pair"><div class="col"><div class="cap">支持运行环境（不变）</div><div class="capsub">arm64 手机</div><div class="phone"><div class="status"></div><div class="pg" style="padding:0"><div class="chat" style="min-height:560px"><div class="dimmed"></div><div class="sheet"><div class="hd"></div><div class="card"><div class="tiles"><div class="tile"><svg><use href="#cam"/></svg>相机</div><div class="tile"><svg><use href="#img"/></svg>相册</div><div class="tile"><svg><use href="#clip"/></svg>文件</div><div class="tile"><svg><use href="#copy"/></svg>剪贴板</div></div></div><div style="height:10px"></div><div class="card"><div class="row "><svg class="ic"><use href="#spark"/></svg><div class="tx"><div class="tt">换模型</div></div><span class="val">跟随设置 · DeepSeek</span><span class="chev">›</span></div><div class="row "><svg class="ic"><use href="#hand"/></svg><div class="tx"><div class="tt">教 Mika</div><div class="sub">做一遍，让它学会</div></div></div><div class="row "><svg class="ic"><use href="#book"/></svg><div class="tx"><div class="tt">技能</div></div><span class="chev">›</span></div><div class="row "><svg class="ic"><use href="#star"/></svg><div class="tx"><div class="tt">常用任务</div></div><span class="chev">›</span></div><div class="row "><svg class="ic"><use href="#folder"/></svg><div class="tx"><div class="tt">手机文件</div></div><span class="chev">›</span></div></div></div></div></div></div></div><div class="col"><div class="cap">现在 · 不支持</div><div class="capsub">输入栏没有「+」</div><div class="phone"><div class="status"></div><div class="pg" style="padding:0"><div class="chat" style="min-height:560px"><div class="sp"></div><div class="cmp">说一句话，Mika 帮你把事办成<div class="cmpb"><span></span><span class="send">↑</span></div></div></div></div></div></div><div class="col"><div class="cap">改后 · 不支持</div><div class="capsub">有「+」，只是不能附图片和文件</div><div class="phone"><div class="status"></div><div class="pg" style="padding:0"><div class="chat" style="min-height:560px"><div class="dimmed"></div><div class="sheet hl"><div class="hd"></div><div class="card"><div class="tiles"><div class="tile"><svg><use href="#copy"/></svg>剪贴板</div></div></div><div class="foot">这台手机不能发图片和文件（Mika 处理文件的运行环境只支持 64 位 ARM 手机）。</div><div style="height:6px"></div><div class="card"><div class="row "><svg class="ic"><use href="#spark"/></svg><div class="tx"><div class="tt">换模型</div></div><span class="val">跟随设置 · DeepSeek</span><span class="chev">›</span></div><div class="row "><svg class="ic"><use href="#hand"/></svg><div class="tx"><div class="tt">教 Mika</div><div class="sub">做一遍，让它学会</div></div></div><div class="row "><svg class="ic"><use href="#book"/></svg><div class="tx"><div class="tt">技能</div></div><span class="chev">›</span></div><div class="row "><svg class="ic"><use href="#star"/></svg><div class="tx"><div class="tt">常用任务</div></div><span class="chev">›</span></div></div></div></div></div></div></div></div></section></body></html>

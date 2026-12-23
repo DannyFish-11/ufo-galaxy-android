@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">已连接</string>
+    <string name="telegram_status_connecting">连接中</string>
+    <string name="telegram_status_paused">已暂停</string>
+    <string name="telegram_status_failed">连接异常</string>
+    <string name="telegram_status_rebind">需重新配对</string>
+    <string name="telegram_status_disconnected">未连接</string>
+
+    <string name="telegram_state_connected">Telegram 机器人运行中</string>
+    <string name="telegram_state_connecting">正在连接 Telegram…</string>
+    <string name="telegram_state_connecting_sub">等待新消息</string>
+    <string name="telegram_state_paused">Telegram 已暂停</string>
+    <string name="telegram_state_paused_sub">打开「接收 Telegram 消息」即可恢复</string>
+    <string name="telegram_state_failed">连接出错</string>
+    <string name="telegram_state_unbound">尚未配对</string>
+
+    <string name="telegram_setup_guide_label">快速设置</string>
+    <string name="telegram_setup_guide_note">每位用户使用自己的私有 Telegram 机器人，消息直连官方接口，不经过任何第三方服务器。</string>
+    <string name="telegram_step1_title">1. 在 @BotFather 创建机器人</string>
+    <string name="telegram_step1_sub">点「打开」，把已复制的 /newbot 发给 @BotFather，按提示起名。</string>
+    <string name="telegram_open_botfather">打开</string>
+    <string name="telegram_step2_title">2. 复制 HTTP API 令牌</string>
+    <string name="telegram_step2_sub">把 @BotFather 回复的令牌粘贴到下方。</string>
+
+    <string name="telegram_token_label">机器人令牌</string>
+    <string name="telegram_bot_token">API 令牌</string>
+    <string name="telegram_paste">粘贴</string>
+    <string name="telegram_token_privacy_note">安全保存在你的手机本地，仅直接发送给 Telegram。</string>
+    <string name="telegram_verify_and_pair">验证并配对</string>
+    <string name="telegram_verifying">正在验证机器人…</string>
+    <string name="telegram_token_invalid">这不像有效的 Telegram 机器人令牌（格式应为 123456789:ABC…）</string>
+    <string name="telegram_verify_failed">无法验证机器人令牌，请检查网络和令牌内容。</string>
+
+    <string name="telegram_pair_step2_label">配对你的 Telegram 账号</string>
+    <string name="telegram_pair_qr_hint">点「在 Telegram 中打开」，再点 Start。</string>
+    <string name="telegram_open_in_telegram">在 Telegram 中打开</string>
+    <string name="telegram_copy_pair_link">复制链接</string>
+    <string name="telegram_pair_failed">配对失败或已超时，请重试。</string>
+    <string name="telegram_pair_welcome">已连接 Mika！现在可以在这里发送任务、提问或图片。</string>
+
+    <string name="telegram_connection">连接设置</string>
+    <string name="telegram_receive">接收 Telegram 消息</string>
+    <string name="telegram_bot_label">机器人</string>
+    <string name="telegram_owner_label">已配对机主</string>
+    <string name="telegram_test_send">发送测试消息</string>
+    <string name="telegram_open_bot_chat">打开对话</string>
+    <string name="telegram_test_message">来自 Mika 的测试消息：Telegram 投递工作正常。</string>
+    <string name="telegram_test_ok">测试消息已发送至 Telegram</string>
+    <string name="telegram_unbind">解绑机器人</string>
+    <string name="telegram_unbind_confirm">确定移除已保存的机器人令牌并解绑当前 Telegram 账号吗？之后可随时重新配对。</string>
+    <string name="telegram_action_failed">无法更新 Telegram 设置</string>
+
+    <string name="telegram_capabilities">支持能力</string>
+    <string name="telegram_supported">已支持</string>
+    <string name="telegram_cap_text">文本任务与追问回复</string>
+    <string name="telegram_cap_images">收发图片附件</string>
+    <string name="telegram_cap_long_replies">超长回复自动分段（4096+ 字符）</string>
+    <string name="telegram_cap_phone">远程控制手机任务</string>
+    <string name="telegram_footer">私聊：只有你配对的 Telegram 账号能在这里和 Mika 对话。群聊和其他人都会被忽略，除非你打开了「服务器与群聊」。</string>
+
+    <string name="telegram_notif_title">Mika Telegram 运行中</string>
+    <string name="telegram_notif_body">正在监听来自已配对 Telegram 账号的私聊指令</string>
+    <string name="telegram_turn_off">关闭</string>
+    <string name="telegram_image_receive_failed">图片接收失败，本次未启动任务，请减少图片数量或大小后重试。</string>
+    <string name="telegram_group_step1_title">1. 把机器人拉进群</string>
+    <string name="telegram_group_step1_sub">在 Telegram 群里点群名 → 添加成员，搜索你的机器人并添加。</string>
+    <string name="telegram_group_step2_title">2. 让机器人看得到 @</string>
+    <string name="telegram_group_step2_sub">给 @BotFather 发 /setprivacy，选你的机器人，再选 Disable。</string>
+    <string name="telegram_group_admin_alt">让机器人看到群里的 @ 的另一种做法：把它设为群管理员。</string>
+    <string name="telegram_group_step3_title">3. 在群里 @机器人</string>
+    <string name="telegram_group_step3_sub">发「@你的机器人 + 要办的事」。</string>
+</resources>

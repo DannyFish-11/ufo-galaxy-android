@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Pacotes de voz</string>
+    <string name="voice_packs_lead">Baixe um para transformar a fala em texto sem internet.</string>
+    <string name="voice_packs_entry_sub">Funciona offline depois de baixar</string>
+    <string name="voice_pack_recommended">Recomendado</string>
+    <string name="voice_pack_languages_count">%1$d idiomas</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">Não baixado</string>
+    <string name="voice_pack_status_downloading">Baixando</string>
+    <string name="voice_pack_status_downloading_percent">Baixando %1$d%%</string>
+    <string name="voice_pack_status_corrupt">Os arquivos estão danificados; baixe de novo.</string>
+    <string name="voice_pack_download">Baixar</string>
+    <string name="voice_pack_redownload">Baixar de novo</string>
+    <string name="voice_pack_update">Atualizar</string>
+    <string name="voice_pack_cancel">Cancelar</string>
+    <string name="voice_pack_delete">Excluir</string>
+    <string name="voice_pack_download_failed">Não foi possível baixar. Tente de novo.</string>
+    <string name="voice_pack_mirror">Baixar por espelhos</string>
+    <string name="voice_pack_mirror_note">Ative se o GitHub não conectar</string>
+    <string name="voice_pack_download_failed_mirror_off">Não foi possível baixar. Ative o espelho abaixo e tente de novo.</string>
+    <string name="voice_pack_metered_title">Baixar usando dados móveis?</string>
+    <string name="voice_pack_metered_body">Este pacote de voz tem cerca de %1$s. Você está em uma rede limitada (como dados móveis ou um ponto de acesso).</string>
+    <string name="voice_pack_metered_confirm">Baixar mesmo assim</string>
+    <string name="voice_pack_delete_title">Excluir pacote de voz?</string>
+    <string name="voice_pack_delete_body">“%1$s” será removido deste telefone. Se estiver em uso, a entrada de voz passa para o reconhecimento do sistema ou outro pacote.</string>
+    <string name="voice_pack_no_space">Espaço insuficiente: precisa de %1$s e só há %2$s livres.</string>
+    <string name="voice_pack_unsupported">Este dispositivo não consegue usar este pacote de voz.</string>
+    <string name="voice_pack_not_started">Não foi possível iniciar o download: talvez já esteja baixando ou importando, ou não há link de download utilizável.</string>
+    <string name="voice_pack_delete_failed">Não foi possível excluir tudo. Tente mais tarde.</string>
+    <string name="voice_pack_needs_download">Precisa baixar</string>
+    <string name="voice_pack_corrupt_error">O pacote de voz está danificado. Baixe-o novamente.</string>
+    <string name="voice_on_device_failed">O reconhecimento offline falhou. Tente de novo.</string>
+    <string name="voice_go_voice_packs">Baixar um pacote de voz offline</string>
+    <string name="voice_packs_entry_manage">Baixar, excluir</string>
+    <string name="voice_packs_entry_more">mais %1$d disponíveis</string>
+    <string name="voice_packs_installed">%1$d baixados</string>
+    <string name="voice_pack_row_installed">%1$s · Baixado</string>
+    <string name="voice_pack_row_update">%1$s · Nova versão</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · Cancelar</string>
+    <string name="voice_pack_retry">Tentar de novo</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">Baridighan betni biwasite ëchish</string>
+    <string name="dev_deep_links_sub">Ulanma arqiliq biwasite baridu, qewetmu qewet chëkish kërek emes</string>
+    <string name="dev_grounding">Resimge qarap orun belgilesh delillendi</string>
+    <string name="dev_grounding_sub">Resim körüsh modëli %1$s ning toghra ramkilaydighanliqi emeliy sinalghandin këyin ëching; taqaq bolghanda, u ramkilighan orun bashqa ispat bolghandila andin chëkilidu.</string>
+    <string name="dev_experiments">Tejribe</string>
+    <string name="dev_run_log">Ijra xatirisi</string>
+    <string name="dev_tools">Qorallar</string>
+    <string name="dev_device_files">Tëlëfon höjjetlirini ekirish</string>
+    <string name="dev_autonomy">Özlükidin ishlesh haliti</string>
+    <string name="dev_autonomy_sub">Ochuq bolsa, Mika pul tölesh, tëlëfon qilish, epni öchürüsh yaki eslige qayturushtin burunmu sorimaydu</string>
+</resources>

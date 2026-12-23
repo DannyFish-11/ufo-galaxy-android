@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">バックアップとデータ</string>
+    <string name="backup_included_label">含まれるもの</string>
+    <string name="backup_included_body">プロバイダーとキー、チャット、ペルソナ、スキル、メモリ、ワークフロー、タスク実行、ミニアプリとそのデータ、設定。</string>
+    <string name="backup_excluded_body">含まれないもの：ワイヤレスデバッグのペアリング（インポート後に再ペアリング）、アクセシビリティサービス設定（Android 設定で再び有効化）、サンドボックスワークスペース、ファイルライブラリの添付。音声パックはサイズが大きいためバックアップされません。復元後に再ダウンロードしてください。この端末の通話録音は含まれません。タスク実行で保存されたスクリーンショットも含まれません。</string>
+    <string name="backup_export">バックアップを書き出す</string>
+    <string name="backup_export_sub">暗号化されず、API キーを含みます。共有しないでください</string>
+    <string name="backup_import">バックアップをインポート</string>
+    <string name="backup_exported">バックアップを保存しました：%1$d ファイル。</string>
+    <string name="backup_exported_skipped">バックアップを保存しました：%1$d ファイル。%2$d 個のキーは復号できず除外しました。</string>
+    <string name="backup_export_failed">バックアップを保存できませんでした。</string>
+    <string name="backup_export_too_large">バックアップが %1$d MB の上限を超えたため、保存できませんでした。不要なチャットやミニアプリを削除してから、もう一度お試しください。</string>
+    <string name="backup_import_failed">このバックアップをインポートできませんでした。</string>
+    <string name="backup_from_newer_app">このバックアップは新しいバージョンの Mika で作成されています。先に Mika を更新してからインポートしてください。</string>
+    <string name="backup_import_too_large">このバックアップは %1$d MB の上限を超えているため、インポートできません。</string>
+    <string name="backup_import_confirm_title">現在のデータを置き換えますか？</string>
+    <string name="backup_import_confirm_body">インポートすると、この端末の現在のデータがバックアップの内容に置き換えられます。</string>
+    <string name="backup_replace">すべて置き換え</string>
+    <string name="backup_overwrite_confirm_title">一致するファイルを上書きしますか？</string>
+    <string name="backup_overwrite_confirm_body">インポートすると、バックアップにも含まれる端末上のファイルが置き換わります。設定ファイルはファイル全体が置き換わり、バックアップでアプリの言語が指定されていれば、その言語も適用されます。</string>
+    <string name="backup_overwrite">インポートして上書き</string>
+    <string name="backup_imported_title">バックアップを復元しました</string>
+    <string name="backup_imported_body">%1$d ファイルを復元しました。</string>
+    <string name="backup_after_import_body">Mika を開き直し、ワイヤレスデバッグを再ペアリングし、ユーザー補助をオンに戻して、最後にバックアップ ZIP を削除します。</string>
+    <string name="backup_close_app">Mika を閉じる</string>
+    <string name="backup_restart_note">アンインストールする前に書き出してください：API キーとチャネルのアカウントはこのインストールでしか解除できません。</string>
+    <string name="storage_label">ストレージ使用量</string>
+    <string name="storage_measuring">計算中…</string>
+    <string name="storage_total">合計 %1$s</string>
+    <string name="storage_conversations">会話</string>
+    <string name="storage_runs">実行記録</string>
+    <string name="storage_workspaces">会話のワークスペース</string>
+    <string name="storage_voice_packs">オフライン音声パック</string>
+    <string name="storage_mini_apps">ミニアプリ</string>
+    <string name="storage_webview">ウェブデータ</string>
+    <string name="storage_traces">詳細トレース</string>
+    <string name="storage_sandbox">サンドボックス環境</string>
+    <string name="storage_other">その他</string>
+    <string name="storage_clear_screens">スクリーンショットを削除</string>
+    <string name="storage_clear_screens_title">実行時のスクリーンショットをすべて削除しますか？</string>
+    <string name="storage_clear_screens_body">実行記録に保存された画面が削除されます。イベントと概要は残ります。</string>
+    <string name="storage_clear_web_title">ウェブデータを消去しますか？</string>
+    <string name="storage_clear_web_body">Cookie、サイトデータ、キャッシュを消去します。Mika がタスクで使うサイトを含め、すべてのサイトからログアウトします。</string>
+</resources>

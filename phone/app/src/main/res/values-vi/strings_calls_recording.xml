@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">Ghi âm cuộc gọi trên điện thoại này</string>
+    <string name="calls_recording_note">Tắt theo mặc định. Ghi âm cả người kia và AI trong cuộc gọi AI, chỉ lưu đã mã hóa trên điện thoại này và không tải lên. Phát hoặc xóa bản ghi trong lịch sử cuộc gọi; xóa cuộc gọi sẽ xóa luôn bản ghi. Nhiều nơi yêu cầu báo cho người kia trước khi ghi âm—hãy chắc rằng bạn được phép ghi.</string>
+    <string name="calls_recording_play">Phát bản ghi</string>
+    <string name="calls_recording_stop">Dừng</string>
+    <string name="calls_recording_delete">Xóa bản ghi</string>
+</resources>

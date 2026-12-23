@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">%1$d tarefa(s) deste chat foram interrompidas.</string>
+    <string name="channel_stop_none">Não há tarefas em andamento ou na fila neste chat.</string>
+</resources>

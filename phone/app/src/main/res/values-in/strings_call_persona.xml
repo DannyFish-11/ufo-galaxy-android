@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Persona panggilan</string>
+    <string name="call_persona_none_sub">Mika bicara seperti biasa</string>
+    <string name="call_persona_none">Tanpa persona</string>
+    <string name="call_persona_intro">Dalam panggilan berbahasa Mandarin, Mika bisa berbicara dengan persona yang Anda pilih dan memakai data pribadi yang Anda izinkan. Hanya dipakai di panggilan berbahasa Mandarin; panggilan dalam bahasa lain tidak berubah.</string>
+    <string name="call_persona_honest">Jika ditanya serius apakah ia robot, Mika menjawab jujur bahwa ia adalah AI.</string>
+    <string name="call_persona_owner_name">Panggilan untuk Anda</string>
+    <string name="call_persona_owner_name_empty">Belum diatur</string>
+    <string name="call_persona_owner_name_note">Cara Mika menyebut Anda di panggilan, misalnya nama keluarga dengan sapaan. {owner} di kartu persona diganti dengan ini.</string>
+    <string name="call_persona_cards">Kartu persona</string>
+    <string name="call_persona_card_add">Kartu persona baru</string>
+    <string name="call_persona_card_edit">Edit kartu persona</string>
+    <string name="call_persona_card_delete">Hapus</string>
+    <string name="call_persona_card_note">Teks kartu langsung diberikan ke model, jadi tulis dalam bahasa Mandarin. {owner} diganti dengan panggilan untuk Anda. Kalimat umum di bawah disintesis saat memanggil; kosongkan agar model memikirkannya saat itu.</string>
+    <string name="call_persona_card_name">Nama</string>
+    <string name="call_persona_card_who">Persona (usia, sifat, kata khas)</string>
+    <string name="call_persona_card_examples">Contoh percakapan (opsional)</string>
+    <string name="call_persona_card_lines">Kalimat umum</string>
+    <string name="call_persona_card_hear">Saat ditanya apakah terdengar</string>
+    <string name="call_persona_card_wait">Saat diminta menunggu</string>
+    <string name="call_persona_card_whoami">Saat ditanya siapa yang menelepon</string>
+    <string name="call_persona_card_thinking">Sebelum berpikir</string>
+    <string name="call_persona_card_okay">Sebelum menjawab</string>
+    <string name="call_persona_profile">Data Anda</string>
+    <string name="call_persona_profile_note">Hanya data yang aktif yang diberikan ke model, dan hanya di panggilan yang Anda mulai. Yang kosong dianggap belum diatur.</string>
+    <string name="call_persona_profile_empty">Belum diisi</string>
+    <string name="call_persona_profile_add">Tambah data</string>
+    <string name="call_persona_profile_edit">Edit data</string>
+    <string name="call_persona_profile_key">Nama</string>
+    <string name="call_persona_profile_value">Isi</string>
+    <string name="call_persona_profile_delete">Hapus data ini</string>
+    <string name="call_persona_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
+    <string name="call_persona_load_failed">Pengaturan persona yang tersimpan tidak dapat dibaca, jadi belum bisa diubah sekarang.</string>
+</resources>

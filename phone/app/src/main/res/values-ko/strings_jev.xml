@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">판단 모델 · Jev</string>
+    <string name="jev_enabled">판단 모델 사용</string>
+    <string name="jev_privacy">켜면 요청과 최근 대화가 이 제공자에게 전송돼요. 실패하면 원래 모델로 돌아가요.</string>
+    <string name="jev_provider">제공업체</string>
+    <string name="jev_endpoint">엔드포인트</string>
+    <string name="jev_model">모델 ID</string>
+    <string name="jev_endpoint_note">엔드포인트 전체 URL을 입력하세요. 로컬 서비스가 아니면 HTTPS가 필요해요.</string>
+    <string name="jev_invalid">유효한 엔드포인트와 모델 ID를 입력하세요. 활성화하거나 테스트하려면 API 키도 필요합니다.</string>
+    <string name="jev_apply_note">저장하면 새 작업부터 적용돼요.</string>
+    <string name="jev_test">연결 테스트</string>
+    <string name="jev_test_note">정해진 인사 한 마디만 보내고 대화, 화면, 기억은 보내지 않아요.</string>
+    <string name="jev_details">Google 프리셋은 Gemini Developer API(generativelanguage.googleapis.com)와 gemini-decision-1 모델을 써요. 최대 1,000개 질문, 256K 컨텍스트. API 키는 이 휴대폰에 암호화해 저장돼요. 주 모델, 이미지 모델, 경량 모델은 따로 설정되며 여기서 바뀌지 않아요.</string>
+    <string name="jev_test_success">연결에 성공했으며 테스트 선택도 올바릅니다.</string>
+    <string name="jev_test_failed">테스트에 실패했습니다. 엔드포인트, 모델, API 키 및 네트워크를 확인하세요.</string>
+    <string name="jev_saved">저장했습니다. 새 작업부터 이 설정을 사용합니다.</string>
+    <string name="jev_save_failed">저장하지 못했습니다. 이전에 저장한 설정은 유지됩니다.</string>
+    <string name="jev_google_endpoint_note">키를 비워 두면 모델의 Gemini 키를 써요. 입력 100만 토큰당 0.10달러, 출력은 무료예요.</string>
+    <string name="jev_aiplatform_unsupported">Google Cloud AI Platform 엔드포인트(aiplatform.googleapis.com)는 지원되지 않습니다. Gemini API 키와 함께 Gemini Developer API(generativelanguage.googleapis.com)를 사용하세요.</string>
+</resources>

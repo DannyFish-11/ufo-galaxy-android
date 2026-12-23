@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Ses paketleri</string>
+    <string name="voice_packs_lead">İndirdiğinizde internetsiz de konuşmayı yazıya çevirir.</string>
+    <string name="voice_packs_entry_sub">İndirince çevrimdışı çalışır</string>
+    <string name="voice_pack_recommended">Önerilen</string>
+    <string name="voice_pack_languages_count">%1$d dil</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">İndirilmedi</string>
+    <string name="voice_pack_status_downloading">İndiriliyor</string>
+    <string name="voice_pack_status_downloading_percent">İndiriliyor %%%1$d</string>
+    <string name="voice_pack_status_corrupt">Dosyalar bozuk; yeniden indirin.</string>
+    <string name="voice_pack_download">İndir</string>
+    <string name="voice_pack_redownload">Yeniden indir</string>
+    <string name="voice_pack_update">Güncelle</string>
+    <string name="voice_pack_cancel">İptal</string>
+    <string name="voice_pack_delete">Sil</string>
+    <string name="voice_pack_download_failed">İndirilemedi. Tekrar deneyin.</string>
+    <string name="voice_pack_mirror">Yansılar üzerinden indir</string>
+    <string name="voice_pack_mirror_note">GitHub\'a bağlanamazsa açın</string>
+    <string name="voice_pack_download_failed_mirror_off">İndirilemedi. Aşağıdaki yansıyı açıp tekrar deneyin.</string>
+    <string name="voice_pack_metered_title">Mobil veriyle indirilsin mi?</string>
+    <string name="voice_pack_metered_body">Bu ses paketi yaklaşık %1$s. Ölçülü bir ağdasınız (mobil veri veya erişim noktası gibi).</string>
+    <string name="voice_pack_metered_confirm">Yine de indir</string>
+    <string name="voice_pack_delete_title">Ses paketi silinsin mi?</string>
+    <string name="voice_pack_delete_body">“%1$s” bu telefondan silinecek. Kullanılıyorsa sesli giriş sistem tanımaya veya başka bir pakete geçer.</string>
+    <string name="voice_pack_no_space">Yeterli alan yok: %1$s gerekiyor, yalnızca %2$s boş.</string>
+    <string name="voice_pack_unsupported">Bu cihaz bu ses paketini çalıştıramaz.</string>
+    <string name="voice_pack_not_started">İndirme başlatılamadı: zaten indiriliyor ya da içe aktarılıyor olabilir veya kullanılabilir bir indirme bağlantısı yok.</string>
+    <string name="voice_pack_delete_failed">Her şey silinemedi. Daha sonra yeniden deneyin.</string>
+    <string name="voice_pack_needs_download">İndirilmeli</string>
+    <string name="voice_pack_corrupt_error">Ses paketi bozuk. Lütfen yeniden indirin.</string>
+    <string name="voice_on_device_failed">Çevrimdışı tanıma başarısız oldu. Tekrar deneyin.</string>
+    <string name="voice_go_voice_packs">Çevrimdışı ses paketi indir</string>
+    <string name="voice_packs_entry_manage">İndir, sil</string>
+    <string name="voice_packs_entry_more">%1$d tane daha indirilebilir</string>
+    <string name="voice_packs_installed">%1$d indirildi</string>
+    <string name="voice_pack_row_installed">%1$s · İndirildi</string>
+    <string name="voice_pack_row_update">%1$s · Yeni sürüm var</string>
+    <string name="voice_pack_cancel_percent">%%%1$d · İptal</string>
+    <string name="voice_pack_retry">Yeniden dene</string>
+</resources>

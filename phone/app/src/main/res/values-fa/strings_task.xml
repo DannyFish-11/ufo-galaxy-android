@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_prepare">آماده‌سازی در پس‌زمینه</string>
+    <string name="notif_preparing">میکا در حال آماده شدن است</string>
+    <string name="notif_result_title">نتیجهٔ کار میکا</string>
+    <string name="parallel_needs_14">کار هم‌زمان با گوشی برای چند کار به اندروید ۱۴ یا جدیدتر نیاز دارد</string>
+    <string name="parallel_low_ram">حافظهٔ این گوشی کم است، بنابراین هر بار فقط با یک برنامه کار می‌شود</string>
+    <string name="skill_suspended">این مهارت اخیراً درست کار نکرده است، بنابراین موقتاً متوقف شده است: %1$s</string>
+    <string name="skill_verified">مهارت موفق بود و اکنون به‌طور معمول استفاده می‌شود: %1$s</string>
+    <string name="recovered_result">نتیجهٔ بازیابی‌شدهٔ کار</string>
+    <string name="recover_delivery_failed">آخرین کار پایان یافت، اما ارسال اعلان نتیجه ناموفق بود. گفتگو را بررسی کنید.</string>
+    <string name="recover_maybe_delivered">ممکن است آخرین نتیجه قبلاً ارسال شده باشد. ابتدا گفتگو را بررسی کنید تا کار دوباره انجام نشود.</string>
+    <plurals name="recover_images_failed">
+        <item quantity="one">نتیجهٔ متنی آخرین کار رسید، اما %1$d تصویر ارسال نشد. گفتگو را بررسی کنید.</item>
+        <item quantity="other">نتیجهٔ متنی آخرین کار رسید، اما %1$d تصویر ارسال نشد. گفتگو را بررسی کنید.</item>
+    </plurals>
+    <string name="recover_interrupted_turn">کار قطع شد. می‌توانید آن را دوباره شروع کنید.</string>
+    <string name="recover_interrupted">%1$s: قطع شد؛ می‌توانید آن را در گفتگو دوباره شروع کنید</string>
+    <string name="gate_pick_app">«%1$s» می‌پرسد از کدام مورد استفاده کند. لطفاً روی صفحه انتخاب کنید</string>
+    <string name="gate_pick_system">سیستم می‌پرسد از کدام مورد استفاده کند. لطفاً روی صفحه انتخاب کنید</string>
+    <string name="gate_finish_app">«%1$s» به اقدام شما روی صفحه نیاز دارد. پس از پایان روی «ادامه» بزنید</string>
+    <string name="gate_finish_unknown">برنامه‌ای که باز شد به اقدام شما روی صفحه نیاز دارد. پس از پایان روی «ادامه» بزنید</string>
+    <string name="gate_moved_away">شما این برنامه را باز کردید. پس از پایان کار روی «ادامه» بزنید</string>
+    <string name="gate_moved_away_gave_up">شما این برنامه را باز کردید. هیچ‌کس به مدت %1$d دقیقه روی «ادامه» نزد، بنابراین کار متوقف شد.</string>
+    <string name="gate_move_back_failed">بازگرداندن برنامه به صفحهٔ میکا ممکن نشد. برای تلاش دوباره روی «ادامه» بزنید</string>
+    <string name="gate_shell_down">اتصال کنترل گوشی قطع شد. پس از اتصال دوباره روی «ادامه» بزنید یا مشکل را در تنظیمات رفع کنید</string>
+    <plurals name="queue_ahead">
+        <item quantity="one">در صف: %1$d کار پیش از این مورد است</item>
+        <item quantity="other">در صف: %1$d کار پیش از این مورد است</item>
+    </plurals>
+    <string name="fail_no_main_model">هنوز مدل اصلی قابل استفاده‌ای وجود ندارد. مدلی با قابلیت فراخوانی ابزار در تنظیمات اضافه کنید.</string>
+    <string name="fail_model_untested">مدل اصلی هنوز آزمون %1$s را با موفقیت نگذرانده است. به تنظیمات › مدل › %1$s بروید و برای بررسی روی «آزمون دوباره» بزنید.</string>
+    <string name="fail_no_web">وب در این دستگاه در دسترس نیست، بنابراین بررسی شرط اجرا نمی‌شود</string>
+    <string name="task_waiting_display">در صف: پس از پایان کار دیگر شروع می‌شود</string>
+    <string name="task_waiting_seat">در انتظار اینکه «%1$s» کارش با تلفن تمام شود</string>
+    <string name="task_waiting_seat_other">در انتظار اینکه کار وظیفه‌ای دیگر با تلفن تمام شود</string>
+    <string name="task_no_phone_helper">کنترل گوشی آماده نیست. «راه‌اندازی کنترل گوشی» را در میکا کامل کنید. کارهای وب و فایل تغییری نمی‌کنند.</string>
+    <string name="task_no_a11y">سرویس دسترس‌پذیری میکا خاموش است. میکا را در بخش دسترس‌پذیری تنظیمات سیستم روشن کنید.</string>
+    <string name="task_a11y_not_running">سرویس دسترس‌پذیری میکا فعال است، اما اندروید آن را متصل نکرده است. میکا را در بخش دسترس‌پذیری تنظیمات سیستم خاموش و دوباره روشن کنید. اگر اندروید مانع شد، ابتدا تنظیمات محدودشده را در اطلاعات برنامهٔ میکا مجاز کنید.</string>
+    <string name="task_error">خطای کار: %1$s</string>
+    <string name="task_app_blocked">«%1$s» غیرفعال است، بنابراین میکا نمی‌تواند آن را بخواند یا کنترل کند. آن را در تنظیمات › کنترل گوشی › دسترسی به برنامه‌ها مجاز کنید و دوباره تلاش کنید.</string>
+    <string name="task_app_this_app">این برنامه</string>
+    <string name="task_app_protected">این صفحه باید توسط خودتان انجام شود؛ میکا نمی‌تواند آن را خودکار کند.</string>
+    <string name="task_app_unverified">تشخیص اینکه کدام برنامه روی صفحه است ممکن نشد، بنابراین اقدام دیگری انجام نشد. دوباره تلاش کنید یا ابتدا برنامهٔ موردنظر را باز کنید.</string>
+    <string name="task_condition_interrupted">بررسی شرط قطع شد</string>
+    <string name="task_check_unfinished">بررسی زمان‌بندی‌شده کامل نشد: %1$s</string>
+    <string name="task_may_make_sound">این برنامه ممکن است صدا پخش کند</string>
+    <string name="task_notif_title">میکا: %1$s</string>
+    <plurals name="task_active">
+        <item quantity="one">%1$d کار در حال اجراست</item>
+        <item quantity="other">%1$d کار در حال اجراست</item>
+    </plurals>
+    <plurals name="task_behind">
+        <item quantity="one">%1$d کار دیگر به توجه شما نیاز دارد</item>
+        <item quantity="other">%1$d کار دیگر به توجه شما نیاز دارد</item>
+    </plurals>
+    <string name="task_interrupted">کار قطع شد. می‌توانید آن را دوباره شروع کنید</string>
+    <string name="task_takeover_queued">ابتدا مورد واگذارشدهٔ کار دیگر را تمام کنید، سپس به این مورد برسید</string>
+    <string name="task_too_old">کنترل برنامه‌های گوشی به اندروید ۱۲ یا جدیدتر نیاز دارد. گفتگو، وب و کارهای محیط اجرا همچنان در دسترس‌اند.</string>
+    <string name="task_shell_died">اتصال برنامهٔ کمکی کنترل گوشی قطع شد و صفحهٔ مجازی بسته شد. پس از اتصال دوباره تلاش کنید.</string>
+    <string name="task_running">در حال اجرا</string>
+    <string name="chip_thinking">در حال فکر</string>
+    <string name="chip_take_over">نوبت شماست</string>
+    <string name="channel_task_accepted">Mika در حال فکر کردن است…</string>
+    <string name="task_step_note">مرحلهٔ %1$d: %2$s</string>
+    <string name="task_wait_unlock">در انتظار باز شدن قفل</string>
+    <string name="task_wait_unlock_body">پس از باز کردن قفل گوشی ادامه می‌یابد</string>
+    <string name="task_done">کار انجام شد</string>
+    <string name="task_reason">دلیل: %1$s</string>
+    <string name="task_not_done">کار کامل نشد</string>
+    <string name="task_stopped">کار متوقف شد</string>
+    <string name="task_stopped_body">شما این کار را متوقف کردید</string>
+    <string name="gate_user_on_page">شما در حال استفاده از صفحه هستید، بنابراین میکا موقتاً متوقف شد</string>
+    <string name="task_no_phone_helper_usb">برنامهٔ کمکی گوشی متوقف شده است (معمولاً پس از راه‌اندازی مجدد گوشی). میکا را باز کنید و دستور شروع USB را دوباره اجرا کنید؛ می‌توانید آن را در «راه‌اندازی کنترل گوشی» کپی کنید. کارهای وب و فایل تغییری نمی‌کنند.</string>
+    <string name="screens_preview">نمایش زندهٔ صفحه</string>
+    <string name="screens_hide_preview">پنهان کردن نمای زندهٔ صفحه</string>
+    <string name="screens_waiting">در انتظار</string>
+    <string name="screens_needs_you">به توجه شما نیاز دارد</string>
+    <string name="trigger_failed_streak">کار زمان‌بندی‌شده %1$d بار پشت سر هم ناموفق بود</string>
+    <string name="trigger_failed_streak_hint">می‌توانید این برنامه را در صفحهٔ کارهای زمان‌بندی‌شده متوقف یا تغییر دهید.</string>
+    <string name="task_no_phone_helper_shizuku">کنترل گوشی آماده نیست. Shizuku را شروع کنید و به Mika مجوز بدهید (یا کنترل گوشی را در تنظیمات بررسی کنید). وظایف وب و فایل تحت تأثیر قرار نمی‌گیرند.</string>
+    <string name="task_video_submitted">کار ویدیو ارسال شد</string>
+    <string name="task_video_queued">کار ویدیو در صف است</string>
+    <string name="task_video_running">در حال ساخت ویدیو…</string>
+    <string name="skill_learned_trial">میکا مهارتی یاد گرفت که فعلاً آزمایشی است: %1$s</string>
+</resources>

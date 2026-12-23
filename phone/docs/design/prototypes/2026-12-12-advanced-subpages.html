@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>高级（第二步）：三个子页各自理顺</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+h2{font-size:17px;font-weight:600;margin:34px 0 4px}
+.sub2{color:#5F6068;font-size:13.5px;line-height:1.6;max-width:1300px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px;position:relative}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden;position:relative}
+.gap{height:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before,.r+.rr:before,.rr+.r:before,.rr+.rr:before,.r+.field:before,.field+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.rr:before,.rr+.r:before,.r.noic:before{left:20px!important}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.bad .t span{color:#C4352B}
+.r.hl,.rr.hl,.field.hl{background:#FFF7D6}
+.rr{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:14px;font-size:16px;position:relative}
+.rr .t{display:flex;flex-direction:column;gap:2px;flex:1}
+.rr .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.radio{width:22px;height:22px;border-radius:50%;border:1.6px solid #C4C5CB;flex:none}
+.radio.on{border:7px solid #1C1C1E}
+.field{padding:12px 20px 14px;position:relative}
+.field label{font-size:13px;color:#6E6F76;display:block;margin-bottom:8px}
+.field .in{height:44px;border-radius:12px;background:#F2F2F5;padding:0 14px;display:flex;align-items:center;color:#A0A1A8;font-size:15px}
+.field .link{font-size:13.5px;color:#1C1C1E;margin-top:10px;text-decoration:underline}
+.foot{font-size:12.5px;color:#8A8B92;line-height:1.6;padding:10px 20px 14px;background:#F7F7F9}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.dialog{margin:70px 18px 0;background:#fff;border-radius:24px;padding:20px 18px;font-size:14px}
+.dialog h4{font-size:17px;margin-bottom:12px}
+.dialog .dr{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.dialog small{font-size:11.5px;color:#8A8B92;display:block;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0}
+.chips span{padding:5px 12px;border-radius:14px;font-size:13.5px}
+.chips span.on{background:#1C1C1E;color:#fff}
+.dialog .in{height:40px;border-radius:10px;background:#F2F2F5;margin:8px 0}
+.dialog .btns{display:flex;gap:10px;margin-top:14px}.dialog .btns span{flex:1;text-align:center;background:#F0F0F3;border-radius:14px;padding:10px 0}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.hero{padding:22px 20px 18px;text-align:center}
+.hero .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:#F2F2F5}
+.hero b{display:block;font-size:19px;font-weight:600}
+.hero p{font-size:14px;color:#6E6F76;line-height:1.6;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;height:46px;border-radius:23px;font-size:16px;margin-top:16px;background:#EEF0F4}
+.hint{font-size:12.5px;color:#8A8B92;margin-top:10px}
+.pin{position:absolute;right:-2px;width:22px;height:22px;border-radius:50%;background:#E5483D;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #F2F2F5}
+.rel{position:relative}
+.notes{margin-top:30px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+.notes table{border-collapse:collapse;margin-top:6px}
+.notes td,.notes th{border:1px solid #CFCFD6;padding:4px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+</style></head><body>
+<h1>高级（第二步）：三个子页各自理顺</h1>
+<p class="lead">第一步把东西挪回了该在的页，这一步整理「高级」里剩下的三个子页：文件与计算环境、插件、开发者选项。原则和前几页一样：常用的放上面，危险和很少用的放最底下；说明能删就删，非说不可的缩成一行跟在那一行下面，不在卡片底下堆段落。另外「导入手机文件」是正式版默认开着的普通功能，却藏在开发者选项的「实验」里，发布版看不到，挪到 手机操作 › 文件夹。黄底是改过的地方。</p>
+
+<h2>1. 文件与计算环境</h2>
+<p class="sub2">现在：顶上是默认开着的开关配三行橙色警告，紧挨着红色的「重置运行环境」；已用空间里「合计」又写了一遍；底下一段话只为解释重置。改后：联网开关的说明缩成一行灰字；已用空间把合计放到组名上，下面是各项和每个对话的工作区；重置是很少用的危险操作，放最底下。</p>
+<div class="row" id="sandbox"></div>
+
+<h2>2. 插件</h2>
+<p class="sub2">现在：没装插件时一大段安全说明铺在页面上。改后：只留一句「只装你信得过的插件」挂在安装那一行下面；细的风险说明在装上带脚本的插件时已经会弹出来，不用平时摆着。装了插件才出现「已安装」一组。</p>
+<div class="row" id="plugins"></div>
+
+<h2>3. 开发者选项</h2>
+<p class="sub2">现在：「实验」里混着开关（照着上次的做法做、新屏幕元素表格）、一个用户功能（导入手机文件，它的说明还挂在整张卡片底下，看起来像在说整组）和两个一次性的工具；运行记录下面两段脚注。改后按「是什么」分：速度、实验、看图（有看图模型时）、运行记录、工具；每个开关的说明压成一行；脚注变成那一行自己的副标题。</p>
+<div class="row" id="dev"></div>
+
+<h2>4. 手机操作 › 文件夹：接收「导入手机文件」</h2>
+<p class="sub2">导入手机文件决定聊天里能不能从手机存储挑文件、任务能不能把手机里的文件复制进工作区，和「Mika 能读哪些文件夹」是一件事。放在这一页顶上，发布版也能关。</p>
+<div class="row" id="folders"></div>
+
+<div class="notes">
+<h4>不变的</h4>
+<ul>
+<li>每个开关存的值、默认值都不变；清理、重置、清空所有工作区照旧先确认。</li>
+<li>插件装好后，带脚本工具或会改写提示词的插件照旧弹出说明它能做什么。</li>
+<li>设置搜索照旧能搜到每一项，「导入手机文件」的路径换成 手机操作 › 文件夹。</li>
+</ul>
+</div>
+
+<script>
+const I={
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9s1.3-6.5 3.8-9z"/>',
+ term:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4"/>',
+ folder:'<path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ power:'<path d="M12 3v8"/><path d="M6.4 6.5a8 8 0 1 0 11.2 0"/>',
+ bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7v13M4 11h3M17 11h3M4 16h3M17 16h3M9 4l1.5 3M15 4l-1.5 3"/>',
+ key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2 2M14 9l1.5 1.5"/>',
+ hand:'<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.8-2.4L3 15.5a1.6 1.6 0 0 1 2.4-2.1L8 16"/>',
+ data:'<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6A17 17 0 0 0 2.5 12c1 1.5 4.5 6 9.5 6a9.6 9.6 0 0 0 4.4-1.1"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ pause:'<path d="M9 6v12M15 6v12"/>',
+ chats:'<path d="M4 5h12v9H8l-4 3z"/><path d="M16 9h4v9l-3-2h-6v-2"/>',
+ globe2:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>',
+};
+const ic=k=>k?`<svg viewBox="0 0 24 24">${I[k]}</svg>`:'';
+const sw=on=>`<div class="sw ${on?'on':''}"></div>`;
+const r=(k,t,o={})=>`<div class="r ${k?'':'noic'} ${o.hl?'hl':''} ${o.bad?'bad':''}">${ic(k)}<div class="t"><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</div>${o.value?`<span class="v">${o.value}</span>`:''}${o.right||''}${o.chev?'<span class="c">›</span>':''}</div>`;
+const rr=(t,on,sub,hl)=>`<div class="rr ${hl?'hl':''}"><div class="radio ${on?'on':''}"></div><div class="t"><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div></div>`;
+const card=(rows,foot)=>`<div class="card">${rows.join('')}${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+const lab=t=>`<div class="lab">${t}</div>`;
+const gap='<div class="gap"></div>';
+const phone=(title,body)=>`<div class="phone"><div class="top">${title}</div>${body}</div>`;
+const col=(h,cap,ph)=>`<div class="col"><h3>${h}</h3>${ph}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+
+
+I.close='<path d="M6 6l12 12M18 6L6 18"/>';
+I.download='<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>';
+I.flask='<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>';
+const warnNote=t=>`<div style="padding:0 16px 12px 58px;font-size:12.5px;line-height:1.5;color:#C2700F">${t}</div>`;
+const grayNote=t=>`<div style="padding:0 16px 12px 58px;font-size:12.5px;line-height:1.5;color:#8A8B92">${t}</div>`;
+const redTitle=(t,sub,hl)=>`<div class="r noic ${hl?'hl':''}"><div class="t"><span style="color:#C4352B">${t}</span>${sub?`<small>${sub}</small>`:''}</div></div>`;
+const labV=(t,v,hl)=>`<div class="lab ${hl?'':''}" style="display:flex;justify-content:space-between;${hl?'background:#FFF7D6;':''}"><span>${t}</span><span>${v}</span></div>`;
+
+/* 1. 文件与计算环境 */
+const sbBefore=card([r('link','允许脚本联网',{right:sw(true)})+warnNote('Mika 处理文件、运行脚本时默认联网。打开后脚本可以访问网络(比如查论文、查地图),也可能把对话里的文件发出去。'),
+   `<div class="r"><svg viewBox="0 0 24 24" style="stroke:#C4352B">${I.close}</svg><div class="t"><span style="color:#C4352B">重置运行环境</span><small>出问题时用:删除后自动重新准备</small></div></div>`])
+ +lab('已用空间')+card([r(null,'合计',{value:'234.3 MB'}),r(null,'运行环境',{value:'234.3 MB'}),r(null,'技能',{value:'4 KB'}),r(null,'对话的工作区',{value:'18 MB'})],'运行环境和技能随 App 自带，不在这里清理；要从头准备，用上面的「重置运行环境」。')
+ +card([r(null,'帮我整理发票',{value:'12 MB',right:'<span class="v" style="color:#1C1C1E">清理</span>'}),r(null,'周报',{value:'6 MB',right:'<span class="v" style="color:#1C1C1E">清理</span>'}),r(null,'清空所有工作区',{bad:true})]);
+const sbAfter=card([r('link','允许脚本联网',{sub:'能查资料，也能把对话里的文件发出去',right:sw(true),hl:true})])
+ +labV('已用空间','共 252.3 MB',true)+card([r(null,'运行环境',{value:'234.3 MB'}),r(null,'技能',{value:'4 KB'})])
+ +lab('对话的工作区')+card([r(null,'帮我整理发票',{value:'12 MB',chev:true}),r(null,'周报',{value:'6 MB',chev:true}),redTitle('清空所有工作区')])
+ +gap+card([redTitle('重置运行环境','出问题时用，删掉后自动重新准备',true)]);
+document.getElementById('sandbox').innerHTML=
+ col('现在','',phone('文件与计算环境',sbBefore))
+ +col('改后','工作区一行点进去是「打开终端」「清理」；重置在最底下',phone('文件与计算环境',sbAfter));
+
+/* 2. 插件 */
+const plBefore=card([r('plus','安装插件',{chev:true}),r('code','环境变量',{sub:'给插件脚本用',value:'0',chev:true})])
+ +`<div style="padding:4px 22px;font-size:12.5px;line-height:1.6;color:#8A8B92">还没有插件<br><br>安装插件 zip 可以给 Mika 增加它能读的技能。只带技能的插件只是文字，读不到你的数据；带脚本工具或会改写提示词的插件，脚本以 Mika 的身份运行，能读到对话、记忆和模型密钥，也能改动 Mika 的数据和设置。只装你信得过的插件。</div>`;
+const plEmpty=card([r('plus','安装插件',{sub:'选一个插件 zip',chev:true}),r('code','环境变量',{sub:'给插件脚本用',value:'0',chev:true})],'只装你信得过的插件。');
+const plFull=card([r('plus','安装插件',{sub:'选一个插件 zip',chev:true}),r('code','环境变量',{sub:'给插件脚本用',value:'2',chev:true})],'只装你信得过的插件。')
+ +lab('已安装')+card([r('spark','翻译助手',{sub:'1.2 · 3 个技能',right:sw(true),chev:true}),r('spark','记账工具',{sub:'0.4 · 1 个技能',right:sw(false),chev:true})]);
+document.getElementById('plugins').innerHTML=
+ col('现在：没装插件','',phone('插件',plBefore))
+ +col('改后：没装插件','一句话挂在卡片下面',phone('插件',plEmpty))
+ +col('改后：装了插件','',phone('插件',plFull));
+
+/* 3. 开发者选项 */
+const devBefore=lab('速度')+card([
+  r(null,'先读元素，必要时看图',{sub:'控件信息够用时不把图片交给模型，读不清时再补图',right:sw(true)}),
+  r(null,'操作后带回屏幕变化',{sub:'每次操作后顺带看一眼屏幕,少一次单独读屏',right:sw(true)}),
+  r(null,'有把握时连做几步',{sub:'确定的几步一次做完,中途不再停下来问模型',right:sw(true)}),
+  r(null,'直接打开要去的页面',{sub:'能用链接直达 App 里的页面,就不一层层点进去',right:sw(false)}),
+  r(null,'简单步骤交给轻量模型',{sub:'容易的步骤让更快的轻量模型来做,难的仍由主模型做',right:sw(true)})])
+ +lab('实验')+card([
+  r(null,'照着上次的做法做',{sub:'做过的事按记住的操作路线快速重做,对不上就交回模型',right:sw(true)}),
+  r(null,'新屏幕元素表格',{sub:'首次读取屏幕时，把重复字段写成表格；保留元素引用和完整界面树。',right:sw(true)}),
+  r(null,'导入手机文件',{right:sw(true)}),
+  r(null,'小应用库自检',{sub:'检查手机上的数据库和界面试跑',chev:true}),
+  r(null,'装入样板小应用',{sub:'装入账本、价格盯梢、取件码三个样板，然后打开账本',chev:true})],'允许 Mika 将手机共享存储中的文件复制到工作区。更改对新任务生效。')
+ +lab('运行记录')+card([r(null,'记录详细 Trace',{right:sw(false)}),r(null,'Trace 存储上限',{value:'100 MiB'}),r(null,'运行统计',{chev:true})],
+   'Trace 存储上限:空间不足时自动清理最早结束的记录。<br>记录详细 Trace:从下一次运行起记录，请求正文可能含隐私。关闭即停录。<br><br>这些开关影响 Mika 做事的方式和速度，一般保持默认。');
+const devAfter=lab('速度')+card([
+  r(null,'先读元素，必要时看图',{sub:'读不清时才补图',right:sw(true),hl:true}),
+  r(null,'操作后带回屏幕变化',{sub:'少一次单独读屏',right:sw(true),hl:true}),
+  r(null,'有把握时连做几步',{sub:'中途不停下来问模型',right:sw(true),hl:true}),
+  r(null,'直接打开要去的页面',{sub:'用链接直达，不一层层点',right:sw(false),hl:true}),
+  r(null,'简单步骤交给轻量模型',{sub:'难的仍由主模型做',right:sw(true),hl:true})],'一般保持默认。')
+ +lab('实验')+card([
+  r(null,'照着上次的做法做',{sub:'对不上就交回模型',right:sw(true),hl:true}),
+  r(null,'新屏幕元素表格',{sub:'第一次读屏时把重复字段写成表格',right:sw(true),hl:true})])
+ +lab('运行记录')+card([r(null,'记录详细 Trace',{sub:'含请求正文，可能有隐私',right:sw(false),hl:true}),r(null,'Trace 存储上限',{sub:'满了先删最早的',value:'100 MiB',hl:true}),r(null,'运行统计',{chev:true})])
+ +lab('工具')+card([r(null,'小应用库自检',{sub:'数据库和界面试跑',chev:true,hl:true}),r(null,'装入样板小应用',{sub:'账本、价格盯梢、取件码',chev:true,hl:true})]);
+document.getElementById('dev').innerHTML=
+ col('现在','',phone('开发者选项',devBefore))
+ +col('改后','有看图模型时，「实验」后面多一组「看图」（看图定位已验证）',phone('开发者选项',devAfter));
+
+/* 4. 文件夹 */
+const fdBefore=card([r(null,'Alarms',{sub:'包含子目录',value:'可读取和保存'})])+gap+card([r(null,'添加目录',{chev:true}),r(null,'手动填写路径',{chev:true})],'点「添加目录」直接打开系统的选择器，选好 Mika 就能读取、导入里面的文件；文件夹允许时，也能把文本保存进去。');
+const fdAfter=card([r('download','导入手机文件',{sub:'聊天和任务里能从手机存储挑文件',right:sw(true),hl:true})])
+ +lab('Mika 能读的文件夹')+card([r('folder','Alarms',{sub:'包含子目录',value:'可读取和保存'}),r('plus','添加文件夹',{chev:true}),r(null,'手动填写路径',{chev:true})],'选好的文件夹 Mika 能读；允许写入的也能把文本存进去。');
+document.getElementById('folders').innerHTML=
+ col('现在（手机目录）','',phone('文件夹',fdBefore))
+ +col('改后','开关在顶上；文件夹和添加放进一张卡',phone('文件夹',fdAfter));
+</script>
+</body></html>

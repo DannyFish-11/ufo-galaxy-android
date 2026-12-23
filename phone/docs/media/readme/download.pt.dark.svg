@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img">
+  <title>BAIXAR PARA Android APK</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E5DC"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#3DDC84" flood-opacity=".30"/></filter>
+  </defs>
+  <rect x="16" y="10" width="368" height="88" rx="22" fill="url(#bg)" filter="url(#shadow)"/>
+  <rect x="16" y="10" width="368" height="44.0" rx="22" fill="url(#sheen)"/>
+  <rect x="16.5" y="10.5" width="367" height="87" rx="21.5" fill="none" stroke="rgba(255,255,255,.9)"/>
+  <circle cx="66" cy="54.0" r="28" fill="#131317"/>
+  <path fill="#3DDC84" d="M51,63.0 a15,15 0 0 1 30,0 z"/><path stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round" d="M58,47.0 l-4,-6 M74,47.0 l4,-6"/><circle cx="60" cy="56.0" r="2" fill="#131317"/><circle cx="72" cy="56.0" r="2" fill="#131317"/>
+  <text x="112" y="45.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans',Tahoma,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#131317" fill-opacity=".55">BAIXAR PARA</text>
+  <text x="111" y="76.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans',Tahoma,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" letter-spacing="-.4" fill="#131317">Android<tspan dx="10" font-size="15" font-weight="600" fill-opacity=".55" letter-spacing=".8">APK</tspan></text>
+  <circle cx="340" cy="54.0" r="22" fill="rgba(19,19,23,.07)"/>
+  <path fill="none" stroke="#131317" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M340,44.0 v17 M333,55.0 l7,7 l7,-7 M331,66.0 h18"/>
+</svg>

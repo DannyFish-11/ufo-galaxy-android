@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">Записывать звонки на этом телефоне</string>
+    <string name="calls_recording_note">По умолчанию выключено. Во время звонков с ИИ записываются собеседник и ИИ; запись хранится в зашифрованном виде только на этом телефоне и никуда не загружается. Воспроизвести или удалить запись можно в истории звонка; при удалении звонка удаляется и запись. Во многих местах перед записью нужно предупредить собеседника — убедитесь, что вам это разрешено.</string>
+    <string name="calls_recording_play">Воспроизвести запись</string>
+    <string name="calls_recording_stop">Стоп</string>
+    <string name="calls_recording_delete">Удалить запись</string>
+</resources>

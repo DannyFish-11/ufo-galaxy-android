@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Pasangkan gateway jarak jauh</string>
+    <string name="relay_pair_sub">Buat kode pemasangan di halaman web gateway, lalu masukkan alamat dan kodenya di bawah.</string>
+    <string name="relay_gateway">Gateway</string>
+    <string name="relay_code">Kode pemasangan</string>
+    <string name="relay_code_hint">Kode sekali pakai dari gateway Anda</string>
+    <string name="relay_pair">Pasangkan gateway</string>
+    <string name="relay_busy">Harap tunggu…</string>
+    <string name="relay_enable">Izinkan akses jarak jauh</string>
+    <string name="relay_disabled">Terpasang. Akses jarak jauh nonaktif</string>
+    <string name="relay_online">Gateway tersambung. Menunggu permintaan CLI / MCP</string>
+    <string name="relay_connecting">Menyambung ke gateway jarak jauh…</string>
+    <string name="relay_offline">Koneksi terputus. Menyambung ulang otomatis</string>
+    <string name="relay_unauthorized">Pemasangan kedaluwarsa atau dicabut. Pasangkan gateway lagi</string>
+    <string name="relay_copy_address">Salin alamat MCP</string>
+    <string name="relay_client_help">Salin konfigurasi ke klien MCP di komputer untuk menyambung.</string>
+    <string name="relay_unpair">Lepas pemasangan gateway</string>
+    <string name="relay_unpair_body">Putuskan ponsel ini dari gateway. Koneksi internet diperlukan. Token akses ponsel tidak berubah.</string>
+    <string name="relay_failed">Gagal menyelesaikan. Periksa alamat gateway, koneksi internet, dan kode pemasangan. Jika pelepasan gagal, akses nonaktif; coba lagi atau cabut ponsel di gateway.</string>
+    <string name="relay_pair_rejected">Gateway menolak kode pemasangan ini. Kode mungkin salah, kedaluwarsa, atau sudah dipakai. Buat kode baru di gateway lalu coba lagi.</string>
+    <string name="relay_pair_rate_limited">Gateway menerima terlalu banyak permintaan pemasangan dan menolak yang ini. Tunggu satu menit, lalu coba lagi.</string>
+    <string name="relay_incompatible">Perbarui Mika dan gateway ke versi yang cocok</string>
+    <string name="relay_intro">Gateway meneruskan permintaan CLI dan MCP yang biasanya lewat Wi-Fi / LAN ke ponsel Anda untuk akses jarak jauh. Pasang di server publik Anda sendiri sebelum memasangkan.</string>
+    <string name="relay_web_new_code">Kode baru</string>
+    <string name="relay_web_approved">diotorisasi %1$s</string>
+    <string name="relay_web_used">dipakai %1$s</string>
+    <string name="relay_web_remove">Hapus</string>
+    <string name="ts_starting">Menghubungkan ke Tailscale…</string>
+    <string name="ts_wait_funnel">Masuk sebagai %1$s, akses publik belum aktif</string>
+    <string name="ts_failed">Kesalahan koneksi, mencoba lagi</string>
+    <string name="ts_login_title">Masuk ke Tailscale</string>
+    <string name="ts_login_sub">Masuk atau daftar (gratis) di browser. Ponsel ini akan bergabung ke jaringan Tailscale Anda.</string>
+    <string name="ts_login">Masuk</string>
+    <string name="ts_funnel">Aktifkan</string>
+    <string name="ts_logout">Keluar dari Tailscale</string>
+    <string name="ts_logout_body">Ponsel ini keluar dari jaringan Tailscale Anda, alamatnya berhenti berfungsi, dan akses jarak jauh dimatikan. Otorisasi AI web juga dicabut.</string>
+    <string name="ts_cancel">Nanti saja</string>
+    <string name="ts_funnel_pending">Tinggal satu langkah</string>
+    <string name="ts_funnel_body">Masuk sebagai %1$s. Di halaman yang terbuka, ketuk “Enable Funnel” agar ponsel ini punya alamat publik. Cukup sekali.</string>
+    <string name="ts_ready_title">Bisa dihubungi dari mana saja</string>
+    <string name="ts_ready_sub">Lewat Tailscale · %1$s</string>
+    <string name="ts_logout_sub">Mematikan koneksi jarak jauh dan mencabut otorisasi AI web</string>
+    <string name="relay_use_gateway">Pakai server sendiri (gateway sendiri)</string>
+    <string name="relay_use_tailscale">Pakai Tailscale saja</string>
+</resources>

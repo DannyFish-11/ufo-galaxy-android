@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">Mika の操作</string>
+    <string name="self_notify_channel_desc">Mika が開いたもの、見せたいもの</string>
+    <string name="self_notify_open">表示</string>
+    <string name="self_screen_notice">Mika が %1$s を見せたがっています</string>
+    <string name="self_file_notice">Mika に見せたいファイルがあります</string>
+    <string name="self_file_failed">そのファイルを開けませんでした</string>
+    <string name="self_browser_notice">タップして %1$s をブラウザで開く</string>
+    <string name="self_browser_failed">そのページを開けませんでした</string>
+</resources>

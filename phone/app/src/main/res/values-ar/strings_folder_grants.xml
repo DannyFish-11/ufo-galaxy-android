@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">قراءة وكتابة</string>
+    <string name="folder_grant_error">تعذر الوصول إلى المجلد. اختر مجلدًا يمكن قراءته وحاول مجددًا.</string>
+</resources>

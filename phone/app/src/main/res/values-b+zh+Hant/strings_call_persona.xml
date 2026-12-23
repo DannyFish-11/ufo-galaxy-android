@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">通話人設</string>
+    <string name="call_persona_none_sub">用 Mika 平常的說法</string>
+    <string name="call_persona_none">不用人設</string>
+    <string name="call_persona_intro">中文電話裡，Mika 可以按你選的人設說話，並用上你允許的個人資料。只用於中文電話，其他語言的電話不受影響。</string>
+    <string name="call_persona_honest">被認真問是不是機器人時，Mika 會如實說自己是 AI。</string>
+    <string name="call_persona_owner_name">怎麼稱呼你</string>
+    <string name="call_persona_owner_name_empty">未填</string>
+    <string name="call_persona_owner_name_note">電話裡提到你時怎麼說，例如姓加先生、女士。人設卡裡的 {owner} 會換成它。</string>
+    <string name="call_persona_cards">人設卡</string>
+    <string name="call_persona_card_add">新增人設卡</string>
+    <string name="call_persona_card_edit">編輯人設卡</string>
+    <string name="call_persona_card_delete">刪除</string>
+    <string name="call_persona_card_note">卡上的文字會直接交給模型，請用中文寫；{owner} 會換成你的稱呼。下面的常用句撥號時就先合成好，空著的由模型現想。</string>
+    <string name="call_persona_card_name">名稱</string>
+    <string name="call_persona_card_who">人設（年齡、個性、口頭禪）</string>
+    <string name="call_persona_card_examples">說話樣本（選填）</string>
+    <string name="call_persona_card_lines">常用句</string>
+    <string name="call_persona_card_hear">對方問聽不聽得到</string>
+    <string name="call_persona_card_wait">對方請你稍等</string>
+    <string name="call_persona_card_whoami">對方問你是誰</string>
+    <string name="call_persona_card_thinking">想一下時先說</string>
+    <string name="call_persona_card_okay">接話時先說</string>
+    <string name="call_persona_profile">機主資料</string>
+    <string name="call_persona_profile_note">只有開啟的項目會告訴模型，而且只在你自己發起的電話裡用；空著的當作沒有。</string>
+    <string name="call_persona_profile_empty">未填</string>
+    <string name="call_persona_profile_add">新增一項</string>
+    <string name="call_persona_profile_edit">修改資料</string>
+    <string name="call_persona_profile_key">名稱</string>
+    <string name="call_persona_profile_value">內容</string>
+    <string name="call_persona_profile_delete">刪除這項</string>
+    <string name="call_persona_save_failed">沒能儲存，請再試一次。</string>
+    <string name="call_persona_load_failed">已存的人設設定讀不出來，暫時不能修改。</string>
+</resources>

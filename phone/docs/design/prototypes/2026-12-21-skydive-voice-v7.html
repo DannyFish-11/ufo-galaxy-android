@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>Skydive 语音模式 · 第七版（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;min-height:100vh;display:flex;justify-content:center;gap:36px;padding:28px 24px}
+.side{width:300px;padding-top:10px}
+.side h1{font-size:18px;font-weight:600;margin-bottom:8px}
+.side p{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px}
+.side .now{font-size:14px;font-weight:600;margin-bottom:4px}
+.side .what{font-size:13px;color:#5F6068;line-height:1.65;margin-bottom:18px;min-height:110px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg button{font:inherit;font-size:13px;text-align:left;padding:8px 12px;border-radius:10px;border:none;background:#fff;color:#1C1C1E;cursor:pointer}
+.seg button.on{background:#1C1C1E;color:#fff}
+.phone{width:360px;height:760px;background:#F7F7F8;border-radius:34px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.12);overflow:hidden;position:relative;flex:none;color:#1C1C1E}
+svg{display:block}
+@keyframes blink{50%{opacity:.3}}
+.sys{position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:4px 22px 0;font-size:13px;font-weight:500;z-index:9;color:#1C1C1E}
+/* 顶栏:深色玻璃 */
+.top{position:absolute;top:40px;left:10px;right:10px;height:40px;display:flex;justify-content:space-between;align-items:center;z-index:8}
+.gl{height:40px;border-radius:13px;background:rgba(255,255,255,.92);box-shadow:0 2px 12px rgba(0,0,0,.07);border:.5px solid #ECECEF;display:flex;align-items:center}
+.gl .b{width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gl svg{width:20px;height:20px}
+.title{font-size:15px;font-weight:600;padding:0 14px;display:flex;align-items:center;gap:7px;letter-spacing:.2px}
+.title .lv{width:6px;height:6px;border-radius:3px;background:#34C759}
+.title .lv.run{animation:blink 1.2s infinite}
+/* 舞台 */
+.stagebox{position:absolute;left:62px;top:94px;width:236px;height:511px}
+.halo{position:absolute;inset:-3px;border-radius:25px;opacity:0;transition:opacity .4s;pointer-events:none}
+.halo::before{content:'';position:absolute;inset:0;border-radius:25px;padding:1.5px;background:conic-gradient(from var(--a),rgba(28,28,30,0) 0deg,rgba(28,28,30,.9) 70deg,rgba(28,28,30,0) 150deg,rgba(28,28,30,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 2.4s linear infinite}
+.halo::after{display:none}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.phone.act .halo{opacity:1}
+.breath{position:absolute;inset:-6px;border-radius:32px;box-shadow:0 0 0 1px rgba(28,28,30,.06);opacity:0;transition:opacity .4s;animation:br 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes br{50%{box-shadow:0 0 0 1px rgba(28,28,30,.16)}}
+.phone.listen .breath{opacity:1}
+.vwrap{position:absolute;inset:0;overflow:hidden;background:#fff;border-radius:22px;color:#1C1C1E;box-shadow:0 0 0 1px #E6E6EA,0 6px 20px rgba(0,0,0,.08);transition:box-shadow .3s}
+.phone.mine .vwrap{box-shadow:0 0 0 2px #1C1C1E,0 6px 20px rgba(0,0,0,.08)}
+.vs{position:absolute;left:0;top:0;width:360px;height:778px;transform-origin:0 0;transform:scale(.6556);cursor:pointer}
+/* Skydive 的手指:带名字的箭头光标 */
+.cur{position:absolute;z-index:20;transition:left .45s cubic-bezier(.3,.7,.3,1),top .45s cubic-bezier(.3,.7,.3,1),opacity .25s;opacity:0;pointer-events:none}
+.cur.show{opacity:1}
+.cur svg{width:24px;height:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.cur .tag{position:absolute;left:20px;top:20px;font-size:10.5px;font-weight:600;color:#fff;background:#1C1C1E;padding:2px 7px;border-radius:9px;white-space:nowrap}
+.ring{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:20px;border:3px solid #1C1C1E;z-index:19;pointer-events:none;animation:ring .55s ease-out forwards}
+.ring.user{border-color:#8E8E93}
+@keyframes ring{to{transform:scale(2.3);opacity:0}}
+/* 舞台下沿的字幕:你说的话大字,它在做的事小字 */
+.cap{position:absolute;left:24px;right:24px;top:614px;height:48px;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;opacity:1;transition:.25s;pointer-events:none}
+.cap.show{opacity:1}
+.cap .you{font-size:13px;line-height:1.4;color:#9A9BA3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap .you .caret{display:inline-block;width:1.5px;height:13px;background:#9A9BA3;margin-left:2px;vertical-align:-2px;animation:blink .8s infinite}
+.cap .step{font-size:15px;font-weight:500;color:#1C1C1E;margin-top:3px;display:flex;align-items:center;gap:7px}
+.cap .step:empty{display:none}
+.cap .step i{width:6px;height:6px;border-radius:3px;background:#1C1C1E;animation:blink 1s infinite;flex:none}
+/* 底部:语音坞 */
+.dock{position:absolute;left:0;right:0;bottom:0;height:86px;display:flex;align-items:center;justify-content:center;gap:42px;z-index:8}
+.sbtn{width:46px;height:46px;border-radius:23px;background:#fff;border:.5px solid #E6E6EA;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sbtn svg{width:21px;height:21px}
+.sbtn.off{opacity:.45}
+.orb{width:64px;height:64px;border-radius:32px;background:#1C1C1E;box-shadow:0 6px 18px rgba(0,0,0,.18);position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
+.orb:active{transform:scale(.95)}
+.orb .lvl{position:absolute;inset:0;border-radius:32px;border:1.5px solid rgba(28,28,30,.35);transition:transform .12s,opacity .12s;pointer-events:none}
+.orb .bars{display:flex;gap:3px;align-items:center;height:24px}
+.orb .bars i{display:block;width:4px;border-radius:2px;background:#fff;height:6px;transition:height .1s}
+.orb .sq{display:none;width:20px;height:20px;border-radius:5px;background:#fff}
+.phone.act .orb .bars{display:none}.phone.act .orb .sq{display:block}
+.orb.mute{background:rgba(255,255,255,.15)}.orb.mute .bars i{background:#fff}
+.hint{display:none}
+/* 打字条 */
+.typebar{position:absolute;left:12px;right:12px;bottom:18px;height:52px;border-radius:26px;background:#fff;border:.5px solid #E6E6EA;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;align-items:center;padding:0 5px 0 16px;gap:8px;z-index:9;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
+.phone.typing .typebar{opacity:1;pointer-events:auto;transform:none}
+.phone.typing .dock{opacity:0;pointer-events:none}
+.typebar .in{flex:1;font-size:15px;color:#A0A1A8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.typebar .in.has{color:#1C1C1E}
+.typebar .m{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.typebar .m svg{width:21px;height:21px}
+.typebar .send{width:40px;height:40px;border-radius:20px;background:#1C1C1E;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.chipr{position:absolute;left:50%;transform:translateX(-50%);top:668px;z-index:9;font:inherit;font-size:13px;font-weight:600;height:30px;padding:0 16px;border-radius:15px;background:#1C1C1E;color:#fff;border:none;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.phone.mine .chipr{opacity:1;pointer-events:auto}
+/* ===== 虚拟屏里的「外卖」App（中性示意，不仿任何真实产品） ===== */
+.app{position:absolute;inset:0;background:#fff;font-size:15px;display:none}
+.app.on{display:block}
+.sb{height:36px}
+.splash{display:flex;align-items:center;justify-content:center;background:#FFF6E5}
+.app.splash.on{display:flex}
+.splash .lg{width:96px;height:96px;border-radius:26px;background:#F5A623;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:700}
+.launcher{background:linear-gradient(#d9dde3,#c6ccd4)}
+.launcher .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 0;padding:120px 20px}
+.launcher .ic{display:flex;flex-direction:column;align-items:center;font-size:12px}
+.launcher .ic i{width:56px;height:56px;border-radius:16px;background:#fff;margin-bottom:6px;opacity:.85}
+.launcher .ic.f i{background:#F5A623;opacity:1}
+.hd{padding:8px 16px 12px;background:#FFF6E5}
+.hd .loc{font-size:15px;font-weight:600;margin-bottom:10px}
+.search{height:44px;border-radius:22px;background:#fff;border:1.5px solid #F5A623;display:flex;align-items:center;padding:0 6px 0 16px;color:#9A9BA3;font-size:15px}
+.search.typed{color:#1C1C1E}
+.search .caret2{width:2px;height:18px;background:#1C1C1E;margin-left:1px;animation:blink .8s infinite;display:none}
+.search.focus .caret2{display:block}
+.search .go{margin-left:auto;background:#F5A623;color:#fff;font-size:14px;padding:6px 14px;border-radius:16px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);padding:16px 10px;text-align:center;font-size:12px;color:#5F6068}
+.cats i{display:block;width:44px;height:44px;border-radius:22px;background:#F2F2F4;margin:0 auto 6px}
+.feed .it{display:flex;gap:12px;padding:12px 16px}
+.feed .it i{width:76px;height:76px;border-radius:12px;background:#EEE;flex:none}
+.feed .it b{font-weight:600}
+.feed .it span{display:block;font-size:12px;color:#9A9BA3;margin-top:6px}
+.res .shop{padding:14px 16px;border-bottom:8px solid #F5F5F7}
+.res .shop b{font-size:16px}
+.res .shop .m{font-size:12px;color:#9A9BA3;margin:4px 0 12px}
+.res .dish{display:flex;gap:12px;align-items:center;padding:8px 0}
+.res .dish i{width:70px;height:70px;border-radius:10px;background:#EFE6DA;flex:none}
+.res .dish .n{font-weight:500}
+.res .dish .p{color:#E5484D;margin-top:8px;font-weight:600}
+.res .dish .add{margin-left:auto;background:#F5A623;color:#fff;font-size:13px;padding:6px 12px;border-radius:14px}
+.mask{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none}
+.vsheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:20px 18px 26px;box-shadow:0 -8px 24px rgba(0,0,0,.12);display:none}
+.vsheet .tt{font-size:17px;font-weight:600;margin-bottom:16px}
+.vsheet .g{font-size:13px;color:#5F6068;margin:12px 0 8px}
+.vsheet .op{display:flex;gap:10px}
+.vsheet .op span{padding:8px 16px;border-radius:16px;background:#F2F2F4;font-size:14px;border:1.5px solid transparent}
+.vsheet .op span.sel{background:#FFF6E5;border-color:#F5A623;color:#B46A00}
+.vsheet .btm{display:flex;align-items:center;margin-top:26px}
+.vsheet .btm .p{font-size:18px;color:#E5484D;font-weight:600}
+.vsheet .btm .ad{margin-left:auto;background:#F5A623;color:#fff;padding:10px 20px;border-radius:20px}
+.cartbar{position:absolute;left:12px;right:12px;bottom:20px;height:52px;border-radius:26px;background:#1C1C1E;color:#fff;display:none;align-items:center;padding:0 6px 0 20px}
+.cartbar .ck{margin-left:auto;background:#F5A623;padding:10px 20px;border-radius:20px}
+.order .bk{padding:10px 16px;font-size:17px;font-weight:600}
+.order .card{margin:10px 14px;background:#F7F7F8;border-radius:14px;padding:14px}
+.order .card .l{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.order .card .s{font-size:12px;color:#9A9BA3}
+.order .pay{position:absolute;left:0;right:0;bottom:0;height:76px;border-top:1px solid #EEE;display:flex;align-items:center;padding:0 16px;background:#fff}
+.order .pay .p{font-size:18px;color:#E5484D;font-weight:600}
+.order .pay .sub{margin-left:auto;background:#F5A623;color:#fff;padding:12px 26px;border-radius:22px;font-size:16px}
+.paid .ok{margin:210px auto 0;width:76px;height:76px;border-radius:38px;background:#F5A623;display:flex;align-items:center;justify-content:center}
+.paid .ok svg{width:40px;height:40px}
+.paid .t{text-align:center;font-size:20px;font-weight:600;margin-top:20px}
+.paid .s{text-align:center;font-size:14px;color:#9A9BA3;margin-top:8px}
+.app.splash:not(.on){display:none}
+.cur.flip .tag{left:auto;right:20px}
+/* 第三版修订:边框不表示任何状态,不闪;唯一会动的是底部圆钮 */
+.halo,.breath{display:none!important}
+.phone.mine .vwrap{box-shadow:0 0 0 1px #E6E6EA,0 6px 20px rgba(0,0,0,.08)}
+.title .lv.run{animation:none}
+.cap .step i{animation:none}
+.orb.paused{background:#fff;box-shadow:0 0 0 1px #E6E6EA,0 4px 14px rgba(0,0,0,.06)}
+.orb.paused .bars{display:none}.orb .play{display:none;width:0;height:0;border-left:16px solid #1C1C1E;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.orb.paused .play{display:block}
+.orb.mika .bars i{background:rgba(255,255,255,.55)}
+.cap .step .spk{display:inline-flex;gap:2px;align-items:center;height:12px}
+.cap .step .spk b{display:block;width:2px;border-radius:1px;background:#1C1C1E;height:4px;animation:sp .5s ease-in-out infinite alternate}
+.cap .step .spk b:nth-child(2){animation-delay:.15s}.cap .step .spk b:nth-child(3){animation-delay:.3s}
+@keyframes sp{to{height:12px}}
+.sbtn.off svg{opacity:.35}
+/* 按钮整体缩小、文字贴近按钮,屏幕更大 */
+.stagebox{left:52px;top:92px;width:256px;height:554px}
+.vs{transform:scale(.7111)}
+.cap{top:650px;height:40px;justify-content:flex-end}
+.dock{height:70px;gap:36px}
+.orb{width:54px;height:54px;border-radius:27px}.orb .lvl{border-radius:27px}
+.sbtn{width:40px;height:40px;border-radius:20px}.sbtn svg{width:19px;height:19px}
+.stagebox,.vs,.top,.cap{transition:all .35s cubic-bezier(.2,.8,.2,1)}
+
+.phone.big .cap{opacity:0}
+
+.orb .pz{display:none;gap:5px}.orb .pz i{display:block;width:5px;height:18px;border-radius:2px;background:#fff}
+.orb.press .bars{display:none}.orb.press .pz{display:flex}
+.cap .tip{font-size:12px;color:#9A9BA3;margin-top:3px;height:16px;transition:opacity .3s}
+/* 第六版:去掉顶栏、全屏 */
+.top{top:40px;left:8px;right:8px;pointer-events:none}
+.top .gl{pointer-events:auto;height:34px;width:34px;border-radius:17px;justify-content:center}
+.top .gl .b{width:34px;height:34px}.top .gl svg{width:18px;height:18px}
+.top .gl:nth-child(2){display:none}
+.stagebox{left:52px;top:42px;width:256px;height:554px}
+.cap{top:604px;height:52px}
+.phone.big .stagebox{left:0;top:0;width:360px;height:760px}
+.phone.big .vwrap{border-radius:34px;box-shadow:none}
+.phone.big .top{opacity:0;pointer-events:none}
+.phone.big .dock,.phone.big .cap,.phone.big .typebar,.phone.big .chipr{opacity:0;pointer-events:none}
+.phone.big .sys{opacity:0}
+.fsx{position:absolute;right:14px;top:14px;z-index:30;width:34px;height:34px;border-radius:17px;background:rgba(28,28,30,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;cursor:pointer;transition:opacity .6s}
+.fsx svg{width:17px;height:17px}
+.phone.big .fsx{display:flex}
+.fsx.dim{opacity:.35}
+.dock,.sys{transition:opacity .3s}
+/* 第七版:全屏时顶部胶囊 */
+.island{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-6px);z-index:30;height:34px;max-width:300px;border-radius:17px;background:rgba(28,28,30,.72);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;padding:0 5px 0 5px;color:#fff;opacity:0;pointer-events:none;transition:.3s}
+.phone.big .island{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.island .mo{width:24px;height:24px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.island .mo .mb{display:flex;gap:1.5px;align-items:center}.island .mo .mb i{display:block;width:2px;border-radius:1px;background:#1C1C1E;height:4px;transition:height .1s}
+.island .mo .ms{display:none;width:9px;height:9px;border-radius:2px;background:#1C1C1E}
+.island .mo .mp{display:none;width:0;height:0;border-left:8px solid #1C1C1E;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.phone.act .island .mo .mb{display:none}.phone.act .island .mo .ms{display:block}
+.island.paused .mo .mb{display:none}.island.paused .mo .mp{display:block}
+.island .tx{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.island .tx .g{color:rgba(255,255,255,.6)}
+.island .sx{width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.island .sx svg{width:15px;height:15px}
+.fsx{display:none!important}
+</style></head><body>
+<div class="side">
+  <h1>Skydive 语音模式 · 第七版</h1>
+  <p>全屏时虚拟屏铺满整个手机，顶部正中浮一条半透明的胶囊（像灵动岛）：左边小圆钮和底部主按钮一样（在听跳、干活是方块、暂停是播放键，点了暂停 / 停下 / 继续），中间一行写此刻的状态，你刚说完时先写你说的那句，右边缩小。只浮这一个，放在 App 的状态栏那一条上，不挡底部导航。</p>
+  <div class="now" id="nowT"></div>
+  <div class="what" id="nowD"></div>
+  <div class="seg" id="seg"></div>
+</div>
+<div class="phone listen" id="phone">
+  <div class="sys"><span>07:32</span><span>5G</span></div>
+  <div class="top"><div class="gl"><div class="b" data-i="chevL"></div></div><div class="gl"><span class="title"><i class="lv" id="lv"></i>Skydive</span></div><div class="gl"><div class="b" data-i="more"></div></div></div>
+  <div class="island" id="island"><div class="mo" id="imo"><div class="mb" id="imb"><i></i><i></i><i></i><i></i></div><div class="ms"></div><div class="mp"></div></div><div class="tx" id="itx">说吧，我在听</div><div class="sx" id="isx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg></div></div>
+  <div class="fsx" id="fsx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg></div>
+  <div class="stagebox"><div class="breath"></div><div class="halo"></div>
+    <div class="vwrap" id="vwrap">
+    <div class="vs" id="vs">
+      <div class="app launcher" data-s="launcher"><div class="sb"></div><div class="grid">
+        <div class="ic"><i></i>电话</div><div class="ic"><i></i>相机</div><div class="ic"><i></i>相册</div><div class="ic"><i></i>设置</div>
+        <div class="ic f"><i id="icF"></i>外卖</div><div class="ic"><i></i>地图</div><div class="ic"><i></i>音乐</div><div class="ic"><i></i>日历</div></div></div>
+      <div class="app splash" data-s="splash"><div class="lg">外</div></div>
+      <div class="app" data-s="home"><div class="sb" style="background:#FFF6E5"></div>
+        <div class="hd"><div class="loc">送至 · 公司</div><div class="search" id="search"><span id="q">搜索商家或商品</span><span class="caret2"></span><span class="go" id="go">搜索</span></div></div>
+        <div class="cats"><div><i></i>美食</div><div><i></i>咖啡</div><div><i></i>甜点</div><div><i></i>超市</div><div><i></i>药品</div></div>
+        <div class="feed"><div class="it"><i></i><div><b>街角面馆</b><span>30 分钟 · 1.2km</span></div></div><div class="it"><i></i><div><b>小林寿司</b><span>35 分钟 · 2.0km</span></div></div><div class="it"><i></i><div><b>山野茶铺</b><span>25 分钟 · 0.8km</span></div></div></div>
+      </div>
+      <div class="app res" data-s="res"><div class="sb"></div>
+        <div style="padding:6px 16px 10px"><div class="search typed">生椰拿铁</div></div>
+        <div class="shop"><b>南门咖啡</b><div class="m">月售 3000+ · 20 分钟 · 0.6km</div>
+          <div class="dish"><i></i><div><div class="n">生椰拿铁</div><div class="p">¥18.9</div></div><span class="add" id="pick">选规格</span></div>
+          <div class="dish"><i></i><div><div class="n">冰美式</div><div class="p">¥14.9</div></div><span class="add">选规格</span></div></div>
+        <div class="shop"><b>转角咖啡</b><div class="m">月售 1200+ · 28 分钟 · 1.4km</div>
+          <div class="dish"><i></i><div><div class="n">生椰拿铁</div><div class="p">¥21.0</div></div><span class="add">选规格</span></div></div>
+        <div class="cartbar" id="cartbar">1 件 · ¥18.9<span class="ck" id="ck">去结算</span></div>
+        <div class="mask" id="mask"></div>
+        <div class="vsheet" id="vsheet"><div class="tt">生椰拿铁</div>
+          <div class="g">温度</div><div class="op"><span class="sel" id="hot">热</span><span id="ice">冰</span></div>
+          <div class="g">糖度</div><div class="op"><span class="sel" id="s0">标准糖</span><span id="s1">少糖</span><span id="s2">不加糖</span></div>
+          <div class="btm"><span class="p">¥18.9</span><span class="ad" id="addc">加入购物车</span></div></div>
+      </div>
+      <div class="app order" data-s="order"><div class="sb"></div><div class="bk">确认订单</div>
+        <div class="card"><div class="s">送至 公司 · 预计 20 分钟</div></div>
+        <div class="card"><b>南门咖啡</b><div class="l"><span>生椰拿铁 <span class="s" id="spec">热 / 标准糖</span></span><span>¥16.9</span></div><div class="l"><span class="s">配送费</span><span>¥2.0</span></div></div>
+        <div class="pay"><span>合计&nbsp;</span><span class="p">¥18.9</span><span class="sub" id="submit">提交订单</span></div>
+      </div>
+      <div class="app paid" data-s="paid"><div class="sb"></div><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="t">支付成功</div><div class="s">南门咖啡 · 预计 20 分钟送达</div></div>
+      <div class="dot" id="dot"></div>
+</div>
+      <div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M4 3l6.5 17 2.4-7.1L20 10.5z" fill="#1C1C1E" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <div class="cap" id="cap"><div class="you" id="capYou"></div><div class="step" id="capStep"></div><div class="tip" id="tip"></div></div>
+  <button class="chipr" id="giveBack">交还</button>
+  <div class="hint" id="hint">说吧，我在听</div>
+  <div class="dock">
+    <div class="sbtn" id="kbd" title="打字"><svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></div>
+    <div class="orb" id="orb"><div class="lvl" id="l1"></div><div class="lvl" id="l2"></div><div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i></div><div class="sq"></div><div class="play"></div><div class="pz"><i></i><i></i></div></div>
+    <div class="sbtn" id="zoom" title="放大屏幕"><svg id="zoomIc" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></div>
+  </div>
+  <div class="typebar"><div class="in" id="tin">告诉 Skydive 做什么</div><div class="m" id="toVoice"><svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><div class="send"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+class Stop{} let run=0; const w=async(id,ms)=>{await sleep(ms);if(id!==run)throw new Stop()};
+const quiet=e=>{if(!(e instanceof Stop))throw e};
+const IC={chevL:'<svg viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="#1C1C1E"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>'};
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=IC[e.dataset.i]);
+const ph=$('#phone'),vs=$('#vs'),cur=$('#cur'),cap=$('#cap');
+let level=0,mode='listen';
+/* 圆钮跟着声音跳 */
+setInterval(()=>{const lv=mode==='talk'?0.4+Math.random()*0.6:mode==='listen'?Math.random()*0.12:mode==='voice'?0.3+Math.random()*0.6:mode==='mika'?0.2+Math.random()*0.4:0;
+  [...$('#bars').children].forEach((b,i)=>b.style.height=(6+lv*18*Math.sin(Math.PI*(i+1)/6)*(0.7+Math.random()*0.6))+'px');
+  $('#l1').style.transform=`scale(${1+lv*0.35})`;$('#l1').style.opacity=lv>0.05?0.6:0;$('#l2').style.transform=`scale(${1+lv*0.7})`;$('#l2').style.opacity=lv>0.05?0.3:0},110);
+const D={first:['第一次进来','只有前几次，「说吧，我在听」下面多一行灰色小字：「点中间的圆钮可以暂停，暂停不耗额度」。用过几次就不再出现，平时那行干干净净。'],
+ big:['全屏','虚拟屏铺满整个手机，底部按钮收起来；顶部正中一条半透明胶囊一直在：小圆钮看状态、点了暂停 / 停下 / 继续，中间一行写你说的话和它在做什么，右边缩小。放在 App 状态栏那一条，不挡底部导航。系统返回也能退出全屏。'],
+ press:['按住中间圆钮','在听时手指按下去的那一刻，音柱变成暂停的两竖条，松手就暂停。看图就知道这一下是暂停，不用写字说明。'],
+ voice:['Skydive 在说','它开口时，圆钮里的音柱换成浅色、跟着它的声音跳；屏下面写「Skydive：…」，有文字就把它说的话写出来，前面一个小声波。右边喇叭关掉就不外放，字照样写。'],
+ paused:['已暂停','在听时点一下中间圆钮就暂停：真正断开，不推画面、不传声音、不耗额度。圆钮变成白底播放键，屏下写「已暂停，不耗额度 · 点一下继续」。一会儿没动静、切到别的 App 也会自动暂停。'],
+ listen:['在听','白底，虚拟屏干干净净，边框不变。屏下面写「说吧，我在听」；黑色圆钮里的音柱跟着你的声音动。这时点圆钮就是暂停。左边切到打字，右边喇叭是 Skydive 的声音开关。'],
+ talk:['你在说','你一开口，圆钮外一圈圈随音量放大；你的话实时写在屏下面，灰色小字。屏上不盖任何东西。'],
+ act:['它在做','屏不变，只多了它的手指：一个小黑箭头，落下有波纹。屏下面两行：灰色小字是你刚说的，黑字是它这一步在做什么。圆钮变成方块，按一下就停。'],
+ steer:['中途插一句','不用等，直接说。灰字换成你刚说的，它接着改，不从头来。'],
+ mine:['你碰了屏','手指碰到屏就是你在操作：屏本身不变，屏下面写「你在操作 · Skydive 等你」，下面一颗「交还」。'],
+ done:['做完了','屏下面写一句做完了，几秒后回到「说吧，我在听」。'],
+ type:['打字','点左边的键盘，底部换成白色输入条；点麦克风回到语音。']};
+function desc(k){$('#nowT').textContent=D[k][0];$('#nowD').textContent=D[k][1];document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+[['listen','在听'],['talk','你在说'],['act','它在做'],['steer','中途插一句'],['mine','你碰了屏'],['first','第一次进来'],['press','按住中间圆钮'],['big','全屏'],['paused','已暂停'],['done','做完了'],['type','打字']].forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>play(k);$('#seg').appendChild(b)});
+function cls(c){ph.className='phone '+c+(typeof big!=='undefined'&&big?' big':'')}
+function screen(n){document.querySelectorAll('#vs .app').forEach(a=>a.classList.toggle('on',a.dataset.s===n))}
+let K=256/360;
+function at(sel){const r=$(sel).getBoundingClientRect(),b=vs.getBoundingClientRect();return[(r.left+r.width/2-b.left)/K,(r.top+r.height/2-b.top)/K]}
+function moveTo(x,y){if(big){};cur.classList.add('show');cur.classList.toggle('flip',x>220);cur.style.left=(x*K-4)+'px';cur.style.top=(y*K-3)+'px'}
+function ripple(x,y,u){const r=document.createElement('div');r.className='ring'+(u?' user':'');r.style.left=x+'px';r.style.top=y+'px';vs.appendChild(r);setTimeout(()=>r.remove(),560)}
+async function tap(id,sel,t){step(t);const[x,y]=at(sel);moveTo(x,y);await w(id,560);ripple(x,y);await w(id,260)}
+function you(t,caret){cap.classList.add('show');$('#capYou').innerHTML=t+(caret?'<span class="caret"></span>':'')}
+function step(t){$('#capStep').innerHTML=t?'<i></i>'+t:''}
+function island(){const y=$('#capYou').textContent,st=$('#capStep').textContent;const talking=mode==='talk';$('#itx').innerHTML=talking&&y?y:(st||'说吧，我在听');$('#island').classList.toggle('paused',$('#orb').classList.contains('paused'))}
+setInterval(island,150);
+setInterval(()=>{[...$('#imb').children].forEach((b,i)=>{const lv=mode==='talk'?0.5+Math.random()*0.5:mode==='listen'?Math.random()*0.15:0;b.style.height=(4+lv*9*(0.6+Math.random()*0.6))+'px'})},120);
+function note(t){$('#capStep').textContent=t}
+function hint(t){if(t){note(t)}}
+function orbCls(k){const o=$('#orb');o.classList.toggle('paused',k==='paused');o.classList.toggle('mika',k==='voice')}
+function reset(){orbCls('');screen('launcher');cur.classList.remove('show');$('#capYou').textContent='';step('');$('#q').textContent='搜索商家或商品';$('#search').classList.remove('typed','focus');$('#mask').style.display='none';$('#vsheet').style.display='none';$('#cartbar').style.display='none';
+ ['#hot','#s0'].forEach(s=>$(s).classList.add('sel'));['#ice','#s1','#s2'].forEach(s=>$(s).classList.remove('sel'));$('#lv').className='lv'}
+async function say(id,t){mode='talk';cls('listen');note('');for(let i=1;i<=t.length;i++){you(t.slice(0,i),true);await w(id,85)}await w(id,350);you(t);mode='mika'}
+async function work(id,from){cls('act');$('#lv').className='lv run';
+ if(from<=0){step('打开外卖');const[x,y]=at('#icF');moveTo(x,y);await w(id,560);ripple(x,y);await w(id,260);screen('splash');await w(id,650);screen('home');await w(id,350)}
+ if(from<=1){await tap(id,'#search','点搜索框');$('#search').classList.add('focus','typed');step('输入「生椰拿铁」');const q=$('#q'),t='生椰拿铁';for(let i=1;i<=t.length;i++){q.textContent=t.slice(0,i);await w(id,150)}await w(id,200);await tap(id,'#go','点搜索');screen('res');await w(id,450)}
+ if(from<=2){await tap(id,'#pick','南门咖啡 · 选规格');$('#mask').style.display='block';$('#vsheet').style.display='block';await w(id,500)}}
+async function finish(id,ice){if(ice){await tap(id,'#ice','选冰');$('#hot').classList.remove('sel');$('#ice').classList.add('sel');await tap(id,'#s1','选少糖');$('#s0').classList.remove('sel');$('#s1').classList.add('sel')}
+ await tap(id,'#addc','加入购物车');$('#mask').style.display='none';$('#vsheet').style.display='none';$('#cartbar').style.display='flex';await w(id,300);
+ cur.classList.remove('show');cls('listen');$('#lv').className='lv';mode='listen';note('做完了，已经加进购物车');desc('done');await w(id,3200);note('说吧，我在听')}
+async function play(k){const id=++run;try{
+ reset();mode='listen';cls('listen');hint('说吧，我在听');desc(k==='steer'?'act':k);
+ untaught();if(k!=='big'&&big)setBig(false);
+ if(k==='listen')return;
+ if(k==='first'){teach();desc('first');return}
+ if(k==='big'){setBig(true);await w(id,800);await say(id,'帮我在外卖上点一杯生椰拿铁，南门那家');await work(id,0);await finish(id,false);return}
+ if(k==='press'){orbEl.classList.add('press');desc('press');await w(id,1600);orbEl.classList.remove('press');mode='off';orbCls('paused');note('已暂停，不耗额度 · 点一下继续');desc('paused');return}
+ if(k==='paused'){mode='off';orbCls('paused');note('已暂停，不耗额度 · 点一下继续');$('#lv').style.background='#C7C7CC';return}
+ if(k==='voice'){you('南门那家没有生椰拿铁了');await w(id,300);mode='voice';orbCls('voice');$('#capStep').innerHTML='<span class="spk"><b></b><b></b><b></b></span>Skydive：南门那家卖完了，换转角咖啡可以吗？';await w(id,4200);orbCls('');mode='listen';return}
+ if(k==='type'){cls('listen typing');return}
+ if(k==='talk'){await say(id,'帮我在外卖上点一杯生椰拿铁，南门那家');desc('talk');mode='listen';return}
+ if(k==='act'||k==='done'){await say(id,'帮我在外卖上点一杯生椰拿铁，南门那家');desc('act');await work(id,0);await finish(id,false);return}
+ if(k==='steer'){you('帮我在外卖上点一杯生椰拿铁，南门那家');await work(id,0);desc('steer');cls('act');await say(id,'要冰的，少糖');cls('act');step('好，改成冰、少糖');await w(id,600);await finish(id,true);return}
+ if(k==='mine'){you('帮我在外卖上点一杯生椰拿铁，南门那家');await work(id,0);await mine(id)}
+}catch(e){quiet(e)}}
+async function mine(id){run=id+1;cls('mine');cur.classList.remove('show');mode='listen';note('你在操作 · Skydive 等你');desc('mine')}
+vs.onclick=e=>{const b=vs.getBoundingClientRect();ripple((e.clientX-b.left)/K,(e.clientY-b.top)/K,true);if(ph.classList.contains('act'))mine(run)};
+$('#giveBack').onclick=()=>{const id=++run;(async()=>{try{cls('act');desc('act');step('交还了，接着做');await w(id,500);await finish(id,false)}catch(e){quiet(e)}})()};
+$('#orb').onclick=()=>{const o=$('#orb');if(ph.classList.contains('act')){run++;cur.classList.remove('show');cls('listen');mode='listen';note('停了 · 屏上还是刚才的样子');desc('act')}else if(o.classList.contains('paused')){orbCls('');mode='listen';$('#lv').style.background='';note('说吧，我在听');desc('listen')}else{run++;mode='off';orbCls('paused');note('已暂停，不耗额度 · 点一下继续');$('#lv').style.background='#C7C7CC';desc('paused')}};
+$('#kbd').onclick=()=>{cls('listen typing');desc('type')};
+$('#toVoice').onclick=()=>{cls('listen');hint('说吧，我在听');desc('listen')};
+let big=false,K0=256/360;
+const ZOOM_IN='<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',ZOOM_OUT='<path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/>';
+let fsTimer=0;function setBig(v){big=v;ph.classList.toggle('big',v);K=(v?360:256)/360;vs.style.transform=`scale(${K})`;desc(v?'big':'listen');const f=$('#fsx');f.classList.remove('dim');clearTimeout(fsTimer);if(v)fsTimer=setTimeout(()=>f.classList.add('dim'),2000)}
+$('#fsx').onclick=()=>setBig(false);$('#isx').onclick=()=>setBig(false);$('#imo').onclick=()=>$('#orb').onclick();
+$('#zoom').onclick=()=>setBig(!big);
+/* 按住中间圆钮:在听时音柱变成暂停的两竖条,松手就暂停 */
+const orbEl=$('#orb');
+orbEl.addEventListener('pointerdown',()=>{if(!ph.classList.contains('act')&&!orbEl.classList.contains('paused'))orbEl.classList.add('press')});
+['pointerup','pointerleave'].forEach(e=>orbEl.addEventListener(e,()=>setTimeout(()=>orbEl.classList.remove('press'),120)));
+/* 「点中间暂停」只教前几次 */
+function teach(){$('#tip').textContent='点中间的圆钮可以暂停，暂停不耗额度';$('#tip').style.opacity=1}
+function untaught(){$('#tip').style.opacity=0}
+play('listen');note('说吧，我在听');
+['listen','talk','act','steer','mine','done','type'].forEach(k=>{});
+</script></body></html>

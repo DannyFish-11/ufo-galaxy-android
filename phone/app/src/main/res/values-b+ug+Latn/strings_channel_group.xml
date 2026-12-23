@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Mulazimëtir we guruppa söhbiti</string>
+    <string name="channel_group_allow_title">Mulazimëtir we guruppa söhbitide @ gha jawab bërishke yol qoyush</string>
+    <string name="channel_group_anyone_title">Guruppidiki herqandaq kishining @ arqiliq ishlitishige yol qoyush</string>
+    <string name="channel_group_anyone_sub">Bashqilar peqet paranglishalaydu, tëlëfoningiz we shexsiy uchurliringizni ishlitelmeydu.</string>
+    <string name="channel_group_phone_others_title">Bashqilarning tëlëfonni kontrol qilip wezipe ijra qilishigha yol qoyush</string>
+    <string name="channel_group_phone_warn_title">Bashqilarning tëlëfoningizni kontrol qilishigha yol qoyamsiz?</string>
+    <string name="channel_group_phone_warn_body">Guruppida @Muka dëgen herqandaq kishi tëlëfoningizgha ep achquzalaydu, wezipe ijra qilduralaydu we netijisini köreleydu, Muka ular üchün siz saqlighan uchurlarnimu ishlitishi mumkin. Peqet ishenchlik kichik guruppilardila ëching. Guruppa uchurliri ëkraningizning qulupini hergiz achmaydu.</string>
+    <string name="channel_group_phone_warn_confirm">Yol qoyush</string>
+    <string name="channel_group_setup_title">Mulazimëtir / guruppa söhbitini tengshesh qedemliri</string>
+</resources>

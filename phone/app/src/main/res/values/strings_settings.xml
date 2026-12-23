@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_title">Language</string>
+    <string name="language_prompt_title">Language</string>
+    <string name="language_prompt_hint">Choose the language Mika uses for thinking, step narration, and replies.</string>
+    <string name="language_search_hint">Search language</string>
+    <string name="language_prompt_confirm">Confirm</string>
+    <string name="language_prompt_dismiss">Not now</string>
+    <string name="language_system">Follow system</string>
+    <string name="language_simplified_chinese" translatable="false">简体中文</string>
+    <string name="language_traditional_chinese" translatable="false">繁體中文</string>
+    <string name="language_uyghur" translatable="false">ئۇيغۇرچە</string>
+    <string name="language_uyghur_latin" translatable="false">Uyghurche</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_japanese" translatable="false">日本語</string>
+    <string name="language_korean" translatable="false">한국어</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_portuguese" translatable="false">Português</string>
+    <string name="language_russian" translatable="false">Русский</string>
+    <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
+    <string name="language_arabic" translatable="false">العربية</string>
+    <string name="language_persian" translatable="false">فارسی</string>
+    <string name="language_turkish" translatable="false">Türkçe</string>
+    <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
+    <string name="settings_language_appearance">Language &amp; appearance</string>
+    <string name="settings_model">Model</string>
+    <string name="settings_not_set">Not set</string>
+    <string name="settings_phone_ops">Phone control</string>
+    <string name="settings_advanced">Advanced</string>
+    <string name="settings_sandbox">Runtime</string>
+    <string name="settings_developer">Developer options</string>
+    <string name="settings_about">About Mika</string>
+    <string name="pill_unsupported">Not supported</string>
+    <string name="pill_available">Ready</string>
+    <string name="pill_needs_attention">Needs attention</string>
+    <string name="sandbox_ready">Ready</string>
+    <string name="sandbox_preparing">Preparing</string>
+    <string name="sandbox_not_prepared">Not set up</string>
+    <string name="settings_a11y">Accessibility service</string>
+    <string name="settings_pace">Operating pace</string>
+    <string name="settings_pace_all_apps">All apps</string>
+    <string name="settings_pace_fast">Fast (default)</string>
+    <string name="settings_pace_fast_short">Fast</string>
+    <string name="settings_pace_fast_detail">No pause between steps</string>
+    <string name="settings_pace_standard">Standard</string>
+    <string name="settings_pace_standard_detail">Types like a person, short pauses</string>
+    <string name="settings_pace_human">Human-like</string>
+    <string name="settings_pace_human_detail">Looks at each screen a moment before tapping</string>
+    <string name="settings_pace_per_app">Per-app pace</string>
+    <string name="settings_pace_per_app_sub">Slow down apps that ask to verify when it\'s too fast</string>
+    <string name="settings_pace_per_app_search">Search apps</string>
+    <string name="settings_pace_per_app_custom">Set per app</string>
+    <string name="settings_pace_per_app_others">Other apps · follow global (%1$s)</string>
+    <string name="settings_pace_follow_global">Follow global</string>
+    <string name="settings_pace_follow_global_now">Follow global (%1$s)</string>
+    <string name="capsule_settings_title">Floating capsule</string>
+    <string name="capsule_settings_background">Some phones close apps in the background. If the capsule disappears, allow Mika to run in the background and to start automatically in your phone’s system settings.</string>
+    <string name="capsule_mode_off">Off</string>
+    <string name="capsule_mode_tasks">During tasks</string>
+    <string name="capsule_mode_always">Always</string>
+    <string name="capsule_mode_off_detail">Notifications only</string>
+    <string name="capsule_mode_tasks_detail">Appears while a task runs or waits for you, and goes away a few seconds after</string>
+    <string name="capsule_mode_always_detail">Keeps a Mika icon on screen even with no tasks</string>
+    <string name="capsule_idle_opacity">Idle opacity</string>
+    <string name="capsule_card_size">Card size</string>
+    <string name="capsule_card_size_small">Small</string>
+    <string name="capsule_card_size_normal">Standard</string>
+    <string name="capsule_card_size_large">Large</string>
+    <string name="capsule_card_size_xlarge">Extra large</string>
+    <string name="loading">Loading</string>
+    <string name="clear">Clear</string>
+    <string name="net_proxy">Network proxy</string>
+    <string name="net_proxy_hint">Used for Mika’s model requests (chat, model lists, account sign-in), in-app update downloads, the in-app browser, and commands on the Runtime page while network access is on there. Addresses on this phone or your local network (localhost, 192.168.x.x, 10.x.x.x, names ending in .local) always connect directly, so local models keep working. It may include user:password@, stored encrypted on this phone. Leave empty for a direct connection.</string>
+    <string name="net_proxy_summary">Model requests, updates, the in-app browser and file-environment commands go through this proxy.</string>
+    <string name="details">Details</string>
+    <string name="net_proxy_invalid">Write it as http://host:port (socks5, socks5h and https work too), optionally with user:password@ before the host.</string>
+    <string name="net_proxy_container_only">https:// proxies are only used by commands on the Runtime page; Mika’s own connections stay direct. Use http:// or socks5:// to cover everything.</string>
+    <string name="net_proxy_browser_unsupported">This phone’s WebView can’t use a separate proxy, so the in-app browser connects directly.</string>
+    <string name="net_proxy_browser_socks_auth">The in-app browser can’t use a SOCKS proxy that needs a user name and password, so it connects directly.</string>
+    <string name="net_proxy_unreachable">Couldn’t reach the network proxy, or it didn’t pass the request on. Check that the proxy is running and that the address in Settings › Advanced › Network proxy is right.</string>
+    <string name="net_proxy_auth_failed">The network proxy rejected the user name or password. Check them in Settings › Advanced › Network proxy.</string>
+    <string name="sandbox_usage">Space used</string>
+    <string name="sandbox_usage_total_value">Total %1$s</string>
+    <string name="sandbox_usage_runtime">Runtime</string>
+    <string name="sandbox_usage_skills">Skills</string>
+    <string name="sandbox_usage_workspaces">Chat workspaces</string>
+    <string name="sandbox_usage_deleted_chat">Deleted chat</string>
+    <string name="sandbox_usage_busy">A task is running in this chat; it can’t be cleared now</string>
+    <string name="sandbox_usage_clear">Clear</string>
+    <string name="sandbox_usage_clear_body">Files in the workspace of “%1$s” will be deleted: attachments you sent, screens you shared and files tasks wrote. The chat itself stays, but those files in it won’t open any more.</string>
+    <string name="sandbox_usage_clear_all">Clear all workspaces</string>
+    <string name="sandbox_usage_clear_all_title">Clear every chat’s workspace?</string>
+    <string name="sandbox_usage_clear_all_body">Files in every chat’s workspace will be deleted: attachments, shared screens and files tasks wrote. Chats stay. Chats with a running task are skipped.</string>
+    <string name="appearance_title">Language and appearance</string>
+    <string name="appearance_group">Appearance</string>
+    <string name="appearance_system">Follow the system</string>
+    <string name="appearance_system_detail">Light or dark, whichever the phone is in</string>
+    <string name="appearance_light">Always light</string>
+    <string name="appearance_dark">Always dark</string>
+    <string name="accent_group">Accent color</string>
+    <string name="accent_default">Default</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_indigo">Indigo</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_pink">Pink</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_graphite">Graphite</string>
+    <string name="skin_group">Background image</string>
+    <string name="skin_clear">Use the plain background</string>
+    <string name="skin_failed">Couldn\'t read that image</string>
+    <string name="skin_change">Choose another image</string>
+    <string name="logo_group">Logo</string>
+    <string name="logo_reset">Use the default logo</string>
+    <string name="logo_about">The floating capsule and the logo inside the app use this image. The home screen icon stays the same.</string>
+    <string name="skin_scrim">Dim the image</string>
+    <string name="skin_position">Image position</string>
+    <string name="skin_blur">Blur</string>
+    <string name="skin_blur_off">None</string>
+    <string name="skin_blur_light">Light</string>
+    <string name="skin_blur_strong">Strong</string>
+    <string name="skin_accent_follow">Accent color from the image</string>
+    <string name="skin_accent_follow_sub">Uses the main color in the image instead of the accent color above, when it has one</string>
+    <string name="mcp_servers_title">MCP servers</string>
+    <string name="mcp_servers_empty_sub">Add an external MCP server to expose its tools to Mika.</string>
+    <string name="mcp_servers_name">Name</string>
+    <string name="mcp_servers_url">Server URL</string>
+    <string name="mcp_servers_token">Access token (optional)</string>
+    <string name="mcp_servers_allow_local_http">Allow HTTP for local/private servers</string>
+    <string name="mcp_servers_trust_annotations">Trust the server’s read-only annotations</string>
+    <string name="mcp_servers_save">Save</string>
+    <string name="mcp_servers_save_test">Save &amp; test</string>
+    <string name="mcp_servers_testing">Testing…</string>
+    <string name="mcp_servers_count">%1$d servers</string>
+    <string name="mcp_servers_delete">Delete</string>
+    <string name="mcp_servers_transport_http">HTTP</string>
+    <string name="mcp_servers_transport_sse">SSE</string>
+    <string name="mcp_servers_transport_stdio">Local process</string>
+    <string name="mcp_servers_command">Command (executable and arguments)</string>
+    <string name="mcp_servers_stdio_help">Runs inside the Linux sandbox. Install the server there first.</string>
+    <string name="mcp_servers_use_oauth">Use OAuth 2.1 sign-in</string>
+    <string name="mcp_servers_sign_in">Sign in</string>
+    <string name="mcp_servers_signing_in">Waiting for browser sign-in…</string>
+    <string name="mcp_servers_sign_in_ok">Signed in. Use Save &amp; test to check tools.</string>
+    <string name="mcp_servers_sign_in_failed">Sign-in failed: %1$s</string>
+    <string name="mcp_oauth_page_ok">Sign-in complete. You can return to Mika.</string>
+    <string name="mcp_oauth_page_failed">Sign-in failed. Return to Mika and try again.</string>
+    <string name="mcp_servers_run_failed">MCP servers unavailable: %1$s</string>
+    <string name="mcp_servers_status_ok">Available · %1$d tools</string>
+    <string name="mcp_servers_status_fail">Connection failed: %1$s</string>
+    <string name="mcp_servers_allowlist">Allowed tools (comma separated, empty = all)</string>
+    <string name="mcp_category_all">All</string>
+    <string name="mcp_category_ai">AI</string>
+    <string name="mcp_category_data">Data</string>
+    <string name="mcp_category_dev">Developer tools</string>
+    <string name="mcp_category_comm">Communication</string>
+    <string name="mcp_category_prod">Productivity</string>
+    <string name="mcp_category_design">Design &amp; media</string>
+    <string name="mcp_category_cloud">Cloud</string>
+    <string name="mcp_category_web">Search &amp; web</string>
+    <string name="mcp_category_maps">Maps</string>
+    <string name="mcp_category_local">On this device</string>
+    <string name="mcp_catalog_search_hint">Search services</string>
+    <string name="mcp_catalog_no_results">No matching services</string>
+    <string name="mcp_catalog_no_results_sub">Try another keyword or category, or set up a custom server.</string>
+    <string name="mcp_catalog_custom">Custom MCP server</string>
+    <string name="mcp_catalog_custom_server">Custom server</string>
+    <string name="mcp_connect_auth_oauth">Sign in with your account</string>
+    <string name="mcp_connect_auth_fields">API key</string>
+    <string name="mcp_connect_auth_none">No sign-in required</string>
+    <string name="mcp_connect_auth_stdio">Runs on this device</string>
+    <string name="mcp_connect_authorize">Sign in and connect</string>
+    <string name="mcp_connect_connect">Connect</string>
+    <string name="mcp_connect_connecting">Connecting…</string>
+    <string name="mcp_connect_cancel">Cancel</string>
+    <string name="mcp_connect_retry">Retry</string>
+    <string name="mcp_connect_success_title">Connected</string>
+    <string name="mcp_connect_success_tools">%1$d tools available</string>
+    <string name="mcp_connect_done">Done</string>
+    <string name="mcp_connect_view_tools">View tools</string>
+    <string name="mcp_connect_data_note">Your requests and data are sent to this service.</string>
+    <string name="mcp_connect_package_title">Download required</string>
+    <string name="mcp_connect_package_body">To use this server, Mika will download and cache this package on the device:\n%1$s %2$s\nfrom %3$s</string>
+    <string name="mcp_connect_package_confirm">Download and connect</string>
+    <string name="mcp_connect_help">Get an API key</string>
+    <string name="mcp_connect_official">Official documentation</string>
+    <string name="mcp_connect_about">About this service</string>
+    <string name="mcp_manage_test">Test now</string>
+    <string name="mcp_manage_reauthorize">Sign in again</string>
+    <string name="mcp_manage_replace">Replace credentials</string>
+    <string name="mcp_manage_replace_hint">Leave a field blank to keep the current value.</string>
+    <string name="mcp_manage_replace_single_hint">Enter a new credential to replace the current value.</string>
+    <string name="mcp_manage_clear_token">Clear saved token</string>
+    <string name="mcp_clear_token_title">Clear saved access token?</string>
+    <string name="mcp_clear_token_body">Removes the saved access token for this server from this phone. Future requests will connect without a token.</string>
+    <string name="mcp_manage_edit">Edit details</string>
+    <string name="mcp_manage_delete_note">Deleting removes this server and its saved credentials from Mika. It does not revoke access you granted on the service\'s own site.</string>
+    <string name="mcp_custom_headers">Request headers</string>
+    <string name="mcp_custom_header_name">Header name</string>
+    <string name="mcp_custom_header_value">Header value</string>
+    <string name="mcp_custom_add_header">Add header</string>
+    <string name="mcp_custom_advanced">Advanced</string>
+    <string name="mcp_custom_timeout">Connection timeout (seconds)</string>
+    <string name="mcp_custom_preview">Result preview length</string>
+    <string name="mcp_custom_budget">Per-task cost budget</string>
+    <string name="settings_path_sidebar">Sidebar</string>
+    <string name="settings_extensions">Extensions</string>
+    <string name="settings_advanced_other">Other</string>
+
+    <plurals name="settings_attachment_file_limit_mb_n">
+        <item quantity="one">%1$d MB</item>
+        <item quantity="other">%1$d MB</item>
+    </plurals>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_empty">No matching settings</string>
+    <string name="settings_splash_skip">Skip splash ads</string>
+    <string name="settings_splash_skip_sub">When you open an app yourself, Mika taps Skip</string>
+    <plurals name="settings_memory_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="settings_skills_count">
+        <item quantity="one">%1$d skill</item>
+        <item quantity="other">%1$d skills</item>
+    </plurals>
+    <string name="appearance_images_group">Images</string>
+    <string name="mcp_servers_added">Added · %1$d</string>
+    <string name="mcp_catalog_section">Service directory · %1$d</string>
+    <string name="mcp_catalog_added">Added</string>
+    <string name="settings_sandbox_sub">Where Mika handles files and runs scripts</string>
+    <string name="settings_sandbox_aliases">sandbox computing environment</string>
+    <string name="provider_custom_headers">Custom request headers</string>
+    <string name="provider_custom_headers_hint">Use {{apiKey}} in a value to insert the API key used for each request.</string>
+    <string name="provider_custom_header_delete">Delete header</string>
+    <string name="provider_custom_header_enabled">Enable header</string>
+    <string name="provider_header_invalid_name">Enter a valid, non-reserved header name.</string>
+    <string name="provider_header_duplicate">Each header name must be unique, regardless of case.</string>
+    <string name="provider_header_invalid_value">Enter a nonempty ASCII value without line breaks.</string>
+    <string name="provider_custom_headers_saved">Headers saved</string>
+    <string name="provider_custom_headers_failed">Couldn’t save headers. Try again.</string>
+</resources>

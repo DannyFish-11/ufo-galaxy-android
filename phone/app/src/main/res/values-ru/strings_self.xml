@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">Действия Mika</string>
+    <string name="self_notify_channel_desc">Что Mika открывает или просит посмотреть</string>
+    <string name="self_notify_open">Открыть</string>
+    <string name="self_screen_notice">Mika хочет показать %1$s</string>
+    <string name="self_file_notice">У Mika есть файл для вас</string>
+    <string name="self_file_failed">Не удалось открыть этот файл</string>
+    <string name="self_browser_notice">Нажмите, чтобы открыть %1$s в браузере</string>
+    <string name="self_browser_failed">Не удалось открыть эту страницу</string>
+</resources>

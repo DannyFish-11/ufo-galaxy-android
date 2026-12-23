@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>备份与数据：收成一张卡，存储只列有内容的</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:14px;max-width:900px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#5F6068;margin-bottom:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.total{font-size:14px;margin-bottom:8px}.total b{font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:34px}
+.toc a{font-size:13px;color:#1C1C1E;text-decoration:none;background:#fff;border-radius:14px;padding:5px 12px}
+.toc a i{font-style:normal;color:#9A9BA3;margin-left:6px}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+h2 i{font-style:normal;font-weight:400;color:#5F6068;font-size:13px;margin-left:10px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:820px}
+.pair{display:flex;gap:28px;align-items:flex-start}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.phone{width:376px;min-height:420px;padding-bottom:24px;overflow:hidden;background:#F2F2F4;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);position:relative}
+.status{height:36px}
+.bar{height:56px;display:flex;align-items:center;justify-content:center;position:relative}
+.bar svg{position:absolute;left:16px}
+.bar b{font-size:17px;font-weight:600}
+.search{margin:6px 16px 12px;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;color:#9A9BA3;font-size:15.5px}
+.glabel{font-size:13px;line-height:18px;font-weight:500;color:#9A9BA3;padding:6px 16px 8px 32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card{margin:0 16px 8px;background:#fff;border-radius:22px;overflow:hidden}
+.foot{font-size:12px;line-height:17px;color:#9A9BA3;padding:0 32px 10px}
+.row{display:flex;align-items:center;min-height:52px;padding:0 16px;position:relative}
+.row:not(.first)::before{content:'';position:absolute;left:60px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.07)}
+.row.noicon:not(.first)::before{left:16px}
+.tile{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none;margin-right:14px}
+.body{flex:1;min-width:0;padding:11px 0}
+.t{font-size:15.5px;line-height:22px}
+.sub{font-size:13px;line-height:18px;color:#9A9BA3;margin-top:2px}
+.trail{display:flex;align-items:center;flex:none;margin-left:14px;gap:4px}
+.val{font-size:15px;color:#9A9BA3;white-space:nowrap}
+.sw{width:44px;height:26px;border-radius:13px;position:relative;display:inline-block;flex:none}
+.sw i{position:absolute;top:2px;width:22px;height:22px;border-radius:11px;background:#fff}
+.sw.on{background:#1C1C1E}.sw.on i{right:2px}
+.sw.off{background:rgba(118,118,128,.24)}.sw.off i{left:2px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.05)}
+.danger .t{color:#C9342B}
+.statecard{margin:0 16px 12px;background:#fff;border-radius:22px;padding:16px}
+.statecard b{font-size:17px;font-weight:600;display:block}
+.statecard span{font-size:13px;color:#9A9BA3}
+.sheet{margin:120px 12px 0;background:#fff;border-radius:24px;overflow:hidden;padding:6px 0}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:rgba(0,0,0,.14);margin:6px auto 4px}
+.dim{background:#8d8d92}
+/* 标记 */
+.tag{display:inline-block;font-size:11.5px;line-height:16px;font-weight:600;border-radius:8px;padding:1px 7px;margin-top:4px;white-space:normal}
+.f-del{background:#FCECEA}.f-del .t{text-decoration:line-through;text-decoration-color:rgba(201,52,43,.55);color:#8a8a90}
+.tag.del,.dot.del{background:#C9342B;color:#fff}
+.f-dev{background:#EEEDF7}.f-dev .t{color:#6b6b73}
+.tag.dev,.dot.dev{background:#5B55B5;color:#fff}
+.tag.def,.dot.def{background:#B5780F;color:#fff}
+.row.f-def{background:#FBF3E2}.row.f-del{background:#FBEBEA}
+.f-move{background:#E9F1FB}.f-move .t{color:#6b6b73}
+.tag.move,.dot.move{background:#2F6FC4;color:#fff}
+.f-chg{background:#FBF3E2}
+.tag.chg,.dot.chg{background:#B5780F;color:#fff}
+.f-new{background:#EAF5EC}
+.tag.new,.dot.new{background:#2E8B4A;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px}
+.gone{margin:40px 24px;text-align:center;color:#9A9BA3;font-size:14px;line-height:1.7}
+.gone b{display:block;color:#1C1C1E;font-size:16px;margin-bottom:6px;font-weight:600}
+.chips{display:flex;gap:8px;margin:0 16px 0 60px;padding:0 0 10px;font-size:13px;color:#5F6068}.chips span{background:#F2F2F4;border-radius:10px;padding:4px 10px}.chips span.dev{background:#EEEDF7;color:#5B55B5}.chips.f-dev{background:#EEEDF7;margin:0;padding-left:60px}.chips span.del{background:#FCECEA;color:#C9342B;text-decoration:line-through}.chips.f-del{background:#FCECEA;margin:0;padding-left:60px}
+.rules{display:flex;gap:14px;max-width:1100px;margin-bottom:16px}.rules div{flex:1;background:#fff;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.7;color:#5F6068}.rules b{display:block;color:#1C1C1E;font-size:14px;margin-bottom:4px;font-weight:600}
+.keep{max-width:1100px;font-size:13px;line-height:1.8;color:#5F6068;background:#fff;border-radius:16px;padding:14px 18px}.keep b{color:#1C1C1E;font-weight:600}
+.glabel .gact{margin-left:auto;color:#1C1C1E;font-weight:500;padding-right:0}
+.glabel .gact.f-del{color:#C9342B;text-decoration:line-through;background:#FCECEA;border-radius:8px;padding:0 6px}
+.btn{font-size:14px;font-weight:500;background:#EDEDF0;border-radius:15px;padding:5px 14px;white-space:nowrap}
+.chk{width:24px;height:24px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+.chk.on{background:#1C1C1E}.chk.off{border:1.6px solid #C6C6CC}
+.foot b{color:#1C1C1E;font-weight:600;display:block;margin-top:4px}
+.chips{margin:4px 16px 0 16px!important;padding:10px 0!important;overflow:hidden}.chips span{white-space:nowrap}.chips.f-del{padding-left:12px!important}
+.cbar{display:flex;gap:8px;margin:0 16px 12px;overflow:hidden}.cbar span{white-space:nowrap;font-size:13px;background:#E6E6EA;border-radius:14px;padding:4px 12px;color:#1C1C1E}.cbar span.sel{background:#1C1C1E;color:#fff}
+.chips.f-move{background:#E9F1FB}.chips span.move{background:#fff;color:#2F6FC4}
+.btns{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px 16px}.btns span{font-size:13.5px;font-weight:500;background:#EDEDF0;border-radius:14px;padding:4px 12px;white-space:nowrap}.btns span.p{background:#1C1C1E;color:#fff}.btns span.del{background:#FCECEA;color:#C9342B;text-decoration:line-through}
+.empty{padding:18px 16px;text-align:center;color:#9A9BA3;font-size:14.5px}
+.note{display:flex;align-items:center;gap:10px;font-size:13px;color:#9A9BA3;padding:4px 20px;line-height:18px}.note span{flex:1}.note b{color:#1C1C1E;font-weight:500}.note.f-del{background:#FBEBEA;text-decoration:line-through}.note.f-new{background:#EAF5EC}.note.f-chg{background:#FBF3E2}
+.row.link .t{color:#2F6BFF;font-weight:500}
+.seg{display:flex;margin:0 16px 12px;background:#EDEDF0;border-radius:10px;padding:2px}.seg span{flex:1;text-align:center;font-size:13px;padding:5px 0;border-radius:8px;color:#5F6068}.seg span.on{background:#fff;color:#1C1C1E;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ta{margin:0;padding:14px 16px;min-height:84px;color:#9A9BA3;font-size:15px}
+</style></head><body><h1>备份与数据：备份收成一张卡，存储占用只列有内容的</h1><div class="lead">导出、导入、确认弹框、恢复后关闭 Mika、清理的确认弹框都不变，只改这一页怎么摆。</div><section><h2>备份与数据<i>设置 › 系统 › 备份与数据</i></h2><div class="notes">• <b>警告卡</b>缩成「导出备份」下面一行小字：只有导出那一刻才用得上，不再常驻页首。<br>• <b>包含哪些内容</b>并进导出、导入那张卡，第三行，点开还是原来的说明。卸载前先导出那句当卡片脚注。<br>• <b>存储占用</b>：0 B 的不列；「缓存」「其他」合成「其他」；详细 Trace 只在调试版列；大小写在右边，和别的设置页一样，清理按钮跟在大小后面；对话工作区不再写「每个最多 4.0 GB」。排序照旧，从大到小。</div><div class="pair"><div class="col"><div class="cap">现在（模拟器上的样子）</div><div class="phone" style="min-height:900px"><div class="status"></div><div class="bar"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#1C1C1E" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>备份与数据</b></div><div class="statecard f-move" style="display:flex;gap:12px"><div>⛨</div><div><b style="font-size:15px">导出的备份不加密</b><span>里面有你的 API 密钥和登录令牌。别分享，导入后删掉。</span><span class="tag move">缩成导出那行的小字</span></div></div><div class="card" style="margin-top:12px"><div class="row first f-move"><div class="tile" style="font-size:14px;color:#5F6068">ⓘ</div><div class="body"><div class="t">包含哪些内容</div><span class="tag move">并进下面那张卡</span></div><div class="trail"><svg width="8" height="13" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5" stroke="#C6C6CC" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div></div></div><div class="card" style="margin-top:12px"><div class="row first "><div class="tile" style="font-size:14px;color:#5F6068">⇪</div><div class="body"><div class="t">导出备份</div></div><div class="trail"></div></div><div class="row "><div class="tile" style="font-size:14px;color:#5F6068">⇩</div><div class="body"><div class="t">导入备份</div></div><div class="trail"></div></div></div><div style="font-size:12px;color:#8E8E93;padding:6px 16px 2px;line-height:1.5">卸载前请先导出：API 密钥和渠道账号只有这份安装能解开。</div><div class="glabel">存储占用</div><div class="card"><div class="row first " style="padding-left:16px"><div class="body"><div class="t">沙箱运行环境</div><div class="sub">234.3 MB</div></div><div class="trail"></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">网页数据</div><div class="sub">4.1 MB</div></div><div class="trail"><span style="font-size:13px;color:#1C1C1E;font-weight:500">清理</span></div></div><div class="row f-move" style="padding-left:16px"><div class="body"><div class="t">缓存</div><div class="sub">23 KB</div><span class="tag move">合成「其他」</span></div><div class="trail"></div></div><div class="row f-move" style="padding-left:16px"><div class="body"><div class="t">其他</div><div class="sub">18 KB</div><span class="tag move">合成「其他」</span></div><div class="trail"></div></div><div class="row f-del" style="padding-left:16px"><div class="body"><div class="t">对话</div><div class="sub">0 B</div><span class="tag del">0 B 不列</span></div><div class="trail"></div></div><div class="row f-del" style="padding-left:16px"><div class="body"><div class="t">运行记录</div><div class="sub">0 B</div><span class="tag del">0 B 不列</span></div><div class="trail"></div></div><div class="row f-del" style="padding-left:16px"><div class="body"><div class="t">对话工作区</div><div class="sub">每个工作区最多 4.0 GB<br>0 B</div><span class="tag del">0 B 不列</span></div><div class="trail"></div></div><div class="row f-del" style="padding-left:16px"><div class="body"><div class="t">离线语音包</div><div class="sub">0 B</div><span class="tag del">0 B 不列</span></div><div class="trail"></div></div><div class="row f-del" style="padding-left:16px"><div class="body"><div class="t">小应用</div><div class="sub">0 B</div><span class="tag del">0 B 不列</span></div><div class="trail"></div></div><div class="row f-del" style="padding-left:16px"><div class="body"><div class="t">详细 Trace</div><div class="sub">0 B</div><span class="tag del">0 B 不列</span></div><div class="trail"></div></div></div><div style="font-size:12px;color:#8E8E93;padding:6px 16px 2px;line-height:1.5">合计 238.5 MB</div></div></div><div class="col"><div class="cap">改后（上：这台模拟器；下：用过一阵的手机）</div><div class="phone" style="min-height:900px"><div class="status"></div><div class="bar"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="#1C1C1E" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>备份与数据</b></div><div class="card" style="margin-top:8px"><div class="row first "><div class="tile" style="font-size:14px;color:#5F6068">⇪</div><div class="body"><div class="t">导出备份</div><div class="sub">不加密，含 API 密钥，别分享</div></div><div class="trail"><svg width="8" height="13" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5" stroke="#C6C6CC" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div></div><div class="row "><div class="tile" style="font-size:14px;color:#5F6068">⇩</div><div class="body"><div class="t">导入备份</div></div><div class="trail"><svg width="8" height="13" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5" stroke="#C6C6CC" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div></div><div class="row "><div class="tile" style="font-size:14px;color:#5F6068">ⓘ</div><div class="body"><div class="t">包含哪些内容</div></div><div class="trail"><svg width="8" height="13" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5" stroke="#C6C6CC" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div></div></div><div style="font-size:12px;color:#8E8E93;padding:6px 16px 2px;line-height:1.5">卸载前请先导出：API 密钥和渠道账号只有这份安装能解开。</div><div class="glabel">存储占用</div><div class="card"><div class="row first " style="padding-left:16px"><div class="body"><div class="t">沙箱运行环境</div></div><div class="trail"><span class="val">234.3 MB</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">网页数据</div></div><div class="trail"><span class="val">4.1 MB</span>&nbsp;&nbsp;<span style="font-size:13px;color:#1C1C1E;font-weight:500">清理</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">其他</div></div><div class="trail"><span class="val">41 KB</span></div></div></div><div style="font-size:12px;color:#8E8E93;padding:6px 16px 2px;line-height:1.5">合计 238.5 MB</div><div class="glabel" style="margin-top:22px">用过一阵之后</div><div class="card"><div class="row first " style="padding-left:16px"><div class="body"><div class="t">沙箱运行环境</div></div><div class="trail"><span class="val">234.3 MB</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">运行记录</div></div><div class="trail"><span class="val">86.0 MB</span>&nbsp;&nbsp;<span style="font-size:13px;color:#1C1C1E;font-weight:500">删除截图</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">对话工作区</div></div><div class="trail"><span class="val">41.2 MB</span>&nbsp;&nbsp;<span style="font-size:13px;color:#1C1C1E;font-weight:500">清理</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">离线语音包</div></div><div class="trail"><span class="val">38.5 MB</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">对话</div></div><div class="trail"><span class="val">2.1 MB</span></div></div><div class="row " style="padding-left:16px"><div class="body"><div class="t">网页数据</div></div><div class="trail"><span class="val">4.1 MB</span>&nbsp;&nbsp;<span style="font-size:13px;color:#1C1C1E;font-weight:500">清理</span></div></div></div><div style="font-size:12px;color:#8E8E93;padding:6px 16px 2px;line-height:1.5">合计 406.3 MB · 0 B 的不列；详细 Trace 只在调试版列出</div></div></div></div></section></body></html>

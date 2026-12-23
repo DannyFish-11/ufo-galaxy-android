@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">Đã dừng %1$d tác vụ trong cuộc trò chuyện này.</string>
+    <string name="channel_stop_none">Không có tác vụ nào đang chạy hoặc đang chờ trong cuộc trò chuyện này.</string>
+</resources>

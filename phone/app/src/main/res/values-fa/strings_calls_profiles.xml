@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">سرویس صدای بلادرنگ</string>
+    <string name="calls_voice_profiles_intro">می‌توانید چند پیکربندی صدای بلادرنگ ذخیره کنید. تماس‌های ورودی و خروجی از پیکربندی پیش‌فرض استفاده می‌کنند، اما هر تماس خروجی می‌تواند پیکربندی دیگری داشته باشد.</string>
+    <string name="calls_voice_selected">پیکربندی پیش‌فرض فعلی</string>
+    <string name="calls_voice_status_untested">آزمایش اتصال لازم است</string>
+    <string name="calls_voice_status_tested">اتصال آزمایش شده</string>
+    <string name="calls_voice_select">تنظیم به‌عنوان پیش‌فرض</string>
+    <string name="calls_voice_delete">حذف پیکربندی</string>
+    <string name="calls_voice_delete_confirm">%1$s و اطلاعات اعتبار ذخیره‌شده روی دستگاه حذف شود؟ سوابق تماس حذف نمی‌شوند.</string>
+    <string name="calls_voice_test">آزمایش اتصال</string>
+    <string name="calls_voice_testing">در حال آزمایش…</string>
+    <string name="calls_voice_add">افزودن پیکربندی صدای بلادرنگ</string>
+    <string name="calls_voice_edit">ویرایش پیکربندی صدای بلادرنگ</string>
+    <string name="calls_voice_name">نام پیکربندی</string>
+    <string name="calls_voice_endpoint">نشانی نقطه پایانی (wss)</string>
+    <string name="calls_voice_model">مدل گفت‌وگوی بلادرنگ</string>
+    <string name="calls_voice_default_name">صدای بلادرنگ پیش‌فرض</string>
+    <string name="calls_voice_protocol">صدای بلادرنگ یکپارچه: تشخیص، گفت‌وگو و تولید صدا توسط یک سرویس انجام می‌شود.</string>
+    <string name="calls_voice_credentials_keep">برای حفظ اطلاعات اعتبار ذخیره‌شده، این بخش را خالی بگذارید. اطلاعات جدید جایگزین قبلی می‌شود و آزمایش دوباره لازم است.</string>
+</resources>

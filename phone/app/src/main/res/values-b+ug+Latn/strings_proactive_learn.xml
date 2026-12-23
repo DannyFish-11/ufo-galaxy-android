@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">Yighinchaqlashni kütüwatqini %1$d · ichki saqlighuchta %2$d</string>
+    <string name="proactive_learn_state_budget">Bügünki uqturushlarni oqush xam choti tügidi, yighinchaqlash ete dawamlishidu.</string>
+    <string name="proactive_learn_state_store">Tëma ambirini hazir achqili bolmidi, sel turup qayta sinang.</string>
+    <string name="proactive_learn_state_sending">Bir türküm ewetiliwatidu</string>
+    <string name="proactive_learn_last">Aldinqi yighinchaqlash %1$s</string>
+    <string name="proactive_learn_never">Tëxi yighinchaqlanmighan</string>
+    <string name="proactive_learn_apps">Qaysi eplerdin yighinchaqlash</string>
+    <string name="proactive_learn_feed">Qobul qilin\'ghini %1$d · yighinchaqlan\'ghini %2$d · türküm %3$d (meghlup bolghini %4$d) · qobul qilin\'ghan tëma %5$d, tashliwëtilgini %6$d</string>
+    <string name="proactive_learn_contacts_feed">Alaqidash %1$d · isim %2$d · qobul qilin\'ghan alaqidash türge ayrishi %3$d, tashliwëtilgini %4$d</string>
+</resources>

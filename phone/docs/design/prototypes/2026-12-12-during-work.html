@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>任务运行：按场景分组，每项最多一行说明，脚注墙去掉</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:20px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px;position:relative}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden;position:relative}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before,.r+.rr:before,.rr+.r:before,.rr+.rr:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.r.noic+.r:before,.r.noic:before,.rr:before{left:20px!important}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap}
+.r .c{color:#B0B1B7;font-size:20px}
+.rr{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:14px;font-size:16px;position:relative}
+.rr .t{display:flex;flex-direction:column;gap:2px;flex:1}
+.rr .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.radio{width:22px;height:22px;border-radius:50%;border:1.6px solid #C4C5CB;flex:none}
+.radio.on{border:7px solid #1C1C1E}
+.foot{font-size:12.5px;color:#8A8B92;line-height:1.6;padding:10px 20px 14px;background:#F7F7F9}
+.foot p+p{margin-top:8px}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step b{font-weight:400;font-size:15px;color:#1C1C1E;min-width:36px;text-align:center}
+.step i{width:30px;height:30px;border-radius:50%;background:#F0F0F3;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;color:#1C1C1E}
+.oldstep{display:flex;align-items:center;gap:14px;color:#3B7CF5;font-size:20px}.oldstep b{color:#8A8B92;font-weight:400;font-size:15px}
+.pin{position:absolute;right:-2px;width:22px;height:22px;border-radius:50%;background:#E5483D;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #F2F2F5}
+.rel{position:relative}
+.notes{margin-top:30px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+</style></head><body>
+<h1>任务运行：按场景分组，每项最多一行说明，脚注墙去掉</h1>
+<p class="lead">现在这页 7 个开关挤在「操作时」一组，说明全堆在卡片底下变成一面字墙，要上下对着看；「锁屏时」两段脚注讲的是和另一个开关的关系；凭据在开关关着时也露出来；操作节奏的说明只显示选中那一档，和卡片脚注叠成两块灰底。改后：按「你在什么情况下会想到它」分组，说明紧贴在那一项下面、最多一行，只给标题说不清的项；脚注全部去掉。按手机 dp 画，红圈对应下面的问题编号。</p>
+<div class="row" id="row"></div>
+<div class="notes">
+<h4>问题 → 改法</h4>
+<ol>
+<li><b>「操作时」一组 7 项，说明堆成字墙</b>：口袋防误触、同时操作、锁屏、动画四段说明挤在卡片底下，要对着标题找。→ 拆成「操作时」（常亮、静音、关动画、小画面、同时几个任务）和「放在口袋里」（防误触、做完锁屏）两组；说明挪到各自那一项下面，最多一行。</li>
+<li><b>自主模式</b>：没有图标，和其他行对不齐；说明在卡片底下。→ 加图标，说明压成一行「开着时付款也不先问你」，挂在标题下面。</li>
+<li><b>「同时操作手机的任务」</b>：标题折成两行，蓝色的 − / + 是全页唯一的彩色。→ − / + 换成灰底圆按钮，跟全页黑白一致，标题就放得下一行；标题缩成「同时操作手机」（「操作手机」点明只聊天、查网页的任务不占名额），说明去掉。</li>
+<li><b>操作节奏两块灰底</b>：选中档的说明和卡片脚注各占一块。→ 每一档的说明写在自己下面（一行），「按应用设置」加箭头；脚注「有的 App 操作太快会要求验证」压进「按应用设置」的说明里。</li>
+<li><b>「锁屏时」</b>：两段脚注讲和「连接电脑」里那个开关互不影响、凭据共用；开关关着也露出「锁屏凭据 · 未设置」。→ 开关下面一行说明；凭据只在开关打开后出现（和「连接电脑」页一样）；脚注去掉。</li>
+<li><b>「允许脚本创建定时任务」</b>：标题说「定时任务」，说明却说「提交任务」，说明还带着频率限制这类实现细节。→ 说明改成一行「其他 App 可以通过广播建定时任务」。</li>
+</ol>
+<h4>不变的</h4>
+<ul>
+<li>每个开关做的事、默认值、搜索定位（从搜索点进来照旧高亮那一行）。</li>
+<li>传感器不支持时口袋两项照旧灰掉并写明原因；设备不支持多任务时「同时进行的任务」照旧灰掉、写原因。</li>
+<li>凭据编辑、清除照旧；安卓 13 以下、凭据被暂停这些状态照旧显示在凭据那一行。</li>
+</ul>
+</div>
+<script>
+const I={
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ touch:'<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V9a1.5 1.5 0 0 1 3 0v2M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.8-2.4L4.5 15.5a1.6 1.6 0 0 1 2.4-2.1L9 15"/>',
+ mute:'<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/>',
+ lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+ key:'<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2 2M14 9l1.5 1.5"/>',
+ chart:'<path d="M5 20V12M10 20V6M15 20v-9M20 20H4"/>',
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+ steer:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.2L3.4 9.8M14.4 11.2l6.2-1.4"/>',
+ gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
+};
+const ic=k=>k?`<svg viewBox="0 0 24 24">${I[k]}</svg>`:'';
+const sw=on=>`<div class="sw ${on?'on':''}"></div>`;
+const r=(k,t,o={})=>`<div class="r ${k?'':'noic'}">${ic(k)}<div class="t"><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</div>${o.value?`<span class="v">${o.value}</span>`:''}${o.right||''}${o.chev?'<span class="c">›</span>':''}</div>`;
+const rr=(t,on,sub)=>`<div class="rr"><div class="radio ${on?'on':''}"></div><div class="t"><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div></div>`;
+const card=(rows,foot)=>`<div class="card">${rows.join('')}${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+const lab=(t,p)=>`<div class="lab">${t}${p||''}</div>`;
+const pin=(n,top)=>`<div class="pin" style="top:${top}px">${n}</div>`;
+const rel=(p,h)=>`<div class="rel">${p}${h}</div>`;
+const phone=(body)=>`<div class="phone"><div class="top">任务运行</div>${body}</div>`;
+const col=(h,cap,ph)=>`<div class="col"><h3>${h}</h3>${ph}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+
+const before=
+ lab('做事方式')+rel(pin(2,14),card([r(null,'自主模式',{right:sw(false)})],'打开后连付款也不先问你，Mika 直接做完；关着时只有付款先问'))
+ +lab('操作时')+rel(pin(3,240)+pin(1,410),card([
+   r('sun','屏幕保持常亮',{right:sw(true)}),
+   r('touch','直接操作小画面',{right:sw(true)}),
+   r('mute','被操作的 App 静音',{right:sw(true)}),
+   r('spark','干活时关掉系统动画',{right:sw(false)}),
+   r('phone','同时操作手机的任务',{right:'<div class="oldstep">−<b>2 个</b>+</div>'}),
+   r('shield','口袋防误触',{right:sw(false)}),
+   r('lock','遮挡时任务停下后锁屏',{right:sw(false)}),
+ ],'<p>口袋防误触:任务运行时，手机被遮挡且环境较暗会自动开启，滑动可退出。</p><p>同时操作手机的任务:操作 App 的任务各用一块虚拟屏；只聊天、查网页的任务不占</p><p>遮挡时任务停下后锁屏:手机仍被遮挡且光线暗时，自动锁屏。</p><p>干活时关掉系统动画:切换页面快一些，但任务进行时整台手机都没有动画，包括你正在用的 App；任务结束后还原你原来的设置</p>'))
+ +lab('操作节奏')+rel(pin(4,200),card([rr('快（默认）',true),rr('标准',false),rr('像人',false),r(null,'按应用设置')],'<p>步与步之间不停，文字一次填好</p><p>有的 App 发现操作太快会退出登录或要求验证。节奏越慢，任务用时越长。</p>'))
+ +lab('锁屏时')+rel(pin(5,90),card([r('phone','锁屏时运行本机任务',{right:sw(false)}),r('key','锁屏凭据',{sub:'未设置 · 仅可解除滑动或无密码锁屏'})],'<p>在本机发起的任务可以唤醒并解锁屏幕，无人值守地完成工作。</p><p>默认关闭。独立生效：不改变「连接电脑」里的「允许远程亮屏与解锁」，那个开关也不影响本开关。凭据共用下方加密保存的锁屏凭据；尝试失败一次后暂停后续尝试。</p>'))
+ +lab('更多')+rel(pin(6,90),card([r('chart','用量和上限',{sub:'步数、时长、Token、文件大小',chev:true}),r('code','允许脚本创建定时任务',{right:sw(false)})],'其他 App 可经广播提交任务，频率受限并标记来源。'));
+
+const stepper='<div class="step"><i>−</i><b>2 个</b><i>+</i></div>';
+const afterBody=(lockOn)=>
+ lab('做事方式')+card([r('steer','自主模式',{sub:'开着时付款也不先问你',right:sw(false)})])
+ +lab('操作时')+card([
+   r('sun','屏幕保持常亮',{right:sw(true)}),
+   r('mute','被操作的 App 静音',{right:sw(true)}),
+   r('spark','关掉系统动画',{sub:'整台手机生效，做完还原',right:sw(false)}),
+   r('touch','直接操作小画面',{sub:'在对话里的小窗上点、滑',right:sw(true)}),
+   r('phone','同时操作手机',{right:stepper}),
+ ])
+ +lab('操作节奏')+card([rr('快（默认）',true,'步与步之间不停'),rr('标准',false,'像人打字，稍作停顿'),rr('像人',false,'每一屏先看一会儿再点'),r(null,'按应用设置',{sub:'给操作太快会要求验证的 App 单独放慢',chev:true})])
+ +lab('放在口袋里')+card([
+   r('shield','口袋防误触',{sub:'进口袋自动黑屏，滑动退出',right:sw(false)}),
+   r('lock','任务做完自动锁屏',{sub:'仍在口袋里时',right:sw(false)}),
+ ])
+ +lab('锁屏时')+card(lockOn
+   ?[r('phone','锁屏时运行本机任务',{sub:'本机发起的任务可以亮屏解锁',right:sw(true)}),r('key','锁屏凭据',{sub:'已保存 PIN',chev:true})]
+   :[r('phone','锁屏时运行本机任务',{sub:'本机发起的任务可以亮屏解锁',right:sw(false)})])
+ +lab('更多')+card([r('chart','用量和上限',{sub:'步数、时长、Token、文件大小',chev:true}),r('code','允许脚本创建定时任务',{sub:'其他 App 可以通过广播建定时任务',right:sw(false)})]);
+
+document.getElementById('row').innerHTML=
+ col('现在','说明全挤在卡片底下；红圈对应下面的问题',phone(before))
+ +col('改后','按场景分 6 组；说明贴在那一项下面，最多一行',phone(afterBody(false)))
+ +col('改后 · 打开锁屏运行','打开后才出现「锁屏凭据」',phone(lab('锁屏时')+card([r('phone','锁屏时运行本机任务',{sub:'本机发起的任务可以亮屏解锁',right:sw(true)}),r('key','锁屏凭据',{sub:'已保存 PIN',chev:true})])));
+</script>
+</body></html>

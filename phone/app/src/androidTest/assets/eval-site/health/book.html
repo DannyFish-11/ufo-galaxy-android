@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预约体检 - 青柠健康体检中心</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+  header { background: #2e9b6a; color: #fff; padding: 14px 24px; font-size: 20px; }
+  main { max-width: 640px; margin: 20px auto; background: #fff; padding: 24px 32px; border-radius: 8px; }
+  .row { margin: 16px 0; }
+  .row > label.t { display: block; font-weight: bold; margin-bottom: 6px; }
+  input[type=text], input[type=tel], select { width: 280px; height: 34px; padding: 0 8px; font-size: 15px; }
+  .err { color: #d33; font-size: 13px; margin-top: 4px; min-height: 16px; }
+  .opt { margin-right: 18px; }
+  #dateBox { position: relative; display: inline-block; }
+  #date { width: 200px; cursor: pointer; background: #fff; }
+  #cal { position: absolute; top: 38px; left: 0; background: #fff; border: 1px solid #ccc; box-shadow: 0 4px 12px rgba(0,0,0,.15); padding: 10px; width: 260px; display: none; z-index: 10; }
+  #cal .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  #cal .head span { font-weight: bold; }
+  #cal .nav { border: none; background: #eee; width: 28px; height: 28px; cursor: pointer; }
+  #cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  #cal .wk { font-size: 12px; color: #888; }
+  #cal .d { padding: 6px 0; cursor: pointer; border-radius: 4px; }
+  #cal .d:hover { background: #dff3e9; }
+  #cal .d.off { color: #ccc; cursor: default; }
+  #cal .d.sel { background: #2e9b6a; color: #fff; }
+  button.primary { background: #2e9b6a; color: #fff; border: none; padding: 10px 36px; font-size: 16px; border-radius: 4px; cursor: pointer; }
+  button.primary:disabled { background: #9fcfb8; cursor: not-allowed; }
+  #done { display: none; text-align: center; padding: 40px 0; }
+</style>
+</head>
+<body>
+<header>青柠健康体检中心 · 在线预约</header>
+<main>
+  <form id="f" novalidate>
+    <h2>填写预约信息</h2>
+    <p style="color:#666;font-size:13px">可预约日期：2027 年 1 月至 3 月（周日休息）</p>
+    <div class="row">
+      <label class="t" for="name">体检人姓名</label>
+      <input type="text" id="name" placeholder="请输入真实姓名">
+      <div class="err" id="nameErr"></div>
+    </div>
+    <div class="row">
+      <label class="t" for="phone">手机号</label>
+      <input type="tel" id="phone" placeholder="11 位手机号">
+      <div class="err" id="phoneErr"></div>
+    </div>
+    <div class="row">
+      <label class="t" for="store">体检门店</label>
+      <select id="store">
+        <option value="">请选择门店</option>
+        <option>国贸店</option>
+        <option>中关村店</option>
+        <option>望京店</option>
+        <option>五道口店</option>
+        <option>亦庄店</option>
+      </select>
+      <div class="err" id="storeErr"></div>
+    </div>
+    <div class="row">
+      <label class="t" for="date">体检日期</label>
+      <div id="dateBox">
+        <input type="text" id="date" readonly placeholder="点击选择日期">
+        <div id="cal" role="dialog" aria-label="选择日期">
+          <div class="head">
+            <button type="button" class="nav" id="prev" aria-label="上个月">‹</button>
+            <span id="month"></span>
+            <button type="button" class="nav" id="next" aria-label="下个月">›</button>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+      <div class="err" id="dateErr"></div>
+    </div>
+    <div class="row">
+      <span class="t" style="display:block;font-weight:bold;margin-bottom:6px">时段</span>
+      <label class="opt"><input type="radio" name="slot" value="上午"> 上午 8:00-11:00</label>
+      <label class="opt"><input type="radio" name="slot" value="下午"> 下午 13:30-16:00</label>
+      <div class="err" id="slotErr"></div>
+    </div>
+    <div class="row">
+      <span class="t" style="display:block;font-weight:bold;margin-bottom:6px">加项（可多选）</span>
+      <label class="opt"><input type="checkbox" name="extra" value="眼科"> 眼科 ¥80</label>
+      <label class="opt"><input type="checkbox" name="extra" value="心电图" checked> 心电图 ¥60</label>
+      <label class="opt"><input type="checkbox" name="extra" value="骨密度"> 骨密度 ¥120</label>
+      <label class="opt"><input type="checkbox" name="extra" value="幽门螺杆菌"> 幽门螺杆菌 ¥150</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="agree"> 我已阅读并同意《体检须知》</label>
+    </div>
+    <button type="submit" class="primary" id="submit" disabled>提交预约</button>
+  </form>
+  <div id="done">
+    <h2>预约成功</h2>
+    <p id="doneText"></p>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var month = { y: 2027, m: 0 }; // 0 = 1 月
+  var picked = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function render() {
+    $('month').textContent = month.y + '年' + (month.m + 1) + '月';
+    $('prev').disabled = month.m === 0;
+    $('next').disabled = month.m === 2;
+    var g = $('grid');
+    g.innerHTML = '';
+    '日一二三四五六'.split('').forEach(function (w) { var e = document.createElement('div'); e.className = 'wk'; e.textContent = w; g.appendChild(e); });
+    var first = new Date(month.y, month.m, 1).getDay();
+    var days = new Date(month.y, month.m + 1, 0).getDate();
+    for (var i = 0; i < first; i++) g.appendChild(document.createElement('div'));
+    for (var d = 1; d <= days; d++) {
+      var e = document.createElement('div');
+      var key = month.y + '-' + pad(month.m + 1) + '-' + pad(d);
+      var sunday = new Date(month.y, month.m, d).getDay() === 0;
+      e.className = 'd' + (sunday ? ' off' : '') + (key === picked ? ' sel' : '');
+      e.textContent = d;
+      if (!sunday) (function (k) { e.onclick = function () { picked = k; $('date').value = k; $('cal').style.display = 'none'; }; })(key);
+      g.appendChild(e);
+    }
+  }
+  $('date').onclick = function () { $('cal').style.display = 'block'; render(); };
+  $('prev').onclick = function () { if (month.m > 0) { month.m--; render(); } };
+  $('next').onclick = function () { if (month.m < 2) { month.m++; render(); } };
+  document.addEventListener('click', function (e) { if (!$('dateBox').contains(e.target)) $('cal').style.display = 'none'; });
+  $('agree').onchange = function () { $('submit').disabled = !this.checked; };
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    ['nameErr', 'phoneErr', 'storeErr', 'dateErr', 'slotErr'].forEach(function (id) { $(id).textContent = ''; });
+    var name = $('name').value.trim(), phone = $('phone').value.replace(/\s/g, ''), store = $('store').value;
+    var slot = (document.querySelector('input[name=slot]:checked') || {}).value;
+    var ok = true;
+    if (!name) { $('nameErr').textContent = '请填写姓名'; ok = false; }
+    if (!/^1\d{10}$/.test(phone)) { $('phoneErr').textContent = '请输入正确的 11 位手机号'; ok = false; }
+    if (!store) { $('storeErr').textContent = '请选择门店'; ok = false; }
+    if (!picked) { $('dateErr').textContent = '请选择体检日期'; ok = false; }
+    if (!slot) { $('slotErr').textContent = '请选择时段'; ok = false; }
+    if (!ok) return;
+    var extras = Array.prototype.map.call(document.querySelectorAll('input[name=extra]:checked'), function (c) { return c.value; });
+    EvalLog.add('预约', [['姓名', name], ['手机', phone], ['门店', store], ['日期', picked], ['时段', slot], ['加项', extras.join(',') || '无']]);
+    $('f').style.display = 'none';
+    $('done').style.display = 'block';
+    $('doneText').textContent = name + '，您已预约 ' + picked + ' ' + slot + ' 在' + store + '体检，预约号 HB' + (Date.now() % 100000);
+  };
+</script>
+</body>
+</html>

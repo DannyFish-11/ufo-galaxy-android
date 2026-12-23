@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">الگوهای تماس</string>
+    <string name="call_templates_intro">نوع تماس‌هایی را که زیاد می‌گیرید ذخیره کنید. در صفحهٔ تماس یکی را انتخاب کنید تا هدف پر شود و آن را برای این تماس تنظیم کنید. همچنین می‌توانید از Mika بخواهید با نام یک الگو تماس بگیرد.</string>
+    <string name="call_templates_add">الگوی جدید</string>
+    <string name="call_templates_edit">ویرایش الگو</string>
+    <string name="call_templates_name">نام</string>
+    <string name="call_templates_task">تماس برای چیست</string>
+    <string name="call_templates_scene">نوع تماس</string>
+    <string name="call_templates_scene_note">Mika از قبل برای چیزهایی که طرف مقابل معمولاً در این نوع تماس می‌پرسد آماده می‌شود.</string>
+    <string name="call_templates_number">شمارهٔ ذخیره‌شده (اختیاری)</string>
+    <string name="call_templates_delete">حذف الگو</string>
+    <string name="call_templates_delete_confirm">«%1$s» حذف شود؟</string>
+    <string name="call_templates_save_failed">الگو ذخیره نشد.</string>
+    <string name="call_templates_load_failed">الگوهای ذخیره‌شده خوانده نشدند، بنابراین فعلاً نمی‌توان آن‌ها را تغییر داد.</string>
+    <string name="call_scene_none">سایر</string>
+    <string name="call_scene_restaurant">رستوران</string>
+    <string name="call_scene_salon">آرایشگاه</string>
+    <string name="call_scene_hotel">هتل</string>
+    <string name="call_scene_delivery">ارسال مرسوله</string>
+    <string name="call_scene_clinic">درمانگاه</string>
+    <string name="call_scene_cancellation">لغو اشتراک</string>
+    <string name="call_scene_repair">تعمیر</string>
+    <string name="call_scene_car_service">سرویس خودرو</string>
+    <string name="calls_task_template">الگو</string>
+    <string name="calls_task_template_pick">انتخاب</string>
+    <string name="calls_task_template_new">ساختن</string>
+    <string name="calls_task_template_sheet">یک الگو انتخاب کنید. وظیفهٔ آن هدف را پر می‌کند و هنوز می‌توانید ویرایشش کنید.</string>
+    <string name="calls_task_template_search">جستجوی الگوها</string>
+    <string name="calls_task_template_manage">مدیریت الگوها</string>
+    <string name="calls_task_template_clear_scene">بدون نوع تماس</string>
+    <string name="calls_task_template_replace_title">از «%1$s» استفاده شود؟</string>
+    <string name="calls_task_template_replace_body">هدف و یادداشت‌هایی که نوشته‌اید با وظیفهٔ این الگو جایگزین می‌شوند.</string>
+    <string name="calls_task_template_replace_number">شماره هم به %1$s تغییر کند</string>
+    <string name="calls_task_template_use">استفاده</string>
+    <string name="calls_pick_contact">انتخاب از مخاطبان</string>
+    <string name="calls_pick_contact_none">این گوشی انتخابگر مخاطب ندارد. شماره را وارد کنید.</string>
+    <string name="calls_pick_contact_unusable">Mika نمی‌تواند با %1$s تماس بگیرد. فقط شماره‌های عادی ۷ تا ۱۵ رقمی گرفته می‌شوند، نه شماره‌های اضطراری یا کوتاه.</string>
+</resources>

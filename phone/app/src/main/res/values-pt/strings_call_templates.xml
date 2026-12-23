@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Modelos de chamada</string>
+    <string name="call_templates_intro">Guarde os tipos de chamada que você faz com frequência. Na página de chamada, escolha um para preencher o objetivo e ajuste para esta chamada. Você também pode pedir à Mika que ligue usando um modelo pelo nome.</string>
+    <string name="call_templates_add">Novo modelo</string>
+    <string name="call_templates_edit">Editar modelo</string>
+    <string name="call_templates_name">Nome</string>
+    <string name="call_templates_task">Para que é a chamada</string>
+    <string name="call_templates_scene">Tipo de chamada</string>
+    <string name="call_templates_scene_note">A Mika se prepara para o que a outra pessoa costuma perguntar neste tipo de chamada.</string>
+    <string name="call_templates_number">Número salvo (opcional)</string>
+    <string name="call_templates_delete">Excluir modelo</string>
+    <string name="call_templates_delete_confirm">Excluir “%1$s”?</string>
+    <string name="call_templates_save_failed">Não foi possível salvar o modelo.</string>
+    <string name="call_templates_load_failed">Não foi possível ler os modelos salvos, então eles não podem ser alterados agora.</string>
+    <string name="call_scene_none">Outro</string>
+    <string name="call_scene_restaurant">Restaurante</string>
+    <string name="call_scene_salon">Salão de beleza</string>
+    <string name="call_scene_hotel">Hotel</string>
+    <string name="call_scene_delivery">Entrega</string>
+    <string name="call_scene_clinic">Clínica</string>
+    <string name="call_scene_cancellation">Cancelar assinatura</string>
+    <string name="call_scene_repair">Reparo</string>
+    <string name="call_scene_car_service">Revisão do carro</string>
+    <string name="calls_task_template">Modelo</string>
+    <string name="calls_task_template_pick">Escolher</string>
+    <string name="calls_task_template_new">Criar</string>
+    <string name="calls_task_template_sheet">Escolha um modelo. A tarefa dele preenche o objetivo, e você ainda pode editá-lo.</string>
+    <string name="calls_task_template_search">Pesquisar modelos</string>
+    <string name="calls_task_template_manage">Gerenciar modelos</string>
+    <string name="calls_task_template_clear_scene">Não usar um tipo de chamada</string>
+    <string name="calls_task_template_replace_title">Usar “%1$s”?</string>
+    <string name="calls_task_template_replace_body">O objetivo e as notas que você escreveu serão substituídos pela tarefa deste modelo.</string>
+    <string name="calls_task_template_replace_number">Também mudar o número para %1$s</string>
+    <string name="calls_task_template_use">Usar</string>
+    <string name="calls_pick_contact">Escolher dos contatos</string>
+    <string name="calls_pick_contact_none">Este telefone não tem seletor de contatos. Digite o número.</string>
+    <string name="calls_pick_contact_unusable">A Mika não pode ligar para %1$s. Só números comuns de 7 a 15 dígitos podem ser discados, não números de emergência ou curtos.</string>
+</resources>

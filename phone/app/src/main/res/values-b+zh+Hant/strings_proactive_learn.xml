@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">待歸納 %1$d · 記憶體裡 %2$d</string>
+    <string name="proactive_learn_state_budget">今天讀取通知的預算用完了，歸納明天繼續。</string>
+    <string name="proactive_learn_state_store">話題庫現在打不開，稍後再試。</string>
+    <string name="proactive_learn_state_sending">正在發一批</string>
+    <string name="proactive_learn_last">上次歸納 %1$s</string>
+    <string name="proactive_learn_never">還沒歸納過</string>
+    <string name="proactive_learn_apps">從哪些 App 歸納</string>
+    <string name="proactive_learn_feed">收下 %1$d · 已歸納 %2$d · 批次 %3$d（失敗 %4$d）· 話題採納 %5$d，丟棄 %6$d</string>
+    <string name="proactive_learn_contacts_feed">聯絡人 %1$d · 名字 %2$d · 聯絡人歸類採納 %3$d，丟棄 %4$d</string>
+</resources>

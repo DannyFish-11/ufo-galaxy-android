@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">페르소나</string>
+    <string name="persona_default">기본</string>
+    <string name="persona_default_sub">Mika의 평소 말투</string>
+    <string name="persona_prompt">지시</string>
+    <string name="persona_prompt_hint">말투, 길이, 표현, 서식…</string>
+    <string name="persona_counter">%1$d자</string>
+    <string name="persona_prompt_too_long">지시가 너무 깁니다(최대 %1$d자).</string>
+    <string name="persona_save_failed">페르소나를 저장하지 못했습니다.</string>
+    <string name="persona_style_base">기본 스타일과 말투</string>
+    <string name="persona_base_crisp">간결하게</string>
+    <string name="persona_base_warm">친근하게</string>
+    <string name="persona_base_playful">유쾌하게</string>
+    <string name="persona_opt_emoji">이모지</string>
+    <string name="persona_opt_length">답변 길이</string>
+    <string name="persona_opt_progress">진행 설명</string>
+    <string name="persona_level_less">적게</string>
+    <string name="persona_level_default">기본</string>
+    <string name="persona_level_more">많이</string>
+    <string name="persona_length_less">더 짧게</string>
+    <string name="persona_length_more">더 자세히</string>
+    <string name="persona_progress_less">간단히</string>
+    <string name="persona_progress_more">자세히</string>
+    <string name="persona_base_crisp_sub">결과부터, 짧은 문장으로, 인사치레 없이</string>
+    <string name="persona_base_warm_sub">아는 사람처럼 자연스럽게, 지나치게 살갑지 않게</string>
+    <string name="persona_base_playful_sub">조금 가볍게, 재치를 곁들여</string>
+    <string name="persona_opt_length_about">일을 마친 뒤 답변의 길이입니다.</string>
+    <string name="persona_opt_progress_about">작업 중 각 단계 옆에 표시되는 한마디의 분량입니다.</string>
+    <string name="persona_my_style">내 스타일</string>
+    <string name="persona_adjusted">조정됨</string>
+    <string name="persona_applies_note">Mika의 말투만 바뀌며, 다음 메시지부터 적용돼요.</string>
+    <string name="persona_nickname">호칭</string>
+    <string name="persona_nickname_about">Mika가 자신을 가리킬 때 쓰는 이름입니다. 비워 두면 Mika입니다. 앱 이름은 그대로입니다.</string>
+    <string name="persona_nickname_invalid">최대 %1$d자, 글자·숫자·공백만 쓸 수 있습니다.</string>
+</resources>

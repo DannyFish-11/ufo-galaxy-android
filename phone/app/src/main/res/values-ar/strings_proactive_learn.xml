@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">قيد الانتظار %1$d · في الذاكرة %2$d</string>
+    <string name="proactive_learn_state_budget">نفدت ميزانية قراءة الإشعارات لليوم. يُستأنف التعلّم غدًا.</string>
+    <string name="proactive_learn_state_store">لا يمكن فتح مخزن المواضيع الآن. ستُعاد المحاولة لاحقًا.</string>
+    <string name="proactive_learn_state_sending">جارٍ إرسال دفعة</string>
+    <string name="proactive_learn_last">آخر تعلّم %1$s</string>
+    <string name="proactive_learn_never">لم يُتعلَّم شيء بعد</string>
+    <string name="proactive_learn_apps">التطبيقات التي يُتعلَّم منها</string>
+    <string name="proactive_learn_feed">المستلمة %1$d · المتعلَّمة %2$d · الدفعات %3$d (الفاشلة %4$d) · مواضيع مقبولة %5$d، مرفوضة %6$d</string>
+    <string name="proactive_learn_contacts_feed">جهات الاتصال %1$d · الأسماء %2$d · تصنيفات جهات الاتصال المقبولة %3$d، والمرفوضة %4$d</string>
+</resources>

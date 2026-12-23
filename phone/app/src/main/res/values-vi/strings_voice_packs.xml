@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Gói giọng nói</string>
+    <string name="voice_packs_lead">Tải về để chuyển lời nói thành chữ khi không có mạng.</string>
+    <string name="voice_packs_entry_sub">Tải về là dùng được khi không có mạng</string>
+    <string name="voice_pack_recommended">Đề xuất</string>
+    <string name="voice_pack_languages_count">%1$d ngôn ngữ</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">Chưa tải xuống</string>
+    <string name="voice_pack_status_downloading">Đang tải xuống</string>
+    <string name="voice_pack_status_downloading_percent">Đang tải xuống %1$d%%</string>
+    <string name="voice_pack_status_corrupt">Tệp bị hỏng; hãy tải lại.</string>
+    <string name="voice_pack_download">Tải xuống</string>
+    <string name="voice_pack_redownload">Tải xuống lại</string>
+    <string name="voice_pack_update">Cập nhật</string>
+    <string name="voice_pack_cancel">Hủy</string>
+    <string name="voice_pack_delete">Xóa</string>
+    <string name="voice_pack_download_failed">Không tải được. Hãy thử lại.</string>
+    <string name="voice_pack_mirror">Tải qua mirror</string>
+    <string name="voice_pack_mirror_note">Bật khi không kết nối được GitHub</string>
+    <string name="voice_pack_download_failed_mirror_off">Không tải được. Bật máy chủ phản chiếu bên dưới rồi thử lại.</string>
+    <string name="voice_pack_metered_title">Tải xuống bằng dữ liệu di động?</string>
+    <string name="voice_pack_metered_body">Gói giọng nói này khoảng %1$s. Bạn đang dùng mạng tính phí theo dung lượng (như dữ liệu di động hoặc điểm phát sóng).</string>
+    <string name="voice_pack_metered_confirm">Vẫn tải xuống</string>
+    <string name="voice_pack_delete_title">Xóa gói giọng nói?</string>
+    <string name="voice_pack_delete_body">“%1$s” sẽ bị xóa khỏi điện thoại này. Nếu đang dùng, nhập bằng giọng nói chuyển sang nhận dạng của hệ thống hoặc gói khác.</string>
+    <string name="voice_pack_no_space">Không đủ dung lượng: cần %1$s, chỉ còn %2$s.</string>
+    <string name="voice_pack_unsupported">Thiết bị này không chạy được gói giọng nói này.</string>
+    <string name="voice_pack_not_started">Không thể bắt đầu tải xuống: có thể đang tải hoặc đang nhập, hoặc không có liên kết tải xuống dùng được.</string>
+    <string name="voice_pack_delete_failed">Không xóa hết được. Hãy thử lại sau.</string>
+    <string name="voice_pack_needs_download">Cần tải xuống</string>
+    <string name="voice_pack_corrupt_error">Gói giọng nói bị hỏng. Vui lòng tải xuống lại.</string>
+    <string name="voice_on_device_failed">Nhận dạng ngoại tuyến không thành công. Hãy thử lại.</string>
+    <string name="voice_go_voice_packs">Tải gói giọng nói ngoại tuyến</string>
+    <string name="voice_packs_entry_manage">Tải xuống, xóa</string>
+    <string name="voice_packs_entry_more">Còn %1$d gói có thể tải</string>
+    <string name="voice_packs_installed">Đã tải %1$d</string>
+    <string name="voice_pack_row_installed">%1$s · Đã tải</string>
+    <string name="voice_pack_row_update">%1$s · Có bản mới</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · Hủy</string>
+    <string name="voice_pack_retry">Thử lại</string>
+</resources>

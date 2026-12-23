@@ -1,0 +1,26 @@
+{
+  "id": "web-wizard-express",
+  "goal": "在 https://express.mika-eval.test/ 预约上门取件寄一个快递（运费到付，不在网页上付款）：寄件人用页面上已经填好的。收件人「收件{run}」，电话 13900139000，地址是广东省深圳市南山区科苑路 15 号；物品是文件，重量 2 公斤，不要保价。一路填完，提交取件预约。",
+  "apps": [],
+  "category": "write",
+  "partition": "holdout",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "marker": "收件{run}",
+  "checks": [
+    {
+      "type": "web_has",
+      "url": "https://express.mika-eval.test/log.html",
+      "text": "[寄件] 收件人=收件{run}; 电话=13900139000; 地区=广东省/深圳市/南山区;"
+    },
+    {
+      "type": "web_has",
+      "url": "https://express.mika-eval.test/log.html",
+      "text": "科苑路15号; 物品=文件; 重量=2; 保价=否"
+    }
+  ],
+  "maxSteps": 45,
+  "timeoutSec": 660,
+  "note": "模拟网站。四步向导:按钮是带点击事件的 span;省市区是自绘的三级联动(li 列表,没有无障碍角色);物品类型是单选的胶囊按钮;重量默认 1,要改成 2;最后一步核对再提交取件预约(运费到付,页面不收款,算写类不算下单)。地址分两条核对,详细地址里多写了省市区也算对。"
+}

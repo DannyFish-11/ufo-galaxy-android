@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">App access</string>
+    <string name="appaccess_intro">Choose which apps Mika can open and operate.</string>
+    <string name="appaccess_unavailable">App access settings can’t be read, so every app is allowed for now. Reset to set them up again.</string>
+    <string name="appaccess_reset">Reset app access</string>
+    <string name="appaccess_search">Search apps</string>
+    <string name="appaccess_blocked">Blocked</string>
+    <string name="appaccess_revoke_share">Revoke screen sharing for %1$s</string>
+
+
+
+
+    <string name="appaccess_error_save">Couldn’t save</string>
+    <string name="appaccess_error_load">Couldn’t read the app list</string>
+
+
+    <string name="appaccess_share_title">Share the screen of %1$s</string>
+    <string name="appaccess_share_body">This app is blocked. Screen sharing lets you share it on purpose; automatic reading and operation stay blocked.</string>
+    <string name="appaccess_share_allow">Allow screen sharing only</string>
+    <string name="appaccess_share_unblock">Remove from blocked</string>
+    <string name="appaccess_share_cancel">Cancel sharing</string>
+    <string name="appaccess_share_expired">Screen sharing permission expired. Take a new screenshot.</string>
+
+    <string name="appaccess_unavailable_title">App access unavailable</string>
+    <string name="appaccess_loading">Loading apps…</string>
+    <string name="appaccess_empty_search">No matching apps</string>
+    <string name="appaccess_clear_search">Clear search</string>
+    <string name="appaccess_empty_apps">No launchable apps found</string>
+    <string name="appaccess_all_apps">All apps</string>
+    <string name="appaccess_blocked_count">%1$d blocked</string>
+</resources>

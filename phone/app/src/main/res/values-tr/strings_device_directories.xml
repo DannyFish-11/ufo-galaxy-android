@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Klasör erişimi</string>
+    <string name="device_dirs_group">Mika\'nın okuyabildiği klasörler</string>
+    <string name="device_dirs_entry">Klasör erişimi</string>
+    <string name="device_dirs_folder">Cihaz klasörleri</string>
+    <string name="device_dirs_add">Klasör ekle</string>
+    <string name="device_dirs_available">Salt okunur</string>
+    <string name="device_dirs_description">Klasör açıklaması</string>
+    <string name="device_dirs_download">İndirilenler klasöründeki dosyaları oku</string>
+    <string name="device_dirs_download_note">Mika yalnızca doğrudan Download klasörüne kaydedilen dosyaları okuyabilir. Alt klasörler hariçtir. Yerleşik yardımcı gerekir.</string>
+    <string name="device_dirs_disconnected">Yerleşik yardımcı bağlanana kadar kullanılamaz</string>
+    <string name="device_dirs_unreadable">Okunamıyor</string>
+    <string name="device_dirs_repick">Yeniden seç</string>
+    <string name="device_dirs_remove">Kaldır</string>
+    <string name="device_dirs_save">Kaydet</string>
+    <string name="device_dirs_cancel">İptal</string>
+    <string name="device_dirs_footer">Mika seçtiğiniz klasörlere göz atabilir ve bu klasörlerde arama yapabilir. Yazma izni varsa metin dosyaları da kaydedebilir.</string>
+    <string name="device_dirs_write_failed">Klasör ayarları kaydedilemedi. Uygulamayı yeniden başlatın ve tekrar deneyin.</string>
+    <string name="device_dirs_internal">Dahili depolama</string>
+    <string name="device_dirs_remove_hint">Mika’nın bu klasöre erişimi kaldırılsın mı? İçe aktarılan dosyalar kullanılabilir durumda kalır.</string>
+    <string name="device_dirs_allow_write">Yazmaya izin ver</string>
+    <string name="device_dirs_provider_read_only">Sistem bu klasör için yalnızca okumaya izin veriyor.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="one">%1$d klasör</item>
+        <item quantity="other">%1$d klasör</item>
+    </plurals>
+</resources>

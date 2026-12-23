@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>暂停 Mika：一句话、一个按钮，图标和颜色跟着状态走</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1280px}
+h2{font-size:17px;font-weight:600;margin:32px 0 4px}
+.sub2{color:#5F6068;font-size:13.5px;line-height:1.6}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:14px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;min-height:700px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.phone.short{min-height:0}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.card+.card{margin-top:12px}
+.gap{height:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap}
+.r .v.ok{color:#1F8A4C}.r .v.warn{color:#B8730A}.r .v.bad{color:#C4352B}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.tile svg{padding:7px;width:36px;height:36px;border-radius:50%;background:#FDF1DE;stroke:#B8730A}
+.r.tile.ok svg{background:#E8F5EC;stroke:#1F8A4C}
+.para{font-size:13px;color:#5F6068;line-height:1.6;padding:12px 18px 0}
+.note{font-size:12.5px;color:#8A8B92;line-height:1.55;padding:8px 22px 0}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{padding:26px 20px 20px;text-align:center}
+.hero .ic{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:#F2F2F5}
+.hero .ic svg{width:30px;height:30px;stroke-width:1.8}
+.hero .ic.paused{background:#FDF1DE}.hero .ic.paused svg{stroke:#B8730A}
+.hero b{display:block;font-size:20px;font-weight:600}
+.hero p{font-size:14px;color:#6E6F76;line-height:1.6;margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:24px;font-size:16px;font-weight:500;margin-top:18px;background:#EEF0F4;color:#1C1C1E}
+.btn.primary{background:#3B7CF5;color:#fff}
+.hint{font-size:12.5px;color:#8A8B92;margin-top:10px}
+.pin{position:absolute;right:-2px;width:22px;height:22px;border-radius:50%;background:#E5483D;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 2px #F2F2F5}
+.rel{position:relative}
+.notes{margin-top:30px;max-width:1280px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+</style></head><body>
+<h1>暂停 Mika：一句话、一个按钮，图标和颜色跟着状态走</h1>
+<p class="lead">现在这一页把「暂停会做什么」说了四遍（状态卡、长段说明、「暂停会关掉的」组名、按钮副标题）；状态卡在正常运行时画成橙色警告、暂停了反而是绿色；电源图标读起来像「关机」；真正的按钮只是一行列表，看不出是按钮。改后：顶上一张卡，图标是暂停 / 播放，一句话 + 一个按钮；下面保留三项实测状态；行为、恢复步骤、重连都不变。按手机 dp 画，红圈对应下面的问题编号。</p>
+
+<h2>设置首页这一行</h2>
+<div class="row" id="home"></div>
+
+<h2>暂停页</h2>
+<div class="row" id="page"></div>
+
+<div class="notes">
+<h4>问题 → 改法</h4>
+<ol>
+<li><b>首页这一行的副标题「恢复之前，Mika 什么都不做」</b>：Mika 正常运行时也挂着这句，读起来像已经停了。→ 去掉副标题，右边写「运行中」/「已暂停」（暂停时橙色）。</li>
+<li><b>状态卡颜色反了</b>：运行中是橙色警告，已暂停是绿色。→ 运行中用中性色；已暂停用橙色，提醒你 Mika 现在什么都不做。</li>
+<li><b>电源图标</b>：⏻ 是「关机」，这里不卸载、不删东西，只是暂停。→ 运行中画暂停（两道竖线），已暂停画播放（三角），图标就是下一步能做的事。首页这一行也换成暂停图标。</li>
+<li><b>同一件事说了四遍</b>：状态卡副标题、长段说明、组名「暂停会关掉的」、按钮副标题都在讲暂停会停下什么。→ 只留状态卡里一句：运行中「暂停后不接新任务、不跑计划，直到你恢复。」已暂停「不接任务，计划跳过。」长段说明删掉，按钮不带副标题。</li>
+<li><b>按钮不像按钮</b>：「暂停 Mika」是一行列表，和上面的状态行长得一样，标题还和页面标题重复。→ 卡片里一个整宽按钮：运行中是灰色「暂停」，已暂停是蓝色「恢复」（恢复是你来这页最想做的事）。</li>
+<li><b>组名「暂停会关掉的」</b>：恢复之后这组还叫这个名字就不对了。→ 改成「Mika 用到的」，三项照旧实测：无障碍、无线调试、手机助手。</li>
+</ol>
+<h4>不变的</h4>
+<ul>
+<li>暂停 / 恢复做的事、没确认弹窗（现在就没有，不加）、恢复后还差的步骤列表（每步直达系统设置）、「现在重连手机助手」、做完后的一句结果（挪进状态卡里，紧跟在按钮下面）。</li>
+<li>「不卸载、不删除任何东西，配对也留着」这句挪到按钮下面一行小字，只在运行中显示，让人敢按。</li>
+</ul>
+</div>
+
+<script>
+const I={
+ power:'<path d="M12 3v8"/><path d="M6.4 6.5a8 8 0 1 0 11.2 0"/>',
+ pause:'<path d="M9 6v12M15 6v12"/>',
+ play:'<path d="M8 5.5v13l11-6.5z"/>',
+ shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+ wrench2:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/>',
+};
+const ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const row=(k,t,o={})=>`<div class="r ${o.cls||''}">${k?ic(k):''}<div class="t"><span>${t}</span>${o.sub?`<small>${o.sub}</small>`:''}</div>${o.value?`<span class="v ${o.tone||''}">${o.value}</span>`:''}${o.chev?'<span class="c">›</span>':''}</div>`;
+const card=rows=>`<div class="card">${Array.isArray(rows)?rows.join(''):rows}</div>`;
+const lab=t=>`<div class="lab">${t}</div>`;
+const pin=(n,top)=>`<div class="pin" style="top:${top}px">${n}</div>`;
+const phone=(title,body,cls='')=>`<div class="phone ${cls}"><div class="top">${title}</div>${body}</div>`;
+const col=(h,cap,ph)=>`<div class="col"><h3>${h}</h3>${ph}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+
+/* 设置首页 */
+const sysBefore=lab('系统')+`<div class="rel">${pin(1,70)}${card([row('wrench','高级',{chev:true}),row('power','暂停 Mika',{sub:'恢复之前，Mika 什么都不做',value:'运行中',chev:true}),row('info','关于 Mika',{value:'0.1.58',chev:true})])}</div>`;
+const sysAfter=lab('系统')+card([row('wrench','高级',{chev:true}),row('pause','暂停 Mika',{value:'运行中',chev:true}),row('info','关于 Mika',{value:'0.1.58',chev:true})]);
+const sysPaused=lab('系统')+card([row('wrench','高级',{chev:true}),row('pause','暂停 Mika',{value:'已暂停',tone:'warn',chev:true}),row('info','关于 Mika',{value:'0.1.58',chev:true})]);
+document.getElementById('home').innerHTML=
+ col('现在','',phone('设置',sysBefore,'short'))+
+ col('改后 · 运行中','',phone('设置',sysAfter,'short'))+
+ col('改后 · 已暂停','',phone('设置',sysPaused,'short'));
+
+/* 暂停页 */
+const status3=(paused)=>card([
+  row('shield','无障碍',{value:paused?'已关闭':'已开启'}),
+  row('wrench','无线调试',{value:paused?'已关闭':'已开启'}),
+  row('phone','手机助手',{value:paused?'已暂停':'运行中',tone:paused?'':'ok'}),
+]);
+const before=`<div class="rel">${pin(2,18)}${pin(3,48)}${card(row('power','Mika 运行中',{sub:'想让 Mika 彻底停一阵时，就暂停它。',cls:'tile'}))}</div>
+<div class="rel">${pin(4,14)}<div class="para">暂停后，在跑和排队的任务都会停下，到点的计划跳过不补，聊天、电脑和消息渠道发来的新任务一律不接，直到你恢复。同时关掉 Mika 的无障碍和无线调试，停下手机助手。不卸载、不删除任何东西，无线调试的配对也留着。</div></div>
+<div class="rel">${pin(6,18)}${lab('暂停会关掉的')}</div>${status3(false)}<div class="gap"></div>
+<div class="rel">${pin(5,18)}${card(row('power','暂停 Mika',{sub:'停下任务，关掉无障碍和无线调试，停下手机助手'}))}</div>`;
+
+const hero=(paused,extra='')=>card(`<div class="hero"><div class="ic ${paused?'paused':''}">${ic(paused?'play':'pause')}</div><b>${paused?'Mika 已暂停':'Mika 运行中'}</b><p>${paused?'不接任务，计划跳过。':'暂停后不接新任务、不跑计划，直到你恢复。'}</p><div class="btn ${paused?'primary':''}">${paused?'恢复':'暂停'}</div>${extra}</div>`);
+const running=hero(false,`<div class="hint">不卸载、不删除任何东西，配对也留着。</div>`)+lab('Mika 用到的')+status3(false);
+const paused=hero(true,`<div class="hint">在跑和排队的任务已停下。无障碍和无线调试已关掉，手机助手已停下。</div>`)+lab('Mika 用到的')+status3(true);
+const resumed=card(`<div class="hero"><div class="ic">${ic('pause')}</div><b>Mika 运行中</b><p>暂停后不接新任务、不跑计划，直到你恢复。</p><div class="btn">暂停</div></div>`)
+ +lab('还差几步')+card([row('wrench2','到开发者选项里重新打开无线调试',{chev:true})])
+ +lab('Mika 用到的')+card([row('shield','无障碍',{value:'已开启'}),row('wrench','无线调试',{value:'已关闭'}),row('phone','手机助手',{value:'没在运行',tone:'bad'})]);
+document.getElementById('page').innerHTML=
+ col('现在 · 运行中','同一件事说了四遍；运行中是橙色警告；按钮是一行列表',phone('暂停 Mika',before))+
+ col('改后 · 运行中','一句话 + 灰色「暂停」；下面一行小字让人敢按',phone('暂停 Mika',running))+
+ col('改后 · 已暂停','橙色播放图标，蓝色「恢复」；刚做完的结果跟在按钮下面',phone('暂停 Mika',paused))+
+ col('改后 · 恢复后还差一步','恢复步骤照旧，每步直达系统设置',phone('暂停 Mika',resumed));
+</script>
+</body></html>

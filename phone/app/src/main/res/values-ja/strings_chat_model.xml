@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">設定に従う</string>
+    <string name="chat_model_sheet_title">このチャットのメインモデル</string>
+    <string name="chat_model_sheet_note">このチャットの次のタスクに適用されます。実行中のタスクはモデルを変えません。</string>
+    <string name="chat_model_follow_note">メインモデル: %1$s</string>
+    <string name="chat_model_follow_none">メインモデルが未選択です</string>
+    <string name="chat_model_group_members">%1$d 個のメンバー</string>
+    <string name="chat_model_more">その他のモデル</string>
+    <string name="chat_model_unavailable">この選択は利用できなくなりました。次のタスクは設定に従います。</string>
+    <string name="chat_model_switch">メインモデルを切り替え</string>
+    <string name="chat_model_reset">デフォルトに戻す</string>
+    <string name="chat_thinking_switch">思考の深さ</string>
+    <string name="chat_thinking_title">この会話の思考の深さ</string>
+    <string name="chat_thinking_note">この会話の次のタスクにだけ適用されます。設定に従う場合は、設定のメインモデルの深さを使います。</string>
+</resources>

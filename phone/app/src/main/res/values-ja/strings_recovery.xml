@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">OPPO・OnePlus・realme のスマホ：開発者向けオプションで「権限監視を無効にする」をオンにしてから、もう一度お試しください。</string>
+    <string name="rec_hint_xiaomi">Xiaomi・Redmi・POCO のスマホ：開発者向けオプションで「USB デバッグ（セキュリティ設定）」をオンにしてから、もう一度お試しください。</string>
+    <string name="rec_hint_generic">開発者向けオプションに、USB デバッグや権限監視に関するセキュリティのスイッチ（「USB デバッグ（セキュリティ設定）」「権限監視を無効にする」など）がないか確認し、デバッグからの権限付与を許可してからもう一度お試しください。</string>
+</resources>

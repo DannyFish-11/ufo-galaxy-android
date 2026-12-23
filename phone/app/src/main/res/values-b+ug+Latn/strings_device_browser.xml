@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">Tëlëfon höjjetliri</string>
+    <string name="device_browser_roots">Ijazet bërilgen qisquchlar</string>
+    <string name="device_browser_retry">Höjjetni oqughili bolmidi, chëkip qayta sinang</string>
+    <string name="device_browser_empty">Höjjet yaki ijazet bërilgen qisquch yoq</string>
+    <string name="device_browser_more">Tëximu köp yüklesh</string>
+    <string name="device_browser_add">Tallan\'ghan höjjetlerni qoshush (%1$d)</string>
+    <string name="device_browser_cancel">Bikar qilish</string>
+    <string name="device_browser_history">Bu söhbetning ekirish xatirisi</string>
+    <string name="device_browser_show_files">Höjjetlerni körüsh</string>
+    <string name="device_browser_history_hint">Ekirish tarixidiki köpeytilme nusxilar öchürülüp ketken bolushi mumkin, höjjetlerni höjjet ambiridin körgili bolidu.</string>
+    <string name="device_browser_search">Höjjet izdesh</string>
+    <string name="device_browser_truncated">Izdesh chongqurluq, waqit yaki höjjet sani cheklimisige uchridi, netije toluq bolmasliqi mumkin.</string>
+    <string name="device_browser_manage">Qisquchlarni bashqurush</string>
+    <string name="device_browser_no_folders">Qisquch qoshqandin këyin, tëlëfonning höjjetlirini mushu yerdin tallap qoshqili bolidu.</string>
+    <string name="device_browser_no_history">Bu söhbetke tëxi höjjet ekirilmigen</string>
+    <string name="device_browser_partial">Bezi türler körsitilmigen bolushi mumkin.</string>
+    <string name="device_browser_download">Peqet biwasite bu yerde saqlan\'ghan höjjetlerni körsitidu</string>
+</resources>

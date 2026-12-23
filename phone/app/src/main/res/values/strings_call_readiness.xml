@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_device_allow_notifications">Allow notifications</string>
+    <string name="calls_device_allow_phone">Allow phone permissions</string>
+    <string name="calls_device_open_app_settings">Open app permission settings</string>
+    <string name="calls_device_system_settings_failed">Could not open system settings. Open the app info page in Android Settings.</string>
+    <string name="calls_background_auto_off">Auto-answer is off</string>
+    <string name="calls_background_lock_screen_note">For incoming calls, allow call notifications on the lock screen. If standby keeps stopping, check battery and background settings. A running service does not confirm that calls can be answered while locked.</string>
+    <string name="calls_background_not_running">Stopped · auto-answer works only while the app is visible and unlocked</string>
+    <string name="calls_background_running">Running now</string>
+    <string name="calls_background_service">Incoming call standby</string>
+    <string name="calls_background_settings">Background and lock screen</string>
+    <string name="calls_background_start">Start background standby</string>
+    <string name="calls_background_starting">Starting…</string>
+    <string name="calls_device_locked_dial_pending">Dial after locking</string>
+    <string name="calls_device_locked_dial_remaining">Lock the phone within %1$d s</string>
+    <string name="calls_device_locked_dial_preparing">Preparing the locked-screen call</string>
+    <string name="calls_device_locked_dial_cancel">Cancel</string>
+</resources>

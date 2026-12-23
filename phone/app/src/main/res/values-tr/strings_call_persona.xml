@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Arama kişiliği</string>
+    <string name="call_persona_none_sub">Mika her zamanki gibi konuşur</string>
+    <string name="call_persona_none">Persona yok</string>
+    <string name="call_persona_intro">Çince aramalarda Mika seçtiğiniz kişilikle konuşabilir ve izin verdiğiniz kişisel bilgileri kullanabilir. Yalnızca Çince aramalarda kullanılır; diğer dillerdeki aramalar değişmez.</string>
+    <string name="call_persona_honest">Ciddi olarak robot olup olmadığı sorulursa Mika dürüstçe bir yapay zekâ olduğunu söyler.</string>
+    <string name="call_persona_owner_name">Size nasıl hitap edilsin</string>
+    <string name="call_persona_owner_name_empty">Ayarlanmadı</string>
+    <string name="call_persona_owner_name_note">Mika\'nın aramalarda sizden nasıl söz edeceği, örneğin soyadınız ve bir hitap. Kişilik kartlarındaki {owner} bununla değiştirilir.</string>
+    <string name="call_persona_cards">Kişilik kartları</string>
+    <string name="call_persona_card_add">Yeni kişilik kartı</string>
+    <string name="call_persona_card_edit">Kişilik kartını düzenle</string>
+    <string name="call_persona_card_delete">Sil</string>
+    <string name="call_persona_card_note">Kart metni doğrudan modele gider, bu yüzden Çince yazın. {owner} size hitap şekliyle değiştirilir. Aşağıdaki sık cümleler numara çevrilirken sentezlenir; boş bırakırsanız model o anda bulur.</string>
+    <string name="call_persona_card_name">Ad</string>
+    <string name="call_persona_card_who">Kişilik (yaş, karakter, sık kullandığı sözler)</string>
+    <string name="call_persona_card_examples">Örnek konuşma (isteğe bağlı)</string>
+    <string name="call_persona_card_lines">Sık cümleler</string>
+    <string name="call_persona_card_hear">Duyulup duyulmadığı sorulunca</string>
+    <string name="call_persona_card_wait">Beklemesi istenince</string>
+    <string name="call_persona_card_whoami">Kimin aradığı sorulunca</string>
+    <string name="call_persona_card_thinking">Düşünmeden önce</string>
+    <string name="call_persona_card_okay">Cevaplamadan önce</string>
+    <string name="call_persona_profile">Bilgileriniz</string>
+    <string name="call_persona_profile_note">Modele yalnızca açık olan bilgiler verilir, o da yalnızca sizin başlattığınız aramalarda. Boş olanlar ayarlanmamış sayılır.</string>
+    <string name="call_persona_profile_empty">Doldurulmadı</string>
+    <string name="call_persona_profile_add">Bilgi ekle</string>
+    <string name="call_persona_profile_edit">Bilgiyi düzenle</string>
+    <string name="call_persona_profile_key">Ad</string>
+    <string name="call_persona_profile_value">İçerik</string>
+    <string name="call_persona_profile_delete">Bu bilgiyi sil</string>
+    <string name="call_persona_save_failed">Kaydedilemedi. Yeniden deneyin.</string>
+    <string name="call_persona_load_failed">Kayıtlı kişilik ayarları okunamadı, bu yüzden şu anda değiştirilemez.</string>
+</resources>

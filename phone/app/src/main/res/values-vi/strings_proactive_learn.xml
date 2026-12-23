@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">Đang chờ %1$d · trong bộ nhớ %2$d</string>
+    <string name="proactive_learn_state_budget">Ngân sách đọc thông báo hôm nay đã dùng hết. Việc học sẽ tiếp tục vào ngày mai.</string>
+    <string name="proactive_learn_state_store">Hiện không mở được kho chủ đề. Hệ thống sẽ thử lại sau.</string>
+    <string name="proactive_learn_state_sending">đang gửi một lô</string>
+    <string name="proactive_learn_last">lần học gần nhất %1$s</string>
+    <string name="proactive_learn_never">chưa học được gì</string>
+    <string name="proactive_learn_apps">Ứng dụng để học từ đó</string>
+    <string name="proactive_learn_feed">Đã ghi nhận %1$d · đã học %2$d · số lô %3$d (thất bại %4$d) · chủ đề được giữ %5$d, bị loại %6$d</string>
+    <string name="proactive_learn_contacts_feed">Liên hệ %1$d · tên %2$d · mục liên hệ được giữ %3$d, bị loại %4$d</string>
+</resources>

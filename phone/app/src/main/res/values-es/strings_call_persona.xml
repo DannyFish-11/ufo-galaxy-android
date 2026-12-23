@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Personalidad en llamadas</string>
+    <string name="call_persona_none_sub">Mika habla como siempre</string>
+    <string name="call_persona_none">Sin personaje</string>
+    <string name="call_persona_intro">En llamadas en chino, Mika puede hablar con la personalidad que elijas y usar los datos personales que permitas. Solo se usa en llamadas en chino; las llamadas en otros idiomas no cambian.</string>
+    <string name="call_persona_honest">Si le preguntan en serio si es un robot, Mika dice con sinceridad que es una IA.</string>
+    <string name="call_persona_owner_name">Cómo llamarte</string>
+    <string name="call_persona_owner_name_empty">Sin definir</string>
+    <string name="call_persona_owner_name_note">Cómo se refiere Mika a ti en las llamadas, por ejemplo tu apellido con un tratamiento. {owner} en las tarjetas se sustituye por esto.</string>
+    <string name="call_persona_cards">Tarjetas de personalidad</string>
+    <string name="call_persona_card_add">Nueva tarjeta</string>
+    <string name="call_persona_card_edit">Editar tarjeta</string>
+    <string name="call_persona_card_delete">Eliminar</string>
+    <string name="call_persona_card_note">El texto de la tarjeta va directo al modelo, así que escríbelo en chino. {owner} se sustituye por cómo llamarte. Las frases habituales de abajo se sintetizan mientras se marca; si dejas una vacía, el modelo la improvisa.</string>
+    <string name="call_persona_card_name">Nombre</string>
+    <string name="call_persona_card_who">Personalidad (edad, carácter, muletillas)</string>
+    <string name="call_persona_card_examples">Diálogo de ejemplo (opcional)</string>
+    <string name="call_persona_card_lines">Frases habituales</string>
+    <string name="call_persona_card_hear">Cuando preguntan si se le oye</string>
+    <string name="call_persona_card_wait">Cuando piden esperar</string>
+    <string name="call_persona_card_whoami">Cuando preguntan quién llama</string>
+    <string name="call_persona_card_thinking">Antes de pensarlo</string>
+    <string name="call_persona_card_okay">Antes de responder</string>
+    <string name="call_persona_profile">Tus datos</string>
+    <string name="call_persona_profile_note">Solo los datos activados se dan al modelo, y solo en las llamadas que tú inicias. Los vacíos cuentan como no definidos.</string>
+    <string name="call_persona_profile_empty">Sin rellenar</string>
+    <string name="call_persona_profile_add">Añadir un dato</string>
+    <string name="call_persona_profile_edit">Editar dato</string>
+    <string name="call_persona_profile_key">Nombre</string>
+    <string name="call_persona_profile_value">Contenido</string>
+    <string name="call_persona_profile_delete">Eliminar este dato</string>
+    <string name="call_persona_save_failed">No se pudo guardar. Inténtalo de nuevo.</string>
+    <string name="call_persona_load_failed">No se pudieron leer los ajustes de personalidad guardados, así que ahora no se pueden cambiar.</string>
+</resources>

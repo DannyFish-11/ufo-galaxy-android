@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">Plugin</string>
+    <string name="plugins_trust">Pasang hanya plugin yang Anda percayai.</string>
+    <string name="plugins_install_sub">Pilih zip plugin</string>
+    <string name="plugins_installed">Terpasang</string>
+    <string name="plugins_install">Pasang plugin</string>
+    <string name="plugins_installing">Memasang…</string>
+    <string name="plugins_enabled">Aktif</string>
+    <string name="plugins_skills">Keterampilan</string>
+    <string name="plugins_no_skills">Tidak ada keterampilan</string>
+    <string name="plugins_permissions">Izin</string>
+    <string name="plugins_none">Tidak ada</string>
+    <string name="plugins_version">Versi %1$s</string>
+    <string name="plugins_uninstall">Copot pemasangan</string>
+    <string name="plugins_uninstall_body">Hapus plugin ini dan keterampilannya? Percakapan dan memori tidak terpengaruh.</string>
+    <string name="plugins_install_failed">Pemasangan gagal: %1$s</string>
+    <string name="plugins_unsupported_in_version">Versi ini hanya mendukung plugin yang berisi keterampilan.</string>
+    <string name="plugins_error_too_new">Plugin ini memerlukan versi Mika yang lebih baru.</string>
+    <string name="plugins_error_unsafe">Paket berisi jalur yang tidak aman dan ditolak.</string>
+    <string name="plugins_error_too_large">Paket terlalu besar.</string>
+    <string name="plugins_error_missing_manifest">Paket tidak memiliki manifest.json di akarnya.</string>
+    <string name="plugins_error_invalid">Paket ini bukan plugin yang valid.</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="other">%1$d keterampilan</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="other">%1$d plugin</item>
+    </plurals>
+    <string name="env_vars_title">Variabel lingkungan</string>
+    <string name="env_vars_sub">Untuk skrip plugin</string>
+    <string name="env_vars_add">Tambah variabel</string>
+    <string name="env_vars_name">Nama</string>
+    <string name="env_vars_value">Nilai</string>
+    <string name="env_vars_empty">Belum ada variabel lingkungan</string>
+    <string name="env_vars_empty_sub">Variabel yang ditambahkan di sini akan diteruskan ke skrip plugin dan kait prompt saat dijalankan.</string>
+    <string name="env_vars_edit">Edit variabel</string>
+    <string name="env_vars_delete_title">Hapus variabel?</string>
+    <string name="env_vars_delete_body">Hapus “%1$s”? Skrip plugin dan kait prompt tidak akan menerimanya lagi.</string>
+    <string name="env_vars_value_hidden">Nilai tersembunyi</string>
+    <string name="env_vars_name_placeholder">mis. MIKA_TRANSLATE_KEY</string>
+    <string name="env_vars_name_invalid">Nama tidak boleh berisi “=” atau baris baru.</string>
+    <string name="env_vars_overwrite_hint">Variabel dengan nama ini sudah ada dan akan diganti.</string>
+    <string name="plugins_disclosure_title">Apa yang bisa dilakukan plugin ini</string>
+    <string name="plugins_disclosure_prompt">Menulis ulang prompt sistem</string>
+    <string name="plugins_disclosure_reads">Skripnya berjalan sebagai Mika: bisa membaca percakapan, memori, dan kunci model Anda, serta mengubah data dan pengaturan Mika. Simpan hanya jika Anda memercayainya.</string>
+    <string name="plugins_rules">Aturan prompt</string>
+    <string name="plugins_rules_view">Lihat</string>
+    <string name="plugins_rules_restore">Pulihkan default</string>
+</resources>

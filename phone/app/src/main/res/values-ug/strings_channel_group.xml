@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">مۇلازىمېتىر ۋە گۇرۇپپا سۆھبىتى</string>
+    <string name="channel_group_allow_title">مۇلازىمېتىر ۋە گۇرۇپپا سۆھبىتىدە @ غا جاۋاب بېرىشكە يول قويۇش</string>
+    <string name="channel_group_anyone_title">گۇرۇپپىدىكى ھەرقانداق كىشىنىڭ @ ئارقىلىق ئىشلىتىشىگە يول قويۇش</string>
+    <string name="channel_group_anyone_sub">باشقىلار پەقەت پاراڭلىشالايدۇ، تېلېفونىڭىز ۋە شەخسىي ئۇچۇرلىرىڭىزنى ئىشلىتەلمەيدۇ.</string>
+    <string name="channel_group_phone_others_title">باشقىلارنىڭ تېلېفوننى كونترول قىلىپ ۋەزىپە ئىجرا قىلىشىغا يول قويۇش</string>
+    <string name="channel_group_phone_warn_title">باشقىلارنىڭ تېلېفونىڭىزنى كونترول قىلىشىغا يول قويامسىز؟</string>
+    <string name="channel_group_phone_warn_body">گۇرۇپپىدا @مۇكا دېگەن ھەرقانداق كىشى تېلېفونىڭىزغا ئەپ ئاچقۇزالايدۇ، ۋەزىپە ئىجرا قىلدۇرالايدۇ ۋە نەتىجىسىنى كۆرەلەيدۇ، مۇكا ئۇلار ئۈچۈن سىز ساقلىغان ئۇچۇرلارنىمۇ ئىشلىتىشى مۇمكىن. پەقەت ئىشەنچلىك كىچىك گۇرۇپپىلاردىلا ئېچىڭ. گۇرۇپپا ئۇچۇرلىرى ئېكرانىڭىزنىڭ قۇلۇپىنى ھەرگىز ئاچمايدۇ.</string>
+    <string name="channel_group_phone_warn_confirm">يول قويۇش</string>
+    <string name="channel_group_setup_title">مۇلازىمېتىر / گۇرۇپپا سۆھبىتىنى تەڭشەش قەدەملىرى</string>
+</resources>

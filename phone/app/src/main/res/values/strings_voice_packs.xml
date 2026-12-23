@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Voice packs</string>
+    <string name="voice_packs_lead">Download one to turn speech into text without internet.</string>
+    <string name="voice_packs_entry_sub">Works offline once downloaded</string>
+    <string name="voice_pack_recommended">Recommended</string>
+    <string name="voice_pack_languages_count">%1$d languages</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">Not downloaded</string>
+    <string name="voice_pack_status_downloading">Downloading</string>
+    <string name="voice_pack_status_downloading_percent">Downloading %1$d%%</string>
+    <string name="voice_pack_status_corrupt">The files are damaged; download again to fix.</string>
+    <string name="voice_pack_download">Download</string>
+    <string name="voice_pack_redownload">Download again</string>
+    <string name="voice_pack_update">Update</string>
+    <string name="voice_pack_cancel">Cancel</string>
+    <string name="voice_pack_delete">Delete</string>
+    <string name="voice_pack_download_failed">Download failed. Try again.</string>
+    <string name="voice_pack_mirror">Download via mirrors</string>
+    <string name="voice_pack_mirror_note">Turn on if GitHub won\'t connect</string>
+    <string name="voice_pack_download_failed_mirror_off">Download failed. Turn on the mirror below and try again.</string>
+    <string name="voice_pack_metered_title">Download over mobile data?</string>
+    <string name="voice_pack_metered_body">This voice pack is about %1$s. You’re on a metered network (such as mobile data or a hotspot).</string>
+    <string name="voice_pack_metered_confirm">Download anyway</string>
+    <string name="voice_pack_delete_title">Delete voice pack?</string>
+    <string name="voice_pack_delete_body">“%1$s” will be removed from this phone. If you\'re using it, voice input switches to system recognition or another pack.</string>
+    <string name="voice_pack_no_space">Not enough space: needs %1$s, only %2$s free.</string>
+    <string name="voice_pack_unsupported">This device can’t run this voice pack.</string>
+    <string name="voice_pack_not_started">Couldn’t start the download: it may already be downloading or importing, or no download link is usable.</string>
+    <string name="voice_pack_delete_failed">Couldn’t delete everything. Try again later.</string>
+    <string name="voice_pack_needs_download">Needs download</string>
+    <string name="voice_pack_corrupt_error">The voice pack is damaged. Please download it again.</string>
+    <string name="voice_on_device_failed">Offline recognition failed. Try again.</string>
+    <string name="voice_go_voice_packs">Download an offline voice pack</string>
+    <string name="voice_packs_entry_manage">Download, delete</string>
+    <string name="voice_packs_entry_more">%1$d more available</string>
+    <string name="voice_packs_installed">%1$d downloaded</string>
+    <string name="voice_pack_row_installed">%1$s · Downloaded</string>
+    <string name="voice_pack_row_update">%1$s · New version</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · Cancel</string>
+    <string name="voice_pack_retry">Retry</string>
+</resources>

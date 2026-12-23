@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">Canales de mensajería</string>
+    <string name="messaging_channels_intro">Conecta WeChat, Telegram, Discord o Slack para escribirle a Mika y ejecutar tareas de forma remota desde cualquier dispositivo.</string>
+    <string name="messaging_channels_section">Plataformas</string>
+    <string name="messaging_channels_connected_count">%1$d conectado(s)</string>
+    <string name="messaging_channels_none_connected">Sin conectar</string>
+    <string name="messaging_wechat_subtitle">Controla Mika desde tu chat privado de WeChat</string>
+    <string name="messaging_telegram_subtitle">Controla Mika mediante DMs privados de Telegram</string>
+    <string name="channel_unsupported_message">Mika todavía no admite este tipo de mensaje. Envía texto o imágenes.</string>
+    <string name="channel_confirm_ask">Mika necesita tu visto bueno: %1$s\nResponde 1 para continuar; cualquier otra respuesta, o ninguna, significa que no.</string>
+</resources>

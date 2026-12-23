@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">مۇشۇ ئېكراننى سوراش</string>
+    <string name="capsule_arc_talk">سۆزلەش</string>
+    <string name="capsule_arc_type">خەت يېزىش</string>
+    <string name="capsule_arc_hide">يوشۇرۇش</string>
+    <string name="capsule_arc_open_shortcuts">كىرىش ئېغىزلىرىنى يېيىش</string>
+    <string name="capsule_arc_new_chat">يېڭى سۆھبەت</string>
+    <string name="capsule_arc_voice_call">ئاۋازلىق سۆزلىشىش</string>
+    <string name="capsule_arc_teach">مۇكاغا ئۆگىتىش</string>
+    <string name="capsule_arc_open_mika">مۇكانى ئېچىش</string>
+    <string name="capsule_arc_progress">ئىلگىرىلەشنى كۆرۈش · %1$s</string>
+    <string name="capsule_arc_result">نەتىجىنى كۆرۈش · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">ئىلگىرىلەشنى كۆرۈش</string>
+    <string name="capsule_arc_result_untitled">نەتىجىنى كۆرۈش · %1$s</string>
+    <string name="capsule_arc_kept_page">ئارقا سۇپىدىكى تور بەتنى كۆرۈش</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="one">ئەسكەرتىشنى كۆرۈش · %1$d دانە</item>
+        <item quantity="other">ئەسكەرتىشنى كۆرۈش · %1$d دانە</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">بىۋاسىتە ئەۋەتىش</string>
+    <string name="capsule_arc_saved_fill">ئاۋۋال تولدۇرۇپ ئاندىن ئەۋەتىش</string>
+    <string name="capsule_arc_saved_empty">تېخى دائىم ئىشلىتىلىدىغان ۋەزىپە يوق</string>
+    <string name="capsule_arc_saved_add">مۇكاغا كىرىپ قوشۇش</string>
+    <string name="capsule_arc_talk_foot">سۆزلەپ بولغاندا ئاپتوماتىك ئەۋەتىلىدۇ، كاپسۇلنى چەكسىڭىز دەرھال ئەۋەتىلىدۇ</string>
+    <string name="capsule_entries_title">كاپسۇل ئېچىلغاندىن كېيىنكى كىرىش ئېغىزلىرى</string>
+    <string name="capsule_entries_auto">ئاپتوماتىك كۆرۈنىدۇ</string>
+    <string name="capsule_entries_status">ئىلگىرىلەشنى كۆرۈش / نەتىجىنى كۆرۈش</string>
+    <string name="capsule_entries_status_detail">ۋەزىپە داۋاملىشىۋاتقاندا ياكى ئەمدىلا تاماملانغاندا، ئەڭ ئۈستىدە كۆرۈنىدۇ</string>
+    <string name="capsule_entries_hide_detail">ھەمىشە ئەڭ ئاستىدا تۇرىدۇ</string>
+    <string name="capsule_entries_auto_foot">بۇ ئىككىسىنى مۇكا ئەھۋالغا قاراپ ئورۇنلاشتۇرىدۇ، ئالماشتۇرغىلىمۇ، ئۆچۈرگىلىمۇ بولمايدۇ.</string>
+    <string name="capsule_entries_fixed">مۇقىم تۆت دانە</string>
+    <string name="capsule_entries_fixed_foot">بىر قۇرنى چېكىپ باشقا كىرىش ئېغىزىغا ئالماشتۇرۇڭ؛ تۇتقۇچنى بېسىپ تۇرۇپ ئۈستى-ئاستىغا سۆرەپ، تەرتىپنى تەڭشەڭ.</string>
+    <string name="capsule_entries_swap">«%1$s» نى بۇنىڭغا ئالماشتۇرۇش</string>
+    <string name="capsule_entries_deleted">ئۆچۈرۈلگەن دائىم ئىشلىتىلىدىغان ۋەزىپە</string>
+    <string name="capsule_entries_deleted_detail">يەلپۈگۈچسىمان تىزىملىكتە ۋاقتىنچە «%1$s» ئورنىغا ئىشلىتىلىدۇ، باشقىسىغا ئالماشتۇرۇش ئۈچۈن بۇ يەرنى چېكىڭ</string>
+    <string name="capsule_entries_hold_to_talk">كاپسۇلنى ئۇزۇن بېسىپ بىۋاسىتە سۆزلەش</string>
+    <string name="capsule_entries_hold_to_talk_foot">تاقالغاندىن كېيىن كاپسۇلنى ئۇزۇن باسسىڭىز ھېچ ئىش بولمايدۇ؛ يەلپۈگۈچسىمان تىزىملىكتىكى «سۆزلەش» نى ئادەتتىكىدەك ئىشلەتكىلى بولىدۇ.</string>
+</resources>

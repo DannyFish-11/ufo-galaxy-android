@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">ئاۋاز بولاقلىرى</string>
+    <string name="voice_packs_lead">چۈشۈرگەندىن كېيىن تورغا ئۇلانمىسىمۇ سۆزنى تېكىستكە ئايلاندۇرغىلى بولىدۇ.</string>
+    <string name="voice_packs_entry_sub">چۈشۈرگەندىن كېيىن تورغا ئۇلانمىسىمۇ تېكىستكە ئايلاندۇرغىلى بولىدۇ</string>
+    <string name="voice_pack_recommended">تەۋسىيە</string>
+    <string name="voice_pack_languages_count">%1$d خىل تىل</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">چۈشۈرۈلمىگەن</string>
+    <string name="voice_pack_status_downloading">چۈشۈرۈلۈۋاتىدۇ</string>
+    <string name="voice_pack_status_downloading_percent">چۈشۈرۈلۈۋاتىدۇ %1$d%%</string>
+    <string name="voice_pack_status_corrupt">ھۆججەت بۇزۇلۇپ قالدى، قايتا چۈشۈرسىڭىزلا بولىدۇ.</string>
+    <string name="voice_pack_download">چۈشۈرۈش</string>
+    <string name="voice_pack_redownload">قايتا چۈشۈرۈش</string>
+    <string name="voice_pack_update">يېڭىلاش</string>
+    <string name="voice_pack_cancel">بىكار قىلىش</string>
+    <string name="voice_pack_delete">ئۆچۈرۈش</string>
+    <string name="voice_pack_download_failed">چۈشۈرۈش مۇۋەپپەقىيەتلىك بولمىدى، قايتا سىناڭ.</string>
+    <string name="voice_pack_mirror">ئەينەك بېكەت ئارقىلىق چۈشۈرۈش</string>
+    <string name="voice_pack_mirror_note">GitHub ئۇلانمىغاندا ئېچىڭ</string>
+    <string name="voice_pack_download_failed_mirror_off">چۈشۈرۈش مۇۋەپپەقىيەتلىك بولمىدى. تۆۋەندىكى ئەينەك بېكەت ئالماشتۇرغۇچىنى ئېچىپ قايتا سىناڭ.</string>
+    <string name="voice_pack_metered_title">كۆچمە تور ئېقىمى بىلەن چۈشۈرەمسىز؟</string>
+    <string name="voice_pack_metered_body">بۇ ئاۋاز بولىقى تەخمىنەن %1$s. ھازىر ئۇلانغىنى ئېقىم مىقدارى بويىچە ھەق ئېلىنىدىغان تور (مەسىلەن، كۆچمە سانلىق مەلۇمات ياكى قىزىق نۇقتا).</string>
+    <string name="voice_pack_metered_confirm">چۈشۈرۈشنى داۋاملاشتۇرۇش</string>
+    <string name="voice_pack_delete_title">ئاۋاز بولىقىنى ئۆچۈرەمسىز؟</string>
+    <string name="voice_pack_delete_body">«%1$s» بۇ تېلېفوندىن ئۆچۈرۈلىدۇ. ئۇ ئىشلىتىلىۋاتقان بولسا، ئاۋازلىق كىرگۈزۈش سىستېما تونۇشىغا ياكى باشقا ئاۋاز بولىقىغا ئالمىشىدۇ.</string>
+    <string name="voice_pack_no_space">بوشلۇق يەتمەيدۇ: %1$s كېرەك، پەقەت %2$s قالدى.</string>
+    <string name="voice_pack_unsupported">بۇ ئۈسكۈنىدە بۇ ئاۋاز بولىقىنى ئىجرا قىلغىلى بولمايدۇ.</string>
+    <string name="voice_pack_not_started">چۈشۈرۈشنى باشلىغىلى بولمىدى: ئاللىقاچان چۈشۈرۈلۈۋاتقان ياكى ئەكىرىلىۋاتقان بولۇشى، ياكى ئىشلەتكىلى بولىدىغان چۈشۈرۈش ئادرېسى بولماسلىقى مۇمكىن.</string>
+    <string name="voice_pack_delete_failed">تولۇق ئۆچۈرگىلى بولمىدى، سەل تۇرۇپ قايتا سىناڭ.</string>
+    <string name="voice_pack_needs_download">چۈشۈرۈش كېرەك</string>
+    <string name="voice_pack_corrupt_error">ئاۋاز بولىقى بۇزۇلغان، قايتا چۈشۈرۈڭ</string>
+    <string name="voice_on_device_failed">تورسىز تونۇش مەغلۇپ بولدى، قايتا سىناڭ</string>
+    <string name="voice_go_voice_packs">تورسىز ئاۋاز بولىقىنى چۈشۈرۈش</string>
+    <string name="voice_packs_entry_manage">چۈشۈرۈش، ئۆچۈرۈش</string>
+    <string name="voice_packs_entry_more">يەنە %1$d دانىسىنى چۈشۈرگىلى بولىدۇ</string>
+    <string name="voice_packs_installed">%1$d دانە چۈشۈرۈلدى</string>
+    <string name="voice_pack_row_installed">%1$s · چۈشۈرۈلدى</string>
+    <string name="voice_pack_row_update">%1$s · يېڭى نەشرى بار</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · بىكار قىلىش</string>
+    <string name="voice_pack_retry">قايتا سىناش</string>
+</resources>

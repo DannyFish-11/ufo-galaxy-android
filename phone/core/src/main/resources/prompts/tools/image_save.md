@@ -1,0 +1,1 @@
+Save a workspace image into the phone's gallery (Pictures/Mika). Call it once per picture, only after the user asked to save it. The result gives the gallery path and a content URI. Saving does not send or upload the picture anywhere. If the user declines, do not try another way and do not claim it was saved.

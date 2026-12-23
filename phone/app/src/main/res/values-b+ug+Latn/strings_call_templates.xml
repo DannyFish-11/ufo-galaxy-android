@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Sözlishish qëlipliri</string>
+    <string name="call_templates_intro">Da\'im qilidighan her bir türdiki tëlëfon üchün birdin saqlang. Sirtqa tëlëfon qilish bëtide birni tallisingiz wezipe nishan\'gha toldurulidu, andin bu qëtimqi ehwalgha qarap özgertisiz; Mukani biwasite melum bir qëlip bilen tëlëfon qilishqa buyrusingizmu bolidu.</string>
+    <string name="call_templates_add">Yëngi qëlip qurush</string>
+    <string name="call_templates_edit">Qëlipni tehrirlesh</string>
+    <string name="call_templates_name">Nami</string>
+    <string name="call_templates_task">Bu tëlëfonda püttüridighan ish</string>
+    <string name="call_templates_scene">Tëlëfon türi</string>
+    <string name="call_templates_scene_note">Muka bu türdiki tëlëfonlarda qarshi terep da\'im soraydighan ishlarni aldin oylap qoyidu.</string>
+    <string name="call_templates_number">Aldin saqlan\'ghan nomur (ixtiyariy)</string>
+    <string name="call_templates_delete">Qëlipni öchürüsh</string>
+    <string name="call_templates_delete_confirm">«%1$s» ni öchüremsiz?</string>
+    <string name="call_templates_save_failed">Qëlipni saqlighili bolmidi.</string>
+    <string name="call_templates_load_failed">Saqlan\'ghan qëliplarni oqughili bolmidi, hazirche özgertkili bolmaydu.</string>
+    <string name="call_scene_none">Bashqa</string>
+    <string name="call_scene_restaurant">Ashxana</string>
+    <string name="call_scene_salon">Chach yasash</string>
+    <string name="call_scene_hotel">Mëhmanxana</string>
+    <string name="call_scene_delivery">Yollanma</string>
+    <string name="call_scene_clinic">Doxturxana</string>
+    <string name="call_scene_cancellation">Ezaliqni bikar qilish</string>
+    <string name="call_scene_repair">Rëmontqa melum qilish</string>
+    <string name="call_scene_car_service">Mashina asrash</string>
+    <string name="calls_task_template">Sözlishish qëlipi</string>
+    <string name="calls_task_template_pick">Birni tallash</string>
+    <string name="calls_task_template_new">Yëngi qurush</string>
+    <string name="calls_task_template_sheet">Bir qëlipni tallang, wezipe nishan\'gha toldurulidu, yene özgertkilimu bolidu.</string>
+    <string name="calls_task_template_search">Qëlip izdesh</string>
+    <string name="calls_task_template_manage">Qëliplarni bashqurush</string>
+    <string name="calls_task_template_clear_scene">Tëlëfon türini ishletmeslik</string>
+    <string name="calls_task_template_replace_title">«%1$s» ge almashturamsiz?</string>
+    <string name="calls_task_template_replace_body">Yëzip bolghan nishan we qoshumche tapshuruqlar bu qëlipning wezipisige almashturulidu.</string>
+    <string name="calls_task_template_replace_number">Nomurmu %1$s gha almashturulsun</string>
+    <string name="calls_task_template_use">Almashturush</string>
+    <string name="calls_pick_contact">Alaqidashlardin tallash</string>
+    <string name="calls_pick_contact_none">Bu tëlëfonda alaqidash tallighuch yoq, nomurni qolda kirgüzüng.</string>
+    <string name="calls_pick_contact_unusable">Muka %1$s gha tëlëfon qilalmaydu: peqet 7–15 xaniliq adettiki nomurlarghila tëlëfon qilidu, jiddiy nomurlar we qisqa nomurlargha tëlëfon qilmaydu.</string>
+</resources>

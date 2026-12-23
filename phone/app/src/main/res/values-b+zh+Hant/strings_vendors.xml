@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">聊天</string>
+    <string name="vendor_ability_image">生圖</string>
+    <string name="vendor_ability_video">影片</string>
+    <string name="vendor_ability_listen">聽</string>
+    <string name="vendor_ability_speak">說</string>
+    <string name="vendor_ability_realtime">即時</string>
+    <string name="vendor_ability_search">搜尋</string>
+    <string name="vendor_filter_all">全部</string>
+    <string name="vendor_filter_voice">語音</string>
+    <string name="vendor_can">能用來：%1$s</string>
+    <string name="vendor_device">這台手機 · 免費</string>
+    <string name="vendor_search_hint">搜尋服務商名稱</string>
+    <string name="vendor_added">已接</string>
+    <string name="vendor_separate">%1$s要單獨接一次</string>
+    <string name="vendor_signin">用帳號登入</string>
+    <string name="vendor_local">本機模型</string>
+    <string name="vendor_custom">自訂介面</string>
+    <string name="vendor_custom_sub">中轉、自架：填位址和 Key</string>
+    <string name="vendor_none">沒有找到</string>
+    <string name="vendor_unconnected">能做、還沒接</string>
+    <string name="vendor_custom_url">自訂地址</string>
+    <string name="vendor_custom_url_hint">中轉、代理：地址自己填</string>
+    <string name="vendor_test_reads_all">會讀出這把 Key 能用的全部模型</string>
+    <string name="vendor_step_listing">正在讀模型列表…</string>
+    <string name="vendor_step_listed">讀到 %1$d 個模型</string>
+    <string name="vendor_step_catalog">這家不提供模型列表，用 Mika 內建的 %1$d 個</string>
+    <string name="vendor_step_trying">試 %1$s 能不能呼叫工具</string>
+    <string name="vendor_saved_title">已儲存 · %1$d 個模型</string>
+    <string name="vendor_saved_catalog">這家不提供模型列表，用的是 Mika 內建的清單。</string>
+    <string name="vendor_saved_main">主模型：%1$s</string>
+    <string name="vendor_group_chat">能聊天 · %1$d</string>
+    <string name="vendor_group_other">別的用途 · %1$d</string>
+    <string name="vendor_empty">還沒有服務商</string>
+    <string name="vendor_signin_note">用你已經買了的訂閱或餘額，不用填 Key。</string>
+</resources>

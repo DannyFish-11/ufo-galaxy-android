@@ -1,0 +1,17 @@
+# Autonomous and Ask
+
+[简体中文](modes.md) | English
+
+When Mika works for you, one switch decides which steps it checks with you first: "Autonomous mode" in the "While working" group under Settings › Phone control. It is **on by default**.
+
+| Mode | Behaviour |
+|---|---|
+| **Autonomous** (default) | Mika doesn't check with you first and just finishes the job, including the confirm before paying, placing calls, and uninstalling or clearing apps. When doing things in batches, the gap between outward actions is still kept. |
+| **Ask** (Autonomous mode off) | Three kinds of step are confirmed with you first. One is the step that spends money: an order or payment that actually charges you, or a confirm while the page shows an amount to pay; the card says where, what and how much. Free bookings and sign-ups, cancelling an order, requesting a refund and removing items from a cart are not spending money and are just done. The second is placing a phone call. The third is a reset or clear that can't be undone, such as uninstalling an app or clearing its data. The card says what will be done, and you can approve just this once or decline; for calls and resets you can also choose "Allow for this task": the same action on the same target (such as calling the same number) is not asked about again for the rest of this task, a different target is asked about as usual, and it expires when the task ends. The step that spends money is asked about every time. Once you approve, Mika can swipe or tap elsewhere in between and the approval still holds for the step you approved. The payment itself is done by you. Sending an SMS, deleting a single SMS / call log entry / contact / calendar event, answering and hanging up calls, saving video to the media library, and sending messages, posting, submitting forms, deleting and changing settings by tapping in apps are not asked about; they are just done. Whether saving images or audio to the gallery asks depends on the matching setting. |
+
+- Changing the switch applies to all later tasks; a task already running that switches from Ask to Autonomous stops asking from its next step.
+- In both modes Mika asks you to take over for things only you should do, like payment passwords, logging in and verification codes. It also asks when information is missing or only you can decide (e.g. which of two contacts with the same name).
+- Whatever the switch says, two kinds of task always run in Ask: tasks handed over from a computer via the CLI / MCP (the payment step is never done in those), and tasks whose conversation contains notification text (words written by someone else).
+- In Ask mode: tasks you give Mika in a private chat on a chat channel, and scheduled tasks, can do the same things as tasks you give on the phone (send SMS, delete calendar events, save to the gallery, hang up, read notifications, read files, push results to your channel). Before placing a call or a reset/clear, Mika asks you in your channel: reply "1" to go ahead; any other reply, or no reply, means no. If a scheduled task has no bound channel to ask in, it skips that step and tells you plainly which step was not done; everything else is completed as usual. The step that spends money is only asked about on the phone; tasks not started on the phone don't pay. Tasks from group chats or strangers still can't do these.
+
+You are responsible for actions you approve and for actions Mika takes for you in Autonomous mode. For anything important, turn Autonomous mode off and check the results; see the [disclaimer](disclaimer.en.md).

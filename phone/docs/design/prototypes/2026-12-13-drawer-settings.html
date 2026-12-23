@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>侧栏：设置挪到右下角</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:900px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:860px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;height:700px;overflow:hidden;background:#fff;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);position:relative}
+.status{height:34px}
+.head{height:64px;display:flex;align-items:center;padding:0 20px 0 22px}
+.logo{width:26px;height:26px;border-radius:8px;background:#1C1C1E;margin-right:9px;position:relative}
+.logo::after{content:'';position:absolute;left:7px;top:9px;width:12px;height:9px;border-radius:2px;background:#fff}
+.word{font-size:19px;font-weight:500;flex:1}
+.glass{width:46px;height:46px;border-radius:23px;background:rgba(255,255,255,.82);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;position:relative;flex:none;backdrop-filter:blur(10px)}
+.glass .dot{position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:4px;background:#E5484D;box-shadow:0 0 0 1.5px #fff}
+.upd{height:30px;padding:0 13px;border-radius:15px;background:#1C1C1E;color:#fff;font-size:13px;display:flex;align-items:center;margin-right:10px}
+.nav{padding:6px 0 4px}
+.nav div{height:38px;display:flex;align-items:center;font-size:15px;padding-left:22px}
+.nav svg{margin-right:16px}
+.sec{font-size:12px;color:#9A9BA3;padding:18px 22px 6px}
+.chat{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:15px}
+.chat i{font-style:normal;font-size:12px;color:#9A9BA3}
+.bottom{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.9) 55%);display:flex;align-items:flex-end;padding:0 14px 18px;gap:10px}
+.sbox{flex:1;height:46px;border-radius:23px;background:rgba(255,255,255,.82);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.08);display:flex;align-items:center;padding:0 16px;gap:10px;color:#9A9BA3;font-size:15px}
+.sbox.on{color:#1C1C1E}
+.cancel{font-size:15px;color:#5F6068;height:46px;display:flex;align-items:center;padding:0 4px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:250px;background:#D7D9DE}
+.kb + .bottom{bottom:250px;background:none;height:70px}
+.hl{outline:2px dashed #E5484D;outline-offset:3px}
+.tag{font-size:11px;color:#E5484D;font-weight:600}
+.reach{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 100%,rgba(48,164,108,.16) 0,rgba(48,164,108,.16) 300px,transparent 301px)}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+<h1>侧栏：设置挪到右下角，新对话挪到右上角</h1>
+<p class="lead">设置用得最少，但人的习惯是在底部找它（不少聊天 App 侧栏最底下是设置或头像）。新对话用得最多，对话页顶栏本来就有一个，放在侧栏顶部，两边位置一致。搜索框留在底部原位不动。<br>两块玻璃的材质、大小、位置都不变，只是右上角和右下角的两个圆按钮对调。红虚线是这次变的地方。</p>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="gear" viewBox="0 0 24 24"><g fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z M13.5 6.5l4 4" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><g fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><g fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></g></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><g fill="none" stroke="#1C1C1E" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g></symbol>
+<symbol id="search" viewBox="0 0 24 24"><g fill="none" stroke="#5F6068" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+</defs></svg>
+
+<template id="body"><div class="nav">
+<div><svg width="20" height="20"><use href="#star"/></svg>常用任务</div>
+<div><svg width="20" height="20"><use href="#clock"/></svg>定时任务</div>
+<div><svg width="20" height="20"><use href="#doc"/></svg>文件</div>
+<div><svg width="20" height="20"><use href="#grid"/></svg>更多 <span style="color:#9A9BA3;margin-left:6px">›</span></div>
+</div>
+<div class="sec">最近</div>
+<div class="chat">记住我家 wifi 密码</div>
+<div class="chat">整理结果<i>昨天</i></div>
+<div class="chat">打开设置<i>昨天</i></div>
+<div class="chat">公司附近平价日料<i>昨天</i></div>
+<div class="chat">微博看看热搜第一是什么事…<i>昨天</i></div>
+<div class="chat">淘宝拼多多 AirPods4 比价<i>昨天</i></div>
+<div class="chat">周末去哪儿玩<i>周六</i></div>
+<div class="chat">帮我订明早的闹钟<i>周六</i></div>
+<div class="chat">查一下快递到哪了<i>周五</i></div>
+<div class="chat">翻译这段英文<i>周五</i></div>
+<div class="chat">下周天气<i>周四</i></div>
+</template>
+
+<section>
+<h2>1　平时</h2>
+<p class="notes">左边是现在，右边是改后。改后右下角是齿轮，拇指最好够着的地方放设置；新对话在顶部右边，和对话页顶栏那支笔在同一高度。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div>
+<div class="head"><div class="logo"></div><div class="word">Mika</div><div class="glass"><svg width="22" height="22"><use href="#gear"/></svg></div></div>
+<div class="fill"></div>
+<div class="bottom"><div class="sbox"><svg width="18" height="18"><use href="#search"/></svg>搜索对话</div><div class="glass"><svg width="22" height="22"><use href="#pen"/></svg></div></div>
+</div></div>
+<div class="col"><div class="cap">改后</div>
+<div class="phone"><div class="status"></div>
+<div class="head"><div class="logo"></div><div class="word">Mika</div><div class="glass hl"><svg width="22" height="22"><use href="#pen"/></svg></div></div>
+<div class="fill"></div>
+<div class="bottom"><div class="sbox"><svg width="18" height="18"><use href="#search"/></svg>搜索对话</div><div class="glass hl"><svg width="22" height="22"><use href="#gear"/></svg></div></div>
+</div></div>
+</div>
+</section>
+
+<section>
+<h2>2　有新版、有要处理的问题</h2>
+<p class="notes">小红点（手机操作有问题、有技能等你确认）跟着齿轮到右下角。「更新」按钮留在顶部、新对话左边：它只在有新版时出现，装完就消失，放顶上更显眼，也不挤底部的搜索框。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div>
+<div class="head"><div class="logo"></div><div class="word">Mika</div><div class="upd">更新</div><div class="glass"><svg width="22" height="22"><use href="#gear"/></svg><span class="dot"></span></div></div>
+<div class="fill"></div>
+<div class="bottom"><div class="sbox"><svg width="18" height="18"><use href="#search"/></svg>搜索对话</div><div class="glass"><svg width="22" height="22"><use href="#pen"/></svg></div></div>
+</div></div>
+<div class="col"><div class="cap">改后</div>
+<div class="phone"><div class="status"></div>
+<div class="head"><div class="logo"></div><div class="word">Mika</div><div class="upd">更新</div><div class="glass hl"><svg width="22" height="22"><use href="#pen"/></svg></div></div>
+<div class="fill"></div>
+<div class="bottom"><div class="sbox"><svg width="18" height="18"><use href="#search"/></svg>搜索对话</div><div class="glass hl"><svg width="22" height="22"><use href="#gear"/></svg><span class="dot"></span></div></div>
+</div></div>
+</div>
+</section>
+
+<section>
+<h2>3　搜索时、多选时</h2>
+<p class="notes">搜索时和现在一样：右边的圆按钮先收起来，搜索框占满一行，右边是「取消」，键盘把它顶上去。多选时顶部的圆按钮照旧换成「取消」；底部齿轮跟着收起，免得多选时误点进设置。</p>
+<div class="pair">
+<div class="col"><div class="cap">改后 · 搜索</div>
+<div class="phone"><div class="status"></div>
+<div class="head"><div class="logo"></div><div class="word">Mika</div><div class="glass"><svg width="22" height="22"><use href="#pen"/></svg></div></div>
+<div class="sec">搜索结果</div>
+<div class="chat">公司附近平价日料<i>昨天</i></div>
+<div class="kb"></div>
+<div class="bottom"><div class="sbox on"><svg width="18" height="18"><use href="#search"/></svg>日料</div><div class="cancel">取消</div></div>
+</div></div>
+<div class="col"><div class="cap">改后 · 多选</div>
+<div class="phone"><div class="status"></div>
+<div class="head"><div class="logo"></div><div class="word">Mika</div><div class="cancel" style="color:#1C1C1E">取消</div></div>
+<div class="fill"></div>
+<div class="bottom" style="background:none"></div>
+</div></div>
+</div>
+</section>
+
+<section>
+<h2>4　为什么是这样</h2>
+<table>
+<tr><th></th><th>用的次数</th><th>放哪</th><th>理由</th></tr>
+<tr><td>新对话</td><td>最多</td><td>顶部右边</td><td>对话页顶栏也在这个高度；打开侧栏是为了找旧对话或功能，开新对话多半直接在对话页点</td></tr>
+<tr><td>搜索</td><td>其次</td><td>底部左边，不动</td><td>打字要用键盘，放底部离键盘近；位置大家已经用熟了</td></tr>
+<tr><td>设置</td><td>最少</td><td>底部右边</td><td>习惯上在底部找设置；红点在右下角也更容易看到</td></tr>
+<tr><td>更新</td><td>偶尔</td><td>顶部，新对话左边</td><td>有新版才出现，顶上显眼，不挤搜索框</td></tr>
+</table>
+<p class="notes" style="margin-top:10px">没选的两种：三个都放底部（搜索框变短、两个圆按钮挨着容易点错）；搜索挪到顶上（改动大、顶上难够着）。</p>
+</section>
+
+<script>
+const tpl=document.getElementById('body').innerHTML;
+document.querySelectorAll('.fill').forEach(f=>f.outerHTML=tpl);
+</script>
+</body></html>

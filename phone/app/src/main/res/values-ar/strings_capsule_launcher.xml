@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">اسأل عن هذه الشاشة</string>
+    <string name="capsule_arc_talk">تحدّث</string>
+    <string name="capsule_arc_type">اكتب</string>
+    <string name="capsule_arc_hide">إخفاء</string>
+    <string name="capsule_arc_open_shortcuts">فتح الاختصارات</string>
+    <string name="capsule_arc_new_chat">محادثة جديدة</string>
+    <string name="capsule_arc_voice_call">مكالمة صوتية</string>
+    <string name="capsule_arc_teach">علّم Mika</string>
+    <string name="capsule_arc_open_mika">افتح Mika</string>
+    <string name="capsule_arc_progress">عرض التقدم · %1$s</string>
+    <string name="capsule_arc_result">عرض النتيجة · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">عرض التقدم</string>
+    <string name="capsule_arc_result_untitled">عرض النتيجة · %1$s</string>
+    <string name="capsule_arc_kept_page">عرض الصفحة في الخلفية</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="zero">عرض التذكيرات · %1$d</item>
+        <item quantity="one">عرض التذكيرات · %1$d</item>
+        <item quantity="two">عرض التذكيرات · %1$d</item>
+        <item quantity="few">عرض التذكيرات · %1$d</item>
+        <item quantity="many">عرض التذكيرات · %1$d</item>
+        <item quantity="other">عرض التذكيرات · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">أرسل الآن</string>
+    <string name="capsule_arc_saved_fill">املأ ثم أرسل</string>
+    <string name="capsule_arc_saved_empty">لا توجد مهام محفوظة بعد</string>
+    <string name="capsule_arc_saved_add">أضف في Mika</string>
+    <string name="capsule_arc_talk_foot">يُرسل عند انتهائك من الكلام · انقر على الكبسولة للإرسال الآن</string>
+    <string name="capsule_entries_title">اختصارات الكبسولة</string>
+    <string name="capsule_entries_auto">تظهر تلقائيًا</string>
+    <string name="capsule_entries_status">عرض التقدّم / عرض النتيجة</string>
+    <string name="capsule_entries_status_detail">في الأعلى أثناء تنفيذ مهمة أو بعد انتهائها مباشرة</string>
+    <string name="capsule_entries_hide_detail">دائمًا في الأسفل</string>
+    <string name="capsule_entries_auto_foot">يضع Mika هذين العنصرين بنفسه، ولا يمكن تبديلهما أو إزالتهما.</string>
+    <string name="capsule_entries_fixed">اختصاراتك الأربعة</string>
+    <string name="capsule_entries_fixed_foot">اضغط على صف لتبديله باختصار آخر. اسحب المقبض لإعادة الترتيب.</string>
+    <string name="capsule_entries_swap">استبدال «%1$s» بـ</string>
+    <string name="capsule_entries_deleted">مهمة محفوظة محذوفة</string>
+    <string name="capsule_entries_deleted_detail">يظهر «%1$s» مكانها مؤقتًا. اضغط لاختيار غيره.</string>
+    <string name="capsule_entries_hold_to_talk">اضغط مطولًا على الكبسولة للتحدث</string>
+    <string name="capsule_entries_hold_to_talk_foot">عند الإيقاف، لا يفعل الضغط المطوّل على الكبسولة شيئًا. يظل «تحدّث» في الاختصارات يعمل.</string>
+</resources>

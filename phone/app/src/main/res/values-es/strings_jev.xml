@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">Modelo de decisión · Jev</string>
+    <string name="jev_enabled">Usar el modelo de decisión</string>
+    <string name="jev_privacy">Al activarlo, tu solicitud y la conversación reciente se envían a este proveedor. Si falla, Mika vuelve al modelo actual.</string>
+    <string name="jev_provider">Proveedor</string>
+    <string name="jev_endpoint">Endpoint</string>
+    <string name="jev_model">ID del modelo</string>
+    <string name="jev_endpoint_note">Escribe la URL completa del endpoint; se requiere HTTPS salvo para servicios locales.</string>
+    <string name="jev_invalid">Introduce un endpoint y un ID de modelo válidos. Para activar o probar también necesitas una clave API.</string>
+    <string name="jev_apply_note">Al guardar, se aplica desde las nuevas tareas.</string>
+    <string name="jev_test">Probar conexión</string>
+    <string name="jev_test_note">Solo envía un saludo fijo, no tus conversaciones, pantallas ni recuerdos.</string>
+    <string name="jev_details">El preajuste de Google usa la Gemini Developer API (generativelanguage.googleapis.com) con el modelo gemini-decision-1; hasta 1.000 preguntas y 256K de contexto. La clave de API se guarda cifrada en este teléfono. Los modelos principal, de visión y ligero se configuran por separado y no cambian aquí.</string>
+    <string name="jev_test_success">La conexión funciona y la selección de prueba fue correcta.</string>
+    <string name="jev_test_failed">La prueba falló. Revisa el endpoint, el modelo, la clave API y la red.</string>
+    <string name="jev_saved">Guardado. Las tareas nuevas usarán estos ajustes.</string>
+    <string name="jev_save_failed">No se pudo guardar. Los ajustes guardados anteriormente no han cambiado.</string>
+    <string name="jev_google_endpoint_note">Deja la clave vacía para usar tu clave de Gemini de Modelo. 0,10 US$ por 1M tokens de entrada; la salida es gratis.</string>
+    <string name="jev_aiplatform_unsupported">Los endpoints de Google Cloud AI Platform (aiplatform.googleapis.com) no son compatibles. Usa la Gemini Developer API (generativelanguage.googleapis.com) con una clave de API de Gemini.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">本机通话录音</string>
+    <string name="calls_recording_note">默认关。AI 电话时同时录下对方和 AI 的声音，只加密存在这台手机上，不会上传。在通话记录里播放或删除；删掉通话记录时录音一起删。很多地方录音前需要告知对方，请先确认你可以录。</string>
+    <string name="calls_recording_play">播放录音</string>
+    <string name="calls_recording_stop">停止</string>
+    <string name="calls_recording_delete">删除录音</string>
+</resources>

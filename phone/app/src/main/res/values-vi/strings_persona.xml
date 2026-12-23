@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">Nhân cách</string>
+    <string name="persona_default">Mặc định</string>
+    <string name="persona_default_sub">Giọng nói thường lệ của Mika</string>
+    <string name="persona_prompt">Hướng dẫn</string>
+    <string name="persona_prompt_hint">Giọng điệu, độ dài, cách diễn đạt, định dạng…</string>
+    <string name="persona_counter">%1$d ký tự</string>
+    <string name="persona_prompt_too_long">Hướng dẫn quá dài (tối đa %1$d ký tự).</string>
+    <string name="persona_save_failed">Không lưu được nhân cách.</string>
+    <string name="persona_style_base">Phong cách và giọng điệu cơ bản</string>
+    <string name="persona_base_crisp">Súc tích</string>
+    <string name="persona_base_warm">Thân thiện</string>
+    <string name="persona_base_playful">Vui tươi</string>
+    <string name="persona_opt_emoji">Emoji</string>
+    <string name="persona_opt_length">Độ dài câu trả lời</string>
+    <string name="persona_opt_progress">Ghi chú tiến trình</string>
+    <string name="persona_level_less">Ít hơn</string>
+    <string name="persona_level_default">Mặc định</string>
+    <string name="persona_level_more">Nhiều hơn</string>
+    <string name="persona_length_less">Ngắn hơn</string>
+    <string name="persona_length_more">Dài hơn</string>
+    <string name="persona_progress_less">Ngắn gọn</string>
+    <string name="persona_progress_more">Chi tiết</string>
+    <string name="persona_base_crisp_sub">Đi thẳng vào kết quả, câu ngắn, không khách sáo</string>
+    <string name="persona_base_warm_sub">Tự nhiên, như người quen; không nồng nhiệt quá mức</string>
+    <string name="persona_base_playful_sub">Nhẹ nhàng hơn, có chút dí dỏm</string>
+    <string name="persona_opt_length_about">Câu trả lời dài bao nhiêu sau khi công việc hoàn thành.</string>
+    <string name="persona_opt_progress_about">Dòng bên cạnh mỗi bước nói bao nhiêu trong lúc nó làm việc.</string>
+    <string name="persona_my_style">Phong cách của tôi</string>
+    <string name="persona_adjusted">Đã điều chỉnh</string>
+    <string name="persona_applies_note">Chỉ đổi cách Mika nói; áp dụng từ tin nhắn tiếp theo.</string>
+    <string name="persona_nickname">Biệt danh</string>
+    <string name="persona_nickname_about">Tên Mika dùng cho chính mình. Để trống cho Mika. Ứng dụng vẫn có tên là Mika.</string>
+    <string name="persona_nickname_invalid">Tối đa %1$d ký tự: chỉ chữ cái, chữ số và khoảng trắng.</string>
+</resources>

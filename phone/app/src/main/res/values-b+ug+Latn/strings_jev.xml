@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">Qarar modëli · Jev</string>
+    <string name="jev_enabled">Qarar modëlini ishlitish</string>
+    <string name="jev_privacy">Ëchilghandin këyin, telipingiz we yëqinqi söhbetliringiz bu mulazimet teminligüchige ewetilidu; xataliq körülgende eslidiki modëlgha qaytilidu.</string>
+    <string name="jev_provider">Mulazimet teminligüchi</string>
+    <string name="jev_endpoint">Toluq ulanma</string>
+    <string name="jev_model">Modël ID</string>
+    <string name="jev_endpoint_note">Toluq ulanma URL ni toldurung; mushu üskünidiki mulazimettin bashqisigha HTTPS ishlitish kërek.</string>
+    <string name="jev_invalid">Inawetlik ulanma we modël ID ni toldurung. Ëchish yaki sinash üchün API Key mu kërek.</string>
+    <string name="jev_apply_note">Saqlighandin këyin yëngi wezipidin bashlap küchke ige bolidu.</string>
+    <string name="jev_test">Ulinishni sinash</string>
+    <string name="jev_test_note">Peqet muqim bir jümle salam ewetilidu, söhbitingiz, ëkraningiz yaki eslimingiz ewetilmeydu.</string>
+    <string name="jev_details">Google aldin belgilimisi Gemini Developer API (generativelanguage.googleapis.com) ni ishlitidu, modëli gemini-decision-1; eng köp 1,000 so\'al, 256K kontëkist. API achquchi bu tëlëfonda shifirlinip saqlinidu. Asasiy modël, resim körüsh modëli we yënik modël yenila ayrim-ayrim seplinidu, bu yerning tesirige uchrimaydu.</string>
+    <string name="jev_test_success">Ulinish muweppeqiyetlik boldi, birikme sinaqta toghra tallandi.</string>
+    <string name="jev_test_failed">Sinaq meghlup boldi, ulanma, modël, API Key we torni tekshürüng.</string>
+    <string name="jev_saved">Saqlandi, yëngi wezipiler bu tengsheklerni ishlitidu.</string>
+    <string name="jev_save_failed">Saqlash meghlup boldi, ilgiri saqlan\'ghan tengshekler özgermidi.</string>
+    <string name="jev_google_endpoint_note">Key bosh qaldurulsa «modël» diki Gemini achquchi ishlitilidu. Her 1 milyon kirgüzüsh token üchün 0.10 amërika dolliri, chiqirish heqsiz.</string>
+    <string name="jev_aiplatform_unsupported">Google Cloud AI Platform ulanmisi (aiplatform.googleapis.com) qollanmaydu. Uning ornigha Gemini Developer API (generativelanguage.googleapis.com) we Gemini API achquchini ishliting.</string>
+</resources>

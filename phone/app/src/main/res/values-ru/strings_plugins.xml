@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugins_title">Плагины</string>
+    <string name="plugins_trust">Устанавливайте только плагины, которым доверяете.</string>
+    <string name="plugins_install_sub">Выберите zip плагина</string>
+    <string name="plugins_installed">Установленные</string>
+    <string name="plugins_install">Установить плагин</string>
+    <string name="plugins_installing">Установка…</string>
+    <string name="plugins_enabled">Включён</string>
+    <string name="plugins_skills">Навыки</string>
+    <string name="plugins_no_skills">Нет навыков</string>
+    <string name="plugins_permissions">Разрешения</string>
+    <string name="plugins_none">Нет</string>
+    <string name="plugins_version">Версия %1$s</string>
+    <string name="plugins_uninstall">Удалить</string>
+    <string name="plugins_uninstall_body">Удалить этот плагин и его навыки? Диалоги и память не затрагиваются.</string>
+    <string name="plugins_install_failed">Не удалось установить: %1$s</string>
+    <string name="plugins_unsupported_in_version">Эта версия поддерживает только плагины с навыками.</string>
+    <string name="plugins_error_too_new">Этому плагину нужна более новая версия Mika.</string>
+    <string name="plugins_error_unsafe">В пакете есть небезопасный путь, установка отклонена.</string>
+    <string name="plugins_error_too_large">Пакет слишком большой.</string>
+    <string name="plugins_error_missing_manifest">В корне пакета нет manifest.json.</string>
+    <string name="plugins_error_invalid">Пакет не является действительным плагином.</string>
+    <plurals name="plugins_skill_count">
+        <item quantity="one">%1$d навык</item>
+        <item quantity="few">%1$d навыка</item>
+        <item quantity="many">%1$d навыков</item>
+        <item quantity="other">%1$d навыка</item>
+    </plurals>
+    <plurals name="plugins_count">
+        <item quantity="one">%1$d плагин</item>
+        <item quantity="few">%1$d плагина</item>
+        <item quantity="many">%1$d плагинов</item>
+        <item quantity="other">%1$d плагина</item>
+    </plurals>
+    <string name="env_vars_title">Переменные окружения</string>
+    <string name="env_vars_sub">Для скриптов плагинов</string>
+    <string name="env_vars_add">Добавить переменную</string>
+    <string name="env_vars_name">Имя</string>
+    <string name="env_vars_value">Значение</string>
+    <string name="env_vars_empty">Переменных окружения пока нет</string>
+    <string name="env_vars_empty_sub">Добавленные здесь переменные передаются скриптам плагинов и хукам подсказки при их запуске.</string>
+    <string name="env_vars_edit">Изменить переменную</string>
+    <string name="env_vars_delete_title">Удалить переменную?</string>
+    <string name="env_vars_delete_body">Удалить «%1$s»? Скрипты плагинов и хуки подсказки больше не будут её получать.</string>
+    <string name="env_vars_value_hidden">Скрытое значение</string>
+    <string name="env_vars_name_placeholder">например, MIKA_TRANSLATE_KEY</string>
+    <string name="env_vars_name_invalid">Имя не может содержать «=» или переносы строк.</string>
+    <string name="env_vars_overwrite_hint">Переменная с таким именем уже существует и будет заменена.</string>
+    <string name="plugins_disclosure_title">Что умеет этот плагин</string>
+    <string name="plugins_disclosure_prompt">Переписывает системную подсказку</string>
+    <string name="plugins_disclosure_reads">Его скрипты работают от имени Mika: они могут читать ваши разговоры, память и ключи моделей и менять данные и настройки Mika. Оставляйте его, только если доверяете.</string>
+    <string name="plugins_rules">Правила подсказки</string>
+    <string name="plugins_rules_view">Просмотр</string>
+    <string name="plugins_rules_restore">Восстановить по умолчанию</string>
+</resources>

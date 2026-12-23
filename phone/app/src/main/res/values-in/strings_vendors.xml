@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">Chat</string>
+    <string name="vendor_ability_image">Gambar</string>
+    <string name="vendor_ability_video">Video</string>
+    <string name="vendor_ability_listen">Dengar</string>
+    <string name="vendor_ability_speak">Bicara</string>
+    <string name="vendor_ability_realtime">Waktu nyata</string>
+    <string name="vendor_ability_search">Pencarian</string>
+    <string name="vendor_filter_all">Semua</string>
+    <string name="vendor_filter_voice">Suara</string>
+    <string name="vendor_can">Bisa untuk: %1$s</string>
+    <string name="vendor_device">Ponsel ini · gratis</string>
+    <string name="vendor_search_hint">Cari penyedia</string>
+    <string name="vendor_added">Ditambahkan</string>
+    <string name="vendor_separate">%1$s perlu diatur terpisah</string>
+    <string name="vendor_signin">Masuk dengan akun</string>
+    <string name="vendor_local">Model lokal</string>
+    <string name="vendor_custom">Endpoint kustom</string>
+    <string name="vendor_custom_sub">Relay atau server sendiri: isi alamat dan key</string>
+    <string name="vendor_none">Tidak ditemukan</string>
+    <string name="vendor_unconnected">Bisa, belum ditambahkan</string>
+    <string name="vendor_custom_url">Alamat kustom</string>
+    <string name="vendor_custom_url_hint">Relay atau proxy: isi alamat sendiri</string>
+    <string name="vendor_test_reads_all">Membaca semua model yang bisa dipakai kunci ini</string>
+    <string name="vendor_step_listing">Membaca daftar model…</string>
+    <string name="vendor_step_listed">Model ditemukan: %1$d</string>
+    <string name="vendor_step_catalog">Tidak ada daftar model, memakai daftar bawaan Mika (%1$d)</string>
+    <string name="vendor_step_trying">Mencoba apakah %1$s bisa memanggil alat</string>
+    <string name="vendor_saved_title">Tersimpan · model: %1$d</string>
+    <string name="vendor_saved_catalog">Penyedia ini tidak punya daftar model, jadi memakai daftar bawaan Mika.</string>
+    <string name="vendor_saved_main">Model utama: %1$s</string>
+    <string name="vendor_group_chat">Obrolan · %1$d</string>
+    <string name="vendor_group_other">Kegunaan lain · %1$d</string>
+    <string name="vendor_empty">Belum ada penyedia</string>
+    <string name="vendor_signin_note">Gunakan langganan atau saldo yang sudah kamu bayar. Tidak perlu API key.</string>
+</resources>

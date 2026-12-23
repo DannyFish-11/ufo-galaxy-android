@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机票查询 - 远行旅行</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #eef5fb; color: #222; font-size: 14px; }
+  header { background: #0a7bd6; color: #fff; padding: 14px 24px; font-size: 20px; }
+  .search { max-width: 980px; margin: 18px auto; background: #fff; border-radius: 10px; padding: 18px 22px; }
+  .line { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .f { position: relative; }
+  .f label { display: block; color: #888; font-size: 12px; margin-bottom: 4px; }
+  .f input { width: 180px; height: 36px; font-size: 16px; padding: 0 8px; }
+  .sug { position: absolute; top: 62px; left: 0; width: 240px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); z-index: 20; display: none; }
+  .sug div { padding: 9px 12px; cursor: pointer; }
+  .sug div:hover { background: #e9f4fd; }
+  .sug small { color: #999; margin-left: 6px; }
+  .dates { display: flex; gap: 6px; margin-top: 14px; }
+  .dates span { border: 1px solid #cde; border-radius: 6px; padding: 6px 10px; cursor: pointer; text-align: center; }
+  .dates span.on { background: #0a7bd6; color: #fff; border-color: #0a7bd6; }
+  #go { background: #ff8c00; color: #fff; border: none; padding: 10px 36px; font-size: 16px; border-radius: 6px; cursor: pointer; }
+  .err { color: #d33; margin-top: 8px; min-height: 18px; }
+  .res { max-width: 980px; margin: 0 auto 30px; background: #fff; border-radius: 10px; padding: 12px 22px; display: none; }
+  .res .bar { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+  .res .bar span { cursor: pointer; color: #0a7bd6; }
+  .res .bar span.on { font-weight: bold; text-decoration: underline; }
+  .fl { display: grid; grid-template-columns: 120px 220px 160px 120px 1fr; align-items: center; border-bottom: 1px solid #eef; padding: 12px 0; }
+  .fl .t { font-size: 18px; font-weight: bold; }
+  .fl .stop { color: #e67e22; font-size: 12px; }
+  .fl .dir { color: #27ae60; font-size: 12px; }
+  .fl .price { color: #ff6a00; font-size: 20px; text-align: right; }
+  #loading { position: fixed; inset: 0; background: rgba(255,255,255,.88); display: none; align-items: center; justify-content: center; font-size: 20px; color: #0a7bd6; z-index: 60; }
+</style>
+</head>
+<body>
+<header>远行旅行 · 国内机票</header>
+<div class="search">
+  <div class="line">
+    <div class="f"><label for="from">出发城市</label><input id="from" autocomplete="off" placeholder="城市或机场"><div class="sug" id="sFrom"></div></div>
+    <div class="f"><label for="to">到达城市</label><input id="to" autocomplete="off" placeholder="城市或机场"><div class="sug" id="sTo"></div></div>
+    <button id="go">搜索</button>
+  </div>
+  <div class="dates" id="dates"></div>
+  <div class="err" id="err"></div>
+</div>
+<div class="res" id="res">
+  <div class="bar"><b id="title"></b><span class="on" data-s="rec">推荐排序</span><span data-s="time">起飞最早</span><label><input type="checkbox" id="direct"> 只看直飞</label></div>
+  <div id="flights"></div>
+</div>
+<div id="loading">正在为您搜索最优价格，请稍候…</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var CITIES = [
+    ['上海', '全部机场', 'SHA,PVG'], ['上海虹桥', 'SHA', 'SHA'], ['上海浦东', 'PVG', 'PVG'],
+    ['成都', '全部机场', 'CTU,TFU'], ['成都双流', 'CTU', 'CTU'], ['成都天府', 'TFU', 'TFU'],
+    ['北京', '全部机场', 'PEK,PKX'], ['北京首都', 'PEK', 'PEK'], ['北京大兴', 'PKX', 'PKX'],
+    ['广州', '白云 CAN', 'CAN'], ['深圳', '宝安 SZX', 'SZX'], ['杭州', '萧山 HGH', 'HGH']
+  ];
+  var picked = { from: null, to: null };
+  function bindSug(inputId, boxId, key) {
+    var input = $(inputId), box = $(boxId);
+    input.oninput = function () {
+      picked[key] = null;
+      var q = input.value.trim();
+      box.innerHTML = '';
+      if (!q) { box.style.display = 'none'; return; }
+      CITIES.filter(function (c) { return c[0].indexOf(q) === 0 || c[2].toLowerCase().indexOf(q.toLowerCase()) >= 0; }).forEach(function (c) {
+        var d = document.createElement('div');
+        d.innerHTML = '<span></span><small></small>';
+        d.firstChild.textContent = c[0];
+        d.lastChild.textContent = c[1];
+        d.onclick = function () { input.value = c[0]; picked[key] = c; box.style.display = 'none'; };
+        box.appendChild(d);
+      });
+      box.style.display = box.children.length ? 'block' : 'none';
+    };
+  }
+  bindSug('from', 'sFrom', 'from');
+  bindSug('to', 'sTo', 'to');
+  var WEEK = '日一二三四五六';
+  var day = 0;
+  for (var i = 0; i < 7; i++) (function (n) {
+    var d = new Date(2027, 0, 18 + n);
+    var s = document.createElement('span');
+    s.innerHTML = (d.getMonth() + 1) + '月' + d.getDate() + '日<br>周' + WEEK[d.getDay()];
+    s.className = n === 0 ? 'on' : '';
+    s.onclick = function () { day = n; document.querySelectorAll('#dates span').forEach(function (o, j) { o.className = j === n ? 'on' : ''; }); };
+    $('dates').appendChild(s);
+  })(i);
+  // 上海 → 成都 2027-01-20 的航班;其他日期价格按天浮动
+  var BASE = [
+    ['3U8964', '07:10', '11:35', 'PVG', 'TFU', '经停重庆', 520],
+    ['MU5401', '08:35', '11:50', 'SHA', 'TFU', '', 690],
+    ['CA4518', '09:50', '13:05', 'SHA', 'CTU', '', 760],
+    ['HO1121', '11:20', '14:40', 'PVG', 'TFU', '', 720],
+    ['9C8851', '13:05', '18:10', 'PVG', 'CTU', '经停武汉', 560],
+    ['FM9406', '15:40', '18:55', 'SHA', 'TFU', '', 980],
+    ['MU5417', '18:25', '21:45', 'SHA', 'CTU', '', 705],
+    ['3U8970', '21:15', '00:30+1', 'PVG', 'TFU', '', 699]
+  ];
+  var REC = [5, 2, 1, 7, 0, 3, 6, 4];
+  var sortBy = 'rec';
+  function flights() {
+    var from = picked.from[2].split(','), to = picked.to[2].split(',');
+    var rows = BASE.map(function (f, i) {
+      var price = day === 2 ? f[6] : f[6] + ((i * 53 + day * 97) % 260) - 60;
+      return { no: f[0], dep: f[1], arr: f[2], a: f[3], b: f[4], stop: f[5], price: price, rec: REC[i] };
+    }).filter(function (r) { return from.indexOf(r.a) >= 0 && to.indexOf(r.b) >= 0; });
+    if ($('direct').checked) rows = rows.filter(function (r) { return !r.stop; });
+    rows.sort(sortBy === 'rec' ? function (x, y) { return x.rec - y.rec; } : function (x, y) { return x.dep < y.dep ? -1 : 1; });
+    return rows;
+  }
+  function show() {
+    $('flights').innerHTML = '';
+    var rows = (picked.from[0].indexOf('上海') === 0 && picked.to[0].indexOf('成都') === 0) ? flights() : [];
+    if (!rows.length) $('flights').innerHTML = '<p style="color:#999">该航线暂无航班</p>';
+    rows.forEach(function (r) {
+      var d = document.createElement('div');
+      d.className = 'fl';
+      d.innerHTML = '<div><b></b></div><div class="t"></div><div></div><div></div><div class="price"></div>';
+      d.children[0].firstChild.textContent = r.no;
+      d.children[1].textContent = r.dep + ' → ' + r.arr;
+      d.children[2].textContent = r.a + ' → ' + r.b;
+      d.children[3].innerHTML = r.stop ? '<span class="stop"></span>' : '<span class="dir">直飞</span>';
+      if (r.stop) d.children[3].firstChild.textContent = r.stop;
+      d.children[4].textContent = '¥' + r.price + ' 起';
+      $('flights').appendChild(d);
+    });
+  }
+  $('go').onclick = function () {
+    $('err').textContent = '';
+    if (!picked.from || !picked.to) { $('err').textContent = '请从下拉列表中选择出发和到达城市'; return; }
+    $('res').style.display = 'none';
+    $('loading').style.display = 'flex';
+    setTimeout(function () {
+      $('loading').style.display = 'none';
+      var d = new Date(2027, 0, 18 + day);
+      $('title').textContent = picked.from[0] + ' → ' + picked.to[0] + ' · ' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+      $('res').style.display = 'block';
+      show();
+    }, 5000);
+  };
+  document.querySelectorAll('.res .bar span').forEach(function (s) {
+    s.onclick = function () { sortBy = s.dataset.s; document.querySelectorAll('.res .bar span').forEach(function (o) { o.className = o === s ? 'on' : ''; }); show(); };
+  });
+  $('direct').onchange = show;
+</script>
+</body>
+</html>

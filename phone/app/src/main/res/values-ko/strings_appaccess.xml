@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">앱 접근</string>
+    <string name="appaccess_intro">Mika가 열고 조작할 수 있는 앱을 고르세요.</string>
+    <string name="appaccess_unavailable">앱 접근 설정을 읽을 수 없어서 지금은 모든 앱을 허용해요. 초기화하면 다시 설정할 수 있어요.</string>
+    <string name="appaccess_reset">앱 접근 초기화</string>
+    <string name="appaccess_search">앱 검색</string>
+    <string name="appaccess_blocked">차단됨</string>
+    <string name="appaccess_revoke_share">%1$s 화면 공유 취소</string>
+
+
+
+
+    <string name="appaccess_error_save">저장하지 못했어요</string>
+    <string name="appaccess_error_load">앱 목록을 읽지 못했어요</string>
+
+
+    <string name="appaccess_share_title">%1$s 화면 공유</string>
+    <string name="appaccess_share_body">이 앱은 차단되어 있어요. 화면 공유를 사용하면 직접 골라서 공유할 수 있고, 자동 읽기와 조작은 계속 차단돼요.</string>
+    <string name="appaccess_share_allow">화면 공유만 허용</string>
+    <string name="appaccess_share_unblock">차단 해제</string>
+    <string name="appaccess_share_cancel">공유 취소</string>
+    <string name="appaccess_share_expired">화면 공유 권한이 만료됐어요. 스크린샷을 다시 찍으세요.</string>
+
+    <string name="appaccess_unavailable_title">앱 접근 설정을 사용할 수 없어요</string>
+    <string name="appaccess_loading">앱 목록 불러오는 중…</string>
+    <string name="appaccess_empty_search">일치하는 앱이 없어요</string>
+    <string name="appaccess_clear_search">검색 지우기</string>
+    <string name="appaccess_empty_apps">실행할 수 있는 앱이 없어요</string>
+    <string name="appaccess_all_apps">모든 앱</string>
+    <string name="appaccess_blocked_count">%1$d개 차단됨</string>
+</resources>

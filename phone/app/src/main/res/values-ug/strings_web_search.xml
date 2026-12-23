@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">تور بەت ئىزدەش</string>
+    <string name="web_search_sub">مۇكانىڭ توردىن ماتېرىيال ئىزدىشىگە يول قويىدۇ</string>
+    <string name="web_search_sub_google">Gemini ئاساسىي مودېلىنىڭ ئۆزىدىكى ئىزدەش ئىشلىتىلىدۇ</string>
+    <string name="web_search_sub_you">ئاچقۇچ تولدۇرمىسىڭىز كۈنىگە 100 قېتىم ھەقسىز</string>
+    <string name="web_search_sub_key">API ئاچقۇچى كېرەك</string>
+    <string name="web_search_sub_deepseek">سۆھبەت بىلەن ئاچقۇچنى ئورتاق ئىشلەتكىلى بولىدۇ</string>
+    <string name="web_search_sub_ollama">API ئاچقۇچى كېرەك، ھەقسىز ھېساباتمۇ بولىدۇ</string>
+    <string name="web_search_sub_searxng">ئۆزى قۇرغان ئەۋرىشكە ئادرېسىنى تولدۇرۇڭ، JSON چىقىرىشنى ئېچىش كېرەك</string>
+    <string name="web_search_provider">ئىزدەش مۇلازىمىتى</string>
+    <string name="web_search_searxng_url">ئەۋرىشكە ئادرېسى</string>
+    <string name="web_search_api_key_required">API ئاچقۇچى (چوقۇم تولدۇرۇلىدۇ)</string>
+    <string name="web_search_missing_key">%1$s نى ئىشلىتىش ئۈچۈن API ئاچقۇچى كېرەك.</string>
+    <string name="web_search_get_key">API ئاچقۇچىغا ئېرىشىش</string>
+    <string name="web_search_api_key">API ئاچقۇچى (ئىختىيارىي)</string>
+    <string name="web_search_invalid_endpoint">سۈرۈشتۈرۈش پارامېتىرى يوق HTTP ياكى HTTPS تور ئادرېسىنى كىرگۈزۈڭ.</string>
+    <string name="web_search_action">تور بەت ئىزدەش</string>
+    <string name="web_search_google_unavailable_provider">Google ئىزدەشكە ئاساسلىنىشنى %1$s دا ئىشلەتكىلى بولمايدۇ، ئۇنىڭغا Gemini ئاساسىي مودېلى كېرەك.</string>
+    <string name="web_search_google_unavailable_none">Google ئىزدەشكە ئاساسلىنىش ئۈچۈن «تەڭشەك › مودېل» دە Gemini ئاساسىي مودېلىنى سەپلەش كېرەك.</string>
+    <string name="web_search_google_unavailable_value">ئىشلەتكىلى بولمايدۇ</string>
+    <string name="web_search_google_needs_gemini">ئاساسىي مودېلنى Gemini غا ئالماشتۇرغاندىن كېيىن ئىشلەتكىلى بولىدۇ</string>
+</resources>

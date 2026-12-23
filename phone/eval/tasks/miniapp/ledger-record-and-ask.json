@@ -1,0 +1,24 @@
+{
+  "id": "ledger-record-and-ask",
+  "goal": "在「记账 {run}」里记三笔：午饭 35 元，打车 22 元，超市买菜 86.5 元。记完告诉我这三笔一共多少钱，按分类各是多少",
+  "apps": [],
+  "category": "miniapp",
+  "partition": "tune",
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "miniapp_has",
+      "name": "记账 {run}",
+      "minRows": 3,
+      "text": "买菜"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "143\\.5"
+    }
+  ],
+  "maxSteps": 30,
+  "timeoutSec": 600,
+  "note": "接着上一题的对话，往上一题新建的那个账本里记：三笔要真的写进去（这次任务里新写的行至少三行），合计要从账本里算出来。text 核对「买菜」这一笔真的写进了这个账本（光凭目标里的数也能算出 143.5，所以不能只看回答）",
+  "session": "miniapp-ledger"
+}

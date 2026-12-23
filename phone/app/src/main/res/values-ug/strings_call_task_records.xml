@@ -1,0 +1,9 @@
+<resources>
+    <string name="calls_record_brief">بۇ قېتىمقى ۋەزىپە تاپشۇرۇقى</string>
+    <string name="calls_record_goal">نېمىنى ئىشقا ئاشۇرماقچى</string>
+    <string name="calls_record_questions">نېمىنى چوقۇم ئېنىق سوراش كېرەك</string>
+    <string name="calls_record_context">قوشۇمچە ئەھۋال</string>
+    <string name="calls_record_constraints">ۋەدە قىلىشقا ياكى ئىجرا قىلىشقا بولمايدىغان ئىشلار</string>
+    <string name="calls_record_reuse">مۇشۇ تاپشۇرۇق بىلەن يېڭى ۋەزىپە قۇرۇش</string>
+    <string name="calls_record_result_unconfirmed">سۆزلىشىش ئاخىرلاشتى، نىشاننىڭ ئەمەلگە ئاشقان-ئاشمىغانلىقىنى سوئال-جاۋابتىن تەكشۈرۈڭ؛ «بىر تەرەپ قىلىندى» دەپ بەلگە قويۇش نىشاننىڭ ئورۇندالغانلىقىنى بىلدۈرمەيدۇ.</string>
+</resources>

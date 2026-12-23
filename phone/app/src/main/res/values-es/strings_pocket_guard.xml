@@ -1,0 +1,4 @@
+<resources>
+    <string name="pocket_mode_summary">En el bolsillo, la pantalla se apaga para evitar toques accidentales y se bloquea al terminar la tarea</string>
+    <string name="pocket_guard_exit">Desliza a la derecha para salir</string>
+</resources>

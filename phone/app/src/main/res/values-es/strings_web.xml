@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">Inicia sesión en el navegador de Mika y luego toca “Listo”</string>
+    <string name="web_takeover_waiting">Mika te está esperando: %1$s</string>
+    <string name="web_reason_security">Verificación de seguridad</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">Página web en ejecución en segundo plano</string>
+    <string name="kept_row_detail">%1$s · se cierra en %2$s</string>
+    <string name="kept_close">Cerrar página</string>
+    <string name="kept_open_chat">Abrir chat</string>
+    <string name="kept_row_title">Esta página sigue en ejecución en segundo plano</string>
+    <string name="kept_row_close">Cerrar</string>
+    <string name="kept_closed_note">Página en segundo plano cerrada (%1$s)</string>
+    <string name="kept_closed_plain">Página en segundo plano cerrada</string>
+    <string name="kept_reason_expired">se acabó el tiempo</string>
+    <string name="kept_reason_memory">el sistema la liberó por falta de memoria</string>
+    <string name="kept_reason_crashed">la página se bloqueó</string>
+    <string name="kept_reason_user">la cerraste tú</string>
+    <string name="kept_reason_replaced">se conservó otra página</string>
+    <string name="kept_reason_app_exit">Mika se cerró</string>
+    <string name="kept_chat_sub">1 página web en ejecución en segundo plano</string>
+    <string name="kept_capsule">Página en segundo plano en ejecución</string>
+    <string name="kept_card_title">Página en segundo plano</string>
+    <string name="kept_card_left">Quedan %1$s</string>
+    <string name="kept_card_from">Del chat “%1$s”</string>
+    <string name="kept_card_live">Vista en directo</string>
+    <string name="kept_hm">%1$d h %2$d min</string>
+    <string name="kept_h">%1$d h</string>
+    <string name="kept_m">%1$d min</string>
+</resources>

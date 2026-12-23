@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>连接电脑：按距离分（手边 / 远处）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:1000px;line-height:1.75}
+section{margin-bottom:54px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:980px}
+.pair{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5;min-height:18px}
+.phone{width:330px;min-height:600px;padding-bottom:18px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);position:relative}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.lab{font-size:12px;color:#9A9BA3;padding:16px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;min-height:48px;padding:9px 14px;gap:12px;position:relative}
+.row + .row::before,.row + .acts::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.row.nl + .row::before,.row + .row.nl::before{left:14px}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.chev{color:#C4C4CA;font-size:18px;margin-left:2px}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.btn{height:44px;border-radius:22px;background:#1C1C1E;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.btn.s{height:30px;padding:0 13px;border-radius:15px;font-size:13px;font-weight:500;display:inline-flex}
+.btn.t{background:#EDEDF0;color:#1C1C1E}
+.acts{display:flex;gap:8px;padding:2px 14px 12px 46px;position:relative}
+.link{font-size:13px;color:#1C1C1E;font-weight:500}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#5F6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:4px;background:#2F9E5E;flex:none;display:inline-block;margin-right:7px}
+.dot.wait{background:#C27A00}.dot.off{background:#B5B5BB}
+.hero{padding:16px 16px 14px}
+.hero .h{font-size:16px;font-weight:600;display:flex;align-items:center}
+.hero .s{font-size:12px;color:#8A8B93;margin:4px 0 12px;line-height:1.55}
+.hero .hint{font-size:11.5px;color:#9A9BA3;text-align:center;margin-top:8px}
+.addr{display:flex;align-items:center;gap:10px;background:#F5F5F7;border-radius:10px;padding:9px 10px 9px 12px;margin-bottom:12px}
+.addr .mono{flex:1}
+.code{font-size:24px;font-weight:600;letter-spacing:2px}
+.under{display:flex;justify-content:center;padding:12px 0 0}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.strike{color:#B5B5BB;text-decoration:line-through}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:1000px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="desk" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+<symbol id="usb" viewBox="0 0 24 24"><path d="M12 3v15M12 3l-2 3h4zM12 13l-4-2.5V8M12 15l4-2.5V10"/><circle cx="12" cy="19.5" r="1.5"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.5 7.5 0 0 1 11 0M9.5 16a3 3 0 0 1 5 0"/><circle cx="12" cy="19" r=".8"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.6-8.6a4 4 0 0 1-2.1-2.1zM14.5 5.5l2-2"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8z"/></symbol>
+</defs></svg>
+
+<h1>连接电脑：按距离分——手边 / 远处</h1>
+<p class="lead">页面保持原来的样子：顶部「复制给电脑上的 AI」（Claude Code 那条路）和「电脑交来的任务」不动。下面按<b>距离</b>分两组：<b>在手边</b>——USB、同一 Wi-Fi，打开就能用，不用任何账号；<b>在远处</b>——电脑不在身边，或者用 claude.ai、ChatGPT、Today 这类网页 / App 里的 AI，只有一行「远程连接」，需要的人点进去才看到 Tailscale。<br>
+不需要远程的人永远看不到登录。「复制给电脑上的 AI」自动挑地址：远程开着用公网地址，没开用局域网或 USB。红虚线是和现在不同的地方。</p>
+
+<section>
+<h2>连接电脑（主页）</h2>
+<p class="notes">和现在比：「允许电脑」改成「在手边」「在远处」两组；「查看历史记录」「远程亮屏与解锁」两个开关去掉（历史系统内置打开，解锁统一在「手机操作 › 锁屏时」）；「远程」从最底下「更多」挪到「在远处」，行尾写它的状态。</p>
+<div class="pair">
+
+<div class="col"><div class="cap">① 平时（只在手边用）</div><div class="capsub">没开远程，看不到任何 Tailscale 的东西</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>连接电脑</div><div class="pg">
+<div class="card">
+<div class="hero">
+<div class="h"><svg class="ic" style="margin-right:10px"><use href="#desk"/></svg>已连上电脑</div>
+<div class="s">上次请求 18:31。电脑上的 AI 工具（Claude Code、Codex）可以把事情交给手机上的 Mika 去办，查进度、拿结果。</div>
+<div class="btn">复制给电脑上的 AI</div>
+<div class="hint">发给它，它会自己装好工具、连上这台手机。</div>
+</div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt">电脑交来的任务</div></div><span class="val">6 条</span><span class="chev">›</span></div>
+</div>
+<div class="lab">在手边</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#usb"/></svg><div class="tx"><div class="tt">USB 连接</div><div class="sub">数据线连着、开了 USB 调试的电脑</div></div><div class="sw"></div></div>
+<div class="row"><svg class="ic"><use href="#wifi"/></svg><div class="tx"><div class="tt">同一 Wi-Fi</div><div class="sub">同一网络或私有 VPN 里的电脑</div></div><div class="sw off"></div></div>
+</div>
+<div class="lab">在远处</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#globe"/></svg><div class="tx"><div class="tt">远程连接</div><div class="sub">电脑不在身边，或用 claude.ai、ChatGPT、Today</div></div><span class="val">未开启</span><span class="chev">›</span></div>
+</div>
+<div class="lab">更多</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">访问令牌</div><div class="sub">nkOZ4-…UCbM</div></div></div>
+<div class="acts"><div class="btn s">复制</div><div class="btn s t">换一个</div></div>
+<div class="row"><svg class="ic"><use href="#wrench"/></svg><div class="tx"><div class="tt">自己动手连</div><div class="sub">看步骤文档（GitHub）</div></div><span class="chev">›</span></div>
+</div>
+</div></div></div>
+
+<div class="col"><div class="cap">② 开了远程之后</div><div class="capsub">同一页，只有「在远处」那一行变了</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>连接电脑</div><div class="pg">
+<div class="card">
+<div class="hero">
+<div class="h"><svg class="ic" style="margin-right:10px"><use href="#desk"/></svg>已连上电脑</div>
+<div class="s">上次请求 18:31。电脑上的 AI 工具（Claude Code、Codex）可以把事情交给手机上的 Mika 去办，查进度、拿结果。</div>
+<div class="btn">复制给电脑上的 AI</div>
+<div class="hint">发给它，它会自己装好工具、连上这台手机，在哪都能连。</div>
+</div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt">电脑交来的任务</div></div><span class="val">6 条</span><span class="chev">›</span></div>
+</div>
+<div class="lab">在手边</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#usb"/></svg><div class="tx"><div class="tt">USB 连接</div><div class="sub">数据线连着、开了 USB 调试的电脑</div></div><div class="sw"></div></div>
+<div class="row"><svg class="ic"><use href="#wifi"/></svg><div class="tx"><div class="tt">同一 Wi-Fi</div><div class="sub">同一网络或私有 VPN 里的电脑</div></div><div class="sw off"></div></div>
+</div>
+<div class="lab">在远处</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#globe"/></svg><div class="tx"><div class="tt">远程连接</div><div class="sub">电脑不在身边，或用 claude.ai、ChatGPT、Today</div></div><span class="val"><span class="dot"></span>已就绪</span><span class="chev">›</span></div>
+</div>
+<div class="lab">更多</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">访问令牌</div><div class="sub">nkOZ4-…UCbM</div></div></div>
+<div class="acts"><div class="btn s">复制</div><div class="btn s t">换一个</div></div>
+<div class="row"><svg class="ic"><use href="#wrench"/></svg><div class="tx"><div class="tt">自己动手连</div><div class="sub">看步骤文档（GitHub）</div></div><span class="chev">›</span></div>
+</div>
+</div></div></div>
+
+<div class="col"><div class="cap">现在的样子（对照）</div><div class="capsub">远程在最底下「更多」里，和令牌挤在一起</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>连接电脑</div><div class="pg">
+<div class="card">
+<div class="hero">
+<div class="h"><svg class="ic" style="margin-right:10px"><use href="#desk"/></svg>等待电脑连接</div>
+<div class="s">电脑上的 AI 工具（比如 Claude Code、Codex）可以把事情交给手机上的 Mika 去办，查进度、拿结果。</div>
+<div class="btn">复制给电脑上的 AI</div>
+</div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt">电脑交来的任务</div></div><span class="val">6 条</span><span class="chev">›</span></div>
+</div>
+<div class="lab">允许电脑</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#usb"/></svg><div class="tx"><div class="tt">经 USB 连接</div></div><div class="sw off"></div></div>
+<div class="row"><svg class="ic"><use href="#wifi"/></svg><div class="tx"><div class="tt">经 Wi-Fi 连接</div></div><div class="sw off"></div></div>
+<div class="row"><svg class="ic"><use href="#list"/></svg><div class="tx"><div class="tt strike">查看历史记录</div></div><div class="sw off"></div></div>
+<div class="row"><svg class="ic"><use href="#lock"/></svg><div class="tx"><div class="tt strike">远程亮屏与解锁</div></div><div class="sw off"></div></div>
+</div>
+<div class="lab">更多</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">访问令牌</div></div></div>
+<div class="row"><svg class="ic"><use href="#globe"/></svg><div class="tx"><div class="tt">远程</div></div><span class="val">已开启</span><span class="chev">›</span></div>
+</div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>远程连接（点「在远处 › 远程连接」进来）</h2>
+<p class="notes">只有需要的人才进来。没开时先说清什么时候需要，再给「登录 Tailscale」；登录是唯一要做的决定，没有「允许远程访问」开关，也不再问「在电脑上用什么」。就绪后只放一个地址，下面「网页版 AI」一组给 claude.ai、ChatGPT、Today 用。退出放最底下。</p>
+<div class="pair">
+
+<div class="col"><div class="cap">③ 还没开</div><div class="capsub">第一次点进来</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>远程连接</div><div class="pg">
+<div class="card hero">
+<div class="h">从任何地方连这台手机</div>
+<div class="s">电脑不在身边，或者想让 claude.ai、ChatGPT、Today 这类网页和 App 里的 AI 用 Mika，就需要远程连接。<br><br>用一个免费的 Tailscale 账号就行，不用买服务器。只有你加的 AI 能连，每个请求都要令牌或授权。</div>
+<div class="btn">登录 Tailscale</div>
+<div class="under"><span class="link">用自己的服务器（自建网关）</span></div>
+</div>
+</div></div></div>
+
+<div class="col"><div class="cap">④ 登录好了，还差一步</div><div class="capsub">在 Tailscale 网页上点一下「Enable Funnel」，只做一次</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>远程连接</div><div class="pg">
+<div class="card hero">
+<div class="h"><span class="dot wait"></span>还差一步</div>
+<div class="s">已登录 wangzan101@github。在打开的网页上点「Enable Funnel」，这台手机就有公网地址了。</div>
+<div class="btn">去开启</div>
+</div>
+<div class="foot" style="padding-top:12px">回到 Mika 会自动刷新。</div>
+</div></div></div>
+
+<div class="col"><div class="cap">⑤ 就绪</div><div class="capsub">之后每次进来都是这样</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>远程连接</div><div class="pg">
+<div class="card hero">
+<div class="h"><span class="dot"></span>任何地方都能连</div>
+<div class="s">经 Tailscale · wangzan101@github</div>
+<div class="addr"><div class="mono">https://mika.tail9bf8a8.ts.net/mcp</div><span class="link">复制</span></div>
+<div class="btn t">复制 MCP 配置</div>
+<div class="hint">给 Claude Desktop、Cursor 这类 MCP 客户端。Claude Code、Codex 用上一页的「复制给电脑上的 AI」。</div>
+</div>
+<div class="lab">网页版 AI（claude.ai、ChatGPT、Today）</div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">授权码</div><div class="sub">在它的「添加连接器」里粘贴上面的地址，弹出授权页时输入。用一次就换。</div></div><div class="code">191 934</div></div>
+<div class="row nl"><div class="tx"><div class="tt">Today Private MCP</div><div class="sub">api.today.ai · 1 小时前</div></div><span class="link">移除</span></div>
+</div>
+<div style="height:12px"></div>
+<div class="card"><div class="row nl"><div class="tx"><div class="tt">退出 Tailscale</div><div class="sub">远程连接关掉，网页版 AI 的授权一起撤销</div></div></div></div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>锁屏时亮屏和解锁：只在一处</h2>
+<p class="notes">「连接电脑」和远程页都不再有解锁开关。手机锁着时能不能接着办，是手机自己的事，谁交来的任务都一样，只在「手机操作 › 锁屏时」一个开关，默认打开。</p>
+<div class="pair">
+<div class="col"><div class="cap">⑥ 手机操作 › 锁屏时</div><div class="capsub"></div>
+<div class="phone" style="min-height:0"><div class="status"></div><div class="top"><span class="back">‹</span>手机操作</div><div class="pg">
+<div class="lab">锁屏时</div>
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#lock"/></svg><div class="tx"><div class="tt">亮屏和解锁</div><div class="sub">手机锁着时，Mika 自己的任务、聊天软件和电脑交来的任务都能接着办</div></div><div class="sw"></div></div>
+<div class="row nl"><div class="tx"><div class="tt">锁屏密码</div></div><span class="val">已保存</span><span class="chev">›</span></div>
+</div>
+<div class="foot">提醒、网页和沙箱步骤熄屏时直接运行，不用解锁。图案锁无法自动解锁。</div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>和现在比</h2>
+<table>
+<tr><th>现在</th><th>改后</th></tr>
+<tr><td>「允许电脑」一组：USB、Wi-Fi、查看历史记录、远程亮屏与解锁</td><td>「在手边」：USB、同一 Wi-Fi；历史和解锁两个开关去掉</td></tr>
+<tr><td>「远程」在最底下「更多」里，和令牌一组</td><td>「在远处」一组，只有「远程连接」一行，行尾写未开启 / 还差一步 / 已就绪</td></tr>
+<tr><td>第一次进远程页就自动打开远程访问，最上面提示登录 Tailscale</td><td>不点「远程连接」就不碰 Tailscale；点进来先说明什么时候需要，再给登录按钮</td></tr>
+<tr><td>远程页顶上「在电脑上用什么」二选一，两种地址（带不带 /mcp）</td><td>去掉；只有一个地址。Claude Code 用主页的「复制给电脑上的 AI」，MCP 客户端用「复制 MCP 配置」</td></tr>
+<tr><td>远程页「允许远程访问」开关、「经 Tailscale 唤醒和解锁」开关</td><td>都去掉：登录就是要用；解锁在「手机操作」</td></tr>
+<tr><td>令牌：主页一处，远程页「复制令牌」又一处</td><td>只在主页「更多」一处</td></tr>
+<tr><td>「复制给电脑上的 AI」只给局域网 / USB 的连法</td><td>自动挑：远程开着用公网地址（电脑在哪都行），没开用局域网或 USB</td></tr>
+</table>
+</section>
+</body></html>

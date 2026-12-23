@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Sözlishish xaraktëri</string>
+    <string name="call_persona_none_sub">Mukaning adettiki sözlesh usuli ishlitilidu</string>
+    <string name="call_persona_none">Xaraktër ishletmeslik</string>
+    <string name="call_persona_intro">Xenzuche tëlëfonlarda, Muka siz tallighan xaraktër boyiche sözliyeleydu hemde siz ijazet bergen shexsiy uchurlarni ishlitidu. Peqet xenzuche tëlëfonlarghila ishlitilidu, bashqa tillardiki tëlëfonlar tesirge uchrimaydu.</string>
+    <string name="call_persona_honest">Mashina adem yaki emesliki estayidil soralghanda, Muka özining AI ikenlikini rastchilliq bilen ëytidu.</string>
+    <string name="call_persona_owner_name">Sizni qandaq atash</string>
+    <string name="call_persona_owner_name_empty">Toldurulmidi</string>
+    <string name="call_persona_owner_name_note">Tëlëfonda siz tilgha ëlin\'ghanda qandaq atilidu, mesilen, familige ependi, xanim qoshulidu. Xaraktër kartisidiki {owner} shuninggha almashturulidu.</string>
+    <string name="call_persona_cards">Xaraktër kartiliri</string>
+    <string name="call_persona_card_add">Yëngi xaraktër kartisi qurush</string>
+    <string name="call_persona_card_edit">Xaraktër kartisini tehrirlesh</string>
+    <string name="call_persona_card_delete">Öchürüsh</string>
+    <string name="call_persona_card_note">Kartidiki tëkist biwasite modëlgha bërilidu, xenzuche yëzing; {owner} sizning atilishingizgha almashturulidu. Töwendiki da\'im ishlitilidighan jümliler nomur bësilghanda aldin biriktürüp qoyulidu, bosh qaldurulghanlirini modël shu haman oylaydu.</string>
+    <string name="call_persona_card_name">Nami</string>
+    <string name="call_persona_card_who">Xaraktër (yëshi, mijezi, adet sözliri)</string>
+    <string name="call_persona_card_examples">Sözlesh ülgisi (ixtiyariy)</string>
+    <string name="call_persona_card_lines">Da\'im ishlitilidighan jümliler</string>
+    <string name="call_persona_card_hear">Qarshi terep angliniwatamdu dep sorighanda</string>
+    <string name="call_persona_card_wait">Qarshi terep sel kütüng dëgende</string>
+    <string name="call_persona_card_whoami">Qarshi terep kim ikenlikingizni sorighanda</string>
+    <string name="call_persona_card_thinking">Oyliniwatqanda awwal dëyilidighini</string>
+    <string name="call_persona_card_okay">Sözni ulighanda awwal dëyilidighini</string>
+    <string name="call_persona_profile">Tëlëfon igisining uchurliri</string>
+    <string name="call_persona_profile_note">Peqet ëchilghan türlerla modëlgha ëytilidu, yene këlip peqet özingiz qozghighan tëlëfonlardila ishlitilidu; bosh qaldurulghanliri yoq dep qarilidu.</string>
+    <string name="call_persona_profile_empty">Toldurulmidi</string>
+    <string name="call_persona_profile_add">Bir tür qoshush</string>
+    <string name="call_persona_profile_edit">Uchurni özgertish</string>
+    <string name="call_persona_profile_key">Nami</string>
+    <string name="call_persona_profile_value">Mezmuni</string>
+    <string name="call_persona_profile_delete">Bu türni öchürüsh</string>
+    <string name="call_persona_save_failed">Saqlighili bolmidi, qayta sinang.</string>
+    <string name="call_persona_load_failed">Saqlan\'ghan xaraktër tengshikini oqughili bolmidi, hazirche özgertkili bolmaydu.</string>
+</resources>

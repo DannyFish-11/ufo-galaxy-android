@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">Di ponsel OPPO, OnePlus, dan realme: di Opsi pengembang, aktifkan “Nonaktifkan pemantauan izin”, lalu coba lagi.</string>
+    <string name="rec_hint_xiaomi">Di ponsel Xiaomi, Redmi, dan POCO: di Opsi pengembang, aktifkan “Debugging USB (Setelan keamanan)”, lalu coba lagi.</string>
+    <string name="rec_hint_generic">Di Opsi pengembang, cari sakelar keamanan yang terkait dengan debugging USB atau pemantauan izin (misalnya “Debugging USB (Setelan keamanan)” atau “Nonaktifkan pemantauan izin”), izinkan debugging memberi izin, lalu coba lagi.</string>
+</resources>

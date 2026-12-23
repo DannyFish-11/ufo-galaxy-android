@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_credential">Ëkran qulupi kimlik uchuri</string>
+    <string name="device_access_pin_saved">PIN saqlandi · almashturush üchün bu yerni chëking</string>
+    <string name="device_access_password_saved">Parol saqlandi · almashturush üchün bu yerni chëking</string>
+    <string name="device_access_blocked">Aptomatik qulup ëchish waqitliq toxtitildi · tëlëfonda tekshürüp kimlik uchurini qayta saqlang</string>
+    <string name="device_access_clear">Saqlan\'ghan kimlik uchurini chiqiriwëtish</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Parol</string>
+    <string name="device_access_value">Ëkran qulupi kimlik uchuri</string>
+    <string name="device_access_value_hint">Nöwettiki ëkran qulupi kimlik uchurini kirgüzüng</string>
+    <string name="device_access_repeat">Kimlik uchurini jezmlesh</string>
+    <string name="device_access_repeat_hint">Yene bir qëtim kirgüzüng</string>
+    <string name="device_access_pin_hint">Nöwettiki 4–16 xaniliq reqemlik PIN ni toldurung. Sinash meghlup bolghandin këyin qayta saqlisingiz, yene bir qëtim sinashqa ijazet bërilidu.</string>
+    <string name="device_access_password_hint">Nöwettiki 4–64 xaniliq parolni toldurung, in\'glizche herp, reqem, boshluq we köp uchraydighan in\'glizche belgilerni qollaydu; bashqa herp-belgiler we neqishlik ëkran qulupini hazirche qollimaydu.</string>
+    <string name="device_access_save_failed">Saqlighili bolmidi, tëlëfon saqlighuchini tekshürüp qayta sinang.</string>
+    <string name="device_local_title">Ëkranni yorutush we qulupni ëchish</string>
+    <string name="device_local_sub">Tëlëfon quluplan\'ghanda, Mukaning öz wezipiliri, shundaqla söhbet epliri we kompyutërdin kelgen wezipiler dawamlishidu</string>
+    <string name="device_virtual_display_title">Quluplan\'ghan halette mewhum ëkranda ishlesh</string>
+    <string name="device_virtual_display_sub">Wezipiler Mukaning mewhum ëkranida eplerni dawamliq ishlitidu, ëkranni yorutmaydu we qulupni achmaydu</string>
+    <string name="device_local_credential_missing">Ëkran qulupi paroli tëxi saqlanmidi, saqlash üchün bu yerni chëking</string>
+    <string name="device_local_unlock_failed">Wezipe tëlëfonni oyghitalmidi yaki qulupni achalmidi. Qulupni qolda ëching, yaki Tengshek › Tëlëfon meshghulati din «ëkranni yorutush we qulupni ëchish» almashturghuchisi we saqlan\'ghan ëkran qulupi kimlik uchurini tekshürüng.</string>
+    <string name="device_unlock_keys_refused">Wezipe ëkran qulupi parol bëtige yëtip bardi, lëkin sistëma Mukaning kunupka bësishini ret qildi, parolning bir herpimu kirgüzülmidi. Bu xata kirgüzüsh hësablanmaydu, këyinki wezipide adettikidek qayta sinilidu. %1$s</string>
+    <string name="device_local_unlock_paused">Qulupni aptomatik ëchish waqitliq toxtitildi. Tengshek › Tëlëfon meshghulati din ëkran qulupi kimlik uchurini qayta saqlisingiz eslige këlidu.</string>
+    <string name="device_access_unlock_unsupported">Bu tëlëfon qollimaydu · Android 13 tin töwen neshrlerde ëkran qulupi PIN yaki parolini aptomatik kirgüzgili bolmaydu, ëkran quluplan\'ghanda aptomatik ijra qilghili bolmaydu, awwal qulupni qolda ëching</string>
+</resources>

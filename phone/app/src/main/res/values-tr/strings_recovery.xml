@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">OPPO, OnePlus ve realme telefonlarda: Geliştirici seçeneklerinde “İzin izlemeyi devre dışı bırak” seçeneğini açın, sonra tekrar deneyin.</string>
+    <string name="rec_hint_xiaomi">Xiaomi, Redmi ve POCO telefonlarda: Geliştirici seçeneklerinde “USB hata ayıklama (Güvenlik ayarları)” seçeneğini açın, sonra tekrar deneyin.</string>
+    <string name="rec_hint_generic">Geliştirici seçeneklerinde USB hata ayıklama veya izin izlemeyle ilgili bir güvenlik anahtarı arayın (örneğin “USB hata ayıklama (Güvenlik ayarları)” veya “İzin izlemeyi devre dışı bırak”), hata ayıklamanın izin vermesine izin verin, sonra tekrar deneyin.</string>
+</resources>

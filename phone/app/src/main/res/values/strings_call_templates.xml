@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Call templates</string>
+    <string name="call_templates_intro">Save the kinds of calls you make often. On the call page, pick one to fill in the goal, then adjust it for this call. You can also ask Mika to call with a template by name.</string>
+    <string name="call_templates_add">New template</string>
+    <string name="call_templates_edit">Edit template</string>
+    <string name="call_templates_name">Name</string>
+    <string name="call_templates_task">What the call is for</string>
+    <string name="call_templates_scene">Kind of call</string>
+    <string name="call_templates_scene_note">Mika gets ready for what the other side usually asks on this kind of call.</string>
+    <string name="call_templates_number">Saved number (optional)</string>
+    <string name="call_templates_delete">Delete template</string>
+    <string name="call_templates_delete_confirm">Delete “%1$s”?</string>
+    <string name="call_templates_save_failed">Couldn\'t save the template.</string>
+    <string name="call_templates_load_failed">Saved templates couldn\'t be read, so they can\'t be changed right now.</string>
+    <string name="call_scene_none">Other</string>
+    <string name="call_scene_restaurant">Restaurant</string>
+    <string name="call_scene_salon">Hair salon</string>
+    <string name="call_scene_hotel">Hotel</string>
+    <string name="call_scene_delivery">Delivery</string>
+    <string name="call_scene_clinic">Clinic</string>
+    <string name="call_scene_cancellation">Cancel a membership</string>
+    <string name="call_scene_repair">Repair</string>
+    <string name="call_scene_car_service">Car service</string>
+    <string name="calls_task_template">Template</string>
+    <string name="calls_task_template_pick">Choose</string>
+    <string name="calls_task_template_new">Create</string>
+    <string name="calls_task_template_sheet">Pick a template. Its task fills the goal, and you can still edit it.</string>
+    <string name="calls_task_template_search">Search templates</string>
+    <string name="calls_task_template_manage">Manage templates</string>
+    <string name="calls_task_template_clear_scene">Don\'t use a kind of call</string>
+    <string name="calls_task_template_replace_title">Use “%1$s”?</string>
+    <string name="calls_task_template_replace_body">The goal and the notes you\'ve written will be replaced by this template\'s task.</string>
+    <string name="calls_task_template_replace_number">Also change the number to %1$s</string>
+    <string name="calls_task_template_use">Use</string>
+    <string name="calls_pick_contact">Choose from contacts</string>
+    <string name="calls_pick_contact_none">This phone has no contact picker. Enter the number instead.</string>
+    <string name="calls_pick_contact_unusable">Mika can\'t call %1$s. Only regular 7–15 digit numbers can be dialed, not emergency or short numbers.</string>
+</resources>

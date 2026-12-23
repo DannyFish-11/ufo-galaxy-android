@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewer_no_open_app">بۇ ھۆججەتنى ئاچالايدىغان ئەپ يوق</string>
+    <string name="viewer_no_share_app">بۇ ھۆججەتنى ھەمبەھىرلىيەلەيدىغان ئەپ يوق</string>
+    <string name="viewer_open_elsewhere">باشقا ئەپ بىلەن ئېچىش</string>
+    <string name="viewer_unsupported">بۇ ھۆججەتنى مۇكا ئىچىدە كۆرگىلى بولمايدۇ.</string>
+    <string name="viewer_read_error">بۇ ھۆججەتنى ئوقۇغاندا خاتالىق كۆرۈلدى.</string>
+    <string name="viewer_page">%1$d-بەت</string>
+    <string name="viewer_truncated">ھۆججەت چوڭراق بولغاچقا، پەقەت ئالدىنقى بىر قىسمىلا كۆرسىتىلدى.</string>
+    <string name="viewer_find">ھۆججەت ئىچىدىن ئىزدەش</string>
+    <string name="viewer_find_hint">ھۆججەت مەزمۇنىنى ئىزدەش</string>
+    <string name="viewer_find_prev">ئالدىنقىسى</string>
+    <string name="viewer_find_next">كېيىنكىسى</string>
+    <string name="viewer_find_close">ئىزدەشنى تاقاش</string>
+    <string name="viewer_find_no_matches">ماس كېلىدىغان نەتىجە يوق</string>
+    <string name="viewer_copy">ھەممىنى كۆچۈرۈش</string>
+    <string name="viewer_copied">كۆچۈرۈلدى</string>
+    <string name="viewer_copied_part">كۆچۈرۈلدى، پەقەت ئالدىنقى بىر قىسمىنىلا ئۆز ئىچىگە ئالىدۇ</string>
+    <string name="viewer_copy_failed">مەزمۇن بەك چوڭ، كۆچۈرگىلى بولمايدۇ</string>
+    <string name="viewer_save_to_phone">تېلېفونغا ساقلاش</string>
+    <string name="viewer_saved_to_phone">Download/Mika قىسقۇچىغا ساقلاندى</string>
+    <string name="viewer_save_failed">تېلېفونغا ساقلىغىلى بولمىدى</string>
+</resources>

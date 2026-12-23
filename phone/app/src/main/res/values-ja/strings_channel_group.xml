@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">サーバーとグループ</string>
+    <string name="channel_group_allow_title">サーバー・グループでのメンションを許可</string>
+    <string name="channel_group_anyone_title">誰でもメンションで利用可能にする</string>
+    <string name="channel_group_anyone_sub">ほかの人はチャットだけで、あなたのスマホや個人情報は使えません。</string>
+    <string name="channel_group_phone_others_title">他の人によるスマホ操作を許可</string>
+    <string name="channel_group_phone_warn_title">他の人にスマホ操作を許可しますか？</string>
+    <string name="channel_group_phone_warn_body">グループで Mika をメンションした人は誰でも、あなたのスマホでアプリを開いたりタスクを実行したりして結果を見られます。Mika が保存済みの情報をその人のために使うこともあります。信頼できる少人数のグループでだけオンにしてください。グループのメッセージで画面ロックが解除されることはありません。</string>
+    <string name="channel_group_phone_warn_confirm">許可する</string>
+    <string name="channel_group_setup_title">サーバー・グループ向け設定手順</string>
+</resources>

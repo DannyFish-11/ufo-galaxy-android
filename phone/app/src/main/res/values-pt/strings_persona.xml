@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">Persona</string>
+    <string name="persona_default">Padrão</string>
+    <string name="persona_default_sub">A voz habitual da Mika</string>
+    <string name="persona_prompt">Instruções</string>
+    <string name="persona_prompt_hint">Tom, comprimento, redação, formatação…</string>
+    <string name="persona_counter">%1$d caracteres</string>
+    <string name="persona_prompt_too_long">As instruções são demasiado longas (máx. %1$d caracteres).</string>
+    <string name="persona_save_failed">Não foi possível guardar a persona.</string>
+    <string name="persona_style_base">Estilo e tom base</string>
+    <string name="persona_base_crisp">Direto</string>
+    <string name="persona_base_warm">Amigável</string>
+    <string name="persona_base_playful">Descontraído</string>
+    <string name="persona_opt_emoji">Emojis</string>
+    <string name="persona_opt_length">Tamanho das respostas</string>
+    <string name="persona_opt_progress">Notas de progresso</string>
+    <string name="persona_level_less">Menos</string>
+    <string name="persona_level_default">Padrão</string>
+    <string name="persona_level_more">Mais</string>
+    <string name="persona_length_less">Mais curta</string>
+    <string name="persona_length_more">Mais longa</string>
+    <string name="persona_progress_less">Breves</string>
+    <string name="persona_progress_more">Detalhadas</string>
+    <string name="persona_base_crisp_sub">Primeiro o resultado, frases curtas, sem cerimônia</string>
+    <string name="persona_base_warm_sub">Natural, como alguém conhecido; sem exageros</string>
+    <string name="persona_base_playful_sub">Mais leve, com um toque de humor</string>
+    <string name="persona_opt_length_about">O tamanho da resposta quando a tarefa termina.</string>
+    <string name="persona_opt_progress_about">Quanto diz a linha ao lado de cada passo durante o trabalho.</string>
+    <string name="persona_my_style">Meu estilo</string>
+    <string name="persona_adjusted">Ajustada</string>
+    <string name="persona_applies_note">Só muda como o Mika fala; vale a partir da próxima mensagem.</string>
+    <string name="persona_nickname">Apelido</string>
+    <string name="persona_nickname_about">O nome que Mika usa ao falar de si. Deixe vazio para Mika. O app continua se chamando Mika.</string>
+    <string name="persona_nickname_invalid">Até %1$d caracteres: apenas letras, números e espaços.</string>
+</resources>

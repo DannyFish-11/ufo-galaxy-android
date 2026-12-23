@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Uqturushlarni oqush</string>
+    <string name="proactive_switch">Ëchish</string>
+    <string name="proactive_listener">Anglash: %1$s</string>
+    <string name="proactive_state_connected">Ulandi</string>
+    <string name="proactive_state_unbound">Baghlinish bikar qilindi</string>
+    <string name="proactive_state_unauthorized">Ijazet bërilmigen</string>
+    <string name="proactive_open_access">Ijazet bërishke bërish</string>
+    <string name="proactive_counts">Bügün %1$d tapshuruwëlindi / süzülgendin këyin %2$d</string>
+    <string name="proactive_inbox">Yëqinqi uqturushlar</string>
+    <string name="proactive_inbox_empty">Tëxi yoq</string>
+    <string name="proactive_history_more">Tëximu burunqiliridin yene %1$d bar</string>
+    <string name="proactive_triage_no_model">Tëxi modël seplenmigen, awwal Tengshek › Modël din tallang.</string>
+    <string name="proactive_triage_counts">Höküm kütüwatqini %1$d · höküm qilin\'ghini %2$d · meghlup bolghini %3$d · sowutuluwatqini %4$d</string>
+    <string name="proactive_triage_sending">Bir türküm ewetiliwatidu</string>
+    <string name="proactive_triage_state_tokens">Bügünki höküm qilish Token chëki tügidi, ete dawamliq höküm qilinidu.</string>
+    <string name="proactive_triage_state_calls">Bügünki höküm qilish telep qëtim sani tügidi, ete dawamliq höküm qilinidu.</string>
+    <string name="proactive_triage_state_busy">Nöwettiki wezipining axirlishishini kütüwatidu</string>
+    <string name="proactive_triage_state_unreachable">Höküm qilishqa ishlitilidighan modëlgha ulan\'ghili bolmidi, bir azdin këyin aptomatik qayta sinaydu.</string>
+    <string name="proactive_triage_retry">Höküm qilish meghlup bolghanlirini qayta sinash</string>
+    <string name="proactive_triage_budget">Bügün %1$s ishlitildi / chëki %2$s Token, %3$d / %4$d qëtim telep</string>
+    <string name="proactive_triage_ignore">Nezerdin saqit qilish</string>
+    <string name="proactive_triage_remember">Xatirilesh</string>
+    <string name="proactive_triage_surface">Eskertishke erziydu</string>
+    <string name="proactive_triage_failed">Höküm qilish meghlup boldi</string>
+    <string name="proactive_triage_newer">Yëngi mezmun bar, sel turup qayta höküm qilinidu</string>
+    <string name="proactive_triage_no_verdict">Höküm bërilmidi</string>
+    <string name="proactive_triage_capped">Bügün bu epning eskertishliri chekke yetti</string>
+    <string name="notice_hint_title">Eskertishke erziydu</string>
+    <string name="notice_hint_capsule_desc">Muka, eskertishke erziydighan %1$d uqturush</string>
+    <string name="notice_hint_entry">Eskertishke erziydu (%1$d)</string>
+    <string name="notice_hint_feedback">Körülgini %1$d · körmeyla bir terep qilin\'ghini %2$d</string>
+    <string name="notice_hint_reason">Sewebi: %1$s</string>
+    <string name="notice_talk_title">Uqturush eskertishi · %1$s</string>
+    <string name="notice_talk_intro">Uqturushlar ichidin %1$d ni tallap chiqtim, bir körüp bëqishingiz kërek bolushi mumkin:</string>
+    <string name="notice_talk_more">Yene %1$d uqturush tizilmidi, eskertishni yene bir cheksingiz dawamini köreleysiz.</string>
+    <string name="notice_talk_outro">Qaysisini bir terep qilishimni xalisingiz, biwasite jawab yazsingizla bolidu.</string>
+    <string name="proactive_status_working">Ishlewatidu · bügün %1$d uqturush tapshuruwëlindi</string>
+    <string name="proactive_apps_unreadable">Qaysi eplerni oqush tizimlikini oqughili bolmidi, hazir hëchqaysisi oqulmaydu. Qaytidin bir tallap chiqsingizla bolidu; ilgiri yighinchaqlan\'ghan mezmunlar tesirge uchrimaydu.</string>
+    <string name="proactive_apps_unsaved">Bayiqi özgertishni saqlighili bolmidi (saqlash boshluqi toshqan bolushi mumkin). Yene bir qëtim tallang. Eger «oqumasliq» ni tallighan bolsingiz, bu ep alliqachan oqulmaydighan boldi.</string>
+    <string name="proactive_apps_auto_note">Achqanda da\'im uchur ewetidighan epler aldin tallap qoyuldi, özgertsingiz bolidu.</string>
+    <string name="proactive_footer">Uqturush tëkisti siz tallighan modëlgha ewetilidu; esli tëkist tëlëfonda shifirlinip eng köp 2 kün saqlinidu.</string>
+    <string name="proactive_apps_title">Qaysi epler oqulidu</string>
+    <string name="proactive_apps_search">Ep izdesh</string>
+    <string name="proactive_apps_reading">Oquluwatidu · %1$d</string>
+    <string name="proactive_apps_others">Bashqa epler · %1$d</string>
+    <string name="proactive_apps_none">Hemmisini bikar qilish</string>
+    <string name="proactive_apps_none_body">Ularning uqturushliridin ögen\'gen tëmilar we alaqidashlarmu bille öchürülidu.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="one">%1$d ep</item>
+        <item quantity="other">%1$d ep</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="one">Bu %1$d ep emdi oqulmisunmu?</item>
+        <item quantity="other">Bu %1$d ep emdi oqulmisunmu?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Uqturushlarni oqush ijaziti tëxi yoq</string>
+    <string name="proactive_grant">Ijazet bërish</string>
+    <string name="proactive_diag_title">Uqturush oqush diyagnozi</string>
+</resources>

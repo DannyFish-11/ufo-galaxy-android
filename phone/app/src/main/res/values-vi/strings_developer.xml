@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">Mở trực tiếp trang đích</string>
+    <string name="dev_deep_links_sub">Đi thẳng bằng liên kết</string>
+    <string name="dev_grounding">Đã xác minh định vị bằng thị giác</string>
+    <string name="dev_grounding_sub">Bật khi mô hình thị giác %1$s đã được kiểm tra là xác định vị trí chính xác; khi tắt, các vị trí nó đánh dấu cần bằng chứng khác trước khi Mika nhấn vào.</string>
+    <string name="dev_experiments">Thử nghiệm</string>
+    <string name="dev_run_log">Bản ghi lần chạy</string>
+    <string name="dev_tools">Công cụ</string>
+    <string name="dev_device_files">Nhập tệp từ thiết bị</string>
+    <string name="dev_autonomy">Chế độ tự chủ</string>
+    <string name="dev_autonomy_sub">Khi bật, Mika không hỏi trước khi thanh toán, gọi điện, gỡ hoặc đặt lại ứng dụng</string>
+</resources>

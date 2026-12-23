@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">«%1$s» gha qoshuldi</string>
+    <string name="desk_tool_answered">«%1$s» gha jawab bërildi</string>
+    <string name="desk_tool_cancelled">«%1$s» bikar qilindi</string>
+    <string name="desk_reply_failed">Baya jawab qayturalmidim, yene bir qëtim dep bëqing</string>
+    <string name="desk_thinking">Oyliniwatidu</string>
+    <string name="desk_phase_running">Bëjiriwatidu</string>
+    <string name="desk_phase_queued">Öchirette</string>
+    <string name="desk_phase_queued_at">Öchirette · %1$d-orunda</string>
+    <string name="desk_phase_needs_you">Siz bir terep qilishingiz kërek</string>
+    <string name="desk_phase_done">Bëjirildi</string>
+    <string name="desk_phase_failed">Bëjirilmidi</string>
+    <string name="desk_phase_cancelled">Bikar qilindi</string>
+    <string name="desk_tray_expand">Bëjiriliwatqan ishlarni yëyish</string>
+    <string name="desk_tray_collapse">Bëjiriliwatqan ishlarni yighish</string>
+    <string name="chat_time_yesterday">Tünügün %1$s</string>
+    <string name="desk_need_choose">Siz tallishingiz kërek · %1$s</string>
+    <string name="desk_need_answer">Siz jawab bërishingiz kërek · %1$s</string>
+    <string name="desk_need_takeover">Siz ötküzüwëlishingiz kërek · %1$s</string>
+    <string name="desk_need_handle">Siz bir terep qilishingiz kërek · %1$s</string>
+    <string name="desk_need_choose_foot">Hëchqaysisi emesmu? Töwen\'ge biwasite yëzing yaki bësip turup sözleng.</string>
+    <string name="desk_need_answer_foot">Töwen\'ge biwasite yëzing yaki bësip turup sözleng.</string>
+    <string name="desk_need_takeover_foot">Siz körünüshte chëkip bolghandin këyin, men dawamliq bëjirimen.</string>
+    <string name="desk_need_stop">Bu ishni toxtitish</string>
+    <string name="desk_tray_stop">Toxtitish</string>
+    <string name="chat_menu_tasks">Bu söhbetning wezipiliri</string>
+    <string name="desk_tasks_empty">Bu söhbette tëxi ish tapshurulmidi.</string>
+    <string name="desk_card_earlier">Aldida yene %1$d qedem bar</string>
+    <string name="desk_card_detail">Jeryanni körüsh ›</string>
+    <string name="desk_pill_many">%1$d ish bëjiriliwatidu</string>
+    <string name="desk_pill_waiting">· %1$d ish sizni kütüwatidu</string>
+    <string name="desk_card_preparing">Teyyarliniwatidu</string>
+</resources>

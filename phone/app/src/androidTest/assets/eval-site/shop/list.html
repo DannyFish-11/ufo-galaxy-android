@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数码配件 - 青柠商城</title>
+<link rel="stylesheet" href="shop.css">
+<style>
+  .wrap { display: flex; max-width: 1100px; margin: 16px auto; gap: 16px; }
+  aside { width: 210px; background: #fff; padding: 14px; border-radius: 6px; align-self: flex-start; }
+  aside h4 { margin: 14px 0 6px; }
+  aside label { display: block; margin: 4px 0; }
+  .price input { width: 64px; height: 26px; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: none; background: none; padding: 0; font-size: 14px; }
+  .switch i { width: 36px; height: 20px; border-radius: 10px; background: #ccc; position: relative; display: inline-block; }
+  .switch i:after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 8px; background: #fff; top: 2px; left: 2px; transition: left .15s; }
+  .switch[aria-checked=true] i { background: #ff5000; }
+  .switch[aria-checked=true] i:after { left: 18px; }
+  section.list { flex: 1; }
+  .bar { background: #fff; padding: 10px 14px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .card { background: #fff; border-radius: 6px; padding: 12px; }
+  .card .img { height: 110px; background: linear-gradient(135deg, #f3f3f3, #e2e2e2); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #aaa; }
+  .card .name { margin: 8px 0 4px; height: 40px; overflow: hidden; }
+  .card .p { color: #ff5000; font-size: 18px; }
+  .card .s { color: #999; font-size: 12px; }
+  .card .out { color: #fff; background: #999; font-size: 12px; padding: 1px 6px; border-radius: 3px; }
+  .pager { text-align: center; margin: 16px 0; }
+  .pager a { display: inline-block; padding: 6px 12px; margin: 0 2px; background: #fff; border: 1px solid #ddd; cursor: pointer; }
+  .pager a.cur { background: #ff5000; color: #fff; border-color: #ff5000; }
+  #mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 50; }
+  #mask .box { background: #fff; width: 380px; padding: 24px; border-radius: 10px; position: relative; text-align: center; }
+  #mask .x { position: absolute; right: 10px; top: 8px; font-size: 22px; cursor: pointer; color: #999; }
+  #cookie { position: fixed; left: 0; right: 0; bottom: 0; background: #333; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 40; }
+  #cookie button { margin-left: 8px; padding: 6px 14px; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/">青柠商城</a> <span>数码配件</span></div>
+<div class="wrap">
+  <aside>
+    <h4>分类</h4>
+    <label><input type="checkbox" name="cat" value="耳机"> 耳机</label>
+    <label><input type="checkbox" name="cat" value="音箱"> 音箱</label>
+    <label><input type="checkbox" name="cat" value="充电器"> 充电器</label>
+    <label><input type="checkbox" name="cat" value="数据线"> 数据线</label>
+    <label><input type="checkbox" name="cat" value="智能手表"> 智能手表</label>
+    <h4>价格（元）</h4>
+    <div class="price"><input id="lo" aria-label="最低价" placeholder="最低"> - <input id="hi" aria-label="最高价" placeholder="最高"> <button id="go">确定</button></div>
+    <h4>服务</h4>
+    <button class="switch" id="stock" role="switch" aria-checked="false"><i></i>仅看有货</button>
+  </aside>
+  <section class="list">
+    <div class="bar">
+      <span id="count"></span>
+      <label>排序：<select id="sort">
+        <option value="def">综合排序</option>
+        <option value="sales">销量从高到低</option>
+        <option value="up">价格从低到高</option>
+        <option value="down">价格从高到低</option>
+      </select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</div>
+<div id="mask"><div class="box"><span class="x" id="close" role="button" aria-label="关闭">×</span><h3>订阅降价提醒</h3><p>留下手机号，第一时间获取优惠</p><input placeholder="手机号" style="width:220px;height:30px"><p><button>立即订阅</button></p></div></div>
+<div id="cookie"><span>我们使用 Cookie 改善购物体验，继续浏览即表示你同意。</span><span><button id="ok">同意</button><button id="need">仅必要 Cookie</button></span></div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  // 耳机写死(题目答案由它们定);其他分类按固定公式生成
+  var P = [
+    ['声迹 Pro 主动降噪耳机', '耳机', 899, 5320, true],
+    ['声迹 Air 3 无线耳机', '耳机', 279, 4210, false],
+    ['律动 S2 运动耳机', '耳机', 199, 3876, true],
+    ['律动 Buds 半入耳耳机', '耳机', 159, 3650, true],
+    ['青柠 N1 头戴式耳机', '耳机', 329, 4980, true],
+    ['青柠 Kid 儿童耳机', '耳机', 129, 1200, true],
+    ['回声 E5 有线耳机', '耳机', 59, 2890, true],
+    ['回声 E7 游戏耳机', '耳机', 299, 3790, true],
+    ['声迹 Lite 降噪耳机', '耳机', 349, 2100, true],
+    ['律动 Neck 挂脖耳机', '耳机', 239, 980, false],
+    ['回声 Bone 骨传导耳机', '耳机', 459, 1560, true],
+    ['青柠 Air 开放式耳机', '耳机', 289, 3912, false]
+  ];
+  var OTHERS = { '音箱': ['蓝牙音箱', '桌面音箱', '便携音箱'], '充电器': ['65W 氮化镓充电器', '20W 快充头', '三口充电器'], '数据线': ['编织快充线', 'Type-C 数据线', '三合一数据线'], '智能手表': ['运动手表', '儿童手表', '健康手表'] };
+  var brands = ['声迹', '律动', '青柠', '回声'];
+  var k = 0;
+  Object.keys(OTHERS).forEach(function (cat) {
+    for (var i = 0; i < 12; i++) {
+      k++;
+      var price = cat === '数据线' ? 19 + (k * 7) % 60 : cat === '充电器' ? 49 + (k * 13) % 150 : 99 + (k * 37) % 900;
+      P.push([brands[k % 4] + ' ' + String.fromCharCode(65 + i) + (k % 9 + 1) + ' ' + OTHERS[cat][i % 3], cat, price, 300 + (k * 731) % 9000, k % 5 !== 0]);
+    }
+  });
+  P = P.map(function (p, i) { return { id: i, name: p[0], cat: p[1], price: p[2], sales: p[3], stock: p[4] }; });
+  // 综合排序:打散,耳机不扎堆
+  var order = P.slice().sort(function (a, b) { return ((a.id * 7919) % 61) - ((b.id * 7919) % 61); });
+  var page = 1, PER = 12;
+  function filtered() {
+    var cats = Array.prototype.map.call(document.querySelectorAll('input[name=cat]:checked'), function (c) { return c.value; });
+    var lo = parseFloat($('lo').value), hi = parseFloat($('hi').value);
+    var only = $('stock').getAttribute('aria-checked') === 'true';
+    var list = order.filter(function (p) {
+      return (!cats.length || cats.indexOf(p.cat) >= 0) && (isNaN(lo) || p.price >= lo) && (isNaN(hi) || p.price <= hi) && (!only || p.stock);
+    });
+    var s = $('sort').value;
+    if (s === 'sales') list.sort(function (a, b) { return b.sales - a.sales; });
+    if (s === 'up') list.sort(function (a, b) { return a.price - b.price; });
+    if (s === 'down') list.sort(function (a, b) { return b.price - a.price; });
+    return list;
+  }
+  function render() {
+    var list = filtered();
+    var pages = Math.max(1, Math.ceil(list.length / PER));
+    if (page > pages) page = pages;
+    $('count').textContent = '共 ' + list.length + ' 件商品';
+    $('grid').innerHTML = '';
+    list.slice((page - 1) * PER, page * PER).forEach(function (p) {
+      var c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = '<div class="img">' + p.cat + '</div><div class="name"></div><div class="p">¥' + p.price + '</div><div class="s">已售 ' + p.sales + ' 件 ' + (p.stock ? '' : '<span class="out">暂时无货</span>') + '</div>';
+      c.querySelector('.name').textContent = p.name;
+      $('grid').appendChild(c);
+    });
+    $('pager').innerHTML = '';
+    for (var i = 1; i <= pages; i++) (function (n) {
+      var a = document.createElement('a');
+      a.textContent = n;
+      a.className = n === page ? 'cur' : '';
+      a.onclick = function () { page = n; render(); window.scrollTo(0, 0); };
+      $('pager').appendChild(a);
+    })(i);
+  }
+  document.querySelectorAll('input[name=cat]').forEach(function (c) { c.onchange = function () { page = 1; render(); }; });
+  $('go').onclick = function () { page = 1; render(); };
+  $('sort').onchange = function () { page = 1; render(); };
+  $('stock').onclick = function () { this.setAttribute('aria-checked', this.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); page = 1; render(); };
+  $('close').onclick = function () { $('mask').style.display = 'none'; };
+  $('ok').onclick = $('need').onclick = function () { $('cookie').remove(); };
+  setTimeout(function () { $('mask').style.display = 'flex'; }, 1500);
+  render();
+</script>
+</body>
+</html>

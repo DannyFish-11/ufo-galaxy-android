@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">Доступ к папкам</string>
+    <string name="device_dirs_group">Папки, которые Mika может читать</string>
+    <string name="device_dirs_entry">Доступ к папкам</string>
+    <string name="device_dirs_folder">Папки устройства</string>
+    <string name="device_dirs_add">Добавить папку</string>
+    <string name="device_dirs_available">Только чтение</string>
+    <string name="device_dirs_description">Описание папки</string>
+    <string name="device_dirs_download">Читать файлы из папки загрузок</string>
+    <string name="device_dirs_download_note">Mika может читать файлы непосредственно в Download, без вложенных папок. Требуется встроенный помощник.</string>
+    <string name="device_dirs_disconnected">Временно недоступно. Подключите встроенного помощника</string>
+    <string name="device_dirs_unreadable">Нет доступа</string>
+    <string name="device_dirs_repick">Выбрать снова</string>
+    <string name="device_dirs_remove">Убрать</string>
+    <string name="device_dirs_save">Сохранить</string>
+    <string name="device_dirs_cancel">Отмена</string>
+    <string name="device_dirs_footer">Mika может просматривать выбранные папки и искать в них файлы. При наличии прав на запись можно также сохранять текстовые файлы.</string>
+    <string name="device_dirs_write_failed">Не удалось сохранить настройки папок. Перезапустите приложение и повторите попытку.</string>
+    <string name="device_dirs_internal">Внутренняя память</string>
+    <string name="device_dirs_remove_hint">Закрыть Mika доступ к этой папке? Импортированные файлы останутся доступны.</string>
+    <string name="device_dirs_allow_write">Разрешить запись</string>
+    <string name="device_dirs_provider_read_only">Система разрешает только чтение этой папки.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="one">Папок: %1$d</item>
+        <item quantity="few">Папок: %1$d</item>
+        <item quantity="many">Папок: %1$d</item>
+        <item quantity="other">Папок: %1$d</item>
+    </plurals>
+</resources>

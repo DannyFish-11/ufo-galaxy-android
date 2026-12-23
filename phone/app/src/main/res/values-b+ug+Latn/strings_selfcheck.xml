@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="selfcheck_title">Maslishishchanliqni özini tekshürüsh</string>
+    <string name="selfcheck_intro">Texminen 1 minut. Bashqa epliringizni meshghulat qilmaydu, tengshekni özgertmeydu, torgha ulanmaydu. Tekshürüsh jeryanida mushu bette turung.</string>
+    <string name="selfcheck_start">Tekshürüshni bashlash</string>
+    <string name="selfcheck_again">Yene bir qëtim tekshürüsh</string>
+    <string name="selfcheck_cancel">Bikar qilish</string>
+    <string name="selfcheck_task_running">Wezipe dawamlishiwatidu, u axirlashqandin këyin tekshürüng.</string>
+    <string name="selfcheck_checks">Tekshürüsh türliri</string>
+    <string name="selfcheck_report">Doklat</string>
+    <string name="selfcheck_copy">Doklatni köchürüsh</string>
+    <string name="selfcheck_github">GitHub ta inkas qayturush</string>
+    <string name="selfcheck_copied">Doklat köchürüldi</string>
+    <string name="selfcheck_github_copied">Doklat köchürüldi, ëchilghan bettiki «özini tekshürüsh doklati» bölikige chaplang.</string>
+    <string name="selfcheck_report_note">Doklatta peqet üsküne tipi, sistëma neshri we her bir türning netijisila bar, hësabat, ep tizimliki we sizning mezmunliringizni öz ichige almaydu. Ewetishtin burun bir körüp chiqsingiz bolidu.</string>
+
+    <string name="selfcheck_check_device">Üsküne</string>
+    <string name="selfcheck_check_permissions">Ijazet</string>
+    <string name="selfcheck_check_helper">Ichki yardemchi</string>
+    <string name="selfcheck_check_display">Mewhum ëkran</string>
+    <string name="selfcheck_check_launch">Ep ëchish</string>
+    <string name="selfcheck_check_reading">Ëkran oqush</string>
+    <string name="selfcheck_check_actions">Chëkish we yëzish</string>
+    <string name="selfcheck_check_alive">Üzlüksiz ijra bolush</string>
+    <string name="selfcheck_check_main">Ëkraningizgha dexli qilmasliq</string>
+    <string name="selfcheck_check_browser">Ichki torkörgü</string>
+    <string name="selfcheck_check_sandbox">Qum sanduqi</string>
+    <string name="selfcheck_check_copies">Qosh ep we xizmet arxipi</string>
+
+    <string name="selfcheck_status_pending">Kütüwatidu</string>
+    <string name="selfcheck_status_running">Tekshürülüwatidu</string>
+    <string name="selfcheck_status_pass">Ötti</string>
+    <string name="selfcheck_status_partial">Qismen ishletkili bolidu</string>
+    <string name="selfcheck_status_fail">Ötmidi</string>
+    <string name="selfcheck_status_skipped">Atlap ötüldi</string>
+
+    <string name="selfcheck_line_pending">Tëxi bashlanmidi</string>
+    <string name="selfcheck_line_running">Tekshürülüwatidu…</string>
+    <string name="selfcheck_line_pass">Normal</string>
+    <string name="selfcheck_line_needs">Atlap ötüldi: awwal «%1$s» din ötüsh kërek</string>
+    <string name="selfcheck_line_other">Ötmidi, tepsilatini doklattin körüng.</string>
+
+    <string name="selfcheck_advice_too_old">Sistëma Android 12 din töwen, tëlëfon meshghulatini ishletkili bolmaydu; söhbet, tor bet we qum sanduqini adettikidek ishletkili bolidu.</string>
+    <string name="selfcheck_advice_no_wireless">Sistëmida simsiz sazlash yoq, uning ornigha kompyutërdin USB arqiliq tëlëfon meshghulatini qozghatsingiz bolidu.</string>
+    <string name="selfcheck_advice_phone_unavailable">Bu muhitta tëlëfondiki eplerni meshghulat qilghili bolmaydu (ijadkar tallanmiliri we simsiz sazlash yoq); söhbet, tor bet, höjjet we hësablashni adettikidek ishletkili bolidu.</string>
+    <string name="selfcheck_advice_a11y_off">Qolayliq iqtidari ëchilmighan: Tengshek › Tëlëfon meshghulati din Mukaning qolayliq iqtidarini ëching.</string>
+    <string name="selfcheck_advice_a11y_restart">Qolayliq iqtidari ochuq, lëkin ijra bolmaywatidu: sistëma tengshikidin Mukaning qolayliq iqtidarini taqap qayta ëching.</string>
+    <string name="selfcheck_advice_notifications">Uqturushqa ijazet bërilmigen, wezipe ilgirilishi we «siz kërek» eskertishliri körünmeydu.</string>
+    <string name="selfcheck_advice_battery">Batarëye cheklimige uchrighan, Muka arqa supida toxtitiwëtilishi mumkin; Tengshek › Ijazetler tin cheklimini bikar qilsingiz bolidu.</string>
+    <string name="selfcheck_advice_setup">Ichki yardemchi ijra bolmaywatidu: awwal Tengshek › Tëlëfon meshghulati din tengsheshni tamamlap, andin yene bir qëtim tekshürüng.</string>
+    <string name="selfcheck_advice_display">Mukaning mewhum ëkranini qurghili bolmidi. Ichki yardemchini qayta ulighandin këyin qayta sinang; yenila bolmisa bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_root_helper">Ichki yardemchi root salahiyiti bilen ijra boluwatidu, Android bolsa root ning mewhum ëkran qurushigha yol qoymaydu. Shizuku da simsiz sazlash bilen qozghitishqa özgerting (root bilen qozghatmang); yaki Mukada «Ulinish usuli» ni «simsiz sazlash» qa özgerting.</string>
+    <string name="selfcheck_advice_focus">Mukaning mewhum ëkranining öz fokusi yoq, Muka arqa supida meshghulat qilghanda ëkraningizdiki kirgüzüsh fokusi qisqa waqit yoqap këtishi mumkin, ishlitishke tesir körsetmeydu.</string>
+    <string name="selfcheck_advice_launch">Bet Mukaning mewhum ëkranida ëchilmidi, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_on_main">Sistëma tengshiki Mukaning mewhum ëkranida emes, belki sizning ëkraningizda ëchildi, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_settings_in_use">Sistëma tengshiki sizning ëkraningizda ochuq turuwatidu, bu qedemde u ëchilmidi. Sistëma tengshikini taqighandin këyin yene bir qëtim tekshürüng.</string>
+    <string name="selfcheck_advice_read">Bettiki kontrollarni oqughili bolmidi. Mukaning qolayliq iqtidarini taqap qayta ëchip, yene bir qëtim tekshürüng.</string>
+    <string name="selfcheck_advice_blank">Mewhum ëkranning körünüshi pütünley qara yaki pütünley bosh, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_action">Bezi meshghulatlar ünüm bermidi (doklatqa qarang), bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_key_denied">Sistëma Mukaning kunupka bësishini (mesilen, qaytish kunupkisi) ret qildi: ichki yardemchining bu tëlëfonda kunupka bësishni kirgüzüsh ijaziti yoq.</string>
+    <string name="selfcheck_advice_frames">Mewhum ëkranning körünüshi bir azdin këyin midirlimay qaldi, wezipe toxtap qëlishi mumkin, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_main">Tekshürüsh jeryanida ëkraningizning mezmuni almashti. Eger siz izchil mushu bette turghan bolsingiz, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_no_webview">Sistëmida ishletkili bolidighan WebView yoq, ichki torkörgüni ishletkili bolmaydu. Sistëmining WebView zapchasini qachilisingiz yaki yëngilisingiz bolidu.</string>
+    <string name="selfcheck_advice_web">Ichki torkörgü yerlik sinaq bëtini oquyalmidi yaki chëkelmidi, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_sandbox_unsupported">Qum sanduqi peqet 64 bitliq ARM tëlëfonliridila bar.</string>
+    <string name="selfcheck_advice_sandbox_not_prepared">Qum sanduqining ijra muhiti tëxi teyyar emes, tunji qëtim wezipe uni ishletkende aptomatik teyyarlinidu; teyyar bolghandin këyin yene bir qëtim tekshürüng.</string>
+    <string name="selfcheck_advice_sandbox_failed">Qum sanduqidiki buyruq kütülgen netijini bermidi. «Ijra muhiti» din ijra muhitini eslige qayturghandin këyin qayta sinang.</string>
+    <string name="selfcheck_advice_timeout">Bu türge bek uzun waqit ketti. Yene bir qëtim tekshürüng; da\'im waqit ëship ketse bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_error">Bu türde xataliq körüldi, bizge inkas qayturung.</string>
+    <string name="selfcheck_advice_out_of_time">Pütkül tekshürüshning waqti tügidi, bu türni tekshürüshke ülgürmidi.</string>
+    <string name="selfcheck_advice_cancelled">Bikar qilindi.</string>
+
+    <string name="selfcheck_target_title">Muka özini tekshürüsh bëti</string>
+    <string name="selfcheck_target_note">Bu Mukaning özining sinaq bëti. Maslishishchanliq tekshürüshi mushu yerde chëkidu we yazidu, bashqa epliringizni meshghulat qilmaydu.</string>
+    <string name="selfcheck_target_taps">%1$d qëtim chëkildi</string>
+    <string name="selfcheck_target_button">Mëni chëking</string>
+    <string name="selfcheck_target_input">Bu yerge yëzing</string>
+    <string name="selfcheck_target_tick">Waqit hësablash %1$d</string>
+    <string name="selfcheck_target_row">%1$d-qur</string>
+
+    <string name="selfcheck_screen_off_start">Ëkran öchük halettiki tekshürüsh</string>
+    <string name="selfcheck_screen_off_wait">45 sëkunt ichide ëkranni öchürüng. Bixeter qulup tengshigen bolsingiz, tëlëfon quluplanghuche saqlang. Sinaq tamamlan\'ghandin këyin bu yerge qaytip netijini körüng.</string>
+    <string name="selfcheck_screen_off_interrupted">Sinaq jeryanida asasiy ëkran yorudi, tëlëfonning qulupi ëchildi yaki bashqa wezipe bashlandi.</string>
+    <string name="selfcheck_screen_off_no_lock">Ëkran öchük (bixeter qulup tengshelmigen)</string>
+    <string name="selfcheck_screen_off_lock">Ëkran öchürülüp quluplandi</string>
+    <string name="selfcheck_screen_off_capture">Mewhum ëkran kesmisi</string>
+    <string name="selfcheck_screen_off_no_app_window">Qolayliq mulazimiti mewhum ëkrandiki ep köznikini melum qilmidi</string>
+    <string name="selfcheck_screen_off_no_root">Ep közniki tëpildi, lëkin yiltiz tügünini oqughili bolmidi</string>
+    <string name="selfcheck_screen_off_no_settings_window">Qolayliq mulazimiti mewhum ëkrandiki tengshek köznikini melum qilmidi</string>
+    <string name="selfcheck_screen_off_no_elements">Tengshek köznikide oqughili bolidighan ëlëmënt yoq</string>
+    <string name="selfcheck_screen_off_tree_readable">Tengshek bëtining qolayliq iqtidari derixini oqughili bolidu</string>
+    <string name="selfcheck_screen_off_no_frame">Mewhum ëkranning körünüshi tapshuruwëlinmidi</string>
+    <string name="selfcheck_screen_off_black_frame">Mewhum ëkranning körünüshi qara</string>
+    <string name="selfcheck_screen_off_frame_readable">Mewhum ëkranning körünüshide körgili bolidighan mezmun bar</string>
+</resources>

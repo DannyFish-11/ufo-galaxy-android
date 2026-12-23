@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="relay_pair_title">إقران بوابة بعيدة</string>
+    <string name="relay_pair_sub">أنشئ رمز إقران في صفحة الويب الخاصة بالبوابة، ثم أدخل عنوانها والرمز أدناه.</string>
+    <string name="relay_gateway">البوابة</string>
+    <string name="relay_code">رمز الإقران</string>
+    <string name="relay_code_hint">رمز لمرة واحدة من بوابتك</string>
+    <string name="relay_pair">إقران البوابة</string>
+    <string name="relay_busy">يُرجى الانتظار…</string>
+    <string name="relay_enable">السماح بالوصول عن بُعد</string>
+    <string name="relay_disabled">تم الإقران. الوصول عن بُعد متوقف</string>
+    <string name="relay_online">البوابة متصلة. بانتظار طلبات CLI / MCP</string>
+    <string name="relay_connecting">جارٍ الاتصال بالبوابة البعيدة…</string>
+    <string name="relay_offline">انقطع الاتصال. يُعاد الاتصال تلقائيًا</string>
+    <string name="relay_unauthorized">انتهت صلاحية الإقران أو أُلغي. أعد إقران البوابة</string>
+    <string name="relay_copy_address">نسخ عنوان MCP</string>
+    <string name="relay_client_help">انسخ الإعدادات إلى عميل MCP على الكمبيوتر للاتصال.</string>
+    <string name="relay_unpair">إلغاء إقران البوابة</string>
+    <string name="relay_unpair_body">افصل هذا الهاتف عن البوابة. يلزم اتصال بالإنترنت. يظل رمز الوصول إلى الهاتف دون تغيير.</string>
+    <string name="relay_failed">تعذّر الإكمال. تحقق من عنوان البوابة واتصال الإنترنت ورمز الإقران. إذا تعذّر إلغاء الإقران، فالوصول متوقف؛ أعد المحاولة أو ألغِ تفويض الهاتف من البوابة.</string>
+    <string name="relay_pair_rejected">رفضت البوابة رمز الإقران هذا. قد يكون خاطئًا أو منتهي الصلاحية أو مستخدمًا من قبل. أنشئ رمزًا جديدًا في البوابة ثم أعد المحاولة.</string>
+    <string name="relay_pair_rate_limited">البوابة تستقبل طلبات إقران كثيرة جدًا ورفضت هذا الطلب. انتظر دقيقة ثم أعد المحاولة.</string>
+    <string name="relay_incompatible">حدّث Mika والبوابة إلى إصدارين متوافقين</string>
+    <string name="relay_intro">تحوّل البوابة إلى هاتفك طلبات CLI وMCP التي تُرسل عادةً عبر Wi-Fi / LAN لتمكين الوصول عن بُعد. انشرها على خادم عام تملكه قبل الإقران.</string>
+    <string name="relay_web_new_code">رمز جديد</string>
+    <string name="relay_web_approved">فُوِّض %1$s</string>
+    <string name="relay_web_used">استُخدم %1$s</string>
+    <string name="relay_web_remove">إزالة</string>
+    <string name="ts_starting">جارٍ الاتصال بـ Tailscale…</string>
+    <string name="ts_wait_funnel">تم تسجيل الدخول باسم %1$s، ولم يُفعَّل الوصول العام بعد</string>
+    <string name="ts_failed">خطأ في الاتصال، تجري إعادة المحاولة</string>
+    <string name="ts_login_title">سجّل الدخول إلى Tailscale</string>
+    <string name="ts_login_sub">سجّل الدخول أو أنشئ حسابًا (مجانًا) في المتصفح. سينضم هذا الهاتف إلى شبكة Tailscale الخاصة بك.</string>
+    <string name="ts_login">تسجيل الدخول</string>
+    <string name="ts_funnel">تفعيل</string>
+    <string name="ts_logout">تسجيل الخروج من Tailscale</string>
+    <string name="ts_logout_body">سيخرج هذا الهاتف من شبكة Tailscale الخاصة بك، ويتوقف عنوانه عن العمل، ويتوقف الوصول عن بُعد. وتُلغى أيضًا تفويضات الذكاء الاصطناعي على الويب.</string>
+    <string name="ts_cancel">ليس الآن</string>
+    <string name="ts_funnel_pending">بقيت خطوة</string>
+    <string name="ts_funnel_body">سجّلت الدخول باسم %1$s. في الصفحة التي فُتحت، اضغط «Enable Funnel» ليحصل هذا الهاتف على عنوان عام. تفعل ذلك مرة واحدة فقط.</string>
+    <string name="ts_ready_title">يمكن الوصول إليه من أي مكان</string>
+    <string name="ts_ready_sub">عبر Tailscale · %1$s</string>
+    <string name="ts_logout_sub">يوقف الاتصال عن بُعد ويلغي تفويضات الذكاء الاصطناعي على الويب</string>
+    <string name="relay_use_gateway">استخدم خادمك (بوابة مستضافة ذاتيًا)</string>
+    <string name="relay_use_tailscale">استخدم Tailscale بدلًا من ذلك</string>
+</resources>

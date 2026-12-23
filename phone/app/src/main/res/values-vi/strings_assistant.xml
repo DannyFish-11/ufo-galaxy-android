@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Hỏi Mika…</string>
+    <string name="assistant_this_screen">màn hình này</string>
+    <string name="assistant_screen_reading">Đang đọc màn hình…</string>
+    <string name="assistant_screen_of">Sẽ gửi màn hình %1$s</string>
+    <string name="assistant_screen_dropped">Sẽ không gửi màn hình %1$s</string>
+    <string name="assistant_screen_blocked">Không xem được màn hình %1$s</string>
+    <string name="assistant_screen_remove">Không gửi</string>
+    <string name="assistant_screen_add">Gửi màn hình</string>
+    <string name="assistant_share_blocked">%1$s chưa được chia sẻ với Mika</string>
+    <string name="assistant_mic">Giữ để nói, chạm để đọc chính tả</string>
+    <string name="assistant_role_title">Trợ lý kỹ thuật số mặc định</string>
+    <string name="assistant_role_on">Nhấn giữ nút nguồn hoặc nút màn hình chính để gọi Mika cùng màn hình hiện tại</string>
+    <string name="assistant_role_off">Đặt Mika làm trợ lý kỹ thuật số mặc định để gọi bằng nhấn giữ, không cần viên nang</string>
+    <string name="assistant_role_held">Bật</string>
+    <string name="assistant_role_not_held">Tắt</string>
+    <string name="assistant_role_set_now">Đặt bằng trình trợ giúp tích hợp</string>
+    <string name="assistant_role_set_failed">Không đặt được. Hãy chọn Mika trong cài đặt hệ thống.</string>
+</resources>

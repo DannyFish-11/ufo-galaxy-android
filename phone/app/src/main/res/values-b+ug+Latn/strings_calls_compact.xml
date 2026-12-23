@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_auto_standby_short">Teyyar turuwatidu</string>
+    <string name="calls_none_added">Qoshulmighan</string>
+    <string name="calls_not_set">Tengshelmigen</string>
+    <string name="calls_numbers_count">%1$d nomur</string>
+    <string name="calls_scope_all_short">Barliq kelgen chaqiriqlar</string>
+    <string name="calls_scope_strangers_short">Natonush nomurlar</string>
+    <string name="calls_allowlist_empty_short">Tizimlik quruq</string>
+    <string name="calls_list_count_short">Tizimlikte %1$d nomur</string>
+    <string name="calls_task_more">So\'allar, qoshumche ehwal, wede qilishqa bolmaydighanlar</string>
+</resources>

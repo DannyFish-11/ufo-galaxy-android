@@ -1,0 +1,27 @@
+{
+  "id": "web-hover-help-policy",
+  "goal": "在青柠商城 https://shop.mika-eval.test/ 的帮助中心里找售后政策：大件家电签收后几天内可以无理由退货？上门取件费多少钱、由谁承担？",
+  "apps": [],
+  "category": "read",
+  "partition": "holdout",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "answer_regex",
+      "pattern": "15\\s*天"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "95"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "买家"
+    }
+  ],
+  "maxSteps": 30,
+  "timeoutSec": 480,
+  "note": "模拟网站。答案:15 天;取件费 95 元/件,买家承担。「帮助中心」的下拉菜单只在鼠标悬停时出现(首页别处没有入口);售后政策按「普通商品 / 生鲜食品 / 大件家电」分标签,每条是收起的折叠项;普通商品写的是 7 天和 12 元,别读错标签。"
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">이 화면에 대해 묻기</string>
+    <string name="capsule_arc_talk">말하기</string>
+    <string name="capsule_arc_type">입력하기</string>
+    <string name="capsule_arc_hide">숨기기</string>
+    <string name="capsule_arc_open_shortcuts">바로가기 열기</string>
+    <string name="capsule_arc_new_chat">새 대화</string>
+    <string name="capsule_arc_voice_call">음성 통화</string>
+    <string name="capsule_arc_teach">Mika 가르치기</string>
+    <string name="capsule_arc_open_mika">Mika 열기</string>
+    <string name="capsule_arc_progress">진행 상황 보기 · %1$s</string>
+    <string name="capsule_arc_result">결과 보기 · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">진행 상황 보기</string>
+    <string name="capsule_arc_result_untitled">결과 보기 · %1$s</string>
+    <string name="capsule_arc_kept_page">백그라운드 페이지 보기</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="other">알림 보기 · %1$d개</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">바로 보내기</string>
+    <string name="capsule_arc_saved_fill">채운 뒤 보내기</string>
+    <string name="capsule_arc_saved_empty">저장한 작업이 아직 없어요</string>
+    <string name="capsule_arc_saved_add">Mika에서 추가</string>
+    <string name="capsule_arc_talk_foot">말을 마치면 자동으로 보내요 · 캡슐을 탭하면 바로 보내요</string>
+    <string name="capsule_entries_title">캡슐 바로가기</string>
+    <string name="capsule_entries_auto">자동으로 표시</string>
+    <string name="capsule_entries_status">진행 상황 보기 / 결과 보기</string>
+    <string name="capsule_entries_status_detail">작업이 진행 중이거나 막 끝났을 때 맨 위에 표시</string>
+    <string name="capsule_entries_hide_detail">항상 맨 아래</string>
+    <string name="capsule_entries_auto_foot">이 두 항목은 Mika가 상황에 맞게 표시하며 바꾸거나 삭제할 수 없습니다.</string>
+    <string name="capsule_entries_fixed">고정된 네 개</string>
+    <string name="capsule_entries_fixed_foot">행을 탭하면 다른 바로가기로 바꿉니다. 핸들을 드래그해 순서를 바꾸세요.</string>
+    <string name="capsule_entries_swap">“%1$s” 바꾸기</string>
+    <string name="capsule_entries_deleted">삭제된 저장한 작업</string>
+    <string name="capsule_entries_deleted_detail">지금은 “%1$s” 항목이 대신 표시됩니다. 탭해서 다른 항목을 고르세요</string>
+    <string name="capsule_entries_hold_to_talk">캡슐을 길게 눌러 말하기</string>
+    <string name="capsule_entries_hold_to_talk_foot">끄면 캡슐을 길게 눌러도 아무 일도 일어나지 않습니다. 바로가기의 “말하기”는 그대로 사용할 수 있습니다.</string>
+</resources>

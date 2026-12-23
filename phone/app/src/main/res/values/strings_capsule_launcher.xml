@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">Ask about this screen</string>
+    <string name="capsule_arc_talk">Talk</string>
+    <string name="capsule_arc_type">Type</string>
+    <string name="capsule_arc_hide">Hide</string>
+    <string name="capsule_arc_open_shortcuts">Open shortcuts</string>
+    <string name="capsule_arc_new_chat">New chat</string>
+    <string name="capsule_arc_voice_call">Voice call</string>
+    <string name="capsule_arc_teach">Teach Mika</string>
+    <string name="capsule_arc_open_mika">Open Mika</string>
+    <string name="capsule_arc_progress">See progress · %1$s</string>
+    <string name="capsule_arc_result">See result · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">See progress</string>
+    <string name="capsule_arc_result_untitled">See result · %1$s</string>
+    <string name="capsule_arc_kept_page">See background page</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="one">See reminders · %1$d</item>
+        <item quantity="other">See reminders · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">Send now</string>
+    <string name="capsule_arc_saved_fill">Fill in first</string>
+    <string name="capsule_arc_saved_empty">No saved tasks yet</string>
+    <string name="capsule_arc_saved_add">Add some in Mika</string>
+    <string name="capsule_arc_talk_foot">Sends when you stop talking · tap the capsule to send now</string>
+    <string name="capsule_entries_title">Capsule shortcuts</string>
+    <string name="capsule_entries_auto">Shows up on its own</string>
+    <string name="capsule_entries_status">See progress / See result</string>
+    <string name="capsule_entries_status_detail">At the top while a task is running or just finished</string>
+    <string name="capsule_entries_hide_detail">Always at the bottom</string>
+    <string name="capsule_entries_auto_foot">Mika places these two itself. They cannot be swapped or removed.</string>
+    <string name="capsule_entries_fixed">Your four shortcuts</string>
+    <string name="capsule_entries_fixed_foot">Tap a row to swap it for another shortcut. Drag the handle to reorder.</string>
+    <string name="capsule_entries_swap">Replace “%1$s” with</string>
+    <string name="capsule_entries_deleted">Deleted saved task</string>
+    <string name="capsule_entries_deleted_detail">The capsule shortcuts show “%1$s” here for now. Tap to pick another.</string>
+    <string name="capsule_entries_hold_to_talk">Hold capsule to talk</string>
+    <string name="capsule_entries_hold_to_talk_foot">When off, holding the capsule does nothing. Talk in the shortcuts still works.</string>
+</resources>

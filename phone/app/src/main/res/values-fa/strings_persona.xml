@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">شخصیت</string>
+    <string name="persona_default">پیش‌فرض</string>
+    <string name="persona_default_sub">شیوهٔ همیشگی صحبت کردن میکا</string>
+    <string name="persona_prompt">دستورها</string>
+    <string name="persona_prompt_hint">لحن، طول پاسخ، واژه‌گزینی، قالب‌بندی…</string>
+    <string name="persona_counter">%1$d نویسه</string>
+    <string name="persona_prompt_too_long">دستورها بیش از حد طولانی‌اند (حداکثر %1$d نویسه).</string>
+    <string name="persona_save_failed">ذخیرهٔ شخصیت ممکن نشد.</string>
+    <string name="persona_style_base">سبک و لحن پایه</string>
+    <string name="persona_base_crisp">موجز</string>
+    <string name="persona_base_warm">صمیمی</string>
+    <string name="persona_base_playful">شوخ‌طبع</string>
+    <string name="persona_opt_emoji">شکلک</string>
+    <string name="persona_opt_length">طول پاسخ</string>
+    <string name="persona_opt_progress">توضیح پیشرفت کار</string>
+    <string name="persona_level_less">کمتر</string>
+    <string name="persona_level_default">پیش‌فرض</string>
+    <string name="persona_level_more">بیشتر</string>
+    <string name="persona_length_less">کوتاه‌تر</string>
+    <string name="persona_length_more">مفصل‌تر</string>
+    <string name="persona_progress_less">کوتاه</string>
+    <string name="persona_progress_more">مفصل</string>
+    <string name="persona_base_crisp_sub">اول نتیجه، جمله‌های کوتاه، بدون تعارف</string>
+    <string name="persona_base_warm_sub">طبیعی، مثل یک آشنا؛ بدون زیاده‌روی</string>
+    <string name="persona_base_playful_sub">کمی سبک‌تر، با چاشنی شوخ‌طبعی</string>
+    <string name="persona_opt_length_about">طول پاسخ پس از انجام کار.</string>
+    <string name="persona_opt_progress_about">اینکه جملهٔ کنار هر مرحله هنگام کار چقدر توضیح بدهد.</string>
+    <string name="persona_my_style">سبک من</string>
+    <string name="persona_adjusted">تنظیم‌شده</string>
+    <string name="persona_applies_note">فقط شیوهٔ حرف‌زدن میکا را تغییر می‌دهد و از پیام بعدی اعمال می‌شود.</string>
+    <string name="persona_nickname">لقب</string>
+    <string name="persona_nickname_about">نامی که میکا برای اشاره به خودش به کار می‌برد. اگر خالی بماند همان میکا است. نام برنامه تغییر نمی‌کند.</string>
+    <string name="persona_nickname_invalid">حداکثر %1$d نویسه: فقط حرف، رقم و فاصله.</string>
+</resources>

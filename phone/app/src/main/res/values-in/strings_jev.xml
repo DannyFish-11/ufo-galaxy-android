@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">Model keputusan · Jev</string>
+    <string name="jev_enabled">Gunakan model keputusan</string>
+    <string name="jev_privacy">Saat aktif, permintaan dan percakapan terbaru Anda dikirim ke penyedia ini. Jika gagal, Mika kembali ke model yang ada.</string>
+    <string name="jev_provider">Penyedia</string>
+    <string name="jev_endpoint">Endpoint</string>
+    <string name="jev_model">ID model</string>
+    <string name="jev_endpoint_note">Masukkan URL endpoint lengkap; HTTPS wajib kecuali untuk layanan lokal.</string>
+    <string name="jev_invalid">Masukkan endpoint dan ID model yang valid. Mengaktifkan atau menguji juga memerlukan kunci API.</string>
+    <string name="jev_apply_note">Setelah disimpan, berlaku mulai tugas baru.</string>
+    <string name="jev_test">Uji koneksi</string>
+    <string name="jev_test_note">Hanya mengirim salam tetap — bukan percakapan, layar, atau memori Anda.</string>
+    <string name="jev_details">Preset Google memakai Gemini Developer API (generativelanguage.googleapis.com) dengan model gemini-decision-1; hingga 1.000 pertanyaan, konteks 256K. API key disimpan terenkripsi di ponsel ini. Model utama, visi, dan ringan tetap diatur terpisah dan tidak terpengaruh di sini.</string>
+    <string name="jev_test_success">Koneksi berfungsi dan pilihan pengujian benar.</string>
+    <string name="jev_test_failed">Pengujian gagal. Periksa endpoint, model, kunci API, dan jaringan.</string>
+    <string name="jev_saved">Tersimpan. Tugas baru akan menggunakan pengaturan ini.</string>
+    <string name="jev_save_failed">Tidak dapat menyimpan. Pengaturan yang sebelumnya disimpan tidak berubah.</string>
+    <string name="jev_google_endpoint_note">Kosongkan key untuk memakai key Gemini dari Model. US$0,10 per 1 jt token input; output gratis.</string>
+    <string name="jev_aiplatform_unsupported">Endpoint Google Cloud AI Platform (aiplatform.googleapis.com) tidak didukung. Gunakan Gemini Developer API (generativelanguage.googleapis.com) dengan kunci Gemini API.</string>
+</resources>

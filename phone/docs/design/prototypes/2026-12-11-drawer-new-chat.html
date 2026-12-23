@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>侧栏 demo：新对话按钮挪到搜索框右边</title>
+<!--
+  提议：侧栏左上角标志旁的新对话按钮，挪到搜索框右边，和搜索、对话列表放在一起。
+  搜索中按钮藏起来、搜索框占满；还没有对话（不显示搜索框）时这一行只留按钮，靠右。
+-->
+<style>
+:root{--bg:#fff;--fill:rgba(0,0,0,.039);--ink:#1C1C1E;--ink2:#5F6068;--ink3:#9A9BA3;--hair:rgba(0,0,0,.07);--accent:#0A7CFF;--ok:#1F9D55;
+  --page:#E8E8EC;--pageInk:#1C1C1E;--pageInk2:#5F6068;--pageCard:#fff;--bezel:#111;--mark:#0A7CFF;--markSoft:rgba(10,124,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--pageInk);font-family:-apple-system,"PingFang SC","Noto Sans SC","Roboto","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1800px;margin:0 auto;padding:28px 28px 60px}
+h1{font-size:22px;line-height:30px;font-weight:700}
+.lead{font-size:13.5px;line-height:21px;color:var(--pageInk2);margin:6px 0 18px;max-width:1000px}
+.ctl{display:flex;gap:14px;align-items:center;margin-bottom:20px;font-size:13px;color:var(--pageInk2)}
+.seg{display:inline-flex;background:rgba(0,0,0,.06);border-radius:10px;padding:2px}
+.seg button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 12px;border-radius:8px;cursor:pointer;color:var(--pageInk)}
+.seg button.on{background:var(--pageCard);box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-size:13px;font-weight:600;color:var(--pageInk2)}
+.cap em{font-style:normal;font-weight:400}
+.phone{width:390px;height:844px;border-radius:48px;padding:10px;background:var(--bezel);box-shadow:0 30px 70px rgba(0,0,0,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:22px}
+.sb{position:relative;z-index:5;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:600}
+.navh{position:absolute;bottom:7px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:4px;background:var(--ink);opacity:.85;z-index:40}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.drawer{position:absolute;top:44px;bottom:0;left:0;width:328px;background:var(--bg);z-index:2}
+.peek{position:absolute;top:0;bottom:0;left:328px;right:0;background:#fafafa;border-left:1px solid var(--hair)}
+.dh{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 14px 0 16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.logo i{width:32px;height:32px;border-radius:9px;background:#111;display:block;position:relative}
+.logo i:after{content:"";position:absolute;left:8px;top:9px;width:16px;height:11px;border:3px solid #fff;border-top:0;border-radius:0 0 3px 3px}
+.circ{width:40px;height:40px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 12px 8px}
+.grid div{height:62px;border-radius:14px;background:var(--fill);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11.5px;line-height:14px}
+.grid svg.i{width:20px;height:20px}
+.srow{display:flex;gap:8px;align-items:center;padding:2px 12px 8px}
+.search{flex:1;height:44px;border-radius:12px;border:1px solid var(--hair);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink3);font-size:15px;min-width:0}
+.search svg.i{width:18px;height:18px}
+.search.typing{border-color:var(--accent);color:var(--ink)}
+.search.typing b{font-weight:400}
+.search.typing b:after{content:"";display:inline-block;width:1.5px;height:17px;background:var(--accent);vertical-align:-3px;margin-left:1px}
+.newbtn{width:44px;height:44px;border-radius:12px;background:var(--fill);display:flex;align-items:center;justify-content:center;flex:none}
+.newbtn svg.i{width:21px;height:21px}
+.mark{outline:2px solid var(--mark);outline-offset:2px}
+.filters{display:flex;gap:6px;padding:0 14px 6px}
+.filters span{font-size:13px;padding:4px 12px;border-radius:14px;background:var(--fill);color:var(--ink2)}
+.filters span.on{background:#111;color:#fff}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink3);padding:12px 18px 4px}
+.lbl span{color:var(--ink2)}
+.rec div{display:flex;justify-content:space-between;padding:0 18px;height:46px;align-items:center;font-size:16px}
+.rec div i{font-style:normal;color:var(--ink3);font-size:13px}
+.rec em{font-style:normal;background:rgba(255,200,0,.35);border-radius:3px}
+.empty{padding:30px 22px;color:var(--ink3);font-size:14px;line-height:21px;text-align:center}
+.foot{position:absolute;bottom:0;left:0;right:0;height:78px;background:var(--bg);border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;padding:0 18px 14px}
+.foot b{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px}
+.foot span{font-size:13px;color:var(--ink2)}
+.foot span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.notes{background:var(--pageCard);border-radius:16px;padding:16px 18px;font-size:13px;line-height:20px;max-width:1000px;margin-top:28px}
+.notes h3{font-size:13.5px;margin:10px 0 4px}
+.notes h3:first-child{margin-top:0}
+.notes ul{padding-left:18px;color:var(--pageInk2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>侧栏：新对话按钮挪到搜索框右边</h1>
+  <p class="lead">顶上只留标志；新对话和搜索、对话列表放在一起，拇指也够得着。四台手机：现在、改后、改后正在搜索、改后还没有任何对话。</p>
+  <div class="ctl">蓝框标出按钮：<span class="seg" id="mk"><button class="on" data-v="1">标出</button><button data-v="0">不标</button></span></div>
+  <div class="row">
+    <div class="col"><div class="cap">现在</div><div class="phone"><div class="scr" id="a"></div></div></div>
+    <div class="col"><div class="cap">改后</div><div class="phone"><div class="scr" id="b"></div></div></div>
+    <div class="col"><div class="cap">改后 · <em>正在搜索（按钮藏起来）</em></div><div class="phone"><div class="scr" id="c"></div></div></div>
+    <div class="col"><div class="cap">改后 · <em>还没有对话（没有搜索框）</em></div><div class="phone"><div class="scr" id="d"></div></div></div>
+  </div>
+  <div class="notes">
+    <h3>规则</h3>
+    <ul>
+      <li>新对话按钮在搜索框右边，和搜索框一样高（44dp）的圆角方块，浅灰底，和上面的格子一套。</li>
+      <li>正在搜索（输入框有字或在输入）时按钮藏起来，搜索框占满整行；退出搜索再出现。</li>
+      <li>还没有任何对话时不显示搜索框（没东西可搜），这一行只留按钮，靠右。</li>
+      <li>多选、看归档时和现在一样，这一行整个收起。</li>
+      <li>顶上标志那一行只剩标志和 Mika。</li>
+    </ul>
+  </div>
+</div>
+<script>
+const P={
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ apps:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+ clip:'<path d="M20 11.5l-7.8 7.8a5 5 0 01-7.1-7.1l8.2-8.2a3.3 3.3 0 014.7 4.7l-8.2 8.2a1.7 1.7 0 01-2.4-2.4l7.4-7.4"/>',
+ star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5z"/>',
+ hand:'<path d="M8 13V6.5a1.5 1.5 0 013 0V11M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7.5c0 3.6-2.6 6.5-6 6.5-2.3 0-3.7-1-5-3l-2.2-3.6a1.5 1.5 0 012.6-1.5L8 13"/>',
+ handset:'<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 006 6l1.5-2 4 1.5v3a2 2 0 01-2 2A16 16 0 014.5 5.5a2 2 0 012-2z"/>',
+ heart:'<path d="M12 19.5s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10-7.5 10z"/>',
+ edit:'<path d="M4 20h16M6 16.5L15.5 7l2.5 2.5L8.5 19H6z"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.3 1.6-1.4 2.4 1.4 2.4-2.3 1.6-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.3-1.6 1.4-2.4-1.4-2.4 2.3-1.6.6-2.7 2.7.6z"/>',
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+let mark=true;
+const tiles=[['clock','定时任务'],['apps','小应用'],['clip','文件'],['star','常用任务'],['globe','浏览器'],['hand','教 Mika'],['handset','AI 电话'],['heart','记忆与技能']];
+const grid=`<div class="grid">${tiles.map(([i,t])=>`<div>${ic(i)}${t}</div>`).join('')}</div>`;
+const recent=['查看手机电量','查看设置各项状态','屏幕亮度调整','查看电池电量','每日八点天气查询计划','明早6点查手机电量','每日早8点天气提醒','应用存储占用排名','青柠商城售后政策查询'];
+const rec=n=>'<div class="lbl">项目<span>＋ 新建项目</span></div><div class="lbl">最近</div><div class="rec">'+recent.slice(0,n).map((t,i)=>`<div>${t}<i>${i?'昨天':'0:16'}</i></div>`).join('')+'</div>';
+const foot=`<div class="foot"><b>${ic('gear')}设置</b><span>一切就绪</span></div>`;
+const logo='<div class="logo"><i></i>Mika</div>';
+const m=()=>mark?' mark':'';
+const frame=inner=>`<div class="sb"><span>00:47</span><span>100</span></div><div class="peek"></div><div class="drawer">${inner}${foot}</div><div class="navh"></div>`;
+function render(){
+  a.innerHTML=frame(`<div class="dh">${logo}<div class="circ${m()}">${ic('edit')}</div></div>${grid}<div class="srow"><div class="search">${ic('search')}搜索对话</div></div>${rec(9)}`);
+  b.innerHTML=frame(`<div class="dh">${logo}</div>${grid}<div class="srow"><div class="search">${ic('search')}搜索对话</div><div class="newbtn${m()}">${ic('edit')}</div></div>${rec(9)}`);
+  c.innerHTML=frame(`<div class="dh">${logo}</div>${grid}<div class="srow"><div class="search typing">${ic('search')}<b>电量</b></div></div>
+    <div class="filters"><span class="on">全部</span><span>未归档</span><span>已归档</span></div>
+    <div class="rec"><div><span>查看手机<em>电量</em></span><i>0:16</i></div><div><span>查看电池<em>电量</em></span><i>昨天</i></div><div><span>明早6点查手机<em>电量</em></span><i>昨天</i></div></div>`);
+  d.innerHTML=frame(`<div class="dh">${logo}</div>${grid}<div class="srow" style="justify-content:flex-end"><div class="newbtn${m()}">${ic('edit')}</div></div><div class="empty">还没有对话</div>`);
+}
+const [a,b,c,d]=['a','b','c','d'].map(id=>document.getElementById(id));
+document.querySelectorAll('#mk button').forEach(btn=>btn.onclick=()=>{mark=btn.dataset.v==='1';document.querySelectorAll('#mk button').forEach(x=>x.classList.toggle('on',x===btn));render()});
+render();
+</script>
+</body>
+</html>

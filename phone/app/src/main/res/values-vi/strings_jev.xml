@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">Mô hình quyết định</string>
+    <string name="jev_enabled">Dùng mô hình quyết định</string>
+    <string name="jev_privacy">Khi bật, yêu cầu và cuộc trò chuyện gần đây của bạn được gửi tới nhà cung cấp này. Nếu lỗi, Mika quay về mô hình cũ.</string>
+    <string name="jev_provider">Nhà cung cấp</string>
+    <string name="jev_endpoint">Endpoint</string>
+    <string name="jev_model">ID mô hình</string>
+    <string name="jev_endpoint_note">Nhập URL endpoint đầy đủ; bắt buộc HTTPS trừ dịch vụ trên máy.</string>
+    <string name="jev_google_endpoint_note">Để trống key thì dùng lại key Gemini trong Mô hình. 0,10 USD mỗi 1 triệu token đầu vào; đầu ra miễn phí.</string>
+    <string name="jev_invalid">Nhập endpoint và ID mô hình hợp lệ. Bật hoặc kiểm tra cũng cần khóa API.</string>
+    <string name="jev_aiplatform_unsupported">Endpoint Google Cloud AI Platform (aiplatform.googleapis.com) không được hỗ trợ. Dùng Gemini Developer API (generativelanguage.googleapis.com) với khóa API Gemini.</string>
+    <string name="jev_apply_note">Sau khi lưu, áp dụng từ các tác vụ mới.</string>
+    <string name="jev_test">Kiểm tra kết nối</string>
+    <string name="jev_test_note">Chỉ gửi một lời chào cố định — không gửi cuộc trò chuyện, màn hình hay ký ức của bạn.</string>
+    <string name="jev_details">Mẫu sẵn Google dùng Gemini Developer API (generativelanguage.googleapis.com) với mô hình gemini-decision-1; tối đa 1.000 câu hỏi, ngữ cảnh 256K. API key được lưu mã hóa trên điện thoại này. Mô hình chính, mô hình xem ảnh và mô hình nhẹ vẫn cấu hình riêng, không bị ảnh hưởng ở đây.</string>
+    <string name="jev_test_success">Kết nối hoạt động; lựa chọn tổng hợp đã đúng.</string>
+    <string name="jev_test_failed">Kiểm tra thất bại. Kiểm tra endpoint, mô hình, khóa API và mạng.</string>
+    <string name="jev_saved">Đã lưu. Tác vụ mới sẽ dùng các cài đặt này.</string>
+    <string name="jev_save_failed">Không thể lưu. Cài đặt đã lưu trước đó của bạn không thay đổi.</string>
+</resources>

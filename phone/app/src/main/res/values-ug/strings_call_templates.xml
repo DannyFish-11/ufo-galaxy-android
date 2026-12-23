@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">سۆزلىشىش قېلىپلىرى</string>
+    <string name="call_templates_intro">دائىم قىلىدىغان ھەر بىر تۈردىكى تېلېفون ئۈچۈن بىردىن ساقلاڭ. سىرتقا تېلېفون قىلىش بېتىدە بىرنى تاللىسىڭىز ۋەزىپە نىشانغا تولدۇرۇلىدۇ، ئاندىن بۇ قېتىمقى ئەھۋالغا قاراپ ئۆزگەرتىسىز؛ مۇكانى بىۋاسىتە مەلۇم بىر قېلىپ بىلەن تېلېفون قىلىشقا بۇيرۇسىڭىزمۇ بولىدۇ.</string>
+    <string name="call_templates_add">يېڭى قېلىپ قۇرۇش</string>
+    <string name="call_templates_edit">قېلىپنى تەھرىرلەش</string>
+    <string name="call_templates_name">نامى</string>
+    <string name="call_templates_task">بۇ تېلېفوندا پۈتتۈرىدىغان ئىش</string>
+    <string name="call_templates_scene">تېلېفون تۈرى</string>
+    <string name="call_templates_scene_note">مۇكا بۇ تۈردىكى تېلېفونلاردا قارشى تەرەپ دائىم سورايدىغان ئىشلارنى ئالدىن ئويلاپ قويىدۇ.</string>
+    <string name="call_templates_number">ئالدىن ساقلانغان نومۇر (ئىختىيارىي)</string>
+    <string name="call_templates_delete">قېلىپنى ئۆچۈرۈش</string>
+    <string name="call_templates_delete_confirm">«%1$s» نى ئۆچۈرەمسىز؟</string>
+    <string name="call_templates_save_failed">قېلىپنى ساقلىغىلى بولمىدى.</string>
+    <string name="call_templates_load_failed">ساقلانغان قېلىپلارنى ئوقۇغىلى بولمىدى، ھازىرچە ئۆزگەرتكىلى بولمايدۇ.</string>
+    <string name="call_scene_none">باشقا</string>
+    <string name="call_scene_restaurant">ئاشخانا</string>
+    <string name="call_scene_salon">چاچ ياساش</string>
+    <string name="call_scene_hotel">مېھمانخانا</string>
+    <string name="call_scene_delivery">يوللانما</string>
+    <string name="call_scene_clinic">دوختۇرخانا</string>
+    <string name="call_scene_cancellation">ئەزالىقنى بىكار قىلىش</string>
+    <string name="call_scene_repair">رېمونتقا مەلۇم قىلىش</string>
+    <string name="call_scene_car_service">ماشىنا ئاسراش</string>
+    <string name="calls_task_template">سۆزلىشىش قېلىپى</string>
+    <string name="calls_task_template_pick">بىرنى تاللاش</string>
+    <string name="calls_task_template_new">يېڭى قۇرۇش</string>
+    <string name="calls_task_template_sheet">بىر قېلىپنى تاللاڭ، ۋەزىپە نىشانغا تولدۇرۇلىدۇ، يەنە ئۆزگەرتكىلىمۇ بولىدۇ.</string>
+    <string name="calls_task_template_search">قېلىپ ئىزدەش</string>
+    <string name="calls_task_template_manage">قېلىپلارنى باشقۇرۇش</string>
+    <string name="calls_task_template_clear_scene">تېلېفون تۈرىنى ئىشلەتمەسلىك</string>
+    <string name="calls_task_template_replace_title">«%1$s» گە ئالماشتۇرامسىز؟</string>
+    <string name="calls_task_template_replace_body">يېزىپ بولغان نىشان ۋە قوشۇمچە تاپشۇرۇقلار بۇ قېلىپنىڭ ۋەزىپىسىگە ئالماشتۇرۇلىدۇ.</string>
+    <string name="calls_task_template_replace_number">نومۇرمۇ %1$s غا ئالماشتۇرۇلسۇن</string>
+    <string name="calls_task_template_use">ئالماشتۇرۇش</string>
+    <string name="calls_pick_contact">ئالاقىداشلاردىن تاللاش</string>
+    <string name="calls_pick_contact_none">بۇ تېلېفوندا ئالاقىداش تاللىغۇچ يوق، نومۇرنى قولدا كىرگۈزۈڭ.</string>
+    <string name="calls_pick_contact_unusable">مۇكا %1$s غا تېلېفون قىلالمايدۇ: پەقەت 7–15 خانىلىق ئادەتتىكى نومۇرلارغىلا تېلېفون قىلىدۇ، جىددىي نومۇرلار ۋە قىسقا نومۇرلارغا تېلېفون قىلمايدۇ.</string>
+</resources>

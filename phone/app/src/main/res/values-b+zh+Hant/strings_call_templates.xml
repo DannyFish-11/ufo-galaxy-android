@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">通話範本</string>
+    <string name="call_templates_intro">常打的那類電話各存一份。外撥頁選一個就把任務填進目標，再按這次的情況改；也可以直接讓 Mika 用某個範本打電話。</string>
+    <string name="call_templates_add">新增範本</string>
+    <string name="call_templates_edit">編輯範本</string>
+    <string name="call_templates_name">名稱</string>
+    <string name="call_templates_task">這通電話要辦的事</string>
+    <string name="call_templates_scene">電話類別</string>
+    <string name="call_templates_scene_note">Mika 會提前想好這類電話對方常問的事。</string>
+    <string name="call_templates_number">預存號碼（選填）</string>
+    <string name="call_templates_delete">刪除範本</string>
+    <string name="call_templates_delete_confirm">刪除「%1$s」？</string>
+    <string name="call_templates_save_failed">範本沒能儲存。</string>
+    <string name="call_templates_load_failed">已存的範本讀不出來，暫時不能修改。</string>
+    <string name="call_scene_none">其他</string>
+    <string name="call_scene_restaurant">餐廳</string>
+    <string name="call_scene_salon">理髮</string>
+    <string name="call_scene_hotel">飯店</string>
+    <string name="call_scene_delivery">快遞</string>
+    <string name="call_scene_clinic">診所</string>
+    <string name="call_scene_cancellation">取消會員</string>
+    <string name="call_scene_repair">報修</string>
+    <string name="call_scene_car_service">汽車保養</string>
+    <string name="calls_task_template">通話範本</string>
+    <string name="calls_task_template_pick">選一個</string>
+    <string name="calls_task_template_new">去新增</string>
+    <string name="calls_task_template_sheet">選一個範本，任務會填進目標，還可以再改。</string>
+    <string name="calls_task_template_search">搜尋範本</string>
+    <string name="calls_task_template_manage">管理範本</string>
+    <string name="calls_task_template_clear_scene">不用電話類別</string>
+    <string name="calls_task_template_replace_title">換成「%1$s」？</string>
+    <string name="calls_task_template_replace_body">已經寫的目標和補充交代會換成這個範本的任務。</string>
+    <string name="calls_task_template_replace_number">號碼也換成 %1$s</string>
+    <string name="calls_task_template_use">換</string>
+    <string name="calls_pick_contact">從通訊錄選</string>
+    <string name="calls_pick_contact_none">這支手機沒有聯絡人選擇器，請手動輸入號碼。</string>
+    <string name="calls_pick_contact_unusable">Mika 撥不了 %1$s：只撥 7–15 位的一般號碼，不撥緊急號碼和短碼。</string>
+</resources>

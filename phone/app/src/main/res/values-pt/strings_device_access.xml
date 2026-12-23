@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_credential">Credencial do bloqueio de tela</string>
+    <string name="device_access_pin_saved">PIN salvo · toque para substituir</string>
+    <string name="device_access_password_saved">Senha salva · toque para substituir</string>
+    <string name="device_access_blocked">Desbloqueio pausado · confira e salve a credencial de novo neste celular</string>
+    <string name="device_access_clear">Remover credencial salva</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Senha</string>
+    <string name="device_access_value">Credencial</string>
+    <string name="device_access_value_hint">Digite o seu bloqueio de tela atual</string>
+    <string name="device_access_repeat">Confirmar</string>
+    <string name="device_access_repeat_hint">Digite de novo</string>
+    <string name="device_access_pin_hint">Use o PIN atual de 4 a 16 dígitos. Salvar de novo permite uma nova tentativa após uma falha.</string>
+    <string name="device_access_password_hint">Use a senha atual de 4 a 64 caracteres: letras do alfabeto inglês, números, espaços e símbolos ASCII comuns. Outros caracteres e padrões de desenho não são aceitos.</string>
+    <string name="device_access_save_failed">Não foi possível salvar. Verifique o armazenamento do celular e tente de novo.</string>
+    <string name="device_local_title">Ligar a tela e desbloquear</string>
+    <string name="device_local_sub">Com o celular bloqueado, as tarefas do Mika e as que chegam de apps de chat e computadores continuam</string>
+    <string name="device_virtual_display_title">Trabalhar na tela virtual com o celular bloqueado</string>
+    <string name="device_virtual_display_sub">As tarefas continuam usando apps na tela oculta do Mika, sem acender nem desbloquear o celular</string>
+    <string name="device_local_credential_missing">A senha de bloqueio ainda não foi salva. Toque para salvar</string>
+    <string name="device_local_unlock_failed">A tarefa não conseguiu ativar nem desbloquear o celular. Desbloqueie você mesmo, ou confira “Ligar a tela e desbloquear” e a credencial do bloqueio de tela salva em Ajustes › Controle do celular.</string>
+    <string name="device_unlock_keys_refused">A tarefa chegou ao PIN ou à senha do bloqueio de tela, mas o Android recusou as teclas do Mika, então nada foi digitado. Isso não conta como tentativa errada; a próxima tarefa tentará de novo. %1$s</string>
+    <string name="device_local_unlock_paused">O desbloqueio automático está pausado. Para retomar, salve de novo a credencial do bloqueo de tela em Ajustes › Controle do celular.</string>
+    <string name="device_access_unlock_unsupported">Indisponível neste telefone · em versões anteriores ao Android 13, o Mika não consegue digitar o PIN ou a senha de bloqueio, então não pode executar com o telefone bloqueado. Desbloqueie-o primeiro</string>
+</resources>

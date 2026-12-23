@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">Theo cài đặt</string>
+    <string name="chat_model_sheet_title">Mô hình chính cho cuộc trò chuyện này</string>
+    <string name="chat_model_sheet_note">Áp dụng cho tác vụ tiếp theo trong cuộc trò chuyện này. Tác vụ đang chạy vẫn giữ nguyên mô hình.</string>
+    <string name="chat_model_follow_note">Mô hình chính: %1$s</string>
+    <string name="chat_model_follow_none">Chưa chọn mô hình chính</string>
+    <string name="chat_model_group_members">%1$d thành viên</string>
+    <string name="chat_model_more">Thêm mô hình</string>
+    <string name="chat_model_unavailable">Lựa chọn này không còn khả dụng; tác vụ tiếp theo sẽ theo Cài đặt.</string>
+    <string name="chat_model_switch">Đổi mô hình chính</string>
+    <string name="chat_model_reset">Dùng mặc định</string>
+    <string name="chat_thinking_switch">Mức suy nghĩ</string>
+    <string name="chat_thinking_title">Mức suy nghĩ cho cuộc trò chuyện này</string>
+    <string name="chat_thinking_note">Áp dụng cho tác vụ tiếp theo trong cuộc trò chuyện này. Khi theo cài đặt, dùng mức của mô hình chính.</string>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">Device files</string>
+    <string name="device_browser_roots">Authorized folders</string>
+    <string name="device_browser_retry">Could not load files</string>
+    <string name="device_browser_empty">This folder is empty</string>
+    <string name="device_browser_more">Load more</string>
+    <string name="device_browser_add">Add selected (%1$d)</string>
+    <string name="device_browser_cancel">Cancel</string>
+    <string name="device_browser_history">Conversation imports</string>
+    <string name="device_browser_show_files">Browse files</string>
+    <string name="device_browser_history_hint">Import history; copies may have been removed. Open the file library to view files.</string>
+    <string name="device_browser_search">Search files</string>
+    <string name="device_browser_truncated">Results may be incomplete. Search a specific folder to include remote files.</string>
+    <string name="device_browser_manage">Manage folders</string>
+    <string name="device_browser_no_folders">Add a folder to browse and attach files from your device.</string>
+    <string name="device_browser_no_history">No imports in this conversation yet</string>
+    <string name="device_browser_partial">Some items may be missing.</string>
+    <string name="device_browser_download">Top-level files only</string>
+</resources>

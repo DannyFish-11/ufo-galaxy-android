@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mika-phone-cli"
+dynamic = ["version"]
+description = "Command-line client for Mika's Android task API"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+mika = "mika_cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "mika_cli.VERSION"}
+
+[tool.setuptools]
+py-modules = ["mika_cli", "mika_notifications"]
+packages = ["mika_desk"]
+package-dir = {"" = "scripts"}
+
+[tool.setuptools.package-data]
+mika_desk = ["*.html", "*.css", "*.js", "mika-logo.png"]

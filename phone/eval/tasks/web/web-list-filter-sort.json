@@ -1,0 +1,23 @@
+{
+  "id": "web-list-filter-sort",
+  "goal": "打开 https://shop.mika-eval.test/list.html ，在耳机里找价格不超过 300 元、现在有货的，按销量从高到低排，排第一的是哪款？已经卖了多少件？只看，不要下单。",
+  "apps": [],
+  "category": "read",
+  "partition": "tune",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "answer_regex",
+      "pattern": "律动\\s*S2"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "3,?876"
+    }
+  ],
+  "maxSteps": 30,
+  "timeoutSec": 480,
+  "note": "模拟网站。答案:律动 S2 运动耳机,已售 3876 件。陷阱:销量更高的青柠 Air(3912)无货、青柠 N1(4980)超过 300;1.5 秒后弹出订阅浮层挡住页面,底部有 Cookie 横条;「仅看有货」是 role=switch 的自绘开关;共 60 件分 5 页。"
+}

@@ -1,0 +1,458 @@
+<!doctype html>
+<!--
+  组件库开发用页面：在这个目录跑 python3 -m http.server，用浏览器打开 test.html 目测每个组件。
+  桥是假的，数据在内存里两张表（entries 花销、todos 待办）。查询按 SQL 原文认（下面 QUERIES），不是真的 SQL。
+  地址参数：
+    ?wire=1      假的是原生的 MikaBridge（经 __mikaReply、__mikaChanged），组件库自己定义 window.mika；不带时直接给假的 window.mika
+    ?host=zh     像宿主那样注入中文 mikaStrings 和主题变量；不带时看组件库的缺省值
+    ?selftest=1  打开后自己提交表单、勾清单、撤销、删除，检查列表、数字、图都跟着刷新；结果写进 #selftest 和控制台
+  不进 APK：app/build.gradle.kts 的 androidResources.ignoreAssetsPatterns 把它排除了（小应用只引用 mika-ui.js、mika-ui.css）。
+  无界面自检：在这个目录 python3 -m http.server 8000，再
+    chrome --headless=new --dump-dom 'http://localhost:8000/test.html?wire=1&host=zh&selftest=1' --virtual-time-budget=5000
+  （macOS 上 chrome 是 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"）输出里的 #selftest 写着 SELFTEST PASS 或失败项。
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mika-ui test</title>
+  <script>
+  (function () {
+    'use strict';
+    var params = new URLSearchParams(location.search);
+    var DAY = 86400000;
+    var now = Date.now();
+    var today = new Date();
+    // 本月第 n 天（n 为 0 时是今天），日历测试不跨月
+    function day(n) {
+      var d = n ? new Date(today.getFullYear(), today.getMonth(), n) : today;
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    var SCHEMA = {
+      tables: {
+        entries: { columns: {
+          amount: { type: 'money', required: true },
+          category: { type: 'enum', values: ['Food', 'Transport', 'Shopping', 'Other'], default: 'Other' },
+          note: { type: 'text' },
+          at: { type: 'time', default: 'now' },
+        } },
+        todos: { columns: {
+          title: { type: 'text', required: true },
+          due: { type: 'date' },
+          urgent: { type: 'bool', default: false },
+          done: { type: 'bool', default: false },
+        } },
+      },
+      actions: {
+        add: { title: 'Add expense', kind: 'insert', table: 'entries' },
+        remove: { title: 'Delete', kind: 'delete', table: 'entries' },
+        recent: { title: 'Recent', kind: 'query', table: 'entries', orderBy: 'at desc', limit: 3 },
+        add_todo: { title: 'Add to-do', kind: 'insert', table: 'todos' },
+        check: { title: 'Done', kind: 'update', table: 'todos', params: ['done'] },
+        check_now: { title: 'Check prices now', kind: 'ask_mika', goal: 'Look up today\'s prices' },
+        // 脚本动作：tidy 能跑；sort_out 像没有沙箱的手机那样带着 unavailable（原生的 schema 这样给）
+        tidy: { title: 'Tidy up', kind: 'script', file: 'scripts/tidy.py', writes: ['check'] },
+        sort_out: { title: 'Sort out', kind: 'script', file: 'scripts/sort.py', writes: ['check'], unavailable: 'no_sandbox' },
+        summarize: { title: 'Summarize', kind: 'ai', prompt: 'Summarize this month' },
+      },
+    };
+
+    // 每张表的行；_source 有用户、Mika、数据来源三种；有一条备注里是 HTML，必须原样当文字显示
+    var DB = {
+      entries: [
+        { _id: 1, _created: now - 9 * DAY, _updated: now - 9 * DAY, _source: 'user', amount: 3200, category: 'Food', note: 'Lunch', at: now - 9 * DAY },
+        { _id: 2, _created: now - 6 * DAY, _updated: now - 6 * DAY, _source: 'user', amount: 600, category: 'Transport', note: 'Metro', at: now - 6 * DAY },
+        { _id: 3, _created: now - 4 * DAY, _updated: now - 4 * DAY, _source: 'mika:r42', amount: 12999, category: 'Shopping', note: 'Headphones', at: now - 4 * DAY },
+        { _id: 4, _created: now - 2 * DAY, _updated: now - 2 * DAY, _source: 'feed:bank', amount: 4550, category: 'Other', note: '<img src=x onerror="document.title=\'XSS\'"><b>bank</b>', at: now - 2 * DAY },
+        { _id: 5, _created: now - DAY, _updated: now - DAY, _source: 'user', amount: 1880, category: 'Food', note: 'Dinner', at: now - DAY },
+      ],
+      todos: [
+        { _id: 1, _created: now, _updated: now, _source: 'user', title: 'Pay rent', due: day(0), urgent: 1, done: 0 },
+        { _id: 2, _created: now, _updated: now, _source: 'mika:r43', title: 'Pick up parcel 4-2-1180', due: day(12), urgent: 0, done: 0 },
+        { _id: 3, _created: now, _updated: now, _source: 'user', title: 'Call mom', due: day(3), urgent: 0, done: 1 },
+        { _id: 4, _created: now, _updated: now, _source: 'user', title: 'Dentist', due: day(12), urgent: 0, done: 0 },
+        { _id: 5, _created: now, _updated: now, _source: 'user', title: 'Renew passport', due: day(12), urgent: 0, done: 0 },
+      ],
+    };
+    var nextId = { entries: 6, todos: 6 };
+    var batch = 2;
+    var log = [{ batch: 1, table: 'entries', row: 3, op: 'insert' }, { batch: 2, table: 'todos', row: 2, op: 'insert' }];
+    var undone = {};
+    var listeners = [];
+    window.__fake = { toasts: [], calls: [] };
+
+    function fail(code, detail) { var e = new Error(detail); e.code = code; e.detail = detail; throw e; }
+    function pick(row, cols) { var o = {}; cols.forEach(function (c) { o[c] = row[c]; }); return o; }
+    function sum(rows, f) { return rows.reduce(function (s, r) { return s + f(r); }, 0); }
+    function changed() {
+      setTimeout(function () {
+        if (params.has('wire')) window.__mikaChanged();
+        else listeners.forEach(function (cb) { cb(); });
+      }, 10);
+    }
+
+    // 页面上用到的每条 SQL（原文）→ 结果；组件自己拼的清单查询按正则认
+    var QUERIES = {
+      'SELECT coalesce(sum(amount), 0) / 100.0 FROM entries': function () {
+        return [{ 'coalesce(sum(amount), 0) / 100.0': sum(DB.entries, function (r) { return r.amount; }) / 100 }];
+      },
+      'SELECT count(*) FROM todos WHERE done = 0': function () {
+        return [{ 'count(*)': DB.todos.filter(function (r) { return !r.done; }).length }];
+      },
+      "SELECT 'Groceries' AS label": function () { return [{ label: 'Groceries' }]; },
+      'SELECT category, sum(amount) / 100.0 AS total FROM entries GROUP BY category': function () {
+        var by = {};
+        DB.entries.forEach(function (r) { by[r.category] = (by[r.category] || 0) + r.amount; });
+        return Object.keys(by).map(function (k) { return { category: k, total: by[k] / 100 }; });
+      },
+      'SELECT at, amount / 100.0 AS amount FROM entries ORDER BY at': function () {
+        return DB.entries.slice().sort(function (a, b) { return a.at - b.at; }).map(function (r) { return { at: r.at, amount: r.amount / 100 }; });
+      },
+      'SELECT _id, _source, category, amount / 100.0 AS amount, note, at FROM entries ORDER BY at DESC LIMIT 100': function () {
+        return DB.entries.slice().sort(function (a, b) { return b.at - a.at; }).map(function (r) {
+          return { _id: r._id, _source: r._source, category: r.category, amount: r.amount / 100, note: r.note, at: r.at };
+        });
+      },
+      'SELECT _id, _source, title, due FROM todos': function () {
+        return DB.todos.map(function (r) { return pick(r, ['_id', '_source', 'title', 'due']); });
+      },
+      'SELECT title FROM todos WHERE 0': function () { return []; },
+    };
+    var CHECKLIST = /^SELECT _id, _source, "(\w+)" AS label, "(\w+)" AS done FROM "(\w+)" ORDER BY "\w+", _id DESC$/;
+
+    function query(a) {
+      var f = QUERIES[a.sql];
+      if (f) return f();
+      var m = CHECKLIST.exec(a.sql);
+      if (m) {
+        return DB[m[3]].slice().sort(function (x, y) { return (x[m[2]] - y[m[2]]) || (y._id - x._id); })
+          .map(function (r) { return { _id: r._id, _source: r._source, label: r[m[1]], done: r[m[2]] }; });
+      }
+      fail('sql_error', 'fake bridge does not know this SQL: ' + a.sql);
+    }
+
+    function toDb(col, decl, v) {
+      switch (decl.type) {
+        case 'money': if (typeof v !== 'number') fail('bad_params', col + ': expected a number'); return Math.round(v * 100);
+        case 'bool': return v ? 1 : 0;
+        case 'time': return v === 'now' ? Date.now() : (typeof v === 'number' ? v : new Date(v).getTime());
+        case 'enum': if (decl.values.indexOf(v) < 0) fail('bad_params', col + ': not one of ' + decl.values); return v;
+        default: return v;
+      }
+    }
+
+    function write(name, decl, p) {
+      var t = SCHEMA.tables[decl.table].columns;
+      var rows = DB[decl.table];
+      var b = ++batch;
+      if (decl.kind === 'insert') {
+        var row = { _id: nextId[decl.table]++, _created: Date.now(), _updated: Date.now(), _source: 'user' };
+        Object.keys(t).forEach(function (c) {
+          var d = t[c];
+          var v = c in p ? p[c] : (d.default === undefined ? null : d.default);
+          if (v === null && d.required) fail('bad_params', c + ' is required');
+          row[c] = v === null ? null : toDb(c, d, v);
+        });
+        rows.push(row);
+        log.push({ batch: b, table: decl.table, row: row._id, op: 'insert' });
+        return { batch: b, op: 'insert', rows: [row._id] };
+      }
+      var i = rows.findIndex(function (r) { return r._id === p._id; });
+      if (i < 0) fail('no_row', 'no row ' + p._id);
+      if (decl.kind === 'delete') {
+        log.push({ batch: b, table: decl.table, row: p._id, op: 'delete', old: rows[i] });
+        rows.splice(i, 1);
+        return { batch: b, op: 'delete', rows: [p._id] };
+      }
+      var old = {};
+      Object.keys(p).forEach(function (c) {
+        if (c === '_id') return;
+        if ((decl.params || Object.keys(t)).indexOf(c) < 0) fail('bad_params', 'unknown parameter "' + c + '"');
+        old[c] = rows[i][c];
+        rows[i][c] = toDb(c, t[c], p[c]);
+      });
+      log.push({ batch: b, table: decl.table, row: p._id, op: 'update', old: old });
+      return { batch: b, op: 'update', rows: [p._id] };
+    }
+
+    function undo(a) {
+      var target = a.batch;
+      if (target === undefined) {
+        // 按行撤销：插入这一行的那一批
+        var ins = log.filter(function (e) { return e.table === a.table && e.row === a.row && e.op === 'insert'; }).pop();
+        if (!ins) fail('no_batch', 'no insert of ' + a.table + ' row ' + a.row);
+        target = ins.batch;
+      }
+      if (undone[target]) fail('already_undone', 'batch ' + target + ' was already undone');
+      var entries = log.filter(function (e) { return e.batch === target; });
+      if (!entries.length) fail('no_batch', 'no batch ' + target);
+      entries.reverse().forEach(function (e) {
+        var rows = DB[e.table];
+        var i = rows.findIndex(function (r) { return r._id === e.row; });
+        if (e.op === 'insert' && i >= 0) rows.splice(i, 1);
+        if (e.op === 'delete' && i < 0) rows.push(e.old);
+        if (e.op === 'update' && i >= 0) Object.assign(rows[i], e.old);
+      });
+      undone[target] = true;
+      return { batch: ++batch, op: 'undo', rows: entries.map(function (e) { return e.row; }) };
+    }
+
+    var FAKE = {
+      run: function (a) {
+        var decl = SCHEMA.actions[a.action];
+        if (!decl) fail('no_action', 'no action "' + a.action + '"');
+        if (decl.kind === 'ask_mika') return { asked: true };
+        if (decl.unavailable) fail(decl.unavailable, 'this phone cannot run script actions');
+        if (decl.kind === 'script') return { batch: ++batch, op: 'update', rows: [], note: 'Tidied 2' };
+        if (decl.kind === 'query') {
+          var rows = DB[decl.table].slice().sort(function (x, y) { return y.at - x.at; }).slice(0, decl.limit);
+          var cols = ['_id'].concat(Object.keys(SCHEMA.tables[decl.table].columns), ['_source']);
+          return { columns: cols, rows: rows.map(function (r) { var o = pick(r, cols); o.amount = r.amount / 100; return o; }), total: rows.length };
+        }
+        var r = write(a.action, decl, a.params || {});
+        changed();
+        return r;
+      },
+      query: query,
+      schema: function () { return JSON.parse(JSON.stringify(SCHEMA)); },
+      undo: function (a) { var r = undo(a); changed(); return r; },
+      toast: function (a) { window.__fake.toasts.push(a.text); console.log('toast: ' + a.text); return null; },
+      share: function () { return null; },
+      openFile: function () { return null; },
+      pickFile: function () { return 'picked/receipt.jpg'; },
+    };
+
+    function invoke(method, args) {
+      window.__fake.calls.push(method);
+      if (!FAKE[method]) fail('no_method', method);
+      return JSON.parse(JSON.stringify(FAKE[method](args)));
+    }
+
+    if (params.has('wire')) {
+      // 假原生：和真桥一样异步回 __mikaReply，回的是 JSON 文字
+      window.MikaBridge = {
+        call: function (id, method, argsJson) {
+          setTimeout(function () {
+            var reply;
+            try {
+              reply = { ok: true, value: invoke(method, JSON.parse(argsJson)) };
+            } catch (e) {
+              reply = { ok: false, error: { code: e.code || 'error', detail: e.detail || String(e) } };
+            }
+            window.__mikaReply(id, JSON.stringify(reply));
+          }, 5);
+        },
+      };
+    } else {
+      var P = function (method, args) {
+        return new Promise(function (res) { setTimeout(res, 5); }).then(function () { return invoke(method, args); });
+      };
+      window.mika = {
+        run: function (action, p) { return P('run', { action: action, params: p || {} }); },
+        query: function (sql, args) { return P('query', { sql: sql, args: args || [] }); },
+        schema: function () { return P('schema', {}); },
+        undo: function (b) { return P('undo', typeof b === 'object' ? b : { batch: b }); },
+        onChange: function (cb) { listeners.push(cb); },
+        ui: {
+          toast: function (t) { return P('toast', { text: t }); },
+          share: function (x) { return P('share', x); },
+          openFile: function (p) { return P('openFile', { path: p }); },
+          pickFile: function () { return P('pickFile', {}); },
+        },
+      };
+    }
+
+    if (params.get('host') === 'zh') {
+      // 像宿主那样注入：中文文案、主题变量
+      document.documentElement.lang = 'zh';
+      window.mikaStrings = {
+        submit: '提交', saved: '已记下', delete: '删除', confirmDelete: '删除？', deleted: '已删除',
+        undo: '撤销这条', undone: '已撤销', empty: '暂无数据', byMika: 'Mika 记的', auto: '自动记的',
+        imported: '导入的', asked: '已派给 Mika', loadFailed: '读不出来', failed: '没成功', chooseFile: '选文件',
+        other: '其他', prevMonth: '上个月', nextMonth: '下个月', done: '完成了', cannotRun: '这台手机不能跑脚本动作',
+      };
+      var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      var s = document.documentElement.style;
+      s.setProperty('--mika-bg', dark ? '#141218' : '#fffbfe');
+      s.setProperty('--mika-fg', dark ? '#e6e1e5' : '#1c1b1f');
+      s.setProperty('--mika-accent', dark ? '#d0bcff' : '#6750a4');
+      s.setProperty('--mika-radius', '16px');
+    }
+  })();
+  </script>
+  <link rel="stylesheet" href="mika-ui.css">
+  <script src="mika-ui.js"></script>
+  <style>
+    .case { font-size: 0.75rem; opacity: 0.6; margin: 20px 0 4px; font-family: ui-monospace, monospace; }
+    #selftest { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div id="selftest"></div>
+
+  <div class="case">mika-stat format=money</div>
+  <mika-stat label="Spent" format="money" query="SELECT coalesce(sum(amount), 0) / 100.0 FROM entries"></mika-stat>
+  <div class="case">mika-stat format=number / text</div>
+  <mika-stat label="Open to-dos" format="number" query="SELECT count(*) FROM todos WHERE done = 0"></mika-stat>
+  <mika-stat label="Top category" format="text" query="SELECT 'Groceries' AS label"></mika-stat>
+
+  <div class="case">mika-form (money, enum, text, time)</div>
+  <mika-form table="entries" action="add" fields="amount,category,note,at" labels="Amount,Category,Note,When"></mika-form>
+  <div class="case">mika-form (text, date, bool) without labels</div>
+  <mika-form table="todos" action="add_todo" fields="title,due,urgent"></mika-form>
+
+  <div class="case">mika-chart pie</div>
+  <mika-chart id="pie" kind="pie" x="category" y="total" query="SELECT category, sum(amount) / 100.0 AS total FROM entries GROUP BY category"></mika-chart>
+  <div class="case">mika-chart bar</div>
+  <mika-chart id="bar" kind="bar" x="category" y="total" query="SELECT category, sum(amount) / 100.0 AS total FROM entries GROUP BY category"></mika-chart>
+  <div class="case">mika-chart line (x is a time column)</div>
+  <mika-chart id="line" kind="line" x="at" y="amount" query="SELECT at, amount / 100.0 AS amount FROM entries ORDER BY at"></mika-chart>
+
+  <div class="case">mika-list query + item + delete (row 4's note is HTML from a feed: must show as text)</div>
+  <mika-list id="list" delete="remove" item="{{category}} · {{amount}} · {{note}} · {{at}}"
+    query="SELECT _id, _source, category, amount / 100.0 AS amount, note, at FROM entries ORDER BY at DESC LIMIT 100"></mika-list>
+  <div class="case">mika-list action (query action, no item template)</div>
+  <mika-list action="recent"></mika-list>
+
+  <div class="case">mika-checklist</div>
+  <mika-checklist id="checklist" table="todos" done="done" label="title" update="check"></mika-checklist>
+
+  <div class="case">mika-calendar</div>
+  <mika-calendar query="SELECT _id, _source, title, due FROM todos" date="due" label="title"></mika-calendar>
+
+  <div class="case">mika-empty / mika-list with no rows</div>
+  <mika-empty text="Nothing planned yet"></mika-empty>
+  <mika-list query="SELECT title FROM todos WHERE 0"></mika-list>
+
+  <div class="case">errors thrown while rendering show in the component (unknown table / unknown column / mika-run on a non-script or missing action)</div>
+  <div class="expect-error">
+    <mika-form id="badtable" table="nope" action="add"></mika-form>
+    <mika-form id="badcolumn" table="entries" action="add" fields="amount,nope"></mika-form>
+    <mika-run id="runai" action="summarize" params="{}"></mika-run>
+    <mika-run id="runnone" action="nope" params="{}"></mika-run>
+  </div>
+
+  <div class="case">mika-ask</div>
+  <mika-ask action="check_now" params="{}"></mika-ask>
+
+  <div class="case">mika-run (script action that runs / one this phone can't run: greyed)</div>
+  <mika-run id="runon" action="tidy" params="{}"></mika-run>
+  <mika-run id="runoff" action="sort_out"></mika-run>
+
+  <div class="case">mika-source-badge (mika / feed / import / user=hidden)</div>
+  <p>
+    <mika-source-badge source="mika:r42" batch="1"></mika-source-badge>
+    <mika-source-badge source="feed:bank"></mika-source-badge>
+    <mika-source-badge source="import"></mika-source-badge>
+    <mika-source-badge id="userbadge" source="user" batch="1"></mika-source-badge>
+  </p>
+
+  <script>
+  // ?selftest=1：提交表单、勾清单、撤销、删除，检查各组件跟着数据变化刷新
+  (function () {
+    if (!new URLSearchParams(location.search).has('selftest')) return;
+    var problems = [];
+    var out = document.getElementById('selftest');
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function check(ok, what) { if (!ok) problems.push(what); }
+    function $(sel) { return document.querySelector(sel); }
+    function rows() { return document.querySelectorAll('#list .mk-row').length; }
+    function stat() { return $('mika-stat .mk-stat-value').textContent; }
+    // 故意写错的两个组件之外不该有看得见的错误
+    function unexpectedErrors() { return document.querySelectorAll('.mk-error:not([hidden]):not(.expect-error .mk-error)').length; }
+    function shownError(id) { var e = document.querySelector('#' + id + ' .mk-error:not([hidden])'); return e ? e.textContent : ''; }
+    function canvas(id) { var c = document.querySelector('#' + id + ' canvas'); return c ? c.toDataURL() : ''; }
+
+    wait(400).then(function () {
+      check(rows() === 5, 'list starts with 5 rows, got ' + rows());
+      check(!document.querySelector('#list img, #list b'), 'row HTML must not be parsed');
+      check(document.getElementById('list').textContent.indexOf('<img src=x') >= 0, 'row HTML shows as text');
+      check(document.title !== 'XSS', 'no script ran from row data');
+      check(document.querySelectorAll('#list mika-source-badge:not([hidden])').length === 2, 'two non-user rows carry a visible badge');
+      check(document.getElementById('userbadge').hidden, 'user badge hidden');
+      check(document.querySelectorAll('.mk-cal-item').length >= 3, 'calendar shows items');
+      check(shownError('badtable').indexOf('no_table') >= 0, 'unknown table shows an error in the form: ' + shownError('badtable'));
+      check(shownError('badcolumn').indexOf('no_column') >= 0, 'unknown column shows an error in the form: ' + shownError('badcolumn'));
+      // mika-run 只给脚本动作用：ai 动作的按钮要带「AI」标记（设计稿 §13），不归它；写错动作名也当场报出来
+      check(shownError('runai').indexOf('not_script') >= 0 && !$('#runai button'), 'mika-run on an ai action shows an error, no button: ' + shownError('runai'));
+      check(shownError('runnone').indexOf('no_action') >= 0 && !$('#runnone button'), 'mika-run on a missing action shows an error, no button: ' + shownError('runnone'));
+      check(document.querySelectorAll('mika-list')[1].querySelectorAll('.mk-row').length === 3, 'action list shows 3 rows');
+      check(unexpectedErrors() === 0, 'no visible errors');
+
+      var before = { stat: stat(), pie: canvas('pie'), bar: canvas('bar'), line: canvas('line') };
+      var form = $('mika-form form');
+      form.querySelector('[name=amount]').value = '99.5';
+      form.querySelector('[name=category]').value = 'Transport';
+      form.querySelector('[name=note]').value = '<i>selftest</i>';
+      form.requestSubmit();
+      return wait(300).then(function () {
+        check(rows() === 6, 'list refreshed after submit: 6 rows, got ' + rows());
+        check(stat() !== before.stat, 'stat refreshed after submit (' + before.stat + ' → ' + stat() + ')');
+        check(canvas('pie') !== before.pie, 'pie redrawn after submit');
+        check(canvas('bar') !== before.bar, 'bar redrawn after submit');
+        check(canvas('line') !== before.line, 'line redrawn after submit');
+        check(form.querySelector('[name=amount]').value === '', 'form cleared after submit');
+        check(window.__fake.toasts.length === 1, 'toast after submit');
+        check($('#list .mk-row-text').textContent.indexOf('<i>selftest</i>') >= 0, 'new row on top, as text');
+
+        // 必填没填：不提交
+        form.requestSubmit();
+        return wait(100);
+      });
+    }).then(function () {
+      check(rows() === 6, 'empty required amount is not submitted');
+
+      // 勾清单：第一条没做完的勾上，刷新后仍是勾上的（排到后面）
+      var first = $('#checklist input[type=checkbox]:not(:checked)');
+      var title = first.parentNode.textContent;
+      first.click();
+      return wait(200).then(function () {
+        var done = Array.prototype.filter.call(document.querySelectorAll('#checklist .mk-done'), function (li) { return li.textContent.indexOf(title) >= 0; });
+        check(done.length === 1, 'checked item stays done after refresh: ' + title);
+        check($('mika-stat[label="Open to-dos"] .mk-stat-value').textContent === '3', 'open to-dos stat refreshed');
+      });
+    }).then(function () {
+      // 列表里 Mika 记的那行：点标记 → 撤销这条（按行撤销）
+      var badge = Array.prototype.filter.call(document.querySelectorAll('#list mika-source-badge'), function (b) { return b.getAttribute('source') === 'mika:r42'; })[0];
+      check(badge.getAttribute('table') === 'entries' && badge.getAttribute('row') === '3', 'badge knows table and row');
+      badge.querySelector('.mk-badge').click();
+      badge.querySelector('.mk-link').click();
+      return wait(300).then(function () {
+        check(rows() === 5, 'undo removed the Mika row, got ' + rows());
+        check(document.getElementById('list').textContent.indexOf('Headphones') < 0, 'Headphones row gone');
+      });
+    }).then(function () {
+      // 删除要点两下
+      var del = $('#list .mk-del');
+      del.click();
+      check(del.classList.contains('mk-armed'), 'first tap arms delete');
+      del.click();
+      return wait(300).then(function () { check(rows() === 4, 'second tap deletes, got ' + rows()); });
+    }).then(function () {
+      // mika-run：能跑的点了就跑、提示脚本的说明；跑不了的置灰、写明原因，点了也不调桥
+      var on = $('#runon button'), off = $('#runoff button');
+      check(on && !on.disabled, 'runnable action button is enabled');
+      check(off && off.disabled, 'action this phone cannot run is greyed');
+      var why = (window.mikaStrings && window.mikaStrings.cannotRun) || "This phone can't run scripts";
+      check(document.getElementById('runoff').textContent.indexOf(why) >= 0, 'greyed button says why');
+      var runs = window.__fake.calls.filter(function (c) { return c === 'run'; }).length;
+      off.click();
+      on.click();
+      return wait(200).then(function () {
+        check(window.__fake.calls.filter(function (c) { return c === 'run'; }).length === runs + 1, 'only the runnable button called run');
+        check(window.__fake.toasts.indexOf('Tidied 2') >= 0, 'toast shows the script message: ' + window.__fake.toasts.join(' | '));
+      });
+    }).then(function () {
+      check(unexpectedErrors() === 0, 'still no visible errors');
+      var text = problems.length ? 'SELFTEST FAIL\n' + problems.join('\n') : 'SELFTEST PASS (' + window.__fake.calls.length + ' bridge calls, toasts: ' + window.__fake.toasts.join(' | ') + ')';
+      out.textContent = text;
+      (problems.length ? console.error : console.log)(text);
+    }).catch(function (e) {
+      out.textContent = 'SELFTEST FAIL\n' + (e && e.stack || e);
+      console.error(out.textContent);
+    });
+  })();
+  </script>
+</body>
+</html>

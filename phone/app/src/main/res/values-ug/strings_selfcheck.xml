@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="selfcheck_title">ماسلىشىشچانلىقنى ئۆزىنى تەكشۈرۈش</string>
+    <string name="selfcheck_intro">تەخمىنەن 1 مىنۇت. باشقا ئەپلىرىڭىزنى مەشغۇلات قىلمايدۇ، تەڭشەكنى ئۆزگەرتمەيدۇ، تورغا ئۇلانمايدۇ. تەكشۈرۈش جەريانىدا مۇشۇ بەتتە تۇرۇڭ.</string>
+    <string name="selfcheck_start">تەكشۈرۈشنى باشلاش</string>
+    <string name="selfcheck_again">يەنە بىر قېتىم تەكشۈرۈش</string>
+    <string name="selfcheck_cancel">بىكار قىلىش</string>
+    <string name="selfcheck_task_running">ۋەزىپە داۋاملىشىۋاتىدۇ، ئۇ ئاخىرلاشقاندىن كېيىن تەكشۈرۈڭ.</string>
+    <string name="selfcheck_checks">تەكشۈرۈش تۈرلىرى</string>
+    <string name="selfcheck_report">دوكلات</string>
+    <string name="selfcheck_copy">دوكلاتنى كۆچۈرۈش</string>
+    <string name="selfcheck_github">GitHub تا ئىنكاس قايتۇرۇش</string>
+    <string name="selfcheck_copied">دوكلات كۆچۈرۈلدى</string>
+    <string name="selfcheck_github_copied">دوكلات كۆچۈرۈلدى، ئېچىلغان بەتتىكى «ئۆزىنى تەكشۈرۈش دوكلاتى» بۆلىكىگە چاپلاڭ.</string>
+    <string name="selfcheck_report_note">دوكلاتتا پەقەت ئۈسكۈنە تىپى، سىستېما نەشرى ۋە ھەر بىر تۈرنىڭ نەتىجىسىلا بار، ھېسابات، ئەپ تىزىملىكى ۋە سىزنىڭ مەزمۇنلىرىڭىزنى ئۆز ئىچىگە ئالمايدۇ. ئەۋەتىشتىن بۇرۇن بىر كۆرۈپ چىقسىڭىز بولىدۇ.</string>
+
+    <string name="selfcheck_check_device">ئۈسكۈنە</string>
+    <string name="selfcheck_check_permissions">ئىجازەت</string>
+    <string name="selfcheck_check_helper">ئىچكى ياردەمچى</string>
+    <string name="selfcheck_check_display">مەۋھۇم ئېكران</string>
+    <string name="selfcheck_check_launch">ئەپ ئېچىش</string>
+    <string name="selfcheck_check_reading">ئېكران ئوقۇش</string>
+    <string name="selfcheck_check_actions">چېكىش ۋە يېزىش</string>
+    <string name="selfcheck_check_alive">ئۈزلۈكسىز ئىجرا بولۇش</string>
+    <string name="selfcheck_check_main">ئېكرانىڭىزغا دەخلى قىلماسلىق</string>
+    <string name="selfcheck_check_browser">ئىچكى توركۆرگۈ</string>
+    <string name="selfcheck_check_sandbox">قۇم ساندۇقى</string>
+    <string name="selfcheck_check_copies">قوش ئەپ ۋە خىزمەت ئارخىپى</string>
+
+    <string name="selfcheck_status_pending">كۈتۈۋاتىدۇ</string>
+    <string name="selfcheck_status_running">تەكشۈرۈلۈۋاتىدۇ</string>
+    <string name="selfcheck_status_pass">ئۆتتى</string>
+    <string name="selfcheck_status_partial">قىسمەن ئىشلەتكىلى بولىدۇ</string>
+    <string name="selfcheck_status_fail">ئۆتمىدى</string>
+    <string name="selfcheck_status_skipped">ئاتلاپ ئۆتۈلدى</string>
+
+    <string name="selfcheck_line_pending">تېخى باشلانمىدى</string>
+    <string name="selfcheck_line_running">تەكشۈرۈلۈۋاتىدۇ…</string>
+    <string name="selfcheck_line_pass">نورمال</string>
+    <string name="selfcheck_line_needs">ئاتلاپ ئۆتۈلدى: ئاۋۋال «%1$s» دىن ئۆتۈش كېرەك</string>
+    <string name="selfcheck_line_other">ئۆتمىدى، تەپسىلاتىنى دوكلاتتىن كۆرۈڭ.</string>
+
+    <string name="selfcheck_advice_too_old">سىستېما Android 12 دىن تۆۋەن، تېلېفون مەشغۇلاتىنى ئىشلەتكىلى بولمايدۇ؛ سۆھبەت، تور بەت ۋە قۇم ساندۇقىنى ئادەتتىكىدەك ئىشلەتكىلى بولىدۇ.</string>
+    <string name="selfcheck_advice_no_wireless">سىستېمىدا سىمسىز سازلاش يوق، ئۇنىڭ ئورنىغا كومپيۇتېردىن USB ئارقىلىق تېلېفون مەشغۇلاتىنى قوزغاتسىڭىز بولىدۇ.</string>
+    <string name="selfcheck_advice_phone_unavailable">بۇ مۇھىتتا تېلېفوندىكى ئەپلەرنى مەشغۇلات قىلغىلى بولمايدۇ (ئىجادكار تاللانمىلىرى ۋە سىمسىز سازلاش يوق)؛ سۆھبەت، تور بەت، ھۆججەت ۋە ھېسابلاشنى ئادەتتىكىدەك ئىشلەتكىلى بولىدۇ.</string>
+    <string name="selfcheck_advice_a11y_off">قولايلىق ئىقتىدارى ئېچىلمىغان: تەڭشەك › تېلېفون مەشغۇلاتى دىن مۇكانىڭ قولايلىق ئىقتىدارىنى ئېچىڭ.</string>
+    <string name="selfcheck_advice_a11y_restart">قولايلىق ئىقتىدارى ئوچۇق، لېكىن ئىجرا بولمايۋاتىدۇ: سىستېما تەڭشىكىدىن مۇكانىڭ قولايلىق ئىقتىدارىنى تاقاپ قايتا ئېچىڭ.</string>
+    <string name="selfcheck_advice_notifications">ئۇقتۇرۇشقا ئىجازەت بېرىلمىگەن، ۋەزىپە ئىلگىرىلىشى ۋە «سىز كېرەك» ئەسكەرتىشلىرى كۆرۈنمەيدۇ.</string>
+    <string name="selfcheck_advice_battery">باتارېيە چەكلىمىگە ئۇچرىغان، مۇكا ئارقا سۇپىدا توختىتىۋېتىلىشى مۇمكىن؛ تەڭشەك › ئىجازەتلەر تىن چەكلىمىنى بىكار قىلسىڭىز بولىدۇ.</string>
+    <string name="selfcheck_advice_setup">ئىچكى ياردەمچى ئىجرا بولمايۋاتىدۇ: ئاۋۋال تەڭشەك › تېلېفون مەشغۇلاتى دىن تەڭشەشنى تاماملاپ، ئاندىن يەنە بىر قېتىم تەكشۈرۈڭ.</string>
+    <string name="selfcheck_advice_display">مۇكانىڭ مەۋھۇم ئېكرانىنى قۇرغىلى بولمىدى. ئىچكى ياردەمچىنى قايتا ئۇلىغاندىن كېيىن قايتا سىناڭ؛ يەنىلا بولمىسا بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_root_helper">ئىچكى ياردەمچى root سالاھىيىتى بىلەن ئىجرا بولۇۋاتىدۇ، Android بولسا root نىڭ مەۋھۇم ئېكران قۇرۇشىغا يول قويمايدۇ. Shizuku دا سىمسىز سازلاش بىلەن قوزغىتىشقا ئۆزگەرتىڭ (root بىلەن قوزغاتماڭ)؛ ياكى مۇكادا «ئۇلىنىش ئۇسۇلى» نى «سىمسىز سازلاش» قا ئۆزگەرتىڭ.</string>
+    <string name="selfcheck_advice_focus">مۇكانىڭ مەۋھۇم ئېكرانىنىڭ ئۆز فوكۇسى يوق، مۇكا ئارقا سۇپىدا مەشغۇلات قىلغاندا ئېكرانىڭىزدىكى كىرگۈزۈش فوكۇسى قىسقا ۋاقىت يوقاپ كېتىشى مۇمكىن، ئىشلىتىشكە تەسىر كۆرسەتمەيدۇ.</string>
+    <string name="selfcheck_advice_launch">بەت مۇكانىڭ مەۋھۇم ئېكرانىدا ئېچىلمىدى، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_on_main">سىستېما تەڭشىكى مۇكانىڭ مەۋھۇم ئېكرانىدا ئەمەس، بەلكى سىزنىڭ ئېكرانىڭىزدا ئېچىلدى، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_settings_in_use">سىستېما تەڭشىكى سىزنىڭ ئېكرانىڭىزدا ئوچۇق تۇرۇۋاتىدۇ، بۇ قەدەمدە ئۇ ئېچىلمىدى. سىستېما تەڭشىكىنى تاقىغاندىن كېيىن يەنە بىر قېتىم تەكشۈرۈڭ.</string>
+    <string name="selfcheck_advice_read">بەتتىكى كونتروللارنى ئوقۇغىلى بولمىدى. مۇكانىڭ قولايلىق ئىقتىدارىنى تاقاپ قايتا ئېچىپ، يەنە بىر قېتىم تەكشۈرۈڭ.</string>
+    <string name="selfcheck_advice_blank">مەۋھۇم ئېكراننىڭ كۆرۈنۈشى پۈتۈنلەي قارا ياكى پۈتۈنلەي بوش، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_action">بەزى مەشغۇلاتلار ئۈنۈم بەرمىدى (دوكلاتقا قاراڭ)، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_key_denied">سىستېما مۇكانىڭ كۇنۇپكا بېسىشىنى (مەسىلەن، قايتىش كۇنۇپكىسى) رەت قىلدى: ئىچكى ياردەمچىنىڭ بۇ تېلېفوندا كۇنۇپكا بېسىشنى كىرگۈزۈش ئىجازىتى يوق.</string>
+    <string name="selfcheck_advice_frames">مەۋھۇم ئېكراننىڭ كۆرۈنۈشى بىر ئازدىن كېيىن مىدىرلىماي قالدى، ۋەزىپە توختاپ قېلىشى مۇمكىن، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_main">تەكشۈرۈش جەريانىدا ئېكرانىڭىزنىڭ مەزمۇنى ئالماشتى. ئەگەر سىز ئىزچىل مۇشۇ بەتتە تۇرغان بولسىڭىز، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_no_webview">سىستېمىدا ئىشلەتكىلى بولىدىغان WebView يوق، ئىچكى توركۆرگۈنى ئىشلەتكىلى بولمايدۇ. سىستېمىنىڭ WebView زاپچاسىنى قاچىلىسىڭىز ياكى يېڭىلىسىڭىز بولىدۇ.</string>
+    <string name="selfcheck_advice_web">ئىچكى توركۆرگۈ يەرلىك سىناق بېتىنى ئوقۇيالمىدى ياكى چېكەلمىدى، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_sandbox_unsupported">قۇم ساندۇقى پەقەت 64 بىتلىق ARM تېلېفونلىرىدىلا بار.</string>
+    <string name="selfcheck_advice_sandbox_not_prepared">قۇم ساندۇقىنىڭ ئىجرا مۇھىتى تېخى تەييار ئەمەس، تۇنجى قېتىم ۋەزىپە ئۇنى ئىشلەتكەندە ئاپتوماتىك تەييارلىنىدۇ؛ تەييار بولغاندىن كېيىن يەنە بىر قېتىم تەكشۈرۈڭ.</string>
+    <string name="selfcheck_advice_sandbox_failed">قۇم ساندۇقىدىكى بۇيرۇق كۈتۈلگەن نەتىجىنى بەرمىدى. «ئىجرا مۇھىتى» دىن ئىجرا مۇھىتىنى ئەسلىگە قايتۇرغاندىن كېيىن قايتا سىناڭ.</string>
+    <string name="selfcheck_advice_timeout">بۇ تۈرگە بەك ئۇزۇن ۋاقىت كەتتى. يەنە بىر قېتىم تەكشۈرۈڭ؛ دائىم ۋاقىت ئېشىپ كەتسە بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_error">بۇ تۈردە خاتالىق كۆرۈلدى، بىزگە ئىنكاس قايتۇرۇڭ.</string>
+    <string name="selfcheck_advice_out_of_time">پۈتكۈل تەكشۈرۈشنىڭ ۋاقتى تۈگىدى، بۇ تۈرنى تەكشۈرۈشكە ئۈلگۈرمىدى.</string>
+    <string name="selfcheck_advice_cancelled">بىكار قىلىندى.</string>
+
+    <string name="selfcheck_target_title">مۇكا ئۆزىنى تەكشۈرۈش بېتى</string>
+    <string name="selfcheck_target_note">بۇ مۇكانىڭ ئۆزىنىڭ سىناق بېتى. ماسلىشىشچانلىق تەكشۈرۈشى مۇشۇ يەردە چېكىدۇ ۋە يازىدۇ، باشقا ئەپلىرىڭىزنى مەشغۇلات قىلمايدۇ.</string>
+    <string name="selfcheck_target_taps">%1$d قېتىم چېكىلدى</string>
+    <string name="selfcheck_target_button">مېنى چېكىڭ</string>
+    <string name="selfcheck_target_input">بۇ يەرگە يېزىڭ</string>
+    <string name="selfcheck_target_tick">ۋاقىت ھېسابلاش %1$d</string>
+    <string name="selfcheck_target_row">%1$d-قۇر</string>
+
+    <string name="selfcheck_screen_off_start">ئېكران ئۆچۈك ھالەتتىكى تەكشۈرۈش</string>
+    <string name="selfcheck_screen_off_wait">45 سېكۇنت ئىچىدە ئېكراننى ئۆچۈرۈڭ. بىخەتەر قۇلۇپ تەڭشىگەن بولسىڭىز، تېلېفون قۇلۇپلانغۇچە ساقلاڭ. سىناق تاماملانغاندىن كېيىن بۇ يەرگە قايتىپ نەتىجىنى كۆرۈڭ.</string>
+    <string name="selfcheck_screen_off_interrupted">سىناق جەريانىدا ئاساسىي ئېكران يورۇدى، تېلېفوننىڭ قۇلۇپى ئېچىلدى ياكى باشقا ۋەزىپە باشلاندى.</string>
+    <string name="selfcheck_screen_off_no_lock">ئېكران ئۆچۈك (بىخەتەر قۇلۇپ تەڭشەلمىگەن)</string>
+    <string name="selfcheck_screen_off_lock">ئېكران ئۆچۈرۈلۈپ قۇلۇپلاندى</string>
+    <string name="selfcheck_screen_off_capture">مەۋھۇم ئېكران كەسمىسى</string>
+    <string name="selfcheck_screen_off_no_app_window">قولايلىق مۇلازىمىتى مەۋھۇم ئېكراندىكى ئەپ كۆزنىكىنى مەلۇم قىلمىدى</string>
+    <string name="selfcheck_screen_off_no_root">ئەپ كۆزنىكى تېپىلدى، لېكىن يىلتىز تۈگۈنىنى ئوقۇغىلى بولمىدى</string>
+    <string name="selfcheck_screen_off_no_settings_window">قولايلىق مۇلازىمىتى مەۋھۇم ئېكراندىكى تەڭشەك كۆزنىكىنى مەلۇم قىلمىدى</string>
+    <string name="selfcheck_screen_off_no_elements">تەڭشەك كۆزنىكىدە ئوقۇغىلى بولىدىغان ئېلېمېنت يوق</string>
+    <string name="selfcheck_screen_off_tree_readable">تەڭشەك بېتىنىڭ قولايلىق ئىقتىدارى دەرىخىنى ئوقۇغىلى بولىدۇ</string>
+    <string name="selfcheck_screen_off_no_frame">مەۋھۇم ئېكراننىڭ كۆرۈنۈشى تاپشۇرۇۋېلىنمىدى</string>
+    <string name="selfcheck_screen_off_black_frame">مەۋھۇم ئېكراننىڭ كۆرۈنۈشى قارا</string>
+    <string name="selfcheck_screen_off_frame_readable">مەۋھۇم ئېكراننىڭ كۆرۈنۈشىدە كۆرگىلى بولىدىغان مەزمۇن بار</string>
+</resources>

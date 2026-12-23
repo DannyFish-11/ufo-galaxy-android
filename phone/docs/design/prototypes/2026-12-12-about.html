@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>关于 Mika：更新只留常用的，镜像收进下一层</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.gap{height:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.card.plain .r+.r:before{left:20px}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.hl{background:#FFF7D6}
+.dot{width:8px;height:8px;border-radius:50%;background:#E5483D}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.g{stroke:#A0A1A8;width:20px;height:20px}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.hero{padding:16px 20px 20px;text-align:center}
+.logo{width:72px;height:72px;border-radius:20px;background:#1C1C1E;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700}
+.hero b{display:block;font-size:20px;font-weight:700;margin-top:12px}
+.hero p{font-size:14px;color:#5F6068;margin-top:4px}
+.hero .ver{font-size:12.5px;color:#8A8B92;margin-top:10px;display:flex;gap:6px;justify-content:center;align-items:center}
+.beta{background:#E8E8EC;color:#5F6068;border-radius:6px;padding:0 7px;font-weight:600}
+.beta.hl{background:#FFE9A8}
+.foot{text-align:center;font-size:12.5px;color:#8A8B92;line-height:1.7;padding:22px 26px 0}
+.foot .note{color:#6E6F76;margin-bottom:10px}
+.foot .note.hl{background:#FFF7D6;border-radius:8px;padding:4px 6px}
+.foot u{text-decoration:none;color:#1C1C1E}
+.small{font-size:12.5px;color:#8A8B92;line-height:1.55;padding:8px 22px 0}
+.notes{margin-top:34px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+.notes table{border-collapse:collapse;margin-top:6px}
+.notes td,.notes th{border:1px solid #CFCFD6;padding:4px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+</style></head><body>
+<h1>关于 Mika：更新只留常用的，镜像收进下一层</h1>
+<p class="lead">现在的更新卡有 5 行：检查更新、自动更新、更新记录是大家都会用的；「使用镜像下载」和「更新镜像」只有连 GitHub 慢的人才用，却和它们平级，镜像开关和长说明还在下一页又出现一遍。改后更新卡是 4 行，镜像合成一行「下载线路」，点进去再管。联系和项目合成一张卡；绿底数据说明框换成页底一行灰字。黄底是改过的地方。</p>
+
+<div class="row">
+
+<div class="col"><h3>关于 Mika</h3>
+<div class="phone"><div class="top">关于 Mika</div>
+<div class="hero"><div class="logo">M</div><b>Mika</b><p>你手机上的私人助理，替你把事办成</p>
+<div class="ver">版本 0.1.58 <span class="beta hl">Beta</span> · 构建 be8db61</div></div>
+<div class="card">
+ <div class="r hl"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><div class="t"><span>检查更新</span></div><span class="v">已是最新</span><span class="c">›</span></div>
+ <div class="r hl"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><div class="t"><span>自动更新</span><small>连着 Wi-Fi 时后台下载，装前会问</small></div><span class="sw on"></span></div>
+ <div class="r hl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><div class="t"><span>下载线路</span></div><span class="v">镜像 · 3 个</span><span class="c">›</span></div>
+ <div class="r"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><div class="t"><span>更新记录</span></div><span class="c">›</span></div>
+</div>
+<div class="gap"></div>
+<div class="card">
+ <div class="r"><svg viewBox="0 0 24 24"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M12 7V5M8 11H5M16 11h3M8 16H5M16 16h3M9 5l1.5 2M15 5l-1.5 2"/></svg><div class="t"><span>反馈问题</span></div><span class="c">›</span></div>
+ <div class="r hl"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/></svg><div class="t"><span>联系作者</span><small>加微信聊用法、提想法</small></div><span class="c">›</span></div>
+ <div class="r hl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 5 0v-1a9 9 0 1 0-3.5 7.1"/></svg><div class="t"><span>在 X 上关注</span></div><span class="v">@wangzan101</span><span class="c">›</span></div>
+ <div class="r"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><div class="t"><span>开源仓库</span></div><span class="c">›</span></div>
+ <div class="r hl"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><div class="t"><span>使用说明</span></div><span class="c">›</span></div>
+</div>
+<div class="foot"><div class="note hl">Mika 没有自己的服务器，你的话只发给你设置的模型服务商</div>基于 <u>Apache-2.0 开源许可</u> 发布<br>由 王赞 开发 · © 2026</div>
+</div>
+<div class="cap">一屏放得下。图标各不相同：检查更新是刷新，自动更新是下载，下载线路是地球；「在 X 上关注」把去处写进标题，右边是账号。</div></div>
+
+<div class="col"><h3>有新版本时</h3>
+<div class="phone" style="padding-bottom:16px"><div class="top">关于 Mika</div>
+<div class="card" style="margin-top:6px">
+ <div class="r"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><div class="t"><span>检查更新</span></div><span class="v"><span class="dot"></span>0.1.59 可更新</span><span class="c">›</span></div>
+ <div class="r"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><div class="t"><span>自动更新</span><small>连着 Wi-Fi 时后台下载，装前会问</small></div><span class="sw"></span></div>
+ <div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><div class="t"><span>下载线路</span></div><span class="v">只用 GitHub</span><span class="c">›</span></div>
+ <div class="r"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><div class="t"><span>更新记录</span></div><span class="c">›</span></div>
+</div>
+</div>
+<div class="cap">状态都写在行尾：有新版时红点加版本号，点了直接弹出更新说明；关了镜像，「下载线路」写「只用 GitHub」。</div></div>
+
+<div class="col"><h3>关于 › 下载线路</h3>
+<div class="phone"><div class="top">下载线路</div>
+<div class="card">
+ <div class="r hl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><div class="t"><span>使用镜像下载</span><small>GitHub 慢时先走镜像，装前照样校验</small></div><span class="sw on"></span></div>
+</div>
+<div class="lab">按顺序尝试，GitHub 官方总在最后</div>
+<div class="card plain">
+ <div class="r"><div class="t"><span>GhFast</span><small>https://ghfast.top/</small></div><svg class="g" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><svg class="g" viewBox="0 0 24 24"><path d="M6 9h12M6 15h12"/></svg></div>
+ <div class="r"><div class="t"><span>GH-Proxy</span><small>https://gh-proxy.com/</small></div><svg class="g" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><svg class="g" viewBox="0 0 24 24"><path d="M6 9h12M6 15h12"/></svg></div>
+ <div class="r"><div class="t"><span>GhProxy.net</span><small>https://ghproxy.net/</small></div><svg class="g" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><svg class="g" viewBox="0 0 24 24"><path d="M6 9h12M6 15h12"/></svg></div>
+ <div class="r hl"><div class="t"><span>GitHub 官方</span></div><span class="v">最后</span></div>
+ <div class="r"><div class="t"><span>添加镜像</span></div><span class="c">›</span></div>
+</div>
+<div class="gap"></div>
+<div class="card plain">
+ <div class="r hl"><div class="t"><span>恢复预设</span></div></div>
+</div>
+</div>
+<div class="cap">原「更新镜像」页改名「下载线路」。开关只在这里出现一次；两段长说明缩成开关下的一句和组名一句；「拖动右侧把手调整顺序」不写，把手本身就说明了。GitHub 官方放进列表末尾一行，看得出它是最后一站；恢复预设从大按钮改成单独一行。</div></div>
+
+</div>
+
+<div class="notes">
+<h4>对照</h4>
+<table>
+<tr><th>现在</th><th>改后</th></tr>
+<tr><td>更新卡 5 行 + 两段说明</td><td>4 行：检查更新、自动更新、下载线路、更新记录；不再有卡底说明</td></tr>
+<tr><td>检查更新副标题「从 GitHub 发布页获取新版本」（两行）</td><td>去掉，状态看行尾</td></tr>
+<tr><td>「使用镜像下载」开关在关于页和镜像页各一个</td><td>只在「下载线路」页</td></tr>
+<tr><td>检查更新、自动更新同一个刷新图标；更新镜像用盾牌</td><td>刷新 / 下载 / 地球，各不相同</td></tr>
+<tr><td>「关注作者」配一个像关闭按钮的 X</td><td>「在 X 上关注」，行尾写账号</td></tr>
+<tr><td>联系三行、项目两行，分两张卡</td><td>合成一张卡（反馈放第一）</td></tr>
+<tr><td>绿底框四行数据说明</td><td>页底一行灰字</td></tr>
+<tr><td>Beta 蓝色标签</td><td>灰色标签</td></tr>
+</table>
+<h4>不变的</h4>
+<ul><li>反馈问题、联系作者、更新说明、更新记录四个面板原样不动；自动更新、手动检查、镜像的增删改排序和测试都不变。</li>
+<li>设置搜索里「使用镜像下载」「更新镜像」的路径改成 关于 › 下载线路。</li></ul>
+</div>
+</body></html>

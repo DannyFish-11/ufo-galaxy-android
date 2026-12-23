@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">Saluran pesan</string>
+    <string name="messaging_channels_intro">Hubungkan WeChat, Telegram, Discord, atau Slack untuk mengirim pesan ke Mika dan menjalankan tugas jarak jauh dari perangkat apa pun.</string>
+    <string name="messaging_channels_section">Platform</string>
+    <string name="messaging_channels_connected_count">%1$d terhubung</string>
+    <string name="messaging_channels_none_connected">Belum terhubung</string>
+    <string name="messaging_wechat_subtitle">Kontrol Mika dari obrolan pribadi WeChat</string>
+    <string name="messaging_telegram_subtitle">Kontrol Mika melalui DM bot Telegram pribadi</string>
+    <string name="channel_unsupported_message">Jenis pesan ini belum didukung. Kirim teks atau gambar.</string>
+    <string name="channel_confirm_ask">Mika perlu persetujuanmu dulu: %1$s\nBalas 1 untuk lanjut; balasan lain atau tidak membalas berarti tidak.</string>
+</resources>

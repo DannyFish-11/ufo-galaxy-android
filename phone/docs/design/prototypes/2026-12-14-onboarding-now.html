@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>首次打开 · 现在的样子</title>
+<style>
+  :root{--bg:#f2f2f4;--card:#fff;--ink:#1c1c1e;--ink2:#8a8a8e;--ink3:#aeaeb2;--line:#ececef;--red:#d94b3d;--accent:#2f7cf6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#e7e7ea;color:var(--ink);padding:28px 24px 60px}
+  h1{font-size:22px;font-weight:700}
+  .sub{color:#555;font-size:14px;margin:6px 0 22px;line-height:1.6;max-width:1100px}
+  .flow{display:flex;gap:26px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+  .col{flex:0 0 330px}
+  .step{font-size:13px;font-weight:600;color:#444;margin-bottom:8px}
+  .step b{display:inline-block;background:#1c1c1e;color:#fff;border-radius:10px;padding:1px 8px;margin-right:6px;font-size:12px}
+  .phone{width:330px;height:690px;background:var(--bg);border-radius:34px;border:8px solid #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .status{height:28px;font-size:11px;display:flex;justify-content:space-between;padding:8px 20px 0;color:#222;flex:none}
+  .scroll{flex:1;overflow-y:auto;padding:0 14px 12px}
+  .scroll::-webkit-scrollbar{display:none}
+  .top{display:flex;align-items:center;height:44px;padding:0 14px;flex:none;position:relative}
+  .top .t{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:16px;pointer-events:none}
+  .back{font-size:22px;color:#222;cursor:pointer}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;margin-top:10px}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .row .m{flex:1;min-width:0}
+  .row .n{font-size:15px}
+  .row .d{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.45}
+  .chev{color:var(--ink3);font-size:16px}
+  .val{color:var(--ink2);font-size:13px}
+  .tile{width:30px;height:30px;border-radius:9px;background:#f1f1f3;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .bottom{padding:8px 14px 14px;flex:none}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#d0d0d4}
+  .dots i.on{width:16px;background:var(--accent)}
+  .btn{background:#1c1c1e;color:#fff;border-radius:14px;height:46px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+  .btn.off{color:#8d8d92}
+  .btn.text{background:none;color:var(--ink);font-weight:500;height:38px}
+  .note{font-size:11.5px;color:var(--ink2);text-align:center;margin:0 10px 10px;line-height:1.5}
+  .lead{font-size:12.5px;color:var(--ink2);line-height:1.55;margin:2px 2px 10px}
+  .search{background:#e6e6ea;border-radius:12px;height:38px;display:flex;align-items:center;padding:0 12px;color:var(--ink3);font-size:14px}
+  .chips{display:flex;gap:7px;margin-top:10px;overflow:hidden}
+  .chip{background:#fff;border-radius:16px;padding:6px 13px;font-size:13px;white-space:nowrap}
+  .chip.on{background:#1c1c1e;color:#fff}
+  .ways{display:flex;gap:6px;margin-top:10px}
+  .way{flex:1;background:#fff;border-radius:12px;padding:9px 4px;font-size:12px;text-align:center;white-space:nowrap}
+  .issue{position:relative}
+  .pin{position:absolute;right:-6px;top:-8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  .issues{margin-top:12px;font-size:13px;line-height:1.6;color:#333}
+  .issues li{list-style:none;margin-bottom:8px;padding-left:26px;position:relative}
+  .issues li span{position:absolute;left:0;top:1px;background:var(--red);color:#fff;font-size:11px;font-weight:700;width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .issues li.ok span{background:#3a9a5b}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:8px 14px 18px}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.32)}
+  .grab{width:36px;height:4px;border-radius:2px;background:#d0d0d4;margin:2px auto 12px}
+  .field{background:#f4f4f6;border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink3);line-height:1.5;margin-top:6px}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink2)}
+  .pill{border-radius:16px;padding:6px 14px;font-size:13px;background:#fff}
+  .pill.on{background:#1c1c1e;color:#fff}
+  .stepnum{width:22px;height:22px;border-radius:11px;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2);flex:none}
+  .stepnum.cur{border-color:#1c1c1e;background:#1c1c1e;color:#fff}
+  .gray .n{color:var(--ink3)}
+  .small-btn{display:inline-block;background:#1c1c1e;color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;margin-top:9px}
+  .link{color:var(--accent);font-size:12.5px;margin-top:8px;display:inline-block;margin-right:12px}
+  .sumbox{background:#fff;border-radius:16px;padding:18px 22px;margin-top:26px;max-width:1100px;font-size:14px;line-height:1.75}
+  .sumbox h2{font-size:16px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<h1>首次打开 Mika · 现在的样子</h1>
+<p class="sub">在荣耀上装一个全新的包、走一遍首次打开截下来的。新用户打开后要连着过三步：欢迎 → 配置模型 → 设置手机操作，做完才进对话页。第 2 步里的「用账号登录」弹层和 DeepSeek 填 Key 页也画出来了。红点是我看到的不友好的地方，每个手机下面写了原因。第 3 步「手机操作」要先配好模型才进得去，是照代码和文案还原的，其余都照真机截图画。手机里可以上下滚动。</p>
+
+<div class="flow">
+
+<!-- 1 欢迎 -->
+<div class="col">
+  <div class="step"><b>1</b>欢迎</div>
+  <div class="phone">
+    <div class="status"><span>02:20</span><span>100%</span></div>
+    <div class="scroll">
+      <div style="text-align:center;padding-top:30px">
+        <div style="width:64px;height:64px;border-radius:18px;background:#111;margin:0 auto;box-shadow:0 8px 18px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:26px">M</div>
+        <div style="font-size:25px;font-weight:700;margin-top:16px">你好，我是 Mika</div>
+        <div style="font-size:13.5px;color:#555;margin-top:6px;line-height:1.55">你手机上的私人助理。<br>说要做什么，我在后台替你办完。</div>
+      </div>
+      <div class="card" style="margin-top:22px">
+        <div class="row" style="align-items:flex-start"><div class="tile">▦</div><div class="m"><div class="n" style="font-weight:600">操作 App</div><div class="d">在后台的一块屏幕上点、输入、翻页，不占用你的屏幕</div></div></div>
+        <div class="row" style="align-items:flex-start"><div class="tile">◍</div><div class="m"><div class="n" style="font-weight:600">上网查</div><div class="d">自带浏览器，读网页、比价、查资料</div></div></div>
+        <div class="row" style="align-items:flex-start"><div class="tile">▤</div><div class="m"><div class="n" style="font-weight:600">处理文件</div><div class="d">表格、PDF、数据，在独立的环境里算和整理</div></div></div>
+        <div class="row" style="align-items:flex-start"><div class="tile">◷</div><div class="m"><div class="n" style="font-weight:600">按时去做</div><div class="d">每天、每周，或者条件满足时自动去做</div></div></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+      <div class="note issue">开始前需要配一个模型、打开手机操作，约 3 分钟<span class="pin">1</span></div>
+      <div class="btn">开始设置</div>
+    </div>
+  </div>
+  <ul class="issues">
+    <li class="ok"><span>✓</span>整体清楚：是谁、能做哪四类事、接下来要做什么，一页看完。</li>
+    <li><span>1</span>「配一个模型」对新手是黑话。真正要做的是「去一家 AI 服务商拿一把 Key」，这件事要注册账号、有的还要充值，3 分钟偏乐观。这里没说清，第 2 步才发现。</li>
+  </ul>
+</div>
+
+<!-- 2 配置模型 -->
+<div class="col">
+  <div class="step"><b>2</b>配置模型</div>
+  <div class="phone">
+    <div class="status"><span>02:20</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+    <div class="scroll">
+      <div class="lead issue">Mika 用你自己的模型服务商来思考。先连一家服务商，再给每件事选模型。<span class="pin">2</span></div>
+      <div class="search">⌕ 搜服务商名字</div>
+      <div class="chips"><span class="chip on">全部</span><span class="chip">聊天</span><span class="chip">出图</span><span class="chip">视频</span><span class="chip">语音</span></div>
+      <div class="ways"><span class="way">用账号登录</span><span class="way">本地模型</span><span class="way">自定义接口</span></div>
+      <div class="card issue"><span class="pin">3</span>
+        <div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">能用来：聊天 · 搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">通义千问 · 阿里云百炼</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">火山方舟</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时<br>听 · 说 · 实时要单独接一次</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">智谱</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Kimi</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">硅基流动</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">MiniMax</div><div class="d">能用来：聊天 · 出图 · 视频 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">阶跃星辰</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">腾讯混元 · 腾讯云</div><div class="d">能用来：聊天 · 听 · 说<br>听 · 说要单独接一次</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">百度千帆</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">OpenAI</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Google Gemini</div><div class="d">能用来：聊天 · 出图 · 听 · 说 · 搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Anthropic</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">xAI</div><div class="d">能用来：聊天 · 出图 · 视频</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Mistral、Groq、OpenRouter、OpenCode Go、Cloudflare</div><div class="d">（这里省略了 5 行）</div></div><span class="chev">›</span></div>
+        <div class="row issue"><div class="m"><div class="n">Azure Speech</div><div class="d">能用来：听 · 说</div></div><span class="chev">›</span><span class="pin" style="right:40px;top:12px">4</span></div>
+        <div class="row"><div class="m"><div class="n">ElevenLabs</div><div class="d">能用来：听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Deepgram</div><div class="d">能用来：听 · 说</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">可灵</div><div class="d">能用来：视频</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">You.com</div><div class="d">能用来：搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Exa</div><div class="d">能用来：搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Jina</div><div class="d">能用来：搜索</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">Ollama 网页搜索</div><div class="d">能用来：搜索</div></div><span class="chev">›</span></div>
+      </div>
+      <div class="card issue"><span class="pin">5</span>
+        <div class="row"><div class="tile">✦</div><div class="m"><div class="n">主模型</div><div class="d">先添加一个服务商</div></div><span class="val">未设置</span><span class="chev">›</span></div>
+        <div class="row"><div class="tile">◉</div><div class="m"><div class="n">看图模型</div><div class="d">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+      </div>
+      <div class="note" style="margin-top:10px">只有主模型必须选，看图模型可以以后再说。</div>
+    </div>
+    <div class="bottom">
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+      <div class="btn off issue">下一步<span class="pin">6</span></div>
+    </div>
+  </div>
+  <ul class="issues">
+    <li><span>2</span>开口就是「模型服务商」「给每件事选模型」，两件事、两个术语。新手只想知道「我该点哪个」。</li>
+    <li><span>3</span>近三十家一字排开，没有一家标「推荐」或「新手选这个」，也没说哪家要充值、哪家有免费额度。每行一串「聊天 · 出图 · 视频 · 听 · 说 · 实时」，对第一次用的人没帮助，反而像在比参数。</li>
+    <li><span>4</span>只能听说、只能出视频、只能搜索的服务商（Azure Speech、ElevenLabs、可灵、You.com……）也列在这里。选了它们当不了主模型，上手这一步用不上，选错了还过不去。</li>
+    <li><span>5</span>真正决定能不能往下走的「主模型」在长列表最底下，要滑五屏才看到。</li>
+    <li><span>6</span>没有 Key 就走不下去：「下一步」灰着，没有「先跳过」，返回只能回欢迎页。想先看看 App 长什么样的人会被卡在门口。</li>
+  </ul>
+</div>
+
+<!-- 2a 用账号登录 -->
+<div class="col">
+  <div class="step"><b>2a</b>点「用账号登录」</div>
+  <div class="phone">
+    <div class="status"><span>02:21</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+    <div class="scroll">
+      <div class="lead">Mika 用你自己的模型服务商来思考。先连一家服务商，再给每件事选模型。</div>
+      <div class="search">⌕ 搜服务商名字</div>
+      <div class="chips"><span class="chip on">全部</span><span class="chip">聊天</span><span class="chip">出图</span><span class="chip">视频</span></div>
+      <div class="ways"><span class="way">用账号登录</span><span class="way">本地模型</span><span class="way">自定义接口</span></div>
+      <div class="card"><div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">能用来：聊天 · 搜索</div></div></div><div class="row"><div class="m"><div class="n">通义千问 · 阿里云百炼</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div></div></div>
+    </div>
+    <div class="dim"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div style="text-align:center;font-weight:600;font-size:16px">用账号登录</div>
+      <div style="text-align:center;font-size:12px;color:var(--ink2);margin:4px 0 12px">用你已经买了的订阅或余额，不用填 Key。</div>
+      <div class="card issue" style="background:#fff;border:1px solid var(--line)"><span class="pin">7</span>
+        <div class="row"><div class="m"><div class="n">ChatGPT</div><div class="d">用 Plus / Pro 套餐的额度</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">xAI / Grok</div><div class="d">用 SuperGrok 或 X Premium+ 订阅</div></div><span class="chev">›</span></div>
+        <div class="row"><div class="m"><div class="n">OpenRouter</div><div class="d">一个账号接几百个模型，用你自己的余额</div></div><span class="chev">›</span></div>
+      </div>
+    </div>
+  </div>
+  <ul class="issues">
+    <li class="ok"><span>✓</span>「不用填 Key」是对新手最省事的路，写得也清楚。</li>
+    <li><span>7</span>但它是三颗小胶囊里的一颗，和「本地模型」「自定义接口」并排，看起来像高级选项。已经有 ChatGPT 会员的人最该走这条路，却很难注意到。</li>
+  </ul>
+</div>
+
+<!-- 2b DeepSeek 填 Key -->
+<div class="col">
+  <div class="step"><b>2b</b>点一家（DeepSeek）</div>
+  <div class="phone">
+    <div class="status"><span>02:20</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">DeepSeek</div></div>
+    <div class="scroll">
+      <div style="display:flex;gap:7px;margin-top:4px"><span class="pill on">DeepSeek</span><span class="pill">自定义地址</span></div>
+      <div style="font-size:11.5px;color:var(--ink2);margin:6px 4px 0">能用来：聊天 · 搜索</div>
+      <div class="card issue"><span class="pin">8</span>
+        <div style="padding:12px 14px;border-bottom:1px solid var(--line)"><div style="font-size:15px">接口地址</div><div class="mono" style="margin-top:3px">https://api.deepseek.com</div></div>
+        <div style="padding:12px 14px;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:15px"><span>API Key</span><span style="font-size:12.5px">显示</span></div><div class="field">在此粘贴 API Key<br>（多个 Key 用逗号或换行分隔，会自动轮换）</div></div>
+        <div style="padding:12px 14px;display:flex;gap:14px;font-size:15px"><span>账号备注</span><span style="color:var(--ink3)">选填，比如：工作、个人</span></div>
+      </div>
+      <div class="issue" style="font-size:12.5px;margin:12px 4px 10px">去官网申请 Key ↗<span class="pin" style="right:auto;left:110px;top:-4px">9</span></div>
+      <div class="btn off">测试并保存</div>
+      <div style="font-size:11.5px;color:var(--ink2);margin:6px 4px">会读出这把 Key 能用的全部模型</div>
+      <div style="font-size:12.5px;margin:8px 4px">手动填写模型名</div>
+    </div>
+  </div>
+  <ul class="issues">
+    <li><span>8</span>新手第一眼看到的是「接口地址 https://…」、多 Key 轮换、账号备注，都是老手才用的东西。新手只需要一个框：粘贴 Key。</li>
+    <li><span>9</span>没有 Key 的人最需要的是「去哪拿、怎么拿」，现在只有一行小字链接，跳出去后要自己摸索注册、充值、创建 Key、复制回来。</li>
+  </ul>
+</div>
+
+<!-- 3 手机操作 -->
+<div class="col">
+  <div class="step"><b>3</b>设置手机操作（照代码还原）</div>
+  <div class="phone">
+    <div class="status"><span>02:25</span><span>100%</span></div>
+    <div class="top"><span class="back">‹</span><div class="t">手机操作</div><span style="margin-left:auto;font-size:18px">⋯</span></div>
+    <div class="scroll">
+      <div style="font-size:12px;color:var(--ink2);margin:6px 4px 0">第 1 步，共 6 步</div>
+      <div class="card issue"><span class="pin">10</span>
+        <div class="row" style="align-items:flex-start"><div class="stepnum cur">1</div><div class="m"><div class="n" style="font-weight:600">打开开发者选项</div><div class="d" style="font-size:12.5px;color:#555">设置 › 关于手机，连点「版本号」7 次。</div><span class="small-btn">打开关于手机</span><br><span class="link">已打开，下一步</span><span class="link">遇到问题？</span></div></div>
+        <div class="row gray"><div class="stepnum">2</div><div class="m"><div class="n">打开 USB 调试</div><div class="d">断开 Wi-Fi 时也能继续操作</div></div></div>
+        <div class="row gray"><div class="stepnum">3</div><div class="m"><div class="n">打开无障碍</div><div class="d">配对时由 Mika 自己读出配对码</div></div></div>
+        <div class="row gray"><div class="stepnum">4</div><div class="m"><div class="n">打开无线调试</div><div class="d">连着 Wi-Fi 就行，不需要能上网</div></div></div>
+        <div class="row gray"><div class="stepnum">5</div><div class="m"><div class="n">用配对码配对</div><div class="d">填 6 位配对码，只要配一次</div></div></div>
+        <div class="row gray"><div class="stepnum">6</div><div class="m"><div class="n">自动连接</div><div class="d">配对好后自己连上</div></div></div>
+      </div>
+      <div class="note" style="margin-top:10px">配对一次，之后 Mika 自动连接，不需要电脑。</div>
+    </div>
+    <div class="bottom">
+      <div class="dots"><i></i><i></i><i class="on"></i></div>
+      <div class="btn text issue">稍后再说<span class="pin" style="right:90px">11</span></div>
+    </div>
+  </div>
+  <ul class="issues">
+    <li><span>10</span>六步，全是「开发者选项」「USB 调试」「无线调试」「配对码」，普通用户会担心把手机弄坏。为什么要做这些、做完能得到什么，页面上没说（欢迎页那一句已经过去两页了）。在 Mika 认得的手机上会多一步自动协助，无障碍排第一，但同样是六步。</li>
+    <li><span>11</span>「稍后再说」是一行淡色文字，看起来像必须做完。没说跳过以后照样能聊天、上网、处理文件，只是不能操作 App。</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="sumbox">
+  <h2>总的来说</h2>
+  第 1 步欢迎页基本没问题。最大的门槛在第 2 步：<b>没有 Key 的人进不去 App</b>，有 Key 的人也要在近三十家、满屏能力标签里自己判断选哪家，打开一家后先看到接口地址这些老手才用的设置。第 3 步「手机操作」是六步开发者设置，没说跳过也行，容易劝退。<br>
+  改的方向可以是：第 2 步只放「推荐几家 + 用已有会员登录 + 更多」，每家写清要不要充值、去哪拿 Key；填 Key 页给新手只留一个框，其余收进「更多设置」；允许先跳过、进去看看（对话页再提醒配模型）；手机操作这一步先说清能换来什么、可以以后再做，「稍后再说」和「开始设置」一样醒目。要的话我按这个方向出「改后」demo。
+</div>
+</body>
+</html>

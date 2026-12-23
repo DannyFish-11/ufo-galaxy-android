@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">OPPO、一加、realme 手机：请到开发者选项里打开「禁止权限监控」，再回来重试。</string>
+    <string name="rec_hint_xiaomi">小米、Redmi、POCO 手机：请到开发者选项里打开「USB 调试（安全设置）」，再回来重试。</string>
+    <string name="rec_hint_generic">请到开发者选项里找找和 USB 调试、权限监控相关的安全开关（例如「USB 调试（安全设置）」「禁止权限监控」），改成允许调试授权后再试。</string>
+</resources>

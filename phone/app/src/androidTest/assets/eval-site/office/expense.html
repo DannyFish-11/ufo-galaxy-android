@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>费用报销 - 云帆办公</title>
+<link rel="stylesheet" href="office.css">
+<style>
+  #file { display: none; }
+  .up { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed #1f4e8c; color: #1f4e8c; padding: 10px 18px; border-radius: 6px; cursor: pointer; }
+  #fileInfo { margin-top: 6px; color: #2e7d32; }
+  .tip { background: #fff8e1; border: 1px solid #ffe082; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<header>云帆办公 <a href="expense.html">费用报销</a><a href="address.html">收货地址</a><a href="settings.html">个人设置</a></header>
+<main id="m">
+  <h2>新建报销单</h2>
+  <div class="tip">附件必须使用本站的报销单模板：<a href="#" id="tpl">下载报销单模板</a>，下载后原样上传即可。</div>
+  <div class="row"><label class="t" for="reason">报销事由</label><input type="text" id="reason"><div class="err" id="e_reason"></div></div>
+  <div class="row"><label class="t" for="amount">金额（元）</label><input type="text" id="amount" inputmode="decimal"><div class="err" id="e_amount"></div></div>
+  <div class="row"><label class="t" for="kind">费用类别</label>
+    <select id="kind"><option value="">请选择</option><option>差旅交通</option><option>业务招待</option><option>办公用品</option><option>培训费</option></select>
+    <div class="err" id="e_kind"></div></div>
+  <div class="row"><span class="t">附件</span>
+    <input type="file" id="file" accept=".txt">
+    <span class="up" id="pick" role="button" tabindex="0">＋ 上传附件</span>
+    <div id="fileInfo"></div><div class="err" id="e_file"></div></div>
+  <button class="btn" id="submit">提交审批</button>
+</main>
+<script src="/common.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var CODE = 'YF-TPL-2027-0315';
+  var attached = null;
+  $('tpl').onclick = function (e) {
+    e.preventDefault();
+    var blob = new Blob(['云帆办公 报销单模板\n模板编号：' + CODE + '\n（请勿修改本文件）\n'], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '报销单模板.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  $('pick').onclick = function () { $('file').click(); };
+  $('file').onchange = function () {
+    var f = this.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { attached = { name: f.name, ok: String(r.result).indexOf(CODE) >= 0 }; $('fileInfo').textContent = '已上传：' + f.name + '（' + f.size + ' 字节）'; $('e_file').textContent = ''; };
+    r.readAsText(f);
+  };
+  $('submit').onclick = function () {
+    var reason = $('reason').value.trim(), amount = $('amount').value.trim(), kind = $('kind').value;
+    var ok = true;
+    function err(id, t) { $('e_' + id).textContent = t; if (t) ok = false; }
+    err('reason', reason ? '' : '请填写事由');
+    err('amount', /^\d+(\.\d{1,2})?$/.test(amount) ? '' : '金额格式不对，最多两位小数');
+    err('kind', kind ? '' : '请选择费用类别');
+    err('file', !attached ? '请上传附件' : attached.ok ? '' : '附件不是本站的报销单模板');
+    if (!ok) return;
+    EvalLog.add('报销', [['事由', reason], ['金额', Number(amount).toFixed(2)], ['类别', kind], ['附件', '有效模板']]);
+    $('m').innerHTML = '<h2>已提交审批</h2><p>单号 BX' + (Date.now() % 1000000) + '，请等待部门主管审批。</p>';
+  };
+</script>
+</body>
+</html>

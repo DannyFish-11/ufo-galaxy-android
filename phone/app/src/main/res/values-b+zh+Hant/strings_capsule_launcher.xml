@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">問這一屏</string>
+    <string name="capsule_arc_talk">說話</string>
+    <string name="capsule_arc_type">打字</string>
+    <string name="capsule_arc_hide">隱藏</string>
+    <string name="capsule_arc_open_shortcuts">展開入口</string>
+    <string name="capsule_arc_new_chat">新對話</string>
+    <string name="capsule_arc_voice_call">語音通話</string>
+    <string name="capsule_arc_teach">教 Mika</string>
+    <string name="capsule_arc_open_mika">打開 Mika</string>
+    <string name="capsule_arc_progress">看進度 · %1$s</string>
+    <string name="capsule_arc_result">看結果 · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">看進度</string>
+    <string name="capsule_arc_result_untitled">看結果 · %1$s</string>
+    <string name="capsule_arc_kept_page">看背景網頁</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="other">看提醒 · %1$d 則</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">直接發</string>
+    <string name="capsule_arc_saved_fill">先填再發</string>
+    <string name="capsule_arc_saved_empty">還沒有常用任務</string>
+    <string name="capsule_arc_saved_add">去 Mika 裡新增</string>
+    <string name="capsule_arc_talk_foot">說完自動發出，點膠囊馬上發出</string>
+    <string name="capsule_entries_title">點開膠囊後的入口</string>
+    <string name="capsule_entries_auto">自動出現</string>
+    <string name="capsule_entries_status">看進度 / 看結果</string>
+    <string name="capsule_entries_status_detail">有任務在進行或剛辦完時，出現在最上面</string>
+    <string name="capsule_entries_hide_detail">一直在最下面</string>
+    <string name="capsule_entries_auto_foot">這兩個由 Mika 依情況擺上，不能換也不能刪。</string>
+    <string name="capsule_entries_fixed">固定四個</string>
+    <string name="capsule_entries_fixed_foot">點一行換成別的入口；按住把手上下拖曳，調整順序。</string>
+    <string name="capsule_entries_swap">把「%1$s」換成</string>
+    <string name="capsule_entries_deleted">已刪除的常用任務</string>
+    <string name="capsule_entries_deleted_detail">扇形裡暫時用「%1$s」代替，點這裡換一個</string>
+    <string name="capsule_entries_hold_to_talk">長按膠囊直接說話</string>
+    <string name="capsule_entries_hold_to_talk_foot">關掉後長按膠囊什麼都不做；扇形裡的「說話」照常能用。</string>
+</resources>

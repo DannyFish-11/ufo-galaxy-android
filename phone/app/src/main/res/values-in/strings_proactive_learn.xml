@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">Menunggu %1$d · di memori %2$d</string>
+    <string name="proactive_learn_state_budget">Anggaran membaca notifikasi hari ini sudah habis. Pembelajaran lanjut besok.</string>
+    <string name="proactive_learn_state_store">Penyimpanan topik tidak bisa dibuka sekarang. Akan dicoba lagi nanti.</string>
+    <string name="proactive_learn_state_sending">mengirim satu batch</string>
+    <string name="proactive_learn_last">terakhir dipelajari %1$s</string>
+    <string name="proactive_learn_never">belum ada yang dipelajari</string>
+    <string name="proactive_learn_apps">Aplikasi untuk dipelajari</string>
+    <string name="proactive_learn_feed">Diterima %1$d · dipelajari %2$d · batch %3$d (gagal %4$d) · topik diterima %5$d, ditolak %6$d</string>
+    <string name="proactive_learn_contacts_feed">Kontak %1$d · nama %2$d · klasifikasi kontak diterima %3$d, ditolak %4$d</string>
+</resources>

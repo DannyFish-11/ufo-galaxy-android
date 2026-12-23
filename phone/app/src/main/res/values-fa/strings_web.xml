@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">در مرورگر میکا وارد شوید، سپس روی «تمام شد» بزنید</string>
+    <string name="web_takeover_waiting">میکا منتظر شماست: %1$s</string>
+    <string name="web_reason_security">بررسی امنیتی</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">صفحهٔ وب در پس‌زمینه در حال اجراست</string>
+    <string name="kept_row_detail">%1$s · تا %2$s دیگر بسته می‌شود</string>
+    <string name="kept_close">بستن صفحه</string>
+    <string name="kept_open_chat">باز کردن گفتگو</string>
+    <string name="kept_row_title">این صفحه در پس‌زمینه به کار ادامه می‌دهد</string>
+    <string name="kept_row_close">بستن</string>
+    <string name="kept_closed_note">صفحهٔ پس‌زمینه بسته شد (%1$s)</string>
+    <string name="kept_closed_plain">صفحهٔ پس‌زمینه بسته شد</string>
+    <string name="kept_reason_expired">زمان به پایان رسید</string>
+    <string name="kept_reason_memory">سیستم برای آزاد کردن حافظه آن را بست</string>
+    <string name="kept_reason_crashed">صفحه دچار خطا شد</string>
+    <string name="kept_reason_user">شما آن را بستید</string>
+    <string name="kept_reason_replaced">صفحهٔ دیگری نگه داشته شد</string>
+    <string name="kept_reason_app_exit">میکا بسته شد</string>
+    <string name="kept_chat_sub">یک صفحهٔ وب در پس‌زمینه در حال اجراست</string>
+    <string name="kept_capsule">صفحهٔ پس‌زمینه در حال اجراست</string>
+    <string name="kept_card_title">صفحهٔ پس‌زمینه</string>
+    <string name="kept_card_left">%1$s باقی مانده</string>
+    <string name="kept_card_from">از گفتگوی «%1$s»</string>
+    <string name="kept_card_live">نمای زنده</string>
+    <string name="kept_hm">%1$d ساعت و %2$d دقیقه</string>
+    <string name="kept_h">%1$d ساعت</string>
+    <string name="kept_m">%1$d دقیقه</string>
+</resources>

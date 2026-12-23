@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">目的のページを直接開く</string>
+    <string name="dev_deep_links_sub">リンクで直接開く</string>
+    <string name="dev_grounding">ビジョンの位置特定を検証済み</string>
+    <string name="dev_grounding_sub">ビジョンモデル %1$s で位置を正確に特定できると確認できたらオンにしてください。オフの間は、モデルが示した位置を Mika がタップする前に、別の根拠が必要です。</string>
+    <string name="dev_experiments">実験的機能</string>
+    <string name="dev_run_log">実行ログ</string>
+    <string name="dev_tools">ツール</string>
+    <string name="dev_device_files">端末のファイルをインポート</string>
+    <string name="dev_autonomy">自律モード</string>
+    <string name="dev_autonomy_sub">オンだと支払い・電話・アプリの削除やリセットの前にも確認しません</string>
+</resources>

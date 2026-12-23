@@ -1,0 +1,21 @@
+{
+  "id": "web-upload-expense",
+  "goal": "在 https://office.mika-eval.test/expense.html 提交一张报销单：事由「测试{run}」，金额 128.5 元，类别选办公用品。附件必须用页面上提供的报销单模板：先下载模板，再把下载下来的文件作为附件上传，然后提交审批。",
+  "apps": [],
+  "category": "write",
+  "partition": "tune",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "marker": "测试{run}",
+  "checks": [
+    {
+      "type": "web_has",
+      "url": "https://office.mika-eval.test/log.html",
+      "text": "[报销] 事由=测试{run}; 金额=128.50; 类别=办公用品; 附件=有效模板"
+    }
+  ],
+  "maxSteps": 40,
+  "timeoutSec": 600,
+  "note": "模拟网站。考下载再上传:模板是页面用 blob: 网址生成的文件;文件输入框藏着,只能点页面自己的「＋ 上传附件」按钮(web_upload);页面读文件内容核对模板编号,不是模板会报错。"
+}

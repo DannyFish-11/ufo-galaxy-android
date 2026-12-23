@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Baca notifikasi</string>
+    <string name="proactive_switch">Aktifkan</string>
+    <string name="proactive_listener">Pendengar: %1$s</string>
+    <string name="proactive_state_connected">terhubung</string>
+    <string name="proactive_state_unbound">dilepas</string>
+    <string name="proactive_state_unauthorized">tidak ada akses notifikasi</string>
+    <string name="proactive_open_access">Beri akses</string>
+    <string name="proactive_counts">Hari ini: diterima %1$d / disimpan %2$d</string>
+    <string name="proactive_inbox">Notifikasi terbaru</string>
+    <string name="proactive_inbox_empty">Belum ada</string>
+    <string name="proactive_history_more">+%1$d sebelumnya</string>
+    <string name="proactive_triage_no_model">Belum ada model. Pilih dulu di Setelan › Model.</string>
+    <string name="proactive_triage_counts">Menunggu %1$d · dinilai %2$d · gagal %3$d · jeda %4$d</string>
+    <string name="proactive_triage_sending">mengirim satu kelompok</string>
+    <string name="proactive_triage_state_tokens">Jatah token penilaian hari ini habis. Penilaian berlanjut besok.</string>
+    <string name="proactive_triage_state_calls">Jatah permintaan penilaian hari ini habis. Penilaian berlanjut besok.</string>
+    <string name="proactive_triage_state_busy">Menunggu tugas yang berjalan selesai</string>
+    <string name="proactive_triage_state_unreachable">Tidak dapat terhubung ke model; akan dicoba lagi nanti.</string>
+    <string name="proactive_triage_retry">Coba lagi yang gagal sekali</string>
+    <string name="proactive_triage_budget">Hari ini %1$s / batas %2$s token, %3$d / %4$d permintaan</string>
+    <string name="proactive_triage_ignore">Abaikan</string>
+    <string name="proactive_triage_remember">Ingat</string>
+    <string name="proactive_triage_surface">Layak dilihat</string>
+    <string name="proactive_triage_failed">Penilaian gagal</string>
+    <string name="proactive_triage_newer">ada isi baru, dinilai lagi nanti</string>
+    <string name="proactive_triage_no_verdict">tidak ada keputusan</string>
+    <string name="proactive_triage_capped">aplikasi ini mencapai batas peringatan hari ini</string>
+    <string name="notice_hint_title">Layak dilihat</string>
+    <string name="notice_hint_capsule_desc">Mika, %1$d notifikasi layak dilihat</string>
+    <string name="notice_hint_entry">Layak dilihat (%1$d)</string>
+    <string name="notice_hint_feedback">Dilihat %1$d · ditangani sebelum dilihat %2$d</string>
+    <string name="notice_hint_reason">Alasan: %1$s</string>
+    <string name="notice_talk_title">Pengingat notifikasi · %1$s</string>
+    <string name="notice_talk_intro">Saya memilih %1$d notifikasi yang mungkin perlu Anda lihat:</string>
+    <string name="notice_talk_more">Ada %1$d lagi yang tidak ditampilkan; buka pengingat lagi untuk melihatnya.</string>
+    <string name="notice_talk_outro">Beri tahu saya mana yang perlu saya tangani. Balas saja di sini.</string>
+    <string name="proactive_status_working">Berjalan · %1$d notifikasi diterima hari ini</string>
+    <string name="proactive_apps_unreadable">Daftar aplikasi yang dibaca tidak dapat dimuat, jadi saat ini tidak ada yang dibaca. Pilih lagi aplikasinya; yang sudah dikumpulkan tidak terpengaruh.</string>
+    <string name="proactive_apps_unsaved">Perubahan itu tidak dapat disimpan (penyimpanan mungkin penuh). Pilih lagi. Jika Anda memilih «Tidak dibaca», aplikasi itu sudah tidak dibaca.</string>
+    <string name="proactive_apps_auto_note">Saat diaktifkan, aplikasi yang sering menerima pesan sudah dipilih. Anda bisa mengubahnya.</string>
+    <string name="proactive_footer">Teks notifikasi dikirim ke model yang Anda pilih; teks aslinya disimpan terenkripsi di ponsel, paling lama 2 hari.</string>
+    <string name="proactive_apps_title">Aplikasi yang dibaca</string>
+    <string name="proactive_apps_search">Cari aplikasi</string>
+    <string name="proactive_apps_reading">Dibaca · %1$d</string>
+    <string name="proactive_apps_others">Aplikasi lain · %1$d</string>
+    <string name="proactive_apps_none">Batalkan semua</string>
+    <string name="proactive_apps_none_body">Topik dan kontak yang dipelajari dari notifikasinya juga akan dihapus.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="other">Berhenti membaca %1$d aplikasi ini?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Belum ada akses notifikasi</string>
+    <string name="proactive_grant">Beri izin</string>
+    <string name="proactive_diag_title">Diagnostik notifikasi</string>
+</resources>

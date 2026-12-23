@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">Mushu tëlëfonda sözlishishni ün\'ge ëlish</string>
+    <string name="calls_recording_note">Köngüldiki halette taqaq. AI tëlëfonida qarshi terep bilen AI ning awazi bille ün\'ge ëlinidu, peqet mushu tëlëfondila shifirlinip saqlinidu, yollanmaydu. Sözlishish xatiriside qoyghili yaki öchürgili bolidu; sözlishish xatirisi öchürülgende ün xatirisimu bille öchürülidu. Nurghun jaylarda ün\'ge ëlishtin burun qarshi terepke uqturush kërek, ün\'ge ëlishqa bolidighanliqini aldi bilen jezmleng.</string>
+    <string name="calls_recording_play">Ün xatirisini qoyush</string>
+    <string name="calls_recording_stop">Toxtitish</string>
+    <string name="calls_recording_delete">Ün xatirisini öchürüsh</string>
+</resources>

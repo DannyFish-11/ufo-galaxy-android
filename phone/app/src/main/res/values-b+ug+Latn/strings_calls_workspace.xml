@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_default_sim_settings">Köngüldiki nomur bësish SIM kartisi</string>
+    <string name="calls_device_and_permissions">Üsküne we ijazet</string>
+    <string name="calls_nav_receive">Tëlëfon ëlish</string>
+    <string name="calls_nav_task">Tëlëfon qilish</string>
+    <string name="calls_rule_delay_summary">Tëlëfon ëlishni kütüsh: %1$d sëkunt</string>
+    <string name="calls_rule_scope">Qaysi kelgen chaqiriqlar ëlinidu</string>
+    <string name="calls_sim_ask_each_time">Köngüldiki SIM belgilenmeydu</string>
+    <string name="calls_task_back_to_edit">Qaytip özgertish</string>
+    <string name="calls_task_confirm_dial">Jezmlep tëlëfon qilish</string>
+    <string name="calls_task_confirm_note">Muka wezipe jedwilini peqet mushu bir tëlëfon üchünla ishlitidu. Jezmligendin këyin tallan\'ghan SIM bilen nomur bësilidu, alaqe tijaretchisi we heqiqiy waqitliq awaz heqqi chiqishi mumkin.</string>
+    <string name="calls_task_constraints">Nëmilerge wede bërishke bolmaydu</string>
+    <string name="calls_task_context">Qoshumche ehwal</string>
+    <string name="calls_task_goal">Bu qëtim nëme ishni püttürüsh kërek? (Choqum toldurulidu)</string>
+    <string name="calls_task_goal_example">Mesilen: jüme küni bosh orun bar-yoqluqini jezmlep, bahasini xatirilesh.</string>
+    <string name="calls_task_limit">%1$d / %2$d herp</string>
+    <string name="calls_task_number_hint">7–15 xaniliq adettiki tëlëfon nomurini toldurung.</string>
+    <string name="calls_task_one_off">Wezipe jedwili peqet mushu bir tëlëfon\'ghila ishlitilidu. Sözlishish axirlashqandin këyin xatiridin wezipe we sözlishishni körgili bolidu.</string>
+    <string name="calls_task_pick_sim">Bu qëtim ishlitidighan SIM ni tallang</string>
+    <string name="calls_task_questions">Ëniq sorashqa tëgishlik so\'allar</string>
+    <string name="calls_task_question_add">So\'al qoshush</string>
+    <string name="calls_task_question_remove">So\'alni öchürüsh: %1$s</string>
+    <string name="calls_task_questions_limit">Eng köp bolghanda %1$d so\'al, her biri %2$d herptin ëship ketmeydu.</string>
+    <string name="calls_task_replace_action">Deslepki nusxini almashturush</string>
+    <string name="calls_task_replace_note">Xatiridiki wezipe nöwettiki deslepki nusxining ornigha qoyulidu. Bu meshghulatta nomur bësilmaydu.</string>
+    <string name="calls_task_replace_title">Nöwettiki deslepki nusxini almashturamsiz?</string>
+    <string name="calls_task_review">Bu qëtimqi wezipini sëlishturup tekshürüsh</string>
+    <string name="calls_task_review_blocked">Nomur bësishtin burun üskünining teyyar ikenlikini, bashqa sözlishish yoqluqini jezmlesh hemde SIM ni tallash kërek.</string>
+    <string name="calls_contacts_tab">Alaqidashlar</string>
+    <string name="calls_manual_tab">Qolda kirgüzüsh</string>
+    <string name="calls_contacts_search">Isim yaki nomur izdesh</string>
+    <string name="calls_contacts_permission">Mukaning alaqidashlarni oqushigha ijazet bersingizla, alaqidash nomurini tallighili bolidu. Biwasite qolda kirgüzsingizmu bolidu.</string>
+    <string name="calls_contacts_empty">Alaqidashlarda tallighili bolidighan tëlëfon nomuri yoq.</string>
+    <string name="calls_contacts_failed">Alaqidashlarni oqush meghlup boldi.</string>
+</resources>

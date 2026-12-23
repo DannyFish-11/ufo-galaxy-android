@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>读取通知：选 App</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.gap{height:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.card.plain .r+.r:before{left:20px}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.hl{background:#FFF7D6}
+.dot{width:8px;height:8px;border-radius:50%;background:#E5483D}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.g{stroke:#A0A1A8;width:20px;height:20px}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.hero{padding:16px 20px 20px;text-align:center}
+.logo{width:72px;height:72px;border-radius:20px;background:#1C1C1E;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700}
+.hero b{display:block;font-size:20px;font-weight:700;margin-top:12px}
+.hero p{font-size:14px;color:#5F6068;margin-top:4px}
+.hero .ver{font-size:12.5px;color:#8A8B92;margin-top:10px;display:flex;gap:6px;justify-content:center;align-items:center}
+.beta{background:#E8E8EC;color:#5F6068;border-radius:6px;padding:0 7px;font-weight:600}
+.beta.hl{background:#FFE9A8}
+.foot{text-align:center;font-size:12.5px;color:#8A8B92;line-height:1.7;padding:22px 26px 0}
+.foot .note{color:#6E6F76;margin-bottom:10px}
+.foot .note.hl{background:#FFF7D6;border-radius:8px;padding:4px 6px}
+.foot u{text-decoration:none;color:#1C1C1E}
+.small{font-size:12.5px;color:#8A8B92;line-height:1.55;padding:8px 22px 0}
+.notes{margin-top:34px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+.notes table{border-collapse:collapse;margin-top:6px}
+.notes td,.notes th{border:1px solid #CFCFD6;padding:4px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px}
+.pill{background:#fff;border-radius:16px;height:46px;display:flex;align-items:center;gap:18px;padding:0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pill.hlp{background:#FFF7D6}
+.ttl{background:#fff;border-radius:16px;height:46px;display:flex;align-items:center;padding:0 18px;font-size:17px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.menu{position:absolute;right:14px;top:70px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.14);width:210px;padding:6px 0}
+.menu .mi{display:flex;align-items:center;gap:16px;padding:13px 18px;font-size:16px}
+.menu .mi.hl{background:#FFF7D6}
+.chatline{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:#8A8B92;margin:16px 0}
+.chatline.hl span.box{background:#FFF7D6;border-radius:6px;padding:2px 6px;display:flex;gap:6px;align-items:center}
+.chatline svg{width:14px;height:14px;stroke:#8A8B92}
+.seg{display:flex;margin:4px 16px 0;background:#E6E6EA;border-radius:12px;padding:3px}
+.seg span{flex:1;text-align:center;padding:7px 0;font-size:14.5px;border-radius:10px;color:#5F6068}
+.seg span.on{background:#fff;color:#1C1C1E;font-weight:600}
+.drawer{padding:8px 0}
+.drawer .di{display:flex;align-items:center;gap:16px;padding:12px 22px;font-size:16px}
+.dt{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 10px;font-size:17px;font-weight:600}
+.tt.hl{background:#FFF7D6;border-radius:6px;padding:0 6px}
+
+.ic{width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600}
+.ck{width:24px;height:24px;border-radius:50%;flex:none;border:1.8px solid #C4C5CB}
+.ck.on{background:#1C1C1E;border-color:#1C1C1E;position:relative}
+.ck.on:after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bluechk{color:#2F6BFF;font-size:20px}
+.search{margin:4px 16px 0;background:#E6E6EA;border-radius:14px;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#8A8B92;font-size:15px}
+.card.apps .r+.r:before{left:66px}
+.card.old .r+.r:before{left:20px}
+.pkg{font-size:15.5px;color:#1C1C1E}
+.fade{opacity:.5}
+.lab.act{display:flex;justify-content:space-between;align-items:baseline;padding-right:24px}
+.lab.act a{color:#1C1C1E;font-size:14px;font-weight:500;text-decoration:none}
+.lab.act a.hl{background:#FFF7D6;border-radius:6px;padding:1px 6px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center}
+.dlg{background:#fff;border-radius:26px;width:320px;padding:22px 22px 12px}
+.dlg b{font-size:18px;font-weight:600;display:block}
+.dlg p{font-size:14.5px;color:#5F6068;line-height:1.6;margin-top:10px}
+.dlg .btns{display:flex;justify-content:flex-end;gap:22px;margin-top:16px;font-size:15px;font-weight:500;padding:6px 4px}
+.dlg .btns .bad{color:#D93025}
+</style></head><body>
+<h1>读取通知：选哪些 App</h1>
+<p class="lead">现在的问题：选好的 App 直接平铺在读取通知页里（这台手机 10 个），把「用法」「更多」挤到第二屏；名字读出来之前先闪一屏包名；「选择更多 App」在页里原地展开 90 多个 App，还带包名，点一下那一行就跳到上面的列表里；全是纯文字，认 App 要一个个读字；勾选用的是蓝色对勾，和别处的黑白不一致。</p>
+<p class="lead">改法：读取通知页只留一行，写读几个、是哪几个；点进去是单独一页，上面搜索，下面「在读」「其他 App」两组，每行带 App 图标，右边是圆圈勾选，点一下就切换、这一行原地不动（离开再进来才重新分组）。名字和图标读好之前整页先不画列表，不再闪包名。</p>
+<div class="row">
+<div class="col"><h3>现在 · 刚进来</h3><div class="phone" style="height:880px"><div class="top">读取通知</div><div class="card plain"><div class="r"><div class="t"><span>开启</span></div><span class="sw on"></span></div><div class="r"><div class="t"><span>正在工作 · 今天收到 1 条通知</span></div></div></div><div class="gap"></div><div class="card plain"><div class="r"><div class="t"><span>值得提醒 (0)</span><small>看过 0 · 没看就处理了 0</small></div></div></div><div class="lab">读取这些 App</div><div class="card old"><div class="r"><div class="t"><span><span class="pkg">ai.airtap.receiver</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">cn.canva.editor</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">cn.cj.pe</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.apkpure.aegon</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.deepseek.chat</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.discord</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.github.metacubex.clash.meta</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.hihonor.mms</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.hpbr.bosszhipin</span></span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span><span class="pkg">com.qihoo.browser</span></span></div><span class="bluechk">✓</span></div></div></div><div class="cap">名字还没读出来，先显示包名，读完再整体换掉、重新排序。</div></div>
+<div class="col"><h3>现在 · 点「选择更多 App」</h3><div class="phone" style="height:880px"><div class="top">读取通知</div><div class="lab">读取这些 App</div><div class="card old"><div class="r"><div class="t"><span>BOSS直聘</span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span>Canva可画</span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span>Clash Meta</span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span>DeepSeek</span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span>Discord</span></div><span class="bluechk">✓</span></div><div class="r"><div class="t"><span>信息</span></div><span class="bluechk">✓</span></div><div class="r hl"><div class="t"><span>选择更多 App</span></div><span class="c">›</span></div></div><div class="search"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#8A8B92"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>搜索 App</div><div class="gap" style="height:8px"></div><div class="card old"><div class="r"><div class="t"><span>Airtap Autopilot</span><small>ai.airtap.receiver</small></div></div><div class="r"><div class="t"><span>Bilibili</span><small>tv.danmaku.bili</small></div></div><div class="r"><div class="t"><span>Chrome</span><small>com.android.chrome</small></div></div><div class="r"><div class="t"><span>钉钉</span><small>com.alibaba.android.rimet</small></div></div><div class="r"><div class="t"><span>高德地图</span><small>com.autonavi.minimap</small></div></div><div class="r"><div class="t"><span>… 还有 80 多个</span></div></div></div></div><div class="cap">全部 App 在页里原地展开，带包名；点一个它就从下面消失、跳进上面的列表。</div></div>
+<div class="col"><h3>改后 · 读取通知页</h3><div class="phone" style="height:880px"><div class="top">读取通知</div><div class="card plain"><div class="r"><div class="t"><span>开启</span></div><span class="sw on"></span></div><div class="r"><div class="t"><span>正在工作 · 今天收到 1 条通知</span></div></div></div><div class="gap"></div><div class="card plain"><div class="r"><div class="t"><span>值得提醒 (0)</span><small>看过 0 · 没看就处理了 0</small></div></div></div><div class="gap"></div><div class="card plain"><div class="r hl"><div class="t"><span>读哪些 App</span><small>信息、Discord、BOSS直聘 等</small></div><span class="v">10 个</span><span class="c">›</span></div></div><div class="lab">用法</div><div class="card plain"><div class="r"><div class="t"><span>任务里可以问通知</span><small>比如「今天微信谁找过我」</small></div><span class="sw on"></span></div><div class="r"><div class="t"><span>自动把今天的消息带进任务</span></div><span class="sw"></span></div></div><div class="lab">更多</div><div class="card plain"><div class="r"><div class="t"><span>Mika 知道了什么</span><small>话题 0 · 联系人 0</small></div><span class="c">›</span></div><div class="r"><div class="t"><span>敏感类推断</span></div><span class="sw"></span></div></div></div><div class="cap">只占一行：读几个、前几个名字。「用法」「更多」回到第一屏。</div></div>
+</div>
+<div class="row">
+<div class="col"><h3>改后 · 读哪些 App</h3><div class="phone" style="height:1180px"><div class="top">读哪些 App</div><div class="search"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#8A8B92"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>搜索 App</div><div class="lab act"><span>在读 · 10</span><a class="hl">全部取消</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#2B7DE9">139</span><div class="t"><span>139邮箱</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#2FA84F">3</span><div class="t"><span>360浏览器</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#2D2D2D">A</span><div class="t"><span>Airtap Autopilot</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#2D2D2D">A</span><div class="t"><span>APKPure</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#00BEBD">B</span><div class="t"><span>BOSS直聘</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#7D2AE8">C</span><div class="t"><span>Canva可画</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#7D2AE8">C</span><div class="t"><span>Clash Meta</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#5865F2">D</span><div class="t"><span>DeepSeek</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#5865F2">D</span><div class="t"><span>Discord</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#34C759">信</span><div class="t"><span>信息</span></div><span class="ck on"></span></div></div><div class="small">打开时按常发消息的 App 先选好了，可以改。</div><div class="lab act"><span>其他 App · 86</span><a class="hl">全选</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#00BEBD">B</span><div class="t"><span>Bilibili</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#7D2AE8">C</span><div class="t"><span>Chrome</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#24292F">G</span><div class="t"><span>GitHub</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#12B7F5">Q</span><div class="t"><span>QQ</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#2AABEE">T</span><div class="t"><span>Telegram</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#1677FF">钉</span><div class="t"><span>钉钉</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#3370FF">飞</span><div class="t"><span>飞书</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#2C7CF6">高</span><div class="t"><span>高德地图</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#FFC300">美</span><div class="t"><span>美团</span></div><span class="ck"></span></div><div class="r"><div class="t"><span><span style="color:#8A8B92">…</span></span></div></div></div></div><div class="cap">搜索在最上面；「在读」在前，「其他 App」在后，各按名字排。图标帮你一眼认出 App；圆圈勾选是多选的通用样子。自动选好的那句说明放在「在读」下面。</div></div>
+<div class="col"><h3>改后 · 取消一个</h3><div class="phone" style="height:560px"><div class="top">读哪些 App</div><div class="search"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#8A8B92"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>搜索 App</div><div class="lab act"><span>在读 · 10</span><a class="hl">全部取消</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#2B7DE9">139</span><div class="t"><span>139邮箱</span></div><span class="ck on"></span></div><div class="r hl"><span class="ic" style="background:#2FA84F">3</span><div class="t"><span>360浏览器</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#2D2D2D">A</span><div class="t"><span>Airtap Autopilot</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#2D2D2D">A</span><div class="t"><span>APKPure</span></div><span class="ck on"></span></div><div class="r"><div class="t"><span><span style="color:#8A8B92">…</span></span></div></div></div><div class="lab act"><span>其他 App · 86</span><a class="hl">全选</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#00BEBD">B</span><div class="t"><span>Bilibili</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#7D2AE8">C</span><div class="t"><span>Chrome</span></div><span class="ck"></span></div><div class="r"><div class="t"><span><span style="color:#8A8B92">…</span></span></div></div></div></div><div class="cap">点「360浏览器」：圆圈变空，这一行留在原地，点错了马上点回来；下次进来它才归到「其他 App」。勾上「其他 App」里的也一样。</div></div>
+</div>
+<div class="row">
+<div class="col"><h3>改后 · 搜索时</h3><div class="phone" style="height:560px"><div class="top">读哪些 App</div><div class="search" style="color:#1C1C1E"><svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#8A8B92"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>邮</div><div class="lab act"><span>在读 · 1</span><a>全部取消</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#2B7DE9">139</span><div class="t"><span>139邮箱</span></div><span class="ck on"></span></div></div><div class="lab act"><span>其他 App · 2</span><a class="hl">全选</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#12B7F5">Q</span><div class="t"><span>QQ邮箱</span></div><span class="ck"></span></div><div class="r"><span class="ic" style="background:#C20C0C">网</span><div class="t"><span>网易邮箱大师</span></div><span class="ck"></span></div></div></div><div class="cap">「全选」「全部取消」只管眼前这一组：搜「邮」时点全选，只勾上搜出来的 2 个。</div></div>
+<div class="col"><h3>改后 · 点「全部取消」</h3><div class="phone" style="height:560px"><div class="top">读哪些 App</div><div class="search"></div><div class="lab act"><span>在读 · 10</span><a class="hl">全部取消</a></div><div class="card apps"><div class="r"><span class="ic" style="background:#2B7DE9">139</span><div class="t"><span>139邮箱</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#2FA84F">3</span><div class="t"><span>360浏览器</span></div><span class="ck on"></span></div><div class="r"><span class="ic" style="background:#2D2D2D">A</span><div class="t"><span>Airtap Autopilot</span></div><span class="ck on"></span></div></div><div class="dim"><div class="dlg"><b>不再读这 10 个 App？</b><p>从它们的通知里学到的话题和联系人也会一起删掉。</p><div class="btns"><span>取消</span><span class="bad">全部取消</span></div></div></div></div><div class="cap">取消一个 App 会删掉从它学到的东西。一个一个点时不问；一次取消一整组先说一句，免得手滑全没了。「全选」不问。</div></div>
+</div>
+<div class="notes">
+<h4>其他</h4>
+<ul>
+<li>组名右边是这一组的操作：「在读」右边「全部取消」，「其他 App」右边「全选」；一组空了就不显示它的操作。</li>
+<li>没开读取通知时，这一行照样在，点进去照样能先选好。</li>
+<li>名单读不出来、改动没存下来这两句提示，跟着挪到选 App 这一页最上面。</li>
+<li>顺带发现：自动选的 10 个里有 360浏览器、Clash Meta、APKPure、Canva 这些不是聊天的 App，说明里写的是「常发消息的 App」。自动挑选的规则要另外查，这次只改界面。</li>
+</ul>
+</div>
+</body></html>

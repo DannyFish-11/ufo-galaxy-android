@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">خواندن و نوشتن</string>
+    <string name="folder_grant_error">دسترسی به پوشه ممکن نیست. یک پوشهٔ قابل خواندن انتخاب کنید و دوباره تلاش کنید.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Спросите Mika…</string>
+    <string name="assistant_this_screen">этот экран</string>
+    <string name="assistant_screen_reading">Читаю экран…</string>
+    <string name="assistant_screen_of">Экран %1$s будет отправлен</string>
+    <string name="assistant_screen_dropped">Экран %1$s не будет отправлен</string>
+    <string name="assistant_screen_blocked">Не видно экран %1$s</string>
+    <string name="assistant_screen_remove">Не отправлять</string>
+    <string name="assistant_screen_add">Отправить экран</string>
+    <string name="assistant_share_blocked">%1$s пока не открыт для Mika</string>
+    <string name="assistant_mic">Удерживайте, чтобы говорить, нажмите, чтобы диктовать</string>
+    <string name="assistant_role_title">Цифровой помощник по умолчанию</string>
+    <string name="assistant_role_on">Долгое нажатие кнопки питания или «Домой» вызывает Mika с текущим экраном</string>
+    <string name="assistant_role_off">Сделайте Mika цифровым помощником по умолчанию, чтобы вызывать его долгим нажатием без капсулы</string>
+    <string name="assistant_role_held">Включено</string>
+    <string name="assistant_role_not_held">Выключено</string>
+    <string name="assistant_role_set_now">Настроить через встроенного помощника</string>
+    <string name="assistant_role_set_failed">Не удалось. Выберите Mika в системных настройках.</string>
+</resources>

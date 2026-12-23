@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Plantillas de llamada</string>
+    <string name="call_templates_intro">Guarda los tipos de llamada que haces a menudo. En la página de llamada, elige una para rellenar el objetivo y ajústalo a esta llamada. También puedes pedirle a Mika que llame con una plantilla por su nombre.</string>
+    <string name="call_templates_add">Nueva plantilla</string>
+    <string name="call_templates_edit">Editar plantilla</string>
+    <string name="call_templates_name">Nombre</string>
+    <string name="call_templates_task">Para qué es la llamada</string>
+    <string name="call_templates_scene">Tipo de llamada</string>
+    <string name="call_templates_scene_note">Mika se prepara para lo que la otra persona suele preguntar en este tipo de llamada.</string>
+    <string name="call_templates_number">Número guardado (opcional)</string>
+    <string name="call_templates_delete">Eliminar plantilla</string>
+    <string name="call_templates_delete_confirm">¿Eliminar «%1$s»?</string>
+    <string name="call_templates_save_failed">No se pudo guardar la plantilla.</string>
+    <string name="call_templates_load_failed">No se pudieron leer las plantillas guardadas, así que ahora no se pueden cambiar.</string>
+    <string name="call_scene_none">Otro</string>
+    <string name="call_scene_restaurant">Restaurante</string>
+    <string name="call_scene_salon">Peluquería</string>
+    <string name="call_scene_hotel">Hotel</string>
+    <string name="call_scene_delivery">Envío</string>
+    <string name="call_scene_clinic">Clínica</string>
+    <string name="call_scene_cancellation">Cancelar una membresía</string>
+    <string name="call_scene_repair">Reparación</string>
+    <string name="call_scene_car_service">Taller del coche</string>
+    <string name="calls_task_template">Plantilla</string>
+    <string name="calls_task_template_pick">Elegir</string>
+    <string name="calls_task_template_new">Crear</string>
+    <string name="calls_task_template_sheet">Elige una plantilla. Su tarea rellena el objetivo y aún puedes editarlo.</string>
+    <string name="calls_task_template_search">Buscar plantillas</string>
+    <string name="calls_task_template_manage">Gestionar plantillas</string>
+    <string name="calls_task_template_clear_scene">No usar un tipo de llamada</string>
+    <string name="calls_task_template_replace_title">¿Usar «%1$s»?</string>
+    <string name="calls_task_template_replace_body">El objetivo y las notas que escribiste se reemplazarán por la tarea de esta plantilla.</string>
+    <string name="calls_task_template_replace_number">Cambiar también el número a %1$s</string>
+    <string name="calls_task_template_use">Usar</string>
+    <string name="calls_pick_contact">Elegir de contactos</string>
+    <string name="calls_pick_contact_none">Este teléfono no tiene selector de contactos. Escribe el número.</string>
+    <string name="calls_pick_contact_unusable">Mika no puede llamar a %1$s. Solo se marcan números normales de 7 a 15 dígitos, no números de emergencia ni cortos.</string>
+</resources>

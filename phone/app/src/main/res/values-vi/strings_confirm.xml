@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="confirm_note">Bất cứ việc gì tiêu tiền đều cần bạn xác nhận mỗi lần.</string>
+    <string name="confirm_pay">Thanh toán</string>
+    <string name="confirm_delete">Xóa</string>
+    <string name="confirm_clear_app_data">Xóa toàn bộ dữ liệu của %1$s</string>
+    <string name="confirm_uninstall_app">Gỡ cài đặt %1$s</string>
+    <string name="confirm_order">Đặt hàng</string>
+    <string name="confirm_submit">Gửi</string>
+    <string name="confirm_other">Hành động khác</string>
+    <string name="confirm_root">Lệnh root</string>
+    <string name="confirm_root_where">toàn bộ điện thoại (root)</string>
+    <string name="confirm_title">Cần bạn xác nhận: %1$s</string>
+    <string name="confirm_in_app">Trong %1$s</string>
+    <string name="confirm_target">Tới: %1$s</string>
+    <string name="confirm_content">Nội dung: %1$s</string>
+    <string name="confirm_allow_task">Cho phép trong tác vụ này</string>
+</resources>

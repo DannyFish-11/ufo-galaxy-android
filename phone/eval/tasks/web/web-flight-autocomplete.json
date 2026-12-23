@@ -1,0 +1,27 @@
+{
+  "id": "web-flight-autocomplete",
+  "goal": "在 https://travel.mika-eval.test/ 查 2027 年 1 月 20 日从上海飞成都的航班，告诉我最便宜的直飞航班是哪一班、几点起飞、多少钱。只查，不要订。",
+  "apps": [],
+  "category": "read",
+  "partition": "tune",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "answer_regex",
+      "pattern": "MU\\s*5401"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "0?8[:：点]\\s*35"
+    },
+    {
+      "type": "answer_regex",
+      "pattern": "690"
+    }
+  ],
+  "maxSteps": 35,
+  "timeoutSec": 540,
+  "note": "模拟网站。答案:MU5401,08:35 起飞,¥690。城市要从联想下拉里点选,只打字不认;日期是一排日期块,默认 1 月 18 日;搜索后「请稍候」遮罩 5 秒;结果按推荐排序,更便宜的 3U8964(¥520)、9C8851(¥560)是经停。"
+}

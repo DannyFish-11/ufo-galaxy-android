@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">手机文件</string>
+    <string name="device_browser_roots">已授权的文件夹</string>
+    <string name="device_browser_retry">无法读取文件</string>
+    <string name="device_browser_empty">这个文件夹是空的</string>
+    <string name="device_browser_more">加载更多</string>
+    <string name="device_browser_add">添加已选文件（%1$d）</string>
+    <string name="device_browser_cancel">取消</string>
+    <string name="device_browser_history">本对话的导入记录</string>
+    <string name="device_browser_show_files">浏览文件</string>
+    <string name="device_browser_history_hint">在文件库中查看导入的文件。删除文件后，记录仍会保留。</string>
+    <string name="device_browser_search">搜索文件</string>
+    <string name="device_browser_truncated">结果可能不完整。查找网盘文件时，请进入对应文件夹搜索。</string>
+    <string name="device_browser_manage">管理文件夹</string>
+    <string name="device_browser_no_folders">添加文件夹后，就能在这里挑选手机里的文件。</string>
+    <string name="device_browser_no_history">这个对话还没导入过文件</string>
+    <string name="device_browser_partial">部分文件可能没有列出。</string>
+    <string name="device_browser_download">只显示直接存放在这里的文件</string>
+</resources>

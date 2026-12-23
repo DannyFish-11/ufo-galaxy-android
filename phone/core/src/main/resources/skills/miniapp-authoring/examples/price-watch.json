@@ -1,0 +1,68 @@
+{
+  "manifest": {
+    "schema": 1,
+    "name": "价格盯梢",
+    "description": "盯几件商品的价格，定时去看现价，画出价格走势",
+    "forMika": "用户想盯某件商品降价时用「加商品」；问价格走势时查 prices；去看现价后用「记价格」。金额单位是元。",
+    "tables": {
+      "products": {
+        "columns": {
+          "name": {"type": "text", "required": true},
+          "url": {"type": "text"},
+          "target": {"type": "money"}
+        }
+      },
+      "prices": {
+        "columns": {
+          "product": {"type": "ref", "ref": "products", "required": true},
+          "price": {"type": "money", "required": true},
+          "at": {"type": "time", "default": "now"}
+        }
+      }
+    },
+    "actions": {
+      "add_product": {"title": "加商品", "kind": "insert", "table": "products"},
+      "remove_product": {"title": "不盯了", "kind": "delete", "table": "products"},
+      "record_price": {"title": "记价格", "kind": "insert", "table": "prices"},
+      "history": {
+        "title": "价格走势",
+        "kind": "query",
+        "table": "prices",
+        "filters": {"product": "product =", "from": "at >="},
+        "orderBy": "at asc",
+        "limit": 1000
+      },
+      "lowest": {
+        "title": "最低价",
+        "kind": "aggregate",
+        "table": "prices",
+        "groupBy": ["product"],
+        "min": ["price"],
+        "max": ["at"]
+      },
+      "check_now": {
+        "title": "现在去看",
+        "kind": "ask_mika",
+        "goal": "逐个打开 products 表里每件商品的 url，看现在的价格，用 miniapp_run 调 record_price 记下（product 填商品的 _id，price 填元）"
+      }
+    },
+    "feeds": [
+      {
+        "id": "daily",
+        "title": "每天看两次现价",
+        "on": {"schedule": {"dailyAt": ["09:00", "21:00"]}},
+        "goal": "逐个打开 products 表里每件商品的 url，看现在的价格",
+        "then": "record_price"
+      }
+    ],
+    "uses": ["task"],
+    "ui": "ui/index.html"
+  },
+  "files": [
+    {
+      "path": "ui/index.html",
+      "content": "<!doctype html>\n<html lang=\"zh\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>价格盯梢</title>\n  <link rel=\"stylesheet\" href=\"https://lib.mika.local/1/mika-ui.css\">\n  <script src=\"https://lib.mika.local/1/mika-ui.js\"></script>\n</head>\n<body>\n  <mika-form table=\"products\" action=\"add_product\" fields=\"name,url,target\"></mika-form>\n  <mika-ask action=\"check_now\" params=\"{}\"></mika-ask>\n  <mika-list delete=\"remove_product\" item=\"{{name}} · {{price}}{{target}}\"\n    query=\"SELECT p._id, p._source, p.name, CASE WHEN p.target IS NULL THEN '' ELSE ' · 想等到 ' || printf('%.2f', p.target / 100.0) || ' 元' END AS target, coalesce((SELECT '现价 ' || printf('%.2f', q.price / 100.0) || ' 元' FROM prices q WHERE q.product = p._id ORDER BY q.at DESC LIMIT 1), '还没看过价格') AS price FROM products p ORDER BY p._id\"></mika-list>\n  <h3>最近加的商品的价格走势</h3>\n  <mika-chart kind=\"line\" x=\"at\" y=\"price\"\n    query=\"SELECT at, price / 100.0 AS price FROM prices WHERE product = (SELECT max(_id) FROM products) ORDER BY at\"></mika-chart>\n  <h3>各商品记到的最低价</h3>\n  <mika-chart kind=\"bar\" x=\"name\" y=\"low\"\n    query=\"SELECT p.name, min(q.price) / 100.0 AS low FROM prices q JOIN products p ON p._id = q.product GROUP BY q.product ORDER BY p._id\"></mika-chart>\n</body>\n</html>\n"
+    }
+  ],
+  "note": "新建价格盯梢"
+}

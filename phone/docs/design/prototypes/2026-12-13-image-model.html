@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>图片模型页：先接服务，再选模型</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:14px;max-width:900px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#5F6068;margin-bottom:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.total{font-size:14px;margin-bottom:8px}.total b{font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:34px}
+.toc a{font-size:13px;color:#1C1C1E;text-decoration:none;background:#fff;border-radius:14px;padding:5px 12px}
+.toc a i{font-style:normal;color:#9A9BA3;margin-left:6px}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+h2 i{font-style:normal;font-weight:400;color:#5F6068;font-size:13px;margin-left:10px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:820px}
+.pair{display:flex;gap:28px;align-items:flex-start}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.phone{width:376px;min-height:420px;padding-bottom:24px;overflow:hidden;background:#F2F2F4;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);position:relative}
+.status{height:36px}
+.bar{height:56px;display:flex;align-items:center;justify-content:center;position:relative}
+.bar svg{position:absolute;left:16px}
+.bar b{font-size:17px;font-weight:600}
+.search{margin:6px 16px 12px;height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;color:#9A9BA3;font-size:15.5px}
+.glabel{font-size:13px;line-height:18px;font-weight:500;color:#9A9BA3;padding:6px 16px 8px 32px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card{margin:0 16px 8px;background:#fff;border-radius:22px;overflow:hidden}
+.foot{font-size:12px;line-height:17px;color:#9A9BA3;padding:0 32px 10px}
+.row{display:flex;align-items:center;min-height:52px;padding:0 16px;position:relative}
+.row:not(.first)::before{content:'';position:absolute;left:60px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.07)}
+.row.noicon:not(.first)::before{left:16px}
+.tile{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none;margin-right:14px}
+.body{flex:1;min-width:0;padding:11px 0}
+.t{font-size:15.5px;line-height:22px}
+.sub{font-size:13px;line-height:18px;color:#9A9BA3;margin-top:2px}
+.trail{display:flex;align-items:center;flex:none;margin-left:14px;gap:4px}
+.val{font-size:15px;color:#9A9BA3;white-space:nowrap}
+.sw{width:44px;height:26px;border-radius:13px;position:relative;display:inline-block;flex:none}
+.sw i{position:absolute;top:2px;width:22px;height:22px;border-radius:11px;background:#fff}
+.sw.on{background:#1C1C1E}.sw.on i{right:2px}
+.sw.off{background:rgba(118,118,128,.24)}.sw.off i{left:2px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.05)}
+.danger .t{color:#C9342B}
+.statecard{margin:0 16px 12px;background:#fff;border-radius:22px;padding:16px}
+.statecard b{font-size:17px;font-weight:600;display:block}
+.statecard span{font-size:13px;color:#9A9BA3}
+.sheet{margin:120px 12px 0;background:#fff;border-radius:24px;overflow:hidden;padding:6px 0}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:rgba(0,0,0,.14);margin:6px auto 4px}
+.dim{background:#8d8d92}
+/* 标记 */
+.tag{display:inline-block;font-size:11.5px;line-height:16px;font-weight:600;border-radius:8px;padding:1px 7px;margin-top:4px;white-space:normal}
+.f-del{background:#FCECEA}.f-del .t{text-decoration:line-through;text-decoration-color:rgba(201,52,43,.55);color:#8a8a90}
+.tag.del,.dot.del{background:#C9342B;color:#fff}
+.f-dev{background:#EEEDF7}.f-dev .t{color:#6b6b73}
+.tag.dev,.dot.dev{background:#5B55B5;color:#fff}
+.tag.def,.dot.def{background:#B5780F;color:#fff}
+.row.f-def{background:#FBF3E2}.row.f-del{background:#FBEBEA}
+.f-move{background:#E9F1FB}.f-move .t{color:#6b6b73}
+.tag.move,.dot.move{background:#2F6FC4;color:#fff}
+.f-chg{background:#FBF3E2}
+.tag.chg,.dot.chg{background:#B5780F;color:#fff}
+.f-new{background:#EAF5EC}
+.tag.new,.dot.new{background:#2E8B4A;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px}
+.gone{margin:40px 24px;text-align:center;color:#9A9BA3;font-size:14px;line-height:1.7}
+.gone b{display:block;color:#1C1C1E;font-size:16px;margin-bottom:6px;font-weight:600}
+.chips{display:flex;gap:8px;margin:0 16px 0 60px;padding:0 0 10px;font-size:13px;color:#5F6068}.chips span{background:#F2F2F4;border-radius:10px;padding:4px 10px}.chips span.dev{background:#EEEDF7;color:#5B55B5}.chips.f-dev{background:#EEEDF7;margin:0;padding-left:60px}.chips span.del{background:#FCECEA;color:#C9342B;text-decoration:line-through}.chips.f-del{background:#FCECEA;margin:0;padding-left:60px}
+.rules{display:flex;gap:14px;max-width:1100px;margin-bottom:16px}.rules div{flex:1;background:#fff;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.7;color:#5F6068}.rules b{display:block;color:#1C1C1E;font-size:14px;margin-bottom:4px;font-weight:600}
+.keep{max-width:1100px;font-size:13px;line-height:1.8;color:#5F6068;background:#fff;border-radius:16px;padding:14px 18px}.keep b{color:#1C1C1E;font-weight:600}
+</style></head><body>
+<h1>图片模型页：先接服务，再选模型</h1>
+<div class="lead">和对话模型一个思路：先有一个服务（地址、Key、接口），再填模型。已添加的服务商能出图的直接拿来用，接口按服务商类型自动定；只做生图的服务、中转站，用「添加图片服务」单独接，不进对话模型的列表。左边是现在，右边是改后。图标和示例值是示意。</div>
+<div class="legend"><span><i class="dot del"></i>删掉 / 不再列出</span><span><i class="dot def"></i>内部决定，不再给选项</span><span><i class="dot dev"></i>挪进「添加图片服务」</span><span><i class="dot new"></i>新出现的</span></div>
+<div class="total" id="total" style="display:none"></div>
+<div class="toc" id="toc" style="display:none"></div>
+<div id="root"></div>
+<section><h2>改后各件事由谁决定</h2><div class="keep">
+<b>开不开</b>：选了服务、填了模型就是开；不想用，选「不使用」。已经配好但关着总开关的用户，升级后会变成开启。<br>
+<b>能选哪些服务</b>：已添加的服务商里，Anthropic 和账号登录的几家（ChatGPT、xAI 登录）不能出图，不再列出。OpenAI 兼容的一类从配置上分不出能不能出图，都列出来，用测试按钮验证。<br>
+<b>接口</b>：已有服务商按类型自动定（Gemini 走 Gemini 图像，其他走 OpenAI Images），不再单独问；自己添加的图片服务在表单里选。<br>
+<b>改图</b>：一直提供。模型不支持时服务会报错，Mika 在对话里说明。<br>
+<b>张数</b>：每个任务最多 8 张，内部固定。<br>
+<b>存相册</b>：用户在对话里说了要存才存，存到 Pictures/Mika，不再另外确认。
+</div></section>
+<script>
+const IC={
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+apps:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+ripple:'<circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.5 4.5a10.6 10.6 0 000 15M19.5 4.5a10.6 10.6 0 010 15"/>',
+link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+wrench:'<path d="M14.5 6a4 4 0 00-5 5L4 16.5 7.5 20l5.5-5.5a4 4 0 005-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+chats:'<path d="M4 6.5A2.5 2.5 0 016.5 4h8A2.5 2.5 0 0117 6.5v5a2.5 2.5 0 01-2.5 2.5H9l-4 3v-3.2A2.5 2.5 0 014 11.5z"/><path d="M20 10v5a2 2 0 01-1 1.7V20l-3-2.5"/>',
+desktop:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/>',
+moon:'<path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.5 6.5l2 2M15.5 15.5l2 2M6.5 17.5l2-2M15.5 8.5l2-2"/>',
+ring:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',
+person:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.5-5.5 7-5.5s6.200 1.500 7 5.500"/>',
+bell:'<path d="M6.5 16.500v-5.500a5.500 5.500 0 0111 0v5.500l1.500 1.500h-14z"/><path d="M10.500 20.500h3"/>',
+book:'<path d="M5 5.500A2.500 2.500 0 017.500 3H19v15H7.500A2.500 2.500 0 005 20.500z"/><path d="M5 20.500A2.500 2.500 0 007.500 21H19"/>',
+data:'<ellipse cx="12" cy="6.500" rx="7" ry="3"/><path d="M5 6.500v11c0 1.700 3.100 3 7 3s7-1.300 7-3v-11M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3"/>',
+archive:'<rect x="3.500" y="4.500" width="17" height="4.500" rx="1.200"/><path d="M5 9v9.500A1.500 1.500 0 006.500 20h11a1.500 1.500 0 001.500-1.500V9M10 13h4"/>',
+camera:'<path d="M4 8.500A1.500 1.500 0 015.500 7H8l1.500-2h5L16 7h2.500A1.500 1.500 0 0120 8.500v9a1.500 1.500 0 01-1.500 1.500h-13A1.500 1.500 0 014 17.500z"/><circle cx="12" cy="13" r="3.200"/>',
+more:'<circle cx="6" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18" cy="12" r="1.300"/>',
+pause:'<path d="M9 5.500v13M15 5.500v13"/>',
+info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.100"/>',
+cube:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/>',
+terminal:'<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M7 10l3 2.500L7 15M12.500 15H17"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.500 2.500M14 9l2 2"/>',
+cloud:'<path d="M7 18.500a4 4 0 01-.500-8A5.500 5.500 0 0117 9.500a4.500 4.500 0 010 9z"/>',
+list:'<path d="M9.500 6.500H20M9.500 12H20M9.500 17.500H20M4 6.500l1.200 1.200 2-2.200M4 12l1.200 1.200 2-2.200M4 17.500l1.200 1.200 2-2.200"/>',
+code:'<path d="M8.500 7.500L4 12l4.500 4.500M15.500 7.500L20 12l-4.500 4.500M13.500 5l-3 14"/>',
+route:'<circle cx="6" cy="18" r="2.200"/><circle cx="18" cy="6" r="2.200"/><path d="M8.200 18H15a3 3 0 000-6H9a3 3 0 010-6h6.800"/>',
+sun:'<circle cx="12" cy="12" r="3.800"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',
+mute:'<path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="M16 9.500l4 5M20 9.500l-4 5"/>',
+touch:'<path d="M9 12V6.500a1.500 1.500 0 013 0V11l4.500 1a2 2 0 011.500 2.300l-.700 3.700a3 3 0 01-3 2.500h-2.800a3 3 0 01-2.400-1.200L6 15.500l1-1z"/>',
+shield:'<path d="M12 3.500l7 2.500v5.500c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6z"/>',
+lock:'<rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 017 0v2.500"/>',
+chart:'<path d="M4.500 19.500h15M7.500 16v-5M12 16V6.500M16.500 16v-7.500"/>',
+mic:'<rect x="9" y="3.500" width="6" height="10.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v2.500"/>',
+image:'<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.600"/><path d="M4.500 17l5-4.500 3.500 3 2.500-2 4 3.500"/>',
+video:'<rect x="3.500" y="6" width="12" height="12" rx="2.500"/><path d="M15.500 10.500l5-2.500v8l-5-2.500"/>',
+folder:'<path d="M3.500 7A1.500 1.500 0 015 5.500h4.500l2 2H19A1.500 1.500 0 0120.500 9v8.500A1.500 1.500 0 0119 19H5a1.500 1.500 0 01-1.500-1.500z"/>',
+trash:'<path d="M5 7h14M9.500 7V5h5v2M7 7l.800 12a1.500 1.500 0 001.500 1.400h5.400a1.500 1.500 0 001.500-1.400L17 7"/>',
+pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>',
+edit:'<path d="M5 19l1-4L16.500 4.500a1.800 1.800 0 012.500 2.500L8.500 17.500z"/>',
+share:'<path d="M12 15V4M8 8l4-4 4 4M5.500 13v5A1.500 1.500 0 007 19.500h10a1.500 1.500 0 001.500-1.500v-5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+wallet:'<rect x="3.500" y="6" width="17" height="13" rx="2.500"/><path d="M3.500 10h17M15.500 14.500h2"/>'
+};
+const icon=(k,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c||'#5F6068'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.more}</svg>`;
+const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6C6CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const BACK='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+/* 行: [图标, 标题, 说明, 类型, 值, 去向, 标注]
+   类型: nav 值+箭头 | val 只读值 | on/off 开关 | radio 选中 | radio0 未选 | act 动作 | danger 红字
+   去向: del dev move chg new；空=保留 */
+const r=(i,t,s,k,v,f,n)=>({i,t,s,k,v,f,n});
+const ADV=(sub)=>({rows:[r('more','高级设置',sub,'nav','','new','')]});
+const PAGES=[
+{id:'image',title:'图片模型',h:'模型 › 图片模型',
+ note:'服务一栏只列能出图的，加上「不使用」和「添加图片服务」两行。接口从页面上挪进添加表单；其余开关改由内部决定。',
+ groups:[
+ {rows:[r('','允许 Mika 生成图片','默认关闭。关闭时不向模型提供任何图片工具','off','','del','选了服务就是开')]},
+ {l:'服务',rows:[
+  r('','不使用','Mika 不生成图片','radio0','','new','代替总开关'),
+  r('','OpenAI','接口：OpenAI Images','radio'),
+  r('','Gemini','接口：Gemini 图像','radio0'),
+  r('','Anthropic','不能出图','radio0','','del','不再列出'),
+  r('','ChatGPT（账号登录）','不能出图','radio0','','del','不再列出'),
+  r('plus','添加图片服务','只做生图的服务、中转站','nav','','new','')]},
+ {rows:[r('','模型','','val','gpt-image-1')]},
+ {l:'接口',f:'dev',n:'挪进添加表单，已有服务商自动定',rows:[r('','OpenAI Images','','radio'),r('','Gemini 图像','','radio0')]},
+ {rows:[r('','能用参考图改图','','on','','def','一直提供')]},
+ {l:'上限与保存',rows:[
+  r('','每个任务最多几张','','val','8','def','内部固定 8 张'),
+  r('','允许保存到相册','默认关闭。保存写入 Pictures/Mika','on','','def','对话里说了才存'),
+  r('','每次保存前先问我','','off','','def','不再另外确认'),
+  r('','每次生成前先问我','','off','','del','没有接任何功能')]},
+ {rows:[r('','生成一张测试图','','act')]}
+ ]},
+{id:'add',title:'添加图片服务',h:'图片模型 › 添加图片服务（新页面）',only:true,
+ note:'和添加对话服务商的表单一样填地址和 Key，接口在这里选。保存后回到图片模型页，这个服务出现在「服务」里并自动选中，接着填模型、点测试。不走对话模型的测试，也不出现在对话模型的列表里。',
+ groups:[
+ {rows:[r('','名称','','val','我的生图服务'),r('','地址','','val','https://api.example.com/v1'),r('','API Key','','val','sk-••••')]},
+ {l:'接口',rows:[r('','OpenAI Images','/images/generations','radio'),r('','Gemini 图像','generateContent','radio0')]},
+ {rows:[r('','保存','','act')]}
+ ]}
+];
+const TAGTXT={del:'删',dev:'挪走',def:'内部决定',move:'挪走',chg:'改',new:'新'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function trail(x){
+ if(x.k==='on'||x.k==='off')return `<span class="sw ${x.k}"><i></i></span>`;
+ if(x.k==='radio')return icon('check','#1C1C1E');
+ if(x.k==='radio0'||x.k==='act'||x.k==='danger')return '';
+ const v=x.v?`<span class="val">${esc(x.v)}</span>`:'';
+ return v+(x.k==='nav'?CHEV:'');
+}
+function rowHtml(x,first,mark,gf){
+ if(x.k==='chips'){const cs=x.v.filter(c=>mark||!c[1]);return cs.length?`<div class="chips${mark&&x.f?' f-'+x.f:''}">${cs.map(c=>`<span class="${mark?c[1]:''}">${c[0]}</span>`).join('')}</div>`:'';}
+ const f=mark?(x.f||gf):(x.f==='new'?'new':'');
+ const tag=mark&&x.f?`<div><span class="tag ${x.f}">${TAGTXT[x.f]}${x.n?' · '+esc(x.n):''}</span></div>`
+   :(!mark&&x.f==='new'?`<div><span class="tag new">新${x.n?' · '+esc(x.n):''}</span></div>`:'');
+ const tile=x.i?`<span class="tile">${icon(x.i,x.k==='danger'?'#C9342B':null)}</span>`:'';
+ return `<div class="row${first?' first':''}${x.i?'':' noicon'}${x.k==='danger'?' danger':''}${f?' f-'+f:''}">${tile}<div class="body"><div class="t">${esc(x.t)}</div>${x.s?`<div class="sub">${esc(x.s)}</div>`:''}${tag}</div><div class="trail">${trail(x)}</div></div>`;
+}
+const NOWFIX=g=>g;
+const removed=f=>f==='del'||f==='dev'||f==='move'||f==='def';
+function phone(p,after){
+ let h=`<div class="phone${p.sheet?' dim':''}"><div class="status"></div>`;
+ if(!p.sheet)h+=`<div class="bar">${BACK}<b>${esc(p.title)}</b></div>`;
+ if(after&&p.gone)return h+`<div class="gone"><b>${esc(p.gone[0])}</b>${esc(p.gone[1])}</div></div>`;
+ if(p.search)h+=`<div class="search">${icon('search','#9A9BA3')}搜索设置</div>`;
+ if(p.state)h+=`<div class="statecard"><b>${p.state[0]}</b><span>${p.state[1]}</span></div>`;
+ if(p.sheet)h+='<div class="sheet"><div class="grab"></div>';
+ for(const g of p.groups){
+  if(after&&removed(g.f))continue;
+  const rows=g.rows.filter(x=>after?!removed(x.f):x.f!=='new');
+  if(!rows.length)continue;
+  if(g.l)h+=`<div class="glabel">${esc(g.l)}${!after&&g.f?`<span class="tag ${g.f}" style="margin:0">${TAGTXT[g.f]}${g.n?' · '+esc(g.n):''}</span>`:''}</div>`;
+  h+=(p.sheet?'<div>':'<div class="card">')+rows.map((x,i)=>rowHtml(x,i===0,!after,g.f)).join('')+'</div>';
+ }
+ if(p.sheet)h+='</div>';
+ if(p.foot)h+=`<div class="foot" style="padding-top:4px">${p.foot}</div>`;
+ return h+'</div>';
+}
+function count(p){let a=0,b=0;for(const g of p.groups)for(const x of g.rows){const f=x.f||g.f;if(x.k==='chips')continue;if(x.f!=='new')a++;if(!removed(f))b++;}
+ if(p.gone)b=0;return [a,b];}
+let A=0,B=0,html='',toc='';
+for(const p of PAGES){
+ const [a,b]=count(p);A+=a;B+=b;
+ toc+=`<a href="#${p.id}">${esc(p.h)}<i>${a} → ${b}</i></a>`;
+ html+=`<section id="${p.id}"><h2>${esc(p.h)}<i>${a} 行 → ${b} 行</i></h2><div class="notes">${esc(p.note)}</div><div class="pair">${p.only?'':`<div class="col"><div class="cap">现在（标出要动的）</div>${phone(p,false)}</div>`}<div class="col"><div class="cap">改后</div>${phone(p,true)}</div></div></section>`;
+}
+document.getElementById('root').innerHTML=html;
+document.getElementById('toc').innerHTML=toc;
+
+</script>
+</body></html>

@@ -1,0 +1,276 @@
+{
+ "zh": [
+  {
+   "scene": "food",
+   "packages": [
+    "com.lucky.luckyclient"
+   ],
+   "text": {
+    "zh-Hans": "瑞幸点一杯生椰拿铁，用最大的那张券",
+    "zh-Hant": "瑞幸點一杯生椰拿鐵，用最大的那張券",
+    "ug": "瑞幸 دىن بىر ئىستاكان كوكوس سۈتلۈك لاتتې زاكاز قىلىڭ، ئەڭ چوڭ ئېتىبار بېلىتىنى ئىشلىتىڭ",
+    "ug-Latn": "瑞幸 din bir istakan kokos sütlük lattë zakaz qiling, eng chong ëtibar bëlitini ishliting"
+   }
+  },
+  {
+   "scene": "food",
+   "packages": [
+    "me.ele"
+   ],
+   "text": {
+    "zh-Hans": "把上次那单外卖原样再点一份",
+    "zh-Hant": "把上次那單外賣原樣再點一份",
+    "ug": "ئالدىنقى قېتىمقى تاماق زاكازىنى ئەينەن يەنە بىر قېتىم زاكاز قىلىڭ",
+    "ug-Latn": "Aldinqi qëtimqi tamaq zakazini eynen yene bir qëtim zakaz qiling"
+   }
+  },
+  {
+   "scene": "shop",
+   "packages": [
+    "com.taobao.taobao"
+   ],
+   "text": {
+    "zh-Hans": "淘宝和拼多多比比 AirPods 4 哪家便宜",
+    "zh-Hant": "淘寶和拼多多比比 AirPods 4 哪家便宜",
+    "ug": "淘宝 بىلەن 拼多多 دا AirPods 4 نىڭ قايسىسىدا ئەرزان ئىكەنلىكىنى سېلىشتۇرۇڭ",
+    "ug-Latn": "淘宝 bilen 拼多多 da AirPods 4 ning qaysisida erzan ikenlikini sëlishturung"
+   }
+  },
+  {
+   "scene": "shop",
+   "packages": [
+    "com.jingdong.app.mall"
+   ],
+   "text": {
+    "zh-Hans": "京东查一下我的快递到哪了",
+    "zh-Hant": "京東查一下我的快遞到哪了",
+    "ug": "京东 دىن يوللانمامنىڭ قەيەرگە كەلگەنلىكىنى تەكشۈرۈڭ",
+    "ug-Latn": "京东 din yollanmamning qeyerge kelgenlikini tekshürüng"
+   }
+  },
+  {
+   "scene": "go",
+   "packages": [
+    "com.sdu.didi.psnger"
+   ],
+   "text": {
+    "zh-Hans": "滴滴叫一辆车去虹桥机场 T2",
+    "zh-Hant": "滴滴叫一輛車去虹橋機場 T2",
+    "ug": "滴滴 دىن 虹桥 ئايرودرومى T2 گە بارىدىغان بىر ماشىنا چاقىرىڭ",
+    "ug-Latn": "滴滴 din 虹桥 ayrodromi T2 ge baridighan bir mashina chaqiring"
+   }
+  },
+  {
+   "scene": "go",
+   "packages": [
+    "com.MobileTicket"
+   ],
+   "text": {
+    "zh-Hans": "12306 查明天北京到上海最早的高铁",
+    "zh-Hant": "12306 查明天北京到上海最早的高鐵",
+    "ug": "12306 دىن ئەتە بېيجىڭدىن شاڭخەيگە بارىدىغان ئەڭ بالدۇرقى يۇقىرى سۈرئەتلىك پويىزنى تەكشۈرۈڭ",
+    "ug-Latn": "12306 din ete bëyjingdin shangxeyge baridighan eng baldurqi yuqiri sür'etlik poyizni tekshürüng"
+   }
+  },
+  {
+   "scene": "news",
+   "packages": [
+    "com.sina.weibo"
+   ],
+   "text": {
+    "zh-Hans": "微博看看热搜第一是什么事，总结给我",
+    "zh-Hant": "微博看看熱搜第一是什麼事，總結給我",
+    "ug": "微博 دا قىزىق ئىزدەشنىڭ بىرىنچىسى نېمە ئىش ئىكەنلىكىنى كۆرۈپ، ماڭا خۇلاسىلەپ بېرىڭ",
+    "ug-Latn": "微博 da qiziq izdeshning birinchisi nëme ish ikenlikini körüp, manga xulasilep bëring"
+   }
+  },
+  {
+   "scene": "social",
+   "packages": [
+    "com.tencent.mm"
+   ],
+   "text": {
+    "zh-Hans": "微信给「家人群」发：今晚我晚点回",
+    "zh-Hant": "微信給「家人群」發：今晚我晚點回",
+    "ug": "ئۈندىداردا «家人群» گە «بۈگۈن كەچ سەل كېچىكىپ قايتىمەن» دەپ يوللاڭ",
+    "ug-Latn": "Ündidarda «家人群» ge «bügün kech sel këchikip qaytimen» dep yollang"
+   }
+  },
+  {
+   "scene": "social",
+   "packages": [
+    "com.xingin.xhs"
+   ],
+   "text": {
+    "zh-Hans": "小红书搜「周末去哪玩」，挑三篇收藏",
+    "zh-Hant": "小紅書搜「週末去哪玩」，挑三篇收藏",
+    "ug": "小红书 دا «周末去哪玩» نى ئىزدەپ، ئۈچ پارچىسىنى تاللاپ ساقلىۋېلىڭ",
+    "ug-Latn": "小红书 da «周末去哪玩» ni izdep, üch parchisini tallap saqliwëling"
+   }
+  }
+ ],
+ "intl": [
+  {
+   "scene": "food",
+   "packages": [
+    "com.ubercab.eats"
+   ],
+   "text": {
+    "en": "Reorder my last Uber Eats order",
+    "ar": "أعد طلب آخر طلب لي من Uber Eats",
+    "es": "Repite mi último pedido de Uber Eats",
+    "fa": "آخرین سفارشم در Uber Eats را دوباره ثبت کن",
+    "id": "Pesan ulang pesanan Uber Eats terakhirku",
+    "ja": "Uber Eats で前回の注文をもう一度",
+    "ko": "Uber Eats 지난 주문 다시 시켜 줘",
+    "pt": "Repita meu último pedido no Uber Eats",
+    "ru": "Повтори мой последний заказ в Uber Eats",
+    "tr": "Uber Eats'teki son siparişimi tekrarla"
+   }
+  },
+  {
+   "scene": "shop",
+   "packages": [
+    "com.amazon.mShop.android.shopping"
+   ],
+   "text": {
+    "en": "Compare AirPods 4 on Amazon and eBay",
+    "ar": "قارن سعر AirPods 4 على Amazon وeBay",
+    "es": "Compara los AirPods 4 en Amazon y eBay",
+    "fa": "قیمت AirPods 4 را در Amazon و eBay مقایسه کن",
+    "id": "Bandingkan harga AirPods 4 di Amazon dan eBay",
+    "ja": "Amazon と eBay で AirPods 4 の値段を比べて",
+    "ko": "Amazon이랑 eBay에서 AirPods 4 가격 비교해 줘",
+    "pt": "Compare o AirPods 4 na Amazon e no eBay",
+    "ru": "Сравни цены на AirPods 4 в Amazon и eBay",
+    "tr": "AirPods 4'ü Amazon ve eBay'de karşılaştır"
+   }
+  },
+  {
+   "scene": "go",
+   "packages": [
+    "com.google.android.apps.maps"
+   ],
+   "text": {
+    "en": "Navigate to the nearest EV charger, no tolls",
+    "ar": "وجّهني إلى أقرب شاحن سيارات كهربائية دون طرق برسوم",
+    "es": "Llévame al cargador eléctrico más cercano, sin peajes",
+    "fa": "مسیر نزدیک‌ترین شارژر خودروی برقی را بدون عوارضی نشان بده",
+    "id": "Arahkan ke pengisi daya mobil listrik terdekat, hindari tol",
+    "ja": "一番近いEV充電スポットへ、有料道路なしでナビして",
+    "ko": "가장 가까운 전기차 충전소로 안내해 줘, 유료도로 빼고",
+    "pt": "Me leve ao carregador elétrico mais próximo, sem pedágio",
+    "ru": "Проложи маршрут до ближайшей зарядки для электромобиля без платных дорог",
+    "tr": "En yakın elektrikli araç şarj istasyonuna ücretli yol olmadan git"
+   }
+  },
+  {
+   "scene": "go",
+   "packages": [
+    "com.ubercab"
+   ],
+   "text": {
+    "en": "Get an Uber to JFK Terminal 4",
+    "ar": "اطلب Uber إلى مطار JFK المبنى 4",
+    "es": "Pide un Uber al aeropuerto JFK, terminal 4",
+    "fa": "یک Uber تا ترمینال ۴ فرودگاه JFK بگیر",
+    "id": "Pesan Uber ke Bandara JFK Terminal 4",
+    "ja": "JFK空港ターミナル4まで Uber を呼んで",
+    "ko": "JFK 공항 4터미널까지 Uber 불러 줘",
+    "pt": "Chame um Uber para o terminal 4 do JFK",
+    "ru": "Вызови Uber в аэропорт JFK, терминал 4",
+    "tr": "JFK Terminal 4'e bir Uber çağır"
+   }
+  },
+  {
+   "scene": "fun",
+   "packages": [
+    "com.spotify.music"
+   ],
+   "text": {
+    "en": "Play my Discover Weekly on Spotify from the top",
+    "ar": "شغّل قائمة Discover Weekly على Spotify من البداية",
+    "es": "Pon mi Descubrimiento semanal en Spotify desde el principio",
+    "fa": "Discover Weekly من را در Spotify از اول پخش کن",
+    "id": "Putar Discover Weekly-ku di Spotify dari awal",
+    "ja": "Spotify の Discover Weekly を最初から再生して",
+    "ko": "스포티파이 Discover Weekly 처음부터 틀어 줘",
+    "pt": "Toque meu Descobertas da Semana no Spotify desde o início",
+    "ru": "Включи мой «Открытия недели» в Spotify с начала",
+    "tr": "Spotify'da Haftalık Keşif listemi baştan çal"
+   }
+  },
+  {
+   "scene": "fun",
+   "packages": [
+    "com.netflix.mediaclient"
+   ],
+   "text": {
+    "en": "Continue the show I was watching on Netflix",
+    "ar": "تابع المسلسل الذي كنت أشاهده على Netflix",
+    "es": "Sigue la serie que estaba viendo en Netflix",
+    "fa": "سریالی که در Netflix می‌دیدم را ادامه بده",
+    "id": "Lanjutkan serial yang sedang kutonton di Netflix",
+    "ja": "Netflix で見ていた番組の続きを再生して",
+    "ko": "넷플릭스에서 보던 드라마 이어서 틀어 줘",
+    "pt": "Continue a série que eu estava vendo na Netflix",
+    "ru": "Продолжи сериал, который я смотрел на Netflix",
+    "tr": "Netflix'te izlediğim diziye devam et"
+   }
+  },
+  {
+   "scene": "social",
+   "packages": [
+    "com.whatsapp"
+   ],
+   "text": {
+    "en": "Tell the family group on WhatsApp I'll be late tonight",
+    "ar": "أخبر مجموعة العائلة على WhatsApp أنني سأتأخر الليلة",
+    "es": "Dile al grupo de familia en WhatsApp que hoy llego tarde",
+    "fa": "در گروه خانواده در WhatsApp بگو امشب دیر می‌آیم",
+    "id": "Bilang ke grup keluarga di WhatsApp aku pulang telat malam ini",
+    "ja": "WhatsApp の家族グループに今夜は遅くなると伝えて",
+    "ko": "WhatsApp 가족 단톡방에 오늘 늦는다고 보내 줘",
+    "pt": "Avise o grupo da família no WhatsApp que vou chegar tarde hoje",
+    "ru": "Напиши в семейный чат WhatsApp, что сегодня задержусь",
+    "tr": "WhatsApp'taki aile grubuna bu akşam geç kalacağımı yaz"
+   }
+  },
+  {
+   "scene": "news",
+   "packages": [
+    "com.reddit.frontpage"
+   ],
+   "text": {
+    "en": "Summarize today's top post on r/Android",
+    "ar": "لخّص أبرز منشور اليوم في r/Android",
+    "es": "Resume la publicación más votada de hoy en r/Android",
+    "fa": "پربازدیدترین پست امروز r/Android را خلاصه کن",
+    "id": "Ringkas postingan teratas hari ini di r/Android",
+    "ja": "r/Android の今日のトップ投稿を要約して",
+    "ko": "r/Android 오늘 인기 글 요약해 줘",
+    "pt": "Resuma o post mais votado de hoje no r/Android",
+    "ru": "Перескажи главный пост дня в r/Android",
+    "tr": "r/Android'deki bugünün en popüler gönderisini özetle"
+   }
+  },
+  {
+   "scene": "news",
+   "packages": [
+    "com.twitter.android"
+   ],
+   "text": {
+    "en": "What's trending on X right now? Sum it up",
+    "ar": "ما الرائج على X الآن؟ لخّصه لي",
+    "es": "¿Qué es tendencia en X ahora? Resúmelo",
+    "fa": "الان در X چه چیزی ترند است؟ خلاصه‌اش کن",
+    "id": "Apa yang lagi trending di X? Ringkas dong",
+    "ja": "今 X で何がトレンド？まとめて",
+    "ko": "지금 X에서 뭐가 트렌드야? 요약해 줘",
+    "pt": "O que está em alta no X agora? Resuma",
+    "ru": "Что сейчас в трендах X? Кратко перескажи",
+    "tr": "Şu an X'te ne gündemde? Özetle"
+   }
+  }
+ ]
+}

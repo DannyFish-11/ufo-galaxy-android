@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">채팅</string>
+    <string name="vendor_ability_image">이미지</string>
+    <string name="vendor_ability_video">동영상</string>
+    <string name="vendor_ability_listen">듣기</string>
+    <string name="vendor_ability_speak">말하기</string>
+    <string name="vendor_ability_realtime">실시간</string>
+    <string name="vendor_ability_search">검색</string>
+    <string name="vendor_filter_all">전체</string>
+    <string name="vendor_filter_voice">음성</string>
+    <string name="vendor_can">할 수 있는 일: %1$s</string>
+    <string name="vendor_device">이 휴대폰 · 무료</string>
+    <string name="vendor_search_hint">서비스 이름 검색</string>
+    <string name="vendor_added">추가됨</string>
+    <string name="vendor_separate">%1$s은(는) 따로 설정해야 함</string>
+    <string name="vendor_signin">계정으로 로그인</string>
+    <string name="vendor_local">로컬 모델</string>
+    <string name="vendor_custom">사용자 지정 엔드포인트</string>
+    <string name="vendor_custom_sub">중계·자체 호스팅: 주소와 키 입력</string>
+    <string name="vendor_none">결과 없음</string>
+    <string name="vendor_unconnected">가능·미추가</string>
+    <string name="vendor_custom_url">사용자 지정 주소</string>
+    <string name="vendor_custom_url_hint">중계·프록시: 주소를 직접 입력</string>
+    <string name="vendor_test_reads_all">이 키로 쓸 수 있는 모든 모델을 불러옵니다</string>
+    <string name="vendor_step_listing">모델 목록을 읽는 중…</string>
+    <string name="vendor_step_listed">모델 %1$d개를 찾았습니다</string>
+    <string name="vendor_step_catalog">모델 목록이 없어 Mika 내장 목록 %1$d개를 사용</string>
+    <string name="vendor_step_trying">%1$s 의 도구 호출을 시험하는 중</string>
+    <string name="vendor_saved_title">저장됨 · 모델 %1$d개</string>
+    <string name="vendor_saved_catalog">이 서비스는 모델 목록이 없어 Mika 내장 목록을 사용합니다.</string>
+    <string name="vendor_saved_main">기본 모델: %1$s</string>
+    <string name="vendor_group_chat">채팅 · %1$d</string>
+    <string name="vendor_group_other">기타 용도 · %1$d</string>
+    <string name="vendor_empty">아직 제공업체가 없습니다</string>
+    <string name="vendor_signin_note">이미 결제한 구독이나 잔액을 사용합니다. API 키가 필요 없습니다.</string>
+</resources>

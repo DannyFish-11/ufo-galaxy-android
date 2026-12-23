@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">پشتیبان‌گیری و داده‌ها</string>
+    <string name="backup_included_label">موارد شامل‌شده</string>
+    <string name="backup_included_body">ارائه‌دهنده‌ها و کلیدها، گفتگوها، شخصیت‌ها، مهارت‌ها، حافظه، گردش‌کارها، اجراهای وظیفه، مینی‌اپ‌ها و داده‌هایشان و تنظیمات.</string>
+    <string name="backup_excluded_body">شامل نمی‌شود: جفت‌سازی اشکال‌زدایی بی‌سیم (پس از وارد کردن دوباره جفت‌سازی کنید)، تنظیم سرویس دسترس‌پذیری (آن را در تنظیمات Android دوباره روشن کنید)، فضای کاری سندباکس و پیوست‌های کتابخانه فایل. بسته‌های صوتی آفلاین حجم زیادی دارند و پشتیبان‌گیری نمی‌شوند؛ پس از بازیابی دوباره آن‌ها را دانلود کنید. ضبط تماس‌های این تلفن شامل نمی‌شود. اسکرین‌شات‌های ذخیره‌شده هنگام اجرای کارها هم شامل نمی‌شوند.</string>
+    <string name="backup_export">صادر کردن نسخه پشتیبان</string>
+    <string name="backup_export_sub">رمزگذاری نشده و کلیدهای API شما را دارد. آن را به اشتراک نگذارید</string>
+    <string name="backup_import">وارد کردن نسخه پشتیبان</string>
+    <string name="backup_exported">نسخه پشتیبان ذخیره شد: %1$d فایل.</string>
+    <string name="backup_exported_skipped">نسخه پشتیبان ذخیره شد: %1$d فایل. %2$d کلید رمزگشایی نشد و کنار گذاشته شد.</string>
+    <string name="backup_export_failed">ذخیره نسخه پشتیبان ممکن نشد.</string>
+    <string name="backup_export_too_large">نسخه پشتیبان از حد %1$d مگابایت بزرگ‌تر است و ذخیره نشد. گفتگوها یا مینی‌اپ‌هایی را که دیگر لازم ندارید حذف کنید و دوباره تلاش کنید.</string>
+    <string name="backup_import_failed">وارد کردن این نسخه پشتیبان ممکن نشد.</string>
+    <string name="backup_from_newer_app">این نسخه پشتیبان از نسخه جدیدتر Mika است. لطفاً ابتدا Mika را به‌روزرسانی کنید و سپس وارد کنید.</string>
+    <string name="backup_import_too_large">این نسخه پشتیبان از حد %1$d مگابایت بزرگ‌تر است و نمی‌توان آن را وارد کرد.</string>
+    <string name="backup_import_confirm_title">داده‌های فعلی جایگزین شود؟</string>
+    <string name="backup_import_confirm_body">با وارد کردن، داده‌های فعلی این دستگاه با محتوای نسخهٔ پشتیبان جایگزین می‌شود.</string>
+    <string name="backup_replace">جایگزینی همه</string>
+    <string name="backup_overwrite_confirm_title">فایل‌های هم‌نام بازنویسی شوند؟</string>
+    <string name="backup_overwrite_confirm_body">وارد کردن، فایل‌های محلی را که در نسخهٔ پشتیبان هم هستند جایگزین می‌کند، از جمله کل فایل‌های تنظیمات. اگر نسخهٔ پشتیبان زبان برنامه را مشخص کرده باشد، آن زبان نیز اعمال می‌شود.</string>
+    <string name="backup_overwrite">وارد کردن و بازنویسی</string>
+    <string name="backup_imported_title">نسخه پشتیبان بازیابی شد</string>
+    <string name="backup_imported_body">%1$d فایل بازیابی شد.</string>
+    <string name="backup_after_import_body">Mika را دوباره باز کنید، اشکال‌زدایی بی‌سیم را دوباره جفت کنید، دسترس‌پذیری را روشن کنید و در آخر ZIP پشتیبان را حذف کنید.</string>
+    <string name="backup_close_app">بستن Mika</string>
+    <string name="backup_restart_note">پیش از حذف، ابتدا صادر کنید: کلیدهای API و حساب‌های کانال را فقط همین نصب می‌تواند باز کند.</string>
+    <string name="storage_label">فضای ذخیره‌سازی</string>
+    <string name="storage_measuring">در حال محاسبه…</string>
+    <string name="storage_total">مجموع %1$s</string>
+    <string name="storage_conversations">گفتگوها</string>
+    <string name="storage_runs">سوابق اجرا</string>
+    <string name="storage_workspaces">فضاهای کاری گفتگوها</string>
+    <string name="storage_voice_packs">بسته‌های صوتی آفلاین</string>
+    <string name="storage_mini_apps">مینی‌اپ‌ها</string>
+    <string name="storage_webview">داده‌های وب</string>
+    <string name="storage_traces">ردگیری‌های مفصل</string>
+    <string name="storage_sandbox">محیط سندباکس</string>
+    <string name="storage_other">سایر</string>
+    <string name="storage_clear_screens">حذف اسکرین‌شات‌ها</string>
+    <string name="storage_clear_screens_title">همهٔ اسکرین‌شات‌های اجرا حذف شوند؟</string>
+    <string name="storage_clear_screens_body">صفحه‌های ذخیره‌شده در سوابق اجرا حذف می‌شوند. رویدادها و خلاصه‌ها می‌مانند.</string>
+    <string name="storage_clear_web_title">داده‌های وب پاک شوند؟</string>
+    <string name="storage_clear_web_body">کوکی‌ها، داده‌های سایت و حافظهٔ پنهان پاک می‌شوند. از همهٔ سایت‌ها خارج می‌شوید، از جمله سایت‌هایی که Mika برای کارها استفاده می‌کند.</string>
+</resources>

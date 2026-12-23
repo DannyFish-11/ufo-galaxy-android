@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>添加服务商：现在 vs 改后（可点击）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#DCDCE1;font-family:-apple-system,"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Helvetica Neue",sans-serif;color:#1C1C1E}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit;border:0;outline:0;background:none;resize:none}
+.bar{max-width:1180px;margin:0 auto;padding:22px 24px 6px}
+.bar h1{font-size:20px;font-weight:600}
+.bar p{font-size:13px;color:#5F6068;margin-top:4px;line-height:1.6}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.scen button{background:#fff;border-radius:18px;padding:7px 14px;font-size:13px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.scen button.on{background:#1C1C1E;color:#fff}
+.desc{max-width:1180px;margin:12px auto 0;padding:0 24px;font-size:13px;color:#3A3A3F;line-height:1.7}
+.desc b{font-weight:600}
+.stage{display:flex;justify-content:center;gap:56px;padding:18px 24px 60px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center}
+.col .lab{font-size:14px;font-weight:600;margin-bottom:10px;letter-spacing:.5px}
+.col .lab span{font-weight:400;color:#8A8B93;font-size:12px;margin-left:6px}
+.device{width:384px;height:820px;border-radius:46px;background:#111;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.phone{width:360px;height:796px;border-radius:36px;overflow:hidden;background:#F2F2F4;position:relative}
+
+/* ---------- inside the phone ---------- */
+.sb{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font-size:12.5px;font-weight:600}
+.sb i{font-style:normal;font-weight:500;font-size:11.5px}
+.scr{position:absolute;top:30px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.scr.in{animation:in .22s ease-out}
+.scr.out{animation:out .22s ease-out}
+@keyframes in{from{transform:translateX(36px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes out{from{transform:translateX(-36px);opacity:.3}to{transform:none;opacity:1}}
+.tb{height:52px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.tb .t{font-size:17px;font-weight:600}
+.tb .bk{position:absolute;left:6px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px}
+.tb .bk:active{background:rgba(0,0,0,.06)}
+.tb .rt{position:absolute;right:10px;top:6px;height:40px;display:flex;align-items:center}
+.body{flex:1;overflow-y:auto;padding:0 16px 24px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.lab2{font-size:13px;color:#8A8B93;padding:16px 16px 7px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;position:relative;text-align:left;width:100%}
+.row+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.row.ic+.row::before,.row+.row.ic::before{left:52px}
+button.row:active,.tap:active{background:rgba(0,0,0,.04)}
+.row .ico{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
+.row .tx{flex:1;min-width:0}
+.row .tt{font-size:15.5px;line-height:21px}
+.row .sub{font-size:13px;line-height:18px;color:#8A8B93;margin-top:1px}
+.row .val{font-size:15px;color:#8A8B93;white-space:nowrap}
+.chev{flex:none;color:#C2C2C8}
+.av{width:30px;height:30px;border-radius:9px;background:#F0F0F2;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+.pillv{font-size:13px;color:#8A8B93}
+.foot{font-size:13px;color:#8A8B93;line-height:18px;padding:8px 16px 0}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;height:42px;padding:0 14px;margin:4px 0 10px}
+.srch input{flex:1;font-size:15.5px}
+.srch input::placeholder{color:#A0A1A8}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chipw{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:none;height:36px;padding:0 15px;border-radius:18px;background:#fff;font-size:15px;display:flex;align-items:center}
+.chip.on{background:#1C1C1E;color:#fff}
+.chip.sm{height:30px;font-size:13px;padding:0 11px;background:#F0F0F2}
+.chip.sm.on{background:#1C1C1E}
+.tag{font-size:11px;line-height:16px;padding:0 6px;border-radius:5px;background:#F0F0F2;color:#5F6068}
+.tag.b{background:rgba(10,124,255,.1);color:#0A7CFF}
+.tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace}
+.mid{font-family:ui-monospace,"SF Mono",Menlo,"Roboto Mono",monospace;font-size:15px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.8px solid #C2C2C8;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.rolepill{font-size:12px;color:#5F6068;white-space:nowrap}
+.btn{width:100%;height:52px;border-radius:14px;background:#1C1C1E;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:14px}
+.btn.dis{opacity:.45;pointer-events:none}
+.btn.sec{background:#fff;color:#1C1C1E}
+.btn.sec.dis{color:#A0A1A8;opacity:1}
+.btn.ton{background:#E8E8EB;color:#3A3A3F;height:40px;font-size:14px;font-weight:600;margin-top:8px}
+.btn.ton.dis{color:#A0A1A8;opacity:1}
+.link{font-size:14px;padding:10px 16px 0;display:inline-block}
+.hint{font-size:13px;color:#5F6068;padding:2px 2px 10px}
+.fld{padding:12px 16px}
+.fld+.fld::before,.row+.fld::before,.fld+.row::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.fld{position:relative}
+.fld .fl{font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+.fld .fl small{font-size:13px;font-weight:500}
+.fld .addr{font-size:14px;color:#3A3A3F;margin-top:4px;word-break:break-all}
+.fld input.addr{width:100%;background:#F2F2F4;border-radius:10px;padding:9px 11px;margin-top:6px}
+.ta{width:100%;background:#F2F2F4;border-radius:12px;padding:11px 13px;margin-top:8px;font-size:15px;line-height:21px;min-height:88px;display:block}
+.ta::placeholder,.inl::placeholder,input.addr::placeholder{color:#A0A1A8}
+.inlrow{display:flex;align-items:center;gap:14px;padding:14px 16px;position:relative}
+.inlrow+.inlrow::before,.fld+.inlrow::before,.inlrow+.fld::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid rgba(0,0,0,.09)}
+.inlrow .k{font-size:15.5px;flex:none}
+.inl{flex:1;font-size:15px;min-width:0}
+.steps{background:#fff;border-radius:16px;padding:12px 16px;margin-top:12px}
+.step{display:flex;gap:10px;align-items:center;font-size:14px;padding:5px 0;color:#3A3A3F}
+.step .d{width:16px;text-align:center;flex:none}
+.spin{width:14px;height:14px;border:2px solid #D0D0D5;border-top-color:#1C1C1E;border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{font-size:13.5px;color:#E5483D;padding:10px 16px 0;line-height:19px}
+.saved{background:#fff;border-radius:16px;padding:14px 16px;margin-top:4px}
+.saved .h{font-size:16px;font-weight:600}
+.saved .s{font-size:13px;color:#5F6068;margin-top:3px}
+.okdot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#1F9D55;margin-right:6px;vertical-align:1px}
+.ok{color:#1F9D55}.bad{color:#E5483D}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.32);animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:10px 20px 26px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(60px);opacity:.4}}
+.grab{width:36px;height:4px;border-radius:2px;background:#D5D5DA;margin:0 auto 16px}
+.sheet h3{font-size:17px;font-weight:600;text-align:center}
+.sheet p{font-size:13px;color:#5F6068;line-height:18px;margin-top:10px}
+.sheet .note{font-size:13px;line-height:18px;border-radius:12px;padding:10px 12px;margin-top:10px;background:#F2F2F4;color:#5F6068}
+.sheet .note.w{background:rgba(255,159,10,.12);color:#B86E00}
+.sheet .lnk{display:block;width:100%;text-align:center;font-size:14px;font-weight:500;padding:14px 0 0}
+.sheet .card{background:#F7F7F8}
+.toast{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(28,28,30,.92);color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;white-space:nowrap;animation:fd .2s;z-index:9}
+.dots{display:flex;justify-content:center;gap:6px;padding-bottom:12px}
+.dots i{width:6px;height:6px;border-radius:3px;background:#D0D0D5}
+.dots i.on{width:18px;background:#1C1C1E}
+.bottom{padding:8px 16px 16px;flex:none}
+.intro{font-size:15px;color:#5F6068;line-height:22px;padding:2px 4px 12px}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.welcome .logo{width:76px;height:76px;border-radius:24px;background:#1C1C1E;color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.welcome h2{font-size:28px}
+.welcome p{font-size:15px;color:#5F6068}
+.hl{box-shadow:0 0 0 2px #E5483D inset}
+</style></head>
+<body>
+<div class="bar">
+ <h1>添加服务商：现在 vs 改后</h1>
+ <p>两台都能点。左边是现在装在手机上的样子，右边是改后。选一个场景，两台一起回到起点，然后在两台上点一样的地方对比。<br>
+ 填 API Key 时随便输几个字就能「测试并保存」（模拟成功）；输入里带 <b class="mono">bad</b> 会模拟 Key 不对。</p>
+ <div class="scen" id="scen"></div>
+</div>
+<div class="desc" id="desc"></div>
+<div class="stage">
+ <div class="col"><div class="lab">现在<span>手机上现在的样子</span></div><div class="device"><div class="phone" id="p-old"></div></div></div>
+ <div class="col"><div class="lab">改后<span>这次要改成的样子</span></div><div class="device"><div class="phone" id="p-new"></div></div></div>
+</div>
+
+<script>
+/* ================= data ================= */
+const AB = {chat:'聊天',image:'出图',video:'视频',listen:'听',speak:'说',live:'实时',search:'搜索'};
+const PRESETS = {
+ 'DeepSeek':'https://api.deepseek.com','通义千问':'https://dashscope.aliyuncs.com/compatible-mode/v1',
+ '阿里云百炼 Token Plan':'https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1','Kimi':'https://api.moonshot.cn/v1',
+ '智谱':'https://open.bigmodel.cn/api/paas/v4','智谱 Coding Plan':'https://open.bigmodel.cn/api/coding/paas/v4',
+ '硅基流动':'https://api.siliconflow.cn/v1','火山方舟':'https://ark.cn-beijing.volces.com/api/v3',
+ '火山方舟 Coding Plan':'https://ark.cn-beijing.volces.com/api/coding/v3','火山方舟 Agent Plan':'https://ark.cn-beijing.volces.com/api/plan/v3',
+ 'MiniMax':'https://api.minimax.cn/v1','阶跃星辰':'https://api.stepfun.com/v1','腾讯混元':'https://tokenhub.tencentmaas.com/v1',
+ '百度千帆':'https://qianfan.baidubce.com/v2','OpenRouter':'https://openrouter.ai/api/v1','OpenCode Go':'https://opencode.ai/zen/go/v1',
+ 'Anthropic':'https://api.anthropic.com','Gemini':'https://generativelanguage.googleapis.com','OpenAI':'https://api.openai.com/v1',
+ 'xAI':'https://api.x.ai/v1','Mistral':'https://api.mistral.ai/v1','Groq':'https://api.groq.com/openai/v1',
+ 'Cloudflare Workers AI':'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',
+ 'Ollama':'http://127.0.0.1:11434/v1','LM Studio':'http://127.0.0.1:1234/v1','自定义':''
+};
+const OLD_CHIPS = Object.keys(PRESETS);
+const V = (id,name,presets,ab,extra={}) => ({id,name,presets,ab,...extra});
+const VENDORS = [
+ V('deepseek','DeepSeek',['DeepSeek'],['chat','search']),
+ V('bailian','通义千问 · 阿里云百炼',['通义千问','阿里云百炼 Token Plan'],['chat','image','video','listen','speak']),
+ V('ark','火山方舟',['火山方舟','火山方舟 Coding Plan','火山方舟 Agent Plan'],['chat','image','video','listen','speak','live'],{sep:['listen','speak','live']}),
+ V('zhipu','智谱',['智谱','智谱 Coding Plan'],['chat','image','video','listen','speak']),
+ V('kimi','Kimi',['Kimi'],['chat']),
+ V('siliconflow','硅基流动',['硅基流动'],['chat','image','video','listen','speak']),
+ V('minimax','MiniMax',['MiniMax'],['chat','image','video','speak']),
+ V('stepfun','阶跃星辰',['阶跃星辰'],['chat']),
+ V('tencent','腾讯混元 · 腾讯云',['腾讯混元'],['chat','listen','speak'],{sep:['listen','speak']}),
+ V('baidu','百度千帆',['百度千帆'],['chat']),
+ V('openai','OpenAI',['OpenAI'],['chat','image','video','listen','speak']),
+ V('gemini','Google Gemini',['Gemini'],['chat','image','listen','speak','search']),
+ V('anthropic','Anthropic',['Anthropic'],['chat']),
+ V('xai','xAI',['xAI'],['chat','image']),
+ V('mistral','Mistral',['Mistral'],['chat']),
+ V('groq','Groq',['Groq'],['chat','listen','speak']),
+ V('openrouter','OpenRouter',['OpenRouter'],['chat']),
+ V('opencode','OpenCode Go',['OpenCode Go'],['chat']),
+ V('cloudflare','Cloudflare Workers AI',['Cloudflare Workers AI'],['chat']),
+ V('mimo','Xiaomi MiMo',[],['speak']),V('xfyun','iFlytek',[],['listen','speak']),V('azure','Azure Speech',[],['listen','speak']),
+ V('elevenlabs','ElevenLabs',[],['listen','speak']),V('deepgram','Deepgram',[],['listen','speak']),V('kling','可灵',[],['video']),
+ V('you','You.com',[],['search']),V('exa','Exa',[],['search']),V('jina','Jina',[],['search']),V('ollamasearch','Ollama 网页搜索',[],['search']),
+];
+const vByPreset = p => VENDORS.find(v=>v.presets.includes(p));
+const vById = id => VENDORS.find(v=>v.id===id);
+const M = (id,tags,chat=true) => ({id,tags,chat});
+const MODELS = {
+ deepseek:[M('deepseek-v4-pro',['工具调用','推理','1M']),M('deepseek-flash',['工具调用','看图','推理','1M'])],
+ zhipu:[M('glm-4.6',['工具调用','推理','200K']),M('glm-4.5-air',['工具调用','128K']),M('glm-4.5v',['工具调用','看图','64K']),M('glm-4-flash',['工具调用','128K']),
+        M('cogview-4',['出图'],false),M('cogvideox-3',['视频'],false),M('glm-asr',['听'],false),M('embedding-3',['向量'],false)],
+ bailian:[M('qwen3-max',['工具调用','推理','256K']),M('qwen-plus',['工具调用','1M']),M('qwen3-vl-plus',['工具调用','看图','256K']),M('qwen-flash',['工具调用','1M']),
+        M('wan2.7-image',['出图'],false),M('qwen-tts',['说'],false),M('paraformer-v2',['听'],false)],
+ ark:[M('doubao-seed-1.6',['工具调用','看图','推理','256K']),M('doubao-seed-1.6-flash',['工具调用','看图','256K']),M('deepseek-v3.2',['工具调用','128K']),
+        M('doubao-seedream-5-5',['出图'],false),M('doubao-seedance-1.0',['视频'],false)],
+ kimi:[M('kimi-k2-turbo',['工具调用','256K']),M('kimi-k2',['工具调用','256K']),M('moonshot-v1-128k-vision',['看图','128K'])],
+ siliconflow:[M('deepseek-ai/DeepSeek-V3.2',['工具调用','128K']),M('Qwen/Qwen3-235B-A22B',['工具调用','推理','128K']),M('zai-org/GLM-4.6',['工具调用','200K']),
+        M('Qwen/Qwen-Image',['出图'],false),M('FunAudioLLM/SenseVoiceSmall',['听'],false)],
+ openai:[M('gpt-5.2',['工具调用','看图','推理','400K']),M('gpt-5-mini',['工具调用','看图','400K']),M('gpt-image-1',['出图'],false),M('gpt-4o-transcribe',['听'],false)],
+ xai:[M('grok-4',['工具调用','看图','推理','256K']),M('grok-4-fast',['工具调用','看图','2M']),M('grok-imagine-image-2.0',['出图'],false)],
+ local:[M('qwen3:8b',['工具调用','40K']),M('llama3.2-vision',['看图','128K'])],
+};
+const modelsFor = (vid,name) => MODELS[vid] || [M((name||vid).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-pro',['工具调用','128K']),M((name||vid).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-flash',['工具调用','128K'])];
+const KEY_SITE = {deepseek:1,bailian:1,ark:1,zhipu:1,kimi:1,siliconflow:1,openai:1,gemini:1,anthropic:1,xai:1,mistral:1,groq:1,openrouter:1};
+const SIGNIN = {
+ chatgpt:{label:'ChatGPT',row:'用 Plus / Pro 套餐的额度',title:'用你的 ChatGPT 套餐',body:'用你 ChatGPT Plus / Pro 套餐里的额度，Mika 不另外收费。',start:'使用 ChatGPT 继续',keyVendor:'openai'},
+ xai:{label:'xAI / Grok',row:'用 SuperGrok 或 X Premium+ 订阅',title:'用 xAI 账号登录',body:'不用另买 API 额度，请求直接发给 xAI。',risk:'借用 xAI 命令行工具的登录入口，xAI 可能限制。提示 403 时请改用 API Key。',start:'继续登录',keyVendor:'xai'},
+ openrouter:{label:'OpenRouter',row:'一个账号接几百个模型，用你自己的余额',title:'用 OpenRouter 账号登录',body:'去 OpenRouter 同意授权，用量从你的 OpenRouter 余额里扣。',info:'Key 只加密存在这台手机上。',start:'去 OpenRouter 授权',keyVendor:'openrouter'},
+};
+const ROLE = {
+ main:{name:'主模型',intro:'选支持工具调用的模型，办事才靠得住。'},
+ vision:{name:'看图模型',intro:'读屏时看截图。选能看图的模型。'},
+ light:{name:'轻量模型',intro:'判断、记东西这类小事，选快一点、便宜一点的。'},
+ fb:{name:'备用模型 1',intro:''},
+};
+
+/* ================= icons ================= */
+const S = (d,w=22) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+ back:S('<path d="M15 5l-7 7 7 7"/>',24),
+ chev:`<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>`,
+ key:S('<circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16 7l3 3M14 9l2 2"/>'),
+ chart:S('<path d="M5 19V11M10 19V6M15 19v-8M20 19v-4"/>'),
+ spark:S('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>'),
+ eye:S('<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>'),
+ img:S('<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.5"/><path d="M5 18l5-5 4 4 2-2 3 3"/>'),
+ vid:S('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 9h16M10.5 12.5v4l3.5-2z"/>'),
+ mic:S('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+ spk:S('<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
+ call:S('<path d="M6 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7l1.3-2 4 1.5v3A2 2 0 0 1 18.5 20 15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/>'),
+ search:S('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+ srchg:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8B93" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>`,
+ slid:S('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+ plus:S('<path d="M12 5v14M5 12h14"/>'),
+ person:S('<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>'),
+ dev:S('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+ link:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+ trash:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E5483D" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>`,
+ refresh:S('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>'),
+ globe:S('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.8 2.5 14.2 0 17M12 3.5c-2.5 2.8-2.5 14.2 0 17"/>'),
+};
+
+/* ================= helpers ================= */
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const abLine = ab => '能用来：'+ab.map(a=>AB[a]).join(' · ');
+const row = o => `<${o.a?'button':'div'} class="row${o.icon?' ic':''}${o.cls?' '+o.cls:''}" ${o.a?`data-a="${o.a}"`:''} ${o.d||''}>
+  ${o.icon?`<span class="ico">${o.icon}</span>`:''}${o.av?`<span class="av">${o.av}</span>`:''}${o.lead||''}
+  <span class="tx"><div class="tt" ${o.ts?`style="${o.ts}"`:''}>${o.t}</div>${o.s?`<div class="sub">${o.s}</div>`:''}${o.extra||''}</span>
+  ${o.v!=null?`<span class="val">${o.v}</span>`:''}${o.right||''}${o.chev?I.chev:''}</${o.a?'button':'div'}>`;
+const card = (...r) => `<div class="card">${r.join('')}</div>`;
+const lab = t => `<div class="lab2">${t}</div>`;
+const foot = t => `<div class="foot">${t}</div>`;
+const tagsHtml = tags => `<div class="tags">${tags.map(t=>`<span class="tag${t==='工具调用'?' b':''}">${t}</span>`).join('')}</div>`;
+
+/* ================= app ================= */
+class App {
+ constructor(el, mode){ this.el=el; this.mode=mode; this.isNew = mode==='new';
+   el.addEventListener('click', e=>this.onClick(e));
+   el.addEventListener('input', e=>this.onInput(e)); }
+ reset(s){
+   this.providers = [];
+   this.roles = {main:null,vision:null,light:null,fb:null};
+   if (s.withDeepSeek!==false) {
+     this.addProvider('deepseek','DeepSeek',PRESETS.DeepSeek);
+     const p=this.providers[0]; this.roles.main={pid:p.id,model:'deepseek-v4-pro'}; this.roles.light={pid:p.id,model:'deepseek-v4-pro'};
+   }
+   this.onboarding = !!s.onboarding;
+   this.stack = s.stack.map(x=>({...x}));
+   this.sheet = s.sheet ? {...s.sheet} : null;
+   this.anim=''; this.render();
+ }
+ addProvider(vid,name,url,extra={}){ const id='p'+Math.random().toString(36).slice(2,7);
+   const p={id,vid,name,url,models:extra.models||modelsFor(vid,name),key:'sk-576b…971d',...extra}; this.providers.push(p); return p; }
+ hasVendor(v){ return this.providers.some(p=>p.vid===v.id); }
+ get top(){ return this.stack[this.stack.length-1]; }
+ push(pg){ this.stack.push(pg); this.anim='in'; this.sheet=null; this.render(); }
+ pop(){ if(this.sheet){this.sheet=null;this.render();return}
+   if(this.stack.length>1){ this.stack.pop(); this.anim='out'; this.render(); } else this.toast('已经是起点了'); }
+ popAddFlow(){ // back to whatever page opened the add flow
+   while(this.stack.length>1 && ['dir','vendor','old','special'].includes(this.top.t)) this.stack.pop();
+   this.anim='out'; this.sheet=null; this.render(); }
+ toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; this.el.appendChild(d); setTimeout(()=>d.remove(),1600); }
+
+ /* ---------- render ---------- */
+ render(){
+   const focus = this.el.contains(document.activeElement) ? {f:document.activeElement.dataset.f, s:document.activeElement.selectionStart} : null;
+   const scrollKeep = this.keepScroll ? this.el.querySelector('.body')?.scrollTop : null;
+   const pg = this.top; const r = this['r_'+pg.t](pg);
+   this.el.innerHTML = `<div class="sb"><span>23:25</span><i>5G ▂▄▆ 100%</i></div>
+     <div class="scr ${this.anim}">${r.tb===false?'':`<div class="tb">${this.stack.length>1||r.back?`<button class="bk" data-a="back">${I.back}</button>`:''}<div class="t">${r.title}</div><div class="rt">${r.right||''}</div></div>`}
+     <div class="body" ${r.bodyStyle?`style="${r.bodyStyle}"`:''}>${r.body}</div>${r.bottom?`<div class="bottom">${r.bottom}</div>`:''}</div>
+     ${this.sheet?this.renderSheet():''}`;
+   this.anim='';
+   if (scrollKeep!=null) this.el.querySelector('.body').scrollTop = scrollKeep;
+   this.keepScroll=false;
+   if (focus && focus.f){ const n=this.el.querySelector(`[data-f="${focus.f}"]`); if(n){ n.focus(); try{n.setSelectionRange(focus.s,focus.s)}catch(e){} } }
+ }
+ roleLine(role){ const r=this.roles[role]; if(!r) return null; const p=this.providers.find(x=>x.id===r.pid); return p?`${r.model} · ${p.name}`:null; }
+
+ r_welcome(){ return {tb:false, body:`<div class="welcome" style="height:640px"><div class="logo">M</div><h2>你好，我是 Mika</h2><p>能帮你操作手机的 AI 助手</p></div>`,
+   bottom:`<div class="dots"><i class="on"></i><i></i><i></i><i></i></div><button class="btn" data-a="go" data-pg="setup">开始</button>`}; }
+
+ r_models(){
+   const n=this.providers.length;
+   const body = card(
+       row({icon:I.key,t:'服务商',v:n?`${n} 家`:'未添加',chev:1,a:'go',d:'data-pg="providers"'}),
+       row({icon:I.chart,t:'Token 用量',chev:1,a:'na'}))
+     +'<div class="gap"></div>'+card(
+       row({icon:I.spark,t:'主模型',s:this.roleLine('main')||'<span class="bad">未选</span>',chev:1,a:'pick',d:'data-role="main"'}),
+       row({icon:I.eye,t:'看图模型',s:this.roleLine('vision')?this.roleLine('vision'):'只靠文字读屏',v:this.roles.vision?'':'不用',chev:1,a:'pick',d:'data-role="vision"'}))
+     +lab('生成')+card(row({icon:I.img,t:'图片模型',v:'未设置',chev:1,a:'na'}),row({icon:I.vid,t:'视频模型',v:'未设置',chev:1,a:'na'}))
+     +lab('语音')+card(row({icon:I.mic,t:'语音输入',s:'SenseVoice Small',chev:1,a:'na'}),row({icon:I.spk,t:'朗读回答',s:'Android 系统语音合成',chev:1,a:'na'}),row({icon:I.call,t:'通话方式',s:'标准 · 听 → 想 → 说',chev:1,a:'na'}))
+     +foot('每件事选一个来做。语音的账号在「服务商」里添加。')
+     +lab('上网')+card(row({icon:I.search,t:'网页搜索',v:'You.com',chev:1,a:'na'}))
+     +'<div class="gap"></div>'+card(row({icon:I.slid,t:'高级设置',s:'轻量模型、思考强度、备用模型等',chev:1,a:'go',d:'data-pg="advanced"'}));
+   return {title:'模型', back:1, body};
+ }
+ r_advanced(){
+   return {title:'高级设置', body: lab('运行')+card(
+       row({icon:I.spark,t:'轻量模型',s:this.roleLine('light')||'用主模型',chev:1,a:'pick',d:'data-role="light"'}),
+       row({t:'思考强度',v:'自动',chev:1,a:'na'}))
+     +lab('出错时换谁')+card(row({t:'备用模型 1',s:this.roleLine('fb')||'未设置',chev:1,a:'pick',d:'data-role="fb"'}),row({t:'备用模型 2',s:'未设置',chev:1,a:'na'}))
+     +foot('主模型出错时按顺序换用。')};
+ }
+ providerRow(p){ const v=vById(p.vid);
+   const roles=Object.entries(this.roles).filter(([k,r])=>r&&r.pid===p.id&&k!=='fb').map(([k])=>ROLE[k].name);
+   return row({av:p.name[0].toUpperCase(),t:p.name,s:(v?abLine(v.ab.filter(a=>!(v.sep||[]).includes(a)))+'<br>':'')+`已连接 · ${p.models.length} 个模型${roles.length?' · '+roles.join('、')+'在用':''}`,chev:1,a:'detail',d:`data-id="${p.id}"`}); }
+ r_providers(){
+   if(!this.providers.length){
+     if(!this.isNew) return {title:'服务商', body:this.oldFormBody(this.top)};
+     return {title:'服务商', body:'<div class="gap"></div>'+card(
+        row({t:'还没有服务商',s:'Mika 用你自己的模型服务来思考。接一家服务商，就能选模型了。'}),
+        row({icon:I.plus,t:'添加服务商',chev:1,a:'dir',d:'data-filter="all"',cls:'hl'}))+foot('API Key 只保存在这台手机上，加密存放。')};
+   }
+   return {title:'服务商', body: card(
+       row({icon:I.dev,t:'这台手机 · 免费',s:'能用来：听 · 说',chev:1,a:'na'}),
+       ...this.providers.map(p=>this.providerRow(p)),
+       row({icon:I.plus,t:'添加服务商',a:'dir',d:'data-filter="all"'}))
+     +foot('API Key 只保存在这台手机上，加密存放。')
+     +'<div class="gap"></div>'+card(`<div class="row"><span class="tx"><div class="tt">当前额度</div></span><span class="val" style="color:#1C1C1E">刷新</span></div>`,
+        row({t:'DeepSeek',s:'账户余额 204.53 CNY<br>上次更新 2026/12/14 23:25<br>管理用量',chev:1}))};
+ }
+ r_detail(pg){
+   const p=this.providers.find(x=>x.id===pg.id); if(!p) return {title:'',body:''};
+   const chat=p.models.filter(m=>m.chat);
+   return {title:p.name, body: lab('连接')+card(row({t:'状态',v:'<span class="ok">已连接</span>'}),row({t:'地址',v:esc(p.url.replace(/^https?:\/\//,'').slice(0,18))+'…',chev:1}),row({t:'账号备注',v:'未设置',chev:1}))
+     +lab('API Key 池 · 1 个 Key')+card(row({t:'Key 1',s:'<span class="mono">'+p.key+'</span>',v:'生效中'}),row({t:'添加 API Key',s:'再添加一个 Key 到轮换池',chev:1}))
+     +`<div class="lab2" style="display:flex;justify-content:space-between">模型<span>${I.refresh}</span></div>`
+     +card(...chat.slice(0,3).map(m=>row({t:`<span class="mid">${m.id}</span>`,extra:tagsHtml(m.tags),chev:1,right:this.rolesOf(p.id,m.id)})))
+     +foot('点按一个模型，选择它的用途。')
+     +'<div class="gap"></div>'+card(row({icon:I.trash,t:'删除这个服务商',ts:'color:#E5483D',a:'del',d:`data-id="${p.id}"`}))};
+ }
+ rolesOf(pid,model){ const r=Object.entries(this.roles).filter(([k,x])=>x&&x.pid===pid&&x.model===model).map(([k])=>ROLE[k].name); return r.length?`<span class="rolepill">${r.join(' ')}</span>`:''; }
+ r_picker(pg){
+   const role=pg.role; let body = ROLE[role].intro?`<div class="intro" style="font-size:13px">${ROLE[role].intro}</div>`:'';
+   this.providers.forEach(p=>{ let ms=p.models.filter(m=>m.chat); if(role==='vision') ms=[...ms].sort((a,b)=>b.tags.includes('看图')-a.tags.includes('看图'));
+     body += lab(p.name)+card(...ms.map(m=>{ const on=this.roles[role]&&this.roles[role].pid===p.id&&this.roles[role].model===m.id;
+        return row({lead:`<span class="radio${on?' on':''}"></span>`,t:`<span class="mid">${m.id}</span>`,extra:tagsHtml(m.tags),a:'choose',d:`data-pid="${p.id}" data-m="${esc(m.id)}"`}); }),
+        `<div class="inlrow"><span class="k">模型名</span><input class="inl" placeholder="例如 ${esc(p.models[0].id)}"><span style="color:#A0A1A8;font-size:14px">使用</span></div>`); });
+   body += '<div class="gap"></div>'+card(row({icon:I.plus,t:'添加服务商',a:'dir',d:`data-filter="chat"`,cls:'hl'}))+foot('标签是服务商给的信息，只作参考；选哪个由你定。');
+   return {title:ROLE[role].name, body};
+ }
+
+ /* ---------- directory ---------- */
+ dirBody(pg, embedded){
+   const f=pg.filter||'all', q=(pg.q||'').trim().toLowerCase();
+   const FILTERS=[['all','全部'],['chat','聊天'],['image','出图'],['video','视频'],['voice','语音'],['search','搜索']];
+   const match=v=> (f==='all'||(f==='voice'?v.ab.some(a=>['listen','speak','live'].includes(a)):v.ab.includes(f))) && (!q||v.name.toLowerCase().includes(q)||v.presets.some(p=>p.toLowerCase().includes(q)));
+   const list=VENDORS.filter(match);
+   let h = `<div class="srch">${I.srchg}<input data-f="q" placeholder="搜服务商名字" value="${esc(pg.q||'')}"></div>`;
+   if(!embedded) h += `<div class="chips">${FILTERS.map(([k,n])=>`<button class="chip${k===f?' on':''}" data-a="filter" data-k="${k}">${n}</button>`).join('')}</div>`;
+   h += list.length ? card(...list.map(v=>{ const sep=v.sep?`<br>${v.sep.map(a=>AB[a]).join(' · ')}要单独接一次`:'';
+        return row({t:v.name,s:abLine(v.ab)+sep,right:this.hasVendor(v)?'<span class="pillv">已接</span>':'',chev:1,a:'vendor',d:`data-v="${v.id}"`,cls:(this.hasVendor(v)&&this.hlAdded)?'hl':''}); }))
+     : foot('没有找到');
+   if(!q && (f==='all'||f==='chat')){
+     h += lab('其他接法')+card(row({icon:I.person,t:'用账号登录',s:'不用填 Key',chev:1,a:'accounts',cls:this.hlOther?'hl':''}),
+        row({icon:I.dev,t:'本地模型',s:'Ollama · LM Studio',chev:1,a:'local'}),
+        row({icon:I.link,t:'自定义接口',s:'中转、自建：填地址和 Key',chev:1,a:'custom'}));
+   }
+   return h;
+ }
+ r_dir(pg){ return {title:'添加服务商', body:this.dirBody(pg)}; }
+
+ /* ---------- old form ---------- */
+ oldFormBody(pg){
+   if(!pg.preset) pg.preset='DeepSeek';
+   const only=pg.only, chips=only||OLD_CHIPS, pre=pg.preset;
+   const custom=pre==='自定义', cf=pre==='Cloudflare Workers AI', self=pre==='Ollama'||pre==='LM Studio';
+   let h='';
+   if(!only) h += `<div class="lab2">用账号登录 · 不用填 Key</div>`+card(...Object.entries(SIGNIN).map(([k,s])=>row({t:s.label,s:s.row,chev:1,a:'signin',d:`data-k="${k}"`})));
+   h += lab('填 API Key')+`<div class="chipw" style="margin-bottom:12px">${chips.map(c=>`<button class="chip${c===pre?' on':''}" data-a="oldpreset" data-p="${esc(c)}">${c}</button>`).join('')}</div>`;
+   let rows='';
+   if(custom) rows+=`<div class="fld"><div class="fl">接口类型</div><div class="chipw" style="margin-top:8px">${['OpenAI 兼容','Anthropic','Gemini','OpenAI Responses'].map((k,i)=>`<button class="chip sm${(pg.kind||0)===i?' on':''}" data-a="kind" data-i="${i}">${k}</button>`).join('')}</div></div>`;
+   if(cf) rows+=`<div class="fld"><div class="fl">Account ID</div><input class="addr mono" data-f="acct" placeholder="在 Cloudflare 控制台右侧" value="${esc(pg.acct||'')}"></div>`;
+   else if(custom||self) rows+=`<div class="inlrow"><span class="k">接口地址</span><input class="inl mono" data-f="url" placeholder="https://…" value="${esc(pg.url??PRESETS[pre])}"></div>`;
+   rows += custom ? `<div class="inlrow"><span class="k">名字</span><input class="inl" data-f="name" placeholder="选填，不填用地址的主机名" value="${esc(pg.name||'')}"></div>`
+                  : `<div class="inlrow"><span class="k">账号备注</span><input class="inl" data-f="note" placeholder="选填，比如：工作、个人" value="${esc(pg.note||'')}"></div>`;
+   rows += `<div class="fld"><div class="fl">API Key<small>显示</small></div><textarea class="ta" data-f="key" placeholder="在此粘贴 API Key&#10;（多个 Key 用逗号或换行分隔，会自动轮换）">${esc(pg.key||'')}</textarea>
+      <div style="font-size:13px;margin-top:8px">去官网申请 Key</div></div>`;
+   h += card(rows);
+   if(self) h+=foot('服务在电脑上时，换成电脑的局域网地址，并让服务接受局域网连接。');
+   h += `<div style="font-size:14px;padding:16px 16px 0">手动填写模型名</div>`;
+   h += this.testArea(pg,false);
+   h += foot('获取并保存服务商的模型列表。还没有主模型时，再让推荐的模型试调用一次工具，通过才设为主模型。');
+   return h;
+ }
+ r_old(pg){ return {title:'添加服务商', body:this.oldFormBody(pg)}; }
+
+ /* ---------- new vendor key page ---------- */
+ r_vendor(pg){
+   const v=vById(pg.v); if(pg.pi==null) pg.pi=0;
+   const pre=v.presets[pg.pi]; const customUrl=pg.pi===-1;
+   if(pg.saved) return {title:v.name, body:this.savedBody(pg)};
+   const chips=`<div class="chipw" style="margin:4px 0 8px">${v.presets.map((p,i)=>`<button class="chip${i===pg.pi?' on':''}" data-a="vpreset" data-i="${i}">${p}</button>`).join('')}<button class="chip${customUrl?' on':''}" data-a="vpreset" data-i="-1">自定义地址</button></div>`;
+   const hint = customUrl ? '中转、代理：地址自己填' : abLine(pg.pi===0?v.ab.filter(a=>!(v.sep||[]).includes(a)):['chat']);
+   const addr = customUrl ? `<input class="addr mono" data-f="url" placeholder="https://…" value="${esc(pg.url||'')}">` : `<div class="addr mono">${esc(PRESETS[pre])}</div>`;
+   const body = chips+`<div class="hint">${hint}</div>`+card(
+      `<div class="fld"><div class="fl">接口地址</div>${addr}</div>`,
+      `<div class="fld"><div class="fl">API Key<small>显示</small></div><textarea class="ta" data-f="key" placeholder="在此粘贴 API Key&#10;（多个 Key 用逗号或换行分隔，会自动轮换）">${esc(pg.key||'')}</textarea></div>`,
+      `<div class="inlrow"><span class="k">账号备注</span><input class="inl" data-f="note" placeholder="选填，比如：工作、个人" value="${esc(pg.note||'')}"></div>`)
+     +(KEY_SITE[v.id]?`<div class="link">去官网申请 Key ↗</div>`:'')
+     +this.testArea(pg,true);
+   return {title:v.name, body};
+ }
+ /* local / custom / cloudflare in new style */
+ r_special(pg){
+   if(pg.saved) return {title:pg.title, body:this.savedBody(pg)};
+   let body='';
+   if(pg.kind==='local'){
+     if(pg.pi==null) pg.pi=0; const pre=['Ollama','LM Studio'][pg.pi];
+     body = `<div class="chipw" style="margin:4px 0 8px">${['Ollama','LM Studio'].map((p,i)=>`<button class="chip${i===pg.pi?' on':''}" data-a="spreset" data-i="${i}">${p}</button>`).join('')}</div>`
+       +`<div class="hint">在这台手机或电脑上跑的模型，不花钱。</div>`
+       +card(`<div class="fld"><div class="fl">接口地址</div><input class="addr mono" data-f="url" value="${esc(pg.url??PRESETS[pre])}"></div>`,
+            `<div class="fld"><div class="fl">API Key（选填）</div><textarea class="ta" style="min-height:46px" data-f="key" placeholder="没设就留空">${esc(pg.key||'')}</textarea></div>`,
+            `<div class="inlrow"><span class="k">账号备注</span><input class="inl" data-f="note" placeholder="选填" value="${esc(pg.note||'')}"></div>`)
+       +foot('服务在电脑上时，换成电脑的局域网地址，并让服务接受局域网连接。');
+   } else if(pg.kind==='custom'){
+     body = `<div class="hint" style="padding-top:6px">中转、自建服务：填它的地址和 Key。</div>`
+       +card(`<div class="fld"><div class="fl">接口类型</div><div class="chipw" style="margin-top:8px">${['OpenAI 兼容','Anthropic','Gemini','OpenAI Responses'].map((k,i)=>`<button class="chip sm${(pg.kind2||0)===i?' on':''}" data-a="kind2" data-i="${i}">${k}</button>`).join('')}</div></div>`,
+            `<div class="fld"><div class="fl">接口地址</div><input class="addr mono" data-f="url" placeholder="https://…" value="${esc(pg.url||'')}"></div>`,
+            `<div class="fld"><div class="fl">API Key<small>显示</small></div><textarea class="ta" data-f="key" placeholder="在此粘贴 API Key">${esc(pg.key||'')}</textarea></div>`,
+            `<div class="inlrow"><span class="k">名字</span><input class="inl" data-f="name" placeholder="选填，不填用地址的主机名" value="${esc(pg.name||'')}"></div>`);
+   } else {
+     body = `<div class="hint" style="padding-top:6px">能用来：聊天</div>`
+       +card(`<div class="fld"><div class="fl">Account ID</div><input class="addr mono" data-f="acct" placeholder="在 Cloudflare 控制台右侧" value="${esc(pg.acct||'')}"></div>`,
+            `<div class="fld"><div class="fl">API Key<small>显示</small></div><textarea class="ta" data-f="key" placeholder="粘贴 API Token">${esc(pg.key||'')}</textarea></div>`,
+            `<div class="inlrow"><span class="k">账号备注</span><input class="inl" data-f="note" placeholder="选填" value="${esc(pg.note||'')}"></div>`)
+       +`<div class="link">去 Cloudflare 控制台拿 Token ↗</div>`;
+   }
+   return {title:pg.title, body: body+this.testArea(pg,true)};
+ }
+ canTest(pg){
+   if(pg.t==='special'){ if(pg.kind==='local') return true; if(pg.kind==='custom') return !!(pg.url&&pg.key); return !!(pg.acct&&pg.key); }
+   if(pg.t==='old' || (pg.t==='providers'||pg.t==='setup')){ const pre=pg.preset||'DeepSeek';
+     if(pre==='Ollama'||pre==='LM Studio') return true; if(pre==='自定义') return !!((pg.url)&&pg.key); if(pre==='Cloudflare Workers AI') return !!(pg.acct&&pg.key); return !!pg.key; }
+   if(pg.pi===-1) return !!(pg.url&&pg.key);
+   return !!pg.key;
+ }
+ testArea(pg,isNew){
+   const can=this.canTest(pg), run=pg.status==='running', fail=pg.status==='failed';
+   let h='';
+   if(isNew){
+     h+=`<button class="btn${can&&!run?'':' dis'}" data-a="test" data-need="1">${run?'测试中…':'测试并保存'}</button>`;
+     if(run) h+=`<div class="steps">${(pg.steps||[]).map((s,i,a)=>`<div class="step"><span class="d">${i===a.length-1&&!s.done?'<span class="spin"></span>':'✓'}</span>${s.t}</div>`).join('')}</div>`;
+     else if(fail) h+=`<div class="err">${pg.err}</div><button class="btn ton" data-a="untested">不测试，直接保存</button>`;
+     else h+=`<div class="foot" style="padding-left:2px">会读出这把 Key 能用的全部模型</div>`;
+     h+=`<div style="font-size:14px;padding:14px 2px 0">手动填写模型名</div>`;
+   } else {
+     h+=`<button class="btn sec${can&&!run?'':' dis'}" data-a="test" data-need="1">${run?'测试中…':'测试并保存'}</button>`;
+     if(fail) h+=`<div class="err">${pg.err}</div>`;
+     h+=`<button class="btn ton${fail?'':' dis'}" data-a="untested">不测试，直接保存</button>`;
+   }
+   return h;
+ }
+ savedBody(pg){
+   const p=this.providers.find(x=>x.id===pg.saved); const chat=p.models.filter(m=>m.chat), other=p.models.filter(m=>!m.chat);
+   const main=this.roles.main&&this.roles.main.pid===p.id?this.roles.main.model:null;
+   return `<div class="saved"><div class="h"><span class="okdot"></span>已保存 · ${p.models.length} 个模型</div>${main?`<div class="s">主模型：${main}</div>`:`<div class="s">点一个模型可以拿来用</div>`}</div>`
+     +lab(`能聊天 · ${chat.length}`)+card(...chat.map(m=>row({t:`<span class="mid">${esc(m.id)}</span>`,extra:tagsHtml(m.tags)})))
+     +(other.length?lab(`别的用途 · ${other.length}`)+card(...other.map(m=>row({t:`<span class="mid">${esc(m.id)}</span>`,extra:tagsHtml(m.tags)}))):'')
+     +`<button class="btn" data-a="done">完成</button>`;
+ }
+
+ /* ---------- onboarding ---------- */
+ r_setup(pg){
+   const dots=`<div class="dots"><i></i><i class="on"></i><i></i><i></i></div>`;
+   const canNext=!!this.roles.main;
+   const bottom = dots+`<button class="btn${canNext?'':' dis'}" data-a="next">下一步</button>`;
+   const roles = card(row({icon:I.spark,t:'主模型',s:this.roleLine('main')||'未选',chev:1,a:'pick',d:'data-role="main"'}),
+                      row({icon:I.eye,t:'看图模型',s:this.roleLine('vision')||'不用 · 只靠文字读屏',chev:1,a:'pick',d:'data-role="vision"'}));
+   if(!this.isNew){
+     let body=`<div class="intro">Mika 用你自己的模型服务来思考。先连一家服务商，再给每件事选模型。</div>`;
+     if(this.providers.length) body+=card(...this.providers.map(p=>this.providerRow(p)),row({icon:I.plus,t:'添加服务商',a:'oldadd'}));
+     else body+=this.oldFormBody(pg);
+     body+=lab('用途')+roles+foot('只有主模型必须选，看图模型可以以后再说。');
+     return {title:'配置模型', back:1, body, bottom};
+   }
+   if(!this.providers.length){
+     return {title:'配置模型', back:1, body:`<div class="intro hl" style="border-radius:12px;padding:8px 10px;margin-bottom:8px">Mika 用你自己的模型服务来思考。先选一家服务商，填上它的 API Key。</div>`+this.dirBody(pg,true), bottom:dots+`<button class="btn dis">下一步</button>`};
+   }
+   return {title:'配置模型', back:1, body:`<div class="intro">接好了。主模型已经按测试结果选好，也可以换一个。</div>`+lab('服务商')+card(...this.providers.map(p=>this.providerRow(p)),row({icon:I.plus,t:'添加服务商',chev:1,a:'dir',d:'data-filter="chat"'}))
+       +lab('用途')+roles+foot('只有主模型必须选，看图模型可以以后再说。'), bottom};
+ }
+
+ /* ---------- sheets ---------- */
+ renderSheet(){
+   const s=this.sheet;
+   if(s.t==='accounts') return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="grab"></div><h3>用账号登录</h3><p style="text-align:center">用你已经买了的订阅或余额，不用填 Key。</p><div class="gap"></div>`
+     +card(...Object.entries(SIGNIN).map(([k,x])=>row({t:x.label,s:x.row,chev:1,a:'signin',d:`data-k="${k}"`})))+`</div>`;
+   const x=SIGNIN[s.k];
+   return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="grab"></div><h3>${x.title}</h3><p>${x.body}</p>
+     ${x.risk?`<div class="note w">${x.risk}</div>`:''}${x.info?`<div class="note">${x.info}</div>`:''}
+     <button class="btn" data-a="signstart">${x.start}</button><button class="lnk${this.hlKey?' hl':''}" style="border-radius:8px" data-a="usekey" data-k="${s.k}">改用 API Key</button></div>`;
+ }
+
+ /* ---------- events ---------- */
+ onInput(e){ const f=e.target.dataset.f; if(!f) return; const pg=this.top; pg[f]=e.target.value;
+   if(f==='q'){ this.keepScroll=true; this.render(); return; }
+   this.el.querySelectorAll('[data-need]').forEach(b=>{ const can=this.canTest(pg)&&pg.status!=='running'; b.classList.toggle('dis',!can); }); }
+ onClick(e){
+   const b=e.target.closest('[data-a]'); if(!b||!this.el.contains(b)) return; const a=b.dataset.a, pg=this.top;
+   switch(a){
+    case 'back': this.pop(); break;
+    case 'close': this.sheet=null; this.render(); break;
+    case 'na': this.toast('原型里没做这一页'); break;
+    case 'go': if(b.dataset.pg==='setup'){ this.stack=[{t:'setup'}]; this.anim='in'; this.render(); } else this.push({t:b.dataset.pg}); break;
+    case 'pick': this.push({t:'picker',role:b.dataset.role}); break;
+    case 'choose': this.roles[pg.role]={pid:b.dataset.pid,model:b.dataset.m}; this.pop(); break;
+    case 'detail': this.push({t:'detail',id:b.dataset.id}); break;
+    case 'del': { const id=b.dataset.id; this.providers=this.providers.filter(p=>p.id!==id); for(const k in this.roles) if(this.roles[k]&&this.roles[k].pid===id) this.roles[k]=null; this.toast('已删除'); this.pop(); break; }
+    case 'dir':
+      if(this.isNew) this.push({t:'dir',filter:b.dataset.filter});
+      else if(pg.t==='providers') this.push({t:'dir',filter:'all'});   // 现在：服务商页已经走目录
+      else this.push({t:'old'});                                         // 现在：其它入口打开旧大表单
+      break;
+    case 'oldadd': this.push({t:'old'}); break;
+    case 'filter': pg.filter=b.dataset.k; this.keepScroll=true; this.render(); break;
+    case 'vendor': { const v=vById(b.dataset.v);
+      if(!v.presets.length){ this.toast(v.ab.includes('search')?'去「网页搜索」页填 Key（原型里不展开）':v.ab.includes('video')?'去「视频模型」页填 Key（原型里不展开）':'去语音账号页填 Key（原型里不展开）'); break; }
+      if(this.isNew && this.hasVendor(v)){ this.push({t:'detail',id:this.providers.find(p=>p.vid===v.id).id}); break; }
+      if(v.id==='cloudflare'){ this.isNew?this.push({t:'special',kind:'cf',title:'Cloudflare Workers AI'}):this.push({t:'old',only:['Cloudflare Workers AI'],preset:'Cloudflare Workers AI'}); break; }
+      this.push({t:'vendor',v:v.id}); break; }
+    case 'accounts': if(this.isNew){ this.sheet={t:'accounts'}; this.render(); } else this.push({t:'old'}); break;
+    case 'local': this.isNew?this.push({t:'special',kind:'local',title:'本地模型'}):this.push({t:'old',only:['Ollama','LM Studio'],preset:'Ollama'}); break;
+    case 'custom': this.isNew?this.push({t:'special',kind:'custom',title:'自定义接口'}):this.push({t:'old',only:['自定义'],preset:'自定义'}); break;
+    case 'signin': this.sheet={t:'signin',k:b.dataset.k}; this.render(); break;
+    case 'signstart': this.toast('会打开浏览器登录（原型里不展开）'); break;
+    case 'usekey': { const k=b.dataset.k, v=vById(SIGNIN[k].keyVendor); this.sheet=null;
+      if(this.isNew) this.push({t:'vendor',v:v.id}); else { const pre=v.presets[0]; if(pg.t==='old'||pg.t==='setup'||pg.t==='providers'){ pg.preset=pre; this.render(); } else this.push({t:'old',preset:pre}); }
+      break; }
+    case 'oldpreset': pg.preset=b.dataset.p; pg.url=undefined; pg.status=null; this.keepScroll=true; this.render(); break;
+    case 'kind': pg.kind=+b.dataset.i; this.keepScroll=true; this.render(); break;
+    case 'kind2': pg.kind2=+b.dataset.i; this.keepScroll=true; this.render(); break;
+    case 'vpreset': pg.pi=+b.dataset.i; pg.status=null; this.keepScroll=true; this.render(); break;
+    case 'spreset': pg.pi=+b.dataset.i; pg.url=undefined; this.keepScroll=true; this.render(); break;
+    case 'test': this.runTest(pg); break;
+    case 'untested': this.save(pg,true); break;
+    case 'done': this.popAddFlow(); break;
+    case 'next': this.toast('进入下一步：手机权限'); break;
+   }
+ }
+ formTarget(pg){ // which vendor/name/url a form will save as
+   if(pg.t==='vendor'){ const v=vById(pg.v); const pre=pg.pi>=0?v.presets[pg.pi]:null; return {vid:v.id,name:pre||v.name,url:pre?PRESETS[pre]:pg.url}; }
+   if(pg.t==='special'){ if(pg.kind==='local'){ const pre=['Ollama','LM Studio'][pg.pi||0]; return {vid:'local',name:pre,url:pg.url??PRESETS[pre]}; }
+     if(pg.kind==='custom'){ let host=''; try{host=new URL(pg.url).hostname}catch(e){host='自定义'} return {vid:'custom',name:pg.name||host,url:pg.url}; }
+     return {vid:'cloudflare',name:'Cloudflare Workers AI',url:PRESETS['Cloudflare Workers AI'].replace('{account_id}',pg.acct)}; }
+   const pre=pg.preset||'DeepSeek', v=vByPreset(pre);
+   if(pre==='Ollama'||pre==='LM Studio') return {vid:'local',name:pre,url:pg.url??PRESETS[pre]};
+   if(pre==='自定义'){ let host=''; try{host=new URL(pg.url).hostname}catch(e){host='自定义'} return {vid:'custom',name:pg.name||host,url:pg.url}; }
+   return {vid:v?v.id:'x',name:pre,url:PRESETS[pre]};
+ }
+ runTest(pg){
+   if(!this.canTest(pg)||pg.status==='running') return;
+   const tgt=this.formTarget(pg), ms=modelsFor(tgt.vid,tgt.name), nNew = (pg.t==='vendor'||pg.t==='special');
+   pg.status='running'; pg.steps=[{t:'正在读模型列表…'}]; this.keepScroll=true; this.render();
+   const bad=/bad/i.test(pg.key||'');
+   setTimeout(()=>{ if(bad){ pg.status='failed'; pg.err='连不上：Key 不对，服务商拒绝了（401）。检查 Key 有没有复制全。'; this.keepScroll=true; this.render(); return; }
+     pg.steps=[{t:`读到 ${ms.length} 个模型`,done:1},{t:`试 ${ms[0].id} 能不能调用工具`}]; this.keepScroll=true; this.render();
+     setTimeout(()=>{ pg.steps[1].done=1; this.save(pg,false); }, nNew?900:500);
+   }, nNew?900:700);
+ }
+ save(pg,untested){
+   const tgt=this.formTarget(pg);
+   let p=this.providers.find(x=>x.vid===tgt.vid&&x.url===tgt.url);
+   if(!p) p=this.addProvider(tgt.vid,tgt.name,tgt.url,{models:modelsFor(tgt.vid,tgt.name)});
+   if(!this.roles.main && !untested) this.roles.main={pid:p.id,model:p.models[0].id};
+   pg.status=null;
+   if(pg.t==='vendor'||pg.t==='special'){ pg.saved=p.id; this.keepScroll=false; this.render(); this.el.querySelector('.body').scrollTop=0; return; }
+   // 现在：存好直接关掉表单退回
+   this.toast(`已添加 ${p.name}`);
+   if(pg.t==='providers'||pg.t==='setup'){ pg.key=''; this.render(); return; }
+   this.stack.pop(); if(this.top.t==='dir') this.stack.pop(); this.anim='out'; this.render();
+ }
+}
+
+/* ================= scenarios ================= */
+const SCEN = [
+ {name:'① 主模型 → 添加服务商', stack:[{t:'models'},{t:'picker',role:'main'}],
+  desc:'从<b>模型 › 主模型</b>点最下面的「添加服务商」。左边打开旧大表单；右边进目录（已筛「聊天」），点一家、填 Key、测试并保存，点「完成」回到主模型选择页，新这家的模型就在列表里，点一个就选上。看图模型、轻量模型（高级设置里）一样。'},
+ {name:'② 备用模型 → 添加服务商', stack:[{t:'models'},{t:'advanced'},{t:'picker',role:'fb'}],
+  desc:'<b>模型 › 高级设置 › 备用模型 1</b> 里的「添加服务商」，和主模型同一个改法。'},
+ {name:'③ 登录弹窗「改用 API Key」', stack:[{t:'models'},{t:'providers'},{t:'dir',filter:'all'}], sheetOld:{t:'signin',k:'xai'}, sheetNew:{t:'signin',k:'xai'}, hlKey:1,
+  desc:'xAI 登录弹窗底下的「改用 API Key」。左边：进旧大表单，胶囊选好 xAI；右边：直接进 xAI 自己的填 Key 页。也可以关掉弹窗，在目录底部点「用账号登录」试 ChatGPT、OpenRouter。'},
+ {name:'④ 服务商全删光', withDeepSeek:false, stack:[{t:'models'},{t:'providers'}],
+  desc:'一家服务商都没有时打开「服务商」页。左边：页面里直接摊开旧大表单；右边：一句说明加一行「添加服务商」，点了进目录。'},
+ {name:'⑤ 首次上手', withDeepSeek:false, onboarding:1, stack:[{t:'welcome'}],
+  desc:'新用户第一次打开 Mika：点「开始」进「配置模型」。左边：旧大表单在最上面，下面是用途；右边：整页就是目录，点一家进填 Key 页，存好点「完成」回来，变成「服务商 + 用途 + 下一步」，主模型已经选好。'},
+ {name:'⑥ 目录 · 其他接法', stack:[{t:'models'},{t:'providers'},{t:'dir',filter:'all'}], hlOther:1, scrollBottom:1,
+  desc:'目录最底下「其他接法」三行。<b>用账号登录</b>：左边进整张旧大表单，右边弹出只有三个账号的小面板，点一个直接登录。<b>本地模型 / 自定义接口</b>（还有列表里的 Cloudflare）：左边是筛过的旧表单，右边是和别家一样的填 Key 页，地址能改。'},
+ {name:'⑦ 已接的一家', stack:[{t:'models'},{t:'providers'},{t:'dir',filter:'all'}], hlAdded:1,
+  desc:'目录里 DeepSeek 标着「已接」。左边：点了又开一个空的填 Key 页，像没接过（填了会把原来的 Key 换掉）；右边：直接打开 DeepSeek 的服务商详情。'},
+ {name:'从模型页随便逛', stack:[{t:'models'}], desc:'从「设置 › 模型」开始，两边随便点。'},
+];
+const apps={old:new App(document.getElementById('p-old'),'old'), new:new App(document.getElementById('p-new'),'new')};
+function load(i){
+  const s=SCEN[i];
+  document.querySelectorAll('#scen button').forEach((b,j)=>b.classList.toggle('on',i===j));
+  document.getElementById('desc').innerHTML=s.desc;
+  for(const k of ['old','new']){ const a=apps[k]; a.hlKey=s.hlKey; a.hlOther=s.hlOther; a.hlAdded=s.hlAdded;
+    a.reset({...s, sheet:k==='old'?s.sheetOld:s.sheetNew});
+    if(s.scrollBottom){ const bd=a.el.querySelector('.body'); bd.scrollTop=bd.scrollHeight; } }
+}
+document.getElementById('scen').innerHTML=SCEN.map((s,i)=>`<button data-i="${i}">${s.name}</button>`).join('');
+document.getElementById('scen').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) load(+b.dataset.i);});
+load(0);
+</script>
+</body></html>

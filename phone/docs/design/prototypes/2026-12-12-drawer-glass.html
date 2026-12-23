@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>侧边栏：悬浮玻璃底栏</title>
+<!-- 顶部:Mika 标志 + 右上角设置;中间:功能列表(长按拖动排序,「全部功能」是分界线)+ 对话;底部固定:搜索框 + 新对话。尺寸 1:1 按 dp。 -->
+<style>
+:root{--tile:#F2F2F4;--ink:#1C1C1E;--ink2:#5F6068;--ink3:#9A9BA3;--hair:rgba(0,0,0,.07);--page:#E4E4E9;--red:#FF3B30}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--ink);font-family:-apple-system,"PingFang SC","Noto Sans SC",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1900px;margin:0 auto;padding:30px 30px 60px}
+h1{font-size:23px;line-height:31px}
+h2{font-size:17px;margin:34px 0 4px}
+.lead{font-size:14px;line-height:22px;color:var(--ink2);margin:8px 0 4px;max-width:1150px}
+.hero{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap;margin-top:16px}
+.side{max-width:500px;font-size:14px;line-height:23px;color:var(--ink2)}
+.side b{color:var(--ink)}
+.side ul{padding-left:18px}
+.side li{margin:6px 0}
+.btns{display:flex;gap:10px;margin:18px 0 10px;flex-wrap:wrap}
+.btn{height:40px;padding:0 18px;border-radius:20px;border:0;font:inherit;font-size:14.5px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.btn.on{background:#1C1C1E;color:#fff;box-shadow:none}
+.row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;margin-top:14px}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:var(--ink2);text-align:center;line-height:17px;max-width:430px;min-height:34px}
+.phone{width:440px;height:920px;border-radius:52px;padding:10px;background:#0E0E10;box-shadow:0 26px 64px rgba(0,0,0,.2);flex:none}
+.scr{position:relative;width:420px;height:900px;border-radius:42px;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
+.main{position:absolute;left:345px;top:0;right:0;bottom:0;background:#fff;border-radius:28px 0 0 28px}
+.main:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22)}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:345px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.sbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 28px;font-size:15px;font-weight:600}
+.sbar .st{display:flex;gap:4px;align-items:flex-end}
+.sbar .st i{display:block;background:var(--ink);border-radius:1.5px}
+svg.i{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* 顶部:标志 + 设置 */
+.head{height:60px;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;flex:none}
+.logo{width:34px;height:34px;border-radius:10px;background:#1C1C1E;display:flex;align-items:center;justify-content:center}
+.logo svg{width:22px;height:22px}
+.head b{font-size:20px;font-weight:600;letter-spacing:.2px;flex:1}
+.ib{position:relative;width:46px;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer}
+.ib:hover{background:var(--tile)}
+.ib .dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+/* 中间 */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;position:relative;scrollbar-width:none;padding-bottom:110px}
+.scroll::-webkit-scrollbar{display:none}
+/* 底部渐进模糊:内容滚到玻璃下面时边缘柔和 */
+.edge{position:absolute;left:0;right:0;bottom:0;height:96px;pointer-events:none;z-index:4;
+  background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.18) 70%,rgba(255,255,255,.32));
+  -webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);
+  -webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+/* 玻璃 */
+.glass{position:relative;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.22));
+  -webkit-backdrop-filter:blur(7px) saturate(1.9) brightness(1.06);backdrop-filter:blur(7px) saturate(1.9) brightness(1.06);
+  box-shadow:0 12px 32px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06),inset 0 1px 1.5px rgba(255,255,255,.95),inset 0 -1.5px 2px rgba(0,0,0,.05),inset 0 0 12px rgba(255,255,255,.55);
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 90% at 28% -10%,rgba(255,255,255,.75),rgba(255,255,255,0) 52%),
+             radial-gradient(80% 60% at 85% 120%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+.glass:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,1),rgba(255,255,255,.25) 35%,rgba(0,0,0,.06) 60%,rgba(255,255,255,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass:active{transform:scale(.955);box-shadow:0 6px 18px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06),inset 0 1px 1.5px rgba(255,255,255,.95)}
+.glass.darkg{background:linear-gradient(180deg,rgba(40,40,44,.90),rgba(14,14,16,.86));color:#fff;
+  box-shadow:0 12px 30px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.28),inset 0 -1px 2px rgba(0,0,0,.3)}
+.glass.darkg:before{background:radial-gradient(110% 80% at 30% -10%,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)}
+.glass.darkg:after{background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.3))}
+.nav{position:relative;margin-top:2px;flex:none;transition:height .28s cubic-bezier(.2,.8,.2,1)}
+.nr{position:absolute;left:10px;right:10px;height:48px;display:flex;align-items:center;gap:16px;padding:0 14px;border-radius:24px;font-size:16px;cursor:pointer;background:#fff;touch-action:none;
+    transition:top .22s cubic-bezier(.2,.8,.2,1),opacity .2s,box-shadow .18s,transform .18s,background .15s}
+.nr:hover{background:var(--tile)}
+.nr .chev{margin-left:auto;width:18px;height:18px;color:var(--ink3);transition:transform .25s}
+.nr.open .chev{transform:rotate(90deg)}
+.nr.hide{opacity:0;pointer-events:none}
+.nr.lift{z-index:3;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.08);transform:scale(1.035);transition:opacity .2s,box-shadow .18s,transform .18s}
+.nr .grip{margin-left:auto;width:20px;height:20px;color:var(--ink3);opacity:0;transition:opacity .15s}
+.nav.dragging .nr .grip{opacity:1}
+.nav.dragging .nr:hover{background:#fff}
+.nr.div .nm{display:flex;align-items:center;gap:16px;width:100%}
+.nr.div .dm{display:none;width:100%;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink3)}
+.nr.div .dm i{flex:1;height:1px;background:rgba(0,0,0,.12);margin:0 10px}
+.nav.dragging .nr.div .nm{display:none}
+.nav.dragging .nr.div .dm{display:flex}
+.nav.dragging .nr.div{background:none}
+.nav.no-anim,.nav.no-anim .nr{transition:none!important}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:18px 24px 4px;font-size:13.5px;color:var(--ink3);flex:none}
+.sec svg.i{width:18px;height:18px;color:var(--ink2)}
+.li{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 24px;font-size:16.5px;flex:none;cursor:pointer}
+.li span{font-size:13.5px;color:var(--ink3)}
+.li b{font-weight:400;background:#FFF2A8;border-radius:3px}
+.empty{padding:14px 24px;font-size:14.5px;color:var(--ink3)}
+/* 底部:搜索 + 新对话 */
+.bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:0 14px 30px;z-index:5}
+.bottom.kb{position:relative;padding:8px 14px 8px;background:#fff;flex:none}
+.sf{flex:1;height:50px;border-radius:25px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:16px;color:#6E6F76;cursor:text}
+.sf svg.i{width:20px;height:20px;color:#3A3B40}
+.bottom.kb .sf{background:var(--tile);box-shadow:none}
+.bottom.kb .sf:before,.bottom.kb .sf:after{display:none}
+.one{flex:1;height:54px;border-radius:27px;display:flex;align-items:center;gap:10px;padding:0 5px 0 18px;font-size:16px;color:#6E6F76;cursor:text}
+.one>svg.i{width:20px;height:20px;color:#3A3B40}
+.one .nb{margin-left:auto;width:44px;height:44px}
+.sf input{border:0;background:none;outline:none;font:inherit;color:var(--ink);flex:1;min-width:0}
+.nb{width:50px;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:var(--ink)}
+.nb svg.i{width:22px;height:22px}
+.nb.solid{background:#1C1C1E;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.cancel{font-size:15.5px;padding:0 10px;cursor:pointer;flex:none}
+/* 键盘 */
+.kbd{height:286px;flex:none;background:#E9EAEE;padding:8px 4px 26px;display:flex;flex-direction:column;gap:9px}
+.kbd .kr{display:flex;gap:5px;justify-content:center}
+.kbd .k{height:44px;flex:1;max-width:30px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#222;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.kbd .k.w{max-width:none;flex:1.6;background:#D5D7DD;font-size:13px}
+.kbd .k.sp{max-width:none;flex:5;font-size:13px;color:#666}
+.kbd .cand{height:34px;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:15px;color:#333}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);background:#1C1C1E;color:#fff;font-size:14px;padding:10px 16px;border-radius:20px;white-space:nowrap;z-index:6;pointer-events:none}
+.finger{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.18);box-shadow:0 0 0 2px rgba(255,255,255,.7) inset;transform:translate(-50%,-50%);pointer-events:none;z-index:9;transition:transform .15s,opacity .2s}
+.finger.down{transform:translate(-50%,-50%) scale(.82);background:rgba(0,0,0,.28)}
+/* 现状 */
+.o-head{display:flex;align-items:center;gap:14px;padding:12px 24px;flex:none}
+.o-grid{display:grid;grid-template-columns:repeat(4,76px);gap:6px;padding:2px 14px 0;flex:none}
+.o-t{height:76px;border-radius:15px;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:13.5px}
+.o-search{display:flex;gap:10px;padding:14px 14px 4px;flex:none}
+.o-search .f{flex:1;height:44px;border-radius:14px;box-shadow:inset 0 0 0 1.2px #DADADF;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--ink3);font-size:16px}
+.o-search .n{width:44px;height:44px;border-radius:14px;background:var(--tile);display:flex;align-items:center;justify-content:center}
+.o-foot{display:flex;align-items:center;gap:14px;padding:10px 20px 26px;font-size:16.5px;flex:none}
+.o-foot .g{width:38px;height:38px;border-radius:50%;background:var(--tile);display:flex;align-items:center;justify-content:center}
+.o-foot .s{margin-left:auto;font-size:13.5px;color:var(--ink3)}
+.o-foot .s:before{content:"● ";color:#1F9D55}
+.mark{position:absolute;left:0;width:345px;border-top:1.5px dashed #0A7CFF;pointer-events:none;z-index:4}
+.mark span{position:absolute;right:6px;top:-20px;font-size:11.5px;color:#0A7CFF;background:rgba(255,255,255,.92);padding:1px 5px;border-radius:4px}
+.notes{background:#fff;border-radius:16px;padding:18px 22px;font-size:13.5px;line-height:21px;max-width:1240px;margin-top:28px;color:var(--ink2)}
+.notes h3{font-size:14.5px;margin:16px 0 4px;color:var(--ink)}
+.notes h3:first-child{margin-top:0}
+.notes b{color:var(--ink)}
+.notes li{margin:3px 0 3px 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>侧边栏：悬浮玻璃底栏</h1>
+  <p class="lead">只改底部：搜索框和新对话按钮不再压在一条白底上，而是悬浮在对话列表上面的两块玻璃。对话可以从它们下面滚过去，透过玻璃模糊可见；玻璃上边缘有一道高光，四周一圈细亮边，按下去会轻轻缩一下再弹回来。其余部分和上一版一样。按手机上的 dp 画，1 像素等于 1dp。</p>
+
+  <div class="hero">
+    <div class="col"><div class="phone"><div class="scr" id="live"></div></div></div>
+    <div class="side">
+      <div class="btns"><button class="btn on" data-v="dark">① 深色玻璃新对话</button><button class="btn" data-v="light">② 全部浅色玻璃</button><button class="btn" data-v="one">③ 合成一条</button></div>
+      <div class="btns" style="margin-top:0"><button class="btn" id="scrollDemo">▶ 演示对话从玻璃下面滚过</button><button class="btn" id="reset">重置</button></div>
+      <p>右边这台可以直接操作：</p>
+      <ul>
+        <li><b>在侧边栏里滚动鼠标滚轮</b>：对话从玻璃下面滑过，能看到模糊透出的效果。也可以点上面的演示按钮。</li>
+        <li><b>按住玻璃</b>：会轻轻缩一下，松手弹回。</li>
+        <li><b>点搜索框</b>：键盘弹起，搜索栏贴到键盘上面，只显示结果；可以真的打字，比如「电量」。</li>
+        <li>拖动排序照旧：按住一行约 0.4 秒抬起，拖过「全部功能」那条线就放进或拿出侧边栏。</li>
+      </ul>
+      <p style="margin-top:10px">三种样子：<b>① 浅色玻璃搜索框 + 深色玻璃新对话</b>（我推荐，新对话一眼就是主要按钮）；<b>② 两块都是浅色玻璃</b>，最轻；<b>③ 合成一条玻璃胶囊</b>，新对话做成胶囊里右端的黑色圆钮。</p>
+    </div>
+  </div>
+
+  <h2>三种样子（对话往上滚了一点，下面有内容透过玻璃）</h2>
+  <div class="row" id="cmp"></div>
+
+  <h2>各个状态</h2>
+  <div class="row" id="frames"></div>
+
+  <div class="notes">
+    <h3>顶部</h3>
+    <ul>
+      <li>左边是 Mika 标志加名字，右边一个设置按钮（46dp 圆形点按区，平时没有底色）。</li>
+      <li>原来底部的「一切就绪」去掉了。平时不显示状态；有需要处理的问题（比如模型没配好、权限掉了），设置图标右上角出现一个小红点，进设置能看到是什么问题。</li>
+    </ul>
+    <h3>中间</h3>
+    <ul>
+      <li>功能列表照上一版：长按约 0.4 秒抬起（手机轻震），拖动排序；「全部功能」那一行是分界线，线上面的显示在侧边栏，线下面的收起来；个数不限，没有新功能提示。</li>
+      <li>项目和最近的对话接在下面，整块一起滚动；滚到底部被搜索栏挡住的地方有一道渐隐。</li>
+    </ul>
+    <h3>底部玻璃</h3>
+    <ul>
+      <li><b>悬浮</b>：搜索框（50dp 高的胶囊）和新对话（50dp 的圆）离开底边，悬在对话列表上面，下面留出手势条的位置。列表可以一直滚到玻璃下面，最后一条也能滚上来露出。</li>
+      <li><b>玻璃本身</b>：半透明白，透过它看到的内容模糊约 16dp，颜色稍微提亮、加饱和，所以不会发灰；上边缘一道柔和高光；四周一圈 1dp 的亮边，左上亮、右下暗，像光从左上照下来；下面一层很淡的阴影让它浮起来。</li>
+      <li><b>按压</b>：按下缩到 96%，松手带一点回弹。</li>
+      <li><b>边缘过渡</b>：屏幕最下面约 120dp 有一层渐进的轻模糊和白色渐变，对话滑到玻璃附近时是慢慢变淡，而不是被一刀切断。</li>
+      <li><b>三种样子</b>：① 浅色玻璃搜索框加深色玻璃新对话（推荐，主要按钮一眼可见）；② 两块都是浅色玻璃；③ 合成一条胶囊，新对话是右端的黑色圆钮。</li>
+      <li><b>点搜索框</b>：键盘弹起，搜索栏贴在键盘上面。这时候下面是键盘，用不着玻璃，换成普通浅灰底，打字更清楚。</li>
+    </ul>
+    <h3>安卓上怎么做</h3>
+    <ul>
+      <li>背景模糊用开源的 Haze 库（Compose 专用，做的就是这种「透过去看后面的内容」的玻璃）。安卓 12 及以上是真模糊。</li>
+      <li>安卓 12 以下没有这种模糊：退回成 92% 不透明的白，高光、亮边、阴影照旧，看上去还是一块浮起来的胶囊。</li>
+      <li>高光和亮边就是两层渐变，所有机型都能画。</li>
+    </ul>
+    <h3>要改的地方</h3>
+    <ul>
+      <li><code>ChatDrawer</code>：顶部是标志加设置；底部是悬浮的两块玻璃（用 Haze 模糊下面的对话列表），列表底部留出空白好让最后一条能滚上来；搜索时搜索栏跟着键盘上移，只显示结果；去掉原来的格子、原来的搜索行和底部设置行。</li>
+      <li><code>DrawerShortcuts</code> 换成可拖动排序的功能列表，存一个有顺序的列表（分界线以上是侧边栏里的功能），再存「全部功能」展开还是收起。每一行加无障碍操作「上移」「下移」「放到侧边栏 / 从侧边栏移走」。</li>
+      <li>设置图标的小红点，用现在「一切就绪」背后那份状态判断。</li>
+      <li>13 种语言新增：全部功能、在侧边栏显示、收在全部功能里，以及那几个无障碍操作的说法。</li>
+    </ul>
+  </div>
+</div>
+<script>
+const P={
+ star:'<path d="M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z"/>',
+ clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 1.9"/>',
+ folder:'<path d="M3.6 7.2a2 2 0 012-2h3.6l2 2.2h7.2a2 2 0 012 2v8.4a2 2 0 01-2 2H5.6a2 2 0 01-2-2z"/>',
+ clip:'<path d="M20 11.5l-7.8 7.8a5 5 0 01-7.1-7.1l8.5-8.5a3.3 3.3 0 014.7 4.7l-8.5 8.5a1.7 1.7 0 01-2.4-2.4l7.8-7.8"/>',
+ globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.5 2.4 14.7 0 17.2M12 3.4c-2.4 2.5-2.4 14.7 0 17.2"/>',
+ apps:'<rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/>',
+ phone:'<path d="M6.6 3.9h2.9l1.5 3.9-2 1.3a10.4 10.4 0 005.9 5.9l1.3-2 3.9 1.5v2.9a2 2 0 01-2.2 2A16.4 16.4 0 014.6 6.1a2 2 0 012-2.2z"/>',
+ book:'<path d="M4 5.6c2.7-1 5.4-1 8 .8 2.6-1.8 5.3-1.8 8-.8v12.6c-2.7-1-5.4-1-8 .8-2.6-1.8-5.3-1.8-8-.8z"/><path d="M12 6.4v12.6"/>',
+ heart:'<path d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0112 7.6a4.1 4.1 0 017.5 2.3c0 5.2-7.5 9.6-7.5 9.6z"/>',
+ hand:'<path d="M8.2 12.8V6.6a1.5 1.5 0 013 0v5.2M11.2 11.2V5.2a1.5 1.5 0 013 0v6M14.2 11.4V6.8a1.5 1.5 0 013 0v7c0 3.7-2.4 6.6-6 6.6-2.4 0-4-1.3-5.2-3.4l-2.3-3.7a1.4 1.4 0 012.3-1.6l1.2 1.7"/>',
+ cube:'<path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5"/>',
+ search:'<circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.2 4.2"/>',
+ compose:'<path d="M12.5 4.5H6.6a2 2 0 00-2 2v10.8a2 2 0 002 2h10.8a2 2 0 002-2v-5.9"/><path d="M17.6 3.9a1.9 1.9 0 012.7 2.7L12.6 14.3l-3.5.8.8-3.5z"/>',
+ pen:'<path d="M5 19l1-4L15.5 5.5a2 2 0 013 3L9 18z"/>',
+ gear:'<path d="M10.3 3.6h3.4l.5 2.3 1.6.9 2.2-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.2-.8-1.6.9-.5 2.3h-3.4l-.5-2.3-1.6-.9-2.2.8-1.7-2.9 1.8-1.6v-1.9L4.1 8.9l1.7-2.9 2.2.8 1.6-.9z"/><circle cx="12" cy="12" r="2.8"/>',
+ plus:'<path d="M12 5.5v13M5.5 12h13"/>', chev:'<path d="M9.5 6l6 6-6 6"/>', grip:'<path d="M5 9h14M5 15h14"/>',
+ mlogo:'<rect x="5" y="5" width="6" height="14" rx="1.6" fill="#fff" stroke="none"/><rect x="13" y="5" width="6" height="14" rx="1.6" fill="#fff" stroke="none"/>',
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+const F={saved:['star','常用任务'],plans:['clock','定时任务'],files:['folder','文件'],browser:['globe','浏览器'],mini:['cube','小应用'],calls:['phone','AI 电话'],memory:['book','记忆与技能'],teach:['hand','教 Mika']};
+const DIV='|',H=48;
+const START=['saved','plans','files',DIV,'browser','mini','calls','memory','teach'];
+const chats=[['不算远，大概三四公里','3:55'],['不算远，大概两三公里','3:50'],['张江路100号住址','3:48'],['短信验证码读取测试','3:18'],['查看手机电量','0:16'],['查看设置各项状态','昨天'],['屏幕亮度调整','昨天'],['查看电池电量','昨天'],['每日八点天气查询计划','昨天'],['明早6点查手机电量','昨天'],['周报整理','周一'],['机票比价','周一'],['给妈妈订花','周一'],['旅行清单','上周'],['租房比较','上周'],['孩子周末兴趣班','上周'],['年会节目点子','11月'],['体检报告解读','11月'],['换手机怎么迁移','11月'],['周末去哪儿玩','11月'],['猫粮怎么选','11月'],['读书笔记整理','10月']];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sbar=()=>`<div class="sbar"><span>05:02</span><span class="st"><i style="width:3px;height:5px"></i><i style="width:3px;height:8px"></i><i style="width:3px;height:11px"></i><span style="font-size:12.5px;margin:0 4px 0 3px;line-height:11px">5G</span><i style="width:22px;height:11px;border-radius:3px"></i></span></div>`;
+const head=s=>`<div class="head"><div class="logo"><svg viewBox="0 0 24 24">${P.mlogo}</svg></div><b>Mika</b><div class="ib" data-act="settings">${ic('gear')}${s.alert?'<span class="dot"></span>':''}</div></div>`;
+const kbd=()=>`<div class="kbd"><div class="cand"><span>电量</span><span>电脑</span><span>点亮</span><span>电梁</span></div>
+  ${['qwertyuiop','asdfghjkl'].map(r=>`<div class="kr">${[...r].map(c=>`<div class="k">${c}</div>`).join('')}</div>`).join('')}
+  <div class="kr"><div class="k w">⇧</div>${[...'zxcvbnm'].map(c=>`<div class="k">${c}</div>`).join('')}<div class="k w">⌫</div></div>
+  <div class="kr"><div class="k w">123</div><div class="k w">中</div><div class="k sp">空格</div><div class="k w">搜索</div></div></div>`;
+
+/* 底栏三种:dark=浅玻璃搜索+深玻璃新对话;light=都是浅玻璃;one=合成一条玻璃胶囊 */
+function bottomBar(s){
+  if(s.btn==='one') return `<div class="bottom"><div class="one glass" data-act="search">${ic('search')}<span>搜索对话</span><div class="nb solid" data-act="new">${ic('compose')}</div></div></div>`;
+  return `<div class="bottom"><div class="sf glass" data-act="search">${ic('search')}<span>搜索对话</span></div><div class="nb glass ${s.btn==='dark'?'darkg':''}" data-act="new">${ic('compose')}</div></div>`;
+}
+/* state: {order, open, drag, search, q, btn:'dark'|'light'|'one', alert} */
+function Phone(el,state,{interactive=false}={}){this.el=el;this.s=state;this.interactive=interactive;this.build();}
+Phone.prototype.build=function(){
+  const s=this.s,el=this.el;
+  if(s.search){
+    const q=(s.q||'').trim(),hits=q?chats.filter(c=>c[0].includes(q)):[];
+    el.innerHTML=`<div class="main"></div><div class="drawer">${sbar()}${head(s)}
+      <div class="scroll">${q?`<div class="sec"><span>${hits.length} 个结果</span></div>${hits.map(([a,b])=>`<div class="li"><em style="font-style:normal">${esc(a).replace(esc(q),`<b>${esc(q)}</b>`)}</em><span>${b}</span></div>`).join('')||'<div class="empty">没有找到对话</div>'}`:'<div class="sec"><span>输入关键词搜索全部对话</span></div>'}</div>
+      <div class="bottom kb"><div class="sf">${ic('search')}<input data-q value="${esc(s.q||'')}" placeholder="搜索对话"></div><span class="cancel" data-act="cancel">取消</span></div>${kbd()}</div>`;
+    this.bindCommon();
+    const inp=el.querySelector('[data-q]');
+    if(this.interactive){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);inp.oninput=()=>{s.q=inp.value;this.build()};}
+    return;
+  }
+  el.innerHTML=`<div class="main"></div><div class="drawer">${sbar()}${head(s)}
+    <div class="scroll"><div class="nav"></div>
+      <div class="sec"><span>项目</span>${ic('plus')}</div><div class="sec" style="padding-top:8px"><span>最近</span></div>
+      ${chats.map(([a,b])=>`<div class="li">${a}<span>${b}</span></div>`).join('')}</div>
+    <div class="edge"></div>${bottomBar(s)}</div>`;
+  this.nav=el.querySelector('.nav');this.rows={};
+  for(const k of START){
+    const r=document.createElement('div');r.className='nr'+(k===DIV?' div':'');r.dataset.k=k;
+    r.innerHTML=k===DIV?`<span class="nm">${ic('apps')}<span>全部功能</span><svg class="i chev" viewBox="0 0 24 24">${P.chev}</svg></span><span class="dm"><span>↑ 在侧边栏显示</span><i></i><span>收在全部功能里 ↓</span></span>`
+                       :`${ic(F[k][0])}<span>${F[k][1]}</span><svg class="i grip" viewBox="0 0 24 24">${P.grip}</svg>`;
+    this.nav.appendChild(r);this.rows[k]=r;
+  }
+  this.layout();this.bindCommon();
+  if(this.interactive)this.bindDrag();
+};
+Phone.prototype.layout=function(){
+  const s=this.s,o=s.order,d=o.indexOf(DIV),showAll=s.open||!!s.drag,hasRest=d<o.length-1;let pos=0;
+  o.forEach((k,i)=>{const r=this.rows[k];
+    const vis=i<d||(i===d&&(hasRest||s.drag))||(i>d&&showAll)||(s.drag&&s.drag.k===k);
+    r.classList.toggle('hide',!vis);r.style.top=(vis?pos*H:Math.max(0,pos-1)*H)+'px';if(vis)pos++;
+    r.classList.toggle('lift',!!(s.drag&&s.drag.k===k));if(k===DIV)r.classList.toggle('open',showAll);});
+  if(s.drag)this.rows[s.drag.k].style.top=s.drag.y+'px';
+  this.nav.style.height=pos*H+'px';this.nav.classList.toggle('dragging',!!s.drag);
+};
+Phone.prototype.slotOf=function(k){const s=this.s,o=s.order,d=o.indexOf(DIV);let pos=0;
+  for(let i=0;i<o.length;i++){const vis=i<=d||s.open||s.drag;if(o[i]===k)return pos;if(vis)pos++;}return pos;};
+Phone.prototype.begin=function(k){const s=this.s;s.wasOpen=s.open;s.open=true;s.drag={k,y:this.slotOf(k)*H};this.layout();};
+Phone.prototype.move=function(y){const s=this.s,o=s.order,n=o.length;y=Math.max(-4,Math.min((n-1)*H+4,y));s.drag.y=y;
+  const t=Math.max(0,Math.min(n-1,Math.round(y/H))),c=o.indexOf(s.drag.k);if(t!==c){o.splice(c,1);o.splice(t,0,s.drag.k);}this.layout();};
+Phone.prototype.drop=function(){const s=this.s;if(!s.drag)return;s.drag=null;s.open=s.wasOpen;this.layout();};
+Phone.prototype.toast=function(t){let e=this.el.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';this.el.appendChild(e)}
+  e.textContent=t;clearTimeout(this.tt);this.tt=setTimeout(()=>e.remove(),1200);};
+Phone.prototype.bindCommon=function(){
+  if(!this.interactive)return;const me=this,s=this.s;
+  this.el.querySelectorAll('[data-act]').forEach(el=>el.onclick=(ev)=>{ev.stopPropagation();const a=el.dataset.act;
+    if(a==='search'){s.search=true;s.q='';me.build()}
+    else if(a==='cancel'){s.search=false;me.build()}
+    else if(a==='new')me.toast('开始新对话');
+    else if(a==='settings')me.toast(s.alert?'打开设置：模型还没配好':'打开设置');});
+  this.el.querySelectorAll('.li').forEach(li=>li.onclick=()=>me.toast('打开这段对话'));
+};
+Phone.prototype.bindDrag=function(){
+  const me=this;
+  Object.entries(this.rows).forEach(([k,r])=>{
+    let timer=null,startY=0,offset=0,dragging=false;
+    r.addEventListener('pointerdown',e=>{if(me.busy)return;startY=e.clientY;dragging=false;r.setPointerCapture(e.pointerId);if(k===DIV)return;
+      timer=setTimeout(()=>{timer=null;dragging=true;me.begin(k);offset=e.clientY-me.nav.getBoundingClientRect().top-me.s.drag.y;if(navigator.vibrate)navigator.vibrate(12)},400);});
+    r.addEventListener('pointermove',e=>{if(timer&&Math.abs(e.clientY-startY)>8){clearTimeout(timer);timer=null}
+      if(dragging)me.move(e.clientY-me.nav.getBoundingClientRect().top-offset);});
+    r.addEventListener('pointerup',e=>{
+      if(k===DIV){if(Math.abs(e.clientY-startY)<8){me.s.open=!me.s.open;me.layout()}return;}
+      if(timer){clearTimeout(timer);timer=null;me.toast(`打开「${F[k][1]}」`)}
+      if(dragging){dragging=false;me.drop()}});
+    r.addEventListener('pointercancel',()=>{clearTimeout(timer);timer=null;if(dragging){dragging=false;me.drop()}});
+    r.addEventListener('contextmenu',e=>e.preventDefault());
+  });
+};
+
+/* 可以操作的那台 */
+let live,opt={btn:'dark',alert:false};
+function makeLive(){live=new Phone(document.getElementById('live'),{order:[...START],open:false,drag:null,search:false,q:'',...opt},{interactive:true});}
+makeLive();
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{opt.btn=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));live.s.btn=opt.btn;live.build()});
+document.getElementById('scrollDemo').onclick=async()=>{const sc=live.el.querySelector('.scroll');if(!sc)return;sc.scrollTo({top:0});await sleep(300);
+  const max=sc.scrollHeight-sc.clientHeight,t0=performance.now(),ms=2600;
+  await new Promise(res=>{const st=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=max*p;p<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
+  await sleep(600);sc.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('reset').onclick=()=>{if(!live.busy)makeLive()};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function finger(){let f=live.el.querySelector('.finger');if(!f){f=document.createElement('div');f.className='finger';live.el.appendChild(f)}return f}
+async function dragDemo(k,toSlot){
+  const f=finger(),b=live.el.getBoundingClientRect(),r=live.rows[k].getBoundingClientRect();
+  f.style.left=(r.left-b.left+120)+'px';f.style.top=(r.top-b.top+24)+'px';f.style.opacity=1;
+  await sleep(450);f.classList.add('down');await sleep(420);live.begin(k);await sleep(380);
+  const from=live.s.drag.y,to=toSlot*H,navTop=live.nav.getBoundingClientRect().top-b.top,t0=performance.now(),ms=1000;
+  await new Promise(res=>{const st=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const y=from+(to-from)*p;live.move(y);f.style.top=(navTop+y+24)+'px';p<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)});
+  await sleep(250);live.drop();f.classList.remove('down');await sleep(300);f.style.opacity=0;
+}
+const _play=async()=>{
+  if(live.busy)return;makeLive();live.busy=true;await sleep(400);
+  live.s.open=true;live.layout();await sleep(600);
+  await dragDemo('calls',1);await sleep(600);
+  await dragDemo('files',3);await sleep(600);
+  live.busy=false;
+};
+
+/* 前后对比 */
+function oldHtml(){
+  const order=[['clock','定时任务'],['apps','小应用'],['clip','文件'],['star','常用任务'],['globe','浏览器'],['hand','教 Mika'],['phone','AI 电话'],['heart','记忆与技能']];
+  return `<div class="main"></div><div class="drawer">${sbar()}<div class="o-head"><div class="logo"><svg viewBox="0 0 24 24">${P.mlogo}</svg></div><b style="font-size:20px;font-weight:500">Mika</b></div>
+   <div class="o-grid">${order.map(([i,l])=>`<div class="o-t">${ic(i)}<span>${l}</span></div>`).join('')}</div>
+   <div class="o-search"><div class="f">${ic('search')}搜索对话</div><div class="n">${ic('pen')}</div></div>
+   <div class="sec"><span>项目</span><span style="color:var(--ink2)">＋ 新建项目</span></div><div class="sec" style="padding-top:12px"><span>最近</span></div>
+   <div class="scroll">${chats.map(([a,b])=>`<div class="li">${a}<span>${b}</span></div>`).join('')}</div>
+   <div class="o-foot"><div class="g">${ic('gear')}</div>设置<span class="s">一切就绪</span></div></div><div class="mark" data-auto="1"><span></span></div>`;
+}
+const base={order:[...START],open:false,drag:null,search:false,q:'',btn:'dark',alert:false};
+const C=[['① 浅色玻璃 + 深色玻璃新对话（推荐）','两块分开的玻璃，新对话是深色那块。',{...base}],
+         ['② 全部浅色玻璃','两块都是浅色玻璃，最轻。',{...base,btn:'light'}],
+         ['③ 合成一条','一条玻璃胶囊，新对话是右端的黑色圆钮。',{...base,btn:'one'}]];
+document.getElementById('cmp').innerHTML=C.map((x,i)=>`<div class="col"><div class="cap">${x[0]}</div><div class="sub">${x[1]}</div><div class="phone"><div class="scr" id="c${i}"></div></div></div>`).join('');
+[0,1,2].forEach(i=>{const p=new Phone(document.getElementById('c'+i),C[i][2]);p.nav.classList.add('no-anim');p.el.querySelector('.scroll').scrollTop=120});
+
+/* 各个状态 */
+const FR=[
+ ['刚打开，列表在最上面','玻璃下面是最后几条对话，模糊透出。',{...base}],
+ ['展开「全部功能」','内容变长，照样从玻璃下面滚过。',{...base,open:true}],
+ ['搜索：键盘弹起','搜索栏贴到键盘上面，换成普通浅灰底，打字更清楚。',{...base,search:true,q:'电量'}],
+];
+document.getElementById('frames').innerHTML=FR.map((x,i)=>`<div class="col"><div class="cap">${x[0]}</div><div class="sub">${x[1]}</div><div class="phone"><div class="scr" id="f${i}"></div></div></div>`).join('');
+FR.forEach((x,i)=>{const p=new Phone(document.getElementById('f'+i),x[2]);if(p.nav)p.nav.classList.add('no-anim')});
+
+function marks(){document.querySelectorAll('.mark[data-auto]').forEach(m=>{const scr=m.closest('.scr');const li=scr.querySelector('.drawer .li');if(!li)return;
+  const y=Math.round(li.getBoundingClientRect().top-scr.getBoundingClientRect().top);m.style.top=y+'px';m.querySelector('span').textContent='第一条对话从 '+y+'dp 开始'})}
+setTimeout(marks,60);
+</script>
+</body>
+</html>

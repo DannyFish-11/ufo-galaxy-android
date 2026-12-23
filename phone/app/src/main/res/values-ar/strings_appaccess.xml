@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appaccess_title">الوصول إلى التطبيقات</string>
+    <string name="appaccess_intro">اختر التطبيقات التي يمكن لـ Mika فتحها والتعامل معها.</string>
+    <string name="appaccess_unavailable">تعذر قراءة إعدادات الوصول إلى التطبيقات، لذا يُسمح بكل التطبيقات مؤقتًا. أعد الضبط لإعدادها من جديد.</string>
+    <string name="appaccess_reset">إعادة ضبط الوصول إلى التطبيقات</string>
+    <string name="appaccess_search">ابحث في التطبيقات</string>
+    <string name="appaccess_blocked">محظور</string>
+    <string name="appaccess_revoke_share">إلغاء مشاركة الشاشة لـ %1$s</string>
+    <string name="appaccess_error_save">تعذر الحفظ</string>
+    <string name="appaccess_error_load">تعذر قراءة قائمة التطبيقات</string>
+    <string name="appaccess_share_title">مشاركة شاشة %1$s</string>
+    <string name="appaccess_share_body">هذا التطبيق محظور. تتيح مشاركة الشاشة مشاركته عمداً؛ بينما يظلّ قراءته وتشغيله تلقائياً محظورين.</string>
+    <string name="appaccess_share_allow">السماح بمشاركة الشاشة فقط</string>
+    <string name="appaccess_share_unblock">إزالته من المحظور</string>
+    <string name="appaccess_share_cancel">إلغاء المشاركة</string>
+    <string name="appaccess_share_expired">انتهى إذن مشاركة الشاشة. التقط لقطة شاشة جديدة.</string>
+    <string name="appaccess_unavailable_title">الوصول إلى التطبيقات غير متاح</string>
+    <string name="appaccess_loading">جارٍ تحميل التطبيقات…</string>
+    <string name="appaccess_empty_search">لا توجد تطبيقات مطابقة</string>
+    <string name="appaccess_clear_search">مسح البحث</string>
+    <string name="appaccess_empty_apps">لم يُعثر على تطبيقات قابلة للتشغيل</string>
+    <string name="appaccess_all_apps">كل التطبيقات</string>
+    <string name="appaccess_blocked_count">تم حظر %1$d</string>
+</resources>

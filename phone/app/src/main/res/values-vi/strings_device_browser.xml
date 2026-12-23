@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">Tệp trên thiết bị</string>
+    <string name="device_browser_roots">Thư mục đã cấp phép</string>
+    <string name="device_browser_retry">Không thể tải tệp</string>
+    <string name="device_browser_empty">Thư mục này trống</string>
+    <string name="device_browser_more">Tải thêm</string>
+    <string name="device_browser_add">Thêm mục đã chọn (%1$d)</string>
+    <string name="device_browser_cancel">Hủy</string>
+    <string name="device_browser_history">Mục đã nhập từ cuộc trò chuyện</string>
+    <string name="device_browser_show_files">Duyệt tệp</string>
+    <string name="device_browser_history_hint">Lịch sử nhập; bản sao có thể đã bị xóa. Mở thư viện tệp để xem tệp.</string>
+    <string name="device_browser_search">Tìm kiếm tệp</string>
+    <string name="device_browser_truncated">Kết quả có thể chưa đầy đủ. Để tìm tệp trên đám mây, hãy mở thư mục tương ứng.</string>
+    <string name="device_browser_manage">Quản lý thư mục</string>
+    <string name="device_browser_no_folders">Thêm thư mục để chọn tệp trên thiết bị.</string>
+    <string name="device_browser_no_history">Chưa nhập tệp nào trong cuộc trò chuyện này</string>
+    <string name="device_browser_partial">Một số mục có thể bị thiếu.</string>
+    <string name="device_browser_download">Chỉ hiện tệp ở cấp trên cùng</string>
+</resources>

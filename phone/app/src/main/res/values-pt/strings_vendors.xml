@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">Chat</string>
+    <string name="vendor_ability_image">Imagens</string>
+    <string name="vendor_ability_video">Vídeo</string>
+    <string name="vendor_ability_listen">Ouvir</string>
+    <string name="vendor_ability_speak">Falar</string>
+    <string name="vendor_ability_realtime">Tempo real</string>
+    <string name="vendor_ability_search">Pesquisa</string>
+    <string name="vendor_filter_all">Todos</string>
+    <string name="vendor_filter_voice">Voz</string>
+    <string name="vendor_can">Serve para: %1$s</string>
+    <string name="vendor_device">Este celular · grátis</string>
+    <string name="vendor_search_hint">Pesquisar provedores</string>
+    <string name="vendor_added">Adicionado</string>
+    <string name="vendor_separate">%1$s precisa de configuração própria</string>
+    <string name="vendor_signin">Entrar com uma conta</string>
+    <string name="vendor_local">Modelos locais</string>
+    <string name="vendor_custom">Endpoint personalizado</string>
+    <string name="vendor_custom_sub">Relay ou servidor próprio: URL e chave</string>
+    <string name="vendor_none">Nada encontrado</string>
+    <string name="vendor_unconnected">Podem fazer, não adicionados</string>
+    <string name="vendor_custom_url">URL personalizada</string>
+    <string name="vendor_custom_url_hint">Relay ou proxy: digite o endereço</string>
+    <string name="vendor_test_reads_all">Lê todos os modelos que esta chave pode usar</string>
+    <string name="vendor_step_listing">Lendo a lista de modelos…</string>
+    <string name="vendor_step_listed">Modelos encontrados: %1$d</string>
+    <string name="vendor_step_catalog">Sem lista de modelos; usando a lista integrada do Mika (%1$d)</string>
+    <string name="vendor_step_trying">Testando se %1$s consegue usar ferramentas</string>
+    <string name="vendor_saved_title">Salvo · modelos: %1$d</string>
+    <string name="vendor_saved_catalog">Este provedor não oferece lista de modelos; usando a lista integrada do Mika.</string>
+    <string name="vendor_saved_main">Modelo principal: %1$s</string>
+    <string name="vendor_group_chat">Chat · %1$d</string>
+    <string name="vendor_group_other">Outros usos · %1$d</string>
+    <string name="vendor_empty">Ainda não há provedores</string>
+    <string name="vendor_signin_note">Use uma assinatura ou saldo que você já paga. Não precisa de chave de API.</string>
+</resources>

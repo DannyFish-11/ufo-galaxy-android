@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">Layanan suara waktu nyata</string>
+    <string name="calls_voice_profiles_intro">Simpan beberapa konfigurasi suara waktu nyata. Panggilan masuk dan keluar memakai konfigurasi default, tetapi satu panggilan keluar dapat memilih yang lain.</string>
+    <string name="calls_voice_selected">Konfigurasi default</string>
+    <string name="calls_voice_status_untested">Perlu menguji koneksi</string>
+    <string name="calls_voice_status_tested">Koneksi telah diuji</string>
+    <string name="calls_voice_select">Jadikan default</string>
+    <string name="calls_voice_delete">Hapus konfigurasi</string>
+    <string name="calls_voice_delete_confirm">Hapus %1$s dan kredensial yang tersimpan di perangkat? Riwayat panggilan tidak akan dihapus.</string>
+    <string name="calls_voice_test">Uji koneksi</string>
+    <string name="calls_voice_testing">Menguji…</string>
+    <string name="calls_voice_add">Tambah konfigurasi suara waktu nyata</string>
+    <string name="calls_voice_edit">Edit konfigurasi suara waktu nyata</string>
+    <string name="calls_voice_name">Nama konfigurasi</string>
+    <string name="calls_voice_endpoint">Alamat endpoint (wss)</string>
+    <string name="calls_voice_model">Model dialog waktu nyata</string>
+    <string name="calls_voice_default_name">Suara waktu nyata default</string>
+    <string name="calls_voice_protocol">Suara waktu nyata terpadu: pengenalan, dialog, dan ucapan ditangani oleh satu layanan.</string>
+    <string name="calls_voice_credentials_keep">Kosongkan untuk mempertahankan kredensial tersimpan. Kredensial baru akan menggantikan yang lama dan perlu diuji ulang.</string>
+</resources>

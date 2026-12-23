@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vendor_ability_chat">Chat</string>
+    <string name="vendor_ability_image">Images</string>
+    <string name="vendor_ability_video">Video</string>
+    <string name="vendor_ability_listen">Listen</string>
+    <string name="vendor_ability_speak">Speak</string>
+    <string name="vendor_ability_realtime">Realtime</string>
+    <string name="vendor_ability_search">Search</string>
+    <string name="vendor_filter_all">All</string>
+    <string name="vendor_filter_voice">Voice</string>
+    <string name="vendor_can">Can do: %1$s</string>
+    <string name="vendor_device">This phone · free</string>
+    <string name="vendor_search_hint">Search providers</string>
+    <string name="vendor_added">Added</string>
+    <string name="vendor_separate">%1$s needs its own setup</string>
+    <string name="vendor_signin">Sign in with an account</string>
+    <string name="vendor_local">Local models</string>
+    <string name="vendor_custom">Custom endpoint</string>
+    <string name="vendor_custom_sub">Relay or self-hosted: enter the URL and key</string>
+    <string name="vendor_none">No matches</string>
+    <string name="vendor_unconnected">Can do this, not added yet</string>
+    <string name="vendor_custom_url">Custom URL</string>
+    <string name="vendor_custom_url_hint">Relay or proxy: enter the address yourself</string>
+    <string name="vendor_test_reads_all">Reads every model this key can use</string>
+    <string name="vendor_step_listing">Reading the model list…</string>
+    <string name="vendor_step_listed">Models found: %1$d</string>
+    <string name="vendor_step_catalog">No model list here, using Mika’s built-in list (%1$d)</string>
+    <string name="vendor_step_trying">Trying whether %1$s can call tools</string>
+    <string name="vendor_saved_title">Saved · models: %1$d</string>
+    <string name="vendor_saved_catalog">This provider has no model list, so Mika’s built-in list is used.</string>
+    <string name="vendor_saved_main">Main model: %1$s</string>
+    <string name="vendor_group_chat">Chat · %1$d</string>
+    <string name="vendor_group_other">Other uses · %1$d</string>
+    <string name="vendor_empty">No providers yet</string>
+    <string name="vendor_signin_note">Use a subscription or balance you already pay for. No API key needed.</string>
+</resources>

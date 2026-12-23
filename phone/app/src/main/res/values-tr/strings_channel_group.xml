@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Sunucular ve gruplar</string>
+    <string name="channel_group_allow_title">Sunucu ve grup etiketlerine izin ver</string>
+    <string name="channel_group_anyone_title">Etiketlendiğinde herkese izin ver</string>
+    <string name="channel_group_anyone_sub">Diğerleri yalnızca sohbet edebilir; telefonunuzu ve kişisel bilgilerinizi kullanamaz.</string>
+    <string name="channel_group_phone_others_title">Diğerleri için telefon görevlerine izin ver</string>
+    <string name="channel_group_phone_warn_title">Başkalarının telefonunuzu kontrol etmesine izin verilsin mi?</string>
+    <string name="channel_group_phone_warn_body">Grupta Mika’yı etiketleyen herkes telefonunuzda uygulama açıp görev çalıştırabilir ve sonuçları görebilir; Mika kayıtlı bilgilerinizi de onlar için kullanabilir. Yalnızca güvendiğiniz küçük gruplarda açın. Grup mesajları ekran kilidinizi asla açmaz.</string>
+    <string name="channel_group_phone_warn_confirm">İzin ver</string>
+    <string name="channel_group_setup_title">Sunucu ve gruplar için kurulum</string>
+</resources>

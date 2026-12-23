@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">이 휴대폰에 통화 녹음</string>
+    <string name="calls_recording_note">기본값은 꺼짐입니다. AI 통화 중 상대방과 AI의 목소리를 함께 녹음하고, 이 휴대폰에만 암호화해 저장하며 업로드하지 않습니다. 통화 기록에서 재생하거나 삭제할 수 있고, 통화 기록을 삭제하면 녹음도 삭제됩니다. 많은 지역에서 녹음 전에 상대방에게 알려야 하니 녹음해도 되는지 확인하세요.</string>
+    <string name="calls_recording_play">녹음 재생</string>
+    <string name="calls_recording_stop">중지</string>
+    <string name="calls_recording_delete">녹음 삭제</string>
+</resources>

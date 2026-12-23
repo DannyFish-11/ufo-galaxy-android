@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">Mika eylemleri</string>
+    <string name="self_notify_channel_desc">Mika\'nın açtıkları veya görmenizi istedikleri</string>
+    <string name="self_notify_open">Görüntüle</string>
+    <string name="self_screen_notice">Mika size %1$s göstermek istiyor</string>
+    <string name="self_file_notice">Mika\'nın size göstereceği bir dosya var</string>
+    <string name="self_file_failed">Bu dosya açılamadı</string>
+    <string name="self_browser_notice">Tarayıcınızda %1$s açmak için dokunun</string>
+    <string name="self_browser_failed">Bu sayfa açılamadı</string>
+</resources>

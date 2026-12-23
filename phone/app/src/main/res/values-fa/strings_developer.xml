@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">باز کردن مستقیم صفحهٔ مقصد</string>
+    <string name="dev_deep_links_sub">مستقیم با پیوند می‌رود</string>
+    <string name="dev_grounding">مکان‌یابی تصویری تأیید شده است</string>
+    <string name="dev_grounding_sub">پس از آزمایش دقت مدل تصویری %1$s در مکان‌یابی، این گزینه را روشن کنید؛ در حالت خاموش، میکا پیش از لمس نقاط مشخص‌شده به شواهد دیگری نیاز دارد.</string>
+    <string name="dev_experiments">آزمایش‌ها</string>
+    <string name="dev_run_log">سوابق اجرا</string>
+    <string name="dev_tools">ابزارها</string>
+    <string name="dev_device_files">وارد کردن فایل‌های دستگاه</string>
+    <string name="dev_autonomy">حالت خودکار</string>
+    <string name="dev_autonomy_sub">وقتی روشن است، Mika پیش از پرداخت، تماس یا حذف و بازنشانی برنامه‌ها نمی‌پرسد</string>
+</resources>

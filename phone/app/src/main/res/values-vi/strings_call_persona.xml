@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">Tính cách khi gọi</string>
+    <string name="call_persona_none_sub">Mika nói như bình thường</string>
+    <string name="call_persona_none">Không dùng nhân vật</string>
+    <string name="call_persona_intro">Trong cuộc gọi tiếng Trung, Mika có thể nói theo tính cách bạn chọn và dùng các thông tin cá nhân bạn cho phép. Chỉ dùng cho cuộc gọi tiếng Trung; cuộc gọi bằng ngôn ngữ khác không thay đổi.</string>
+    <string name="call_persona_honest">Khi bị hỏi nghiêm túc có phải robot không, Mika sẽ thành thật nói mình là AI.</string>
+    <string name="call_persona_owner_name">Cách gọi bạn</string>
+    <string name="call_persona_owner_name_empty">Chưa đặt</string>
+    <string name="call_persona_owner_name_note">Cách Mika nhắc đến bạn trong cuộc gọi, ví dụ họ kèm danh xưng. {owner} trên thẻ tính cách sẽ được thay bằng cách này.</string>
+    <string name="call_persona_cards">Thẻ tính cách</string>
+    <string name="call_persona_card_add">Thẻ tính cách mới</string>
+    <string name="call_persona_card_edit">Sửa thẻ tính cách</string>
+    <string name="call_persona_card_delete">Xóa</string>
+    <string name="call_persona_card_note">Nội dung thẻ được đưa thẳng cho mô hình, nên hãy viết bằng tiếng Trung. {owner} được thay bằng cách gọi bạn. Các câu thường dùng bên dưới được tổng hợp sẵn khi quay số; để trống thì mô hình sẽ tự nghĩ.</string>
+    <string name="call_persona_card_name">Tên</string>
+    <string name="call_persona_card_who">Tính cách (tuổi, tính tình, câu cửa miệng)</string>
+    <string name="call_persona_card_examples">Hội thoại mẫu (tùy chọn)</string>
+    <string name="call_persona_card_lines">Câu thường dùng</string>
+    <string name="call_persona_card_hear">Khi được hỏi có nghe rõ không</string>
+    <string name="call_persona_card_wait">Khi được nhờ chờ</string>
+    <string name="call_persona_card_whoami">Khi được hỏi ai đang gọi</string>
+    <string name="call_persona_card_thinking">Trước khi suy nghĩ</string>
+    <string name="call_persona_card_okay">Trước khi trả lời</string>
+    <string name="call_persona_profile">Thông tin của bạn</string>
+    <string name="call_persona_profile_note">Chỉ những mục đang bật mới được đưa cho mô hình, và chỉ trong cuộc gọi do bạn gọi đi. Mục trống coi như chưa đặt.</string>
+    <string name="call_persona_profile_empty">Chưa điền</string>
+    <string name="call_persona_profile_add">Thêm một mục</string>
+    <string name="call_persona_profile_edit">Sửa mục</string>
+    <string name="call_persona_profile_key">Tên</string>
+    <string name="call_persona_profile_value">Nội dung</string>
+    <string name="call_persona_profile_delete">Xóa mục này</string>
+    <string name="call_persona_save_failed">Không lưu được. Hãy thử lại.</string>
+    <string name="call_persona_load_failed">Không đọc được cài đặt tính cách đã lưu nên hiện chưa thể thay đổi.</string>
+</resources>

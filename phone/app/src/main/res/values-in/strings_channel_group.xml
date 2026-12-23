@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Server &amp; grup</string>
+    <string name="channel_group_allow_title">Izinkan mention di server &amp; grup</string>
+    <string name="channel_group_anyone_title">Izinkan siapa saja saat mention</string>
+    <string name="channel_group_anyone_sub">Orang lain hanya bisa mengobrol; mereka tidak bisa memakai ponsel atau info pribadi Anda.</string>
+    <string name="channel_group_phone_others_title">Izinkan tugas ponsel untuk orang lain</string>
+    <string name="channel_group_phone_warn_title">Izinkan orang lain mengontrol ponsel?</string>
+    <string name="channel_group_phone_warn_body">Siapa pun di grup yang me-mention Mika bisa membuka aplikasi, menjalankan tugas di ponsel Anda, dan melihat hasilnya, dan Mika bisa memakai info tersimpan Anda untuk mereka. Aktifkan hanya di grup kecil yang Anda percaya. Pesan grup tidak pernah membuka kunci layar Anda.</string>
+    <string name="channel_group_phone_warn_confirm">Izinkan</string>
+    <string name="channel_group_setup_title">Cara mengatur untuk server &amp; grup</string>
+</resources>

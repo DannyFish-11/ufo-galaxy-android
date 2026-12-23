@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">Heqiqiy waqitliq awaz mulazimiti</string>
+    <string name="calls_voice_profiles_intro">Bir qanche yürüsh heqiqiy waqitliq awaz seplimisini saqlighili bolidu. Tëlëfon ëlish we tëlëfon qilishta köngüldiki halette oxshash bir yürüsh ishlitilidu, ayrim bir qëtimliq tëlëfon qilishta bashqisini tallighili bolidu.</string>
+    <string name="calls_voice_selected">Nöwettiki köngüldiki seplime</string>
+    <string name="calls_voice_status_untested">Ulinish sinalmidi</string>
+    <string name="calls_voice_status_tested">Ulinish sinaldi</string>
+    <string name="calls_voice_select">Köngüldiki qilish</string>
+    <string name="calls_voice_delete">Seplimini öchürüsh</string>
+    <string name="calls_voice_delete_confirm">«%1$s» we mushu üskünide saqlan\'ghan kimlik uchurini öchüremsiz? Mewjut sözlishish xatiriliri öchürülmeydu.</string>
+    <string name="calls_voice_test">Ulinishni sinash</string>
+    <string name="calls_voice_testing">Siniliwatidu…</string>
+    <string name="calls_voice_add">Heqiqiy waqitliq awaz seplimisi qoshush</string>
+    <string name="calls_voice_edit">Heqiqiy waqitliq awaz seplimisini tehrirlesh</string>
+    <string name="calls_voice_name">Seplime nami</string>
+    <string name="calls_voice_endpoint">Ulanma adrësi (wss)</string>
+    <string name="calls_voice_model">Heqiqiy waqitliq söhbet modëli</string>
+    <string name="calls_voice_default_name">Köngüldiki heqiqiy waqitliq awaz</string>
+    <string name="calls_voice_protocol">Bir gewdileshken heqiqiy waqitliq awaz: tonush, söhbet we awaz chiqirishni oxshash bir mulazimet tamamlaydu.</string>
+    <string name="calls_voice_credentials_keep">Bosh qaldurulsa saqlan\'ghan kimlik uchuri saqlap qëlinidu; yëngi kimlik uchuri toldurulsa eslidiki qimmetning ornini alidu hemde ulinishni qayta sinash kërek bolidu.</string>
+</resources>

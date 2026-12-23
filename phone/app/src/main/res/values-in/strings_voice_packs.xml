@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">Paket suara</string>
+    <string name="voice_packs_lead">Unduh agar ucapan jadi teks tanpa internet.</string>
+    <string name="voice_packs_entry_sub">Berfungsi offline setelah diunduh</string>
+    <string name="voice_pack_recommended">Disarankan</string>
+    <string name="voice_pack_languages_count">%1$d bahasa</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">Belum diunduh</string>
+    <string name="voice_pack_status_downloading">Mengunduh</string>
+    <string name="voice_pack_status_downloading_percent">Mengunduh %1$d%%</string>
+    <string name="voice_pack_status_corrupt">File rusak; unduh ulang.</string>
+    <string name="voice_pack_download">Unduh</string>
+    <string name="voice_pack_redownload">Unduh ulang</string>
+    <string name="voice_pack_update">Perbarui</string>
+    <string name="voice_pack_cancel">Batal</string>
+    <string name="voice_pack_delete">Hapus</string>
+    <string name="voice_pack_download_failed">Gagal mengunduh. Coba lagi.</string>
+    <string name="voice_pack_mirror">Unduh lewat mirror</string>
+    <string name="voice_pack_mirror_note">Aktifkan jika GitHub tak tersambung</string>
+    <string name="voice_pack_download_failed_mirror_off">Gagal mengunduh. Aktifkan mirror di bawah lalu coba lagi.</string>
+    <string name="voice_pack_metered_title">Unduh dengan data seluler?</string>
+    <string name="voice_pack_metered_body">Paket suara ini sekitar %1$s. Anda memakai jaringan berkuota (seperti data seluler atau hotspot).</string>
+    <string name="voice_pack_metered_confirm">Tetap unduh</string>
+    <string name="voice_pack_delete_title">Hapus paket suara?</string>
+    <string name="voice_pack_delete_body">“%1$s” akan dihapus dari ponsel ini. Jika sedang dipakai, input suara beralih ke pengenalan sistem atau paket lain.</string>
+    <string name="voice_pack_no_space">Ruang tidak cukup: perlu %1$s, hanya tersisa %2$s.</string>
+    <string name="voice_pack_unsupported">Perangkat ini tidak bisa menjalankan paket suara ini.</string>
+    <string name="voice_pack_not_started">Tidak bisa mulai mengunduh: mungkin sedang diunduh atau diimpor, atau tidak ada tautan unduhan yang bisa dipakai.</string>
+    <string name="voice_pack_delete_failed">Tidak semuanya bisa dihapus. Coba lagi nanti.</string>
+    <string name="voice_pack_needs_download">Perlu diunduh</string>
+    <string name="voice_pack_corrupt_error">Paket suara rusak. Silakan unduh ulang.</string>
+    <string name="voice_on_device_failed">Pengenalan offline gagal. Coba lagi.</string>
+    <string name="voice_go_voice_packs">Unduh paket suara offline</string>
+    <string name="voice_packs_entry_manage">Unduh, hapus</string>
+    <string name="voice_packs_entry_more">%1$d lagi bisa diunduh</string>
+    <string name="voice_packs_installed">%1$d diunduh</string>
+    <string name="voice_pack_row_installed">%1$s · Diunduh</string>
+    <string name="voice_pack_row_update">%1$s · Versi baru</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · Batal</string>
+    <string name="voice_pack_retry">Coba lagi</string>
+</resources>

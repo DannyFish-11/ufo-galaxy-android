@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">حزم الصوت</string>
+    <string name="voice_packs_lead">نزّل حزمة لتحويل الكلام إلى نص دون إنترنت.</string>
+    <string name="voice_packs_entry_sub">يعمل دون إنترنت بعد التنزيل</string>
+    <string name="voice_pack_recommended">موصى بها</string>
+    <string name="voice_pack_languages_count">%1$d لغة</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">غير منزّلة</string>
+    <string name="voice_pack_status_downloading">جارٍ التنزيل</string>
+    <string name="voice_pack_status_downloading_percent">جارٍ التنزيل %1$d%%</string>
+    <string name="voice_pack_status_corrupt">الملفات تالفة؛ نزّلها مجددًا.</string>
+    <string name="voice_pack_download">تنزيل</string>
+    <string name="voice_pack_redownload">تنزيل مجددًا</string>
+    <string name="voice_pack_update">تحديث</string>
+    <string name="voice_pack_cancel">إلغاء</string>
+    <string name="voice_pack_delete">حذف</string>
+    <string name="voice_pack_download_failed">تعذّر التنزيل. حاول مرة أخرى.</string>
+    <string name="voice_pack_mirror">التنزيل عبر المرايا</string>
+    <string name="voice_pack_mirror_note">فعّله إذا تعذّر الاتصال بـ GitHub</string>
+    <string name="voice_pack_download_failed_mirror_off">تعذّر التنزيل. فعّل الخادم البديل أدناه وحاول مجددًا.</string>
+    <string name="voice_pack_metered_title">التنزيل عبر بيانات الجوال؟</string>
+    <string name="voice_pack_metered_body">حجم حزمة الصوت هذه نحو %1$s. أنت متصل بشبكة محدودة البيانات (مثل بيانات الجوال أو نقطة اتصال).</string>
+    <string name="voice_pack_metered_confirm">التنزيل على أي حال</string>
+    <string name="voice_pack_delete_title">حذف حزمة الصوت؟</string>
+    <string name="voice_pack_delete_body">ستُحذف «%1$s» من هذا الهاتف. إن كانت قيد الاستخدام، ينتقل الإدخال الصوتي إلى التعرّف من النظام أو حزمة أخرى.</string>
+    <string name="voice_pack_no_space">لا توجد مساحة كافية: المطلوب %1$s، والمتاح %2$s فقط.</string>
+    <string name="voice_pack_unsupported">لا يمكن لهذا الجهاز تشغيل حزمة الصوت هذه.</string>
+    <string name="voice_pack_not_started">تعذّر بدء التنزيل: قد يكون التنزيل أو الاستيراد جاريًا بالفعل، أو لا يوجد رابط تنزيل صالح.</string>
+    <string name="voice_pack_delete_failed">تعذّر حذف كل شيء. حاول لاحقًا.</string>
+    <string name="voice_pack_needs_download">يلزم التنزيل</string>
+    <string name="voice_pack_corrupt_error">حزمة الصوت تالفة. يرجى تنزيلها مجددًا.</string>
+    <string name="voice_on_device_failed">فشل التعرّف دون اتصال. حاول مرة أخرى.</string>
+    <string name="voice_go_voice_packs">تنزيل حزمة صوت دون اتصال</string>
+    <string name="voice_packs_entry_manage">تنزيل، حذف</string>
+    <string name="voice_packs_entry_more">%1$d أخرى متاحة للتنزيل</string>
+    <string name="voice_packs_installed">%1$d منزّلة</string>
+    <string name="voice_pack_row_installed">%1$s · منزّلة</string>
+    <string name="voice_pack_row_update">%1$s · إصدار جديد</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · إلغاء</string>
+    <string name="voice_pack_retry">إعادة المحاولة</string>
+</resources>

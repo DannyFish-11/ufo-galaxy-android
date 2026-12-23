@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Pregunta a Mika…</string>
+    <string name="assistant_this_screen">esta pantalla</string>
+    <string name="assistant_screen_reading">Leyendo la pantalla…</string>
+    <string name="assistant_screen_of">Se enviará la pantalla de %1$s</string>
+    <string name="assistant_screen_dropped">No se enviará la pantalla de %1$s</string>
+    <string name="assistant_screen_blocked">No se puede ver la pantalla de %1$s</string>
+    <string name="assistant_screen_remove">No enviar</string>
+    <string name="assistant_screen_add">Enviar pantalla</string>
+    <string name="assistant_share_blocked">%1$s aún no se comparte con Mika</string>
+    <string name="assistant_mic">Mantén pulsado para hablar, toca para dictar</string>
+    <string name="assistant_role_title">Asistente digital predeterminado</string>
+    <string name="assistant_role_on">Mantén pulsado el botón de encendido o de inicio para llamar a Mika con la pantalla actual</string>
+    <string name="assistant_role_off">Pon Mika como asistente digital predeterminado para llamarlo con una pulsación larga, sin la cápsula</string>
+    <string name="assistant_role_held">Activado</string>
+    <string name="assistant_role_not_held">Desactivado</string>
+    <string name="assistant_role_set_now">Configurar con el asistente integrado</string>
+    <string name="assistant_role_set_failed">No se pudo configurar. Elige Mika en los ajustes del sistema.</string>
+</resources>

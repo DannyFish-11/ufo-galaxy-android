@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Mẫu cuộc gọi</string>
+    <string name="call_templates_intro">Lưu những loại cuộc gọi bạn hay thực hiện. Trên trang gọi, chọn một mẫu để điền mục tiêu rồi chỉnh cho cuộc gọi này. Bạn cũng có thể nhờ Mika gọi bằng một mẫu theo tên.</string>
+    <string name="call_templates_add">Mẫu mới</string>
+    <string name="call_templates_edit">Sửa mẫu</string>
+    <string name="call_templates_name">Tên</string>
+    <string name="call_templates_task">Cuộc gọi để làm gì</string>
+    <string name="call_templates_scene">Loại cuộc gọi</string>
+    <string name="call_templates_scene_note">Mika chuẩn bị trước cho những điều bên kia thường hỏi trong loại cuộc gọi này.</string>
+    <string name="call_templates_number">Số đã lưu (không bắt buộc)</string>
+    <string name="call_templates_delete">Xóa mẫu</string>
+    <string name="call_templates_delete_confirm">Xóa “%1$s”?</string>
+    <string name="call_templates_save_failed">Không lưu được mẫu.</string>
+    <string name="call_templates_load_failed">Không đọc được các mẫu đã lưu nên hiện chưa thể thay đổi.</string>
+    <string name="call_scene_none">Khác</string>
+    <string name="call_scene_restaurant">Nhà hàng</string>
+    <string name="call_scene_salon">Tiệm tóc</string>
+    <string name="call_scene_hotel">Khách sạn</string>
+    <string name="call_scene_delivery">Giao hàng</string>
+    <string name="call_scene_clinic">Phòng khám</string>
+    <string name="call_scene_cancellation">Hủy hội viên</string>
+    <string name="call_scene_repair">Sửa chữa</string>
+    <string name="call_scene_car_service">Bảo dưỡng xe</string>
+    <string name="calls_task_template">Mẫu</string>
+    <string name="calls_task_template_pick">Chọn</string>
+    <string name="calls_task_template_new">Tạo</string>
+    <string name="calls_task_template_sheet">Chọn một mẫu. Nhiệm vụ của mẫu sẽ điền vào mục tiêu và bạn vẫn có thể sửa.</string>
+    <string name="calls_task_template_search">Tìm mẫu</string>
+    <string name="calls_task_template_manage">Quản lý mẫu</string>
+    <string name="calls_task_template_clear_scene">Không dùng loại cuộc gọi</string>
+    <string name="calls_task_template_replace_title">Dùng “%1$s”?</string>
+    <string name="calls_task_template_replace_body">Mục tiêu và ghi chú bạn đã viết sẽ được thay bằng nhiệm vụ của mẫu này.</string>
+    <string name="calls_task_template_replace_number">Đổi cả số thành %1$s</string>
+    <string name="calls_task_template_use">Dùng</string>
+    <string name="calls_pick_contact">Chọn từ danh bạ</string>
+    <string name="calls_pick_contact_none">Điện thoại này không có trình chọn danh bạ. Hãy nhập số.</string>
+    <string name="calls_pick_contact_unusable">Mika không thể gọi %1$s. Chỉ gọi được số thường 7–15 chữ số, không gọi số khẩn cấp hay số ngắn.</string>
+</resources>

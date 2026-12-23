@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_credential">Ekran kilidi kimliği</string>
+    <string name="device_access_pin_saved">PIN kaydedildi · değiştirmek için dokunun</string>
+    <string name="device_access_password_saved">Parola kaydedildi · değiştirmek için dokunun</string>
+    <string name="device_access_blocked">Kilit açma duraklatıldı · bu telefonda kimliği kontrol edip yeniden kaydedin</string>
+    <string name="device_access_clear">Kayıtlı kimliği kaldır</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Parola</string>
+    <string name="device_access_value">Kimlik</string>
+    <string name="device_access_value_hint">Mevcut ekran kilidinizi girin</string>
+    <string name="device_access_repeat">Onayla</string>
+    <string name="device_access_repeat_hint">Tekrar girin</string>
+    <string name="device_access_pin_hint">Mevcut 4–16 haneli PIN\'i kullanın. Tekrar kaydetmek, bir başarısızlıktan sonra bir yeni denemeye izin verir.</string>
+    <string name="device_access_password_hint">Mevcut 4–64 karakterlik parolayı kullanın: İngilizce harfler, sayılar, boşluklar ve yaygın ASCII simgeleri. Diğer karakterler ve desen kilitleri desteklenmez.</string>
+    <string name="device_access_save_failed">Kaydedilemedi. Telefon depolamasını kontrol edip tekrar deneyin.</string>
+    <string name="device_local_title">Ekranı aç ve kilidi aç</string>
+    <string name="device_local_sub">Telefon kilitliyken Mika’nın kendi görevleri ile sohbet uygulamalarından ve bilgisayardan gelen görevler devam edebilir</string>
+    <string name="device_virtual_display_title">Kilitliyken sanal ekranda çalış</string>
+    <string name="device_virtual_display_sub">Görevler, ekranı açmadan ve kilidi kaldırmadan Mika’nın gizli ekranında çalışmaya devam eder</string>
+    <string name="device_local_credential_missing">Kilit ekranı şifresi henüz kaydedilmedi. Kaydetmek için dokunun</string>
+    <string name="device_local_unlock_failed">Görev telefonu uyandıramadı veya kilidini açamadı. Kendiniz açın ya da Ayarlar › Telefon kontrolü altındaki “Ekranı aç ve kilidi aç” anahtarını ve kayıtlı ekran kilidi kimliğini kontrol edin.</string>
+    <string name="device_unlock_keys_refused">Görev ekran kilidi PIN’ine veya şifresine ulaştı, ancak Android Mika’nın tuş basışlarını reddetti; bu yüzden hiçbir şey yazılmadı. Bu yanlış deneme sayılmaz; sonraki görev yeniden dener. %1$s</string>
+    <string name="device_local_unlock_paused">Otomatik kilit açma duraklatıldı. Sürdürmek için Ayarlar › Telefon kontrolü altında ekran kilidi kimliğini yeniden kaydedin.</string>
+    <string name="device_access_unlock_unsupported">Bu telefonda kullanılamaz · Android 13\'ten eski sürümlerde Mika ekran kilidi PIN\'ini veya şifresini giremez, bu yüzden telefon kilitliyken çalışamaz. Önce kilidi kendiniz açın</string>
+</resources>

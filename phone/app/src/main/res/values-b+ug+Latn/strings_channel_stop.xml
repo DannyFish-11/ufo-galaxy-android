@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">Bu söhbettiki %1$d wezipe toxtitildi.</string>
+    <string name="channel_stop_none">Bu söhbette ijra boluwatqan yaki öchirettiki wezipe yoq.</string>
+</resources>

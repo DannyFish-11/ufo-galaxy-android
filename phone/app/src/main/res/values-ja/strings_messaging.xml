@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">メッセージチャンネル</string>
+    <string name="messaging_channels_intro">WeChat、Telegram、Discord、Slack を接続して、どの端末からでも Mika にメッセージやリモートタスクを送信できます。</string>
+    <string name="messaging_channels_section">プラットフォーム</string>
+    <string name="messaging_channels_connected_count">%1$d 件接続中</string>
+    <string name="messaging_channels_none_connected">未接続</string>
+    <string name="messaging_wechat_subtitle">WeChat の個人チャットから Mika を操作</string>
+    <string name="messaging_telegram_subtitle">個人の Telegram ボット DM で Mika を操作</string>
+    <string name="channel_unsupported_message">この種類のメッセージにはまだ対応していません。テキストか画像を送ってください。</string>
+    <string name="channel_confirm_ask">Mika から確認です：%1$s\n進めるなら 1 と返信してください。ほかの返信や返信なしの場合は行いません。</string>
+</resources>

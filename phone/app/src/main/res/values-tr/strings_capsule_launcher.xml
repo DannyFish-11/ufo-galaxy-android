@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">Bu ekran hakkında sor</string>
+    <string name="capsule_arc_talk">Konuş</string>
+    <string name="capsule_arc_type">Yaz</string>
+    <string name="capsule_arc_hide">Gizle</string>
+    <string name="capsule_arc_open_shortcuts">Kısayolları aç</string>
+    <string name="capsule_arc_new_chat">Yeni sohbet</string>
+    <string name="capsule_arc_voice_call">Sesli arama</string>
+    <string name="capsule_arc_teach">Mika\'ya öğret</string>
+    <string name="capsule_arc_open_mika">Mika\'yı aç</string>
+    <string name="capsule_arc_progress">İlerlemeyi gör · %1$s</string>
+    <string name="capsule_arc_result">Sonucu gör · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">İlerlemeyi gör</string>
+    <string name="capsule_arc_result_untitled">Sonucu gör · %1$s</string>
+    <string name="capsule_arc_kept_page">Arka plan sayfasını gör</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="one">Hatırlatmaları gör · %1$d</item>
+        <item quantity="other">Hatırlatmaları gör · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">Hemen gönder</string>
+    <string name="capsule_arc_saved_fill">Doldurup gönder</string>
+    <string name="capsule_arc_saved_empty">Henüz kayıtlı görev yok</string>
+    <string name="capsule_arc_saved_add">Mika\'da ekle</string>
+    <string name="capsule_arc_talk_foot">Konuşmayı bitirince gönderilir · hemen göndermek için kapsüle dokunun</string>
+    <string name="capsule_entries_title">Kapsül kısayolları</string>
+    <string name="capsule_entries_auto">Kendiliğinden görünür</string>
+    <string name="capsule_entries_status">İlerlemeyi gör / Sonucu gör</string>
+    <string name="capsule_entries_status_detail">Bir görev sürerken veya yeni bittiğinde en üstte</string>
+    <string name="capsule_entries_hide_detail">Her zaman en altta</string>
+    <string name="capsule_entries_auto_foot">Bu ikisini Mika kendisi yerleştirir. Değiştirilemez veya kaldırılamaz.</string>
+    <string name="capsule_entries_fixed">Dört kısayolunuz</string>
+    <string name="capsule_entries_fixed_foot">Başka bir kısayolla değiştirmek için bir satıra dokunun. Sıralamak için tutamacı sürükleyin.</string>
+    <string name="capsule_entries_swap">“%1$s” yerine</string>
+    <string name="capsule_entries_deleted">Silinmiş kayıtlı görev</string>
+    <string name="capsule_entries_deleted_detail">Şimdilik yerine “%1$s” görünür. Başkasını seçmek için dokunun.</string>
+    <string name="capsule_entries_hold_to_talk">Konuşmak için kapsülü basılı tutun</string>
+    <string name="capsule_entries_hold_to_talk_foot">Kapalıyken kapsülü basılı tutmak hiçbir şey yapmaz. Kısayollardaki “Konuş” çalışmaya devam eder.</string>
+</resources>

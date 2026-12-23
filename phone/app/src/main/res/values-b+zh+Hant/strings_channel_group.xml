@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">伺服器與群組</string>
+    <string name="channel_group_allow_title">允許伺服器與群組 @ 回覆</string>
+    <string name="channel_group_anyone_title">允許群內任何人 @ 使用</string>
+    <string name="channel_group_anyone_sub">別人只能聊天，不能用你的手機和個人資訊。</string>
+    <string name="channel_group_phone_others_title">允許他人控制手機執行任務</string>
+    <string name="channel_group_phone_warn_title">允許其他人控制你的手機？</string>
+    <string name="channel_group_phone_warn_body">群組裡任何 @Mika 的人都能讓你的手機開啟 App、執行任務並看到結果，Mika 也可能為他們用到你存下的資訊。只在信得過的小群組裡開啟。群組訊息永遠不會解鎖你的螢幕。</string>
+    <string name="channel_group_phone_warn_confirm">允許</string>
+    <string name="channel_group_setup_title">伺服器與群組設定步驟</string>
+</resources>

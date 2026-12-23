@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_deep_links">直接打开要去的页面</string>
+    <string name="dev_deep_links_sub">用链接直达，不一层层点</string>
+    <string name="dev_grounding">看图定位已验证</string>
+    <string name="dev_grounding_sub">看图模型 %1$s 实测过框得准再打开；关着时，它框出的位置要另有佐证才会去点。</string>
+    <string name="dev_experiments">实验</string>
+    <string name="dev_run_log">运行记录</string>
+    <string name="dev_tools">工具</string>
+    <string name="dev_device_files">导入手机文件</string>
+    <string name="dev_autonomy">自主模式</string>
+    <string name="dev_autonomy_sub">开着时付款、打电话、卸载或清空 App 也不先问你</string>
+</resources>

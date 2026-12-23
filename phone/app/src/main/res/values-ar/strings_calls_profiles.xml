@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">خدمة الصوت الفوري</string>
+    <string name="calls_voice_profiles_intro">احفظ عدة إعدادات للصوت الفوري. تستخدم المكالمات الواردة والصادرة الإعداد الافتراضي، ويمكن لكل مكالمة صادرة اختيار إعداد آخر.</string>
+    <string name="calls_voice_selected">الإعداد الافتراضي الحالي</string>
+    <string name="calls_voice_status_untested">يلزم اختبار الاتصال</string>
+    <string name="calls_voice_status_tested">تم اختبار الاتصال</string>
+    <string name="calls_voice_select">تعيين كافتراضي</string>
+    <string name="calls_voice_delete">حذف الإعداد</string>
+    <string name="calls_voice_delete_confirm">هل تريد حذف %1$s وبيانات الاعتماد المحفوظة على الجهاز؟ لن تُحذف سجلات المكالمات.</string>
+    <string name="calls_voice_test">اختبار الاتصال</string>
+    <string name="calls_voice_testing">جارٍ الاختبار…</string>
+    <string name="calls_voice_add">إضافة إعداد صوت فوري</string>
+    <string name="calls_voice_edit">تعديل إعداد الصوت الفوري</string>
+    <string name="calls_voice_name">اسم الإعداد</string>
+    <string name="calls_voice_endpoint">عنوان نقطة النهاية (wss)</string>
+    <string name="calls_voice_model">نموذج الحوار الفوري</string>
+    <string name="calls_voice_default_name">الصوت الفوري الافتراضي</string>
+    <string name="calls_voice_protocol">صوت فوري متكامل: تتولى خدمة واحدة التعرف والحوار والنطق.</string>
+    <string name="calls_voice_credentials_keep">اترك الحقل فارغًا للاحتفاظ ببيانات الاعتماد المحفوظة. ستؤدي البيانات الجديدة إلى استبدال القديمة وإعادة الاختبار.</string>
+</resources>

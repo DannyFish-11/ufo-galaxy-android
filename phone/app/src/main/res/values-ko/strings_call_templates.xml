@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">통화 템플릿</string>
+    <string name="call_templates_intro">자주 거는 종류의 전화를 저장해 두세요. 발신 화면에서 하나를 고르면 목표가 채워지고, 이번 통화에 맞게 고칠 수 있습니다. Mika에게 템플릿 이름으로 전화를 부탁할 수도 있습니다.</string>
+    <string name="call_templates_add">새 템플릿</string>
+    <string name="call_templates_edit">템플릿 편집</string>
+    <string name="call_templates_name">이름</string>
+    <string name="call_templates_task">통화 용건</string>
+    <string name="call_templates_scene">통화 종류</string>
+    <string name="call_templates_scene_note">이런 통화에서 상대가 자주 묻는 것을 Mika가 미리 준비합니다.</string>
+    <string name="call_templates_number">저장할 번호(선택)</string>
+    <string name="call_templates_delete">템플릿 삭제</string>
+    <string name="call_templates_delete_confirm">“%1$s”을(를) 삭제할까요?</string>
+    <string name="call_templates_save_failed">템플릿을 저장하지 못했습니다.</string>
+    <string name="call_templates_load_failed">저장된 템플릿을 읽을 수 없어 지금은 변경할 수 없습니다.</string>
+    <string name="call_scene_none">기타</string>
+    <string name="call_scene_restaurant">식당</string>
+    <string name="call_scene_salon">미용실</string>
+    <string name="call_scene_hotel">호텔</string>
+    <string name="call_scene_delivery">배송</string>
+    <string name="call_scene_clinic">병원</string>
+    <string name="call_scene_cancellation">회원 해지</string>
+    <string name="call_scene_repair">수리</string>
+    <string name="call_scene_car_service">차량 정비</string>
+    <string name="calls_task_template">템플릿</string>
+    <string name="calls_task_template_pick">선택</string>
+    <string name="calls_task_template_new">만들기</string>
+    <string name="calls_task_template_sheet">템플릿을 고르면 용건이 목표에 채워지며 계속 편집할 수 있습니다.</string>
+    <string name="calls_task_template_search">템플릿 검색</string>
+    <string name="calls_task_template_manage">템플릿 관리</string>
+    <string name="calls_task_template_clear_scene">통화 종류 사용 안 함</string>
+    <string name="calls_task_template_replace_title">“%1$s”(으)로 바꿀까요?</string>
+    <string name="calls_task_template_replace_body">작성한 목표와 메모가 이 템플릿의 용건으로 바뀝니다.</string>
+    <string name="calls_task_template_replace_number">번호도 %1$s(으)로 변경</string>
+    <string name="calls_task_template_use">바꾸기</string>
+    <string name="calls_pick_contact">연락처에서 선택</string>
+    <string name="calls_pick_contact_none">이 휴대전화에는 연락처 선택 화면이 없습니다. 번호를 직접 입력하세요.</string>
+    <string name="calls_pick_contact_unusable">Mika는 %1$s에 전화할 수 없습니다. 7~15자리 일반 번호만 걸 수 있으며 긴급 번호와 단축 번호는 걸 수 없습니다.</string>
+</resources>

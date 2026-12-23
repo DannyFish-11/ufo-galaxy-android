@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs_title">语音包</string>
+    <string name="voice_packs_lead">下载后不联网也能把说话转成文字。</string>
+    <string name="voice_packs_entry_sub">下载后不联网也能转文字</string>
+    <string name="voice_pack_recommended">推荐</string>
+    <string name="voice_pack_languages_count">%1$d 种语言</string>
+    <string name="voice_pack_meta">%1$s · %2$s</string>
+    <string name="voice_pack_status_not_installed">未下载</string>
+    <string name="voice_pack_status_downloading">下载中</string>
+    <string name="voice_pack_status_downloading_percent">下载中 %1$d%%</string>
+    <string name="voice_pack_status_corrupt">文件损坏了，重新下载就好。</string>
+    <string name="voice_pack_download">下载</string>
+    <string name="voice_pack_redownload">重新下载</string>
+    <string name="voice_pack_update">更新</string>
+    <string name="voice_pack_cancel">取消</string>
+    <string name="voice_pack_delete">删除</string>
+    <string name="voice_pack_download_failed">下载没成功，再试一次。</string>
+    <string name="voice_pack_mirror">通过镜像下载</string>
+    <string name="voice_pack_mirror_note">GitHub 连不上时打开</string>
+    <string name="voice_pack_download_failed_mirror_off">下载没成功。打开下面的镜像开关再试。</string>
+    <string name="voice_pack_metered_title">用流量下载？</string>
+    <string name="voice_pack_metered_body">这个语音包约 %1$s。现在连的是按流量计费的网络（比如移动数据或热点）。</string>
+    <string name="voice_pack_metered_confirm">继续下载</string>
+    <string name="voice_pack_delete_title">删除语音包？</string>
+    <string name="voice_pack_delete_body">「%1$s」会从这台手机上删掉。正在用它时，语音输入换回系统识别或别的语音包。</string>
+    <string name="voice_pack_no_space">空间不够：需要 %1$s，只剩 %2$s。</string>
+    <string name="voice_pack_unsupported">这台设备跑不了这个语音包。</string>
+    <string name="voice_pack_not_started">没能开始下载：可能已经在下载或导入，或者没有可用的下载地址。</string>
+    <string name="voice_pack_delete_failed">没能删干净，稍后再试。</string>
+    <string name="voice_pack_needs_download">需要下载</string>
+    <string name="voice_pack_corrupt_error">语音包已损坏，请重新下载</string>
+    <string name="voice_on_device_failed">离线识别失败，请重试</string>
+    <string name="voice_go_voice_packs">下载离线语音包</string>
+    <string name="voice_packs_entry_manage">下载、删除</string>
+    <string name="voice_packs_entry_more">还有 %1$d 个可下载</string>
+    <string name="voice_packs_installed">已下载 %1$d 个</string>
+    <string name="voice_pack_row_installed">%1$s · 已下载</string>
+    <string name="voice_pack_row_update">%1$s · 有新版本</string>
+    <string name="voice_pack_cancel_percent">%1$d%% · 取消</string>
+    <string name="voice_pack_retry">重试</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">Поиск в интернете</string>
+    <string name="web_search_sub">Mika сможет искать в интернете</string>
+    <string name="web_search_sub_google">Встроенный поиск основной модели Gemini</string>
+    <string name="web_search_sub_you">100 бесплатных запросов в день без ключа</string>
+    <string name="web_search_sub_key">Нужен ключ API</string>
+    <string name="web_search_sub_deepseek">Можно использовать ключ чата</string>
+    <string name="web_search_sub_ollama">Нужен ключ API (подойдёт бесплатный аккаунт)</string>
+    <string name="web_search_sub_searxng">Своя инстанция с включённым выводом JSON</string>
+    <string name="web_search_provider">Поисковый сервис</string>
+    <string name="web_search_searxng_url">Адрес экземпляра</string>
+    <string name="web_search_api_key_required">Ключ API (обязательно)</string>
+    <string name="web_search_missing_key">Для работы %1$s нужен ключ API.</string>
+    <string name="web_search_get_key">Получить ключ API</string>
+    <string name="web_search_api_key">Ключ API (необязательно)</string>
+    <string name="web_search_invalid_endpoint">Введите URL HTTP или HTTPS без параметров запроса.</string>
+    <string name="web_search_action">Искать в интернете</string>
+    <string name="web_search_google_unavailable_provider">Привязка к Google Search недоступна для %1$s. Требуется основная модель Gemini.</string>
+    <string name="web_search_google_unavailable_none">Для привязки к Google Search требуется основная модель Gemini в разделе «Настройки › Модель».</string>
+    <string name="web_search_google_unavailable_value">Недоступно</string>
+    <string name="web_search_google_needs_gemini">Доступно, если основная модель — Gemini</string>
+</resources>

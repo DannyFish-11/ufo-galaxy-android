@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Mukadin sorang…</string>
+    <string name="assistant_this_screen">Mushu ëkran</string>
+    <string name="assistant_screen_reading">Ëkranni oquwatidu…</string>
+    <string name="assistant_screen_of">%1$s ning mushu ëkrani qoshup ewetilidu</string>
+    <string name="assistant_screen_dropped">%1$s ning mushu ëkrani qoshulmaydu</string>
+    <string name="assistant_screen_blocked">%1$s ning ëkranini körgili bolmaydu</string>
+    <string name="assistant_screen_remove">Qoshmasliq</string>
+    <string name="assistant_screen_add">Ëkranni qoshush</string>
+    <string name="assistant_share_blocked">%1$s tëxi Mukagha ëchiwëtilmidi</string>
+    <string name="assistant_mic">Bësip turup sözleng, bir cheksingiz tëkistke aylinidu</string>
+    <string name="assistant_role_title">Köngüldiki reqemlik yardemchi qilip tengshesh</string>
+    <string name="assistant_role_on">Tok kunupkisi yaki asasiy ëkran kunupkisini uzun bësip Mukani chaqiring, nöwettiki ëkranmu qoshup ewetilidu</string>
+    <string name="assistant_role_off">Mukani köngüldiki reqemlik yardemchi qilip tengshisingiz, uzun bësipla chaqirghili bolidu, kapsul kërek emes</string>
+    <string name="assistant_role_held">Tengshelgen</string>
+    <string name="assistant_role_not_held">Tengshelmigen</string>
+    <string name="assistant_role_set_now">Ichki yardemchi bilen bir kunupkida tengshesh</string>
+    <string name="assistant_role_set_failed">Tengshesh muweppeqiyetlik bolmidi, sistëma tengshikidin Mukani tallang.</string>
+</resources>

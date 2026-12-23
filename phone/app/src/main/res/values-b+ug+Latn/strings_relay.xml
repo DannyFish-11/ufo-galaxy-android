@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="relay_pair_title">Yiraqtiki tor ötkilini jüplesh</string>
+    <string name="relay_pair_sub">Tor ötkilining tor bëtide jüplesh kodi hasil qilip, andin töwendiki uchurlarni toldurung.</string>
+    <string name="relay_gateway">Tor ötkili adrësi</string>
+    <string name="relay_code">Jüplesh kodi</string>
+    <string name="relay_code_hint">Tor ötkili hasil qilghan bir qëtimliq jüplesh kodi</string>
+    <string name="relay_pair">Tor ötkilini jüplesh</string>
+    <string name="relay_busy">Sel kütüng…</string>
+    <string name="relay_enable">Yiraqtin ziyaret qilishqa ijazet bërish</string>
+    <string name="relay_disabled">Jüplendi, yiraqtin ziyaret qilish ëchilmidi</string>
+    <string name="relay_online">Tor ötkili ulandi, CLI / MCP telipini kütüwatidu</string>
+    <string name="relay_connecting">Yiraqtiki tor ötkilige uliniwatidu…</string>
+    <string name="relay_offline">Ulinish üzüldi, aptomatik qayta uliniwatidu</string>
+    <string name="relay_unauthorized">Jüplesh inawetsiz boldi yaki bikar qilindi, tor ötkilini qayta jüpleng</string>
+    <string name="relay_copy_address">MCP adrësini köchürüsh</string>
+    <string name="relay_client_help">Seplimini kompyutërdiki MCP xëridar programmisigha köchürsingizla ulighili bolidu.</string>
+    <string name="relay_unpair">Tor ötkili jüplishini bikar qilish</string>
+    <string name="relay_unpair_body">Bu tëlëfon bilen tor ötkilining jüplishi üzülidu, tor ulinishi kërek. Tëlëfonning ziyaret belgisi (token) özgermeydu.</string>
+    <string name="relay_failed">Tamamlanmidi, tor ötkili adrësi, tor we jüplesh kodini tekshürüng. Jüpleshni bikar qilish meghlup bolghanda, yiraqtin ziyaret qilish taqilip bolghan bolidu; qayta sinang yaki tor ötkilide bu tëlëfonni bikar qiling.</string>
+    <string name="relay_pair_rejected">Tor ötkili bu jüplesh kodini ret qildi: xata toldurulghan, mudditi ötken yaki ishlitilip bolghan bolushi mumkin. Tor ötkilide jüplesh kodini qayta hasil qilip andin sinang.</string>
+    <string name="relay_pair_rate_limited">Tor ötkili tapshuruwalghan jüplesh telipi bek köp bolghachqa, bu qëtimqisi ret qilindi. Bir minut kütüp qayta sinang.</string>
+    <string name="relay_incompatible">Muka bilen tor ötkilini mas këlidighan neshrge yëngilang</string>
+    <string name="relay_intro">Tor ötkili eslide Wi-Fi / yerlik tor arqiliq ewetilidighan CLI we MCP teleplirini tëlëfon\'gha yollap bërip, yiraqtin ziyaret qilishni emelge ashuridu. Ishlitishtin burun, tor ötkilini özingizning ammiwi tor mulazimëtirigha orunlashturushingiz kërek.</string>
+    <string name="relay_web_new_code">Almashturush</string>
+    <string name="relay_web_approved">Ijazet bërilgen waqit: %1$s</string>
+    <string name="relay_web_used">Ishlitilgen waqit: %1$s</string>
+    <string name="relay_web_remove">Chiqiriwëtish</string>
+    <string name="ts_starting">Tailscale gha uliniwatidu…</string>
+    <string name="ts_wait_funnel">Kirildi: %1$s. Ammiwi tordin ziyaret qilish tëxi ëchilmidi</string>
+    <string name="ts_failed">Ulinishta xataliq körüldi, qayta siniliwatidu</string>
+    <string name="ts_login_title">Tailscale gha kirish</string>
+    <string name="ts_login_sub">Torkörgüde kiring yaki heqsiz tizimliting, bu tëlëfon Tailscale torigha qoshulidu.</string>
+    <string name="ts_login">Kirish</string>
+    <string name="ts_funnel">Ëchish</string>
+    <string name="ts_logout">Tailscale din chiqish</string>
+    <string name="ts_logout_body">Bu tëlëfon Tailscale toridin chiqidu, adrës inawetsiz bolidu we yiraqtin ziyaret qilish taqilidu; tor bettiki AI gha bërilgen ijazetmu bikar qilinidu.</string>
+    <string name="ts_cancel">Hazirche achmasliq</string>
+    <string name="ts_funnel_pending">Yene bir qedem qaldi</string>
+    <string name="ts_funnel_body">Kirildi: %1$s. Ëchilghan tor bettiki «Enable Funnel» ni chëking, bu tëlëfon ammiwi tor adrësigha ërishidu. Peqet bir qëtim qilish kupaye.</string>
+    <string name="ts_ready_title">Her qandaq yerdin ulinishqa bolidu</string>
+    <string name="ts_ready_sub">Tailscale arqiliq · %1$s</string>
+    <string name="ts_logout_sub">Yiraqtin ulinish taqilidu; tor bettiki AI gha bërilgen ijazetmu bikar qilinidu</string>
+    <string name="relay_use_gateway">Öz mulazimëtiringizni ishlitish (özingiz qurghan tor ötkili)</string>
+    <string name="relay_use_tailscale">Tailscale gha almashturush</string>
+</resources>

@@ -1,0 +1,1 @@
+Save a workspace video into the phone's movie library (Movies/Mika). It is saved right away, without asking. The result gives the library path and a content URI. Saving does not send or upload the video.

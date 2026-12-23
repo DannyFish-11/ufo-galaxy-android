@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pocket_mode_summary">Cepteyken yanlışlıkla dokunmayı önlemek için ekran kararır, görev bitince kilitlenir</string>
+    <string name="pocket_guard_exit">Çıkmak için sağa kaydırın</string>
+</resources>

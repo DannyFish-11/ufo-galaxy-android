@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Backup e dados</string>
+    <string name="backup_included_label">O que está incluído</string>
+    <string name="backup_included_body">Provedores e chaves, conversas, personas, habilidades, memória, fluxos de trabalho, execuções de tarefas, miniapps e seus dados e configurações.</string>
+    <string name="backup_excluded_body">Não incluídos: pareamento da depuração sem fio (emparelhe novamente após importar), a configuração do serviço de acessibilidade (ative novamente nas Configurações do Android), o espaço de trabalho isolado e os anexos da biblioteca de arquivos. Os pacotes de voz offline são grandes e não entram no backup; baixe-os novamente após restaurar. As gravações de chamadas deste telefone não são incluídas. As capturas de tela salvas com as execuções de tarefas também não são incluídas.</string>
+    <string name="backup_export">Exportar backup</string>
+    <string name="backup_export_sub">Sem criptografia e inclui suas chaves de API. Não compartilhe</string>
+    <string name="backup_import">Importar backup</string>
+    <string name="backup_exported">Backup salvo: %1$d arquivos.</string>
+    <string name="backup_exported_skipped">Backup salvo: %1$d arquivos. %2$d chaves não puderam ser descriptografadas e foram deixadas de fora.</string>
+    <string name="backup_export_failed">Não foi possível salvar o backup.</string>
+    <string name="backup_export_too_large">O backup ultrapassa o limite de %1$d MB e não foi salvo. Exclua as conversas ou os miniapps de que você não precisa mais e tente novamente.</string>
+    <string name="backup_import_failed">Não foi possível importar este backup.</string>
+    <string name="backup_from_newer_app">Este backup vem de uma versão mais recente do Mika. Atualize o Mika antes de importá-lo.</string>
+    <string name="backup_import_too_large">Este backup ultrapassa o limite de %1$d MB e não pode ser importado.</string>
+    <string name="backup_import_confirm_title">Substituir os dados atuais?</string>
+    <string name="backup_import_confirm_body">A importação substituirá os dados atuais deste dispositivo pelo conteúdo do backup.</string>
+    <string name="backup_replace">Substituir tudo</string>
+    <string name="backup_overwrite_confirm_title">Sobrescrever os arquivos correspondentes?</string>
+    <string name="backup_overwrite_confirm_body">A importação substitui os arquivos locais que também estão no backup, incluindo os arquivos de preferências inteiros. Também aplica o idioma do app se o backup especificar um.</string>
+    <string name="backup_overwrite">Importar e sobrescrever</string>
+    <string name="backup_imported_title">Backup restaurado</string>
+    <string name="backup_imported_body">%1$d arquivos restaurados.</string>
+    <string name="backup_after_import_body">Reabra o Mika, pareie de novo a depuração sem fio, ative a acessibilidade e, por fim, apague o ZIP de backup.</string>
+    <string name="backup_close_app">Fechar Mika</string>
+    <string name="backup_restart_note">Exporte primeiro, antes de desinstalar: suas chaves de API e contas de canal só podem ser abertas por esta instalação.</string>
+    <string name="storage_label">Armazenamento</string>
+    <string name="storage_measuring">Calculando…</string>
+    <string name="storage_total">Total %1$s</string>
+    <string name="storage_conversations">Conversas</string>
+    <string name="storage_runs">Registros de execução</string>
+    <string name="storage_workspaces">Espaços de trabalho das conversas</string>
+    <string name="storage_voice_packs">Pacotes de voz offline</string>
+    <string name="storage_mini_apps">Miniapps</string>
+    <string name="storage_webview">Dados da web</string>
+    <string name="storage_traces">Traces detalhados</string>
+    <string name="storage_sandbox">Ambiente do sandbox</string>
+    <string name="storage_other">Outros</string>
+    <string name="storage_clear_screens">Excluir capturas</string>
+    <string name="storage_clear_screens_title">Excluir todas as capturas de execução?</string>
+    <string name="storage_clear_screens_body">As telas salvas nos registros de execução serão excluídas. Eventos e resumos continuam.</string>
+    <string name="storage_clear_web_title">Limpar dados da web?</string>
+    <string name="storage_clear_web_body">Limpa cookies, dados de sites e cache. Você sai de todos os sites, inclusive os que a Mika usa nas tarefas.</string>
+</resources>

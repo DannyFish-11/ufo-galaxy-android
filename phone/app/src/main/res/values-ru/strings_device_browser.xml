@@ -1,0 +1,19 @@
+<resources>
+    <string name="device_browser_title">Файлы устройства</string>
+    <string name="device_browser_roots">Разрешённые папки</string>
+    <string name="device_browser_retry">Не удалось загрузить файлы</string>
+    <string name="device_browser_empty">Эта папка пуста</string>
+    <string name="device_browser_more">Загрузить ещё</string>
+    <string name="device_browser_add">Добавить выбранные (%1$d)</string>
+    <string name="device_browser_cancel">Отмена</string>
+    <string name="device_browser_history">Импорт в этом диалоге</string>
+    <string name="device_browser_show_files">Просмотр файлов</string>
+    <string name="device_browser_history_hint">Копии из истории могли быть удалены. Проверьте библиотеку файлов.</string>
+    <string name="device_browser_search">Поиск файлов</string>
+    <string name="device_browser_truncated">Результаты могут быть неполными. Для поиска облачных файлов откройте нужную папку.</string>
+    <string name="device_browser_manage">Управление папками</string>
+    <string name="device_browser_no_folders">Добавьте папку, чтобы выбирать файлы на устройстве.</string>
+    <string name="device_browser_no_history">В этом диалоге пока нет импортированных файлов</string>
+    <string name="device_browser_partial">Некоторые объекты могут не отображаться.</string>
+    <string name="device_browser_download">Только файлы верхнего уровня</string>
+</resources>

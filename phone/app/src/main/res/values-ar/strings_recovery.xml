@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">في هواتف OPPO وOnePlus وrealme: افتح خيارات المطور وفعّل «تعطيل مراقبة الأذونات»، ثم حاول مجددًا.</string>
+    <string name="rec_hint_xiaomi">في هواتف Xiaomi وRedmi وPOCO: افتح خيارات المطور وفعّل «تصحيح USB (إعدادات الأمان)»، ثم حاول مجددًا.</string>
+    <string name="rec_hint_generic">ابحث في خيارات المطور عن مفتاح أمان متعلق بتصحيح USB أو مراقبة الأذونات (مثل «تصحيح USB (إعدادات الأمان)» أو «تعطيل مراقبة الأذونات»)، واسمح لتصحيح الأخطاء بمنح الأذونات، ثم حاول مجددًا.</string>
+</resources>

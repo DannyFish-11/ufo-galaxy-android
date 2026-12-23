@@ -1,0 +1,4 @@
+<resources>
+    <string name="pocket_mode_summary">放進口袋自動黑屏防誤觸，做完自動鎖屏</string>
+    <string name="pocket_guard_exit">向右拖動，退出防誤觸</string>
+</resources>

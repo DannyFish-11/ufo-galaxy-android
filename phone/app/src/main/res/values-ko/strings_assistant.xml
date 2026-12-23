@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Mika에게 묻기…</string>
+    <string name="assistant_this_screen">이 화면</string>
+    <string name="assistant_screen_reading">화면을 읽는 중…</string>
+    <string name="assistant_screen_of">%1$s 화면을 함께 보냅니다</string>
+    <string name="assistant_screen_dropped">%1$s 화면은 보내지 않습니다</string>
+    <string name="assistant_screen_blocked">%1$s 화면을 볼 수 없습니다</string>
+    <string name="assistant_screen_remove">보내지 않기</string>
+    <string name="assistant_screen_add">화면 보내기</string>
+    <string name="assistant_share_blocked">%1$s 앱은 아직 Mika와 공유되지 않았습니다</string>
+    <string name="assistant_mic">길게 눌러 말하기, 탭하여 받아쓰기</string>
+    <string name="assistant_role_title">기본 디지털 어시스턴트</string>
+    <string name="assistant_role_on">전원 버튼이나 홈 버튼을 길게 눌러 현재 화면과 함께 Mika를 부릅니다</string>
+    <string name="assistant_role_off">Mika를 기본 디지털 어시스턴트로 설정하면 캡슐 없이 길게 눌러 부를 수 있습니다</string>
+    <string name="assistant_role_held">켜짐</string>
+    <string name="assistant_role_not_held">꺼짐</string>
+    <string name="assistant_role_set_now">내장 도우미로 설정</string>
+    <string name="assistant_role_set_failed">설정하지 못했습니다. 시스템 설정에서 Mika를 선택하세요.</string>
+</resources>

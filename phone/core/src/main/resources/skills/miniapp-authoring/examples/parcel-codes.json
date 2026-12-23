@@ -1,0 +1,49 @@
+{
+  "manifest": {
+    "schema": 1,
+    "name": "取件码面板",
+    "description": "快递通知里的取件码自动记下来，取完划掉",
+    "forMika": "用户问有没有快递没取、取件码是多少时用「待取」；用户说取了时用「取了」。",
+    "tables": {
+      "parcels": {
+        "columns": {
+          "code": {"type": "text", "required": true},
+          "place": {"type": "text"},
+          "picked": {"type": "bool", "default": false},
+          "at": {"type": "time", "default": "now"}
+        }
+      }
+    },
+    "actions": {
+      "add": {"title": "记取件码", "kind": "insert", "table": "parcels"},
+      "pick": {"title": "取了", "kind": "update", "table": "parcels", "params": ["picked"]},
+      "remove": {"title": "删除", "kind": "delete", "table": "parcels"},
+      "pending": {
+        "title": "待取",
+        "kind": "query",
+        "table": "parcels",
+        "filters": {"picked": "picked ="},
+        "orderBy": "at desc",
+        "limit": 100
+      }
+    },
+    "feeds": [
+      {
+        "id": "notice",
+        "title": "快递通知自动记取件码",
+        "on": {"notification": {"apps": [], "match": "取件码[:：\\s]*(?<code>[0-9A-Za-z]+(-[0-9A-Za-z]+)*)"}},
+        "then": "add",
+        "ai": true
+      }
+    ],
+    "uses": ["ai"],
+    "ui": "ui/index.html"
+  },
+  "files": [
+    {
+      "path": "ui/index.html",
+      "content": "<!doctype html>\n<html lang=\"zh\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>取件码面板</title>\n  <link rel=\"stylesheet\" href=\"https://lib.mika.local/1/mika-ui.css\">\n  <script src=\"https://lib.mika.local/1/mika-ui.js\"></script>\n</head>\n<body>\n  <mika-stat label=\"待取\" format=\"number\" query=\"SELECT count(*) FROM parcels WHERE picked = 0\"></mika-stat>\n  <mika-checklist table=\"parcels\" done=\"picked\" label=\"code\" update=\"pick\"></mika-checklist>\n  <mika-form table=\"parcels\" action=\"add\" fields=\"code,place\"></mika-form>\n</body>\n</html>\n"
+    }
+  ],
+  "note": "新建取件码面板"
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_hint">Mika に聞く…</string>
+    <string name="assistant_this_screen">この画面</string>
+    <string name="assistant_screen_reading">画面を読み取り中…</string>
+    <string name="assistant_screen_of">%1$s の画面を送ります</string>
+    <string name="assistant_screen_dropped">%1$s の画面は送りません</string>
+    <string name="assistant_screen_blocked">%1$s の画面を読み取れません</string>
+    <string name="assistant_screen_remove">送らない</string>
+    <string name="assistant_screen_add">画面を送る</string>
+    <string name="assistant_share_blocked">%1$s はまだ Mika に共有されていません</string>
+    <string name="assistant_mic">長押しで話す、タップで文字入力</string>
+    <string name="assistant_role_title">デフォルトのデジタルアシスタント</string>
+    <string name="assistant_role_on">電源ボタンかホームボタンの長押しで、今の画面と一緒に Mika を呼び出せます</string>
+    <string name="assistant_role_off">Mika をデフォルトのデジタルアシスタントにすると、カプセルなしで長押しで呼び出せます</string>
+    <string name="assistant_role_held">オン</string>
+    <string name="assistant_role_not_held">オフ</string>
+    <string name="assistant_role_set_now">内蔵ヘルパーで設定</string>
+    <string name="assistant_role_set_failed">設定できませんでした。システム設定で Mika を選んでください。</string>
+</resources>

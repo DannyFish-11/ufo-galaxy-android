@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">Arama şablonları</string>
+    <string name="call_templates_intro">Sık yaptığınız arama türlerini kaydedin. Arama sayfasında birini seçince hedef doldurulur; bu aramaya göre düzenleyebilirsiniz. Mika\'dan bir şablonu adıyla kullanarak aramasını da isteyebilirsiniz.</string>
+    <string name="call_templates_add">Yeni şablon</string>
+    <string name="call_templates_edit">Şablonu düzenle</string>
+    <string name="call_templates_name">Ad</string>
+    <string name="call_templates_task">Arama ne için</string>
+    <string name="call_templates_scene">Arama türü</string>
+    <string name="call_templates_scene_note">Mika bu tür aramalarda karşı tarafın sık sorduklarına önceden hazırlanır.</string>
+    <string name="call_templates_number">Kayıtlı numara (isteğe bağlı)</string>
+    <string name="call_templates_delete">Şablonu sil</string>
+    <string name="call_templates_delete_confirm">“%1$s” silinsin mi?</string>
+    <string name="call_templates_save_failed">Şablon kaydedilemedi.</string>
+    <string name="call_templates_load_failed">Kayıtlı şablonlar okunamadı, bu yüzden şu anda değiştirilemiyor.</string>
+    <string name="call_scene_none">Diğer</string>
+    <string name="call_scene_restaurant">Restoran</string>
+    <string name="call_scene_salon">Kuaför</string>
+    <string name="call_scene_hotel">Otel</string>
+    <string name="call_scene_delivery">Teslimat</string>
+    <string name="call_scene_clinic">Klinik</string>
+    <string name="call_scene_cancellation">Üyelik iptali</string>
+    <string name="call_scene_repair">Onarım</string>
+    <string name="call_scene_car_service">Araç bakımı</string>
+    <string name="calls_task_template">Şablon</string>
+    <string name="calls_task_template_pick">Seç</string>
+    <string name="calls_task_template_new">Oluştur</string>
+    <string name="calls_task_template_sheet">Bir şablon seçin. Görevi hedefi doldurur ve yine de düzenleyebilirsiniz.</string>
+    <string name="calls_task_template_search">Şablonlarda ara</string>
+    <string name="calls_task_template_manage">Şablonları yönet</string>
+    <string name="calls_task_template_clear_scene">Arama türü kullanma</string>
+    <string name="calls_task_template_replace_title">“%1$s” kullanılsın mı?</string>
+    <string name="calls_task_template_replace_body">Yazdığınız hedef ve notlar bu şablonun göreviyle değiştirilecek.</string>
+    <string name="calls_task_template_replace_number">Numarayı da %1$s olarak değiştir</string>
+    <string name="calls_task_template_use">Kullan</string>
+    <string name="calls_pick_contact">Kişilerden seç</string>
+    <string name="calls_pick_contact_none">Bu telefonda kişi seçici yok. Numarayı elle girin.</string>
+    <string name="calls_pick_contact_unusable">Mika %1$s numarasını arayamaz. Yalnızca 7–15 haneli normal numaralar aranır; acil durum ve kısa numaralar aranmaz.</string>
+</resources>

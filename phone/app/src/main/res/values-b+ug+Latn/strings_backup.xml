@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Zapaslash we sanliq melumat</string>
+    <string name="backup_included_label">Qaysi mezmunlarni öz ichige alidu</string>
+    <string name="backup_included_body">Mulazimet teminligüchiler we achquchlar, söhbetler, xaraktërler, maharetler, eslimiler, xizmet ëqimliri, wezipe ijra xatiriliri, kichik epler we ularning sanliq melumati hem tengshekliri.</string>
+    <string name="backup_excluded_body">Öz ichige almaydu: simsiz sazlash jüplishi (ekirgendin këyin qayta jüplesh kërek), qolayliq mulazimiti almashturghuchi (Android tengshikidin qayta ëchish kërek), qum sanduqi xizmet rayoni we höjjet ambiridiki qoshumche höjjetler. Awaz bolaqlirining hejmi chong bolghachqa zapaslanmaydu, eslige keltürgendin këyin qayta chüshürülidu. Mushu üskünidiki sözlishish ünliri zapasta yoq. Wezipe ijrasida saqlan\'ghan ëkran kesmilirimu zapaslanmaydu.</string>
+    <string name="backup_export">Zapasni chiqirish</string>
+    <string name="backup_export_sub">Shifirlanmaydu, API achquchlirini öz ichige alidu, hembehirlimeng</string>
+    <string name="backup_import">Zapasni ekirish</string>
+    <string name="backup_exported">Zapas saqlandi: %1$d höjjet.</string>
+    <string name="backup_exported_skipped">Zapas saqlandi: %1$d höjjet. %2$d achquchning shifirini yeshkili bolmighachqa, atlap ötüldi.</string>
+    <string name="backup_export_failed">Zapasni saqlighili bolmidi.</string>
+    <string name="backup_export_too_large">Zapas %1$d MB liq chongluq chëkidin ëship ketti, chiqarghili bolmaydu. Emdi kërek bolmaydighan söhbet yaki kichik eplerni öchürüp qayta sinang.</string>
+    <string name="backup_import_failed">Bu zapasni ekirgili bolmidi.</string>
+    <string name="backup_from_newer_app">Bu zapas Mukaning tëximu yëngi neshridin kelgen, awwal yëngilap andin ekiring.</string>
+    <string name="backup_import_too_large">Bu zapas %1$d MB liq chongluq chëkidin ëship ketti, ekirgili bolmaydu.</string>
+    <string name="backup_import_confirm_title">Nöwettiki sanliq melumatni almashturamsiz?</string>
+    <string name="backup_import_confirm_body">Ekirgende bu üskünidiki mewjut sanliq melumat zapastiki mezmun bilen almashturulidu.</string>
+    <string name="backup_replace">Hemmisini almashturush</string>
+    <string name="backup_overwrite_confirm_title">Oxshash namliq höjjetler qapliwëtilsunmu?</string>
+    <string name="backup_overwrite_confirm_body">Ekirgende mushu üskünidiki zapastiki bilen oxshash namliq höjjetler, jümlidin pütün mayilliq höjjiti almashturulidu. Zapasta ep tili belgilen\'gen bolsa, shu tilmu qollinilidu.</string>
+    <string name="backup_overwrite">Ekirish we qaplash</string>
+    <string name="backup_imported_title">Zapas eslige keltürüldi</string>
+    <string name="backup_imported_body">%1$d höjjet eslige keltürüldi.</string>
+    <string name="backup_after_import_body">Mukani qayta ëching, andin simsiz sazlashni qayta jüpleng, qolayliq mulazimitini ëching, axirida zapas ZIP ni öchürüng.</string>
+    <string name="backup_close_app">Mukani taqash</string>
+    <string name="backup_restart_note">Chiqiriwëtishtin burun awwal zapasni chiqiring: API achquchliri we qanal hësabatlirining shifirini peqet mushu qachilanmila yësheleydu.</string>
+    <string name="storage_label">Saqlash boshluqi igilishi</string>
+    <string name="storage_measuring">Hësabliniwatidu…</string>
+    <string name="storage_total">Jem\'iy %1$s</string>
+    <string name="storage_conversations">Söhbetler</string>
+    <string name="storage_runs">Ijra xatiriliri</string>
+    <string name="storage_workspaces">Söhbet xizmet rayonliri</string>
+    <string name="storage_voice_packs">Torsiz awaz bolaqliri</string>
+    <string name="storage_mini_apps">Kichik epler</string>
+    <string name="storage_webview">Tor bet sanliq melumati</string>
+    <string name="storage_traces">Tepsiliy Trace</string>
+    <string name="storage_sandbox">Qum sanduqi ijra muhiti</string>
+    <string name="storage_other">Bashqa</string>
+    <string name="storage_clear_screens">Ëkran kesmilirini öchürüsh</string>
+    <string name="storage_clear_screens_title">Barliq ijra ëkran kesmilirini öchüremsiz?</string>
+    <string name="storage_clear_screens_body">Ijra xatiriliride saqlan\'ghan ëkran körünüshlirining hemmisi öchürülidu, hadisiler we xulasiler saqlap qëlinidu.</string>
+    <string name="storage_clear_web_title">Tor bet sanliq melumatini tazilamsiz?</string>
+    <string name="storage_clear_web_body">Cookie, tor bëket sanliq melumati we ghemlek tazilinidu. Barliq tor bëketlerdin chëkinilidu, Muka ish bëjirgende ishlitidighanlirimu shuning ichide.</string>
+</resources>

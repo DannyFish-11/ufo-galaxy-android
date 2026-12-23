@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>输入框:空着一行 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:22px;max-width:1150px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:#5F6068;margin-bottom:8px;width:300px;line-height:1.5;min-height:36px}
+.phone{width:300px;height:520px;background:#fff;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;justify-content:flex-end}
+.msgs{padding:0 14px 8px;display:flex;flex-direction:column;gap:10px}
+.ub{align-self:flex-end;max-width:80%;background:#EBF3FE;border-radius:16px;padding:9px 13px;font-size:14px;line-height:20px}
+.ans{background:#F4F5F7;border-radius:16px;padding:9px 12px;font-size:14px;line-height:22px;color:#2B2E34}
+.dock{padding:6px 12px 10px}
+.comp{background:#fff;border-radius:24px;box-shadow:0 6px 22px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.07);transition:all .22s ease}
+.one{display:flex;align-items:center;padding:6px 6px 6px 6px;min-height:52px}
+.one .f1{flex:1;padding-left:2px;min-width:0}
+.two{padding:12px 6px 6px}
+.two .f2{padding:0 8px 8px 14px;min-height:30px}
+.row{display:flex;align-items:center}
+.sp{flex:1}
+.ib{width:40px;height:40px;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.send{background:#ECECEF}.send.on{background:#1C1C1E}
+.ph{font-size:15.5px;color:#9A9BA3;white-space:nowrap}
+.txt{font-size:15.5px;color:#1C1C1E}
+.caret{display:inline-block;width:1.5px;height:18px;background:#1C1C1E;vertical-align:-3px;margin:0 1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.kb{margin:10px -12px -10px;height:200px;background:#D5D7DC;position:relative}
+.cand{height:38px;background:#E3E5E9;font-size:14px;color:#5F6068;display:flex;align-items:center;padding-left:14px;letter-spacing:10px}
+.row2{margin-top:34px}
+/* 可以点的那一台 */
+#live .phone{height:560px}
+#live .comp{cursor:text}
+#live textarea{border:0;outline:0;resize:none;font:inherit;font-size:15.5px;line-height:22px;width:100%;background:transparent;color:#1C1C1E}
+.tip{font-size:12px;color:#5F6068;margin-top:8px;width:300px}
+</style></head><body>
+<h1>输入框:空着时一行,要打字时变两行</h1>
+<div class="lead"><ul>
+<li><b>一行</b>:没点进去、也没有字的时候。「＋」、提示字、话筒、发送排成一行,比现在矮约 22dp,对话多露出一截。按住提示字照样能说话。</li>
+<li><b>两行</b>:点进输入框(键盘起来),或者里面已经有字。就是现在的样子:上面一行打字,下面一行按钮;变的时候按钮滑到第二行。</li>
+<li><b>缩回一行</b>:收起键盘、而且没字。有字收起键盘仍保持两行,字不会被挤成一行藏起来。</li>
+<li><b>其他照旧两行</b>:有附件、引用、正在改一条消息、这个对话单独选了模型(「＋」旁的小标签)时,输入框里本来就有东西,保持两行。</li>
+<li>任务在跑、没字时右边是停止键,一行里一样放得下。</li>
+</ul></div>
+<div class="grid">
+<div><div class="cap">现在 · 空着</div><div class="sub">没字也占两行。</div><div class="phone"><div class="msgs"><div class="ub">看看手机现在蓝牙开着没有，只看不改</div><div class="ans">手机现在蓝牙是<b>开着的</b>（ON）。全程只读取、未做任何修改。</div></div><div class="dock"><div class="comp two"><div class="f2"><span class="ph">打字，或按住说话</span></div><div class="row"><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="sp"></span><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg></span><span class="ib send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" color="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div></div></div></div>
+<div><div class="cap">改后 · 空着</div><div class="sub">一行:＋ / 提示 / 话筒 / 发送。</div><div class="phone"><div class="msgs"><div class="ub">看看手机现在蓝牙开着没有，只看不改</div><div class="ans">手机现在蓝牙是<b>开着的</b>（ON）。全程只读取、未做任何修改。</div></div><div class="dock"><div class="comp one"><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div class="f1"><span class="ph">打字，或按住说话</span></div><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg></span><span class="ib send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" color="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div></div></div>
+<div><div class="cap">改后 · 点进去</div><div class="sub">键盘起来,变回两行,光标在第一行。</div><div class="phone"><div class="msgs"><div class="ub">看看手机现在蓝牙开着没有，只看不改</div><div class="ans">手机现在蓝牙是<b>开着的</b>（ON）。全程只读取、未做任何修改。</div></div><div class="dock"><div class="comp two"><div class="f2"><span class="ph"><i class="caret"></i>打字，或按住说话</span></div><div class="row"><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="sp"></span><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg></span><span class="ib send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" color="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div><div class="kb"><div class="cand">我 的 你 好 在 是 不</div></div></div></div></div>
+<div><div class="cap">改后 · 有字</div><div class="sub">两行,发送变黑。收起键盘也保持两行。</div><div class="phone"><div class="msgs"><div class="ub">看看手机现在蓝牙开着没有，只看不改</div><div class="ans">手机现在蓝牙是<b>开着的</b>（ON）。全程只读取、未做任何修改。</div></div><div class="dock"><div class="comp two"><div class="f2"><span class="txt">再看看 WiFi 连的是哪个<i class="caret"></i></span></div><div class="row"><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="sp"></span><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg></span><span class="ib send on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" color="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div></div><div class="kb"><div class="cand">我 的 你 好 在 是 不</div></div></div></div></div>
+</div>
+<div class="grid row2">
+<div><div class="cap">改后 · 任务在跑、没字</div><div class="sub">一行,右边是停止。</div><div class="phone"><div class="msgs"><div class="ub">看看手机现在蓝牙开着没有，只看不改</div><div class="ans">手机现在蓝牙是<b>开着的</b>（ON）。全程只读取、未做任何修改。</div></div><div class="dock"><div class="comp one"><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div class="f1"><span class="ph">打字，或按住说话</span></div><span class="ib "><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg></span><span class="ib "><svg width="24" height="24" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="#1C1C1E"/></svg></span></div></div></div></div>
+
+<div id="live"><div class="cap">试一下(可以点)</div><div class="sub">点输入框 → 变两行、键盘起来;打字 → 发送变黑;点外面空白处 → 没字就缩回一行。</div>
+<div class="phone" id="lp"><div class="msgs">
+<div class="ub">看看手机现在蓝牙开着没有，只看不改</div>
+<div class="ans">手机现在蓝牙是<b>开着的</b>（ON）。全程只读取、未做任何修改。</div></div>
+<div class="dock"><div class="comp one" id="lc"></div><div class="kb" id="lk" style="display:none"><div class="cand">我 的 你 好 在 是 不</div></div></div></div>
+<div class="tip">收起键盘(点手机外的空白处)后,有字就保持两行。</div></div>
+<script>
+const I={plus:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" color="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg>',up0:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" color="#9A9BA3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',up1:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" color="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'};
+let focused=false,text='';
+const lc=document.getElementById('lc'),lk=document.getElementById('lk');
+function render(){
+  const two=focused||text.length>0;
+  const send=`<span class="ib send ${text?'on':''}">${text?I.up1:I.up0}</span>`;
+  const right=`<span class="ib">${I.mic}</span>${send}`;
+  if(!two){lc.className='comp one';lc.innerHTML=`<span class="ib">${I.plus}</span><div class="f1"><span class="ph">打字，或按住说话</span></div>${right}`;}
+  else{lc.className='comp two';lc.innerHTML=`<div class="f2"><textarea id="ta" rows="1" placeholder="打字，或按住说话"></textarea></div><div class="row"><span class="ib">${I.plus}</span><span class="sp"></span>${right}</div>`;
+    const ta=document.getElementById('ta');ta.value=text;
+    ta.oninput=()=>{text=ta.value;ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';const s=lc.querySelector('.send');s.className='ib send '+(text?'on':'');s.innerHTML=text?I.up1:I.up0;};
+    if(focused)setTimeout(()=>{ta.focus();ta.setSelectionRange(text.length,text.length)},0);}
+  lk.style.display=focused?'block':'none';
+}
+lc.addEventListener('mousedown',e=>{if(!focused){focused=true;render();e.preventDefault();}});
+document.addEventListener('mousedown',e=>{if(focused&&!document.getElementById('lp').contains(e.target)){focused=false;render();}});
+render();
+</script>
+
+</div>
+</body></html>

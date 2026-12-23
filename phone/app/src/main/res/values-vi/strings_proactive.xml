@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_title">Đọc thông báo</string>
+    <string name="proactive_switch">Bật</string>
+    <string name="proactive_listener">Trình lắng nghe: %1$s</string>
+    <string name="proactive_state_connected">đã kết nối</string>
+    <string name="proactive_state_unbound">chưa liên kết</string>
+    <string name="proactive_state_unauthorized">không có quyền truy cập thông báo</string>
+    <string name="proactive_open_access">Cấp quyền truy cập</string>
+    <string name="proactive_counts">Hôm nay: đã nhận %1$d / đã giữ %2$d</string>
+    <string name="proactive_inbox">Thông báo gần đây</string>
+    <string name="proactive_inbox_empty">Chưa có gì</string>
+    <string name="proactive_history_more">+%1$d trước đó</string>
+    <string name="proactive_triage_no_model">Chưa thiết lập mô hình. Hãy chọn một mô hình trong Cài đặt › Mô hình trước.</string>
+    <string name="proactive_triage_counts">Đang chờ %1$d · đã đánh giá %2$d · thất bại %3$d · đang chờ hạ nhiệt %4$d</string>
+    <string name="proactive_triage_sending">đang gửi một lô</string>
+    <string name="proactive_triage_state_tokens">Hạn mức token phân loại hôm nay đã dùng hết. Việc phân loại tiếp tục vào ngày mai.</string>
+    <string name="proactive_triage_state_calls">Hạn mức yêu cầu phân loại hôm nay đã dùng hết. Việc phân loại tiếp tục vào ngày mai.</string>
+    <string name="proactive_triage_state_busy">Đang chờ tác vụ đang chạy hoàn thành</string>
+    <string name="proactive_triage_state_unreachable">Không tới được mô hình; sẽ thử lại sau.</string>
+    <string name="proactive_triage_retry">Thử lại các mục thất bại một lần</string>
+    <string name="proactive_triage_budget">Hôm nay %1$s / giới hạn %2$s token, %3$d / %4$d yêu cầu</string>
+    <string name="proactive_triage_ignore">Bỏ qua</string>
+    <string name="proactive_triage_remember">Ghi nhớ</string>
+    <string name="proactive_triage_surface">Đáng xem</string>
+    <string name="proactive_triage_failed">Phân loại thất bại</string>
+    <string name="proactive_triage_newer">nội dung mới, sẽ kiểm tra lại sau</string>
+    <string name="proactive_triage_no_verdict">chưa có quyết định</string>
+    <string name="proactive_triage_capped">ứng dụng này đã đạt giới hạn cảnh báo hôm nay</string>
+    <string name="notice_hint_title">Đáng xem</string>
+    <string name="notice_hint_capsule_desc">Mika, %1$d thông báo đáng xem</string>
+    <string name="notice_hint_entry">Đáng xem (%1$d)</string>
+    <string name="notice_hint_feedback">Đã xem %1$d · đã xử lý trước khi xem %2$d</string>
+    <string name="notice_hint_reason">Lý do: %1$s</string>
+    <string name="notice_talk_title">Thông báo · %1$s</string>
+    <string name="notice_talk_intro">Tôi đã chọn ra %1$d thông báo bạn có thể muốn xem:</string>
+    <string name="notice_talk_more">Còn %1$d thông báo nữa không được liệt kê; mở lại nhắc nhở để xem chúng.</string>
+    <string name="notice_talk_outro">Cho tôi biết bạn muốn tôi xử lý thông báo nào. Chỉ cần trả lời tại đây.</string>
+    <string name="proactive_status_working">Đang hoạt động · %1$d thông báo đã nhận hôm nay</string>
+    <string name="proactive_apps_unreadable">Không tải được danh sách ứng dụng cần đọc, nên hiện không đọc gì cả. Hãy chọn lại các ứng dụng; những gì đã thu thập trước đây không bị ảnh hưởng.</string>
+    <string name="proactive_apps_unsaved">Không lưu được thay đổi đó (bộ nhớ lưu trữ có thể đã đầy). Hãy chọn lại. Nếu bạn chọn “Không đọc”, ứng dụng đó đã không còn được đọc nữa.</string>
+    <string name="proactive_apps_auto_note">Khi bật, các ứng dụng hay nhận tin nhắn đã được chọn sẵn. Bạn có thể đổi.</string>
+    <string name="proactive_footer">Văn bản thông báo được gửi đến mô hình bạn đã chọn; văn bản gốc được lưu mã hóa trên điện thoại, tối đa 2 ngày.</string>
+    <string name="proactive_apps_title">Đọc ứng dụng nào</string>
+    <string name="proactive_apps_search">Tìm ứng dụng</string>
+    <string name="proactive_apps_reading">Đang đọc · %1$d</string>
+    <string name="proactive_apps_others">Ứng dụng khác · %1$d</string>
+    <string name="proactive_apps_none">Bỏ chọn tất cả</string>
+    <string name="proactive_apps_none_body">Các chủ đề và liên hệ biết được từ thông báo của chúng cũng sẽ bị xóa.</string>
+    <plurals name="proactive_apps_count">
+        <item quantity="other">%1$d ứng dụng</item>
+    </plurals>
+    <plurals name="proactive_apps_none_q">
+        <item quantity="other">Ngừng đọc %1$d ứng dụng này?</item>
+    </plurals>
+    <string name="proactive_unauthorized">Chưa có quyền đọc thông báo</string>
+    <string name="proactive_grant">Cấp quyền</string>
+    <string name="proactive_diag_title">Chẩn đoán đọc thông báo</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Резервное копирование и данные</string>
+    <string name="backup_included_label">Что входит</string>
+    <string name="backup_included_body">Провайдеры и ключи, чаты, персоны, навыки, память, рабочие процессы, запуски задач, мини-приложения с их данными и настройки.</string>
+    <string name="backup_excluded_body">Не входит: сопряжение беспроводной отладки (подключите заново после импорта), настройка службы специальных возможностей (включите её снова в настройках Android), изолированная рабочая область и вложения библиотеки файлов. Офлайн-пакеты распознавания речи занимают много места и не сохраняются в резервной копии; скачайте их снова после восстановления. Записи звонков на этом телефоне не включаются. Снимки экрана, сохранённые при выполнении задач, тоже не включаются.</string>
+    <string name="backup_export">Экспортировать резервную копию</string>
+    <string name="backup_export_sub">Без шифрования, содержит ваши API-ключи. Не делитесь им</string>
+    <string name="backup_import">Импортировать резервную копию</string>
+    <string name="backup_exported">Резервная копия сохранена: %1$d файл(ов).</string>
+    <string name="backup_exported_skipped">Резервная копия сохранена: %1$d файл(ов). %2$d ключей не удалось расшифровать, они были пропущены.</string>
+    <string name="backup_export_failed">Не удалось сохранить резервную копию.</string>
+    <string name="backup_export_too_large">Резервная копия больше предела в %1$d МБ, поэтому не была сохранена. Удалите ставшие лишними чаты или мини-приложения и попробуйте снова.</string>
+    <string name="backup_import_failed">Не удалось импортировать эту резервную копию.</string>
+    <string name="backup_from_newer_app">Эта резервная копия создана в более новой версии Mika. Сначала обновите Mika, затем импортируйте её.</string>
+    <string name="backup_import_too_large">Эта резервная копия больше предела в %1$d МБ, поэтому её нельзя импортировать.</string>
+    <string name="backup_import_confirm_title">Заменить текущие данные?</string>
+    <string name="backup_import_confirm_body">При импорте текущие данные на этом устройстве будут заменены содержимым резервной копии.</string>
+    <string name="backup_replace">Заменить всё</string>
+    <string name="backup_overwrite_confirm_title">Перезаписать совпадающие файлы?</string>
+    <string name="backup_overwrite_confirm_body">При импорте локальные файлы, которые также есть в резервной копии, заменяются. Файлы настроек заменяются целиком. Если в резервной копии указан язык приложения, он также будет применён.</string>
+    <string name="backup_overwrite">Импортировать и перезаписать</string>
+    <string name="backup_imported_title">Резервная копия восстановлена</string>
+    <string name="backup_imported_body">Восстановлено файлов: %1$d.</string>
+    <string name="backup_after_import_body">Откройте Mika заново, снова выполните сопряжение отладки по Wi-Fi, включите спецвозможности и в конце удалите ZIP с копией.</string>
+    <string name="backup_close_app">Закрыть Mika</string>
+    <string name="backup_restart_note">Сначала экспортируйте, прежде чем что-либо удалять: ключи API и аккаунты каналов может расшифровать только эта установка.</string>
+    <string name="storage_label">Хранилище</string>
+    <string name="storage_measuring">Подсчёт…</string>
+    <string name="storage_total">Всего %1$s</string>
+    <string name="storage_conversations">Диалоги</string>
+    <string name="storage_runs">Записи запусков</string>
+    <string name="storage_workspaces">Рабочие области диалогов</string>
+    <string name="storage_voice_packs">Офлайн-пакеты голоса</string>
+    <string name="storage_mini_apps">Мини-приложения</string>
+    <string name="storage_webview">Веб-данные</string>
+    <string name="storage_traces">Подробные трассировки</string>
+    <string name="storage_sandbox">Среда песочницы</string>
+    <string name="storage_other">Прочее</string>
+    <string name="storage_clear_screens">Удалить скриншоты</string>
+    <string name="storage_clear_screens_title">Удалить все скриншоты запусков?</string>
+    <string name="storage_clear_screens_body">Экраны, сохранённые в записях запусков, будут удалены. События и сводки останутся.</string>
+    <string name="storage_clear_web_title">Очистить веб-данные?</string>
+    <string name="storage_clear_web_body">Удаляет cookie, данные сайтов и кеш. Вы выйдете со всех сайтов, включая те, которыми Mika пользуется в задачах.</string>
+</resources>

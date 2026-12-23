@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>经别的 AI 说的话 · 在 Mika 里怎么显示 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+h2{font-size:16px;font-weight:600;margin:34px 0 12px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:22px;max-width:1180px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:#5F6068;margin-bottom:8px;width:376px;line-height:1.5;min-height:36px}
+.phone{width:376px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:0 14px 16px;position:relative}
+.phone.flat{padding:0 0 12px;background:#F2F2F6}
+.bar{height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;margin:0 -14px 6px;border-bottom:.5px solid rgba(0,0,0,.06)}
+.flat .bar{margin:0 0 10px;background:#F2F2F6;border:none;position:relative}
+.flat .bar .bk{position:absolute;left:16px;font-weight:400;font-size:20px;color:#1C1C1E}
+.tm{font-size:12px;color:#9A9BA3;text-align:center;margin:6px 0 8px}
+.src{font-size:12px;color:#9A9BA3;text-align:right;margin:2px 4px 4px}
+.ub{position:relative;margin-left:auto;width:fit-content;max-width:80%;background:#EBF3FE;border-radius:16px;padding:9px 13px;font-size:14px;line-height:20px;margin-bottom:10px}
+.mk{font-size:14px;line-height:22px;color:#1C1C1E;margin:0 2px 10px}
+.ans{background:#F4F5F7;border-radius:16px;padding:9px 12px;font-size:14px;line-height:22px;color:#2B2E34;margin-bottom:10px}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden;margin-bottom:10px}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
+.mid{flex:1;min-width:0}
+.title{font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.line{font-size:13px;line-height:18px;color:#5F6068;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clk{font-size:13px;color:#9A9BA3;font-variant-numeric:tabular-nums;flex:none}
+.ft{display:flex;justify-content:space-between;border-top:.5px solid rgba(0,0,0,.07);padding:0 14px}
+.ft span{font-size:13px;line-height:36px;font-weight:500;color:#5F6068}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;position:relative}
+.dot.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;animation:pl 1.6s linear infinite}
+@keyframes pl{from{transform:scale(.5);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.done{display:flex;align-items:center;gap:8px;padding:4px 0 4px 2px;font-size:13px;color:#5F6068;margin-bottom:6px}
+.done .ic{width:18px;height:18px;border-radius:9px;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;flex:none;font-size:11px}
+.composer{margin:14px -2px 0;height:44px;border-radius:22px;background:#F4F5F7;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#9A9BA3}
+/* 来源落在气泡里:文字末尾留出位置,来源贴在右下角,和文字是一体的 */
+.ub .sp{display:inline-block;width:var(--w,62px);height:1px}
+.ub .via{position:absolute;right:11px;bottom:7px;font-size:11px;line-height:14px;color:rgba(28,28,30,.38);letter-spacing:.1px;white-space:nowrap}
+.zoom{display:flex;gap:28px;align-items:flex-end;background:#fff;border-radius:20px;padding:22px 26px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.zoom .col{width:300px}
+.zoom .lb{font-size:12px;color:#8A8B93;margin-bottom:10px}
+.zoom .ub{max-width:100%}
+/* 侧栏 */
+.drawer{width:376px;background:#F7F7F9;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:14px 10px 16px}
+.sec{font-size:12px;color:#9A9BA3;margin:12px 10px 6px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px}
+.it.on{background:#E9E9EE}
+.it .m{flex:1;min-width:0}
+.it .t{font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .s{font-size:12px;line-height:17px;color:#9A9BA3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .s.busy{color:#5F6068}
+.it .w{font-size:12px;color:#9A9BA3;flex:none}
+.new{height:40px;border-radius:12px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08);display:flex;align-items:center;padding:0 14px;font-size:14px;margin:0 4px 4px}
+/* 设置页 */
+.grp{background:#fff;border-radius:14px;margin:0 14px 12px;overflow:hidden}
+.gh{font-size:13px;color:#8A8B93;margin:16px 30px 6px}
+.row{display:flex;align-items:center;min-height:48px;padding:9px 14px;gap:12px;position:relative}
+.row + .row::before{content:'';position:absolute;left:14px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.row .tx{flex:1;min-width:0}
+.row .tt{font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ds{font-size:12px;line-height:17px;color:#8A8B93;margin-top:1px}
+.row .val{font-size:14px;color:#8A8B93}
+.row .chev{color:#C3C4CA;font-size:18px}
+.tog{width:44px;height:26px;border-radius:13px;background:#1C1C1E;position:relative;flex:none}
+.tog::after{content:'';position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff}
+.tog.off{background:#D9D9DE}.tog.off::after{right:auto;left:3px}
+.status{background:#fff;border-radius:14px;margin:0 14px 12px;padding:14px}
+.status .h{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.status .h i{width:8px;height:8px;border-radius:4px;background:#34C759}
+.status .d{font-size:13px;color:#5F6068;margin:6px 0 12px;line-height:1.5}
+.status .b{height:40px;border-radius:12px;background:#1C1C1E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.foot{font-size:12px;color:#8A8B93;margin:4px 30px 0;line-height:1.5}
+.red{outline:2px dashed #E5483D;outline-offset:3px;border-radius:10px}
+.ann{font-size:12px;color:#5F6068;margin-top:8px;width:376px;line-height:1.6}
+.ann b{color:#1C1C1E}
+.old{opacity:.55}
+</style></head><body>
+<h1>经别的 AI 说的话 · 在 Mika 里怎么显示</h1>
+<div class="lead">
+<ul>
+<li><b>背景</b>:claude.ai、Claude Code、Today 这类 AI 现在经 MCP 是「替你跟 Mika 说话」:你的原话进的是一段普通对话,和你在手机上打字是同一条路。所以对话页、侧栏都不用新长相,只差一句<b>这话是从哪来的</b>。</li>
+<li><b>对话页</b>:来源写在<b>气泡里面</b>——文字末尾右下角一行小字「经 Claude」,像聊天软件里的时间那样贴着最后一行,短消息就和文字同一行,不再单独占一行、也不悬在气泡外面。颜色是气泡上的淡墨色,不加图标。只在<b>来源换了</b>的那一句写:Claude 连着说三句只在第一句写;你在手机上插一句(没有小字),Claude 再说时再写。<br>现在「电脑交来」「渠道发来」「定时」也是悬在气泡上方的一行,<b>一起改成这样</b>,整个 App 一种写法。</li>
+<li><b>侧栏</b>:对话行的副标题在没事可写时写「经 Claude」;有事在办时照旧写此刻在办什么(那更要紧)。不加图标、不加颜色。</li>
+<li><b>连接电脑页</b>:「电脑交来的任务」(一张只记开始时间、经哪条路的流水)换成「别的 AI 的对话」:列别的 AI 说过话的对话,点一下打开那段对话。CLI 开的老对话(`mcp-` 开头)也列在这里,写「电脑交来」。清空记录、查看运行过程的弹窗都不要了——对话本身就是记录。</li>
+</ul>
+名字取自对方报的名字:授权过的网页版 AI 用授权时登记的名字(Claude、ChatGPT),填令牌的用它 MCP 握手时报的名字(Claude Code、Today);都没有时写「经别的 AI」。
+</div>
+
+<h2>对话页 · 来源落进气泡</h2>
+<div class="zoom">
+<div class="col"><div class="lb">现在 · 悬在上方,和消息断开</div>
+<div class="src" style="margin-right:2px">经 Claude</div>
+<div class="ub" style="margin-bottom:0">帮我看看明天上午上海到杭州最早的高铁,有二等座的话订上</div></div>
+<div class="col"><div class="lb">改后 · 长消息:贴着最后一行的右下角</div>
+<div class="ub" style="margin-bottom:0">帮我看看明天上午上海到杭州最早的高铁,有二等座的话订上<span class="sp"></span><span class="via">经 Claude</span></div></div>
+<div class="col" style="width:220px"><div class="lb">改后 · 短消息:同一行</div>
+<div class="ub" style="margin-bottom:0">付好了<span class="sp"></span><span class="via">经 Claude</span></div></div>
+</div>
+
+<div class="grid" style="margin-top:24px">
+<div><div class="cap">Claude 开的对话 · 在办</div><div class="sub">第一句的气泡里带「经 Claude」;Mika 的回话、派出去的事和平时一模一样。</div>
+<div class="phone"><div class="bar">明天去杭州的高铁</div>
+<div class="tm">今天 21:06</div>
+<div class="ub">帮我看看明天上午上海到杭州最早的高铁,有二等座的话订上<span class="sp"></span><span class="via">经 Claude</span></div>
+<div class="mk">好,我去 12306 看明天上午的车次,有二等座就订,付款那一步会停下来让你在手机上确认。</div>
+<div class="card">
+<div class="hd"><span class="dot pulse" style="background:#1C1C1E;color:#1C1C1E"></span><div class="mid"><span class="title">订明天上海到杭州的高铁</span><div class="line">查 6:00–12:00 · 二等座</div></div><span class="clk">0:42</span></div>
+<div class="ft"><span>停止</span><span>查看过程 ›</span></div>
+</div>
+<div class="composer">问 Mika</div>
+</div>
+<div class="ann">你在手机上打开这段对话,能直接接着说;Claude 下次看时也看得到你说的。</div>
+</div>
+
+<div><div class="cap">来源换了才写</div><div class="sub">你在手机上插的一句不带;Claude 接着说时那句再带一次。</div>
+<div class="phone"><div class="bar">明天去杭州的高铁</div>
+<div class="ub">帮我看看明天上午上海到杭州最早的高铁,有二等座的话订上<span class="sp"></span><span class="via">经 Claude</span></div>
+<div class="done"><span class="ic">✓</span><span>订明天上海到杭州的高铁 · 停在付款 · 查看过程</span></div>
+<div class="ans">G7301 07:02 开,二等座 73 元,已经提交订单,还差付款:请在手机上打开 12306 完成支付(30 分钟内)。</div>
+<div class="ub">要靠窗的</div>
+<div class="mk">好,我回去把座位换成靠窗再提交。</div>
+<div class="ub">付好了,顺便明早 6 点叫我<span class="sp"></span><span class="via">经 Claude</span></div>
+<div class="mk">好,明早 6:00 叫你。</div>
+<div class="composer">问 Mika</div>
+</div>
+<div class="ann">「要靠窗的」是你在手机上打的,气泡里没有小字。</div>
+</div>
+
+<div><div class="cap">别的入口同样写法</div><div class="sub">电脑交来、渠道发来、定时,都从气泡上方挪进气泡里。</div>
+<div class="phone"><div class="bar">每天的天气</div>
+<div class="tm">今天 07:00</div>
+<div class="ub" style="--w:30px">看看今天上海的天气,要带伞就提醒我<span class="sp"></span><span class="via">定时</span></div>
+<div class="mk">今天上海多云转小雨,午后降水概率 70%,出门带伞。</div>
+<div class="tm">今天 09:12</div>
+<div class="ub" style="--w:56px">帮我把这周的发票整理成表格<span class="sp"></span><span class="via">渠道发来</span></div>
+<div class="mk">好,我把对话里的 6 张发票整理成表格。</div>
+<div class="composer">问 Mika</div>
+</div>
+<div class="ann">字照旧,只是从气泡上方挪进气泡里。</div>
+</div>
+</div>
+
+<h2>侧栏</h2>
+<div class="grid">
+<div><div class="cap">没事在办时写从哪来</div><div class="sub">副标题平时空着;别的 AI 开的对话写「经 Claude」「经 Today」;在办事的行照旧写在办什么。</div>
+<div class="drawer">
+<div class="new">＋ 新对话</div>
+<div class="sec">今天</div>
+<div class="it on"><div class="m"><div class="t">明天去杭州的高铁</div><div class="s busy">订明天上海到杭州的高铁 · 查车次</div></div><span class="w">21:06</span></div>
+<div class="it"><div class="m"><div class="t">周报里的数据</div><div class="s red">经 Today</div></div><span class="w">18:40</span></div>
+<div class="it"><div class="m"><div class="t">把发票整理成表格</div></div><span class="w">15:12</span></div>
+<div class="it"><div class="m"><div class="t">相册里的截图清一下</div><div class="s">经 Claude Code</div></div><span class="w">11:03</span></div>
+<div class="sec">昨天</div>
+<div class="it"><div class="m"><div class="t">下周末的天气</div></div><span class="w">周一</span></div>
+<div class="it"><div class="m"><div class="t">汽水音乐看广告领VIP</div><div class="s">电脑交来</div></div><span class="w">周一</span></div>
+</div>
+<div class="ann">「明天去杭州的高铁」也是 Claude 开的,但正在办事,写在办什么;办完才变回「经 Claude」。按第一句是谁说的定,后面你在手机上接着聊也不变。</div>
+</div>
+</div>
+
+<h2>连接电脑页</h2>
+<div class="grid">
+<div class="old"><div class="cap">现在</div><div class="sub">状态卡下面一行「电脑交来的任务 · 6 条」,点进去是开任务的流水:时间、经哪条路、来源地址、目标前几十个字。</div>
+<div class="phone flat"><div class="bar"><span class="bk">‹</span>连接电脑</div>
+<div class="status"><div class="h"><i></i>电脑能连上 Mika</div><div class="d">最近一次请求:2 分钟前 · 经 Tailscale</div><div class="b">复制给电脑上的 AI</div></div>
+<div class="grp"><div class="row"><div class="tx"><div class="tt">电脑交来的任务</div></div><span class="val">6 条</span><span class="chev">›</span></div></div>
+<div class="gh">在手边</div>
+<div class="grp"><div class="row"><div class="tx"><div class="tt">经 USB 连接</div></div><span class="tog"></span></div><div class="row"><div class="tx"><div class="tt">经 Wi-Fi 连接</div></div><span class="tog off"></span></div></div>
+<div class="gh">在远处</div>
+<div class="grp"><div class="row"><div class="tx"><div class="tt">远程连接</div></div><span class="val">已就绪</span><span class="chev">›</span></div></div>
+</div></div>
+
+<div><div class="cap">改后</div><div class="sub">同一个位置换成「别的 AI 的对话」,行尾写有几段。其余不动。</div>
+<div class="phone flat"><div class="bar"><span class="bk">‹</span>连接电脑</div>
+<div class="status"><div class="h"><i></i>电脑能连上 Mika</div><div class="d">最近一次请求:2 分钟前 · 经 Tailscale</div><div class="b">复制给电脑上的 AI</div></div>
+<div class="grp red"><div class="row"><div class="tx"><div class="tt">别的 AI 的对话</div></div><span class="val">4 段</span><span class="chev">›</span></div></div>
+<div class="gh">在手边</div>
+<div class="grp"><div class="row"><div class="tx"><div class="tt">经 USB 连接</div></div><span class="tog"></span></div><div class="row"><div class="tx"><div class="tt">经 Wi-Fi 连接</div></div><span class="tog off"></span></div></div>
+<div class="gh">在远处</div>
+<div class="grp"><div class="row"><div class="tx"><div class="tt">远程连接</div></div><span class="val">已就绪</span><span class="chev">›</span></div></div>
+</div></div>
+
+<div><div class="cap">点进去</div><div class="sub">新的在前。一行一段对话:标题,下面写经谁、什么时候;点一下回到聊天页打开它。</div>
+<div class="phone flat"><div class="bar"><span class="bk">‹</span>别的 AI 的对话</div>
+<div class="grp">
+<div class="row"><div class="tx"><div class="tt">明天去杭州的高铁</div><div class="ds">经 Claude · 2 分钟前 · 在办 1 件事</div></div><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">周报里的数据</div><div class="ds">经 Today · 今天 18:40</div></div><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">相册里的截图清一下</div><div class="ds">经 Claude Code · 今天 11:03</div></div><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">汽水音乐看广告领VIP</div><div class="ds">电脑交来 · 周一</div></div><span class="chev">›</span></div>
+</div>
+<div class="foot">别的 AI 说过话的对话都在这里,和侧栏里是同一段,删掉就两边都没了。</div>
+</div>
+<div class="ann">一段都没有时只写一句:「还没有别的 AI 跟 Mika 说过话。点上面「复制给电脑上的 AI」把它连上。」入口行在没有时也不藏,好让人知道有这回事。</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="metrics_model">مودېلنىڭ ئويلىنىشى</string>
+    <string name="metrics_observe">ئېكران ئوقۇش</string>
+    <string name="metrics_act">مەشغۇلات</string>
+    <string name="metrics_other">باشقا (كۈتۈش، قايتا سىناش)</string>
+    <string name="metrics_title">ئىجرا ستاتىستىكىسى</string>
+    <string name="metrics_sub">يېقىنقى بىر قانچە قېتىملىق ئىجرانىڭ ۋاقتى، بېرىپ-كېلىش قېتىم سانى ۋە Token</string>
+    <string name="metrics_empty">تېخى ئىجرا ستاتىستىكىسى يوق. مۇكاغا بىر ئىش بۇيرۇسىڭىز، بۇ يەرگە خاتىرىلىنىدۇ.</string>
+    <string name="metrics_note">پەقەت بۇ تېلېفوندىكى يېقىنقى %1$d قېتىملىق ئىجرالا ستاتىستىكا قىلىنىدۇ؛ ۋاقىت مۇكا بىر تەرەپ قىلىشنى باشلىغاندىن تارتىپ ھېسابلىنىدۇ، تۇنجى ئىنكاس — ئۇنىڭ نېمە قىلىۋاتقانلىقى تۇنجى قېتىم كۆرۈنگەن ۋاقىت.</string>
+    <string name="metrics_copy">JSON نى كۆچۈرۈش</string>
+    <string name="metrics_share">JSON نى ھەمبەھىرلەش</string>
+    <string name="metrics_last_10">يېقىنقى 10 قېتىم</string>
+    <plurals name="metrics_runs">
+        <item quantity="one">%1$d قېتىم</item>
+        <item quantity="other">%1$d قېتىم</item>
+    </plurals>
+    <string name="duration_h_m">%1$d سائەت %2$d مىنۇت</string>
+    <string name="metrics_total">جەمئىي %1$s</string>
+    <plurals name="metrics_round_trips">
+        <item quantity="one">مودېل بىلەن %1$d قېتىم بېرىپ-كېلىش</item>
+        <item quantity="other">مودېل بىلەن %1$d قېتىم بېرىپ-كېلىش</item>
+    </plurals>
+    <string name="metrics_first_feedback_at">تۇنجى ئىنكاس %1$s</string>
+    <string name="metrics_retry_wait">بۇنىڭ ئىچىدە قايتا سىناشنى كۈتۈش</string>
+    <string name="metrics_input_tokens">كىرگۈزۈش Token</string>
+    <string name="metrics_output_tokens">چىقىرىش Token</string>
+    <string name="usage_cached">غەملەككە ماس كەلگىنى</string>
+    <string name="metrics_no_usage">ئىشلىتىش مىقدارى مەلۇم قىلىنمىدى</string>
+    <string name="metrics_all_calls">بارلىق لوگىكىلىق چاقىرىشلار</string>
+    <string name="metrics_all_http_calls">بارلىق HTTP تەلەپلىرى</string>
+    <plurals name="metrics_all_calls_value">
+        <item quantity="one">%1$d قېتىم (يان يول چاقىرىشلىرى ۋە قايتا سىناشلارنى ئۆز ئىچىگە ئالىدۇ)</item>
+        <item quantity="other">%1$d قېتىم (يان يول چاقىرىشلىرى ۋە قايتا سىناشلارنى ئۆز ئىچىگە ئالىدۇ)</item>
+    </plurals>
+    <string name="metrics_steps">قەدەم سانى</string>
+    <string name="metrics_observe_act">ئېكران ئوقۇش / مەشغۇلات</string>
+    <string name="metrics_observe_act_value">%1$d قېتىم / %2$d قېتىم</string>
+    <string name="metrics_counted">ستاتىستىكا قىلىنغىنى</string>
+    <plurals name="metrics_n_runs">
+        <item quantity="one">%1$d قېتىملىق ئىجرا</item>
+        <item quantity="other">%1$d قېتىملىق ئىجرا</item>
+    </plurals>
+    <string name="metrics_success_rate">پۈتتۈرۈش نىسبىتى</string>
+    <string name="metrics_success_value">%1$s (%2$d/%3$d)</string>
+    <string name="metrics_median_time">ۋاقىتنىڭ ئوتتۇرا قىممىتى</string>
+    <string name="metrics_median_feedback">تۇنجى ئىنكاسنىڭ ئوتتۇرا قىممىتى</string>
+    <string name="metrics_avg_round_trips">مودېل بىلەن ئوتتۇرىچە بېرىپ-كېلىش</string>
+    <string name="metrics_avg_round_trips_value">%1$s قېتىم</string>
+    <string name="metrics_avg_tokens">ئوتتۇرىچە Token</string>
+    <plurals name="metrics_copied">
+        <item quantity="one">%1$d قېتىملىق ئىجرانىڭ خۇلاسىسى كۆچۈرۈلدى</item>
+        <item quantity="other">%1$d قېتىملىق ئىجرانىڭ خۇلاسىسى كۆچۈرۈلدى</item>
+    </plurals>
+    <string name="metrics_export_failed">چىقارغىلى بولمىدى، سانلىق مەلۇمات بەك چوڭ بولۇشى مۇمكىن، كىچىكرەك دائىرىنى تاللاپ سىناپ بېقىڭ.</string>
+    <string name="metrics_where_time">ۋاقىتنىڭ نەگە سەرپ بولغانلىقىنى كۆرۈش</string>
+    <string name="metrics_overview">ئومۇمىي ئەھۋال</string>
+    <string name="metrics_time_split">ۋاقىت نەگە سەرپ بولدى</string>
+    <string name="metrics_export">چىقىرىش</string>
+    <plurals name="metrics_summary_of">
+        <item quantity="one">بۇ %1$d قېتىملىق ئىجرانىڭ خۇلاسىسى</item>
+        <item quantity="other">بۇ %1$d قېتىملىق ئىجرانىڭ خۇلاسىسى</item>
+    </plurals>
+    <string name="metrics_summary_sub">ھەر قېتىمغا بىر تۈر، ئېلىپ ئۆزىڭىز تەھلىل قىلسىڭىز بولىدۇ</string>
+    <plurals name="chat_steps_n">
+        <item quantity="one">%1$d قەدەم</item>
+        <item quantity="other">%1$d قەدەم</item>
+    </plurals>
+</resources>

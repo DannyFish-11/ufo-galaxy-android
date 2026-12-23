@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">ضبط تماس‌ها روی این گوشی</string>
+    <string name="calls_recording_note">به‌طور پیش‌فرض خاموش است. در تماس‌های هوش مصنوعی صدای طرف مقابل و هوش مصنوعی را ضبط می‌کند، صدا را فقط رمزگذاری‌شده روی همین گوشی نگه می‌دارد و هرگز بارگذاری نمی‌کند. ضبط را از سابقهٔ تماس پخش یا حذف کنید؛ حذف تماس ضبط آن را هم حذف می‌کند. در بسیاری از جاها پیش از ضبط باید به طرف مقابل اطلاع دهید؛ مطمئن شوید که اجازه دارید.</string>
+    <string name="calls_recording_play">پخش ضبط</string>
+    <string name="calls_recording_stop">توقف</string>
+    <string name="calls_recording_delete">حذف ضبط</string>
+</resources>

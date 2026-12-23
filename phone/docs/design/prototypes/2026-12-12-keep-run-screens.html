@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>设置：「保留运行截图」改成「保存操作截图」，去掉说明</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:900px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.card+.card{margin-top:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.r .t{flex:1}
+.r .v{font-size:14.5px;color:#8A8B92}
+.r .c{color:#B0B1B7;font-size:20px}
+.cardnote{font-size:12.5px;color:#8A8B92;line-height:1.6;padding:10px 20px 14px;background:#F7F7F9}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sw{width:46px;height:28px;border-radius:14px;background:#1C1C1E;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#fff}
+.hl{background:#FFF7D6}
+.notes{margin-top:30px;max-width:900px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes li{margin-left:18px}
+</style></head><body>
+<h1>设置：「保留运行截图」→「保存操作截图」</h1>
+<p class="lead">现在的说明「运行记录会留下 Mika 读到的屏幕画面」读起来绕。定稿：标题改成「保存操作截图」，去掉说明文字，图标换成相机；开关默认开着（本来就是），行为不动。黄底是改了的地方。</p>
+<div class="row" id="row"></div>
+<div class="notes"><ul>
+<li><b>标题</b>：「保留运行截图」→「保存操作截图」。「运行」是内部说法，「操作」对应用户看到的 Mika 在手机上点来点去。</li>
+<li><b>说明</b>：去掉。</li>
+<li><b>默认</b>：开着（代码里一直默认开，不用改）。关掉后不再保存、已存的删掉，这个行为不变。</li>
+<li><b>图标</b>：「眼睛划掉」换成相机。</li>
+<li>13 种语言一起改，删掉不再用的说明文字。</li>
+</ul></div>
+<script>
+const I={
+ archive:'<path d="M4 7h16v3H4z"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9M10 14h4"/>',
+ eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6A17 17 0 0 0 2.5 12c1 1.5 4.5 6 9.5 6a9.6 9.6 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+ camera:'<path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/>',
+ box:'<path d="M4 7h16v3H4z"/><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/>',
+};
+const ic=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const row=(k,t,v,cls='')=>`<div class="r ${cls}">${ic(k)}<div class="t">${t}</div>${v?`<span class="v">${v}</span><span class="c">›</span>`:''}</div>`;
+const group=(icon,title,note,hl)=>`<div class="lab">数据与隐私</div><div class="card">${row('box','备份与数据','x')}${row('archive','自动归档对话','已关闭')}<div class="r ${hl?'hl':''}">${ic(icon)}<div class="t">${title}</div><div class="sw"></div></div>${note?`<div class="cardnote">${note}</div>`:''}</div><div class="lab">系统</div><div class="card">${row('box','高级','x')}</div>`.replace(/<span class="v">x<\/span>/g,'');
+const before=group('eyeoff','保留运行截图','运行记录会留下 Mika 读到的屏幕画面，方便事后查看。关掉后不再保存，已存的也会删掉。',false);
+const after=group('camera','保存操作截图','',true);
+document.getElementById('row').innerHTML=
+ `<div class="col"><h3>现在</h3><div class="phone"><div class="top">设置</div>${before}</div></div>`+
+ `<div class="col"><h3>改后</h3><div class="phone"><div class="top">设置</div>${after}</div></div>`;
+</script>
+</body></html>

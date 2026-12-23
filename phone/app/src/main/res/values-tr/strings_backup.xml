@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">Yedekleme ve veriler</string>
+    <string name="backup_included_label">Neler dahil</string>
+    <string name="backup_included_body">Sağlayıcılar ve anahtarlar, sohbetler, kişilikler, beceriler, bellek, iş akışları, görev çalıştırmaları, mini uygulamalar ve verileri ve ayarlar.</string>
+    <string name="backup_excluded_body">Dahil değildir: kablosuz hata ayıklama eşleştirmesi (içe aktardıktan sonra yeniden eşleştirin), erişilebilirlik hizmeti ayarı (Android Ayarları\'nda yeniden açın), korumalı çalışma alanı ve dosya kitaplığı ekleri. Çevrimdışı ses paketleri büyük olduğu için yedeklenmez; geri yükledikten sonra yeniden indirin. Bu telefondaki arama kayıtları dahil edilmez. Görev çalıştırmalarıyla kaydedilen ekran görüntüleri de dahil edilmez.</string>
+    <string name="backup_export">Yedeği dışa aktar</string>
+    <string name="backup_export_sub">Şifrelenmez ve API anahtarlarınızı içerir. Paylaşmayın</string>
+    <string name="backup_import">Yedeği içe aktar</string>
+    <string name="backup_exported">Yedek kaydedildi: %1$d dosya.</string>
+    <string name="backup_exported_skipped">Yedek kaydedildi: %1$d dosya. %2$d anahtarın şifresi çözülemedi ve dışarıda bırakıldı.</string>
+    <string name="backup_export_failed">Yedek kaydedilemedi.</string>
+    <string name="backup_export_too_large">Yedek %1$d MB sınırını aştığı için kaydedilmedi. Artık ihtiyacınız olmayan sohbetleri veya mini uygulamaları silip yeniden deneyin.</string>
+    <string name="backup_import_failed">Bu yedek içe aktarılamadı.</string>
+    <string name="backup_from_newer_app">Bu yedek Mika\'nın daha yeni bir sürümünden geliyor. İçe aktarmadan önce Mika\'yı güncelleyin.</string>
+    <string name="backup_import_too_large">Bu yedek %1$d MB sınırını aştığı için içe aktarılamıyor.</string>
+    <string name="backup_import_confirm_title">Mevcut veriler değiştirilsin mi?</string>
+    <string name="backup_import_confirm_body">İçe aktarma, bu cihazdaki mevcut verileri yedeğin içeriğiyle değiştirir.</string>
+    <string name="backup_replace">Tümünü değiştir</string>
+    <string name="backup_overwrite_confirm_title">Eşleşen dosyaların üzerine yazılsın mı?</string>
+    <string name="backup_overwrite_confirm_body">İçe aktarma, yedekte de bulunan yerel dosyaları değiştirir. Tercih dosyaları bütünüyle değiştirilir. Yedekte uygulama dili belirtilmişse bu dil de uygulanır.</string>
+    <string name="backup_overwrite">İçe aktar ve üzerine yaz</string>
+    <string name="backup_imported_title">Yedek geri yüklendi</string>
+    <string name="backup_imported_body">%1$d dosya geri yüklendi.</string>
+    <string name="backup_after_import_body">Mika\'yı yeniden açın, kablosuz hata ayıklamayı yeniden eşleyin, erişilebilirliği tekrar açın ve son olarak yedek ZIP\'i silin.</string>
+    <string name="backup_close_app">Mika\'yı kapat</string>
+    <string name="backup_restart_note">Kaldırmadan önce dışa aktarın: API anahtarlarını ve kanal hesaplarını yalnızca bu kurulum açabilir.</string>
+    <string name="storage_label">Depolama</string>
+    <string name="storage_measuring">Hesaplanıyor…</string>
+    <string name="storage_total">Toplam %1$s</string>
+    <string name="storage_conversations">Sohbetler</string>
+    <string name="storage_runs">Çalıştırma kayıtları</string>
+    <string name="storage_workspaces">Sohbet çalışma alanları</string>
+    <string name="storage_voice_packs">Çevrimdışı ses paketleri</string>
+    <string name="storage_mini_apps">Mini uygulamalar</string>
+    <string name="storage_webview">Web verileri</string>
+    <string name="storage_traces">Ayrıntılı izler</string>
+    <string name="storage_sandbox">Sandbox ortamı</string>
+    <string name="storage_other">Diğer</string>
+    <string name="storage_clear_screens">Ekran görüntülerini sil</string>
+    <string name="storage_clear_screens_title">Tüm çalıştırma ekran görüntüleri silinsin mi?</string>
+    <string name="storage_clear_screens_body">Çalıştırma kayıtlarında saklanan ekranlar silinir. Olaylar ve özetler kalır.</string>
+    <string name="storage_clear_web_title">Web verileri temizlensin mi?</string>
+    <string name="storage_clear_web_body">Çerezleri, site verilerini ve önbelleği temizler. Mika\'nın görevlerde kullandıkları dahil tüm sitelerden çıkış yaparsınız.</string>
+</resources>

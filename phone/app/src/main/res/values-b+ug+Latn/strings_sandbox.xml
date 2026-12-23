@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="install_check">Üskünini tekshürüsh</string>
+    <string name="install_extract">Bolaqni yëshish</string>
+    <string name="install_configure">Seplesh</string>
+    <string name="install_skills">Maharet qolyazmilirini mas qedemlesh</string>
+    <string name="install_interrupted">Qachilash üzülüp qaldi, qayta sinisingiz bolidu</string>
+    <string name="install_checksum">Höjjet tekshürüsh netijisi mas kelmidi</string>
+    <string name="install_unpack_failed">Ijra muhitining boliqini yëshish meghlup boldi, Mukani qayta qachilang: %1$s</string>
+    <string name="install_unsupported">Bu üsküne qollimaydu (arm64 kërek)</string>
+    <string name="install_no_space">Bosh orun %1$d MB gha yetmeydu (%2$d MB qaldi)</string>
+    <string name="install_cannot_start">Ijra muhitini qozghatqili bolmidi: %1$s</string>
+    <string name="install_exit_code">Chëkinish kodi %1$d</string>
+    <string name="install_no_client">mika buyruqi kem (qachilash boliqi toluq emes)</string>
+    <string name="sandbox_resetting">Eslige qayturuluwatidu</string>
+    <string name="sandbox_reset_failed">Eslige qayturush meghlup boldi: %1$s</string>
+    <string name="sandbox_incomplete">Ijra muhiti höjjetliri toluq emes, tengshek ← aliy din eslige qayturghili bolidu</string>
+    <string name="sandbox_not_finished">Qachilash tamamlanmidi, qayta sinisingiz bolidu</string>
+    <string name="sandbox_network">Qolyazmining torgha ulinishigha ijazet bërish</string>
+    <string name="sandbox_network_sub">Matëriyal izdiyeleydu, höjjetnimu sirtqa eweteleydu</string>
+    <string name="sandbox_isolation_unavailable">Bu üskünide qolyazmining torgha ulinishini chekligili bolmaydu: peqet «qolyazmining torgha ulinishigha ijazet bërish» ëchilghandila, Muka höjjet bir terep qilalaydu we qolyazma ijra qilalaydu</string>
+    <string name="sandbox_reset_title">Ijra muhitini eslige qayturamsiz?</string>
+    <string name="sandbox_reset_body">Muka höjjet bir terep qilish we qolyazma ijra qilishqa ishlitidighan ijra muhiti hemde her qaysi söhbetlerde hasil qilin\'ghan höjjetler (siz qoshumche qilghan höjjetlernimu öz ichige alidu) öchürülidu, andin aptomatik qayta teyyarlinidu. Söhbet xatirisi we tengshekler tesirge uchrimaydu.</string>
+    <string name="sandbox_broken">Teyyarliq tamamlanmidi: %1$s</string>
+    <string name="sandbox_reset_sub">Mesile chiqqanda ishlitilidu: öchürülgendin këyin aptomatik qayta teyyarlinidu</string>
+    <string name="sandbox_reset">Ijra muhitini eslige qayturush</string>
+    <string name="reset">Eslige qayturush</string>
+</resources>

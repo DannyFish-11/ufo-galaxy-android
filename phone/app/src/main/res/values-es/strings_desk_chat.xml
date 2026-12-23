@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">Añadido a «%1$s»</string>
+    <string name="desk_tool_answered">Respondido en «%1$s»</string>
+    <string name="desk_tool_cancelled">Cancelado: «%1$s»</string>
+    <string name="desk_reply_failed">No pude responder ahora. ¿Lo repites?</string>
+    <string name="desk_thinking">Pensando</string>
+    <string name="desk_phase_running">En marcha</string>
+    <string name="desk_phase_queued">En cola</string>
+    <string name="desk_phase_queued_at">En cola · n.º %1$d</string>
+    <string name="desk_phase_needs_you">Te necesita</string>
+    <string name="desk_phase_done">Hecho</string>
+    <string name="desk_phase_failed">No salió</string>
+    <string name="desk_phase_cancelled">Cancelado</string>
+    <string name="desk_tray_expand">Mostrar tareas</string>
+    <string name="desk_tray_collapse">Ocultar tareas</string>
+    <string name="chat_time_yesterday">Ayer %1$s</string>
+    <string name="desk_need_choose">Elige una · %1$s</string>
+    <string name="desk_need_answer">Necesita tu respuesta · %1$s</string>
+    <string name="desk_need_takeover">Toma el control · %1$s</string>
+    <string name="desk_need_handle">Te necesita · %1$s</string>
+    <string name="desk_need_choose_foot">¿Ninguna? Escribe abajo o mantén pulsado para hablar.</string>
+    <string name="desk_need_answer_foot">Escribe abajo o mantén pulsado para hablar.</string>
+    <string name="desk_need_takeover_foot">Cuando termines en la pantalla, sigo yo.</string>
+    <string name="desk_need_stop">Detener esta tarea</string>
+    <string name="desk_tray_stop">Detener</string>
+    <string name="chat_menu_tasks">Tareas de este chat</string>
+    <string name="desk_tasks_empty">Aún no se ha encargado ninguna tarea en este chat.</string>
+    <string name="desk_card_earlier">%1$d pasos anteriores</string>
+    <string name="desk_card_detail">Ver proceso ›</string>
+    <string name="desk_pill_many">%1$d en curso</string>
+    <string name="desk_pill_waiting">· %1$d te necesitan</string>
+    <string name="desk_card_preparing">Preparando</string>
+</resources>

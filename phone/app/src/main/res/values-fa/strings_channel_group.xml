@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">سرورها و گروه‌ها</string>
+    <string name="channel_group_allow_title">اجازه پاسخ به منشن در سرور و گروه</string>
+    <string name="channel_group_anyone_title">اجازه به همه هنگام منشن</string>
+    <string name="channel_group_anyone_sub">دیگران فقط می‌توانند گفتگو کنند؛ نمی‌توانند از گوشی یا اطلاعات شخصی شما استفاده کنند.</string>
+    <string name="channel_group_phone_others_title">اجازه اجرای کارهای گوشی برای دیگران</string>
+    <string name="channel_group_phone_warn_title">به دیگران اجازه کنترل گوشی بدهید؟</string>
+    <string name="channel_group_phone_warn_body">هر کسی در گروه که Mika را منشن کند می‌تواند روی گوشی شما برنامه باز کند، کار انجام دهد و نتیجه را ببیند، و Mika ممکن است اطلاعات ذخیره‌شده شما را برای او به کار ببرد. فقط در گروه‌های کوچک و مورد اعتماد روشن کنید. پیام‌های گروه هرگز قفل صفحه را باز نمی‌کنند.</string>
+    <string name="channel_group_phone_warn_confirm">اجازه دادن</string>
+    <string name="channel_group_setup_title">راهنمای تنظیم برای سرورها و گروه‌ها</string>
+</resources>

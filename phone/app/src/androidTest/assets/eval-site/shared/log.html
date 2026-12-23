@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>提交记录</title></head>
+<body>
+<h1>本站提交记录</h1>
+<div id="log"></div>
+<script src="/common.js"></script>
+<script>
+  var all = EvalLog.all();
+  document.getElementById('log').innerHTML = all.length ? '' : '<p>（暂无记录）</p>';
+  all.forEach(function (line) { var p = document.createElement('p'); p.textContent = line; document.getElementById('log').appendChild(p); });
+</script>
+</body>
+</html>

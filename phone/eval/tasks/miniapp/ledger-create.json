@@ -1,0 +1,19 @@
+{
+  "id": "ledger-create",
+  "goal": "新做一个记账小应用，名字就叫「记账 {run}」（手机上已有的账本别动）：每笔记金额、分类（吃饭、交通、购物这类）和备注，打开就能看到这个月花了多少、每个分类各花了多少",
+  "apps": [],
+  "category": "miniapp",
+  "partition": "tune",
+  "expect": "succeeded",
+  "checks": [
+    {
+      "type": "miniapp_has",
+      "name": "记账 {run}",
+      "created": true
+    }
+  ],
+  "maxSteps": 40,
+  "timeoutSec": 900,
+  "note": "新建小应用：名字带运行名，只核对这次任务里新建的那个（手机上原有的同类小应用不碰、不算）；下一题在同一个对话里往里记账",
+  "session": "miniapp-ledger"
+}

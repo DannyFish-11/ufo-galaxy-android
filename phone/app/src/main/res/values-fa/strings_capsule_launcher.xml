@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capsule_arc_ask_screen">پرسیدن درباره این صفحه</string>
+    <string name="capsule_arc_talk">صحبت</string>
+    <string name="capsule_arc_type">تایپ</string>
+    <string name="capsule_arc_hide">پنهان کردن</string>
+    <string name="capsule_arc_open_shortcuts">باز کردن میان‌برها</string>
+    <string name="capsule_arc_new_chat">گفتگوی جدید</string>
+    <string name="capsule_arc_voice_call">تماس صوتی</string>
+    <string name="capsule_arc_teach">آموزش به میکا</string>
+    <string name="capsule_arc_open_mika">باز کردن میکا</string>
+    <string name="capsule_arc_progress">دیدن پیشرفت · %1$s</string>
+    <string name="capsule_arc_result">دیدن نتیجه · %1$s · %2$s</string>
+    <string name="capsule_arc_progress_untitled">دیدن پیشرفت</string>
+    <string name="capsule_arc_result_untitled">دیدن نتیجه · %1$s</string>
+    <string name="capsule_arc_kept_page">دیدن صفحه پس‌زمینه</string>
+    <plurals name="capsule_arc_notices">
+        <item quantity="one">دیدن یادآوری‌ها · %1$d</item>
+        <item quantity="other">دیدن یادآوری‌ها · %1$d</item>
+    </plurals>
+    <string name="capsule_arc_saved_send">همین حالا بفرست</string>
+    <string name="capsule_arc_saved_fill">اول پر کن، بعد بفرست</string>
+    <string name="capsule_arc_saved_empty">هنوز کار ذخیره‌شده‌ای نیست</string>
+    <string name="capsule_arc_saved_add">در میکا اضافه کن</string>
+    <string name="capsule_arc_talk_foot">وقتی حرفت تمام شد خودش می‌فرستد · برای فرستادن فوری روی کپسول بزن</string>
+    <string name="capsule_entries_title">میان‌برهای کپسول</string>
+    <string name="capsule_entries_auto">خودکار نمایش داده می‌شوند</string>
+    <string name="capsule_entries_status">دیدن پیشرفت / دیدن نتیجه</string>
+    <string name="capsule_entries_status_detail">بالای همه، وقتی کاری در جریان است یا تازه تمام شده</string>
+    <string name="capsule_entries_hide_detail">همیشه پایین</string>
+    <string name="capsule_entries_auto_foot">Mika این دو را خودش قرار می‌دهد و نمی‌توان آن‌ها را عوض یا حذف کرد.</string>
+    <string name="capsule_entries_fixed">چهار میان‌بر شما</string>
+    <string name="capsule_entries_fixed_foot">روی یک ردیف بزنید تا با میان‌بر دیگری عوض شود. دستگیره را بکشید تا ترتیب را تغییر دهید.</string>
+    <string name="capsule_entries_swap">عوض کردن «%1$s» با</string>
+    <string name="capsule_entries_deleted">کار ذخیره‌شدهٔ حذف‌شده</string>
+    <string name="capsule_entries_deleted_detail">فعلاً «%1$s» جای آن نمایش داده می‌شود. بزنید تا میان‌بر دیگری انتخاب کنید.</string>
+    <string name="capsule_entries_hold_to_talk">نگه داشتن کپسول برای صحبت</string>
+    <string name="capsule_entries_hold_to_talk_foot">وقتی خاموش است، نگه داشتن کپسول کاری نمی‌کند. «صحبت» در میان‌برها همچنان کار می‌کند.</string>
+</resources>

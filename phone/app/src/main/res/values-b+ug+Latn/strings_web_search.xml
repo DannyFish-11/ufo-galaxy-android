@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_search_title">Tor bet izdesh</string>
+    <string name="web_search_sub">Mukaning tordin matëriyal izdishige yol qoyidu</string>
+    <string name="web_search_sub_google">Gemini asasiy modëlining özidiki izdesh ishlitilidu</string>
+    <string name="web_search_sub_you">Achquch toldurmisingiz künige 100 qëtim heqsiz</string>
+    <string name="web_search_sub_key">API achquchi kërek</string>
+    <string name="web_search_sub_deepseek">Söhbet bilen achquchni ortaq ishletkili bolidu</string>
+    <string name="web_search_sub_ollama">API achquchi kërek, heqsiz hësabatmu bolidu</string>
+    <string name="web_search_sub_searxng">Özi qurghan ewrishke adrësini toldurung, JSON chiqirishni ëchish kërek</string>
+    <string name="web_search_provider">Izdesh mulazimiti</string>
+    <string name="web_search_searxng_url">Ewrishke adrësi</string>
+    <string name="web_search_api_key_required">API achquchi (choqum toldurulidu)</string>
+    <string name="web_search_missing_key">%1$s ni ishlitish üchün API achquchi kërek.</string>
+    <string name="web_search_get_key">API achquchigha ërishish</string>
+    <string name="web_search_api_key">API achquchi (ixtiyariy)</string>
+    <string name="web_search_invalid_endpoint">Sürüshtürüsh paramëtiri yoq HTTP yaki HTTPS tor adrësini kirgüzüng.</string>
+    <string name="web_search_action">Tor bet izdesh</string>
+    <string name="web_search_google_unavailable_provider">Google izdeshke asaslinishni %1$s da ishletkili bolmaydu, uninggha Gemini asasiy modëli kërek.</string>
+    <string name="web_search_google_unavailable_none">Google izdeshke asaslinish üchün «Tengshek › Modël» de Gemini asasiy modëlini seplesh kërek.</string>
+    <string name="web_search_google_unavailable_value">Ishletkili bolmaydu</string>
+    <string name="web_search_google_needs_gemini">Asasiy modëlni Gemini gha almashturghandin këyin ishletkili bolidu</string>
+</resources>

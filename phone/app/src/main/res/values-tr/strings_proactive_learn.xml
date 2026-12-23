@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="proactive_learn_state">Bekleyen %1$d · bellekte %2$d</string>
+    <string name="proactive_learn_state_budget">Bugünün bildirim okuma bütçesi tükendi. Öğrenme yarın devam eder.</string>
+    <string name="proactive_learn_state_store">Konu deposu şu an açılamıyor. Daha sonra tekrar deneyecek.</string>
+    <string name="proactive_learn_state_sending">bir grup gönderiliyor</string>
+    <string name="proactive_learn_last">son öğrenme %1$s</string>
+    <string name="proactive_learn_never">henüz bir şey öğrenilmedi</string>
+    <string name="proactive_learn_apps">Öğrenilecek uygulamalar</string>
+    <string name="proactive_learn_feed">Yakalanan %1$d · öğrenilen %2$d · gruplar %3$d (başarısız %4$d) · tutulan konu %5$d, reddedilen %6$d</string>
+    <string name="proactive_learn_contacts_feed">Kişiler %1$d · adlar %2$d · tutulan kişi kaydı %3$d, reddedilen %4$d</string>
+</resources>

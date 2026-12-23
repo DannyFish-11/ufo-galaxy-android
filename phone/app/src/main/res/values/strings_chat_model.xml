@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_model_chip_follow">Default</string>
+    <string name="chat_model_sheet_title">Main model for this chat</string>
+    <string name="chat_model_sheet_note">Applies to the next task in this chat. A running task keeps its model.</string>
+    <string name="chat_model_follow_note">Main model: %1$s</string>
+    <string name="chat_model_follow_none">No main model selected</string>
+    <string name="chat_model_group_members">%1$d members</string>
+    <string name="chat_model_more">More models</string>
+    <string name="chat_model_unavailable">This choice is no longer available; the next task follows Settings.</string>
+    <string name="chat_model_switch">Change model</string>
+    <string name="chat_model_reset">Use default</string>
+    <string name="chat_thinking_switch">Thinking effort</string>
+    <string name="chat_thinking_title">Thinking effort for this chat</string>
+    <string name="chat_thinking_note">Applies to the next task in this chat. Default follows the main model\'s effort in Settings.</string>
+</resources>

@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>任务卡片 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+h2{font-size:16px;font-weight:600;margin:34px 0 12px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:22px;max-width:1150px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:#5F6068;margin-bottom:8px;width:376px;line-height:1.5;min-height:36px}
+.phone{width:376px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:16px 14px 18px}
+.ub{margin-left:auto;width:fit-content;max-width:80%;background:#EBF3FE;border-radius:16px;padding:9px 13px;font-size:14px;line-height:20px;margin-bottom:10px}
+.ans{background:#F4F5F7;border-radius:16px;padding:9px 12px;font-size:14px;line-height:22px;color:#2B2E34;margin-bottom:10px}
+/* 卡片 */
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden}
+.card.need{box-shadow:0 0 0 1px #FF9F0A}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
+.mid{flex:1;min-width:0}
+.t1{display:flex;align-items:center;gap:6px}
+.title{font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11px;font-weight:500;padding:0 7px;border-radius:6px;line-height:18px;flex:none}
+.line{font-size:13px;line-height:18px;color:#5F6068;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line.warn{color:#B86E00}
+.clk{font-size:13px;color:#9A9BA3;font-variant-numeric:tabular-nums;flex:none}
+.chev{flex:none;width:16px;height:16px}
+.ft{display:flex;justify-content:space-between;border-top:.5px solid rgba(0,0,0,.07);padding:0 14px}
+.ft span{font-size:13px;line-height:36px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;position:relative}
+.dot.pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;animation:pl 1.6s linear infinite}
+@keyframes pl{from{transform:scale(.5);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.radio{width:16px;height:16px;border-radius:8px;border:2px solid #0A7CFF;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 3px rgba(10,124,255,.18)}
+.radio i{width:8px;height:8px;border-radius:4px;background:#0A7CFF}
+.steps{padding:0 14px 8px 14px}
+.st{display:flex;gap:10px;align-items:flex-start;position:relative;padding:3px 0}
+.st .sd{width:6px;height:6px;border-radius:3px;background:#C7C8CE;margin:7px 1px 0;flex:none}
+.st.cur .sd{background:#1C1C1E}
+.st .tx{flex:1;font-size:13px;line-height:20px;color:#5F6068}
+.st.cur .tx{color:#1C1C1E}
+.st .tm{font-size:12px;color:#9A9BA3;line-height:20px;font-variant-numeric:tabular-nums}
+.earlier{font-size:12px;color:#9A9BA3;padding:0 0 2px 17px}
+.q{margin:0 14px 10px;background:#F4F5F7;border-radius:12px;padding:10px 12px}
+.q .qt{font-size:13px;line-height:19px;color:#1C1C1E;margin-bottom:8px}
+.q .bt{display:flex;gap:8px}
+.q .bt span{font-size:13px;padding:6px 14px;border-radius:15px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.q .bt span.pri{background:#1C1C1E;color:#fff;box-shadow:none}
+.done{display:flex;align-items:center;gap:8px;padding:4px 0 4px 2px;font-size:13px;color:#5F6068}
+.done .ic{width:18px;height:18px;border-radius:9px;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;flex:none}
+.done .f{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{font-size:13px;line-height:20px;color:#2B2E34;background:#F4F5F7;border-radius:16px;padding:9px 12px;margin-top:6px}
+.ann{font-size:12px;color:#5F6068;margin-top:8px;width:376px;line-height:1.6}
+.ann b{color:#1C1C1E}
+.strike{color:#E5483D}
+</style></head><body>
+<h1>任务卡片:少重复、少颜色,写它实际在做什么</h1>
+<div class="lead"><ul>
+<li><b>第二行只写此刻在做什么</b>:不再退回你的原话(上面气泡就是这句,标题又是它的缩写)。还没开始做写「正在准备」。</li>
+<li><b>步骤写实际动作</b>:「打开 淘宝」「搜索 AirPods 4」「看了 商品页」,和「运行过程」页同一套说法;不再是模型边做边说的长句。</li>
+<li><b>颜色只留一处</b>:去掉蓝色圆环和蓝色「在办」标签,只留一个黑色呼吸小圆点;要你处理时才变橙(点、描边、那一行字)。「停止」改成灰字。</li>
+<li><b>箭头只在有步骤时出现</b>:没有步骤时没东西可展开,不放箭头。</li>
+<li><b>办完那一行也去掉彩色、去掉步数和用时</b>:✓ / ✕ 都是灰底灰字,只写名字和结局(长名字也不会把结局挤掉);结论交给下面的回话,停下的交代(上一个提交)接在后面。</li>
+</ul></div>
+
+<h2>在做 · 展开(最常看到的样子)</h2>
+<div class="grid">
+<div><div class="cap">现在</div><div class="sub">原话重复三遍;蓝圈+蓝标签+红停止三种颜色;步骤是模型的长句。</div>
+<div class="phone">
+<div class="ub">淘宝和拼多多比比 AirPods 4 哪家便宜</div>
+<div class="ans">我来帮你在淘宝和拼多多上搜一下 AirPods 4 的价格,对比哪家便宜。已经在搜了,稍等一下给你对比结果。</div>
+<div class="card">
+<div class="hd"><span class="radio"><i></i></span><div class="mid"><div class="t1"><span class="title">比价 AirPods 4 淘宝vs拼多多</span><span class="chip" style="background:rgba(10,124,255,.1);color:#0A7CFF">在办</span></div>
+<div class="line">我来帮你对比。先说明一下:拼多多 App 目前没装在这台手机上,我会先用淘宝 A…</div></div>
+<span class="clk">0:56</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M7 14l5-5 5 5"/></svg></div>
+<div class="steps"><div class="st cur"><span class="sd" style="background:#0A7CFF"></span><span class="tx">我来帮你对比。先说明一下:拼多多 App 目前没装在这台手机上,我会先用淘宝 A</span><span class="tm">0:17</span></div></div>
+<div class="ft"><span style="color:#E5483D">停止</span><span style="color:#5F6068">查看过程 ›</span></div>
+</div></div></div>
+
+<div><div class="cap">改后</div><div class="sub">一个呼吸的黑点;第二行是此刻这一步;展开看最近几步的实际动作。</div>
+<div class="phone">
+<div class="ub">淘宝和拼多多比比 AirPods 4 哪家便宜</div>
+<div class="ans">我来帮你在淘宝和拼多多上搜一下 AirPods 4 的价格,对比哪家便宜。已经在搜了,稍等一下给你对比结果。</div>
+<div class="card">
+<div class="hd"><span class="dot pulse" style="background:#1C1C1E;color:#1C1C1E"></span><div class="mid"><div class="t1"><span class="title">比价 AirPods 4 淘宝vs拼多多</span></div>
+<div class="line">在淘宝看 AirPods 4 商品页</div></div>
+<span class="clk">0:56</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M7 14l5-5 5 5"/></svg></div>
+<div class="steps">
+<div class="st"><span class="sd"></span><span class="tx">打开 淘宝</span><span class="tm">0:17</span></div>
+<div class="st"><span class="sd"></span><span class="tx">搜索「AirPods 4」</span><span class="tm">0:31</span></div>
+<div class="st"><span class="sd"></span><span class="tx">看了 搜索结果 · 价格从低到高</span><span class="tm">0:44</span></div>
+<div class="st cur"><span class="sd"></span><span class="tx">在淘宝看 AirPods 4 商品页</span><span class="tm">0:52</span></div>
+</div>
+<div class="ft"><span style="color:#5F6068">停止</span><span style="color:#5F6068">查看过程 ›</span></div>
+</div></div></div>
+</div>
+
+<h2>其他几种状态(改后)</h2>
+<div class="grid">
+<div><div class="cap">刚开始</div><div class="sub">还没有任何一步:写「正在准备」,没有箭头。</div>
+<div class="phone"><div class="card">
+<div class="hd"><span class="dot pulse" style="background:#1C1C1E;color:#1C1C1E"></span><div class="mid"><div class="t1"><span class="title">比价 AirPods 4 淘宝vs拼多多</span></div>
+<div class="line">正在准备</div></div><span class="clk">0:03</span></div>
+<div class="ft"><span style="color:#5F6068">停止</span><span style="color:#5F6068">查看过程 ›</span></div>
+</div></div>
+<div class="ann">现在这里写的是你的原话「淘宝和拼多多比比 AirPods 4 哪家便宜」,而且有个点了没反应的箭头。</div></div>
+
+<div><div class="cap">收起</div><div class="sub">点卡头收起:只剩两行和底部按钮。</div>
+<div class="phone"><div class="card">
+<div class="hd"><span class="dot pulse" style="background:#1C1C1E;color:#1C1C1E"></span><div class="mid"><div class="t1"><span class="title">比价 AirPods 4 淘宝vs拼多多</span></div>
+<div class="line">打开 拼多多</div></div><span class="clk">1:20</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg></div>
+<div class="ft"><span style="color:#5F6068">停止</span><span style="color:#5F6068">查看过程 ›</span></div>
+</div></div></div>
+
+<div><div class="cap">排队</div><div class="sub">灰色静止的点,第二行写排第几。</div>
+<div class="phone"><div class="card">
+<div class="hd"><span class="dot" style="background:#C7C8CE"></span><div class="mid"><div class="t1"><span class="title">查一下明天北京天气</span></div>
+<div class="line">排队中 · 前面还有 1 件</div></div></div>
+<div class="ft"><span style="color:#5F6068">停止</span><span style="color:#5F6068">查看过程 ›</span></div>
+</div></div></div>
+</div>
+
+<div class="grid" style="margin-top:24px">
+<div><div class="cap">要你处理</div><div class="sub">唯一带颜色的状态:橙点、橙描边、橙字;问题和按钮在卡里。</div>
+<div class="phone"><div class="card need">
+<div class="hd"><span class="dot pulse" style="background:#FF9F0A;color:#FF9F0A"></span><div class="mid"><div class="t1"><span class="title">比价 AirPods 4 淘宝vs拼多多</span></div>
+<div class="line warn">拼多多没装,要先装上吗?</div></div><span class="clk">1:42</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg></div>
+<div class="q"><div class="qt">这台手机上没有拼多多。要我先去应用商店装上,还是只比淘宝和拼多多网页版?</div>
+<div class="bt"><span class="pri">先装上</span><span>用网页版</span></div></div>
+<div class="ft"><span style="color:#5F6068">停止</span><span style="color:#5F6068">查看过程 ›</span></div>
+</div></div></div>
+
+<div><div class="cap">办完 · 停下 · 没办成</div><div class="sub">收成一行:名字和结局,都是灰的;步数、用时进「查看过程」看。结论在下面的回话里。</div>
+<div class="phone">
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">比价 AirPods 4 淘宝vs拼多多 · 办好了</span><span>查看过程</span></div>
+<div class="note">淘宝最低 ¥1,099(官方旗舰店),拼多多百亿补贴 ¥999,拼多多便宜 ¥100。</div>
+<div style="height:14px"></div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span class="f">比价 AirPods 4 淘宝vs拼多多 · 已停止</span><span>查看过程</span></div>
+<div class="note">停下前:淘宝已经搜到 AirPods 4,最低 ¥1,099(官方旗舰店);拼多多还没开始看。</div>
+<div style="height:14px"></div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span><span class="f">订明早去上海的高铁 · 没办成</span><span>查看过程</span></div>
+</div>
+<div class="ann">现在办好了是绿 ✓、没办成是红 ✕。改后都用灰,结局写在这一行的字里;没办成的原因和做到哪,由下面前台那句回话说清楚。</div></div>
+</div>
+</body></html>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_credential">画面ロックの認証情報</string>
+    <string name="device_access_pin_saved">PIN を保存済み · タップで置き換え</string>
+    <string name="device_access_password_saved">パスワードを保存済み · タップで置き換え</string>
+    <string name="device_access_blocked">ロック解除を一時停止中 · このスマホで認証情報をもう一度確認して保存してください</string>
+    <string name="device_access_clear">保存した認証情報を削除</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">パスワード</string>
+    <string name="device_access_value">認証情報</string>
+    <string name="device_access_value_hint">現在の画面ロックを入力</string>
+    <string name="device_access_repeat">確認</string>
+    <string name="device_access_repeat_hint">もう一度入力</string>
+    <string name="device_access_pin_hint">現在使っている 4～16 桁の PIN を入力してください。失敗したあとにもう一度保存すると、1 回だけ試行できるようになります。</string>
+    <string name="device_access_password_hint">現在使っている 4～64 文字のパスワードを入力してください。使えるのは英字、数字、スペース、一般的な ASCII 記号です。それ以外の文字とパターンロックには対応していません。</string>
+    <string name="device_access_save_failed">保存できませんでした。スマホのストレージを確認して、もう一度お試しください。</string>
+    <string name="device_local_title">画面をつけてロック解除</string>
+    <string name="device_local_sub">スマホがロック中でも、Mika 自身のタスク、チャットアプリやパソコンから届いたタスクを続けられます</string>
+    <string name="device_virtual_display_title">ロック中も仮想画面で操作</string>
+    <string name="device_virtual_display_sub">タスクは、画面を点けたりロックを解除したりせず、Mika の非表示の仮想画面で続けられます</string>
+    <string name="device_local_credential_missing">ロック画面のパスワードが未保存です。タップして保存</string>
+    <string name="device_local_unlock_failed">タスクがスマホのスリープ解除またはロック解除をできませんでした。自分でロックを解除するか、設定 › スマホの操作 で「画面をつけてロック解除」スイッチと保存済みの画面ロックの認証情報を確認してください。</string>
+    <string name="device_unlock_keys_refused">タスクは画面ロックの PIN／パスワード画面まで進みましたが、Android が Mika のキー入力を拒否したため、何も入力されていません。入力ミスとは扱われず、次のタスクでもう一度試します。%1$s</string>
+    <string name="device_local_unlock_paused">自動ロック解除は一時停止中です。設定 › スマホの操作 で画面ロックの認証情報をもう一度保存すると再開します。</string>
+    <string name="device_access_unlock_unsupported">この端末では利用できません · Android 13 未満では画面ロックの PIN やパスワードを自動入力できないため、ロック中は自動実行できません。先に手動でロックを解除してください</string>
+</resources>

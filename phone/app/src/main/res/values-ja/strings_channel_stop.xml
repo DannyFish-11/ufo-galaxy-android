@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">このチャットのタスクを %1$d 件停止しました。</string>
+    <string name="channel_stop_none">このチャットで実行中または待機中のタスクはありません。</string>
+</resources>

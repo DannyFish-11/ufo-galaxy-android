@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_stop_reply">Bu sohbetteki %1$d görev durduruldu.</string>
+    <string name="channel_stop_none">Bu sohbette çalışan veya sırada bekleyen görev yok.</string>
+</resources>

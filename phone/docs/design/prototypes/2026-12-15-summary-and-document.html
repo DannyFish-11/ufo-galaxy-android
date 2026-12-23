@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>不截断：长结果是摘要 + 文档，进展用原话 · demo</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 60px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+h2{font-size:16px;font-weight:600;margin:34px 0 12px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:22px;max-width:1180px;line-height:1.75}
+.lead b{color:#1C1C1E}.lead ul{padding-left:18px}
+.grid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:#5F6068;margin-bottom:8px;width:376px;line-height:1.5;min-height:36px}
+.phone{width:376px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:0 14px 16px;position:relative}
+.bar{height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;margin:0 -14px 6px;border-bottom:.5px solid rgba(0,0,0,.06);position:relative}
+.bar .l,.bar .r{position:absolute;top:0;height:48px;display:flex;align-items:center}
+.bar .l{left:14px}.bar .r{right:14px}
+.ub{margin-left:auto;width:fit-content;max-width:80%;background:#EBF3FE;border-radius:16px;padding:9px 13px;font-size:14px;line-height:20px;margin-bottom:10px}
+.ans{background:#F4F5F7;border-radius:16px;padding:9px 12px;font-size:14px;line-height:22px;color:#2B2E34;margin-bottom:10px}
+.ans p+p{margin-top:8px}
+.ans b{font-weight:600;color:#1C1C1E}
+.ans ol{padding-left:18px}
+.fade{position:relative;max-height:330px;overflow:hidden}
+.fade::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(244,245,247,0),#F4F5F7)}
+.more{font-size:12px;color:#9A9BA3;text-align:center;margin:-4px 0 10px}
+.done{display:flex;align-items:center;gap:8px;padding:4px 0 4px 2px;font-size:13px;color:#5F6068;margin-bottom:6px}
+.done .ic{width:18px;height:18px;border-radius:9px;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;flex:none}
+.done .f{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1);padding:12px 14px;margin-bottom:10px}
+.tile{width:36px;height:36px;border-radius:10px;background:#F0F0F3;display:flex;align-items:center;justify-content:center;flex:none}
+.fn{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm{font-size:12px;color:#9A9BA3;margin-top:2px}
+.composer{margin:14px -2px 0;height:44px;border-radius:22px;background:#F4F5F7;display:flex;align-items:center;padding:0 16px;font-size:14px;color:#9A9BA3}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 0 0 .5px rgba(0,0,0,.08);overflow:hidden;margin-bottom:10px}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
+.mid{flex:1;min-width:0}
+.title{font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.line{font-size:13px;line-height:18px;color:#5F6068;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line.wrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.clk{font-size:13px;color:#9A9BA3;font-variant-numeric:tabular-nums;flex:none}
+.dot{width:8px;height:8px;border-radius:4px;flex:none;position:relative;background:#1C1C1E;color:#1C1C1E}
+.dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;animation:pl 1.6s linear infinite}
+@keyframes pl{from{transform:scale(.5);opacity:.7}to{transform:scale(1.4);opacity:0}}
+.steps{padding:0 14px 8px 14px}
+.st{display:flex;gap:10px;align-items:flex-start;padding:3px 0}
+.st .sd{width:6px;height:6px;border-radius:3px;background:#C7C8CE;margin:7px 1px 0;flex:none}
+.st.cur .sd{background:#1C1C1E}
+.st .tx{flex:1;font-size:13px;line-height:20px;color:#5F6068}
+.st.cur .tx{color:#1C1C1E}
+.st .t{font-size:12px;color:#9A9BA3;line-height:20px;font-variant-numeric:tabular-nums}
+.ft{display:flex;justify-content:space-between;border-top:.5px solid rgba(0,0,0,.07);padding:0 14px}
+.ft span{font-size:13px;line-height:36px;font-weight:500;color:#5F6068}
+.red{outline:2px dashed #E5483D;outline-offset:3px;border-radius:10px}
+/* 文档查看器 */
+.doc{padding:8px 4px 4px;font-size:14px;line-height:23px;color:#2B2E34}
+.doc h3{font-size:19px;line-height:27px;font-weight:600;color:#1C1C1E;margin:4px 0 6px}
+.doc h4{font-size:15px;font-weight:600;color:#1C1C1E;margin:14px 0 6px}
+.doc .meta{font-size:12px;color:#9A9BA3;margin-bottom:10px}
+.doc table{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0}
+.doc td,.doc th{border-bottom:.5px solid #E8E8EC;padding:6px 4px;text-align:left;line-height:1.45}
+.doc th{color:#5F6068;font-weight:500}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.12);padding:8px 0 14px}
+.grab{width:36px;height:4px;border-radius:2px;background:#D9D9DE;margin:0 auto 8px}
+.sr{display:flex;align-items:center;gap:14px;padding:13px 20px;font-size:15px}
+.sr small{display:block;font-size:12px;color:#9A9BA3;margin-top:1px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+/* 文件页 */
+.grp{font-size:12px;color:#9A9BA3;margin:10px 4px 6px}
+.lst{background:#fff;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:.5px solid rgba(0,0,0,.06)}
+.li:last-child{border-bottom:none}
+.ann{font-size:12px;color:#5F6068;margin-top:8px;width:376px;line-height:1.6}
+.ann b{color:#1C1C1E}
+table.cmp{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:12px;overflow:hidden}
+.cmp td,.cmp th{padding:7px 12px;text-align:left;border-bottom:.5px solid #E8E8EC;vertical-align:top;line-height:1.5}
+.cmp th{background:#F7F7F9;font-weight:600}
+</style></head><body>
+<h1>不截断：长结果是「摘要 + 文档」，进展用原话</h1>
+<div class="lead"><ul>
+<li><b>问题</b>：长报告整段塞进对话，一屏一屏往下翻；交给前台和别的 AI 时又被截成 1800 字的碎片。进展一行删掉了引号里的内容、截到 40 字，「打开「12306」」只剩「打开」。</li>
+<li><b>改法</b>：给人看的永远是一段读得完的话（结论、要点、要你做的事）；内容多的，Mika 另写一份文档，挂在这条回答下面。<b>长不长、要不要成文档，由 Mika 自己判断，不设字数线。</b>进展照 Mika 写的原话显示。</li>
+<li><b>文档放在 Mika 里</b>：对话里一张文件卡片，侧栏「文件」也列着，点开在 Mika 里看；你点分享、或者说「存到手机」，才放进手机的「下载」文件夹。</li>
+</ul></div>
+
+<h2>一、长结果</h2>
+<div class="grid">
+<div><div class="cap">现在</div><div class="sub">整份对比直接写进回答，十几屏；接着问「第 5 趟几点到」，前台手上只有前 1800 字。</div>
+<div class="phone"><div class="bar">北京到上海周五怎么走</div>
+<div class="ub">对比一下这周五北京到上海的高铁和机票，早上走</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">对比周五京沪高铁和机票 · 办好了</span><span>查看过程</span></div>
+<div class="red"><div class="ans fade">
+<p><b>12 月 19 日（周五）北京 → 上海，早上出发</b></p>
+<p><b>高铁（北京南 → 上海虹桥）</b></p>
+<ol><li>G1 · 07:00–11:29 · 二等座 662 元 · 有票</li><li>G3 · 07:20–12:08 · 二等座 553 元 · 有票</li><li>G101 · 07:43–13:30 · 二等座 553 元 · 余 8 张</li><li>G105 · 08:12–13:58 · 二等座 553 元 · 有票</li><li>G5 · 08:30–13:01 · 二等座 662 元 · 有票</li><li>G107 · 08:55–14:40 · 二等座 553 元 · 有票</li></ol>
+<p><b>机票（首都 / 大兴 → 虹桥 / 浦东）</b></p>
+<ol><li>MU5138 · 07:30–09:40 · 经济舱 620 元（含税）</li><li>CA1501 · 08:00–10:15 · 经济舱 780 元</li></ol>
+</div></div>
+<div class="more">……往下还有十几屏</div>
+<div class="composer">问 Mika</div>
+</div></div>
+
+<div><div class="cap">改后</div><div class="sub">回答只说结论和要点；完整对比是一份文档，挂在回答下面。</div>
+<div class="phone"><div class="bar">北京到上海周五怎么走</div>
+<div class="ub">对比一下这周五北京到上海的高铁和机票，早上走</div>
+<div class="done"><span class="ic"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5F6068" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="f">对比周五京沪高铁和机票 · 办好了</span><span>查看过程</span></div>
+<div class="ans"><p>早上走，<b>G3 07:20 二等座 553 元</b>最合适：12:08 到虹桥，比坐飞机加上去机场、候机的时间还快一点，便宜 67 元。</p>
+<p>赶时间就坐 <b>G1 07:00</b>，11:29 到，662 元。最便宜的航班是 MU5138 07:30，620 元，但要 5 点多出门。</p>
+<p>12 趟高铁和 9 个航班的时间、价格、余票都整理在文档里。</p></div>
+<div class="file"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><div class="mid"><div class="fn">周五京沪高铁和机票对比.md</div><div class="fm">8.4 KB · 文档</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="composer">问 Mika</div>
+</div></div>
+
+<div><div class="cap">改后 · 接着问</div><div class="sub">前台整篇读过文档，问文档里的哪一条都答得上，不再「只看到前 1800 字」。</div>
+<div class="phone"><div class="bar">北京到上海周五怎么走</div>
+<div class="ans"><p>早上走，<b>G3 07:20 二等座 553 元</b>最合适……</p></div>
+<div class="file"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><div class="mid"><div class="fn">周五京沪高铁和机票对比.md</div><div class="fm">8.4 KB · 文档</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9BA3" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="ub">有没有 9 点以后、二等座还有票的</div>
+<div class="ans">有 4 趟：G111 09:05（13:43 到）、G7 09:00（13:28 到，商务座才有票，二等座没了）、G113 09:20 和 G15 09:30，二等座都还有票，都是 553 元。最快的是 G15，13:58 到。</div>
+<div class="composer">问 Mika</div>
+</div></div>
+</div>
+<div class="ann" style="width:auto;max-width:1150px">短的事照旧一句话答完，不会每次都出文档：「蓝牙关了没」就是「蓝牙已关」。要不要成文档，Mika 按内容判断：报告、清单、表格、整理好的资料、代码这类你会留着看的，才单独成文档。</div>
+
+<h2>二、打开文档、存到手机</h2>
+<div class="grid">
+<div><div class="cap">点文件卡片：在 Mika 里打开</div><div class="sub">Mika 自带的文档查看器，表格、标题照常显示。右上角分享。</div>
+<div class="phone"><div class="bar"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>周五京沪高铁和机票对比<span class="r"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/></svg></span></div>
+<div class="doc"><h3>周五（12 月 19 日）北京 → 上海</h3><div class="meta">早上出发 · 查于 12 月 15 日 22:40 · 余票随时会变</div>
+<h4>高铁（北京南 → 上海虹桥）</h4>
+<table><tr><th>车次</th><th>出发–到达</th><th>二等座</th><th>余票</th></tr>
+<tr><td>G1</td><td>07:00–11:29</td><td>662</td><td>有</td></tr>
+<tr><td>G3</td><td>07:20–12:08</td><td>553</td><td>有</td></tr>
+<tr><td>G101</td><td>07:43–13:30</td><td>553</td><td>8 张</td></tr>
+<tr><td>G105</td><td>08:12–13:58</td><td>553</td><td>有</td></tr>
+<tr><td>G5</td><td>08:30–13:01</td><td>662</td><td>有</td></tr></table>
+<h4>机票</h4>
+<table><tr><th>航班</th><th>出发–到达</th><th>经济舱</th></tr>
+<tr><td>MU5138</td><td>07:30–09:40</td><td>620</td></tr>
+<tr><td>CA1501</td><td>08:00–10:15</td><td>780</td></tr></table></div>
+</div></div>
+
+<div><div class="cap">点分享</div><div class="sub">这时候才会放进手机的「下载」文件夹，或者直接发给别人。</div>
+<div class="phone" style="height:520px"><div class="bar">周五京沪高铁和机票对比</div>
+<div class="doc"><h3>周五（12 月 19 日）北京 → 上海</h3><div class="meta">早上出发 · 查于 12 月 15 日 22:40</div></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div>
+<div class="sr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><div>存到手机<small>放进「下载/Mika」，别的 App 也能打开</small></div></div>
+<div class="sr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/></svg><div>分享给…<small>微信、邮件、其他 App</small></div></div>
+</div>
+</div></div>
+
+<div><div class="cap">侧栏「文件」</div><div class="sub">Mika 写的文档和你给它的文件都在这里，标着来自哪段对话。</div>
+<div class="phone"><div class="bar"><span class="l"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>文件</div>
+<div class="grp">今天</div>
+<div class="lst">
+<div class="li"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><div class="mid"><div class="fn">周五京沪高铁和机票对比.md</div><div class="fm">8.4 KB · 北京到上海周五怎么走</div></div></div>
+<div class="li"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><div class="mid"><div class="fn">本月信用卡账单整理.md</div><div class="fm">3.1 KB · 帮我整理账单</div></div></div>
+</div>
+<div class="grp">更早</div>
+<div class="lst">
+<div class="li"><div class="tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 15l4-4 4 4 3-3 5 5"/></svg></div><div class="mid"><div class="fn">步数截图.png</div><div class="fm">412 KB · 截今天的步数</div></div></div>
+</div>
+</div></div>
+</div>
+
+<h2>三、进展用原话</h2>
+<div class="grid">
+<div><div class="cap">现在</div><div class="sub">每一行删掉引号里的内容再截到 40 字，最要紧的 App 名、车次、日期都没了。</div>
+<div class="phone"><div class="bar">北京到上海周五怎么走</div>
+<div class="ub">对比一下这周五北京到上海的高铁和机票，早上走</div>
+<div class="card red">
+<div class="hd"><span class="dot"></span><div class="mid"><span class="title">对比周五京沪高铁和机票</span><div class="line">打开 ，查 的航班</div></div><span class="clk">2:14</span></div>
+<div class="steps">
+<div class="st"><span class="sd"></span><span class="tx">打开</span><span class="t">0:06</span></div>
+<div class="st"><span class="sd"></span><span class="tx">查 北京南到上海虹桥 12 月 19 日的车次…</span><span class="t">0:31</span></div>
+<div class="st cur"><span class="sd"></span><span class="tx">打开 ，查 的航班</span><span class="t">2:02</span></div>
+</div>
+<div class="ft"><span>停止</span><span>查看过程 ›</span></div>
+</div>
+<div class="composer">问 Mika</div>
+</div></div>
+
+<div><div class="cap">改后</div><div class="sub">照 Mika 写的原话；当前这一行最多折两行，步骤一步不少（这里只画最近几步，往上滑是更早的）。</div>
+<div class="phone"><div class="bar">北京到上海周五怎么走</div>
+<div class="ub">对比一下这周五北京到上海的高铁和机票，早上走</div>
+<div class="card">
+<div class="hd"><span class="dot"></span><div class="mid"><span class="title">对比周五京沪高铁和机票</span><div class="line wrap">打开「航旅纵横」，查 12 月 19 日北京飞上海、早上起飞的航班</div></div><span class="clk">2:14</span></div>
+<div class="steps">
+<div class="st"><span class="sd"></span><span class="tx">打开「12306」</span><span class="t">0:06</span></div>
+<div class="st"><span class="sd"></span><span class="tx">查北京南到上海虹桥 12 月 19 日的车次，记下 12 点前出发的 12 趟</span><span class="t">0:31</span></div>
+<div class="st cur"><span class="sd"></span><span class="tx">打开「航旅纵横」，查 12 月 19 日北京飞上海、早上起飞的航班</span><span class="t">2:02</span></div>
+</div>
+<div class="ft"><span>停止</span><span>查看过程 ›</span></div>
+</div>
+<div class="composer">问 Mika</div>
+</div></div>
+</div>
+
+<h2>看不见、但一起改的</h2>
+<table class="cmp">
+<tr><th></th><th>现在</th><th>改后</th></tr>
+<tr><td>前台拿到的结果</td><td>截到 1800 字，标「[truncated]」，要按偏移一段一段读</td><td>摘要 + 文档；追问细节时整篇读文档</td></tr>
+<tr><td>接着上一件做新的</td><td>把上一件的全文贴过去</td><td>把文档放进新任务的工作区</td></tr>
+<tr><td>做过的步骤</td><td>内存里最多 60 步，更早的丢掉；任务板只列最近 3 条</td><td>以运行记录为准，一步不丢；前台按「上次看到哪」看新进展</td></tr>
+<tr><td>交文件</td><td>一律导出到手机「下载/Mika」</td><td>先放进这段对话；导出是你点分享或明说时才做</td></tr>
+<tr><td>长不长</td><td>写死的 1800 / 12000 / 40 字</td><td>不设字数线，Mika 按内容判断</td></tr>
+</table>
+<div class="ann" style="width:auto;max-width:1150px;margin-top:14px"><b>不变的</b>：短回答的样子、任务卡片的结构（在做、排队、要你处理、办完收成一行）、「查看过程」页（本来就读运行记录，每一步都在）、图片和音视频照旧在对话里显示。</div>
+</body></html>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">الخوادم والمجموعات</string>
+    <string name="channel_group_allow_title">السماح بالإشارة في الخوادم والمجموعات</string>
+    <string name="channel_group_anyone_title">السماح للجميع عند الإشارة</string>
+    <string name="channel_group_anyone_sub">يمكن للآخرين الدردشة فقط؛ لا يمكنهم استخدام هاتفك أو معلوماتك الشخصية.</string>
+    <string name="channel_group_phone_others_title">السماح للآخرين بمهام الهاتف</string>
+    <string name="channel_group_phone_warn_title">السماح للآخرين بالتحكم بهاتفك؟</string>
+    <string name="channel_group_phone_warn_body">أي عضو في المجموعة يذكر Mika سيتمكن من فتح التطبيقات وتنفيذ المهام على هاتفك ورؤية النتائج، وقد يستخدم Mika معلوماتك المحفوظة من أجله. شغّل هذا فقط في مجموعات صغيرة تثق بها. رسائل المجموعات لا تفتح قفل شاشتك أبدًا.</string>
+    <string name="channel_group_phone_warn_confirm">سماح</string>
+    <string name="channel_group_setup_title">طريقة الإعداد للخوادم والمجموعات</string>
+</resources>

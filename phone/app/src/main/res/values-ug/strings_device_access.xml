@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_access_credential">ئېكران قۇلۇپى كىملىك ئۇچۇرى</string>
+    <string name="device_access_pin_saved">PIN ساقلاندى · ئالماشتۇرۇش ئۈچۈن بۇ يەرنى چېكىڭ</string>
+    <string name="device_access_password_saved">پارول ساقلاندى · ئالماشتۇرۇش ئۈچۈن بۇ يەرنى چېكىڭ</string>
+    <string name="device_access_blocked">ئاپتوماتىك قۇلۇپ ئېچىش ۋاقىتلىق توختىتىلدى · تېلېفوندا تەكشۈرۈپ كىملىك ئۇچۇرىنى قايتا ساقلاڭ</string>
+    <string name="device_access_clear">ساقلانغان كىملىك ئۇچۇرىنى چىقىرىۋېتىش</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">پارول</string>
+    <string name="device_access_value">ئېكران قۇلۇپى كىملىك ئۇچۇرى</string>
+    <string name="device_access_value_hint">نۆۋەتتىكى ئېكران قۇلۇپى كىملىك ئۇچۇرىنى كىرگۈزۈڭ</string>
+    <string name="device_access_repeat">كىملىك ئۇچۇرىنى جەزملەش</string>
+    <string name="device_access_repeat_hint">يەنە بىر قېتىم كىرگۈزۈڭ</string>
+    <string name="device_access_pin_hint">نۆۋەتتىكى 4–16 خانىلىق رەقەملىك PIN نى تولدۇرۇڭ. سىناش مەغلۇپ بولغاندىن كېيىن قايتا ساقلىسىڭىز، يەنە بىر قېتىم سىناشقا ئىجازەت بېرىلىدۇ.</string>
+    <string name="device_access_password_hint">نۆۋەتتىكى 4–64 خانىلىق پارولنى تولدۇرۇڭ، ئىنگلىزچە ھەرپ، رەقەم، بوشلۇق ۋە كۆپ ئۇچرايدىغان ئىنگلىزچە بەلگىلەرنى قوللايدۇ؛ باشقا ھەرپ-بەلگىلەر ۋە نەقىشلىك ئېكران قۇلۇپىنى ھازىرچە قوللىمايدۇ.</string>
+    <string name="device_access_save_failed">ساقلىغىلى بولمىدى، تېلېفون ساقلىغۇچىنى تەكشۈرۈپ قايتا سىناڭ.</string>
+    <string name="device_local_title">ئېكراننى يورۇتۇش ۋە قۇلۇپنى ئېچىش</string>
+    <string name="device_local_sub">تېلېفون قۇلۇپلانغاندا، مۇكانىڭ ئۆز ۋەزىپىلىرى، شۇنداقلا سۆھبەت ئەپلىرى ۋە كومپيۇتېردىن كەلگەن ۋەزىپىلەر داۋاملىشىدۇ</string>
+    <string name="device_virtual_display_title">قۇلۇپلانغان ھالەتتە مەۋھۇم ئېكراندا ئىشلەش</string>
+    <string name="device_virtual_display_sub">ۋەزىپىلەر مۇكانىڭ مەۋھۇم ئېكرانىدا ئەپلەرنى داۋاملىق ئىشلىتىدۇ، ئېكراننى يورۇتمايدۇ ۋە قۇلۇپنى ئاچمايدۇ</string>
+    <string name="device_local_credential_missing">ئېكران قۇلۇپى پارولى تېخى ساقلانمىدى، ساقلاش ئۈچۈن بۇ يەرنى چېكىڭ</string>
+    <string name="device_local_unlock_failed">ۋەزىپە تېلېفوننى ئويغىتالمىدى ياكى قۇلۇپنى ئاچالمىدى. قۇلۇپنى قولدا ئېچىڭ، ياكى تەڭشەك › تېلېفون مەشغۇلاتى دىن «ئېكراننى يورۇتۇش ۋە قۇلۇپنى ئېچىش» ئالماشتۇرغۇچىسى ۋە ساقلانغان ئېكران قۇلۇپى كىملىك ئۇچۇرىنى تەكشۈرۈڭ.</string>
+    <string name="device_unlock_keys_refused">ۋەزىپە ئېكران قۇلۇپى پارول بېتىگە يېتىپ باردى، لېكىن سىستېما مۇكانىڭ كۇنۇپكا بېسىشىنى رەت قىلدى، پارولنىڭ بىر ھەرپىمۇ كىرگۈزۈلمىدى. بۇ خاتا كىرگۈزۈش ھېسابلانمايدۇ، كېيىنكى ۋەزىپىدە ئادەتتىكىدەك قايتا سىنىلىدۇ. %1$s</string>
+    <string name="device_local_unlock_paused">قۇلۇپنى ئاپتوماتىك ئېچىش ۋاقىتلىق توختىتىلدى. تەڭشەك › تېلېفون مەشغۇلاتى دىن ئېكران قۇلۇپى كىملىك ئۇچۇرىنى قايتا ساقلىسىڭىز ئەسلىگە كېلىدۇ.</string>
+    <string name="device_access_unlock_unsupported">بۇ تېلېفون قوللىمايدۇ · Android 13 تىن تۆۋەن نەشرلەردە ئېكران قۇلۇپى PIN ياكى پارولىنى ئاپتوماتىك كىرگۈزگىلى بولمايدۇ، ئېكران قۇلۇپلانغاندا ئاپتوماتىك ئىجرا قىلغىلى بولمايدۇ، ئاۋۋال قۇلۇپنى قولدا ئېچىڭ</string>
+</resources>

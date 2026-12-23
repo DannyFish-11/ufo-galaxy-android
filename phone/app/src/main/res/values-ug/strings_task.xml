@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_prepare">ئارقا سۇپا تەييارلىقى</string>
+    <string name="notif_preparing">مۇكا تەييارلىنىۋاتىدۇ</string>
+    <string name="notif_result_title">مۇكا ۋەزىپە نەتىجىسى</string>
+    <string name="parallel_needs_14">تېلېفوننى تەڭ مەشغۇلات قىلىش ئۈچۈن Android 14 ياكى ئۇنىڭدىن يېڭى سىستېما كېرەك</string>
+    <string name="parallel_low_ram">بۇ تېلېفوننىڭ ئىچكى ساقلىغۇچى كىچىكرەك، بىر قېتىمدا پەقەت بىرلا ئەپ مەشغۇلات قىلىنىدۇ</string>
+    <string name="skill_suspended">بۇ ماھارەت يېقىندىن بۇيان ئۈنۈم بەرمىگەچكە، ۋاقىتلىق ئىشلىتىشتىن توختىتىلدى: %1$s</string>
+    <string name="skill_verified">بۇ ماھارەت بىلەن ئىش پۈتتى، رەسمىي ماھارەتكە ئۆزگەرتىلدى: %1$s</string>
+    <string name="recovered_result">ئەسلىگە كەلتۈرۈلگەن ۋەزىپە نەتىجىسى</string>
+    <string name="recover_delivery_failed">ئالدىنقى ۋەزىپە تاماملاندى، لېكىن نەتىجە ئۇقتۇرۇشىنى يەتكۈزۈش مەغلۇپ بولدى؛ سۆھبەتتىن كۆرۈڭ</string>
+    <string name="recover_maybe_delivered">ئالدىنقى نەتىجە يەتكۈزۈلۈپ بولغان بولۇشى مۇمكىن، تەكرار بىر تەرەپ قىلىشتىن ساقلىنىش ئۈچۈن ئاۋۋال سۆھبەتتىن كۆرۈڭ</string>
+    <plurals name="recover_images_failed">
+        <item quantity="one">ئالدىنقى ۋەزىپىنىڭ تېكىست نەتىجىسى يەتكۈزۈلدى، لېكىن %1$d رەسىمنى ئەۋەتكىلى بولمىدى؛ سۆھبەتتىن كۆرۈڭ</item>
+        <item quantity="other">ئالدىنقى ۋەزىپىنىڭ تېكىست نەتىجىسى يەتكۈزۈلدى، لېكىن %1$d رەسىمنى ئەۋەتكىلى بولمىدى؛ سۆھبەتتىن كۆرۈڭ</item>
+    </plurals>
+    <string name="recover_interrupted_turn">ۋەزىپە ئۈزۈلۈپ قالدى، قايتىدىن باشلىسىڭىز بولىدۇ.</string>
+    <string name="recover_interrupted">%1$s: ئىجرا ئۈزۈلۈپ قالدى، سۆھبەتتە قايتىدىن باشلىسىڭىز بولىدۇ</string>
+    <string name="gate_pick_app">«%1$s» قايسىسىنى ئىشلىتىشنى سوراۋاتىدۇ، ئېكراندىن تاللاڭ</string>
+    <string name="gate_pick_system">سىستېما قايسىسىنى ئىشلىتىشنى سوراۋاتىدۇ، ئېكراندىن تاللاڭ</string>
+    <string name="gate_finish_app">«%1$s» نى ئېكراندا سىز بىر تەرەپ قىلىشىڭىز كېرەك، بىر تەرەپ قىلىپ بولغاندىن كېيىن «داۋاملاشتۇرۇش» نى چېكىڭ</string>
+    <string name="gate_finish_unknown">بايا ئېچىلغان ئەپنى ئېكراندا سىز بىر تەرەپ قىلىشىڭىز كېرەك، بىر تەرەپ قىلىپ بولغاندىن كېيىن «داۋاملاشتۇرۇش» نى چېكىڭ</string>
+    <string name="gate_moved_away">سىز بۇ ئەپنى ئاچتىڭىز، ئىشلىتىپ بولغاندىن كېيىن «داۋاملاشتۇرۇش» نى چېكىڭ</string>
+    <string name="gate_moved_away_gave_up">سىز بۇ ئەپنى ئاچتىڭىز، %1$d مىنۇت كۈتۈلدى، ھېچكىم «داۋاملاشتۇرۇش» نى چەكمىگەچكە ۋەزىپە توختىتىلدى</string>
+    <string name="gate_move_back_failed">ئەپنى مۇكانىڭ ئېكرانىغا قايتۇرۇپ يۆتكىگىلى بولمىدى، «داۋاملاشتۇرۇش» نى چېكىپ يەنە بىر قېتىم سىناڭ</string>
+    <string name="gate_shell_down">تېلېفون مەشغۇلاتى ئۈزۈلۈپ قالدى، ئۇ قايتا ئۇلانغاندىن (ياكى تەڭشەكتىن بىر تەرەپ قىلغاندىن) كېيىن «داۋاملاشتۇرۇش» نى چېكىڭ</string>
+    <plurals name="queue_ahead">
+        <item quantity="one">ئۆچرەتتە: ئالدىدا يەنە %1$d ۋەزىپە بار</item>
+        <item quantity="other">ئۆچرەتتە: ئالدىدا يەنە %1$d ۋەزىپە بار</item>
+    </plurals>
+    <string name="fail_no_main_model">تېخى ئىشلەتكىلى بولىدىغان ئاساسىي مودېل يوق: تەڭشەكتىن قورال چاقىرىشنى قوللايدىغان بىر مودېل قوشۇڭ.</string>
+    <string name="fail_model_untested">ئاساسىي مودېل %1$s دە تېخى سىناقتىن ئۆتمىدى. تەڭشەك › مودېل › %1$s گە بېرىپ «قايتا سىناش» نى چېكىپ، ئۇنى ئىشلەتكىلى بولىدىغان-بولمايدىغانلىقىنى تەكشۈرۈڭ.</string>
+    <string name="fail_no_web">ئۈسكۈنىدە ئىشلەتكىلى بولىدىغان تور بەت ئىقتىدارى يوق، شەرت تەكشۈرۈشىنى ئىجرا قىلغىلى بولمايدۇ</string>
+    <string name="task_waiting_display">ئۆچرەتتە: باشقا بىر ۋەزىپە پۈتكەندىن كېيىن باشلىنىدۇ</string>
+    <string name="task_waiting_seat">«%1$s» نىڭ تېلېفوننى ئىشلىتىپ بولۇشىنى كۈتۈۋاتىدۇ</string>
+    <string name="task_waiting_seat_other">باشقا بىر ۋەزىپىنىڭ تېلېفوننى ئىشلىتىپ بولۇشىنى كۈتۈۋاتىدۇ</string>
+    <string name="task_no_phone_helper">تېلېفون مەشغۇلاتى تېخى تەييار ئەمەس: مۇكادا «تېلېفون مەشغۇلاتىنى تەڭشەش» نى تاماملاڭ. تور بەت ۋە ھۆججەت تۈرىدىكى ئىشلار تەسىرگە ئۇچرىمايدۇ.</string>
+    <string name="task_no_a11y">مۇكانىڭ قولايلىق مۇلازىمىتى ئېچىلمىغان: سىستېما تەڭشىكىدىكى قولايلىق ئىقتىدارىدىن مۇكانى ئېچىڭ.</string>
+    <string name="task_a11y_not_running">مۇكانىڭ قولايلىق مۇلازىمىتى ئېچىلغان، لېكىن Android ئۇنىڭغا تېخى ئۇلانمىدى. سىستېما تەڭشىكىدىكى قولايلىق ئىقتىدارىدىن مۇكانى تاقاپ قايتا ئېچىڭ؛ ئەگەر Android ئېچىشنى توسسا، ئاۋۋال مۇكانىڭ ئەپ ئۇچۇرىدىن چەكلەنگەن تەڭشەكلەرگە ئىجازەت بېرىڭ.</string>
+    <string name="task_error">ۋەزىپىدە خاتالىق كۆرۈلدى: %1$s</string>
+    <string name="task_app_blocked">«%1$s» چەكلەنگەن قىلىپ تەڭشەلگەن، مۇكا ئۇنى ئاپتوماتىك ئوقۇيالمايدۇ ياكى مەشغۇلات قىلالمايدۇ. تەڭشەك › تېلېفون مەشغۇلاتى › ئەپ زىيارىتى دىن ئىجازەت بەرگەندىن كېيىن قايتا سىناڭ.</string>
+    <string name="task_app_this_app">بۇ ئەپ</string>
+    <string name="task_app_protected">بۇ كۆرۈنمە يۈزنى ئۆزىڭىز مەشغۇلات قىلىشىڭىز كېرەك، مۇكا ئاپتوماتىك بىر تەرەپ قىلالمايدۇ.</string>
+    <string name="task_app_unverified">نۆۋەتتىكى ئەپنىڭ قايسى ئىكەنلىكىنى جەزملىگىلى بولمىدى، بۇ قېتىم مەشغۇلات داۋاملاشتۇرۇلمىدى. قايتا سىناڭ ياكى ئاۋۋال نىشان ئەپنى ئېچىڭ.</string>
+    <string name="task_condition_interrupted">شەرت تەكشۈرۈشى ئۈزۈلۈپ قالدى</string>
+    <string name="task_check_unfinished">قەرەللىك تەكشۈرۈش تاماملانمىدى: %1$s</string>
+    <string name="task_may_make_sound">بۇ ئەپ ئاۋاز چىقىرىشى مۇمكىن</string>
+    <string name="task_notif_title">مۇكا: %1$s</string>
+    <plurals name="task_active">
+        <item quantity="one">%1$d ۋەزىپە داۋاملىشىۋاتىدۇ</item>
+        <item quantity="other">%1$d ۋەزىپە داۋاملىشىۋاتىدۇ</item>
+    </plurals>
+    <plurals name="task_behind">
+        <item quantity="one">يەنە %1$d ۋەزىپە بىر تەرەپ قىلىشىڭىزنى كۈتۈۋاتىدۇ</item>
+        <item quantity="other">يەنە %1$d ۋەزىپە بىر تەرەپ قىلىشىڭىزنى كۈتۈۋاتىدۇ</item>
+    </plurals>
+    <string name="task_interrupted">ۋەزىپە ئىجراسى ئۈزۈلۈپ قالدى، قايتىدىن باشلىسىڭىز بولىدۇ</string>
+    <string name="task_takeover_queued">ئاۋۋال باشقا بىر ۋەزىپىنىڭ ئۆتكۈزۈۋېلىشى بىر تەرەپ قىلىنىدۇ، ئاندىن بۇ ۋەزىپە بىر تەرەپ قىلىنىدۇ</string>
+    <string name="task_too_old">تېلېفون ئەپلىرىنى مەشغۇلات قىلىشقا Android 12 ۋە ئۇنىڭدىن يۇقىرى نەشر كېرەك. يەنىلا سۆھبەتلىشىش، تور بەت ۋە قۇم ساندۇقىنى ئىشلىتىشكە بولىدۇ.</string>
+    <string name="task_shell_died">تېلېفون مەشغۇلات ياردەمچىسى ئۈزۈلۈپ قالدى، مەۋھۇم ئېكرانمۇ شۇنىڭ بىلەن تاقالدى؛ ئۇ قايتا ئۇلانغاندىن كېيىن قايتا سىناڭ</string>
+    <string name="task_running">ئىجرا بولۇۋاتىدۇ</string>
+    <string name="chip_thinking">ئويلىنىۋاتىدۇ</string>
+    <string name="chip_take_over">ئۆتكۈزۈۋېلىشىڭىزنى كۈتۈۋاتىدۇ</string>
+    <string name="channel_task_accepted">مۇكا ئويلىنىۋاتىدۇ…</string>
+    <string name="task_step_note">%1$d-قەدەم: %2$s</string>
+    <string name="task_wait_unlock">قۇلۇپ ئېچىلىشىنى كۈتۈۋاتىدۇ</string>
+    <string name="task_wait_unlock_body">تېلېفوننىڭ قۇلۇپى ئېچىلغاندىن كېيىن ئاپتوماتىك داۋاملىشىدۇ</string>
+    <string name="task_done">ۋەزىپە تاماملاندى</string>
+    <string name="task_reason">سەۋەبى: %1$s</string>
+    <string name="task_not_done">ۋەزىپە تاماملانمىدى</string>
+    <string name="task_stopped">ۋەزىپە توختىتىلدى</string>
+    <string name="task_stopped_body">سىز بۇ ۋەزىپىنى توختاتتىڭىز</string>
+    <string name="gate_user_on_page">سىز مەشغۇلات قىلىۋاتىسىز، مۇكا ۋاقىتلىق توختىدى</string>
+    <string name="task_no_phone_helper_usb">تېلېفون ياردەمچىسى توختاپ قالدى (كۆپىنچە تېلېفون قايتا قوزغىتىلغان): مۇكانى ئېچىپ، USB قوزغىتىش بۇيرۇقىنى يەنە بىر قېتىم ئىجرا قىلىڭ، بۇيرۇقنى «تېلېفون مەشغۇلاتىنى تەڭشەش» تىن كۆچۈرگىلى بولىدۇ. تور بەت ۋە ھۆججەت تۈرىدىكى ئىشلار تەسىرگە ئۇچرىمايدۇ.</string>
+    <string name="screens_preview">كۆرۈنۈشنى كۆرۈش</string>
+    <string name="screens_hide_preview">كۆرۈنۈشنى يىغىش</string>
+    <string name="screens_waiting">كۈتۈۋاتىدۇ</string>
+    <string name="screens_needs_you">بىر تەرەپ قىلىشىڭىزنى كۈتۈۋاتىدۇ</string>
+    <string name="trigger_failed_streak">قەرەللىك ۋەزىپە ئۇدا %1$d قېتىم مەغلۇپ بولدى</string>
+    <string name="trigger_failed_streak_hint">قەرەللىك ۋەزىپە بېتىدىن بۇ پىلاننى ۋاقىتلىق توختاتسىڭىز ياكى ئۆزگەرتسىڭىز بولىدۇ.</string>
+    <string name="task_no_phone_helper_shizuku">تېلېفون كونتروللۇقى تېخى تەييار ئەمەس. ئاۋۋال Shizuku نى قوزغىتىپ مۇكاغا ئىجازەت بېرىڭ (ياكى «تەڭشەك › تېلېفون مەشغۇلاتى» دىن تەكشۈرۈڭ). تور بەت ۋە ھۆججەت ۋەزىپىلىرى تەسىرگە ئۇچرىمايدۇ.</string>
+    <string name="task_video_submitted">سىن ۋەزىپىسى تاپشۇرۇلدى</string>
+    <string name="task_video_queued">سىن ۋەزىپىسى ئۆچرەتتە</string>
+    <string name="task_video_running">سىن ھاسىل قىلىنىۋاتىدۇ…</string>
+    <string name="skill_learned_trial">مۇكا بىر ماھارەتنى ئۆگەندى، ئاۋۋال سىناپ ئىشلىتىلىدۇ: %1$s</string>
+</resources>

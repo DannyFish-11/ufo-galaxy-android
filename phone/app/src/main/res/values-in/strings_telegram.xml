@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="telegram_title">Telegram</string>
+
+    <string name="telegram_status_connected">Terhubung</string>
+    <string name="telegram_status_connecting">Menghubungkan</string>
+    <string name="telegram_status_paused">Dijeda</string>
+    <string name="telegram_status_failed">Galat</string>
+    <string name="telegram_status_rebind">Tautkan ulang</string>
+    <string name="telegram_status_disconnected">Belum ditautkan</string>
+
+    <string name="telegram_state_connected">Bot Telegram aktif</string>
+    <string name="telegram_state_connecting">Menghubungkan ke Telegram…</string>
+    <string name="telegram_state_connecting_sub">Menunggu pembaruan</string>
+    <string name="telegram_state_paused">Telegram dijeda</string>
+    <string name="telegram_state_paused_sub">Aktifkan Terima pesan Telegram untuk melanjutkan</string>
+    <string name="telegram_state_failed">Kesalahan koneksi</string>
+    <string name="telegram_state_unbound">Belum ditautkan</string>
+
+    <string name="telegram_setup_guide_label">Pengaturan cepat</string>
+    <string name="telegram_setup_guide_note">Setiap pengguna menjalankan bot pribadinya sendiri sehingga pesan tidak pernah melewati server bersama.</string>
+    <string name="telegram_step1_title">1. Buat bot dengan @BotFather</string>
+    <string name="telegram_step1_sub">Ketuk Buka, kirim /newbot yang sudah disalin ke @BotFather, lalu ikuti petunjuknya untuk memberi nama.</string>
+    <string name="telegram_open_botfather">Buka</string>
+    <string name="telegram_step2_title">2. Salin token HTTP API</string>
+    <string name="telegram_step2_sub">Tempel token balasan @BotFather di bawah.</string>
+
+    <string name="telegram_token_label">Token bot</string>
+    <string name="telegram_bot_token">Token API</string>
+    <string name="telegram_paste">Tempel</string>
+    <string name="telegram_token_privacy_note">Disimpan aman di ponsel Anda dan hanya dikirim langsung ke Telegram.</string>
+    <string name="telegram_verify_and_pair">Verifikasi &amp; tautkan</string>
+    <string name="telegram_verifying">Memverifikasi bot…</string>
+    <string name="telegram_token_invalid">Bentuk token bot Telegram tidak valid (format: 123456789:ABC…)</string>
+    <string name="telegram_verify_failed">Tidak dapat memverifikasi token bot. Periksa jaringan dan token.</string>
+
+    <string name="telegram_pair_step2_label">Tautkan akun Telegram</string>
+    <string name="telegram_pair_qr_hint">Ketuk Buka di Telegram, lalu tekan Start.</string>
+    <string name="telegram_open_in_telegram">Buka di Telegram</string>
+    <string name="telegram_copy_pair_link">Salin tautan</string>
+    <string name="telegram_pair_failed">Penautan gagal atau habis waktu. Coba lagi.</string>
+    <string name="telegram_pair_welcome">Terhubung ke Mika! Kirim tugas, pertanyaan, atau gambar di sini.</string>
+
+    <string name="telegram_connection">Koneksi</string>
+    <string name="telegram_receive">Terima pesan Telegram</string>
+    <string name="telegram_bot_label">Bot</string>
+    <string name="telegram_owner_label">Pemilik tertaut</string>
+    <string name="telegram_test_send">Kirim tes</string>
+    <string name="telegram_open_bot_chat">Buka chat</string>
+    <string name="telegram_test_message">Halo dari Mika! Pengiriman Telegram berfungsi normal.</string>
+    <string name="telegram_test_ok">Pesan tes dikirim ke Telegram</string>
+    <string name="telegram_unbind">Putuskan tautan bot</string>
+    <string name="telegram_unbind_confirm">Hapus token tersimpan dan putuskan tautan akun Telegram? Kamu bisa menautkan ulang kapan saja.</string>
+    <string name="telegram_action_failed">Tidak dapat memperbarui pengaturan Telegram</string>
+
+    <string name="telegram_capabilities">Kemampuan</string>
+    <string name="telegram_supported">Didukung</string>
+    <string name="telegram_cap_text">Tugas teks &amp; balasan lanjutan</string>
+    <string name="telegram_cap_images">Kirim &amp; terima gambar</string>
+    <string name="telegram_cap_long_replies">Pisahkan balasan panjang otomatis (4096+ karakter)</string>
+    <string name="telegram_cap_phone">Tugas ponsel jarak jauh</string>
+    <string name="telegram_footer">Obrolan pribadi: di sini hanya akun Telegram Anda yang terpasang yang bisa berbicara dengan Mika. Grup dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup.</string>
+
+    <string name="telegram_notif_title">Mika Telegram aktif</string>
+    <string name="telegram_notif_body">Mendengarkan perintah pribadi dari akun Telegram tertaut</string>
+    <string name="telegram_turn_off">Matikan</string>
+    <string name="telegram_image_receive_failed">Gambar gagal diterima. Tidak ada tugas dimulai; kirim ulang gambar lebih sedikit atau lebih kecil.</string>
+    <string name="telegram_group_step1_title">1. Tambahkan bot ke grup</string>
+    <string name="telegram_group_step1_sub">Di grup Telegram, ketuk nama grup → Tambah anggota, cari bot Anda lalu tambahkan.</string>
+    <string name="telegram_group_step2_title">2. Biarkan bot melihat mention</string>
+    <string name="telegram_group_step2_sub">Kirim /setprivacy ke @BotFather, pilih bot Anda, lalu pilih Disable.</string>
+    <string name="telegram_group_admin_alt">Cara lain agar bot melihat @mention di grup: jadikan bot admin grup.</string>
+    <string name="telegram_group_step3_title">3. Mention bot</string>
+    <string name="telegram_group_step3_sub">Tulis @bot_anda dan apa yang Anda perlukan.</string>
+</resources>

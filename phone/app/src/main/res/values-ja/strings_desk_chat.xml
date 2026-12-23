@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desk_tool_added">「%1$s」に追加しました</string>
+    <string name="desk_tool_answered">「%1$s」に回答しました</string>
+    <string name="desk_tool_cancelled">「%1$s」を取り消しました</string>
+    <string name="desk_reply_failed">いま返事できませんでした。もう一度どうぞ</string>
+    <string name="desk_thinking">考え中</string>
+    <string name="desk_phase_running">対応中</string>
+    <string name="desk_phase_queued">順番待ち</string>
+    <string name="desk_phase_queued_at">順番待ち · %1$d 番目</string>
+    <string name="desk_phase_needs_you">対応が必要</string>
+    <string name="desk_phase_done">完了</string>
+    <string name="desk_phase_failed">うまくいきませんでした</string>
+    <string name="desk_phase_cancelled">取り消し済み</string>
+    <string name="desk_tray_expand">タスクを表示</string>
+    <string name="desk_tray_collapse">タスクを隠す</string>
+    <string name="chat_time_yesterday">昨日 %1$s</string>
+    <string name="desk_need_choose">選んでください · %1$s</string>
+    <string name="desk_need_answer">回答が必要 · %1$s</string>
+    <string name="desk_need_takeover">操作を代わってください · %1$s</string>
+    <string name="desk_need_handle">対応が必要 · %1$s</string>
+    <string name="desk_need_choose_foot">どれでもない？下に入力するか、長押しで話してください。</string>
+    <string name="desk_need_answer_foot">下に入力するか、長押しで話してください。</string>
+    <string name="desk_need_takeover_foot">画面で操作が終わったら、続きをやります。</string>
+    <string name="desk_need_stop">このタスクを止める</string>
+    <string name="desk_tray_stop">停止</string>
+    <string name="chat_menu_tasks">このチャットのタスク</string>
+    <string name="desk_tasks_empty">このチャットではまだタスクを頼んでいません。</string>
+    <string name="desk_card_earlier">前の %1$d ステップ</string>
+    <string name="desk_card_detail">経過を見る ›</string>
+    <string name="desk_pill_many">%1$d 件進行中</string>
+    <string name="desk_pill_waiting">· %1$d 件があなた待ち</string>
+    <string name="desk_card_preparing">準備中</string>
+</resources>

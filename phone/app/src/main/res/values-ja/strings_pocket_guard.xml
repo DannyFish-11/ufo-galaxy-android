@@ -1,0 +1,4 @@
+<resources>
+    <string name="pocket_mode_summary">ポケットに入れると画面を暗くして誤タッチを防ぎ、タスクが終わると自動でロックします</string>
+    <string name="pocket_guard_exit">右にスライドして解除</string>
+</resources>

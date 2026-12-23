@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folder_grant_writable">可读写</string>
+    <string name="folder_grant_error">无法访问文件夹，请重新选择可读取的文件夹。</string>
+</resources>

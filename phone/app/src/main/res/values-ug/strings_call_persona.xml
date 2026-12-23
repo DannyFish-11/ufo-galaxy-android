@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">سۆزلىشىش خاراكتېرى</string>
+    <string name="call_persona_none_sub">مۇكانىڭ ئادەتتىكى سۆزلەش ئۇسۇلى ئىشلىتىلىدۇ</string>
+    <string name="call_persona_none">خاراكتېر ئىشلەتمەسلىك</string>
+    <string name="call_persona_intro">خەنزۇچە تېلېفونلاردا، مۇكا سىز تاللىغان خاراكتېر بويىچە سۆزلىيەلەيدۇ ھەمدە سىز ئىجازەت بەرگەن شەخسىي ئۇچۇرلارنى ئىشلىتىدۇ. پەقەت خەنزۇچە تېلېفونلارغىلا ئىشلىتىلىدۇ، باشقا تىللاردىكى تېلېفونلار تەسىرگە ئۇچرىمايدۇ.</string>
+    <string name="call_persona_honest">ماشىنا ئادەم ياكى ئەمەسلىكى ئەستايىدىل سورالغاندا، مۇكا ئۆزىنىڭ AI ئىكەنلىكىنى راستچىللىق بىلەن ئېيتىدۇ.</string>
+    <string name="call_persona_owner_name">سىزنى قانداق ئاتاش</string>
+    <string name="call_persona_owner_name_empty">تولدۇرۇلمىدى</string>
+    <string name="call_persona_owner_name_note">تېلېفوندا سىز تىلغا ئېلىنغاندا قانداق ئاتىلىدۇ، مەسىلەن، فامىلىگە ئەپەندى، خانىم قوشۇلىدۇ. خاراكتېر كارتىسىدىكى {owner} شۇنىڭغا ئالماشتۇرۇلىدۇ.</string>
+    <string name="call_persona_cards">خاراكتېر كارتىلىرى</string>
+    <string name="call_persona_card_add">يېڭى خاراكتېر كارتىسى قۇرۇش</string>
+    <string name="call_persona_card_edit">خاراكتېر كارتىسىنى تەھرىرلەش</string>
+    <string name="call_persona_card_delete">ئۆچۈرۈش</string>
+    <string name="call_persona_card_note">كارتىدىكى تېكىست بىۋاسىتە مودېلغا بېرىلىدۇ، خەنزۇچە يېزىڭ؛ {owner} سىزنىڭ ئاتىلىشىڭىزغا ئالماشتۇرۇلىدۇ. تۆۋەندىكى دائىم ئىشلىتىلىدىغان جۈملىلەر نومۇر بېسىلغاندا ئالدىن بىرىكتۈرۈپ قويۇلىدۇ، بوش قالدۇرۇلغانلىرىنى مودېل شۇ ھامان ئويلايدۇ.</string>
+    <string name="call_persona_card_name">نامى</string>
+    <string name="call_persona_card_who">خاراكتېر (يېشى، مىجەزى، ئادەت سۆزلىرى)</string>
+    <string name="call_persona_card_examples">سۆزلەش ئۈلگىسى (ئىختىيارىي)</string>
+    <string name="call_persona_card_lines">دائىم ئىشلىتىلىدىغان جۈملىلەر</string>
+    <string name="call_persona_card_hear">قارشى تەرەپ ئاڭلىنىۋاتامدۇ دەپ سورىغاندا</string>
+    <string name="call_persona_card_wait">قارشى تەرەپ سەل كۈتۈڭ دېگەندە</string>
+    <string name="call_persona_card_whoami">قارشى تەرەپ كىم ئىكەنلىكىڭىزنى سورىغاندا</string>
+    <string name="call_persona_card_thinking">ئويلىنىۋاتقاندا ئاۋۋال دېيىلىدىغىنى</string>
+    <string name="call_persona_card_okay">سۆزنى ئۇلىغاندا ئاۋۋال دېيىلىدىغىنى</string>
+    <string name="call_persona_profile">تېلېفون ئىگىسىنىڭ ئۇچۇرلىرى</string>
+    <string name="call_persona_profile_note">پەقەت ئېچىلغان تۈرلەرلا مودېلغا ئېيتىلىدۇ، يەنە كېلىپ پەقەت ئۆزىڭىز قوزغىغان تېلېفونلاردىلا ئىشلىتىلىدۇ؛ بوش قالدۇرۇلغانلىرى يوق دەپ قارىلىدۇ.</string>
+    <string name="call_persona_profile_empty">تولدۇرۇلمىدى</string>
+    <string name="call_persona_profile_add">بىر تۈر قوشۇش</string>
+    <string name="call_persona_profile_edit">ئۇچۇرنى ئۆزگەرتىش</string>
+    <string name="call_persona_profile_key">نامى</string>
+    <string name="call_persona_profile_value">مەزمۇنى</string>
+    <string name="call_persona_profile_delete">بۇ تۈرنى ئۆچۈرۈش</string>
+    <string name="call_persona_save_failed">ساقلىغىلى بولمىدى، قايتا سىناڭ.</string>
+    <string name="call_persona_load_failed">ساقلانغان خاراكتېر تەڭشىكىنى ئوقۇغىلى بولمىدى، ھازىرچە ئۆزگەرتكىلى بولمايدۇ.</string>
+</resources>

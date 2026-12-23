@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_prepare">백그라운드 준비</string>
+    <string name="notif_preparing">Mika가 준비 중이에요</string>
+    <string name="notif_result_title">Mika 작업 결과</string>
+    <string name="parallel_needs_14">휴대전화를 동시에 조작하려면 Android 14 이상이 필요해요</string>
+    <string name="parallel_low_ram">이 휴대전화는 메모리가 적어서 한 번에 앱 하나만 조작해요</string>
+    <string name="skill_suspended">이 스킬이 최근에 잘 동작하지 않아서 일시 중지했어요: %1$s</string>
+    <string name="skill_verified">스킬이 잘 동작해서 이제 정식으로 사용해요: %1$s</string>
+    <string name="recovered_result">복구된 작업 결과</string>
+    <string name="recover_delivery_failed">지난 작업은 끝났지만 결과 알림을 보내지 못했어요. 채팅을 확인하세요.</string>
+    <string name="recover_maybe_delivered">지난 결과가 이미 전달됐을 수 있어요. 두 번 하지 않도록 채팅을 먼저 확인하세요.</string>
+    <plurals name="recover_images_failed">
+        <item quantity="other">지난 작업의 텍스트 결과는 전달됐지만, 이미지 %1$d장을 보내지 못했어요. 채팅을 확인하세요.</item>
+    </plurals>
+    <string name="recover_interrupted_turn">작업이 중단됐어요. 다시 시작할 수 있어요.</string>
+    <string name="recover_interrupted">%1$s: 중단됨, 채팅에서 다시 시작할 수 있어요</string>
+    <string name="gate_pick_app">“%1$s”이(가) 어떤 것을 쓸지 묻고 있어요. 화면에서 선택하세요</string>
+    <string name="gate_pick_system">시스템이 어떤 것을 쓸지 묻고 있어요. 화면에서 선택하세요</string>
+    <string name="gate_finish_app">“%1$s”에서 직접 처리해야 해요. 끝나면 계속을 누르세요</string>
+    <string name="gate_finish_unknown">방금 연 앱에서 직접 처리해야 해요. 끝나면 계속을 누르세요</string>
+    <string name="gate_moved_away">이 앱을 직접 열었어요. 끝나면 계속을 누르세요</string>
+    <string name="gate_moved_away_gave_up">이 앱을 직접 열었어요. %1$d분 동안 계속을 누르는 사람이 없어서 작업을 멈췄어요.</string>
+    <string name="gate_move_back_failed">앱을 Mika 화면으로 되돌리지 못했어요. 계속을 눌러 다시 시도하세요</string>
+    <string name="gate_shell_down">휴대전화 제어 연결이 끊겼어요. 다시 연결되면 계속을 누르세요 (또는 설정에서 해결하세요)</string>
+    <plurals name="queue_ahead">
+        <item quantity="other">대기 중: 앞에 작업 %1$d개</item>
+    </plurals>
+    <string name="fail_no_main_model">사용할 수 있는 메인 모델이 아직 없어요. 설정에서 도구 호출을 지원하는 모델을 추가하세요.</string>
+    <string name="fail_model_untested">메인 모델이 아직 %1$s에서 테스트를 통과하지 못했어요. 설정 › 모델 › %1$s에서 “다시 테스트”를 눌러 확인하세요.</string>
+    <string name="fail_no_web">이 기기에서는 웹을 쓸 수 없어서 조건 확인을 실행할 수 없어요</string>
+    <string name="task_waiting_display">대기 중: 다른 작업이 끝나면 시작해요</string>
+    <string name="task_waiting_seat">“%1$s”이(가) 휴대폰 사용을 마칠 때까지 기다리는 중</string>
+    <string name="task_waiting_seat_other">다른 작업이 휴대폰 사용을 마칠 때까지 기다리는 중</string>
+    <string name="task_no_phone_helper">휴대전화 제어가 준비되지 않았어요. Mika에서 “휴대전화 제어 설정”을 마치세요. 웹과 파일 작업은 영향이 없어요.</string>
+    <string name="task_no_a11y">Mika의 접근성 서비스가 꺼져 있어요. 시스템 설정의 접근성에서 Mika를 켜세요.</string>
+    <string name="task_a11y_not_running">Mika의 접근성 서비스는 켜져 있지만 Android가 아직 연결하지 않았어요. 시스템 설정의 접근성에서 Mika를 껐다가 다시 켜세요. Android가 차단하면 먼저 Mika 앱 정보에서 제한된 설정을 허용하세요.</string>
+    <string name="task_error">작업 오류: %1$s</string>
+    <string name="task_app_blocked">“%1$s”이(가) 비활성화되어 있어서 Mika가 읽거나 조작할 수 없어요. 설정 › 휴대전화 제어 › 앱 접근에서 허용한 뒤 다시 시도하세요.</string>
+    <string name="task_app_this_app">이 앱</string>
+    <string name="task_app_protected">이 화면은 직접 처리해야 해요. Mika가 자동으로 할 수 없어요.</string>
+    <string name="task_app_unverified">어떤 앱이 앞에 있는지 확인하지 못해서 더 이상 진행하지 않았어요. 다시 시도하거나 대상 앱을 먼저 여세요.</string>
+    <string name="task_condition_interrupted">조건 확인이 중단됐어요</string>
+    <string name="task_check_unfinished">예약된 확인이 끝나지 않았어요: %1$s</string>
+    <string name="task_may_make_sound">이 앱에서 소리가 날 수 있어요</string>
+    <string name="task_notif_title">Mika: %1$s</string>
+    <plurals name="task_active">
+        <item quantity="other">작업 %1$d개 실행 중</item>
+    </plurals>
+    <plurals name="task_behind">
+        <item quantity="other">확인이 필요한 작업이 %1$d개 더 있어요</item>
+    </plurals>
+    <string name="task_interrupted">작업이 중단됐어요. 다시 시작할 수 있어요</string>
+    <string name="task_takeover_queued">다른 작업의 직접 처리를 먼저 끝낸 다음 이 작업을 진행하세요</string>
+    <string name="task_too_old">휴대전화 앱 제어는 Android 12 이상이 필요해요. 채팅, 웹, 샌드박스 작업은 계속 쓸 수 있어요.</string>
+    <string name="task_shell_died">휴대전화 제어 도우미의 연결이 끊겨 가상 화면이 닫혔어요. 다시 연결되면 시도하세요.</string>
+    <string name="task_running">실행 중</string>
+    <string name="chip_thinking">생각 중</string>
+    <string name="chip_take_over">직접 조작 필요</string>
+    <string name="channel_task_accepted">Mika가 생각 중이에요…</string>
+    <string name="task_step_note">%1$d단계: %2$s</string>
+    <string name="task_wait_unlock">잠금 해제 대기 중</string>
+    <string name="task_wait_unlock_body">휴대전화 잠금을 해제하면 이어서 진행해요</string>
+    <string name="task_done">작업 완료</string>
+    <string name="task_reason">이유: %1$s</string>
+    <string name="task_not_done">작업을 끝내지 못했어요</string>
+    <string name="task_stopped">작업 중지됨</string>
+    <string name="task_stopped_body">이 작업을 중지했어요</string>
+    <string name="gate_user_on_page">페이지를 사용 중이라 Mika가 멈췄어요</string>
+    <string name="task_no_phone_helper_usb">휴대전화 도우미가 멈췄어요(보통 휴대전화를 재부팅한 뒤에 생겨요). Mika를 열고 USB 시작 명령을 다시 실행하세요. “휴대전화 제어 설정”에서 명령을 복사할 수 있어요. 웹과 파일 작업은 영향이 없어요.</string>
+    <string name="screens_preview">실시간 화면 보기</string>
+    <string name="screens_hide_preview">실시간 화면 숨기기</string>
+    <string name="screens_waiting">대기 중</string>
+    <string name="screens_needs_you">확인 필요</string>
+    <string name="trigger_failed_streak">예약 작업이 %1$d번 연속 실패했어요</string>
+    <string name="trigger_failed_streak_hint">예약 작업 페이지에서 이 계획을 일시 중지하거나 바꿀 수 있어요.</string>
+    <string name="task_no_phone_helper_shizuku">휴대전화 제어가 준비되지 않았습니다. Shizuku를 시작하고 Mika에 권한을 부여하세요(또는 설정에서 휴대전화 제어 확인). 웹 및 파일 작업에는 영향이 없습니다.</string>
+    <string name="task_video_submitted">동영상 작업을 보냈어요</string>
+    <string name="task_video_queued">동영상 작업 대기 중</string>
+    <string name="task_video_running">동영상 생성 중…</string>
+    <string name="skill_learned_trial">Mika가 스킬을 배웠어요. 먼저 시험 사용해요: %1$s</string>
+</resources>

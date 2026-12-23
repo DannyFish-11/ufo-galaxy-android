@@ -1,0 +1,4 @@
+<resources>
+    <string name="pocket_mode_summary">주머니에 넣으면 화면을 검게 해 오작동을 막고, 작업이 끝나면 자동으로 잠가요</string>
+    <string name="pocket_guard_exit">오른쪽으로 밀어 해제</string>
+</resources>

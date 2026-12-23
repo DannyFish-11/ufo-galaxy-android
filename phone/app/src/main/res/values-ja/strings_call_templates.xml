@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_templates_title">通話テンプレート</string>
+    <string name="call_templates_intro">よくかける電話の内容を保存しておきます。発信ページで選ぶと目的に入力されるので、今回に合わせて直してください。Mika にテンプレート名を伝えて電話を頼むこともできます。</string>
+    <string name="call_templates_add">新しいテンプレート</string>
+    <string name="call_templates_edit">テンプレートを編集</string>
+    <string name="call_templates_name">名前</string>
+    <string name="call_templates_task">電話の用件</string>
+    <string name="call_templates_scene">電話の種類</string>
+    <string name="call_templates_scene_note">この種類の電話で相手がよく聞くことを Mika が前もって準備します。</string>
+    <string name="call_templates_number">保存する番号（任意）</string>
+    <string name="call_templates_delete">テンプレートを削除</string>
+    <string name="call_templates_delete_confirm">「%1$s」を削除しますか？</string>
+    <string name="call_templates_save_failed">テンプレートを保存できませんでした。</string>
+    <string name="call_templates_load_failed">保存済みのテンプレートを読み込めないため、今は変更できません。</string>
+    <string name="call_scene_none">その他</string>
+    <string name="call_scene_restaurant">レストラン</string>
+    <string name="call_scene_salon">美容院</string>
+    <string name="call_scene_hotel">ホテル</string>
+    <string name="call_scene_delivery">配達</string>
+    <string name="call_scene_clinic">クリニック</string>
+    <string name="call_scene_cancellation">会員の解約</string>
+    <string name="call_scene_repair">修理</string>
+    <string name="call_scene_car_service">車の点検</string>
+    <string name="calls_task_template">テンプレート</string>
+    <string name="calls_task_template_pick">選ぶ</string>
+    <string name="calls_task_template_new">作成</string>
+    <string name="calls_task_template_sheet">テンプレートを選ぶと用件が目的に入力されます。あとで編集できます。</string>
+    <string name="calls_task_template_search">テンプレートを検索</string>
+    <string name="calls_task_template_manage">テンプレートを管理</string>
+    <string name="calls_task_template_clear_scene">電話の種類を使わない</string>
+    <string name="calls_task_template_replace_title">「%1$s」に置き換えますか？</string>
+    <string name="calls_task_template_replace_body">入力済みの目的とメモはこのテンプレートの用件に置き換わります。</string>
+    <string name="calls_task_template_replace_number">番号も %1$s に変更する</string>
+    <string name="calls_task_template_use">置き換える</string>
+    <string name="calls_pick_contact">連絡先から選ぶ</string>
+    <string name="calls_pick_contact_none">この端末には連絡先の選択画面がありません。番号を入力してください。</string>
+    <string name="calls_pick_contact_unusable">Mika は %1$s に発信できません。発信できるのは 7〜15 桁の通常の番号だけで、緊急番号や短縮番号は対象外です。</string>
+</resources>

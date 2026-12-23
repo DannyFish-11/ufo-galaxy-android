@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="web_takeover_login">سجّل الدخول في متصفح Mika، ثم انقر على «تم»</string>
+    <string name="web_takeover_waiting">Mika بانتظارك: %1$s</string>
+    <string name="web_reason_security">فحص أمني</string>
+    <!-- 任务结束后留在后台运行的那一页 -->
+    <string name="kept_notif_title">صفحة ويب تعمل في الخلفية</string>
+    <string name="kept_row_detail">%1$s · تُغلق خلال %2$s</string>
+    <string name="kept_close">إغلاق الصفحة</string>
+    <string name="kept_open_chat">فتح المحادثة</string>
+    <string name="kept_row_title">ما زالت هذه الصفحة تعمل في الخلفية</string>
+    <string name="kept_row_close">إغلاق</string>
+    <string name="kept_closed_note">أُغلقت صفحة الخلفية (%1$s)</string>
+    <string name="kept_closed_plain">أُغلقت صفحة الخلفية</string>
+    <string name="kept_reason_expired">انتهى الوقت</string>
+    <string name="kept_reason_memory">استعادها النظام لتوفير الذاكرة</string>
+    <string name="kept_reason_crashed">تعطّلت الصفحة</string>
+    <string name="kept_reason_user">أغلقتها أنت</string>
+    <string name="kept_reason_replaced">تم الإبقاء على صفحة أخرى</string>
+    <string name="kept_reason_app_exit">أُغلق Mika</string>
+    <string name="kept_chat_sub">صفحة ويب واحدة تعمل في الخلفية</string>
+    <string name="kept_capsule">صفحة تعمل في الخلفية</string>
+    <string name="kept_card_title">صفحة في الخلفية</string>
+    <string name="kept_card_left">متبقٍ %1$s</string>
+    <string name="kept_card_from">من المحادثة «%1$s»</string>
+    <string name="kept_card_live">عرض مباشر</string>
+    <string name="kept_hm">%1$d س %2$d د</string>
+    <string name="kept_h">%1$d س</string>
+    <string name="kept_m">%1$d د</string>
+</resources>

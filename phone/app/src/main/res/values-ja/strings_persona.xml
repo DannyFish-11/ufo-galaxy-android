@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="persona_title">ペルソナ</string>
+    <string name="persona_default">デフォルト</string>
+    <string name="persona_default_sub">Mika のいつもの話し方</string>
+    <string name="persona_prompt">指示</string>
+    <string name="persona_prompt_hint">口調、長さ、言い回し、書式…</string>
+    <string name="persona_counter">%1$d 文字</string>
+    <string name="persona_prompt_too_long">指示が長すぎます（最大 %1$d 文字）。</string>
+    <string name="persona_save_failed">ペルソナを保存できませんでした。</string>
+    <string name="persona_style_base">基本のスタイルと口調</string>
+    <string name="persona_base_crisp">簡潔</string>
+    <string name="persona_base_warm">親しみやすい</string>
+    <string name="persona_base_playful">遊び心</string>
+    <string name="persona_opt_emoji">絵文字</string>
+    <string name="persona_opt_length">回答の長さ</string>
+    <string name="persona_opt_progress">進捗の説明</string>
+    <string name="persona_level_less">控えめ</string>
+    <string name="persona_level_default">デフォルト</string>
+    <string name="persona_level_more">多め</string>
+    <string name="persona_length_less">短め</string>
+    <string name="persona_length_more">詳しめ</string>
+    <string name="persona_progress_less">手短に</string>
+    <string name="persona_progress_more">詳しく</string>
+    <string name="persona_base_crisp_sub">結論から先に、短い文で、前置きなし</string>
+    <string name="persona_base_warm_sub">知り合いのように自然に、過度に親しげにしない</string>
+    <string name="persona_base_playful_sub">少し軽やかに、遊び心を添えて</string>
+    <string name="persona_opt_length_about">作業が終わったあとの回答の長さ。</string>
+    <string name="persona_opt_progress_about">作業中、各ステップの横に出る一言の量。</string>
+    <string name="persona_my_style">マイスタイル</string>
+    <string name="persona_adjusted">調整済み</string>
+    <string name="persona_applies_note">Mika の話し方だけを変えます。次のメッセージから反映されます。</string>
+    <string name="persona_nickname">呼び名</string>
+    <string name="persona_nickname_about">Mika が自分を指すときの名前です。空欄なら Mika のままです。アプリ名は変わりません。</string>
+    <string name="persona_nickname_invalid">%1$d 文字まで。文字・数字・スペースのみ使えます。</string>
+</resources>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防御性设计第一批：设置页怎么改</title>
+<style>
+:root{--bg:#F2F2F6;--card:#fff;--ink:#1C1C1E;--ink2:#5F6068;--ink3:#9A9BA3;--hair:rgba(0,0,0,.07);--fill:rgba(0,0,0,.045);
+  --ok:#1F9D55;--warn:#B8740A;--bad:#D93A3A;--link:#0A7CFF;--page:#E4E4E9;--bezel:#111;--mark:#0A7CFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--page);color:var(--ink);font-family:-apple-system,"PingFang SC","Noto Sans SC","Roboto","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 28px 60px}
+h1{font-size:22px;line-height:30px;font-weight:700}
+.lead{font-size:13.5px;line-height:21px;color:var(--ink2);margin:6px 0 14px;max-width:1080px}
+.ctl{display:flex;gap:18px;align-items:center;margin-bottom:20px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.seg2{display:inline-flex;background:rgba(0,0,0,.06);border-radius:10px;padding:2px}
+.seg2 button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.seg2 button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1);font-weight:600}
+.row{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-size:13px;font-weight:600;color:var(--ink2)}
+.cap em{font-style:normal;font-weight:400}
+.phone{width:390px;height:844px;border-radius:48px;padding:10px;background:var(--bezel);box-shadow:0 30px 70px rgba(0,0,0,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:600}
+.top{height:50px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;font-size:18px;font-weight:700}
+.top svg{position:absolute;left:14px;top:13px}
+.body{flex:1;overflow-y:auto;padding:0 14px 40px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.navh{position:absolute;bottom:7px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:4px;background:var(--ink);opacity:.85}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gl{font-size:13px;color:var(--ink3);padding:16px 4px 7px}
+.intro{font-size:13.5px;line-height:20px;color:var(--ink2);padding:6px 4px 2px}
+.card{background:var(--card);border-radius:16px;overflow:hidden}
+.r{display:flex;align-items:center;gap:13px;padding:11px 14px;min-height:50px;position:relative}
+.r + .r:before,.sub:before{content:"";position:absolute;top:0;left:49px;right:0;height:1px;background:var(--hair)}
+.r .t{flex:1;min-width:0}
+.r .t b{display:block;font-weight:400;font-size:15.5px;line-height:21px}
+.r .t i{display:block;font-style:normal;font-size:12.5px;line-height:17px;color:var(--ink3);margin-top:1px}
+.v{font-size:14px;color:var(--ink3);white-space:nowrap}
+.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}
+.chev{color:#C4C4CA;font-size:17px;margin-left:-4px}
+.r.red b{color:var(--bad)}
+.ico-bad{color:var(--bad)}.ico-ok{color:var(--ok)}
+.note{font-size:12.5px;line-height:18px;color:var(--ink3);padding:9px 14px 12px;background:var(--card)}
+.outnote{font-size:12.5px;line-height:18px;color:var(--ink3);padding:9px 6px 0}
+.outnote a{color:var(--link);text-decoration:none;display:block;margin-top:3px}
+.sw{width:46px;height:28px;border-radius:14px;background:#D6D6DB;position:relative;flex:none;cursor:pointer;transition:background .15s}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:left .15s}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.sw.off-dis{opacity:.4;cursor:default}
+.sub{position:relative;padding:10px 14px 12px 49px;display:flex;align-items:center;gap:12px}
+.sub .t{flex:1;font-size:14px;line-height:19px}
+.sub .t i{display:block;font-style:normal;font-size:12px;line-height:16px;color:var(--ink3);margin-top:1px}
+.mark{box-shadow:inset 0 0 0 2px var(--mark)}
+.dim{opacity:.38}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;margin:0 12px 12px}
+.seg span{flex:1;text-align:center;font-size:14px;padding:7px 0;border-radius:8px;color:var(--ink2)}
+.seg span.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--ink);font-weight:600}
+.notes{background:#fff;border-radius:16px;padding:16px 18px;font-size:13px;line-height:20px;max-width:1080px;margin-top:28px}
+.notes h3{font-size:13.5px;margin:12px 0 4px}
+.notes h3:first-child{margin-top:0}
+.notes ul{padding-left:18px;color:var(--ink2)}
+.hero{background:var(--card);border-radius:16px;padding:16px 16px 14px;margin-top:6px}
+.hero .h{display:flex;align-items:center;gap:12px}
+.hero .dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(31,157,85,.12);color:var(--ok)}
+.hero .dot.bad{background:rgba(217,58,58,.1);color:var(--bad)}
+.hero .h b{font-size:17px;line-height:22px;display:block}
+.hero .h i{font-style:normal;font-size:13px;color:var(--ink3);display:block;margin-top:1px}
+.hero .n{font-size:12.5px;line-height:18px;color:var(--ink3);margin-top:12px;padding-top:10px;border-top:1px solid var(--hair)}
+.hero .n a{color:var(--link)}
+.btn{display:block;margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;text-align:center;padding:11px;font-size:15px;font-weight:600}
+.danger{background:var(--card);border-radius:16px;text-align:center;color:var(--bad);font-size:15.5px;padding:14px;margin-top:22px}
+.cmd{margin:0 14px 12px 49px;background:var(--fill);border-radius:10px;padding:10px 12px;font:12px/17px ui-monospace,Menlo,monospace;color:var(--ink2)}
+.v.dimv{color:#C4C4CA}
+.chk{width:22px;height:22px;border-radius:6px;background:#1C1C1E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.chk.no{background:none;border:1.6px solid #C4C4CA}
+.ava{width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.gone{background:#fff;border-radius:16px;padding:14px 16px;font-size:12.5px;line-height:19px;color:var(--ink2);width:390px}
+.gone b{color:var(--ink);font-size:13px}
+.gone s{color:var(--bad)}
+</style></head><body><div class="wrap">
+<h1>防御性设计第一批：四个设置页怎么改</h1>
+<p class="lead">不动界面的部分已经改好、在努比亚上验过（Mika 操作自己、改设置、存相册、通话总结、设备文件默认开；打开网页不再每次问；「发到我微信」绑了就能用；应用访问读不出来不再全停；记得住前面说过的话；主动能力换模型不暂停、任务读通知不看档位）。下面四页是要动界面的，红色删除线是去掉的东西，点头后再写代码。</p>
+<div class="row"><div class="col"><div class="cap">主动能力 · <em>改后</em></div><div class="phone"><div class="scr"><div class="sb"><span>02:10</span><span>100</span></div><div class="top"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>主动能力</div><div class="body">
+<div class="card" style="margin-top:6px"><div class="r"><div class="t"><b>开启</b></div><div class="sw on"></div></div></div>
+<div class="hero"><div class="h"><div class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><b>正在工作</b><i>今天收到 46 条通知</i></div></div></div>
+<div class="gl">读取这些 App</div>
+<div class="card">
+<div class="r"><div class="ava" style="background:#1AAD19">微</div><div class="t"><b>微信</b></div><div class="chk ">✓</div></div>
+<div class="r"><div class="ava" style="background:#2F7BF6">信</div><div class="t"><b>短信</b></div><div class="chk ">✓</div></div>
+<div class="r"><div class="ava" style="background:#3296FA">钉</div><div class="t"><b>钉钉</b></div><div class="chk ">✓</div></div>
+<div class="r"><div class="ava" style="background:#FF5000">淘</div><div class="t"><b>淘宝</b></div><div class="chk no"></div></div>
+<div class="r"><div class="t"><b>选择更多 App</b></div><span class="chev">›</span></div>
+</div>
+<div class="outnote">打开时先选好了常发消息的 App，可以改。</div>
+<div class="gl">用法</div>
+<div class="card">
+<div class="r"><div class="t"><b>任务里可以问通知</b><i>比如「今天微信谁找过我」</i></div><div class="sw on"></div></div>
+<div class="r"><div class="t"><b>自动把今天的消息带进任务</b></div><div class="sw "></div></div>
+<div class="r"><div class="t"><b>值得提醒时提醒我</b></div><div class="sw on"></div></div>
+</div>
+<div class="gl">更多</div>
+<div class="card">
+<div class="r"><div class="t"><b>Mika 知道了什么</b><i>话题 12 · 联系人 5</i></div><span class="chev">›</span></div>
+<div class="r"><div class="t"><b>每日 Token 上限</b></div><span class="v ">20 万</span></div>
+<div class="r"><div class="t"><b>诊断</b></div><span class="chev">›</span></div>
+</div>
+<div class="outnote">通知文字会发给你确认过的模型；原文加密存在手机上，最多 2 天。<a>详细说明</a></div>
+</div><div class="navh"></div></div></div><div class="gone"><b>去掉 / 合并的</b><br><s>每个 App 四档（不读 / 低 / 中 / 高）</s> → 一个勾：读或不读<br><s>激进程度（保守 / 平衡 / 激进）</s>、<s>来源档位「高」</s> → 一个开关「自动把今天的消息带进任务」<br><s>当日消息归纳</s> 开关：默认开，归到「任务里可以问通知」<br><s>四段 300–500 字的脚注</s> → 一行 +「详细说明」<br><s>换模型就暂停、重新确认</s>（这次已改好）<br>新：打开时先勾上最近发过消息类通知的 App（按安卓的通知类别认，不写死品牌）</div></div><div class="col"><div class="cap">来电自动接听 · <em>改后</em></div><div class="phone"><div class="scr"><div class="sb"><span>02:10</span><span>100</span></div><div class="top"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>来电</div><div class="body">
+<div class="card" style="margin-top:6px">
+<div class="r"><div class="t"><b>自动接听来电</b></div><div class="sw on"></div></div>
+<div class="r"><div class="t"><b>接哪些来电</b></div><span class="v ">陌生号码</span><span class="chev">›</span></div>
+<div class="r"><div class="t"><b>接听前倒数</b></div><span class="v ">3 秒</span></div>
+</div>
+<div class="outnote">第一次 AI 接完电话，会问你一句双方声音是否正常；不正常就自动关掉。</div>
+<div class="gl">通话后</div>
+<div class="card">
+<div class="r"><div class="t"><b>通话总结和待办</b></div><div class="sw on"></div></div>
+<div class="r"><div class="t"><b>录音</b></div><div class="sw "></div></div>
+</div>
+</div><div class="navh"></div></div></div><div class="gone"><b>去掉 / 合并的</b><br><s>「已实测本机通话双方均能听到声音」勾选框</s>和它上面那句要求先手动测试的说明<br><s>默认「只接名单里的号码」+ 空名单</s> → 默认「陌生号码」；名单还在「接哪些来电」里<br><s>系统一更新就要重新验证声音</s><br>通话总结默认开（这次已改好）</div></div><div class="col"><div class="cap">任务运行 · <em>改后</em></div><div class="phone"><div class="scr"><div class="sb"><span>02:10</span><span>100</span></div><div class="top"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>任务运行</div><div class="body">
+<div class="gl">操作时</div>
+<div class="card">
+<div class="r"><div class="t"><b>操作节奏</b></div><span class="v ">快速</span><span class="chev">›</span></div>
+<div class="r"><div class="t"><b>直接操作小画面</b></div><div class="sw on"></div></div>
+<div class="r"><div class="t"><b>保持亮屏</b></div><div class="sw on"></div></div>
+</div>
+<div class="gl">锁屏时</div>
+<div class="card">
+<div class="r"><div class="t"><b>锁屏时自动解锁</b></div><span class="v ">未设置</span><span class="chev">›</span></div>
+</div>
+<div class="gl">更多</div>
+<div class="card">
+<div class="r"><div class="t"><b>用量和上限</b><i>步数、时长、Token、文件大小</i></div><span class="chev">›</span></div>
+</div>
+</div><div class="navh"></div></div></div><div class="gone"><b>去掉 / 合并的</b><br><s>允许 Mika 操作自己的界面</s>、<s>允许 Mika 改自己的设置</s> 两个开关：一直允许（能改的本来就只有外观、节奏这类）<br>直接操作小画面：留着开关，默认开<br><s>七个上限（步数、定时时长、脚本时间、附件、工作区、Token、显示费用）</s>摆在主页 → 收进「用量和上限」子页</div></div><div class="col"><div class="cap">手机目录 · <em>改后</em></div><div class="phone"><div class="scr"><div class="sb"><span>02:10</span><span>100</span></div><div class="top"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>手机目录</div><div class="body">
+<div class="card" style="margin-top:6px">
+<div class="r"><div class="t"><b>Download</b><i>包含子目录</i></div><span class="v ok">可读取</span></div>
+<div class="r"><div class="t"><b>DCIM</b><i>包含子目录</i></div><span class="v ok">可读取</span></div>
+<div class="r"><div class="t"><b>Documents</b></div><span class="v ok">可读取</span></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="r"><div class="t"><b>添加目录</b></div><span class="chev">›</span></div></div>
+<div class="outnote">点「添加目录」直接打开系统的选择器，选好就能读。Mika 只读取、导入，不改你的文件。</div>
+</div><div class="navh"></div></div></div><div class="gone"><b>去掉 / 合并的</b><br><s>先加「目录线索」（名称、路径、简介）、再单独「允许读取此目录」、再「同步授权」</s> → 一步「添加目录」，选好就能读<br><s>「添加线索不会授予访问权限……」</s>说明<br>设备文件导入：正式版默认开（这次已改好），不用去开发者选项</div></div></div>
+</div></body></html>

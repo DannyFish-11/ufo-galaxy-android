@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">OPPO、一加、realme 手機：請到開發人員選項裡開啟「禁止權限監控」，再回來重試。</string>
+    <string name="rec_hint_xiaomi">小米、Redmi、POCO 手機：請到開發人員選項裡開啟「USB 偵錯（安全設定）」，再回來重試。</string>
+    <string name="rec_hint_generic">請到開發人員選項裡找找和 USB 偵錯、權限監控相關的安全開關（例如「USB 偵錯（安全設定）」「禁止權限監控」），改成允許偵錯授權後再試。</string>
+</resources>

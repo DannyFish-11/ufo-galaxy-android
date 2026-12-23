@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rec_hint_oplus">OPPO, OnePlus, realme tëlëfonliri: ijadkar tallanmiliridin «ijazet nazaritini cheklesh» ni ëchip, andin qaytip këlip qayta sinang.</string>
+    <string name="rec_hint_xiaomi">Xiaomi, Redmi, POCO tëlëfonliri: ijadkar tallanmiliridin «USB sazlash (bixeterlik tengshiki)» ni ëchip, andin qaytip këlip qayta sinang.</string>
+    <string name="rec_hint_generic">Ijadkar tallanmiliridin USB sazlash we ijazet nazaritige munasiwetlik bixeterlik almashturghuchlirini (mesilen, «USB sazlash (bixeterlik tengshiki)», «ijazet nazaritini cheklesh») tëpip, sazlash ijazitige yol qoyidighan qilip özgertkendin këyin qayta sinang.</string>
+</resources>

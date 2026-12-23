@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_dirs_title">폴더 접근</string>
+    <string name="device_dirs_group">Mika가 읽을 수 있는 폴더</string>
+    <string name="device_dirs_entry">폴더 접근</string>
+    <string name="device_dirs_folder">기기 폴더</string>
+    <string name="device_dirs_add">폴더 추가</string>
+    <string name="device_dirs_available">읽기 전용</string>
+    <string name="device_dirs_description">폴더 설명</string>
+    <string name="device_dirs_download">다운로드 폴더의 파일 읽기</string>
+    <string name="device_dirs_download_note">Mika가 Download에 직접 저장된 파일을 읽습니다. 하위 폴더는 제외됩니다. 내장 도우미가 필요합니다.</string>
+    <string name="device_dirs_disconnected">일시적으로 사용할 수 없습니다. 내장 도우미를 연결하세요.</string>
+    <string name="device_dirs_unreadable">읽을 수 없음</string>
+    <string name="device_dirs_repick">다시 선택</string>
+    <string name="device_dirs_remove">삭제</string>
+    <string name="device_dirs_save">저장</string>
+    <string name="device_dirs_cancel">취소</string>
+    <string name="device_dirs_footer">Mika가 선택한 폴더를 탐색하고 검색할 수 있어요. 쓰기 권한이 있으면 텍스트 파일도 저장할 수 있어요.</string>
+    <string name="device_dirs_write_failed">폴더 설정을 저장할 수 없습니다. 앱을 다시 시작한 후 다시 시도해 주세요.</string>
+    <string name="device_dirs_internal">내부 저장소</string>
+    <string name="device_dirs_remove_hint">이 폴더에 대한 Mika의 접근 권한을 삭제할까요? 이미 가져온 파일은 계속 사용할 수 있어요.</string>
+    <string name="device_dirs_allow_write">쓰기 허용</string>
+    <string name="device_dirs_provider_read_only">시스템에서 이 폴더는 읽기만 허용해요.</string>
+    <plurals name="device_dirs_count">
+        <item quantity="other">%1$d개</item>
+    </plurals>
+</resources>

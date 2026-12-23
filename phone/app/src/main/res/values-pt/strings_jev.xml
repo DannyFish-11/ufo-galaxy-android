@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jev_title">Modelo de decisão · Jev</string>
+    <string name="jev_enabled">Usar o modelo de decisão</string>
+    <string name="jev_privacy">Ativado, seu pedido e a conversa recente são enviados a este provedor. Se falhar, o Mika volta ao modelo atual.</string>
+    <string name="jev_provider">Provedor</string>
+    <string name="jev_endpoint">Endpoint</string>
+    <string name="jev_model">ID do modelo</string>
+    <string name="jev_endpoint_note">Informe a URL completa do endpoint; HTTPS é obrigatório, exceto para serviços locais.</string>
+    <string name="jev_invalid">Digite um endpoint e um ID de modelo válidos. Para ativar ou testar, também é necessária uma chave de API.</string>
+    <string name="jev_apply_note">Depois de salvar, vale a partir das novas tarefas.</string>
+    <string name="jev_test">Testar conexão</string>
+    <string name="jev_test_note">Envia só uma saudação fixa — não suas conversas, telas ou memórias.</string>
+    <string name="jev_details">O predefinido Google usa a Gemini Developer API (generativelanguage.googleapis.com) com o modelo gemini-decision-1; até 1.000 perguntas, contexto de 256K. A chave de API fica criptografada neste telefone. Os modelos principal, de visão e leve continuam configurados à parte e não mudam aqui.</string>
+    <string name="jev_test_success">A conexão funciona e a escolha do teste foi correta.</string>
+    <string name="jev_test_failed">O teste falhou. Verifique o endpoint, o modelo, a chave de API e a rede.</string>
+    <string name="jev_saved">Salvo. Novas tarefas usarão estas configurações.</string>
+    <string name="jev_save_failed">Não foi possível salvar. As configurações salvas anteriormente não foram alteradas.</string>
+    <string name="jev_google_endpoint_note">Deixe a chave vazia para usar sua chave Gemini de Modelo. US$ 0,10 por 1 mi de tokens de entrada; a saída é grátis.</string>
+    <string name="jev_aiplatform_unsupported">Os endpoints do Google Cloud AI Platform (aiplatform.googleapis.com) não são compatíveis. Use a Gemini Developer API (generativelanguage.googleapis.com) com uma chave de API do Gemini.</string>
+</resources>

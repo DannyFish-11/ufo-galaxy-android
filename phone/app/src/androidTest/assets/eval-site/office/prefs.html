@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style> body { font-family: sans-serif; margin: 0; padding: 8px 16px; font-size: 14px; } </style>
+</head>
+<body>
+<y-switch label="订单动态" hint="订单发货、签收时通知我"></y-switch>
+<y-switch label="降价提醒" hint="心愿单商品降价时通知我"></y-switch>
+<y-switch label="活动推广" hint="大促、优惠券活动" checked></y-switch>
+<y-switch label="每周精选" hint="每周一推送精选内容" checked></y-switch>
+<script>
+  // 开关是带 shadow DOM 的自定义元素,状态在 shadow 里的 role=switch 上
+  customElements.define('y-switch', class extends HTMLElement {
+    connectedCallback() {
+      var root = this.attachShadow({ mode: 'open' });
+      var on = this.hasAttribute('checked');
+      root.innerHTML = '<style>.r{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}' +
+        '.h{color:#999;font-size:12px}button{width:44px;height:24px;border-radius:12px;border:none;background:#ccc;position:relative;cursor:pointer}' +
+        'button:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .15s}' +
+        'button[aria-checked=true]{background:#1f4e8c}button[aria-checked=true]:after{left:23px}</style>' +
+        '<div class="r"><div><div class="l"></div><div class="h"></div></div><button role="switch"></button></div>';
+      root.querySelector('.l').textContent = this.getAttribute('label');
+      root.querySelector('.h').textContent = this.getAttribute('hint');
+      var b = root.querySelector('button');
+      b.setAttribute('aria-label', this.getAttribute('label'));
+      b.setAttribute('aria-checked', String(on));
+      b.onclick = function () { b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); };
+    }
+    get on() { return this.shadowRoot.querySelector('button').getAttribute('aria-checked') === 'true'; }
+  });
+  window.readPrefs = function () {
+    return Array.prototype.map.call(document.querySelectorAll('y-switch'), function (s) { return [s.getAttribute('label'), s.on]; });
+  };
+</script>
+</body>
+</html>

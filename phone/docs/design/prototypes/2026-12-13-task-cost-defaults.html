@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>去掉 Token 预算和费用开关</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#e4e4e8;color:#1C1C1E;padding:28px 32px 80px}
+h1{font-size:22px;font-weight:600;margin-bottom:6px}
+.lead{color:#5F6068;font-size:14px;margin-bottom:30px;max-width:920px;line-height:1.7}
+section{margin-bottom:52px}
+h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.notes{font-size:13px;color:#5F6068;line-height:1.7;margin-bottom:14px;max-width:880px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.col .cap{font-size:13px;font-weight:600;color:#5F6068;margin-bottom:8px}
+.col .capsub{font-size:12px;color:#9A9BA3;margin:-4px 0 8px;max-width:330px;line-height:1.5}
+.phone{width:330px;overflow:hidden;background:#F2F2F5;border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.08);padding-bottom:18px}
+.status{height:30px}
+.top{height:50px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600}
+.top .back{font-size:22px;font-weight:400;margin-right:10px}
+.pg{padding:2px 14px}
+.search{height:38px;border-radius:12px;background:#fff;color:#9A9BA3;font-size:14px;display:flex;align-items:center;padding:0 12px;margin-bottom:12px}
+.lab{font-size:12px;color:#9A9BA3;padding:14px 8px 6px}
+.card{background:#fff;border-radius:16px;overflow:hidden}
+.gap{height:12px}
+.row{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:12px;position:relative}
+.row + .row::before{content:'';position:absolute;left:46px;right:0;top:0;border-top:.5px solid rgba(0,0,0,.08)}
+.ic{width:20px;height:20px;flex:none;stroke:#1C1C1E;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tx{flex:1;min-width:0}
+.tt{font-size:15px}
+.sub{font-size:12px;color:#8A8B93;margin-top:2px;line-height:1.45}
+.val{font-size:13px;color:#8A8B93;white-space:nowrap}
+.ok{color:#2F9E5E}.warn{color:#C27A00}
+.chev{color:#C4C4CA;font-size:16px}
+.sw{width:40px;height:24px;border-radius:12px;background:#1C1C1E;position:relative;flex:none}
+.sw::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw.off{background:#D5D5DA}.sw.off::after{right:auto;left:3px}
+.radio{width:20px;height:20px;border-radius:10px;border:1.6px solid #C4C4CA;flex:none}
+.radio.on{border:6px solid #1C1C1E}
+.foot{font-size:12px;color:#8A8B93;padding:7px 8px 0;line-height:1.55}
+.statcard{background:#fff;border-radius:16px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:15px}
+.statcard i{width:9px;height:9px;border-radius:5px;background:#2F9E5E;flex:none}
+.hl{outline:2px dashed #E5484D;outline-offset:2px;border-radius:16px}
+.gone{outline:2px dashed #9A9BA3;outline-offset:2px;opacity:.45;border-radius:16px}
+.tag{font-size:11px;color:#E5484D;font-weight:600;padding:8px 8px 0}
+.tag.grey{color:#8A8B93}
+.dim{opacity:.4}
+table{border-collapse:collapse;font-size:13px;margin-top:6px;background:#fff;border-radius:14px;overflow:hidden;max-width:920px}
+td,th{padding:9px 14px;text-align:left;border-bottom:.5px solid rgba(0,0,0,.07);vertical-align:top;line-height:1.55}
+th{font-weight:600;color:#5F6068;background:#F7F7F9}
+</style></head><body>
+<h1>去掉「每个任务的 Token 预算」和「显示任务费用」</h1>
+<p class="lead">这两项问的都是用户答不出、也不必回答的问题。预算：一个任务该花多少 Token 谁心里都没数，填小了任务会断在半路（消息打了一半、表单填了一半），防止跑飞已经有 Mika 定的步数上限。费用：看不看是用户自己去看的事，不该先开一个开关「允许看」，而且只有 DeepSeek 官方 API 算得出来。<br>改后：预算整个删掉；费用的开关删掉，算得出时自动写在任务详情的「更多详情」里，算不出就不写。灰虚线是要去掉的，红虚线是改后的样子。</p>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+</defs></svg>
+
+<section>
+<h2>1. 设置 › 模型：第一张卡回到两行</h2>
+<p class="notes">服务商、Token 用量留下；预算和费用开关去掉。花了多少 Token 照旧在 Token 用量页看。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>模型</div><div class="pg">
+<div class="card">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">服务商</div></div><span class="val">1 家</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#chart"/></svg><div class="tx"><div class="tt">Token 用量</div></div><span class="chev">›</span></div>
+<div class="gone" style="border-radius:0">
+<div class="row"><svg class="ic"><use href="#data"/></svg><div class="tx"><div class="tt">每个任务的 Token 预算</div></div><span class="val">不限制</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#eye"/></svg><div class="tx"><div class="tt">显示任务费用</div></div><span class="sw off"></span></div>
+</div>
+</div>
+<div class="gap"></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#spark"/></svg><div class="tx"><div class="tt">主模型</div><div class="sub">deepseek-v4-pro · DeepSeek</div></div><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#eye"/></svg><div class="tx"><div class="tt">看图模型</div><div class="sub">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+</div>
+</div></div></div>
+<div class="col"><div class="cap">改后</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>模型</div><div class="pg">
+<div class="card hl">
+<div class="row"><svg class="ic"><use href="#key"/></svg><div class="tx"><div class="tt">服务商</div></div><span class="val">1 家</span><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#chart"/></svg><div class="tx"><div class="tt">Token 用量</div></div><span class="chev">›</span></div>
+</div>
+<div class="gap"></div>
+<div class="card">
+<div class="row"><svg class="ic"><use href="#spark"/></svg><div class="tx"><div class="tt">主模型</div><div class="sub">deepseek-v4-pro · DeepSeek</div></div><span class="chev">›</span></div>
+<div class="row"><svg class="ic"><use href="#eye"/></svg><div class="tx"><div class="tt">看图模型</div><div class="sub">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+</div>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>2. 任务详情 › 更多详情：费用自动出现，预算一行去掉</h2>
+<p class="notes">现在要先在设置里打开开关，这里才有「费用」；设过预算的才有「Token 预算」。改后费用算得出就写（目前是 DeepSeek 官方 API），算不出（别的服务商）这一行不出现；预算行不再有。对话里本来就不显示费用，不变。</p>
+<div class="pair">
+<div class="col"><div class="cap">现在（开了费用开关、设了预算）</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>任务详情</div><div class="pg">
+<div class="card">
+<div class="row"><div class="tx"><div class="tt">更多详情</div></div><span class="val">收起</span><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">Token</div></div><span class="val">12.3 万</span></div>
+<div class="row"><div class="tx"><div class="tt">费用</div></div><span class="val">约 ¥0.21</span></div>
+<div class="row"><div class="tx"><div class="tt">步数</div></div><span class="val">14 / 60</span></div>
+<div class="row gone" style="border-radius:0"><div class="tx"><div class="tt">Token 预算</div></div><span class="val">12.3 万 / 50 万</span></div>
+<div class="row"><div class="tx"><div class="tt">模型调用</div></div><span class="val">15 次</span></div>
+</div>
+</div></div></div>
+<div class="col"><div class="cap">改后 · DeepSeek 官方 API</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>任务详情</div><div class="pg">
+<div class="card">
+<div class="row"><div class="tx"><div class="tt">更多详情</div></div><span class="val">收起</span><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">Token</div></div><span class="val">12.3 万</span></div>
+<div class="row hl" style="border-radius:0"><div class="tx"><div class="tt">费用</div></div><span class="val">约 ¥0.21</span></div>
+<div class="row"><div class="tx"><div class="tt">步数</div></div><span class="val">14 / 60</span></div>
+<div class="row"><div class="tx"><div class="tt">模型调用</div></div><span class="val">15 次</span></div>
+</div>
+</div></div></div>
+<div class="col"><div class="cap">改后 · 其他服务商</div>
+<div class="phone"><div class="status"></div><div class="top"><span class="back">‹</span>任务详情</div><div class="pg">
+<div class="card">
+<div class="row"><div class="tx"><div class="tt">更多详情</div></div><span class="val">收起</span><span class="chev">›</span></div>
+<div class="row"><div class="tx"><div class="tt">Token</div></div><span class="val">12.3 万</span></div>
+<div class="row"><div class="tx"><div class="tt">步数</div></div><span class="val">14 / 60</span></div>
+<div class="row"><div class="tx"><div class="tt">模型调用</div></div><span class="val">15 次</span></div>
+</div>
+<p class="foot">算不出价格就不写费用，也不写「暂不可估」。</p>
+</div></div></div>
+</div>
+</section>
+
+<section>
+<h2>3. 改动范围</h2>
+<table>
+<tr><th>地方</th><th>改成</th></tr>
+<tr><td>设置 › 模型</td><td>去掉「每个任务的 Token 预算」「显示任务费用」两行和预算弹窗</td></tr>
+<tr><td>做任务时</td><td>不再按预算中止任务；以前设过预算的，升级后也不再限制。失控仍由 Mika 定的步数上限兜住</td></tr>
+<tr><td>任务详情 › 更多详情</td><td>去掉「Token 预算」一行；「费用」不看开关，算得出就写</td></tr>
+<tr><td>价格怎么拿</td><td>和现在一样：用 DeepSeek 官方 API 时，任务结束读一次官方价目表（一小时内读过就不再读），读不到就不写费用。别的服务商不发这个请求</td></tr>
+<tr><td>设置搜索</td><td>搜「Token 预算」「费用」不再有这两项</td></tr>
+<tr><td>旧的运行记录</td><td>照旧能打开；里面存的预算不再显示</td></tr>
+<tr><td>文档</td><td>模型文档里「打开显示任务费用」那段改成「在任务详情里看」</td></tr>
+</table>
+</section>
+</body></html>

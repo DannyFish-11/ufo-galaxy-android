@@ -1,0 +1,25 @@
+<resources>
+    <string name="device_access_credential">Screen lock credential</string>
+    <string name="device_access_pin_saved">PIN saved · tap to replace</string>
+    <string name="device_access_password_saved">Password saved · tap to replace</string>
+    <string name="device_access_blocked">Unlock paused · check and save the credential again on this phone</string>
+    <string name="device_access_clear">Remove saved credential</string>
+    <string name="device_access_pin">PIN</string>
+    <string name="device_access_password">Password</string>
+    <string name="device_access_value">Credential</string>
+    <string name="device_access_value_hint">Enter your current screen lock</string>
+    <string name="device_access_repeat">Confirm</string>
+    <string name="device_access_repeat_hint">Enter it again</string>
+    <string name="device_access_pin_hint">Use the current 4–16 digit PIN. Saving again allows one new attempt after a failure.</string>
+    <string name="device_access_password_hint">Use the current 4–64 character password: English letters, numbers, spaces and common ASCII symbols. Other characters and pattern locks are not supported.</string>
+    <string name="device_access_save_failed">Could not save. Check the phone storage and try again.</string>
+    <string name="device_local_title">Wake and unlock</string>
+    <string name="device_local_sub">When the phone is locked, Mika’s own tasks and tasks from chat apps and computers can keep going</string>
+    <string name="device_virtual_display_title">Work on the virtual display while locked</string>
+    <string name="device_virtual_display_sub">Tasks keep using apps on Mika’s hidden display, without waking or unlocking the phone</string>
+    <string name="device_local_credential_missing">No lock screen password saved yet. Tap to save it</string>
+    <string name="device_local_unlock_failed">The task couldn’t wake or unlock the phone. Unlock it yourself, or check “Wake and unlock” and the saved screen-lock credential under Settings › Phone control.</string>
+    <string name="device_unlock_keys_refused">The task reached the screen-lock PIN or password, but Android refused Mika’s key presses, so nothing was typed. This doesn’t count as a wrong attempt; the next task will try again. %1$s</string>
+    <string name="device_local_unlock_paused">Automatic unlock is paused. To resume it, save the screen-lock credential again under Settings › Phone control.</string>
+    <string name="device_access_unlock_unsupported">Not available on this phone · below Android 13, Mika can\'t enter a screen lock PIN or password, so it can\'t run while the phone is locked. Unlock it yourself first</string>
+</resources>

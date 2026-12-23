@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="channel_group_section_title">Серверы и группы</string>
+    <string name="channel_group_allow_title">Разрешить упоминания в группах и серверах</string>
+    <string name="channel_group_anyone_title">Разрешить всем при упоминании</string>
+    <string name="channel_group_anyone_sub">Другие могут только общаться — ни телефоном, ни вашими личными данными они не воспользуются.</string>
+    <string name="channel_group_phone_others_title">Разрешить другим задачи на телефоне</string>
+    <string name="channel_group_phone_warn_title">Разрешить другим управлять телефоном?</string>
+    <string name="channel_group_phone_warn_body">Любой участник группы, упомянувший Mika, сможет открывать приложения и выполнять задачи на вашем телефоне и видеть результаты, а Mika сможет использовать для него ваши сохранённые данные. Включайте только в небольших группах, которым доверяете. Сообщения из групп никогда не снимают блокировку экрана.</string>
+    <string name="channel_group_phone_warn_confirm">Разрешить</string>
+    <string name="channel_group_setup_title">Настройка для серверов и групп</string>
+</resources>

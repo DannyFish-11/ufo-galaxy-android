@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="messaging_channels_title">Kênh nhắn tin</string>
+    <string name="messaging_channels_intro">Kết nối WeChat, Telegram, Discord hoặc Slack để nhắn tin cho Mika và chạy tác vụ từ xa trên mọi thiết bị.</string>
+    <string name="messaging_channels_section">Nền tảng</string>
+    <string name="messaging_channels_connected_count">Đã kết nối %1$d</string>
+    <string name="messaging_channels_none_connected">Chưa kết nối</string>
+    <string name="messaging_wechat_subtitle">Điều khiển Mika từ trò chuyện WeChat riêng tư</string>
+    <string name="messaging_telegram_subtitle">Điều khiển Mika qua DM bot Telegram riêng tư</string>
+    <string name="channel_unsupported_message">Mika chưa hỗ trợ loại tin nhắn này. Vui lòng gửi văn bản hoặc hình ảnh.</string>
+    <string name="channel_confirm_ask">Mika cần bạn đồng ý trước: %1$s\nTrả lời 1 để tiếp tục; trả lời khác hoặc không trả lời nghĩa là không.</string>
+</resources>

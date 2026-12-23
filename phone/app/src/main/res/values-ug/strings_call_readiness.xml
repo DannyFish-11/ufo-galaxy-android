@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_device_allow_notifications">ئۇقتۇرۇشقا ئىجازەت بېرىش</string>
+    <string name="calls_device_allow_phone">تېلېفون ئىجازىتىنى بېرىش</string>
+    <string name="calls_device_open_app_settings">ئەپ ئىجازەت تەڭشىكىنى ئېچىش</string>
+    <string name="calls_device_system_settings_failed">سىستېما تەڭشىكىنى ئاچقىلى بولمىدى. Android تەڭشىكىدىن مۇشۇ ئەپنىڭ تەپسىلات بېتىگە كىرىڭ.</string>
+    <string name="calls_background_auto_off">ئاپتوماتىك تېلېفون ئېلىش تاقالدى</string>
+    <string name="calls_background_lock_screen_note">ئېكران قۇلۇپلانغاندا ئاپتوماتىك تېلېفون ئېلىش كېرەك بولسا، تېلېفون ئۇقتۇرۇشىنىڭ قۇلۇپ ئېكرانىدا كۆرۈنۈشىگە ئىجازەت بېرىڭ. ئارقا سۇپىدا تەييار تۇرۇش دائىم توختاپ قالسا، باتارېيە ۋە ئارقا سۇپا چەكلىمىسىنى تەكشۈرۈڭ. مۇلازىمەت ئىجرا بولۇۋاتقان تەقدىردىمۇ قۇلۇپ ئېكرانىدا تېلېفون ئېلىشنى ئايرىم دەلىللەش كېرەك.</string>
+    <string name="calls_background_not_running">ئىجرا بولمىدى · پەقەت ئەپ كۆرۈنۈپ تۇرغان ھەمدە قۇلۇپ ئېچىلغاندىلا ئاپتوماتىك تېلېفون ئالغىلى بولىدۇ</string>
+    <string name="calls_background_running">ئىجرا بولۇۋاتىدۇ</string>
+    <string name="calls_background_service">كەلگەن چاقىرىققا ئارقا سۇپىدا تەييار تۇرۇش</string>
+    <string name="calls_background_settings">ئارقا سۇپا ۋە ئېكران قۇلۇپى</string>
+    <string name="calls_background_start">ئارقا سۇپىدا تەييار تۇرۇشنى قوزغىتىش</string>
+    <string name="calls_background_starting">قوزغىلىۋاتىدۇ…</string>
+    <string name="calls_device_locked_dial_pending">ئېكران قۇلۇپلانغاندا تېلېفون قىلىش تەييار تۇرۇۋاتىدۇ</string>
+    <string name="calls_device_locked_dial_remaining">%1$d سېكۇنت ئىچىدە ئېكراننى قۇلۇپلاڭ</string>
+    <string name="calls_device_locked_dial_preparing">ئېكران قۇلۇپلانغاندا تېلېفون قىلىش تەييارلىنىۋاتىدۇ</string>
+    <string name="calls_device_locked_dial_cancel">بىكار قىلىش</string>
+</resources>

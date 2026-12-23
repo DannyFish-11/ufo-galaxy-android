@@ -1,0 +1,11 @@
+body { font-family: sans-serif; margin: 0; background: #f5f5f5; color: #222; font-size: 14px; }
+.top { background: #ff5000; color: #fff; padding: 12px 24px; font-size: 18px; display: flex; align-items: center; gap: 24px; }
+.top a { color: #fff; text-decoration: none; font-weight: bold; }
+.top .user { margin-left: auto; font-size: 14px; }
+nav.menu { background: #fff; border-bottom: 1px solid #eee; padding: 0 24px; display: flex; gap: 4px; }
+nav.menu > div { position: relative; }
+nav.menu > div > a, nav.menu > div > span { display: block; padding: 12px 18px; color: #333; text-decoration: none; cursor: default; }
+nav.menu .drop { display: none; position: absolute; top: 100%; left: 0; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.15); min-width: 150px; z-index: 20; }
+nav.menu > div:hover .drop { display: block; }
+nav.menu .drop a { display: block; padding: 10px 16px; color: #333; text-decoration: none; }
+nav.menu .drop a:hover { background: #fff3ec; }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_voice_service">Gerçek zamanlı ses hizmeti</string>
+    <string name="calls_voice_profiles_intro">Birden çok gerçek zamanlı ses yapılandırması kaydedin. Gelen ve giden aramalar varsayılanı kullanır; tek bir giden arama başka birini kullanabilir.</string>
+    <string name="calls_voice_selected">Varsayılan yapılandırma</string>
+    <string name="calls_voice_status_untested">Bağlantı testi gerekir</string>
+    <string name="calls_voice_status_tested">Bağlantı test edildi</string>
+    <string name="calls_voice_select">Varsayılan olarak kullan</string>
+    <string name="calls_voice_delete">Yapılandırmayı sil</string>
+    <string name="calls_voice_delete_confirm">%1$s ve yerel olarak saklanan kimlik bilgileri silinsin mi? Mevcut arama kayıtları silinmez.</string>
+    <string name="calls_voice_test">Bağlantıyı test et</string>
+    <string name="calls_voice_testing">Test ediliyor…</string>
+    <string name="calls_voice_add">Gerçek zamanlı ses yapılandırması ekle</string>
+    <string name="calls_voice_edit">Gerçek zamanlı ses yapılandırmasını düzenle</string>
+    <string name="calls_voice_name">Yapılandırma adı</string>
+    <string name="calls_voice_endpoint">Uç nokta (wss)</string>
+    <string name="calls_voice_model">Gerçek zamanlı diyalog modeli</string>
+    <string name="calls_voice_default_name">Varsayılan gerçek zamanlı ses</string>
+    <string name="calls_voice_protocol">Tümleşik gerçek zamanlı ses: tanıma, diyalog ve konuşma tek hizmet tarafından yürütülür.</string>
+    <string name="calls_voice_credentials_keep">Kayıtlı kimlik bilgilerini korumak için boş bırakın; yeni kimlik bilgileri girmek onları değiştirir ve başka bir bağlantı testi gerektirir.</string>
+</resources>

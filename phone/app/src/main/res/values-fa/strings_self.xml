@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_notify_channel">اقدام‌های میکا</string>
+    <string name="self_notify_channel_desc">آنچه میکا باز می‌کند یا از شما می‌خواهد ببینید</string>
+    <string name="self_notify_open">مشاهده</string>
+    <string name="self_screen_notice">میکا می‌خواهد %1$s را به شما نشان دهد</string>
+    <string name="self_file_notice">میکا فایلی برای نشان دادن به شما دارد</string>
+    <string name="self_file_failed">باز کردن آن فایل ممکن نشد</string>
+    <string name="self_browser_notice">برای باز کردن %1$s در مرورگر خود ضربه بزنید</string>
+    <string name="self_browser_failed">باز کردن آن صفحه ممکن نشد</string>
+</resources>

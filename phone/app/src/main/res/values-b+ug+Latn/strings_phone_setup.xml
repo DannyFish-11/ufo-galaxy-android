@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_ready_title">Teyyar</string>
+    <string name="calls_ready_standby">Aptomatik tëlëfon ëlish teyyar turuwatidu · qa\'idige mas kelgen chaqiriq %1$d sëkunt kütülüp ëlinidu</string>
+    <string name="calls_ready_manual">AI ni qolda tëlëfon ëlish yaki tëlëfon qilishqa buyrughili bolidu</string>
+    <string name="calls_ready_missing">Ishlitishke yene %1$d qedem qaldi</string>
+    <string name="calls_ready_view">Körüsh</string>
+    <string name="calls_ready_finish">Tamamlash</string>
+    <string name="calls_step_voice">Anglash we sözlesh</string>
+    <string name="calls_step_voice_missing">Tëlëfon üchün tordiki tonush we biriktürüsh modëlini tallang</string>
+    <string name="calls_step_phone">Tëlëfon ijaziti we uqturush</string>
+    <string name="calls_step_phone_sub">Sözlishish halitini oqush, nomur bësish, kelgen chaqiriq uqturushi</string>
+    <string name="calls_step_helper_sub">AI ning tëlëfonda anglishi we sözlishi shuninggha tayinidu</string>
+    <string name="calls_step_audio_sub">Sözlishishtin këyin awaz normal emes dëdingiz, bashqa bir ulash usulini sinap bëqing.</string>
+    <string name="calls_step_standby">Arqa supida teyyar turush</string>
+    <string name="calls_step_standby_sub">Ëkran quluplan\'ghanda we arqa supidimu aptomatik tëlëfon alghili bolidu</string>
+    <string name="calls_step_go">Tengshesh</string>
+    <string name="calls_step_change">Özgertish</string>
+    <string name="calls_checklist_title">Teyyarliq tizimliki</string>
+    <string name="calls_checklist_lead">AI tëlëfonigha këreklik nersilerning hemmisi mushu bette, tertip boyiche qilip bolsingizla ishletkili bolidu.</string>
+    <string name="calls_settings_title">Tëlëfon tengshiki</string>
+    <string name="calls_settings_records">Xatire</string>
+    <string name="calls_voice_needs_change">Almashturush kërek</string>
+    <string name="calls_disable_sub">Kelgen chaqiriq we nomur bësishning hemmisi sistëma tëlëfonigha qayturulidu</string>
+    <string name="calls_how_to_talk">Tëlëfonni alghanda qandaq sözlesh</string>
+    <string name="calls_stage_listen">Anglash</string>
+    <string name="calls_stage_think">Oylash</string>
+    <string name="calls_stage_speak">Sözlesh</string>
+    <string name="calls_stage_now">Hazir: %1$s</string>
+</resources>

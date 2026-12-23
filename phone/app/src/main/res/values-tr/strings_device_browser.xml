@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_browser_title">Cihaz dosyaları</string>
+    <string name="device_browser_roots">Yetkili klasörler</string>
+    <string name="device_browser_retry">Dosyalar yüklenemedi</string>
+    <string name="device_browser_empty">Bu klasör boş</string>
+    <string name="device_browser_more">Daha fazla yükle</string>
+    <string name="device_browser_add">Seçilenleri ekle (%1$d)</string>
+    <string name="device_browser_cancel">İptal</string>
+    <string name="device_browser_history">Konuşma içe aktarmaları</string>
+    <string name="device_browser_show_files">Dosyalara göz at</string>
+    <string name="device_browser_history_hint">İçe aktarma geçmişi; kopyalar kaldırılmış olabilir. Dosyaları görüntülemek için dosya kitaplığını açın.</string>
+    <string name="device_browser_search">Dosyalarda ara</string>
+    <string name="device_browser_truncated">Sonuçlar eksik olabilir. Bulut dosyaları için ilgili klasörde arama yapın.</string>
+    <string name="device_browser_manage">Klasörleri yönet</string>
+    <string name="device_browser_no_folders">Cihazdaki dosyaları seçmek için bir klasör ekleyin.</string>
+    <string name="device_browser_no_history">Bu konuşmada henüz içe aktarılan dosya yok</string>
+    <string name="device_browser_partial">Bazı öğeler eksik olabilir.</string>
+    <string name="device_browser_download">Yalnızca üst düzey dosyalar</string>
+</resources>

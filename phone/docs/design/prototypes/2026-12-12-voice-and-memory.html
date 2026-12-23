@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>语音聊天和 AI 电话分开；记忆和技能拆开、进设置</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#E4E4E8;color:#1C1C1E;padding:32px 40px 60px}
+h1{font-size:22px;font-weight:600}
+.lead{color:#5F6068;font-size:14.5px;line-height:1.7;margin-top:8px;max-width:1300px}
+.row{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.col h3{font-size:14px;font-weight:600}
+.col .cap{font-size:12.5px;color:#6E6F76;max-width:400px;text-align:center;line-height:1.5}
+.phone{width:400px;background:#F2F2F5;border-radius:34px;box-shadow:0 0 0 8px #111;overflow:hidden;position:relative;padding-bottom:24px}
+.top{height:56px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;position:relative}
+.top:before{content:"‹";position:absolute;left:22px;font-size:30px;font-weight:300;top:6px}
+.lab{font-size:13.5px;color:#6E6F76;padding:18px 22px 8px}
+.card{background:#fff;border-radius:20px;margin:0 16px;overflow:hidden}
+.gap{height:12px}
+.r{display:flex;align-items:center;min-height:56px;padding:10px 16px 10px 20px;gap:16px;font-size:16px;position:relative}
+.r+.r:before{content:"";position:absolute;left:58px;right:0;top:0;height:1px;background:#EEEEF0}
+.card.plain .r+.r:before{left:20px}
+.r .t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.r .t small{font-size:12.5px;color:#8A8B92;line-height:1.45}
+.r .v{font-size:14.5px;color:#8A8B92;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.r .c{color:#B0B1B7;font-size:20px}
+.r.hl{background:#FFF7D6}
+.dot{width:8px;height:8px;border-radius:50%;background:#E5483D}
+svg{width:22px;height:22px;fill:none;stroke:#1C1C1E;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.g{stroke:#A0A1A8;width:20px;height:20px}
+.sw{width:46px;height:28px;border-radius:14px;background:#E3E3E7;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#1C1C1E}.sw.on:after{left:21px}
+.hero{padding:16px 20px 20px;text-align:center}
+.logo{width:72px;height:72px;border-radius:20px;background:#1C1C1E;margin:0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700}
+.hero b{display:block;font-size:20px;font-weight:700;margin-top:12px}
+.hero p{font-size:14px;color:#5F6068;margin-top:4px}
+.hero .ver{font-size:12.5px;color:#8A8B92;margin-top:10px;display:flex;gap:6px;justify-content:center;align-items:center}
+.beta{background:#E8E8EC;color:#5F6068;border-radius:6px;padding:0 7px;font-weight:600}
+.beta.hl{background:#FFE9A8}
+.foot{text-align:center;font-size:12.5px;color:#8A8B92;line-height:1.7;padding:22px 26px 0}
+.foot .note{color:#6E6F76;margin-bottom:10px}
+.foot .note.hl{background:#FFF7D6;border-radius:8px;padding:4px 6px}
+.foot u{text-decoration:none;color:#1C1C1E}
+.small{font-size:12.5px;color:#8A8B92;line-height:1.55;padding:8px 22px 0}
+.notes{margin-top:34px;max-width:1300px;font-size:14px;line-height:1.85;color:#3A3B40}
+.notes h4{font-size:15px;margin:18px 0 4px}
+.notes li{margin-left:18px}
+.notes table{border-collapse:collapse;margin-top:6px}
+.notes td,.notes th{border:1px solid #CFCFD6;padding:4px 10px;font-size:13.5px;text-align:left;vertical-align:top}
+
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 8px}
+.pill{background:#fff;border-radius:16px;height:46px;display:flex;align-items:center;gap:18px;padding:0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.pill.hlp{background:#FFF7D6}
+.ttl{background:#fff;border-radius:16px;height:46px;display:flex;align-items:center;padding:0 18px;font-size:17px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.menu{position:absolute;right:14px;top:70px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.14);width:210px;padding:6px 0}
+.menu .mi{display:flex;align-items:center;gap:16px;padding:13px 18px;font-size:16px}
+.menu .mi.hl{background:#FFF7D6}
+.chatline{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:#8A8B92;margin:16px 0}
+.chatline.hl span.box{background:#FFF7D6;border-radius:6px;padding:2px 6px;display:flex;gap:6px;align-items:center}
+.chatline svg{width:14px;height:14px;stroke:#8A8B92}
+.seg{display:flex;margin:4px 16px 0;background:#E6E6EA;border-radius:12px;padding:3px}
+.seg span{flex:1;text-align:center;padding:7px 0;font-size:14.5px;border-radius:10px;color:#5F6068}
+.seg span.on{background:#fff;color:#1C1C1E;font-weight:600}
+.drawer{padding:8px 0}
+.drawer .di{display:flex;align-items:center;gap:16px;padding:12px 22px;font-size:16px}
+.dt{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 10px;font-size:17px;font-weight:600}
+.tt.hl{background:#FFF7D6;border-radius:6px;padding:0 6px}
+</style></head><body>
+<h1>语音聊天和 AI 电话分开；记忆和技能拆开、进设置</h1>
+<p class="lead">两件事。一、「跟 Mika 说话」和「Mika 替你打电话」现在共用听筒图标，也都叫「通话」，对话页右上角那个听筒很容易被当成 AI 电话。改成：跟 Mika 说话用声波图标、叫「语音」；听筒和「电话」只留给侧栏的 AI 电话。二、「记忆与技能」拆成两页：记忆是 Mika 知道你什么（你的数据），技能是 Mika 会做什么（它的本事），都从侧栏挪进设置；从通知里学到的话题和联系人也进记忆。黄底是改过的地方。</p>
+<h2 style="font-size:17px;margin:30px 0 0">1. 语音聊天和 AI 电话</h2>
+<div class="row">
+<div class="col"><h3>对话页 · 现在</h3><div class="phone" style="height:520px"><div class="bar"><div class="pill"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div class="ttl">Mika</div><div class="pill"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div><div class="menu"><div class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>通话记录</span></div><div class="mi"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/></svg><span>本对话任务</span></div><div class="mi"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>通话设置</span></div><div class="mi"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>导出对话</span></div></div>
+<div style="padding:310px 24px 0"><div class="chatline"><span class="box"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>语音通话 · 3:20</span></div>
+<div style="background:#fff;border-radius:18px;padding:12px 14px;font-size:15px;margin-left:60px">帮我查一下明天的天气</div></div></div><div class="cap">右上角听筒、菜单里「通话记录」「通话设置」、聊天里的记录行，全是听筒。</div></div>
+<div class="col"><h3>对话页 · 改后</h3><div class="phone" style="height:520px"><div class="bar"><div class="pill"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><div class="ttl">Mika</div><div class="pill hlp"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg></div></div><div class="menu"><div class="mi hl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>语音记录</span></div><div class="mi"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/></svg><span>本对话任务</span></div><div class="mi hl"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span>语音设置</span></div><div class="mi"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 13v6h14v-6"/></svg><span>导出对话</span></div></div>
+<div style="padding:310px 24px 0"><div class="chatline hl"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>语音通话 · 3:20</span></div>
+<div style="background:#fff;border-radius:18px;padding:12px 14px;font-size:15px;margin-left:60px">帮我查一下明天的天气</div></div></div><div class="cap">声波图标；菜单改叫「语音记录」「语音设置」；聊天里的记录行也换成声波。语音界面里的「通话中」这类状态不动。</div></div>
+<div class="col"><h3>侧栏</h3><div class="phone" style="height:520px"><div class="dt"><span>Mika</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><div class="drawer">
+<div class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg>浏览器</div><div class="di"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 13"/></svg>教 Mika</div><div class="di"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>AI 电话</div></div>
+<div class="small" style="padding:6px 22px">AI 电话：Mika 替你接打真正的电话。听筒图标和「电话」这个词只留给它。</div></div><div class="cap">AI 电话不变。</div></div>
+</div>
+<h2 style="font-size:17px;margin:30px 0 0">2. 记忆和技能拆开，进设置</h2>
+<p class="sub2" style="color:#5F6068;font-size:13.5px;line-height:1.6;max-width:1300px">侧栏只放你会打开来做事的入口；记忆和技能是 Mika 自己在背后用、你偶尔进去看和纠正的，和人格、读取通知一样属于设置。技能进「能力」组（它就是 Mika 会做的事），记忆进「数据与隐私」组（Mika 存下的关于你的东西）。有待确认时，技能那一行和侧栏齿轮带红点。</p>
+<div class="row">
+<div class="col"><h3>侧栏 · 现在</h3><div class="phone" style="height:560px"><div class="dt"><span>Mika</span><span style="position:relative;display:flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span></div><div class="drawer"><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>常用任务</div><div class="di" style=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>定时任务</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>文件</div><div class="di" style=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg>浏览器</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>小应用</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>AI 电话</div><div class="di" style="background:#FFF7D6;text-decoration:line-through;opacity:.45"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>记忆与技能</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 13"/></svg>教 Mika</div></div></div><div class="cap">「记忆与技能」一条，点进去标题却是「记忆与数据」，靠三个页签分。</div></div>
+<div class="col"><h3>侧栏 · 改后</h3><div class="phone" style="height:560px"><div class="dt"><span>Mika</span><span style="position:relative;display:flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span style="position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:#E5483D"></span></span></div><div class="drawer"><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>常用任务</div><div class="di" style=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>定时任务</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>文件</div><div class="di" style=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg>浏览器</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>小应用</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>AI 电话</div><div class="di" style=""><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 13"/></svg>教 Mika</div></div></div><div class="cap">7 条，全是打开来做事的入口。有待确认的技能时齿轮带红点（和有新版、手机有问题时一样）。</div></div>
+<div class="col"><h3>设置首页 · 改后</h3><div class="phone"><div class="top">设置</div><div class="lab">能力</div><div class="card"><div class="r"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><div class="t"><span>手机操作</span></div><span class="v">可用</span><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><div class="t"><span>应用访问</span></div><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><div class="t"><span>读取通知</span></div><span class="v">已关闭</span><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div class="t"><span>MCP 服务器</span></div><span class="v">共 0 个</span><span class="c">›</span></div><div class="r hl"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><div class="t"><span>技能</span></div><span class="v"><span class="dot"></span>2 条待确认</span><span class="c">›</span></div></div><div class="lab">远程</div><div class="card"><div class="r"><svg viewBox="0 0 24 24"><path d="M4 6h12v8H9l-5 4z"/><path d="M16 9h4v8l-3-2h-5"/></svg><div class="t"><span>消息渠道</span></div><span class="v">未连接</span><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div class="t"><span>连接电脑</span></div><span class="v">已开启</span><span class="c">›</span></div></div><div class="lab">…</div><div class="lab">数据与隐私</div><div class="card"><div class="r hl"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><div class="t"><span>记忆</span></div><span class="v">12 条</span><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg><div class="t"><span>备份与数据</span></div><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg><div class="t"><span>自动归档对话</span></div><span class="v">已关闭</span><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-2h3L15 7"/></svg><div class="t"><span>保存操作截图</span></div><span class="sw on"></span></div></div></div><div class="cap">「能力」最后一行是技能，行尾写待确认条数带红点，没有时写技能个数；「数据与隐私」第一行是记忆，行尾写条数。</div></div>
+</div>
+<div class="row">
+<div class="col"><h3>记忆：Mika 知道你什么</h3><div class="phone"><div class="top">记忆</div><div class="lab"><span class="tt">关于你</span></div><div class="card"><div class="r"><div class="t"><span>用户的车牌号是沪A12345</span><small>你在 12 月 12 日说：「记住我的车牌号是沪A12345」</small></div></div></div><div class="lab"><span class="tt">偏好</span></div><div class="card"><div class="r"><div class="t"><span>点外卖先看有没有满减</span><small>你在 12 月 10 日说的</small></div></div></div><div class="lab"><span class="tt hl">从通知里认识的</span></div><div class="card"><div class="r hl"><svg viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><div class="t"><span>话题 · 联系人</span><small>话题 3 · 联系人 5</small></div><span class="c">›</span></div></div><div class="gap"></div><div class="card"><div class="r"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><div class="t"><span>手写一条</span></div></div></div><div class="lab"><span class="tt">办过的任务</span></div><div class="card"><div class="r"><div class="t"><span>记住我的车牌号是沪A12345，然后把媒体音量调大两格</span><small>2026-12-12 10:19 · 办成</small></div></div></div><div class="lab"><span class="tt hl">你的账号</span></div><div class="card"><div class="r"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><div class="t"><span>网站登录</span></div><span class="v">0 个</span><span class="c">›</span></div></div><div class="lab"><span class="tt">开关</span></div><div class="card"><div class="r"><div class="t"><span>使用记忆</span><small>关掉后不读也不记</small></div><span class="sw on"></span></div><div class="r"><div class="t"><span>自动记住我说过的事</span><small>任务结束后从你的原话里整理</small></div><span class="sw on"></span></div><div class="r"><div class="t"><span>让 Mika 自己归纳着记</span><small>你让它记时，它自己归纳的也存，并标明不是你说的</small></div><span class="sw"></span></div><div class="r"><div class="t"><span>记住办过的任务</span><small>下次同类任务能查到</small></div><span class="sw on"></span></div></div><div class="gap"></div><div class="card"><div class="r hl"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><div class="t"><span style="color:#C4352B">清除记忆</span></div></div></div></div><div class="cap">关于你、偏好、从通知里认识的、办过的任务、网站登录；记忆的四个开关只在这页；「全部清除」改成「清除记忆」，只清这一页的东西。</div></div>
+<div class="col"><h3>技能：Mika 会做什么</h3><div class="phone"><div class="top">技能</div><div class="lab"><span class="tt hl">待确认 · 2</span></div><div class="card"><div class="r"><div class="t"><span>新学的做法：订机票先比价</span><small>从 12 月 11 日的任务里学到</small></div><span class="v">收下</span><span class="c">›</span></div><div class="r"><div class="t"><span>App 知识：美团外卖的优惠入口</span><small>学到 1 条</small></div><span class="v">收下</span><span class="c">›</span></div></div><div class="lab"><span class="tt">我的技能</span></div><div class="card"><div class="r"><div class="t"><span>整理周报</span><small>每周五帮你把对话里的进展汇总</small></div><span class="sw on"></span></div></div><div class="lab"><span class="tt hl">做法</span></div><div class="card"><div class="r hl"><div class="t"><span>发快递先选顺丰</span><small>你教过的步骤</small></div><span class="c">›</span></div></div><div class="lab"><span class="tt hl">认路</span></div><div class="card"><div class="r hl"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg><div class="t"><span>记住的操作路线</span></div><span class="v">2 条</span><span class="c">›</span></div></div><div class="lab"><span class="tt">获取技能</span></div><div class="card"><div class="r"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><div class="t"><span>导入技能</span></div><span class="c">›</span></div><div class="r"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9v10h16V9M4 9h16"/></svg><div class="t"><span>技能市场</span></div><span class="c">›</span></div></div><div class="lab"><span class="tt">开关</span></div><div class="card"><div class="r"><div class="t"><span>从做过的事里学</span><small>学到的技能和 App 知识要你收下才会用</small></div><span class="sw on"></span></div></div></div><div class="cap">待确认有才出现，放最上面；「做法」和「记住的操作路线」从记忆搬过来；「从做过的事里学」只在这页。没有页签。</div></div>
+</div>
+<div class="notes"><h4>搬家清单</h4><table>
+<tr><th>东西</th><th>现在</th><th>改后</th></tr>
+<tr><td>入口</td><td>侧栏「记忆与技能」</td><td>设置 › 能力 › 技能；设置 › 数据与隐私 › 记忆</td></tr>
+<tr><td>关于你、偏好</td><td>记忆与数据 › 记忆</td><td>记忆</td></tr>
+<tr><td>做法</td><td>记忆与数据 › 记忆（和关于你并列）</td><td>技能</td></tr>
+<tr><td>待批准的做法、技能草稿、App 知识草稿</td><td>记忆与数据 › 待确认</td><td>技能顶上「待确认」</td></tr>
+<tr><td>Mika 知道了什么（话题、联系人）</td><td>设置 › 能力 › 读取通知 › Mika 知道了什么</td><td>记忆 › 从通知里认识的（读取通知页那一行保留）</td></tr>
+<tr><td>办过的任务、网站登录</td><td>三个页签下都重复出现</td><td>记忆</td></tr>
+<tr><td>记住的操作路线</td><td>三个页签下都重复出现</td><td>技能</td></tr>
+<tr><td>开关 5 个</td><td>三个页签下都重复出现</td><td>记忆 4 个，技能 1 个</td></tr>
+<tr><td>全部清除</td><td>三个页签下都重复出现</td><td>记忆页「清除记忆」</td></tr>
+</table></div>
+</body></html>

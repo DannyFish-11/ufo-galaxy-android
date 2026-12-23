@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_recording_enable">تسجيل المكالمات على هذا الهاتف</string>
+    <string name="calls_recording_note">متوقف افتراضيًا. يسجّل الطرف الآخر والذكاء الاصطناعي أثناء مكالمات الذكاء الاصطناعي، ويحفظ الصوت مشفرًا على هذا الهاتف فقط ولا يرفعه أبدًا. شغّل التسجيل أو احذفه من سجل المكالمة؛ وحذف المكالمة يحذف تسجيلها. تشترط أماكن كثيرة إبلاغ الطرف الآخر قبل التسجيل، فتأكد أنه مسموح لك.</string>
+    <string name="calls_recording_play">تشغيل التسجيل</string>
+    <string name="calls_recording_stop">إيقاف</string>
+    <string name="calls_recording_delete">حذف التسجيل</string>
+</resources>

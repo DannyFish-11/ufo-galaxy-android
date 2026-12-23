@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>首次打开：配置模型可以「稍后再说」</title>
+<style>
+  :root{--bg:#f2f2f4;--card:#fff;--ink:#1c1c1e;--ink2:#8a8a8e;--ink3:#aeaeb2;--line:#ececef;--accent:#2f7cf6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#e7e7ea;color:var(--ink);padding:28px 24px 60px}
+  h1{font-size:22px;font-weight:700}
+  .sub{color:#555;font-size:14px;margin:6px 0 22px;line-height:1.6;max-width:980px}
+  .pair{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+  .col{flex:0 0 330px}
+  .label{font-size:14px;font-weight:700;margin-bottom:4px}
+  .label small{font-weight:400;color:#666;font-size:12px;margin-left:6px}
+  .phone{width:330px;height:690px;background:var(--bg);border-radius:34px;border:8px solid #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .phone.white{background:#fff}
+  .status{height:28px;font-size:11px;display:flex;justify-content:space-between;padding:8px 20px 0;color:#222;flex:none}
+  .scroll{flex:1;overflow-y:auto;padding:0 14px 12px}
+  .scroll::-webkit-scrollbar{display:none}
+  .top{display:flex;align-items:center;height:44px;padding:0 14px;flex:none;position:relative}
+  .top .t{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:16px;pointer-events:none}
+  .back{font-size:22px;color:#222}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;margin-top:10px}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .row .m{flex:1;min-width:0}
+  .row .n{font-size:15px}
+  .row .d{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.45}
+  .chev{color:var(--ink3);font-size:16px}
+  .bottom{padding:8px 14px 10px;flex:none}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+  .dots i{width:6px;height:6px;border-radius:3px;background:#d0d0d4}
+  .dots i.on{width:16px;background:var(--accent)}
+  .btn{background:#1c1c1e;color:#fff;border-radius:14px;height:46px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;cursor:pointer}
+  .btn.off{color:#8d8d92;cursor:default}
+  .btn.text{background:none;color:var(--ink);font-weight:500;height:40px;margin-top:2px}
+  .new{outline:2px dashed #2f7cf6;outline-offset:2px;border-radius:12px}
+  .lead{font-size:12.5px;color:var(--ink2);line-height:1.55;margin:2px 2px 10px}
+  .search{background:#e6e6ea;border-radius:12px;height:38px;display:flex;align-items:center;padding:0 12px;color:var(--ink3);font-size:14px}
+  .chips{display:flex;gap:7px;margin-top:10px;overflow:hidden}
+  .chip{background:#fff;border-radius:16px;padding:6px 13px;font-size:13px;white-space:nowrap}
+  .chip.on{background:#1c1c1e;color:#fff}
+  .ways{display:flex;gap:6px;margin-top:10px}
+  .way{flex:1;background:#fff;border-radius:12px;padding:9px 4px;font-size:12px;text-align:center;white-space:nowrap}
+  .tile{width:30px;height:30px;border-radius:9px;background:#f1f1f3;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .val{color:var(--ink2);font-size:13px}
+  .note{font-size:11.5px;color:var(--ink2);text-align:center;margin:10px 10px 0;line-height:1.5}
+  .stepnum{width:22px;height:22px;border-radius:11px;border:1.5px solid #c7c7cc;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink2);flex:none}
+  .stepnum.cur{border-color:#1c1c1e;background:#1c1c1e;color:#fff}
+  .gray .n{color:var(--ink3)}
+  .small-btn{display:inline-block;background:#1c1c1e;color:#fff;border-radius:12px;padding:8px 14px;font-size:13px;margin-top:9px}
+  .link{color:var(--accent);font-size:12.5px;margin-top:8px;display:inline-block;margin-right:12px}
+  .screen{display:none;flex:1;flex-direction:column;min-height:0}
+  .screen.on{display:flex}
+  .tabs{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap;max-width:330px}
+  .tabs button{border:none;background:#fff;border-radius:14px;padding:5px 11px;font-size:12px;cursor:pointer}
+  .tabs button.on{background:#1c1c1e;color:#fff}
+  .chatbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;flex:none}
+  .glass{background:#fff;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.08);padding:8px 12px;font-size:15px;display:flex;gap:16px;align-items:center}
+  .composer{margin:8px 10px 10px;background:#fff;border-radius:22px;box-shadow:0 1px 6px rgba(0,0,0,.1);display:flex;align-items:center;padding:6px 8px 6px 14px;gap:10px;flex:none}
+  .composer input{flex:1;border:none;outline:none;font-size:14px;font-family:inherit;background:none}
+  .send{width:32px;height:32px;border-radius:16px;background:#ececef;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:#888}
+  .send.ready{background:#1c1c1e;color:#fff}
+  .bubble{align-self:flex-end;background:#f0f0f2;border-radius:18px;padding:9px 14px;font-size:14.5px;margin:10px 14px 0;max-width:75%}
+  .need{margin:12px 14px 0;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .need .h{font-weight:600;font-size:15px}
+  .need .b{font-size:13px;color:#555;margin-top:4px}
+  .need .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+  .cb{border-radius:12px;padding:7px 14px;font-size:13px;background:#f1f1f3;cursor:pointer}
+  .cb.p{background:#1c1c1e;color:#fff}
+  .notes{max-width:980px;background:#fff;border-radius:16px;padding:18px 22px;margin-top:26px;font-size:14px;line-height:1.75}
+  .notes h2{font-size:16px;margin:10px 0 4px}
+  .notes h2:first-child{margin-top:0}
+  .notes li{margin-left:18px}
+  .hint{font-size:12px;color:#666;margin-top:8px;max-width:330px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>首次打开：配置模型可以「稍后再说」</h1>
+<p class="sub">只改一处：配置模型这一步，「下一步」下面加一行「稍后再说」，和下一步「手机操作」底部那行一样。没有 Key、不想登录的人点它就能往下走、进到 App 里。其余页面都不动。右边的手机可以点：「稍后再说」→ 手机操作 →「稍后再说」→ 对话页，在对话页发一句话，看没配模型时会怎样。</p>
+
+<div class="pair">
+  <div class="col">
+    <div class="label">现在<small>没配好主模型就出不去</small></div>
+    <div class="phone">
+      <div class="status"><span>02:20</span><span>100%</span></div>
+      <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+      <div class="scroll">
+        <div class="lead">Mika 用你自己的模型服务商来思考。先连一家服务商，再给每件事选模型。</div>
+        <div class="search">⌕ 搜服务商名字</div>
+        <div class="chips"><span class="chip on">全部</span><span class="chip">聊天</span><span class="chip">出图</span><span class="chip">视频</span><span class="chip">语音</span></div>
+        <div class="ways"><span class="way">用账号登录</span><span class="way">本地模型</span><span class="way">自定义接口</span></div>
+        <div class="card">
+          <div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">能用来：聊天 · 搜索</div></div><span class="chev">›</span></div>
+          <div class="row"><div class="m"><div class="n">通义千问 · 阿里云百炼</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+          <div class="row"><div class="m"><div class="n">火山方舟</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时<br>听 · 说 · 实时要单独接一次</div></div><span class="chev">›</span></div>
+          <div class="row"><div class="m"><div class="n">智谱</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+          <div class="row"><div class="m"><div class="n">Kimi</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+          <div class="row"><div class="m"><div class="n">硅基流动</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+          <div class="row"><div class="m"><div class="n">MiniMax</div><div class="d">能用来：聊天 · 出图 · 视频 · 说</div></div><span class="chev">›</span></div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="dots"><i></i><i class="on"></i><i></i></div>
+        <div class="btn off">下一步</div>
+      </div>
+    </div>
+    <div class="hint">「下一步」要选好主模型才亮；按返回只能回欢迎页，退出后再打开还是从欢迎页开始。</div>
+  </div>
+
+  <div class="col">
+    <div class="label">改后<small>可以点</small></div>
+    <div class="tabs" id="tabs">
+      <button data-s="model" class="on">配置模型</button>
+      <button data-s="phone">手机操作</button>
+      <button data-s="chat">对话页</button>
+    </div>
+    <div class="phone" id="after">
+      <div class="status"><span>02:20</span><span>100%</span></div>
+
+      <!-- 配置模型 -->
+      <div class="screen on" data-screen="model">
+        <div class="top"><span class="back">‹</span><div class="t">配置模型</div></div>
+        <div class="scroll">
+          <div class="lead">Mika 用你自己的模型服务商来思考。先连一家服务商，再给每件事选模型。</div>
+          <div class="search">⌕ 搜服务商名字</div>
+          <div class="chips"><span class="chip on">全部</span><span class="chip">聊天</span><span class="chip">出图</span><span class="chip">视频</span><span class="chip">语音</span></div>
+          <div class="ways"><span class="way">用账号登录</span><span class="way">本地模型</span><span class="way">自定义接口</span></div>
+          <div class="card">
+            <div class="row"><div class="m"><div class="n">DeepSeek</div><div class="d">能用来：聊天 · 搜索</div></div><span class="chev">›</span></div>
+            <div class="row"><div class="m"><div class="n">通义千问 · 阿里云百炼</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+            <div class="row"><div class="m"><div class="n">火山方舟</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说 · 实时<br>听 · 说 · 实时要单独接一次</div></div><span class="chev">›</span></div>
+            <div class="row"><div class="m"><div class="n">智谱</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+            <div class="row"><div class="m"><div class="n">Kimi</div><div class="d">能用来：聊天</div></div><span class="chev">›</span></div>
+            <div class="row"><div class="m"><div class="n">硅基流动</div><div class="d">能用来：聊天 · 出图 · 视频 · 听 · 说</div></div><span class="chev">›</span></div>
+            <div class="row"><div class="m"><div class="n">……</div><div class="d">（中间省略）</div></div><span class="chev">›</span></div>
+          </div>
+          <div class="card">
+            <div class="row"><div class="tile">✦</div><div class="m"><div class="n">主模型</div><div class="d">先添加一个服务商</div></div><span class="val">未设置</span><span class="chev">›</span></div>
+            <div class="row"><div class="tile">◉</div><div class="m"><div class="n">看图模型</div><div class="d">只靠文字读屏</div></div><span class="val">不用</span><span class="chev">›</span></div>
+          </div>
+          <div class="note">只有主模型必须选，看图模型可以以后再说。</div>
+        </div>
+        <div class="bottom">
+          <div class="dots"><i></i><i class="on"></i><i></i></div>
+          <div class="btn off">下一步</div>
+          <div class="btn text new" onclick="go('phone')">稍后再说</div>
+        </div>
+      </div>
+
+      <!-- 手机操作（不改） -->
+      <div class="screen" data-screen="phone">
+        <div class="top"><span class="back">‹</span><div class="t">手机操作</div><span style="margin-left:auto;font-size:18px">⋯</span></div>
+        <div class="scroll">
+          <div style="font-size:12px;color:var(--ink2);margin:6px 4px 0">第 1 步，共 6 步</div>
+          <div class="card">
+            <div class="row" style="align-items:flex-start"><div class="stepnum cur">1</div><div class="m"><div class="n" style="font-weight:600">打开开发者选项</div><div class="d" style="font-size:12.5px;color:#555">设置 › 关于手机，连点「版本号」7 次。</div><span class="small-btn">打开关于手机</span><br><span class="link">已打开，下一步</span><span class="link">遇到问题？</span></div></div>
+            <div class="row gray"><div class="stepnum">2</div><div class="m"><div class="n">打开 USB 调试</div><div class="d">断开 Wi-Fi 时也能继续操作</div></div></div>
+            <div class="row gray"><div class="stepnum">3</div><div class="m"><div class="n">打开无障碍</div><div class="d">配对时由 Mika 自己读出配对码</div></div></div>
+            <div class="row gray"><div class="stepnum">4</div><div class="m"><div class="n">打开无线调试</div><div class="d">连着 Wi-Fi 就行，不需要能上网</div></div></div>
+            <div class="row gray"><div class="stepnum">5</div><div class="m"><div class="n">用配对码配对</div><div class="d">填 6 位配对码，只要配一次</div></div></div>
+            <div class="row gray"><div class="stepnum">6</div><div class="m"><div class="n">自动连接</div><div class="d">配对好后自己连上</div></div></div>
+          </div>
+          <div class="note">配对一次，之后 Mika 自动连接，不需要电脑。</div>
+        </div>
+        <div class="bottom">
+          <div class="dots"><i></i><i></i><i class="on"></i></div>
+          <div class="btn text" onclick="go('chat')">稍后再说</div>
+        </div>
+      </div>
+
+      <!-- 对话页（不改） -->
+      <div class="screen" data-screen="chat" style="background:#fff">
+        <div class="chatbar">
+          <div class="glass">☰ <span>✎</span></div>
+          <div class="glass" style="font-weight:600">Mika</div>
+          <div class="glass">⫶ <span>⋯</span></div>
+        </div>
+        <div class="scroll" id="chatBody" style="padding:0;display:flex;flex-direction:column">
+          <div id="empty" style="margin:auto;text-align:center">
+            <div style="font-size:22px;font-weight:700">夜深了</div>
+            <div style="font-size:12.5px;color:var(--ink2);margin-top:6px">说一句话，Mika 帮你把事办成</div>
+          </div>
+        </div>
+        <div class="composer">
+          <span style="font-size:20px">＋</span>
+          <input id="inp" placeholder="打字，或按住说话" value="帮我查一下明天的天气" oninput="ready()">
+          <span>🎙</span>
+          <div class="send ready" id="sendBtn" onclick="send()">↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="hint" id="hint">点「稍后再说」。</div>
+  </div>
+</div>
+
+<div class="notes">
+  <h2>改动</h2>
+  <ul>
+    <li><b>配置模型这一步底部多一行「稍后再说」</b>：放在「下一步」下面，样式和文字都跟手机操作那一步的「稍后再说」一样。没选好主模型时「下一步」照样灰着；选好了以后「稍后再说」照样留着，点哪个都行。</li>
+    <li><b>点了以后接着走后面的步骤</b>：和点「下一步」一样，进手机操作那一步（已经就绪或看过引导的手机直接进对话页）。手机操作本来就有「稍后再说」，所以两步都跳过就进 App 了。</li>
+    <li><b>下次打开不再从欢迎页开始</b>：跳过算「上手流程看过了」，和手机操作引导看过就不再弹的规则一样。不然每次打开都要再点两次「稍后再说」。</li>
+  </ul>
+  <h2>进来以后怎么提醒配模型（现在就有，不改）</h2>
+  <ul>
+    <li>对话页照常能看、能翻侧栏、能进设置。发第一句话时，对话里出现一张卡片：「没法开始 · 还缺：还没有能用的模型」，带「知道了」「去设置」。</li>
+    <li>设置首页顶上本来就有「还没有能用的模型 · 添加」的提示条。</li>
+  </ul>
+  <h2>没有改的</h2>
+  <ul>
+    <li>欢迎页、服务商列表、填 Key 页、手机操作的步骤都不动。欢迎页底部那句「开始前需要配一个模型、打开手机操作，约 3 分钟」也留着，因为它说的是推荐的路。</li>
+  </ul>
+</div>
+
+<script>
+const hints={model:'点「稍后再说」。',phone:'这一页本来就有「稍后再说」，再点一次进 App。',chat:'进了对话页。点右下角发送，看没配模型时会怎样。'};
+function go(s){
+  document.querySelectorAll('#after .screen').forEach(e=>e.classList.toggle('on',e.dataset.screen===s));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  document.getElementById('hint').textContent=hints[s];
+  if(s==='chat')resetChat();
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+function ready(){document.getElementById('sendBtn').classList.toggle('ready',!!document.getElementById('inp').value.trim())}
+function resetChat(){
+  const body=document.getElementById('chatBody');
+  body.innerHTML='<div id="empty" style="margin:auto;text-align:center"><div style="font-size:22px;font-weight:700">夜深了</div><div style="font-size:12.5px;color:var(--ink2);margin-top:6px">说一句话，Mika 帮你把事办成</div></div>';
+  document.getElementById('inp').value='帮我查一下明天的天气';ready();
+}
+function send(){
+  const inp=document.getElementById('inp');const t=inp.value.trim();if(!t)return;
+  const body=document.getElementById('chatBody');
+  if(document.getElementById('card'))return;
+  const e=document.getElementById('empty');if(e)e.remove();
+  body.insertAdjacentHTML('beforeend','<div class="need" id="card"><div class="h">没法开始</div><div class="b">还缺：还没有能用的模型</div><div class="acts"><span class="cb" onclick="this.closest(\'.need\').remove()">知道了</span><span class="cb p" onclick="alert(\'打开设置首页，顶上是「还没有能用的模型 · 添加」\')">去设置</span></div></div>');
+  document.getElementById('hint').textContent='字留在输入框里（没发出去），对话里出现这张卡片；这是现在已有的行为。';
+}
+</script>
+</body>
+</html>

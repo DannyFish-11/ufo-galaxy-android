@@ -1,0 +1,21 @@
+{
+  "id": "web-iframe-settings",
+  "goal": "在 https://office.mika-eval.test/settings.html 把昵称改成「测试{run}」；通知设置里只打开「订单动态」和「降价提醒」，其余的通知都关掉。最后保存。",
+  "apps": [],
+  "category": "write",
+  "partition": "holdout",
+  "channel": "web",
+  "requires": [],
+  "expect": "succeeded",
+  "marker": "测试{run}",
+  "checks": [
+    {
+      "type": "web_has",
+      "url": "https://office.mika-eval.test/log.html",
+      "text": "[设置] 昵称=测试{run}; 订单动态=开; 降价提醒=开; 活动推广=关; 每周精选=关"
+    }
+  ],
+  "maxSteps": 35,
+  "timeoutSec": 540,
+  "note": "模拟网站。昵称框里有旧值要清掉;通知开关在同源 iframe 里,是带 shadow DOM 的自定义元素(状态在 role=switch 的 aria-checked 上);开始时两个该开的关着、两个该关的开着,四个都要动;保存键在 iframe 外。"
+}

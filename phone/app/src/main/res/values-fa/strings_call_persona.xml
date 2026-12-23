@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="call_persona_title">شخصیت تماس</string>
+    <string name="call_persona_none_sub">Mika به روش همیشگی صحبت می‌کند</string>
+    <string name="call_persona_none">بدون پرسونا</string>
+    <string name="call_persona_intro">در تماس‌های چینی، Mika می‌تواند با شخصیتی که انتخاب می‌کنید صحبت کند و از اطلاعات شخصی‌ای که اجازه می‌دهید استفاده کند. فقط در تماس‌های چینی به کار می‌رود و تماس‌ها به زبان‌های دیگر تغییری نمی‌کنند.</string>
+    <string name="call_persona_honest">اگر جدی بپرسند ربات است یا نه، Mika صادقانه می‌گوید هوش مصنوعی است.</string>
+    <string name="call_persona_owner_name">چطور شما را صدا کند</string>
+    <string name="call_persona_owner_name_empty">تنظیم نشده</string>
+    <string name="call_persona_owner_name_note">اینکه Mika در تماس‌ها چطور از شما نام ببرد، مثلاً نام خانوادگی با عنوان. {owner} در کارت‌های شخصیت با این جایگزین می‌شود.</string>
+    <string name="call_persona_cards">کارت‌های شخصیت</string>
+    <string name="call_persona_card_add">کارت شخصیت جدید</string>
+    <string name="call_persona_card_edit">ویرایش کارت شخصیت</string>
+    <string name="call_persona_card_delete">حذف</string>
+    <string name="call_persona_card_note">متن کارت مستقیم به مدل داده می‌شود، پس آن را به چینی بنویسید. {owner} با نحوه صدا کردن شما جایگزین می‌شود. جمله‌های رایج زیر هنگام شماره‌گیری ساخته می‌شوند؛ خالی بگذارید تا مدل همان لحظه بسازد.</string>
+    <string name="call_persona_card_name">نام</string>
+    <string name="call_persona_card_who">شخصیت (سن، اخلاق، تکیه‌کلام)</string>
+    <string name="call_persona_card_examples">گفت‌وگوی نمونه (اختیاری)</string>
+    <string name="call_persona_card_lines">جمله‌های رایج</string>
+    <string name="call_persona_card_hear">وقتی می‌پرسند صدا می‌رسد یا نه</string>
+    <string name="call_persona_card_wait">وقتی می‌خواهند صبر کند</string>
+    <string name="call_persona_card_whoami">وقتی می‌پرسند چه کسی تماس گرفته</string>
+    <string name="call_persona_card_thinking">پیش از فکر کردن</string>
+    <string name="call_persona_card_okay">پیش از جواب دادن</string>
+    <string name="call_persona_profile">اطلاعات شما</string>
+    <string name="call_persona_profile_note">فقط موارد روشن به مدل داده می‌شوند، آن هم فقط در تماس‌هایی که خودتان می‌گیرید. موارد خالی تنظیم‌نشده حساب می‌شوند.</string>
+    <string name="call_persona_profile_empty">پر نشده</string>
+    <string name="call_persona_profile_add">افزودن مورد</string>
+    <string name="call_persona_profile_edit">ویرایش مورد</string>
+    <string name="call_persona_profile_key">نام</string>
+    <string name="call_persona_profile_value">محتوا</string>
+    <string name="call_persona_profile_delete">حذف این مورد</string>
+    <string name="call_persona_save_failed">ذخیره نشد. دوباره امتحان کنید.</string>
+    <string name="call_persona_load_failed">تنظیمات شخصیت ذخیره‌شده خوانده نشد، پس فعلاً نمی‌توان آن‌ها را تغییر داد.</string>
+</resources>

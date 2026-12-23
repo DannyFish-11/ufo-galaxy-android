@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calls_completed_notification_channel">AI tëlëfoni axirlashqanliq uqturushi</string>
+    <string name="calls_completed_notification_title">AI tëlëfon\'gha jawab berdi</string>
+    <string name="calls_completed_notification_title_outgoing">AI ning tëlëfon qilishi axirlashti</string>
+    <string name="calls_completed_notification_text">Sözlishish tepsilatini körüsh üchün chëking</string>
+    <string name="calls_summary_enable">Sözlishish xulasisi, qilidighan ishlar we uchurning deslepki nusxisini hasil qilish</string>
+    <string name="calls_summary_cloud_consent">Ëchilghandin këyin, sözlishishning tëkistke aylandurulghan nusxisi xulasilesh üchün nöwette tallan\'ghan AI modël mulazimitige ewetilidu; esli tëkist yenila mushu tëlëfonda shifirlinip saqlinidu. Taqalghanda tëkist nusxisi ewetilmeydu.</string>
+    <string name="calls_summary_failed">Xulase hasil qilish meghlup boldi, mushu sözlishish tepsilatida qayta sinighili bolidu.</string>
+    <string name="calls_summary_generating">Xulase hasil qiliwatidu…</string>
+    <string name="calls_summary_retry">Xulasini qayta sinash</string>
+    <string name="calls_summary_purpose">Sözlishish meqsiti</string>
+    <string name="calls_summary_highlights">Sözlishishning muhim nuqtiliri</string>
+    <string name="calls_summary_conclusion">Yekün</string>
+    <string name="calls_summary_uncertainties">Jezmlenmigen ishlar</string>
+    <string name="calls_summary_actions">Qilidighan ishlar we haliti</string>
+    <string name="calls_summary_pending">Bir terep qilinishni kütüwatidu</string>
+    <string name="calls_summary_done">Tamamlandi</string>
+    <string name="calls_summary_unknown">Jezmlinishni kütüwatidu</string>
+</resources>

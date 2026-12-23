@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_title">النسخ الاحتياطي والبيانات</string>
+    <string name="backup_included_label">ما الذي يتم تضمينه</string>
+    <string name="backup_included_body">المزوّدون والمفاتيح، والمحادثات، والشخصيات، والمهارات، والذاكرة، وسير العمل، وتشغيلات المهام، والتطبيقات المصغّرة وبياناتها، والإعدادات.</string>
+    <string name="backup_excluded_body">غير مضمّن: إقران التصحيح اللاسلكي (أعد الإقران بعد الاستيراد)، وإعداد خدمة الوصول (أعد تشغيله في إعدادات Android)، ومساحة عمل العزل (sandbox)، ومرفقات مكتبة الملفات. حزم الصوت دون اتصال كبيرة الحجم ولا تُنسخ احتياطيًا؛ نزّلها مرة أخرى بعد الاستعادة. لا يتم تضمين تسجيلات المكالمات على هذا الهاتف. ولا تُضمَّن أيضًا لقطات الشاشة المحفوظة مع تشغيل المهام.</string>
+    <string name="backup_export">تصدير النسخة الاحتياطية</string>
+    <string name="backup_export_sub">غير مشفّرة وتحتوي على مفاتيح API الخاصة بك. لا تشاركها</string>
+    <string name="backup_import">استيراد النسخة الاحتياطية</string>
+    <string name="backup_exported">تم حفظ النسخة الاحتياطية: %1$d ملف.</string>
+    <string name="backup_exported_skipped">تم حفظ النسخة الاحتياطية: %1$d ملف. تعذّر فك تشفير %2$d مفتاح وتم استبعادها.</string>
+    <string name="backup_export_failed">تعذّر حفظ النسخة الاحتياطية.</string>
+    <string name="backup_export_too_large">النسخة الاحتياطية أكبر من الحد الأقصى %1$d ميغابايت، لذلك لم يتم حفظها. احذف المحادثات أو التطبيقات المصغّرة التي لم تعد تحتاجها ثم أعد المحاولة.</string>
+    <string name="backup_import_failed">تعذّر استيراد هذه النسخة الاحتياطية.</string>
+    <string name="backup_from_newer_app">هذه النسخة الاحتياطية من إصدار أحدث من Mika. يرجى تحديث Mika أولًا ثم الاستيراد.</string>
+    <string name="backup_import_too_large">هذه النسخة الاحتياطية أكبر من الحد الأقصى %1$d ميغابايت، لذلك لا يمكن استيرادها.</string>
+    <string name="backup_import_confirm_title">هل تريد استبدال البيانات الحالية؟</string>
+    <string name="backup_import_confirm_body">سيؤدي الاستيراد إلى استبدال البيانات الحالية على هذا الجهاز بمحتويات النسخة الاحتياطية.</string>
+    <string name="backup_replace">استبدال الكل</string>
+    <string name="backup_overwrite_confirm_title">هل تريد استبدال الملفات المطابقة؟</string>
+    <string name="backup_overwrite_confirm_body">يستبدل الاستيراد الملفات المحلية الموجودة أيضًا في النسخة الاحتياطية، بما في ذلك ملفات التفضيلات بالكامل. ويطبّق أيضًا لغة التطبيق إذا كانت محددة في النسخة الاحتياطية.</string>
+    <string name="backup_overwrite">استيراد واستبدال</string>
+    <string name="backup_imported_title">تمت استعادة النسخة الاحتياطية</string>
+    <string name="backup_imported_body">تمت استعادة %1$d ملف.</string>
+    <string name="backup_after_import_body">أعد فتح Mika، ثم أعد إقران تصحيح الأخطاء اللاسلكي، وشغّل إمكانية الوصول، وأخيرًا احذف ملف ZIP الاحتياطي.</string>
+    <string name="backup_close_app">إغلاق Mika</string>
+    <string name="backup_restart_note">صدّر أولًا قبل إلغاء التثبيت: مفاتيح API وحسابات القنوات لا يفتحها إلا هذا التثبيت.</string>
+    <string name="storage_label">التخزين</string>
+    <string name="storage_measuring">جارٍ الحساب…</string>
+    <string name="storage_total">الإجمالي %1$s</string>
+    <string name="storage_conversations">المحادثات</string>
+    <string name="storage_runs">سجلات التشغيل</string>
+    <string name="storage_workspaces">مساحات عمل المحادثات</string>
+    <string name="storage_voice_packs">حزم الصوت دون اتصال</string>
+    <string name="storage_mini_apps">التطبيقات المصغّرة</string>
+    <string name="storage_webview">بيانات الويب</string>
+    <string name="storage_traces">التتبعات المفصّلة</string>
+    <string name="storage_sandbox">بيئة الحماية (Sandbox)</string>
+    <string name="storage_other">أخرى</string>
+    <string name="storage_clear_screens">حذف لقطات الشاشة</string>
+    <string name="storage_clear_screens_title">حذف كل لقطات شاشة التشغيل؟</string>
+    <string name="storage_clear_screens_body">ستُحذف الشاشات المحفوظة في سجلات التشغيل. تبقى الأحداث والملخصات.</string>
+    <string name="storage_clear_web_title">مسح بيانات الويب؟</string>
+    <string name="storage_clear_web_body">يمسح ملفات تعريف الارتباط وبيانات المواقع وذاكرة التخزين المؤقت. سيتم تسجيل خروجك من كل المواقع، بما فيها التي يستخدمها Mika في المهام.</string>
+</resources>
