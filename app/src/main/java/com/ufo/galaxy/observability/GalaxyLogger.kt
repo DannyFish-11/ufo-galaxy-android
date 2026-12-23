@@ -254,7 +254,7 @@ object GalaxyLogger {
      * - `transfer_close`— A delegation/transfer session lifecycle ended (RESULT emitted).
      *
      * Required fields: `event`, `session_family`
-     * (wire value from [com.ufo.galaxy.runtime.CanonicalSessionFamily.canonicalTerm]).
+     * (wire value from `runtime.CanonicalSessionFamily.canonicalTerm`).
      *
      * Optional fields: `session_id`, `runtime_session_id`, `attached_session_id`,
      * `detach_cause`, `continuity_behavior`.

@@ -8,19 +8,19 @@ import java.security.MessageDigest
  * A structured, protocol-safe wrapper for any Android-originated signal that V2 must
  * reconcile into its canonical orchestration truth.  Provides a single, typed channel
  * for all cancel, status, failure, and result signals — distinct from
- * [AndroidSessionContribution] (which is the terminal result envelope) in that
+ * `AndroidSessionContribution` (which is the terminal result envelope) in that
  * [ReconciliationSignal] covers **all phases** of a task's lifecycle, including
  * in-progress status updates and pre-terminal cancellation/failure notifications.
  *
  * ## Problem addressed
  *
- * [AndroidSessionContribution] models Android's **terminal** task contribution to session
+ * `AndroidSessionContribution` models Android's **terminal** task contribution to session
  * truth.  However, V2's reconciliation loop also needs:
  *  - **In-progress status** — V2 should know a task is actively executing before the result.
  *  - **Pre-terminal cancellation** — V2 must receive a cancel signal as soon as Android
  *    begins stopping a task, not only after execution fully terminates.
  *  - **Pre-terminal failure** — V2 must be notified of failure conditions before Android
- *    produces the final [AndroidSessionContribution.Kind.FAILURE] contribution.
+ *    produces the final `AndroidSessionContribution.Kind.FAILURE` contribution.
  *  - **Participant state change** — when participant state changes (health, readiness,
  *    posture) V2 needs a structured signal to update its canonical view immediately.
  *
@@ -65,7 +65,7 @@ import java.security.MessageDigest
  * @property participantId    Stable participant node identifier for routing by V2.
  * @property taskId           Task this signal belongs to; null for participant-state signals.
  * @property correlationId    Optional correlation identifier echoed from the originating request.
- * @property status           Wire-level status string; matches [AndroidSessionContribution] status constants.
+ * @property status           Wire-level status string; matches `AndroidSessionContribution` status constants.
  * @property payload          Optional free-form payload map carrying signal-specific fields.
  * @property runtimeTruth     Populated only for [Kind.RUNTIME_TRUTH_SNAPSHOT] signals.
  * @property signalId         Unique, stable identifier for this signal; used by V2 for deduplication.
@@ -134,7 +134,7 @@ data class ReconciliationSignal(
         /**
          * Android completed a task successfully.
          *
-         * Equivalent to [AndroidSessionContribution.Kind.FINAL_COMPLETION] at the
+         * Equivalent to `AndroidSessionContribution.Kind.FINAL_COMPLETION` at the
          * session-contribution level.  V2 should close the task as a success and
          * update the participant's contribution record.
          */
@@ -143,7 +143,7 @@ data class ReconciliationSignal(
         /**
          * Android cancelled a running task.
          *
-         * Equivalent to [AndroidSessionContribution.Kind.CANCELLATION] at the
+         * Equivalent to `AndroidSessionContribution.Kind.CANCELLATION` at the
          * session-contribution level.  V2 should close the task as cancelled and
          * release any reserved execution capacity for this participant.
          *
@@ -156,7 +156,7 @@ data class ReconciliationSignal(
         /**
          * Android failed a task.
          *
-         * Equivalent to [AndroidSessionContribution.Kind.FAILURE] at the session-
+         * Equivalent to `AndroidSessionContribution.Kind.FAILURE` at the session-
          * contribution level.  V2 should close the task as failed and may trigger
          * a fallback or retry according to its orchestration policy.
          *
@@ -219,28 +219,6 @@ data class ReconciliationSignal(
      */
     val hasRuntimeTruth: Boolean
         get() = kind == Kind.RUNTIME_TRUTH_SNAPSHOT && runtimeTruth != null
-
-    /**
-     * Canonical participant execution signal class under the unified contract (PR-75).
-     *
-     * Maps this signal's [kind] to the single shared [ParticipantExecutionSignalContract.ExecSignalClass]
-     * that applies uniformly across [ReconciliationSignal], [DelegatedExecutionSignal], and
-     * [com.ufo.galaxy.agent.TakeoverResponseEnvelope].
-     *
-     *  - [Kind.TASK_ACCEPTED]          → [ParticipantExecutionSignalContract.ExecSignalClass.ACK]
-     *  - [Kind.TASK_STATUS_UPDATE]     → [ParticipantExecutionSignalContract.ExecSignalClass.NON_TERMINAL]
-     *  - [Kind.TASK_RESULT]            → [ParticipantExecutionSignalContract.ExecSignalClass.TERMINAL]
-     *  - [Kind.TASK_CANCELLED]         → [ParticipantExecutionSignalContract.ExecSignalClass.TERMINAL]
-     *  - [Kind.TASK_FAILED]            → [ParticipantExecutionSignalContract.ExecSignalClass.TERMINAL]
-     *  - [Kind.PARTICIPANT_STATE]      → [ParticipantExecutionSignalContract.ExecSignalClass.RECONCILE_ONLY]
-     *  - [Kind.RUNTIME_TRUTH_SNAPSHOT] → [ParticipantExecutionSignalContract.ExecSignalClass.RECONCILE_ONLY]
-     *
-     * Callers MUST use this property — not raw [kind] comparisons — when routing or reducing
-     * signals at the execution lifecycle level, so that reconciliation signals are handled
-     * identically to the corresponding delegated execution signals.
-     */
-    val participantExecSignalClass: ParticipantExecutionSignalContract.ExecSignalClass
-        get() = ParticipantExecutionSignalContract.classifyReconciliation(kind)
 
     /**
      * Stable delivery / dedupe key for reliable reconciliation uplink.
@@ -674,61 +652,61 @@ data class ReconciliationSignal(
 
         /**
          * Payload key for a structured execution checkpoint identifier
-         * ([ParticipantProgressCheckpoint.checkpointId]).
+         * (`ParticipantProgressCheckpoint.checkpointId`).
          *
          * Present in [payload] of a [Kind.TASK_STATUS_UPDATE] signal that carries a
-         * [ParticipantProgressCheckpoint].  V2 can use this key to distinguish structured
+         * `ParticipantProgressCheckpoint`.  V2 can use this key to distinguish structured
          * checkpoint progress updates from plain [progressDetail] string updates.
          */
-        const val KEY_CHECKPOINT_ID = ParticipantProgressCheckpoint.KEY_CHECKPOINT_ID
+        const val KEY_CHECKPOINT_ID = "checkpoint_id"
 
         /**
          * Payload key for the zero-based execution step index carried by a
-         * [ParticipantProgressCheckpoint] ([ParticipantProgressCheckpoint.stepIndex]).
+         * `ParticipantProgressCheckpoint` (`ParticipantProgressCheckpoint.stepIndex`).
          *
          * Present in [payload] when a checkpoint is carried by this signal.
          */
-        const val KEY_STEP_INDEX = ParticipantProgressCheckpoint.KEY_STEP_INDEX
+        const val KEY_STEP_INDEX = "checkpoint_step_index"
 
         /**
          * Payload key for the optional total step count hint carried by a
-         * [ParticipantProgressCheckpoint] ([ParticipantProgressCheckpoint.totalSteps]).
+         * `ParticipantProgressCheckpoint` (`ParticipantProgressCheckpoint.totalSteps`).
          *
-         * Present in [payload] only when [ParticipantProgressCheckpoint.totalSteps] is non-null.
+         * Present in [payload] only when `ParticipantProgressCheckpoint.totalSteps` is non-null.
          */
-        const val KEY_TOTAL_STEPS = ParticipantProgressCheckpoint.KEY_TOTAL_STEPS
+        const val KEY_TOTAL_STEPS = "checkpoint_total_steps"
 
         /**
          * Payload key for the zero-based subtask index carried by a
-         * [SubtaskProgressReport] ([SubtaskProgressReport.subtaskIndex]).
+         * `SubtaskProgressReport` (`SubtaskProgressReport.subtaskIndex`).
          *
          * Present in [payload] when a subtask report is carried by this signal.
          */
-        const val KEY_SUBTASK_INDEX = SubtaskProgressReport.KEY_SUBTASK_INDEX
+        const val KEY_SUBTASK_INDEX = "subtask_index"
 
         /**
          * Payload key for the optional subtask total count carried by a
-         * [SubtaskProgressReport] ([SubtaskProgressReport.subtaskTotal]).
+         * `SubtaskProgressReport` (`SubtaskProgressReport.subtaskTotal`).
          *
-         * Present in [payload] only when [SubtaskProgressReport.subtaskTotal] is non-null.
+         * Present in [payload] only when `SubtaskProgressReport.subtaskTotal` is non-null.
          */
-        const val KEY_SUBTASK_TOTAL = SubtaskProgressReport.KEY_SUBTASK_TOTAL
+        const val KEY_SUBTASK_TOTAL = "subtask_total"
 
         /**
          * Payload key for the subtask status wire value carried by a
-         * [SubtaskProgressReport] ([SubtaskProgressReport.SubtaskStatus.wireValue]).
+         * `SubtaskProgressReport` (`SubtaskProgressReport.SubtaskStatus.wireValue`).
          *
          * Present in [payload] when a subtask report is carried by this signal.
          */
-        const val KEY_SUBTASK_STATUS = SubtaskProgressReport.KEY_SUBTASK_STATUS
+        const val KEY_SUBTASK_STATUS = "subtask_status"
 
         /**
          * Payload key for the human-readable subtask label carried by a
-         * [SubtaskProgressReport] ([SubtaskProgressReport.subtaskLabel]).
+         * `SubtaskProgressReport` (`SubtaskProgressReport.subtaskLabel`).
          *
          * Present in [payload] when a subtask report is carried by this signal.
          */
-        const val KEY_SUBTASK_LABEL = SubtaskProgressReport.KEY_SUBTASK_LABEL
+        const val KEY_SUBTASK_LABEL = "subtask_label"
 
         // ── Status constants (mirror AndroidSessionContribution) ──────────────
 

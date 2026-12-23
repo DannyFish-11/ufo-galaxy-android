@@ -104,8 +104,7 @@ class BootReceiver : BroadcastReceiver() {
  * It is **not** an active entry surface for the canonical runtime pipeline.
  *
  * Any future hardware wake-up feature must be wired through the canonical input
- * path: [com.ufo.galaxy.speech.NaturalLanguageInputManager] →
- * [com.ufo.galaxy.input.InputRouter] → [com.ufo.galaxy.network.GalaxyWebSocketClient]
+ * path: [com.ufo.galaxy.input.InputRouter] → [com.ufo.galaxy.network.GalaxyWebSocketClient]
  * / [com.ufo.galaxy.loop.LoopController].
  */
 class HardwareKeyReceiver : BroadcastReceiver() {

@@ -14,7 +14,7 @@ package com.ufo.galaxy.runtime
  *
  * - [CanonicalDispatchChain] described which execution paths exist and their rollout
  *   gates, but could not reason about runtime or session state at runtime.
- * - [CanonicalSessionAxis] described session identity and continuity but had no
+ * - `CanonicalSessionAxis` described session identity and continuity but had no
  *   authority over whether dispatch was currently eligible.
  * - [RuntimeController] owned both runtime state and session state but had no single
  *   surface that combined them with dispatch chain eligibility into one queryable answer.

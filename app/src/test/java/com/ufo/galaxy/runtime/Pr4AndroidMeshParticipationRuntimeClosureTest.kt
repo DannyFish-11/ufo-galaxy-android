@@ -272,26 +272,6 @@ class Pr4AndroidMeshParticipationRuntimeClosureTest {
         assertFalse(CollaborationLifecycleState.isTerminal(CollaborationLifecycleState.EXECUTING))
     }
 
-    @Test
-    fun `fromExecutionStatus maps SUCCESS to COMPLETED FAILURE to FAILED CANCELLED to CANCELLED BLOCKED to CANCELLED`() {
-        assertEquals(
-            CollaborationLifecycleState.COMPLETED,
-            CollaborationLifecycleState.fromExecutionStatus(StagedMeshParticipationResult.ExecutionStatus.SUCCESS)
-        )
-        assertEquals(
-            CollaborationLifecycleState.FAILED,
-            CollaborationLifecycleState.fromExecutionStatus(StagedMeshParticipationResult.ExecutionStatus.FAILURE)
-        )
-        assertEquals(
-            CollaborationLifecycleState.CANCELLED,
-            CollaborationLifecycleState.fromExecutionStatus(StagedMeshParticipationResult.ExecutionStatus.CANCELLED)
-        )
-        assertEquals(
-            CollaborationLifecycleState.CANCELLED,
-            CollaborationLifecycleState.fromExecutionStatus(StagedMeshParticipationResult.ExecutionStatus.BLOCKED)
-        )
-    }
-
     // ── AndroidMeshParticipationRuntimeContract.derive tests ─────────────────
 
     @Test

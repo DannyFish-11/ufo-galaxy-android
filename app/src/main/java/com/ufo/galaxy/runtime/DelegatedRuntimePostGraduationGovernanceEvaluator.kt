@@ -108,7 +108,7 @@ import java.util.UUID
  * | [INTEGRATION_RESULT_CONVERGENCE]                        | [AndroidFlowAwareResultConvergenceParticipant]                            | Result convergence regression observation source.                                                 |
  * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | AndroidCanonicalExecutionEventOwner(已删除)                                     | Canonical execution visibility regression observation source.                                     |
  * | [INTEGRATION_COMPAT_BLOCKING]                           | AndroidCompatLegacyBlockingParticipant(已删除)                                  | Compat bypass reintroduction observation source.                                                  |
- * | [INTEGRATION_RECOVERY_OWNER]                            | [AndroidRecoveryParticipationOwner]                                       | Continuity contract regression observation source.                                                |
+ * | [INTEGRATION_RECOVERY_OWNER]                            | `AndroidRecoveryParticipationOwner`                                       | Continuity contract regression observation source.                                                |
  * | [INTEGRATION_RUNTIME_CONTROLLER]                        | [RuntimeController]                                                       | Governance snapshot emission; artifacts forwarded via reconciliation signal.                      |
  * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | AndroidDelegatedFlowBridge(已删除)                                              | Flow-level governance alignment; governance snapshot consumed by the post-graduation flow bridge. |
  *
@@ -512,7 +512,7 @@ class DelegatedRuntimePostGraduationGovernanceEvaluator {
         const val INTEGRATION_COMPAT_BLOCKING = "AndroidCompatLegacyBlockingParticipant"
 
         /**
-         * Integration point identifier for [AndroidRecoveryParticipationOwner].
+         * Integration point identifier for `AndroidRecoveryParticipationOwner`.
          *
          * Recovery owner: supplies the continuity contract regression observation signal
          * for [DelegatedRuntimeGovernanceDimension.CONTINUITY_CONTRACT_REGRESSION].

@@ -100,10 +100,6 @@ android {
         buildConfigField "int", "PLANNER_TIMEOUT_MS", "30000"
         buildConfigField "int", "GROUNDING_TIMEOUT_MS", "15000"
         buildConfigField "int", "SCALED_MAX_EDGE", "720"
-        // OAuth 客户端 ID(OAuthManager 读 BuildConfig.OAUTH_*_CLIENT_ID;缺失会编译报
-        // Unresolved,故在此声明占位值,发布前用 -PoauthGoogleClientId=... 等覆盖)
-        buildConfigField "String", "OAUTH_GOOGLE_CLIENT_ID", '"YOUR_GOOGLE_WEB_CLIENT_ID"'
-        buildConfigField "String", "OAUTH_GITHUB_CLIENT_ID", '"YOUR_GITHUB_CLIENT_ID"'
     }
 
     buildTypes {
@@ -316,12 +312,6 @@ dependencies {
     // 在 1.1.0-alpha 起提供)
     implementation 'androidx.security:security-crypto:1.1.0-alpha06'
 
-    // Google 登录(OAuthManager 的 GoogleSignIn / GoogleSignInAccount / ApiException /
-    // Tasks —— com.google.android.gms.auth.* 都来自这里)
-    implementation 'com.google.android.gms:play-services-auth:21.2.0'
-
-    // Custom Tabs(OAuthManager 用 CustomTabsIntent 打开 GitHub OAuth 授权页)
-    implementation 'androidx.browser:browser:1.7.0'
     // C8-FIX: WorkManager for deferrable background tasks (log upload, metrics,
     // heartbeat alignment in Doze mode). Uses androidx.work:work-runtime-ktx for
     // coroutine-friendly APIs.
@@ -338,7 +328,7 @@ dependencies {
     testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
     // 真机上 org.json 是 android.jar 里的真实实现;但纯 JVM 单测用的是 android.jar 桩,
     // 在 returnDefaultValues=true 下其方法返回 null,导致任何用 JSONObject 的生产代码
-    // (共 16 个文件:GalaxyLogger/OAuthManager/DevicePairingClient/AipTransportManager…)
+    // (GalaxyLogger/DevicePairingClient/AipTransportManager…)
     // 的返回值撞非空类型 → NPE,连锁把上百个单测带崩。加入 org.json 的【真实】Maven 制品到
     // 测试类路径,单测即用真实实现而非桩,一次性根治所有 org.json 触发的 NPE。
     testImplementation 'org.json:json:20240303'

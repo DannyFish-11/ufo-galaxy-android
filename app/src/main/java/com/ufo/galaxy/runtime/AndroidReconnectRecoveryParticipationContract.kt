@@ -340,7 +340,7 @@ object AndroidReconnectRecoveryParticipationContract {
      * @property reconnectRecoveryState  Current [ReconnectRecoveryState] wire value; used
      *                                   to detect transparent transport reconnects.
      * @property localRecoveryDecision   The [LocalRecoveryDecision] produced by
-     *                                   [AndroidRecoveryParticipationOwner.evaluateRecovery].
+     *                                   `AndroidRecoveryParticipationOwner.evaluateRecovery`.
      * @property durableSessionId        The current durable session ID, or `null` when no
      *                                   durable era is active.
      * @property durableParticipantId    The current durable participant ID, or `null` when
@@ -407,12 +407,10 @@ object AndroidReconnectRecoveryParticipationContract {
      *  2. If reconnect recovery state is `"recovering"` or `"recovered"` and the local
      *     recovery decision is [LocalRecoveryDecision.WaitForV2ReplayDecision] with no
      *     continuity token → [ReconnectParticipationKind.TRANSPORT_RECONNECT].
-     *  3. If local recovery decision is [LocalRecoveryDecision.RehydrateThenContinue] →
-     *     [ReconnectParticipationKind.PROCESS_RECREATION_WITH_CONTEXT].
-     *  4. If local recovery decision is [LocalRecoveryDecision.WaitForV2ReplayDecision]
+     *  3. If local recovery decision is [LocalRecoveryDecision.WaitForV2ReplayDecision]
      *     (with no continuity token, not a transport reconnect) →
      *     [ReconnectParticipationKind.PROCESS_RECREATION_WITHOUT_CONTEXT].
-     *  5. Default → [ReconnectParticipationKind.FRESH_ATTACH].
+     *  4. Default → [ReconnectParticipationKind.FRESH_ATTACH].
      */
     internal fun classifyParticipationKind(input: ReconnectClassificationInput): ReconnectParticipationKind {
         val decision = input.localRecoveryDecision
@@ -421,9 +419,6 @@ object AndroidReconnectRecoveryParticipationContract {
         return when {
             decision == null || decision is LocalRecoveryDecision.NoRecoveryContext ->
                 ReconnectParticipationKind.FRESH_ATTACH
-
-            decision is LocalRecoveryDecision.RehydrateThenContinue ->
-                ReconnectParticipationKind.PROCESS_RECREATION_WITH_CONTEXT
 
             decision is LocalRecoveryDecision.WaitForV2ReplayDecision -> {
                 val isTransport = wsState == ReconnectRecoveryState.RECOVERING.wireValue ||
@@ -434,9 +429,6 @@ object AndroidReconnectRecoveryParticipationContract {
                     ReconnectParticipationKind.PROCESS_RECREATION_WITHOUT_CONTEXT
                 }
             }
-
-            decision is LocalRecoveryDecision.ResumeLocalExecution ->
-                ReconnectParticipationKind.TRANSPORT_RECONNECT
 
             else -> ReconnectParticipationKind.FRESH_ATTACH
         }

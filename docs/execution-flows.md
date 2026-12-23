@@ -12,11 +12,6 @@ Triggered when `cross_device_enabled = false` (the default) or when `InputRouter
 User text/voice
        │
        ▼
-NaturalLanguageInputManager
-  (speech package)
-  — collects input, no routing decisions
-       │
-       ▼
 InputRouter.route(text)
   (input package) ← SOLE routing decision point
   crossDeviceEnabled = false  →  launch local execution
@@ -77,7 +72,7 @@ Triggered when `cross_device_enabled = true` and the WS connection is active. Th
 User text/voice
        │
        ▼
-NaturalLanguageInputManager → InputRouter.route(text)
+InputRouter.route(text)
   crossDeviceEnabled = true AND WS connected
        │
        ▼

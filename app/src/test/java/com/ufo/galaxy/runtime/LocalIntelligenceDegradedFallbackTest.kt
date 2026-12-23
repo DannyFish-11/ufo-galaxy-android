@@ -1,7 +1,5 @@
 package com.ufo.galaxy.runtime
 
-import com.ufo.galaxy.inference.DegradedGroundingService
-import com.ufo.galaxy.inference.DegradedPlannerService
 import com.ufo.galaxy.inference.LocalGroundingService
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.inference.WarmupResult
@@ -13,7 +11,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Tests that [DegradedPlannerService] and [DegradedGroundingService] provide explicit,
+ * Tests that `DegradedPlannerService` and `DegradedGroundingService` provide explicit,
  * structured degraded/fallback behaviour when the local inference runtime is absent,
  * failing, or in safe mode.
  *
@@ -51,115 +49,6 @@ class LocalIntelligenceDegradedFallbackTest {
         planner = StubPlannerService()
         grounding = StubGroundingService()
         manager = LocalInferenceRuntimeManager(planner, grounding, assetManager)
-    }
-
-    // ── DegradedPlannerService ── basic contract ──────────────────────────────
-
-    @Test
-    fun `DegradedPlannerService plan returns DEGRADED prefix in error`() {
-        val service = DegradedPlannerService(degradedReason = "runtime not started")
-        val result = service.plan("open settings", emptyList())
-        assertNotNull("plan must return a non-null error in degraded state", result.error)
-        assertTrue(
-            "error must start with DEGRADED:",
-            result.error!!.startsWith("DEGRADED:")
-        )
-        assertTrue("steps must be empty in degraded state", result.steps.isEmpty())
-    }
-
-    @Test
-    fun `DegradedPlannerService replan returns DEGRADED prefix in error`() {
-        val service = DegradedPlannerService(degradedReason = "safe mode active")
-        val failedStep = LocalPlannerService.PlanStep("tap", "the button")
-        val result = service.replan("goal", emptyList(), failedStep, "previous error")
-        assertNotNull(result.error)
-        assertTrue("replan error must start with DEGRADED:", result.error!!.startsWith("DEGRADED:"))
-        assertTrue(result.steps.isEmpty())
-    }
-
-    @Test
-    fun `DegradedPlannerService isModelLoaded returns false`() {
-        val service = DegradedPlannerService(degradedReason = "test")
-        assertFalse(service.isModelLoaded())
-    }
-
-    @Test
-    fun `DegradedPlannerService loadModel returns false`() {
-        val service = DegradedPlannerService(degradedReason = "test")
-        assertFalse(service.loadModel())
-    }
-
-    @Test
-    fun `DegradedPlannerService warmupWithResult returns HEALTH_CHECK failure`() {
-        val service = DegradedPlannerService(degradedReason = "runtime failed")
-        val result = service.warmupWithResult()
-        assertFalse(result.success)
-        assertEquals(WarmupResult.WarmupStage.HEALTH_CHECK, result.stage)
-        assertTrue(result.error!!.startsWith("DEGRADED:"))
-    }
-
-    // ── DegradedGroundingService ── basic contract ────────────────────────────
-
-    @Test
-    fun `DegradedGroundingService ground returns DEGRADED prefix in error`() {
-        val service = DegradedGroundingService(degradedReason = "model missing")
-        val result = service.ground("tap the button", "fakeBase64", 1080, 2340)
-        assertNotNull(result.error)
-        assertTrue("error must start with DEGRADED:", result.error!!.startsWith("DEGRADED:"))
-        assertEquals(0, result.x)
-        assertEquals(0, result.y)
-        assertEquals(0f, result.confidence)
-    }
-
-    @Test
-    fun `DegradedGroundingService warmupWithResult returns HEALTH_CHECK failure`() {
-        val service = DegradedGroundingService(degradedReason = "safe mode")
-        val result = service.warmupWithResult()
-        assertFalse(result.success)
-        assertEquals(WarmupResult.WarmupStage.HEALTH_CHECK, result.stage)
-        assertTrue(result.error!!.startsWith("DEGRADED:"))
-    }
-
-    // ── DegradedPlannerService.forState factory ───────────────────────────────
-
-    @Test
-    fun `forState Stopped produces reason 'runtime not started'`() {
-        val service = DegradedPlannerService.forState(LocalInferenceRuntimeManager.ManagerState.Stopped)
-        assertTrue(service.degradedReason.contains("not started"))
-    }
-
-    @Test
-    fun `forState Failed carries failure reason`() {
-        val service = DegradedPlannerService.forState(
-            LocalInferenceRuntimeManager.ManagerState.Failed("health endpoint unreachable")
-        )
-        assertTrue(service.degradedReason.contains("health endpoint unreachable"))
-    }
-
-    @Test
-    fun `forState SafeMode produces reason containing safe mode`() {
-        val service = DegradedPlannerService.forState(LocalInferenceRuntimeManager.ManagerState.SafeMode)
-        assertTrue(service.degradedReason.contains("safe mode"))
-    }
-
-    @Test
-    fun `forState Degraded carries degradation reason`() {
-        val snapshot = RuntimeHealthSnapshot(
-            plannerHealth = RuntimeHealthSnapshot.ComponentHealth.UNHEALTHY,
-            groundingHealth = RuntimeHealthSnapshot.ComponentHealth.HEALTHY
-        )
-        val service = DegradedPlannerService.forState(
-            LocalInferenceRuntimeManager.ManagerState.Degraded(snapshot, "planner failed")
-        )
-        assertTrue(service.degradedReason.contains("planner failed"))
-    }
-
-    @Test
-    fun `DegradedGroundingService forState derives same reason as planner`() {
-        val state = LocalInferenceRuntimeManager.ManagerState.Failed("disk full")
-        val plannerService = DegradedPlannerService.forState(state)
-        val groundingService = DegradedGroundingService.forState(state)
-        assertEquals(plannerService.degradedReason, groundingService.degradedReason)
     }
 
     // ── LocalIntelligenceCapabilityStatus ── state alignment ─────────────────
@@ -262,30 +151,6 @@ class LocalIntelligenceDegradedFallbackTest {
             LocalIntelligenceCapabilityStatus.DISABLED,
             LocalIntelligenceCapabilityStatus.fromWireValue(null)
         )
-    }
-
-    // ── capability honesty: DEGRADED prefix distinguishes from transient errors ──
-
-    @Test
-    fun `DegradedPlannerService error is distinguishable from transient inference error`() {
-        val degraded = DegradedPlannerService(degradedReason = "model missing")
-        val result = degraded.plan("goal", emptyList())
-        // Error starts with DEGRADED: prefix
-        assertTrue(result.error!!.startsWith("DEGRADED:"))
-        // A transient inference error would NOT start with DEGRADED:
-        val transientError = "HTTP 503 from VLM planner endpoint"
-        assertFalse("Transient error should not have DEGRADED prefix",
-            transientError.startsWith("DEGRADED:"))
-    }
-
-    @Test
-    fun `DegradedGroundingService error is distinguishable from transient inference error`() {
-        val degraded = DegradedGroundingService(degradedReason = "safe mode")
-        val result = degraded.ground("tap login", "base64data", 0, 0)
-        assertTrue(result.error!!.startsWith("DEGRADED:"))
-        val transientError = "VLM grounding timed out"
-        assertFalse("Transient error should not have DEGRADED prefix",
-            transientError.startsWith("DEGRADED:"))
     }
 
     // ── stub helpers ─────────────────────────────────────────────────────────

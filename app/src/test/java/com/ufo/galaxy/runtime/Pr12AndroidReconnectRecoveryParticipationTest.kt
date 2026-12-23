@@ -119,44 +119,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
         reason = reason
     )
 
-    private fun resumeLocalDecision(
-        activeSessionId: String = "session-1"
-    ) = LocalRecoveryDecision.ResumeLocalExecution(activeSessionId = activeSessionId)
-
-    private fun rehydrateDecision(): LocalRecoveryDecision.RehydrateThenContinue {
-        val snapshot = LocalExecutionContextSnapshot(
-            flowId = "flow-1",
-            flowLineageId = "lineage-1",
-            unitId = "unit-1",
-            taskId = "task-1",
-            traceId = "trace-1",
-            durableSessionId = "durable-session-2",
-            attachedSessionId = "session-2",
-            lastKnownPhase = AndroidFlowExecutionPhase.RECEIVED,
-            continuityToken = "token-1",
-            continuationToken = null,
-            stepCount = 3,
-            lastStepAtMs = 5_000L,
-            rehydratedAtMs = 10_000L
-        )
-        val checkpoint = RecoveryActivationCheckpoint(
-            flowId = "flow-1",
-            attachedSessionId = "session-2",
-            durableSessionId = "durable-session-2",
-            lastKnownPhase = AndroidFlowExecutionPhase.RECEIVED,
-            continuityToken = "token-1",
-            stepCount = 3
-        )
-        return LocalRecoveryDecision.RehydrateThenContinue(
-            localContext = snapshot,
-            checkpoint = checkpoint
-        )
-    }
-
-    private fun suppressDecision() = LocalRecoveryDecision.SuppressDuplicateLocalRecovery(
-        attemptKey = "attempt-1"
-    )
-
     private fun minimalSnapshotPayload(
         reconnectParticipationKind: String? = null,
         identityReuseDecision: String? = null,
@@ -476,17 +438,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
     }
 
     @Test
-    fun `RehydrateThenContinue yields PROCESS_RECREATION_WITH_CONTEXT`() {
-        val result = AndroidReconnectRecoveryParticipationContract.classifyParticipationKind(
-            makeInput(localRecoveryDecision = rehydrateDecision())
-        )
-        assertEquals(
-            AndroidReconnectRecoveryParticipationContract.ReconnectParticipationKind.PROCESS_RECREATION_WITH_CONTEXT,
-            result
-        )
-    }
-
-    @Test
     fun `WaitForV2ReplayDecision with WS state recovering and no continuity token yields TRANSPORT_RECONNECT`() {
         val result = AndroidReconnectRecoveryParticipationContract.classifyParticipationKind(
             makeInput(
@@ -538,28 +489,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
         )
         assertEquals(
             AndroidReconnectRecoveryParticipationContract.ReconnectParticipationKind.PROCESS_RECREATION_WITHOUT_CONTEXT,
-            result
-        )
-    }
-
-    @Test
-    fun `ResumeLocalExecution yields TRANSPORT_RECONNECT`() {
-        val result = AndroidReconnectRecoveryParticipationContract.classifyParticipationKind(
-            makeInput(localRecoveryDecision = resumeLocalDecision())
-        )
-        assertEquals(
-            AndroidReconnectRecoveryParticipationContract.ReconnectParticipationKind.TRANSPORT_RECONNECT,
-            result
-        )
-    }
-
-    @Test
-    fun `SuppressDuplicateLocalRecovery yields FRESH_ATTACH as default`() {
-        val result = AndroidReconnectRecoveryParticipationContract.classifyParticipationKind(
-            makeInput(localRecoveryDecision = suppressDecision())
-        )
-        assertEquals(
-            AndroidReconnectRecoveryParticipationContract.ReconnectParticipationKind.FRESH_ATTACH,
             result
         )
     }
@@ -773,33 +702,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
     }
 
     @Test
-    fun `classify process recreation with context and stale queue`() {
-        val input = makeInput(
-            reconnectRecoveryState = ReconnectRecoveryState.IDLE.wireValue,
-            localRecoveryDecision = rehydrateDecision(),
-            durableSessionId = "session-b",
-            durableParticipantId = null,
-            participantIdentityFreshness = null,
-            sessionContinuityEpoch = 0L,
-            offlineQueueDepth = 4,
-            queueSessionTagMatchesCurrent = false
-        )
-        val snapshot = AndroidReconnectRecoveryParticipationContract.classify(input)
-        assertEquals(
-            AndroidReconnectRecoveryParticipationContract.ReconnectParticipationKind.PROCESS_RECREATION_WITH_CONTEXT,
-            snapshot.participationKind
-        )
-        assertEquals(
-            AndroidReconnectRecoveryParticipationContract.IdentityReuseDecision.REUSE_SESSION_ONLY,
-            snapshot.identityReuseDecision
-        )
-        assertEquals(
-            AndroidReconnectRecoveryParticipationContract.ReplayEligibility.STALE_SESSION_BLOCKED,
-            snapshot.replayEligibility
-        )
-    }
-
-    @Test
     fun `classify propagates recoveryAttemptKey into snapshot`() {
         val input = makeInput(
             recoveryAttemptKey = "attempt-key-42",
@@ -859,17 +761,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
         val map = snapshot.toWireMap()
         assertTrue(map.containsKey("session_continuity_epoch"))
         assertEquals(7L, map["session_continuity_epoch"])
-    }
-
-    @Test
-    fun `toWireMap wire value for TRANSPORT_RECONNECT is transport_reconnect`() {
-        val input = makeInput(
-            reconnectRecoveryState = ReconnectRecoveryState.RECOVERING.wireValue,
-            localRecoveryDecision = resumeLocalDecision()
-        )
-        val snapshot = AndroidReconnectRecoveryParticipationContract.classify(input)
-        val map = snapshot.toWireMap()
-        assertEquals("transport_reconnect", map["reconnect_participation_kind"])
     }
 
     // ── Wire field presence in DeviceStateSnapshotPayload ────────────────────
@@ -1169,8 +1060,6 @@ class Pr12AndroidReconnectRecoveryParticipationTest {
         val values = map["replay_eligibility_wire_values"] as List<String>
         assertEquals(3, values.size)
     }
-
-    // ── StabilizationBaseline registration ───────────────────────────────────
 
     // ── Contract metadata constants ───────────────────────────────────────────
 

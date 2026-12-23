@@ -87,7 +87,7 @@ object PolicyRoutingContext {
         /**
          * Policy determined that this device is temporarily unavailable for new tasks.
          *
-         * Examples: the device is in [MediaTransportLifecycleBridge.TransportCondition.INTERRUPTED],
+         * Examples: the device is in `MediaTransportLifecycleBridge.TransportCondition.INTERRUPTED`,
          * health is [ParticipantHealthState.RECOVERING], or the transport is reconnecting.
          *
          * Android MUST surface this as a non-terminal hold, NOT a terminal error, so that V2
@@ -167,7 +167,7 @@ object PolicyRoutingContext {
      * [readiness_degradation_hint] value indicating transport quality has deteriorated
      * (elevated latency, error rate, or throughput reduction) but the session is still live.
      *
-     * Corresponds to [MediaTransportLifecycleBridge.TransportCondition.DEGRADED].
+     * Corresponds to `MediaTransportLifecycleBridge.TransportCondition.DEGRADED`.
      */
     const val DEGRADATION_REASON_TRANSPORT_QUALITY = "transport_quality"
 
@@ -195,7 +195,7 @@ object PolicyRoutingContext {
 
     /**
      * [policy_failure_reason] value indicating that the device is in an active
-     * reconnect cycle; transport is [MediaTransportLifecycleBridge.TransportCondition.INTERRUPTED].
+     * reconnect cycle; transport is `MediaTransportLifecycleBridge.TransportCondition.INTERRUPTED`.
      */
     const val UNAVAILABILITY_REASON_RECONNECTING = "reconnecting"
 

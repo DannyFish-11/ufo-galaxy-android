@@ -291,18 +291,6 @@ class V2ServerPathContractTest {
             "/api/v1/operator/devices/ecosystem",
             "/api/v1/sessions/ingest_turns",
             "/api/v1/sessions/reconcile",
-            // OAuth 登录面。这一族此前**任何进程都没有服务过** ——
-            // register_oauth_routes() 在 V2 仓里从来没被调用过,既不在统一启动器的
-            // 9000 上,也不在 Node_05_Auth 自己的 8005 上。V2 侧已把它并入权威层
-            // (core/auth_surface_merge.py),本清单随之把 /auth/ 纳入扫描范围。
-            "/auth/oauth/google",
-            "/auth/oauth/github",
-            "/auth/oauth/logout",
-            "/auth/oauth/refresh",
-            "/auth/oauth/providers",
-            "/auth/oauth/callback",
-            "/auth/oauth/me",
-            "/auth/oauth/health",
             // 设备接纳。三仓统一到这一条:桌面出示名片(短码/二维码),设备把码连同
             // **自己的身份**交过来,当场换回属于自己的能力令牌 + 可达路径清单。
             //

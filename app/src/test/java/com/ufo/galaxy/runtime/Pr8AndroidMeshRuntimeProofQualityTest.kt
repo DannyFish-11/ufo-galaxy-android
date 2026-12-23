@@ -612,8 +612,6 @@ class Pr8AndroidMeshRuntimeProofQualityTest {
         }
     }
 
-    // ── 6. AndroidMeshParticipationContract — proofQuality in evaluate() ──────
-
     // ── 7. Producer contract invariants ──────────────────────────────────────
 
     @Test
@@ -719,11 +717,4 @@ class Pr8AndroidMeshRuntimeProofQualityTest {
         goalExecutionAllowed = true
     )
 
-    private fun healthyOrchestration(): MultiDeviceParticipantOrchestrationState.StateRecord =
-        MultiDeviceParticipantOrchestrationState.from(
-            healthState = ParticipantHealthState.HEALTHY,
-            reconnectState = ReconnectRecoveryState.IDLE,
-            readinessState = ParticipantReadinessState.READY,
-            participationState = RuntimeHostDescriptor.HostParticipationState.ACTIVE
-        )
 }

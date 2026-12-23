@@ -13,11 +13,8 @@ import com.ufo.galaxy.local.LocalLoopResult
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GatewayClient
 import com.ufo.galaxy.observability.GalaxyLogger
-import com.ufo.galaxy.speech.NaturalLanguageInputManager
 import com.ufo.galaxy.transport.AipTransportManager
 import com.ufo.galaxy.ui.viewmodel.MainUiState
 import com.ufo.galaxy.ui.viewmodel.UnifiedResultPresentation
@@ -49,12 +46,12 @@ import org.junit.rules.TemporaryFolder
  *     (`"GALAXY:INTERACTION:ACCEPTANCE"`) that marks product-grade acceptance checkpoints
  *     across all interaction surfaces.
  *
- *  2. **Text input execution stability** — [NaturalLanguageInputManager.submit] routes
+ *  2. **Text input execution stability** — `NaturalLanguageInputManager.submit` routes
  *     non-blank input, ignores blank/empty input, and correctly distinguishes local vs.
  *     cross-device routing based on [com.ufo.galaxy.data.AppSettings.crossDeviceEnabled].
  *
- *  3. **Main interface voice stability** — [NaturalLanguageInputManager.submitVoiceResult]
- *     delegates to [NaturalLanguageInputManager.submit] under the same routing semantics,
+ *  3. **Main interface voice stability** — `NaturalLanguageInputManager.submitVoiceResult`
+ *     delegates to `NaturalLanguageInputManager.submit` under the same routing semantics,
  *     ensuring voice and text entry surfaces behave identically.
  *
  *  4. **Floating secondary entry availability** — [com.ufo.galaxy.service.EnhancedFloatingService]
@@ -225,49 +222,6 @@ class Pr34RuntimeInteractionAcceptanceTest {
 
     // ── Builder helpers ───────────────────────────────────────────────────────
 
-    private fun buildLoopController(): LoopController {
-        // 测试修复(IOException 排查):同一测试内两次构建 manager 时,重复的
-        // newFolder("models") 会因目录已存在抛 IOException,改用唯一目录名。
-        val modelsDir = tmpFolder.newFolder("models_${System.nanoTime()}")
-        return LoopController(
-            localPlanner = LocalPlanner(TrivialPlannerService()),
-            executorBridge = ExecutorBridge(
-                groundingService = TrivialGrounder(),
-                accessibilityExecutor = TrivialAccessibilityExecutor(),
-                imageScaler = NoOpImageScaler()
-            ),
-            screenshotProvider = TrivialScreenshotProvider(),
-        )
-    }
-
-    private fun buildInputRouter(
-        crossDeviceEnabled: Boolean = false,
-        gateway: FakeGatewayClient = FakeGatewayClient(connected = false),
-        scope: CoroutineScope = CoroutineScope(Dispatchers.Unconfined + SupervisorJob())
-    ): InputRouter {
-        val settings = InMemoryAppSettings(crossDeviceEnabled = crossDeviceEnabled)
-        val localLoopExecutor = DefaultLocalLoopExecutor(
-            loopController = buildLoopController(),
-            readinessProvider = FakeReadinessProvider.fullyReady()
-        )
-        // PR-AIP-UNIFIED 测试修复:生产侧 InputRouter 统一经 AipTransportManager 单例
-        // 发送上行消息,必须把 fake gateway 注册为 websocket adapter,消息才能被捕获。
-        AipTransportManager.resetInstance()
-        AipTransportManager.getInstance().registerAdapter("websocket", gateway)
-        return InputRouter(
-            settings = settings,
-            webSocketClient = gateway,
-            localLoopExecutor = localLoopExecutor,
-            coroutineScope = scope
-        )
-    }
-
-    private fun buildInputManager(
-        crossDeviceEnabled: Boolean = false,
-        gateway: FakeGatewayClient = FakeGatewayClient(connected = false)
-    ): NaturalLanguageInputManager =
-        NaturalLanguageInputManager(buildInputRouter(crossDeviceEnabled, gateway))
-
     // ── Helper: attached session snapshot ─────────────────────────────────────
 
     private fun attachedSnapshot(
@@ -372,124 +326,6 @@ class Pr34RuntimeInteractionAcceptanceTest {
                 GalaxyLogger.TAG_INTERACTION_ACCEPTANCE == existingTag
             )
         }
-    }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // Text input execution stability
-    // ─────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `submit returns false for empty string`() {
-        val manager = buildInputManager(crossDeviceEnabled = true,
-            gateway = FakeGatewayClient(connected = true))
-        assertFalse("empty input must not be routed", manager.submit(""))
-    }
-
-    @Test
-    fun `submit returns false for blank string`() {
-        val manager = buildInputManager(crossDeviceEnabled = true,
-            gateway = FakeGatewayClient(connected = true))
-        assertFalse("blank input must not be routed", manager.submit("   "))
-    }
-
-    @Test
-    fun `submit routes non-blank input via local path when cross-device disabled`() {
-        val gateway = FakeGatewayClient(connected = false)
-        val manager = buildInputManager(crossDeviceEnabled = false, gateway = gateway)
-
-        val result = manager.submit("打开微信")
-
-        // local path: returns false (not cross-device), gateway receives nothing
-        assertFalse("local path must not return true for cross-device flag", result)
-        assertEquals("local path must not send to gateway", 0, gateway.sentMessages.size)
-    }
-
-    @Test
-    fun `submit sends message via WS when cross-device enabled and connected`() {
-        val gateway = FakeGatewayClient(connected = true, sendResult = true)
-        val manager = buildInputManager(crossDeviceEnabled = true, gateway = gateway)
-
-        val result = manager.submit("搜索天气")
-
-        assertTrue("cross-device enabled + connected must return true", result)
-        assertEquals("one WS message must be sent", 1, gateway.sentMessages.size)
-        assertTrue("sent message must contain the submitted text",
-            gateway.sentMessages[0].contains("搜索天气"))
-    }
-
-    @Test
-    fun `submit returns false when cross-device enabled but WS disconnected`() {
-        val gateway = FakeGatewayClient(connected = false)
-        val manager = buildInputManager(crossDeviceEnabled = true, gateway = gateway)
-
-        // When WS is disconnected, cross-device routing fails; InputRouter calls onError
-        // and does NOT fall back silently to local. submit() returns false (not cross-device).
-        val result = manager.submit("打开日历")
-
-        assertFalse("disconnected WS must not produce a cross-device true return", result)
-        assertEquals("no WS message must be sent when disconnected", 0, gateway.sentMessages.size)
-    }
-
-    @Test
-    fun `multiple non-blank submits are each independently routed`() {
-        val gateway = FakeGatewayClient(connected = true, sendResult = true)
-        val manager = buildInputManager(crossDeviceEnabled = true, gateway = gateway)
-
-        manager.submit("打开微信")
-        manager.submit("发送消息")
-        manager.submit("截图")
-
-        assertEquals("each submit must produce one WS message", 3, gateway.sentMessages.size)
-    }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // Main interface voice stability
-    // ─────────────────────────────────────────────────────────────────────────
-
-    @Test
-    fun `submitVoiceResult returns false for empty voice transcript`() {
-        val manager = buildInputManager(crossDeviceEnabled = true,
-            gateway = FakeGatewayClient(connected = true))
-        assertFalse("empty voice transcript must not be routed", manager.submitVoiceResult(""))
-    }
-
-    @Test
-    fun `submitVoiceResult routes non-blank voice transcript via cross-device when enabled`() {
-        val gateway = FakeGatewayClient(connected = true, sendResult = true)
-        val manager = buildInputManager(crossDeviceEnabled = true, gateway = gateway)
-
-        val result = manager.submitVoiceResult("打开相册")
-
-        assertTrue("voice result must route via cross-device when enabled + connected", result)
-        assertEquals("one WS message must be sent for voice input", 1, gateway.sentMessages.size)
-    }
-
-    @Test
-    fun `submitVoiceResult routes non-blank voice transcript via local path when disabled`() {
-        val gateway = FakeGatewayClient(connected = false)
-        val manager = buildInputManager(crossDeviceEnabled = false, gateway = gateway)
-
-        val result = manager.submitVoiceResult("设置闹钟")
-
-        assertFalse("voice result must use local path when cross-device disabled", result)
-        assertEquals("no WS message for local voice route", 0, gateway.sentMessages.size)
-    }
-
-    @Test
-    fun `submitVoiceResult and submit behave identically for the same input`() {
-        // 测试修复:AipTransportManager 是单例,后注册的 adapter 会接管所有上行消息,
-        // 因此必须"构建→提交"串行进行,不能先构建两个 manager 再分别提交。
-        val gateway1 = FakeGatewayClient(connected = true, sendResult = true)
-        val manager1 = buildInputManager(crossDeviceEnabled = true, gateway = gateway1)
-        val viaVoice = manager1.submitVoiceResult("打开设置")
-
-        val gateway2 = FakeGatewayClient(connected = true, sendResult = true)
-        val manager2 = buildInputManager(crossDeviceEnabled = true, gateway = gateway2)
-        val viaText = manager2.submit("打开设置")
-
-        assertEquals("voice and text routing results must be identical", viaVoice, viaText)
-        assertEquals("both must produce the same number of WS messages",
-            gateway1.sentMessages.size, gateway2.sentMessages.size)
     }
 
     // ─────────────────────────────────────────────────────────────────────────

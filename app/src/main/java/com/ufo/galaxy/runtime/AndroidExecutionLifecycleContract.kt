@@ -10,7 +10,7 @@ package com.ufo.galaxy.runtime
  *
  * Prior to PR-07, Android execution lifecycle was fragmented across multiple surfaces:
  *  - [DelegatedActivationRecord.ActivationStatus]: PENDING/ACTIVATING/ACTIVE/COMPLETED/FAILED/REJECTED
- *  - [AndroidFlowExecutionPhase]: RECEIVED/ACTIVATING/ACTIVE_.../COMPLETED/FAILED/REJECTED/UNKNOWN
+ *  - `AndroidFlowExecutionPhase`: RECEIVED/ACTIVATING/ACTIVE_.../COMPLETED/FAILED/REJECTED/UNKNOWN
  *  - AndroidLifecycleRecoveryContract(已删除): connection-level recovery semantics
  *
  * None of those surfaces defined the full execution lifecycle including:
@@ -164,8 +164,7 @@ object AndroidExecutionLifecycleContract {
          * Execution is running in a degraded or fallback mode.
          *
          * Primary execution resource (planner or grounder) is unavailable or unhealthy;
-         * execution continues through a fallback path ([DegradedPlannerService] or
-         * [DegradedGroundingService]). Capability is reduced but execution is not terminal.
+         * execution continues through a fallback path. Capability is reduced but execution is not terminal.
          * V2 must be informed of the reduced capability via STATE uplink.
          *
          * MUST NOT be advertised as full ACTIVE capability.

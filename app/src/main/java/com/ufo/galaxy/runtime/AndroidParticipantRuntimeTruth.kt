@@ -13,7 +13,7 @@ package com.ufo.galaxy.runtime
  * ([CanonicalParticipantModel]), session state ([AttachedRuntimeHostSessionSnapshot]),
  * health state ([ParticipantHealthState]), readiness ([ParticipantReadinessState]),
  * lifecycle events ([V2MultiDeviceLifecycleEvent]), and protocol signals
- * ([AndroidSessionContribution]).  Each surface reports one dimension of Android-side
+ * (`AndroidSessionContribution`).  Each surface reports one dimension of Android-side
  * truth in isolation.
  *
  * Without a single consolidated snapshot, V2 must assemble Android participant truth from

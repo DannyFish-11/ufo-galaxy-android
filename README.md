@@ -136,10 +136,10 @@ ufo-galaxy-android/
 │   ├── service/                      # GalaxyConnectionService (inbound WS dispatch),
 │   │                                 #   EnhancedFloatingService, ReadinessChecker,
 │   │                                 #   BootReceiver
-│   ├── speech/                       # NaturalLanguageInputManager
+│   ├── speech/                       # SpeechInputManager, SpeechOutputManager
 │   ├── trace/                        # LocalLoopTrace, LocalLoopTraceStore
 │   ├── ui/                           # MainActivity, composables, RegistrationFailureNotifier
-│   └── webrtc/                       # WebRTCSignalingClient, IceCandidateManager, TurnConfig
+│   └── call/                         # PhoneCallController (WebRTC voice / screen share)
 ├── config.properties                 # Build-time defaults (runtime values can be overridden in-app)
 ├── build_apk.sh                      # APK build script
 └── docs/                             # Architecture, flow, and maintainer docs

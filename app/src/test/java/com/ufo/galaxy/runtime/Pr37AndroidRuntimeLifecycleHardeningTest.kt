@@ -43,7 +43,7 @@ import org.junit.rules.TemporaryFolder
  *
  *  5. [CanonicalDispatchChain.resolveEligiblePathsForState] — state-aware dispatch path resolver.
  *
- *  6. [CanonicalSessionAxis.resolveDispatchAlignmentForState] — session family liveness resolver.
+ *  6. `CanonicalSessionAxis.resolveDispatchAlignmentForState` — session family liveness resolver.
  *
  *  7. [GalaxyLogger.TAG_RUNTIME_LIFECYCLE] — stable structured log tag constant.
  *
@@ -625,76 +625,6 @@ class Pr37AndroidRuntimeLifecycleHardeningTest {
             DispatchPathMode.FALLBACK in withoutFallbackModes)
     }
 
-    // ── CanonicalSessionAxis.resolveDispatchAlignmentForState ─────────────────
-
-    @Test
-    fun `runtime not active - RUNTIME_SESSION family is not live`() {
-        val alignment = CanonicalSessionAxis.resolveDispatchAlignmentForState(
-            runtimeState     = RuntimeController.RuntimeState.LocalOnly,
-            sessionIsAttached = false
-        )
-        assertFalse(
-            "RUNTIME_SESSION family should not be live when runtime is not active",
-            alignment[CanonicalSessionFamily.RUNTIME_SESSION] == true
-        )
-    }
-
-    @Test
-    fun `runtime active - RUNTIME_SESSION family is live`() {
-        val alignment = CanonicalSessionAxis.resolveDispatchAlignmentForState(
-            runtimeState     = RuntimeController.RuntimeState.Active,
-            sessionIsAttached = true
-        )
-        assertTrue(
-            "RUNTIME_SESSION family should be live when runtime is Active",
-            alignment[CanonicalSessionFamily.RUNTIME_SESSION] == true
-        )
-    }
-
-    @Test
-    fun `runtime active, session not attached - DELEGATION_TRANSFER_SESSION is not live`() {
-        val alignment = CanonicalSessionAxis.resolveDispatchAlignmentForState(
-            runtimeState     = RuntimeController.RuntimeState.Active,
-            sessionIsAttached = false
-        )
-        assertFalse(
-            "DELEGATION_TRANSFER_SESSION should not be live when session is not attached",
-            alignment[CanonicalSessionFamily.DELEGATION_TRANSFER_SESSION] == true
-        )
-    }
-
-    @Test
-    fun `runtime active, session attached - DELEGATION_TRANSFER_SESSION is live`() {
-        val alignment = CanonicalSessionAxis.resolveDispatchAlignmentForState(
-            runtimeState     = RuntimeController.RuntimeState.Active,
-            sessionIsAttached = true
-        )
-        assertTrue(
-            "DELEGATION_TRANSFER_SESSION should be live when Active and session is attached",
-            alignment[CanonicalSessionFamily.DELEGATION_TRANSFER_SESSION] == true
-        )
-    }
-
-    @Test
-    fun `CONVERSATION_SESSION family is live regardless of runtime state`() {
-        val alignmentLocalOnly = CanonicalSessionAxis.resolveDispatchAlignmentForState(
-            runtimeState     = RuntimeController.RuntimeState.LocalOnly,
-            sessionIsAttached = false
-        )
-        val alignmentActive = CanonicalSessionAxis.resolveDispatchAlignmentForState(
-            runtimeState     = RuntimeController.RuntimeState.Active,
-            sessionIsAttached = true
-        )
-        assertTrue(
-            "CONVERSATION_SESSION should be live when LocalOnly",
-            alignmentLocalOnly[CanonicalSessionFamily.CONVERSATION_SESSION] == true
-        )
-        assertTrue(
-            "CONVERSATION_SESSION should be live when Active",
-            alignmentActive[CanonicalSessionFamily.CONVERSATION_SESSION] == true
-        )
-    }
-
     // ── GalaxyLogger.TAG_RUNTIME_LIFECYCLE ────────────────────────────────────
 
     @Test
@@ -732,8 +662,6 @@ class Pr37AndroidRuntimeLifecycleHardeningTest {
             )
         }
     }
-
-    // ── StabilizationBaseline — PR-37 entries ─────────────────────────────────
 
     // ── Start concurrency guard ───────────────────────────────────────────────
 

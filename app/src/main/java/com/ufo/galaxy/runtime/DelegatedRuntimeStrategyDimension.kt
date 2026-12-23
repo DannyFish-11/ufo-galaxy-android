@@ -56,7 +56,7 @@ enum class DelegatedRuntimeStrategyDimension(val wireValue: String) {
      * Primary evidence sources: [DelegatedRuntimePostGraduationGovernanceEvaluator],
      * AndroidLocalTruthOwnershipCoordinator(已删除), [AndroidFlowAwareResultConvergenceParticipant],
      * AndroidCanonicalExecutionEventOwner(已删除), AndroidCompatLegacyBlockingParticipant(已删除),
-     * [AndroidRecoveryParticipationOwner].
+     * `AndroidRecoveryParticipationOwner`.
      */
     GOVERNANCE_TREND("governance_trend"),
 

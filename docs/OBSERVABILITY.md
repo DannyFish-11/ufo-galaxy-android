@@ -355,7 +355,6 @@ a live snapshot of:
 | `GalaxyConnectionService` | `GALAXY:TASK:RECV` (task_assign, goal_execution) |
 | `EdgeExecutor` | `GALAXY:TASK:RECV`, `GALAXY:TASK:EXEC`, `GALAXY:TASK:RETURN` |
 | `ReadinessChecker` | `GALAXY:READINESS`, `GALAXY:DEGRADED` |
-| `WebRTCSignalingClient` | `GALAXY:SIGNAL:START`, `GALAXY:SIGNAL:STOP`, `GALAXY:WEBRTC:TURN`, `GALAXY:ERROR` |
 | `AgentRuntimeBridge` | `GALAXY:DISPATCHER:SELECT`, `GALAXY:BRIDGE:HANDOFF`, `GALAXY:ERROR` |
 | `DefaultLocalLoopExecutor` (or custom caller) | `GALAXY:LOCAL_LOOP:START`, `GALAXY:LOCAL_LOOP:STEP`, `GALAXY:LOCAL_LOOP:PLAN`, `GALAXY:LOCAL_LOOP:DONE` |
 
@@ -451,7 +450,6 @@ val config = LocalLoopConfig(
 | `app/src/main/java/com/ufo/galaxy/observability/SamplingConfig.kt` | Per-tag sampling controls; debug/production presets |
 | `app/src/main/java/com/ufo/galaxy/observability/TelemetryExporter.kt` | Pluggable telemetry export interface + NoOp default |
 | `app/src/main/java/com/ufo/galaxy/observability/MetricsRecorder.kt` | Counters + latency + exporter integration |
-| `app/src/main/java/com/ufo/galaxy/webrtc/WebRTCSignalingClient.kt` | Structured logging; trace passthrough from server messages |
 | `app/src/main/java/com/ufo/galaxy/agent/AgentRuntimeBridge.kt` | Dispatcher-select + bridge-handoff logs; span_id support |
 | `app/src/main/java/com/ufo/galaxy/ui/components/DiagnosticsScreen.kt` | Diagnostics Composable + `shareLogs()` helper |
 | `app/src/main/res/xml/file_provider_paths.xml` | FileProvider path config for log sharing |

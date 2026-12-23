@@ -59,7 +59,7 @@ object HybridParticipantCapabilityBoundary {
          *
          * Android receives a staged-mesh subtask from the V2 coordinator and executes it
          * using the local goal-execution pipeline.  The result is wrapped in a
-         * [StagedMeshParticipationResult] and contributed via [AndroidSessionContribution].
+         * `StagedMeshParticipationResult` and contributed via `AndroidSessionContribution`.
          */
         STAGED_MESH_EXECUTION("staged_mesh_execution"),
 

@@ -109,7 +109,7 @@ import java.util.UUID
  * | Integration point constant                              | Module                                                                    | Role                                                                                        |
  * |---------------------------------------------------------|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
  * | [INTEGRATION_READINESS_EVALUATOR]                       | [DelegatedRuntimeReadinessEvaluator]                                      | Readiness prerequisite evidence source; must have reached DeviceReadyForRelease.            |
- * | [INTEGRATION_RECOVERY_OWNER]                            | [AndroidRecoveryParticipationOwner]                                       | Continuity / replay / reconnect evidence signal source.                                     |
+ * | [INTEGRATION_RECOVERY_OWNER]                            | `AndroidRecoveryParticipationOwner`                                       | Continuity / replay / reconnect evidence signal source.                                     |
  * | [INTEGRATION_TRUTH_OWNER]                               | AndroidLocalTruthOwnershipCoordinator(已删除)                                   | Truth ownership / central alignment evidence signal source.                                 |
  * | [INTEGRATION_RESULT_CONVERGENCE]                        | [AndroidFlowAwareResultConvergenceParticipant]                            | Result convergence participation evidence signal source.                                    |
  * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | AndroidCanonicalExecutionEventOwner(已删除)                                     | Canonical execution event evidence signal source.                                           |
@@ -501,7 +501,7 @@ class DelegatedRuntimeAcceptanceEvaluator {
         const val INTEGRATION_READINESS_EVALUATOR = "DelegatedRuntimeReadinessEvaluator"
 
         /**
-         * Integration point identifier for [AndroidRecoveryParticipationOwner].
+         * Integration point identifier for `AndroidRecoveryParticipationOwner`.
          *
          * Recovery owner: supplies the continuity / replay / reconnect evidence signal
          * for [DelegatedRuntimeAcceptanceDimension.CONTINUITY_REPLAY_RECONNECT_EVIDENCE].

@@ -9,11 +9,7 @@ package com.ufo.galaxy.inference
  * Implementations must provide load/unload lifecycle hooks to manage on-device model
  * memory.
  *
- * When the runtime is absent or unhealthy, use [DegradedPlannerService] (not
- * [NoOpPlannerService]) as the canonical fallback. [DegradedPlannerService] carries
- * the precise [com.ufo.galaxy.runtime.LocalInferenceRuntimeManager.ManagerState] that
- * caused the unavailability and prefixes all error messages with `DEGRADED:` so
- * consumers can distinguish a degraded-runtime result from a transient inference failure.
+ * When the runtime is absent or unhealthy, [NoOpPlannerService] stands in and says so.
  *
  * Boundary note: [LocalPlannerService] is limited to local task decomposition/planning
  * for Android execution. It is not the system-level semantic authority; centralized
@@ -218,11 +214,7 @@ interface LocalPlannerService {
 
 /**
  * Minimal no-inference planner that returns a structured error without performing any
- * inference. Retained for backwards compatibility and unit test stubs.
- *
- * **Prefer [DegradedPlannerService] in production paths** where a human-readable
- * degraded reason and runtime-state context are needed. [DegradedPlannerService] replaces
- * [NoOpPlannerService] as the canonical fallback for runtime-absent scenarios.
+ * inference.
  */
 class NoOpPlannerService : LocalPlannerService {
 

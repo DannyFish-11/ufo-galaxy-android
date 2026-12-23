@@ -9,7 +9,6 @@ import com.ufo.galaxy.protocol.DeviceLocalPerceptionPayload
 import com.ufo.galaxy.protocol.DevicePerceptionEmissionPayload
 import com.ufo.galaxy.protocol.DeviceVisionPayload
 import com.ufo.galaxy.protocol.TaskAssignPayload
-import com.ufo.galaxy.webrtc.SignalingMessage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -218,57 +217,4 @@ class Pr130AndroidCanonicalContinuousIngressBackboneTest {
         )
     }
 
-    @Test
-    fun `webrtc transport ingress is promoted into canonical cognition preparation when fused`() {
-        val webrtcSignal = AndroidCanonicalContinuousIngressBackbone.fromWebRtcSignaling(
-            SignalingMessage(
-                type = SignalingMessage.TYPE_ICE_CANDIDATES,
-                candidates = listOf(
-                    SignalingMessage.IceCandidate(
-                        candidate = "candidate:3 1 UDP 33562623 5.6.7.8 3478 typ relay",
-                        sdpMid = "0",
-                        sdpMLineIndex = 0
-                    )
-                ),
-                deviceId = "dev-1",
-                traceId = "trace-webrtc"
-            )
-        )
-        assertTrue(webrtcSignal != null)
-
-        val snapshot = AndroidCanonicalContinuousIngressBackbone.assemble(
-            listOfNotNull(
-                webrtcSignal,
-                AndroidCanonicalContinuousIngressBackbone.fromDevicePerception(
-                    DevicePerceptionEmissionPayload(
-                        flow_id = "flow-4",
-                        task_id = "task-4",
-                        emission_kind = DevicePerceptionEmissionPayload.EMISSION_KIND_MULTIMODAL_PARTICIPATION_SIGNAL,
-                        perception_stage = DevicePerceptionEmissionPayload.STAGE_GROUNDING,
-                        carrier_semantics = DevicePerceptionEmissionPayload.CARRIER_SEMANTICS_MULTIMODAL_MAIN_CHAIN,
-                        participation_semantics = DevicePerceptionEmissionPayload.PARTICIPATION_SEMANTICS_MAIN_CHAIN_INPUT,
-                        participates_in_multimodal_main_chain = true,
-                        vision_payload = DeviceVisionPayload(prompt_text = "tap"),
-                        grounding_payload = DeviceGroundingPayload(intent = "tap", input_width = 1080, input_height = 2400),
-                        local_perception_payload = DeviceLocalPerceptionPayload(capture_present = true)
-                    )
-                ),
-                AndroidCanonicalContinuousIngressBackbone.fromRuntimeStreamingSessionInput(
-                    AndroidCanonicalContinuousIngressBackbone.RuntimeStreamingSessionInput(
-                        runtimeState = "active",
-                        crossDeviceEligible = true,
-                        hasAttachedSession = true,
-                        durableSessionId = "durable-4",
-                        traceId = "trace-4"
-                    )
-                )
-            )
-        )
-
-        assertTrue(snapshot.families.contains(AndroidCanonicalContinuousIngressBackbone.IngressFamily.WEBRTC_STREAM_INGRESS))
-        assertEquals(
-            AndroidCanonicalContinuousIngressBackbone.MainlineBehavior.STREAM_FUSED_CONTINUOUS_PREPARATION,
-            snapshot.mainlineBehavior()
-        )
-    }
 }

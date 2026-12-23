@@ -19,7 +19,6 @@ import com.ufo.galaxy.protocol.AipMessage
 import com.ufo.galaxy.protocol.toWireJson
 import com.ufo.galaxy.runtime.RuntimeHostDescriptor
 import com.ufo.galaxy.runtime.AndroidAuthoritativeParticipationTruth
-import com.ufo.galaxy.runtime.AndroidCapabilityExportContract
 import com.ufo.galaxy.runtime.AndroidCrossRepoDedupeContract
 import com.ufo.galaxy.runtime.AndroidDiagnosticsFailureExplanationUplinkContract
 import com.ufo.galaxy.runtime.AndroidDistributedTruthOwnershipUplinkContract
@@ -188,6 +187,10 @@ class GalaxyWebSocketClient(
      */
     @Volatile private var sessionContinuityEpoch: Int? = null
     companion object {
+        /** 能力上报里自带的字段表版本;中心按它发现两边对不上。增删字段时加一。 */
+        const val CONTRACT_SCHEMA_VERSION_KEY = "contract_schema_version"
+        const val CONTRACT_SCHEMA_VERSION = "2"
+
         private const val TAG = "GalaxyWebSocket"
         const val ENTRYPOINT_ROLE = "internal_entry"
 
@@ -766,7 +769,6 @@ class GalaxyWebSocketClient(
         // If R8/ProGuard removes any contract class, log it but don't crash.
         val contractClasses = listOf(
             "AndroidAuthoritativeParticipationTruth",
-            "AndroidCapabilityExportContract",
             "AndroidCrossRepoDedupeContract",
             "AndroidDiagnosticsFailureExplanationUplinkContract",
             "AndroidDistributedTruthOwnershipUplinkContract",
@@ -1180,8 +1182,7 @@ class GalaxyWebSocketClient(
         merged["runtime_deferred"] = modeDecision.isHoldState
         merged["local_mode_active"] =
             modeDecision.state == LocalExecutionModeGate.ExecutionModeState.LOCAL_ONLY
-        merged[AndroidCapabilityExportContract.CONTRACT_SCHEMA_VERSION_KEY] =
-            AndroidCapabilityExportContract.CONTRACT_SCHEMA_VERSION
+        merged[CONTRACT_SCHEMA_VERSION_KEY] = CONTRACT_SCHEMA_VERSION
 
         return merged
     }

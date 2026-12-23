@@ -67,7 +67,7 @@ The **canonical primary dispatch path** is:
 User text / voice input
        │
        ▼
-NaturalLanguageInputManager (speech/)
+Chat / voice input
   — collects text; no routing decisions
        │
        ▼

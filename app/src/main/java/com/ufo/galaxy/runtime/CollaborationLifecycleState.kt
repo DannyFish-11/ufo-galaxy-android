@@ -133,22 +133,6 @@ enum class CollaborationLifecycleState(
         fun isTerminal(state: CollaborationLifecycleState): Boolean =
             state == COMPLETED || state == FAILED || state == CANCELLED
 
-        /**
-         * Maps a [StagedMeshParticipationResult.ExecutionStatus] to the corresponding
-         * terminal [CollaborationLifecycleState].
-         *
-         * This ensures consistent reporting between the staged-mesh execution path
-         * and the collaboration lifecycle state surface.
-         */
-        fun fromExecutionStatus(
-            status: StagedMeshParticipationResult.ExecutionStatus
-        ): CollaborationLifecycleState = when (status) {
-            StagedMeshParticipationResult.ExecutionStatus.SUCCESS -> COMPLETED
-            StagedMeshParticipationResult.ExecutionStatus.FAILURE -> FAILED
-            StagedMeshParticipationResult.ExecutionStatus.CANCELLED -> CANCELLED
-            StagedMeshParticipationResult.ExecutionStatus.BLOCKED -> CANCELLED
-        }
-
         /** All stable wire values for schema validation. */
         val ALL_WIRE_VALUES: Set<String> = entries.map { it.wireValue }.toSet()
     }

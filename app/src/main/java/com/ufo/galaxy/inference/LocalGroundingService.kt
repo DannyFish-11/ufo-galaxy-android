@@ -12,11 +12,7 @@ package com.ufo.galaxy.inference
  * [NoOpGroundingService] is the safe default; it returns a structured error
  * without performing any inference.
  *
- * When the runtime is absent or unhealthy, prefer [DegradedGroundingService] over
- * [NoOpGroundingService]. [DegradedGroundingService] carries the precise
- * [com.ufo.galaxy.runtime.LocalInferenceRuntimeManager.ManagerState] and prefixes
- * all error messages with `DEGRADED:` so consumers can distinguish a degraded-runtime
- * result from a transient inference failure.
+ * When the runtime is absent or unhealthy, [NoOpGroundingService] stands in and says so.
  */
 interface LocalGroundingService {
 
@@ -127,11 +123,7 @@ interface LocalGroundingService {
 
 /**
  * Minimal no-inference grounding service that returns a structured error without performing
- * any inference. Retained for backwards compatibility and unit test stubs.
- *
- * **Prefer [DegradedGroundingService] in production paths** where a human-readable
- * degraded reason and runtime-state context are needed. [DegradedGroundingService] replaces
- * [NoOpGroundingService] as the canonical fallback for runtime-absent scenarios.
+ * any inference.
  */
 class NoOpGroundingService : LocalGroundingService {
 

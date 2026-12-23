@@ -109,11 +109,8 @@ metricsRecorder.recordLocalLoopStep()
 
 | Component | Why it exists | What to use instead |
 |-----------|---------------|---------------------|
-| `GalaxyApiClient.registerDevice` | Legacy REST registration | `GalaxyWebSocketClient` sends `capability_report` on connect automatically |
-| `GalaxyApiClient.sendHeartbeat` | Legacy REST heartbeat | `GalaxyWebSocketClient` sends `heartbeat` every 30 s automatically |
 | `MessageRouter` | Was an earlier routing layer; no longer present in the codebase | `InputRouter` |
 
-These classes (`GalaxyApiClient.registerDevice`, `GalaxyApiClient.sendHeartbeat`) are retained because they serve valid diagnostic or compatibility purposes. They are annotated `@Deprecated` in source. Do not add new call sites. `MessageRouter` has been removed from the codebase entirely.
 
 ### Runtime compatibility bridges (PR-12 visibility)
 
@@ -156,8 +153,6 @@ The full inventory of high-risk compatibility surfaces is maintained in
 
 | Surface | Kind | Canonical replacement |
 |---------|------|-----------------------|
-| `GalaxyApiClient.registerDevice` (`@Deprecated`) | Deprecated API | `GalaxyWebSocketClient` automatic `capability_report` on WS connect |
-| `GalaxyApiClient.sendHeartbeat` (`@Deprecated`) | Deprecated API | `GalaxyWebSocketClient` automatic heartbeat every 30 s |
 
 ### Coordination-gated surfaces (cannot retire unilaterally)
 
@@ -297,7 +292,6 @@ Gradle invocation (for reference — prefer the script):
 - [ ] New configuration values go in `AppSettings` with the three-layer priority model.
 - [ ] Observability hooks added: `GalaxyLogger` log tag + `MetricsRecorder` counter/latency.
 - [ ] `ReadinessChecker` consulted if the feature requires model files, accessibility, or overlay.
-- [ ] No new calls to deprecated REST methods in `GalaxyApiClient`.
 
 ---
 

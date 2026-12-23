@@ -12,7 +12,7 @@ package com.ufo.galaxy.runtime
  *
  * | Dimension                                  | Wire value                                    | Primary owner module                                                     |
  * |--------------------------------------------|-----------------------------------------------|--------------------------------------------------------------------------|
- * | [CONTINUITY_REPLAY_RECONNECT]              | `continuity_replay_reconnect`                 | [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration]      |
+ * | [CONTINUITY_REPLAY_RECONNECT]              | `continuity_replay_reconnect`                 | `AndroidRecoveryParticipationOwner`, [AndroidContinuityIntegration]      |
  * | [LOCAL_TRUTH_OWNERSHIP_CENTRAL_ALIGNMENT]  | `local_truth_ownership_central_alignment`     | AndroidLocalTruthOwnershipCoordinator(已删除)                                  |
  * | [RESULT_CONVERGENCE_PARTICIPATION]         | `result_convergence_participation`            | [AndroidFlowAwareResultConvergenceParticipant]                           |
  * | [CANONICAL_EXECUTION_EVENT]                | `canonical_execution_event`                   | AndroidCanonicalExecutionEventOwner(已删除)                                    |
@@ -34,7 +34,7 @@ enum class DelegatedRuntimeReadinessDimension(val wireValue: String) {
      * Includes replay-safe signal identity, session continuity, recovery participation,
      * and post-resume emit gating.
      *
-     * Primary module: [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration].
+     * Primary module: `AndroidRecoveryParticipationOwner`, [AndroidContinuityIntegration].
      */
     CONTINUITY_REPLAY_RECONNECT("continuity_replay_reconnect"),
 

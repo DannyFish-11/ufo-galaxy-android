@@ -9,8 +9,6 @@ import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
-import com.ufo.galaxy.model.ModelAssetManager
-import com.ufo.galaxy.model.noNetworkModelDownloader
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -48,10 +46,10 @@ import org.junit.rules.TemporaryFolder
  *       is active; absent otherwise.
  *     - [AttachedRuntimeHostSessionSnapshot.ALWAYS_PRESENT_KEYS] is unchanged (still 8).
  *
- *  4. [CanonicalSessionAxis] durable extensions — new family
- *     [CanonicalSessionFamily.DURABLE_RUNTIME_SESSION], new layer
- *     [SessionContinuityLayer.DURABLE], new behavior
- *     [SessionContinuityBehavior.DURABLE_ACROSS_ACTIVATION], and two new carrier entries.
+ *  4. `CanonicalSessionAxis` durable extensions — new family
+ *     `CanonicalSessionFamily.DURABLE_RUNTIME_SESSION`, new layer
+ *     `SessionContinuityLayer.DURABLE`, new behavior
+ *     `SessionContinuityBehavior.DURABLE_ACROSS_ACTIVATION`, and two new carrier entries.
  *
  * ## Test matrix
  *
@@ -754,143 +752,6 @@ class Pr1DurableSessionRuntimeFoundationTest {
             "durableSessionContinuityRecord must be null after stop",
             controller.durableSessionContinuityRecord.value
         )
-    }
-
-    // ── CanonicalSessionAxis — DURABLE_RUNTIME_SESSION extensions ────────────
-
-    @Test
-    fun `DURABLE_RUNTIME_SESSION family has canonicalTerm durable_session_id`() {
-        assertEquals(
-            "durable_session_id",
-            CanonicalSessionFamily.DURABLE_RUNTIME_SESSION.canonicalTerm
-        )
-    }
-
-    @Test
-    fun `DURABLE_RUNTIME_SESSION family has no wireAlias`() {
-        assertNull(
-            "DURABLE_RUNTIME_SESSION must have no wire alias",
-            CanonicalSessionFamily.DURABLE_RUNTIME_SESSION.wireAlias
-        )
-    }
-
-    @Test
-    fun `DURABLE_RUNTIME_SESSION hasWireAlias is false`() {
-        assertFalse(CanonicalSessionFamily.DURABLE_RUNTIME_SESSION.hasWireAlias)
-    }
-
-    @Test
-    fun `DURABLE continuity layer exists`() {
-        val layer = SessionContinuityLayer.DURABLE
-        assertNotNull(layer)
-    }
-
-    @Test
-    fun `DURABLE_ACROSS_ACTIVATION continuity behavior exists`() {
-        val behavior = SessionContinuityBehavior.DURABLE_ACROSS_ACTIVATION
-        assertNotNull(behavior)
-    }
-
-    @Test
-    fun `CanonicalSessionAxis carriersForFamily DURABLE_RUNTIME_SESSION returns 2 entries`() {
-        val axis = CanonicalSessionAxis
-        val carriers = axis.carriersForFamily(CanonicalSessionFamily.DURABLE_RUNTIME_SESSION)
-        assertEquals(
-            "DURABLE_RUNTIME_SESSION family must have exactly 2 carrier entries",
-            2,
-            carriers.size
-        )
-    }
-
-    @Test
-    fun `CanonicalSessionAxis carriersForLayer DURABLE returns 2 entries`() {
-        val axis = CanonicalSessionAxis
-        val carriers = axis.carriersForLayer(SessionContinuityLayer.DURABLE)
-        assertEquals(
-            "DURABLE layer must have exactly 2 carrier entries",
-            2,
-            carriers.size
-        )
-    }
-
-    @Test
-    fun `CanonicalSessionAxis includes DurableSessionContinuityRecord carrier`() {
-        val axis = CanonicalSessionAxis
-        val entry = axis.entryForCarrier("DurableSessionContinuityRecord.durableSessionId")
-        assertNotNull(
-            "CanonicalSessionAxis must include entry for DurableSessionContinuityRecord.durableSessionId",
-            entry
-        )
-        assertEquals(
-            "durable_session_id",
-            entry!!.crossRepoTerm
-        )
-        assertEquals(
-            CanonicalSessionFamily.DURABLE_RUNTIME_SESSION,
-            entry.sessionFamily
-        )
-    }
-
-    @Test
-    fun `CanonicalSessionAxis includes AttachedRuntimeHostSessionSnapshot durable carrier`() {
-        val axis = CanonicalSessionAxis
-        val entry = axis.entryForCarrier("AttachedRuntimeHostSessionSnapshot.durableSessionId")
-        assertNotNull(
-            "CanonicalSessionAxis must include entry for AttachedRuntimeHostSessionSnapshot.durableSessionId",
-            entry
-        )
-        assertEquals(
-            CanonicalSessionFamily.DURABLE_RUNTIME_SESSION,
-            entry!!.sessionFamily
-        )
-        assertEquals(
-            SessionContinuityLayer.DURABLE,
-            entry.continuityLayer
-        )
-    }
-
-    @Test
-    fun `continuity model for DURABLE_RUNTIME_SESSION survives reconnect`() {
-        val axis = CanonicalSessionAxis
-        val model = axis.continuityModelFor(CanonicalSessionFamily.DURABLE_RUNTIME_SESSION)
-        assertNotNull("DURABLE_RUNTIME_SESSION must have a continuity model", model)
-        assertTrue(
-            "DURABLE_RUNTIME_SESSION must survive reconnect",
-            model!!.surviveReconnect
-        )
-    }
-
-    @Test
-    fun `continuity model for DURABLE_RUNTIME_SESSION does not survive invalidation`() {
-        val axis = CanonicalSessionAxis
-        val model = axis.continuityModelFor(CanonicalSessionFamily.DURABLE_RUNTIME_SESSION)
-        assertNotNull("DURABLE_RUNTIME_SESSION must have a continuity model", model)
-        assertFalse(
-            "DURABLE_RUNTIME_SESSION must not survive invalidation",
-            model!!.surviveInvalidation
-        )
-    }
-
-    @Test
-    fun `continuity model for DURABLE_RUNTIME_SESSION uses DURABLE_ACROSS_ACTIVATION behavior`() {
-        val axis = CanonicalSessionAxis
-        val model = axis.continuityModelFor(CanonicalSessionFamily.DURABLE_RUNTIME_SESSION)
-        assertNotNull(model)
-        assertEquals(
-            SessionContinuityBehavior.DURABLE_ACROSS_ACTIVATION,
-            model!!.continuityBehavior
-        )
-    }
-
-    @Test
-    fun `all CanonicalSessionFamily values including DURABLE_RUNTIME_SESSION have continuity models`() {
-        val axis = CanonicalSessionAxis
-        for (family in CanonicalSessionFamily.values()) {
-            assertNotNull(
-                "CanonicalSessionAxis must have a continuity model for family $family",
-                axis.continuityModelFor(family)
-            )
-        }
     }
 
     // ── RuntimeController — PR-7 lastDurableSessionId persistence ────────────

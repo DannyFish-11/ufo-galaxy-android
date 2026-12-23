@@ -245,157 +245,6 @@ All changes are **additive and backward-compatible**:
 
 ---
 
-# Round 6 – WebRTC / TURN Multi-Candidate Robustness
-
-## Overview
-
-Round 6 adds first-class support for **multi-candidate ICE signaling** and **TURN relay
-fallback** to ensure reliable peer-to-peer connections even when direct (host/srflx) paths
-are blocked by firewalls or NAT.
-
----
-
-## New Classes
-
-| Class | Package | Responsibility |
-|-------|---------|----------------|
-| `SignalingMessage` | `webrtc` | Extended signaling envelope: multi-candidate list, TURN config, `trace_id`, `error`. |
-| `TurnConfig` | `webrtc` | TURN server configuration delivered by the gateway (`urls`, `username`, `credential`). |
-| `IceCandidateManager` | `webrtc` | Deduplication, priority ordering, TURN fallback with retry/backoff. |
-| `WebRTCSignalingClient` | `webrtc` | OkHttp WebSocket signaling client; dispatches candidates to `IceCandidateManager`. |
-
----
-
-## Signaling Message Formats
-
-### Legacy (single ICE candidate – still supported)
-
-```json
-{
-  "type": "ice_candidate",
-  "candidate": { "candidate": "...", "sdpMid": "0", "sdpMLineIndex": 0 },
-  "device_id": "<id>",
-  "trace_id": "<UUID>"
-}
-```
-
-### Round-6 (batch / trickle ICE candidates with TURN)
-
-```json
-{
-  "type": "ice_candidates",
-  "candidates": [
-    { "candidate": "candidate:0 1 UDP 2130706431 192.168.1.1 54321 typ host", "sdpMid": "0", "sdpMLineIndex": 0 },
-    { "candidate": "candidate:1 1 UDP 1694498815 1.2.3.4 54321 typ srflx ...", "sdpMid": "0", "sdpMLineIndex": 0 },
-    { "candidate": "candidate:2 1 UDP 33562623 5.6.7.8 3478 typ relay ...",    "sdpMid": "0", "sdpMLineIndex": 0 }
-  ],
-  "turn_config": {
-    "urls": ["turn:100.64.0.1:3478", "turns:100.64.0.1:5349"],
-    "username": "galaxy_user",
-    "credential": "s3cr3t"
-  },
-  "device_id": "<id>",
-  "trace_id": "<UUID>"
-}
-```
-
-### Error message
-
-```json
-{ "type": "error", "error": "ICE gathering timeout", "trace_id": "<UUID>" }
-```
-
----
-
-## Candidate Priority Order
-
-Candidates are always applied in the following order regardless of arrival sequence,
-consistent with the server-side Round-6 policy:
-
-| Priority | Type | Description |
-|----------|------|-------------|
-| 1 (highest) | `relay` | TURN relay — traverses NAT and firewalls |
-| 2 | `srflx` | STUN server-reflexive |
-| 3 (lowest) | `host` | Direct local candidate |
-
-The `IceCandidateManager` sorts incoming batches before applying them and deduplicates
-by raw SDP string (first occurrence wins).
-
----
-
-## TURN Fallback
-
-When direct connectivity (host/srflx) fails, `IceCandidateManager.startTurnFallback()`
-switches to **relay-only** mode and re-applies all held TURN candidates:
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `MAX_FALLBACK_ATTEMPTS` | 3 | Maximum retry attempts before `onError` is invoked. |
-| `FALLBACK_BACKOFF_MS` | `[1000, 2000, 4000]` ms | Exponential backoff between attempts. |
-| `CONNECTION_TIMEOUT_MS` | 10 000 ms | Suggested timeout before triggering fallback. |
-
-`WebRTCSignalingClient.triggerTurnFallback()` is the entry point from the peer-connection
-ICE failure callback.
-
----
-
-## Error Surfacing
-
-All errors include the `trace_id` for full-chain log correlation:
-
-```
-[trace=<UUID>] TURN fallback exhausted after 3 attempts
-[trace=<UUID>] Gateway error: ICE gathering timeout
-[trace=<UUID>] Signaling WS failure: Connection refused
-```
-
-The `onError` callback in `WebRTCSignalingClient` and `IceCandidateManager` is invoked for:
-- WebSocket connection failures
-- Gateway-sent `error` messages
-- TURN fallback exhaustion
-- TURN fallback with no relay candidates available
-
----
-
-## Backward Compatibility
-
-- Legacy `ice_candidate` (single) messages are handled transparently — no call-site changes required.
-- `SignalingMessage.candidate` (single field) and `SignalingMessage.candidates` (list) are combined via `allCandidates`.
-- When no `turn_config` is delivered, `lastTurnConfig` is `null` and the client works with STUN-only.
-- `traceId`, `error` fields default to `null`; existing consumers are unaffected.
-
----
-
-## Required Gateway Configuration
-
-To enable TURN relay, configure the Galaxy Gateway with a TURN server and ensure it
-sends `turn_config` alongside `ice_candidates` messages:
-
-```properties
-# config.properties (or AppSettings in-app)
-turn_server_url=turn:100.64.0.1:3478
-turn_username=galaxy_user
-turn_credential=s3cr3t
-```
-
-STUN-only deployments (no TURN) continue to work; relay fallback simply has no effect
-when no relay candidates are available.
-
----
-
-## Related Files
-
-| File | Role |
-|------|------|
-| `webrtc/SignalingMessage.kt` | Signaling message model (Round 6 extensions). |
-| `webrtc/TurnConfig.kt` | TURN server configuration model. |
-| `webrtc/IceCandidateManager.kt` | Dedup, priority ordering, TURN fallback. |
-| `webrtc/WebRTCSignalingClient.kt` | OkHttp WebSocket signaling client. |
-| `test/webrtc/SignalingMessageTest.kt` | JSON round-trip, multi-candidate, TURN config tests. |
-| `test/webrtc/IceCandidateManagerTest.kt` | Dedup, priority, fallback, error path tests. |
-
----
-
 # Round 8 – Cross-Device Stack Alignment with ufo-galaxy-realization-v2
 
 ## Overview
@@ -513,15 +362,6 @@ All REST calls from the Android client use a **v1-first with 404 fallback** stra
 This ensures the client works transparently with both current v1 gateway deployments and
 older deployments that have not yet migrated to the v1 path prefix.
 
-### Device Register & Heartbeat (`GalaxyApiClient`)
-
-`GalaxyApiClient.registerDevice()` and `sendHeartbeat()` follow the v1-first strategy:
-
-1. Try `POST /api/v1/devices/register` (resp. `POST /api/v1/devices/heartbeat`).
-2. If the server returns **HTTP 404** only, retry against the legacy path
-   (`/api/devices/register` / `/api/devices/heartbeat`).
-3. Any other error code (4xx/5xx/exception) is returned immediately — no second attempt.
-
 ### Remote Config (`RemoteConfigFetcher`)
 
 `RemoteConfigFetcher.fetchConfig()` follows the same v1-first strategy:
@@ -544,8 +384,6 @@ older deployments that have not yet migrated to the v1 path prefix.
 
 | Operation | v1 path (preferred) | Legacy path (404 fallback) |
 |-----------|---------------------|---------------------------|
-| Device register | `POST /api/v1/devices/register` | `POST /api/devices/register` |
-| Device heartbeat | `POST /api/v1/devices/heartbeat` | `POST /api/devices/heartbeat` |
 | Remote config | `GET  /api/v1/config` | `GET  /api/config` |
 | Memory store | `POST /api/v1/memory/store` | `POST /api/memory/store` |
 | Memory query | `GET  /api/v1/memory/query` | `GET  /api/memory/query` |
@@ -565,7 +403,6 @@ All Round 8 changes are **additive and backward-compatible**:
 - The v1-first fallback for register, heartbeat, config, and memory is triggered only on
   HTTP 404; a 200 response from the v1 endpoint bypasses legacy entirely, so there is no
   extra round-trip for up-to-date deployments.
-- `GalaxyApiClient` and `RemoteConfigFetcher` are new classes; no existing code is modified.
 
 ---
 
@@ -578,11 +415,9 @@ All Round 8 changes are **additive and backward-compatible**:
 | `service/GalaxyConnectionService.kt` | Inbound `trace_id` propagation; `TaskResultPayload` augmentation. |
 | `input/InputRouter.kt` | `trace_id` + `route_mode` in outbound `task_submit` envelope. |
 | `memory/OpenClawdMemoryBackflow.kt` | v1-first with 404 legacy fallback for memory endpoints. |
-| `api/GalaxyApiClient.kt` | v1-first with 404 fallback for device register + heartbeat. |
 | `config/RemoteConfigFetcher.kt` | v1-first with 404 fallback for remote config endpoint. |
 | `test/protocol/AipModelsTest.kt` | `TaskResultPayload` new fields coverage. |
 | `test/protocol/TaskSubmitV3Test.kt` | `task_execute`/`task_status_query` legacy map coverage. |
 | `test/input/InputRouterTest.kt` | `trace_id`/`route_mode` in outbound envelope. |
 | `test/memory/OpenClawdMemoryBackflowTest.kt` | 404 fallback path coverage for memory. |
-| `test/api/GalaxyApiClientTest.kt` | 404 fallback path coverage for register + heartbeat. |
 | `test/config/RemoteConfigFetcherTest.kt` | 404 fallback path coverage for remote config. |

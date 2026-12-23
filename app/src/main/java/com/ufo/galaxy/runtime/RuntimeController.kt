@@ -2718,7 +2718,7 @@ class RuntimeController(
      *
      * This signal is the **pre-terminal** success notification for V2.  V2 may advance its
      * pipeline state on receipt.  The terminal session-truth record is closed separately
-     * by the [AndroidSessionContribution.Kind.FINAL_COMPLETION] contribution.
+     * by the `AndroidSessionContribution.Kind.FINAL_COMPLETION` contribution.
      *
      * @param taskId        Task identifier of the completed task.
      * @param correlationId Optional correlation identifier from the originating request.

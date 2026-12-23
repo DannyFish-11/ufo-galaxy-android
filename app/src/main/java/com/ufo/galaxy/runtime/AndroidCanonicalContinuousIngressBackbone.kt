@@ -1,7 +1,6 @@
 package com.ufo.galaxy.runtime
 
 import com.ufo.galaxy.protocol.DevicePerceptionEmissionPayload
-import com.ufo.galaxy.webrtc.SignalingMessage
 
 /**
  * Canonical Android-side continuous ingress backbone.
@@ -99,28 +98,6 @@ object AndroidCanonicalContinuousIngressBackbone {
             sessionId = input.durableSessionId,
             observedAtMs = input.observedAtMs
         )
-
-    fun fromWebRtcSignaling(
-        message: SignalingMessage,
-        observedAtMs: Long = System.currentTimeMillis()
-    ): ContinuousIngressSignal? {
-        val planningRelevant = when (message.type) {
-            SignalingMessage.TYPE_OFFER,
-            SignalingMessage.TYPE_ANSWER -> true
-            SignalingMessage.TYPE_ICE_CANDIDATE,
-            SignalingMessage.TYPE_ICE_CANDIDATES -> message.allCandidates.isNotEmpty()
-            else -> false
-        }
-        if (!planningRelevant) return null
-
-        return ContinuousIngressSignal(
-            family = IngressFamily.WEBRTC_STREAM_INGRESS,
-            contributesToPlanning = true,
-            traceId = message.traceId,
-            sessionId = message.deviceId,
-            observedAtMs = observedAtMs
-        )
-    }
 }
 
 class AndroidCanonicalContinuousIngressSessionManager(

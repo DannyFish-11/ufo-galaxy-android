@@ -82,7 +82,7 @@ enum class DelegatedRuntimeGovernanceDimension(val wireValue: String) {
      * in this dimension means cross-reconnect canonical state is no longer reliably
      * preserved.
      *
-     * Primary module: [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration].
+     * Primary module: `AndroidRecoveryParticipationOwner`, [AndroidContinuityIntegration].
      */
     CONTINUITY_CONTRACT_REGRESSION("continuity_contract_regression");
 

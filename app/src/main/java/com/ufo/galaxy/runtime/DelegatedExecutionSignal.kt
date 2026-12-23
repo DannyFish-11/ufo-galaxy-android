@@ -27,7 +27,7 @@ package com.ufo.galaxy.runtime
  * Before PR-10 Android had no canonical, typed model for the signals emitted back to the
  * host during delegated execution.  Acknowledgment, progress, and result information were
  * sent as ad-hoc metadata maps or implied by wire-level status strings in
- * [com.ufo.galaxy.session.AndroidSessionContribution].
+ * `session.AndroidSessionContribution`.
  *
  * [DelegatedExecutionSignal] closes this gap for the *delegated* path specifically.  It:
  *
@@ -257,24 +257,6 @@ data class DelegatedExecutionSignal(
     /** `true` when this is a terminal result signal. */
     val isResult: Boolean
         get() = kind == Kind.RESULT
-
-    /**
-     * Canonical participant execution signal class under the unified contract (PR-75).
-     *
-     * Maps this signal's [kind] to the single shared [ParticipantExecutionSignalContract.ExecSignalClass]
-     * that applies uniformly across [DelegatedExecutionSignal], [ReconciliationSignal], and
-     * [com.ufo.galaxy.agent.TakeoverResponseEnvelope].
-     *
-     *  - [Kind.ACK]      → [ParticipantExecutionSignalContract.ExecSignalClass.ACK]
-     *  - [Kind.PROGRESS] → [ParticipantExecutionSignalContract.ExecSignalClass.NON_TERMINAL]
-     *  - [Kind.RESULT]   → [ParticipantExecutionSignalContract.ExecSignalClass.TERMINAL]
-     *
-     * Callers MUST use this property — not the raw [kind] discriminator — when routing or
-     * reducing signals at the execution lifecycle level, so that delegated signals are
-     * handled identically to the corresponding reconciliation signals.
-     */
-    val participantExecSignalClass: ParticipantExecutionSignalContract.ExecSignalClass
-        get() = ParticipantExecutionSignalContract.classifyDelegated(kind)
 
     /**
      * Alias that makes transfer-layer semantics explicit for convergence work.

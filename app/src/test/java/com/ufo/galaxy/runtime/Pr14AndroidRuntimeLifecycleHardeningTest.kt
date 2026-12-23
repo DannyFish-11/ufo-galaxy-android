@@ -1,7 +1,5 @@
 package com.ufo.galaxy.runtime
 
-import com.ufo.galaxy.inference.DegradedGroundingService
-import com.ufo.galaxy.inference.DegradedPlannerService
 import com.ufo.galaxy.inference.LocalGroundingService
 import com.ufo.galaxy.inference.LocalPlannerService
 import com.ufo.galaxy.inference.WarmupResult
@@ -518,68 +516,6 @@ class Pr14AndroidRuntimeLifecycleHardeningTest {
             "Unavailable must NOT be emitted when runtime is already healthy: $capturedStates",
             capturedStates.any { it is LocalInferenceRuntimeManager.ManagerState.Unavailable }
         )
-    }
-
-    // ── DegradedPlannerService.forState: new states ───────────────────────────
-
-    @Test
-    fun `forState FailedStartup produces reason containing startup failure details`() {
-        val state = LocalInferenceRuntimeManager.ManagerState.FailedStartup(
-            reason = "health endpoint unreachable",
-            stage = RuntimeStartResult.StartStage.HEALTH_CHECK
-        )
-        val service = DegradedPlannerService.forState(state)
-        assertTrue(
-            "DegradedPlannerService reason must reference FailedStartup details: '${service.degradedReason}'",
-            service.degradedReason.contains("health endpoint unreachable")
-        )
-    }
-
-    @Test
-    fun `forState PartialReady produces reason mentioning partial components`() {
-        val state = LocalInferenceRuntimeManager.ManagerState.PartialReady(
-            completedComponents = listOf("planner"),
-            pendingComponents = listOf("grounding")
-        )
-        val service = DegradedPlannerService.forState(state)
-        assertTrue(
-            "DegradedPlannerService reason must acknowledge PartialReady state: '${service.degradedReason}'",
-            service.degradedReason.isNotBlank()
-        )
-    }
-
-    @Test
-    fun `forState Unavailable produces reason mentioning unavailability`() {
-        val state = LocalInferenceRuntimeManager.ManagerState.Unavailable(
-            reason = "planner=UNHEALTHY"
-        )
-        val service = DegradedPlannerService.forState(state)
-        assertTrue(
-            "DegradedPlannerService reason must reference Unavailable state: '${service.degradedReason}'",
-            service.degradedReason.contains("unavailable")
-        )
-    }
-
-    @Test
-    fun `DegradedGroundingService forState derives same reason as planner for new states`() {
-        listOf(
-            LocalInferenceRuntimeManager.ManagerState.FailedStartup(
-                "model missing", RuntimeStartResult.StartStage.MODEL_FILES
-            ),
-            LocalInferenceRuntimeManager.ManagerState.PartialReady(
-                completedComponents = listOf("planner"),
-                pendingComponents = listOf("grounding")
-            ),
-            LocalInferenceRuntimeManager.ManagerState.Unavailable("crash detected")
-        ).forEach { state ->
-            val plannerReason = DegradedPlannerService.forState(state).degradedReason
-            val groundingReason = DegradedGroundingService.forState(state).degradedReason
-            assertEquals(
-                "DegradedGroundingService and DegradedPlannerService must derive the same reason for $state",
-                plannerReason,
-                groundingReason
-            )
-        }
     }
 
     // ── Complete state machine: all 10 states coverage ────────────────────────

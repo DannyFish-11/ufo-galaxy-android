@@ -109,8 +109,6 @@ import org.junit.Test
  */
 class PrA1AndroidFullMeshRuntimeCapabilityTest {
 
-    // ── Capability promotion ──────────────────────────────────────────────────
-
     // ── HybridExecuteFullCoordinator — rollout gate ───────────────────────────
 
     @Test
@@ -487,8 +485,6 @@ class PrA1AndroidFullMeshRuntimeCapabilityTest {
         assertNull(map[BarrierCoordinationParticipant.KEY_BARRIER_SESSION_ID])
     }
 
-    // ── AndroidMeshParticipationContract — fullMeshRuntimeExecutable reachability
-
     // ── Helpers ───────────────────────────────────────────────────────────────
 
     private fun makeCoordinator(
@@ -544,18 +540,4 @@ class PrA1AndroidFullMeshRuntimeCapabilityTest {
         goalExecutionAllowed     = false
     )
 
-    private fun rolloutFull() = RolloutControlSnapshot(
-        crossDeviceAllowed       = true,
-        delegatedExecutionAllowed = true,
-        fallbackToLocalAllowed   = true,
-        goalExecutionAllowed     = true
-    )
-
-    private fun createHealthyOrchestrationRecord(): MultiDeviceParticipantOrchestrationState.StateRecord =
-        MultiDeviceParticipantOrchestrationState.from(
-            healthState        = ParticipantHealthState.HEALTHY,
-            reconnectState     = ReconnectRecoveryState.IDLE,
-            readinessState     = ParticipantReadinessState.READY,
-            participationState = RuntimeHostDescriptor.HostParticipationState.ACTIVE
-        )
 }

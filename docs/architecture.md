@@ -30,7 +30,6 @@ Both chains use the same on-device execution engine (`EdgeExecutor`). Only the e
 
 | Component | Package | Role |
 |-----------|---------|------|
-| `NaturalLanguageInputManager` | `speech` | Collects text/voice input; forwards to `InputRouter`. Makes no routing decisions. |
 | `InputRouter` | `input` | **Sole user-input dispatch gate.** Decides local vs cross-device routing for every user-initiated task. |
 
 ### Local execution pipeline
@@ -89,8 +88,6 @@ Both chains use the same on-device execution engine (`EdgeExecutor`). Only the e
 
 | Component | Package | Role |
 |-----------|---------|------|
-| `WebRTCSignalingClient` | `webrtc` | Signaling channel; accepts server `trace_id` and `span_id`. |
-| `IceCandidateManager` | `webrtc` | Dedup, relay > srflx > host ordering, TURN fallback. |
 | `TurnConfig` | `webrtc` | TURN server configuration model. |
 
 ---
@@ -342,8 +339,6 @@ These components are present in the codebase for backward compatibility or diagn
 
 | Component | Package | Status | Notes |
 |-----------|---------|--------|-------|
-| `GalaxyApiClient.registerDevice` | `api` | `@Deprecated` | REST-based device registration; superseded by WS `capability_report` on connect. Retained for diagnostic REST endpoint checks only. |
-| `GalaxyApiClient.sendHeartbeat` | `api` | `@Deprecated` | REST heartbeat; superseded by WS `heartbeat` messages every 30 s. |
 | `MessageRouter` | `network` | Removed | Was superseded by `InputRouter`; no longer present in the codebase. |
 
 If you encounter code that calls these deprecated methods for anything other than diagnostics, prefer the canonical WS-based paths documented above.
@@ -416,7 +411,6 @@ how transport lifecycle events affect its continuity:
 ```
 com.ufo.galaxy
 ├── agent/          EdgeExecutor, LocalGoalExecutor, AgentRuntimeBridge, TaskCancelRegistry
-├── api/            GalaxyApiClient [LEGACY – diagnostic only]
 ├── config/         LocalLoopConfig
 ├── coordination/   (coordination support types)
 ├── data/           AppSettings, protocol data models
@@ -440,9 +434,9 @@ com.ufo.galaxy
 ├── runtime/        RuntimeController ← cross-device lifecycle authority
 ├── service/        GalaxyConnectionService, EnhancedFloatingService, ReadinessChecker,
 │                   BootReceiver
-├── speech/         NaturalLanguageInputManager
+├── speech/         SpeechInputManager, SpeechOutputManager
 ├── trace/          LocalLoopTrace, LocalLoopTraceStore
 ├── ui/             MainActivity, MainViewModel, RegistrationFailureNotifier,
 │                   composables (DiagnosticsScreen, LocalLoopDebugPanel, …)
-└── webrtc/         WebRTCSignalingClient, IceCandidateManager, TurnConfig
+└── call/           PhoneCallController (WebRTC voice / screen share)
 ```

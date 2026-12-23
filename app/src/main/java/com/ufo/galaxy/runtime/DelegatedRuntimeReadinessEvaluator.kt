@@ -104,7 +104,7 @@ import java.util.UUID
  *
  * | Integration point constant                         | Module                                                                    | Role                                                                          |
  * |----------------------------------------------------|---------------------------------------------------------------------------|-------------------------------------------------------------------------------|
- * | [INTEGRATION_RECOVERY_OWNER]                       | [AndroidRecoveryParticipationOwner]                                       | Continuity / replay / reconnect readiness signal source.                      |
+ * | [INTEGRATION_RECOVERY_OWNER]                       | `AndroidRecoveryParticipationOwner`                                       | Continuity / replay / reconnect readiness signal source.                      |
  * | [INTEGRATION_TRUTH_OWNER]                          | AndroidLocalTruthOwnershipCoordinator(已删除)                                   | Truth ownership / central alignment readiness signal source.                  |
  * | [INTEGRATION_RESULT_CONVERGENCE]                   | [AndroidFlowAwareResultConvergenceParticipant]                            | Result convergence participation readiness signal source.                     |
  * | [INTEGRATION_EXECUTION_EVENT_OWNER]                | AndroidCanonicalExecutionEventOwner(已删除)                                     | Canonical execution event readiness signal source.                            |
@@ -457,7 +457,7 @@ class DelegatedRuntimeReadinessEvaluator {
         // ── Integration point constants ───────────────────────────────────────
 
         /**
-         * Integration point identifier for [AndroidRecoveryParticipationOwner].
+         * Integration point identifier for `AndroidRecoveryParticipationOwner`.
          *
          * Recovery owner: supplies the continuity / replay / reconnect readiness signal
          * for [DelegatedRuntimeReadinessDimension.CONTINUITY_REPLAY_RECONNECT].

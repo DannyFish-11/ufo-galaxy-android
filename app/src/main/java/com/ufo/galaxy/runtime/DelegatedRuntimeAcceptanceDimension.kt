@@ -17,7 +17,7 @@ package com.ufo.galaxy.runtime
  * | Dimension                              | Wire value                                 | Evidence source                                                          |
  * |----------------------------------------|--------------------------------------------|--------------------------------------------------------------------------|
  * | [READINESS_PREREQUISITE]               | `readiness_prerequisite`                   | [DelegatedRuntimeReadinessEvaluator]                                     |
- * | [CONTINUITY_REPLAY_RECONNECT_EVIDENCE] | `continuity_replay_reconnect_evidence`     | [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration]      |
+ * | [CONTINUITY_REPLAY_RECONNECT_EVIDENCE] | `continuity_replay_reconnect_evidence`     | `AndroidRecoveryParticipationOwner`, [AndroidContinuityIntegration]      |
  * | [TRUTH_OWNERSHIP_ALIGNMENT_EVIDENCE]   | `truth_ownership_alignment_evidence`       | AndroidLocalTruthOwnershipCoordinator(已删除)                                  |
  * | [RESULT_CONVERGENCE_EVIDENCE]          | `result_convergence_evidence`              | [AndroidFlowAwareResultConvergenceParticipant]                           |
  * | [CANONICAL_EXECUTION_EVENT_EVIDENCE]   | `canonical_execution_event_evidence`       | AndroidCanonicalExecutionEventOwner(已删除)                                    |
@@ -53,7 +53,7 @@ enum class DelegatedRuntimeAcceptanceDimension(val wireValue: String) {
      * across reconnect boundaries, session continuity has been validated at runtime, and
      * recovery participation events have been emitted and confirmed.
      *
-     * Primary module: [AndroidRecoveryParticipationOwner], [AndroidContinuityIntegration].
+     * Primary module: `AndroidRecoveryParticipationOwner`, [AndroidContinuityIntegration].
      */
     CONTINUITY_REPLAY_RECONNECT_EVIDENCE("continuity_replay_reconnect_evidence"),
 

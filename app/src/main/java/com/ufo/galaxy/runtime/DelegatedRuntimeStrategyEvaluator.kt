@@ -112,7 +112,7 @@ import java.util.UUID
  * | [INTEGRATION_RESULT_CONVERGENCE]                        | [AndroidFlowAwareResultConvergenceParticipant]                            | Result governance trend observation source.                                                                   |
  * | [INTEGRATION_EXECUTION_EVENT_OWNER]                     | AndroidCanonicalExecutionEventOwner(已删除)                                     | Execution governance trend observation source.                                                                |
  * | [INTEGRATION_COMPAT_BLOCKING]                           | AndroidCompatLegacyBlockingParticipant(已删除)                                  | Compat governance trend and rollout maturity observation source.                                              |
- * | [INTEGRATION_RECOVERY_OWNER]                            | [AndroidRecoveryParticipationOwner]                                       | Continuity governance trend observation source.                                                               |
+ * | [INTEGRATION_RECOVERY_OWNER]                            | `AndroidRecoveryParticipationOwner`                                       | Continuity governance trend observation source.                                                               |
  * | [INTEGRATION_RUNTIME_CONTROLLER]                        | [RuntimeController]                                                       | Strategy snapshot emission; artifacts forwarded via reconciliation signal.                                    |
  * | [INTEGRATION_DELEGATED_FLOW_BRIDGE]                     | AndroidDelegatedFlowBridge(已删除)                                              | Flow-level strategy alignment; strategy snapshot consumed at the program strategy bridge.                     |
  *
@@ -524,7 +524,7 @@ class DelegatedRuntimeStrategyEvaluator {
         const val INTEGRATION_COMPAT_BLOCKING = "AndroidCompatLegacyBlockingParticipant"
 
         /**
-         * Integration point identifier for [AndroidRecoveryParticipationOwner].
+         * Integration point identifier for `AndroidRecoveryParticipationOwner`.
          *
          * Recovery owner: supplies the continuity governance trend observation signal
          * for [DelegatedRuntimeStrategyDimension.GOVERNANCE_TREND].
