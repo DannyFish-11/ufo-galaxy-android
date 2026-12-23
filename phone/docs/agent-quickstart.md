@@ -70,7 +70,7 @@ py -3 "<技能目录>\mika\scripts\mika_cli.py" --version
 
 1. USB（能执行命令时）：
    ```sh
-   adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh
+   adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/connect-computer.sh
    adb forward tcp:8765 tcp:8765
    ```
    第一条打印的 JSON 里有 `url`（`http://127.0.0.1:8765/mcp`）和令牌；以手机上显示的端口为准。

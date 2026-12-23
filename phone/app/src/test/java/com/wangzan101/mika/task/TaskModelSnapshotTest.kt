@@ -16,7 +16,9 @@ import com.wangzan101.mika.core.model.StopReason
 import com.wangzan101.mika.core.model.ToolSpec
 import com.wangzan101.mika.core.model.Usage
 import com.wangzan101.mika.settings.AesGcmKeyCipher
+import com.wangzan101.mika.frontdesk.resolveDeskModel
 import com.wangzan101.mika.settings.ModelChoice
+import com.wangzan101.mika.settings.OnDeviceChat
 import com.wangzan101.mika.settings.Provider
 import com.wangzan101.mika.settings.ProviderConfig
 import com.wangzan101.mika.settings.ProviderStore
@@ -27,6 +29,8 @@ import com.wangzan101.mika.settings.ensureConfig
 import com.wangzan101.mika.settings.removeProvider
 import com.wangzan101.mika.settings.saveGroup
 import com.wangzan101.mika.settings.setFallback
+import com.wangzan101.mika.voice.model.VoiceSelections
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -165,6 +169,31 @@ class TaskModelSnapshotTest {
         assertTrue(split.main is GroupPool)
         assertEquals("light", split.light!!.name)
         assertTrue(split.routeLightSeparately)
+    }
+
+    /** 手机自己的模型:没配别的就由它来,配了就垫在最后;一次性的旁支调用两种情况都不用它。 */
+    @Test fun onDeviceModelIsTheLastResortAndNeverServesSideJobs() {
+        val s = providers()
+        val local = object : ChatModel by FakeModel("local", Capabilities(toolCalls = true, vision = false, contextTokens = 4096, reasoning = false)) {
+            override val onDevice get() = true
+        }
+        s.onDevice = object : OnDeviceChat {
+            override val installed = MutableStateFlow(true)
+            override fun model() = local
+        }
+        val alone = TaskModelSnapshot.capture(s, ModelSession.of("chat"), null)
+        assertSame(local, alone.main)
+        assertTrue(alone.mainFallbacks.isEmpty())
+        assertNull(alone.oneShotMain)
+        assertTrue(resolveDeskModel(s, VoiceSelections(), ModelSession.of("chat"))!!.onDevice)
+
+        val cloud = s.connectOne("Cloud", "cloud")
+        assertTrue(s.choose(ModelRole.Main, RoleChoice.Model(s.member(cloud, "cloud"))))
+        val both = TaskModelSnapshot.capture(s, ModelSession.of("chat"), null)
+        assertFalse(both.main!!.onDevice)
+        assertSame(local, both.mainFallbacks.last())
+        assertFalse(both.oneShotMain!!.onDevice)
+        assertFalse(resolveDeskModel(s, VoiceSelections(), ModelSession.of("chat"))!!.onDevice)
     }
 
     private class FakeModel(override val name: String, override val capabilities: Capabilities) : ChatModel {

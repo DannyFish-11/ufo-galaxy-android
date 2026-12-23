@@ -1,5 +1,6 @@
 package com.wangzan101.mika.core.agent
 
+import com.wangzan101.mika.core.agent.ondevice.OnDeviceModel
 import com.wangzan101.mika.core.model.ModelError
 import com.wangzan101.mika.core.net.ProxyFailure
 import com.wangzan101.mika.core.safety.guard.GuardCode
@@ -131,7 +132,7 @@ object FailureTexts {
                 else -> "模型「${code.model}」在这个服务商那里不存在。$check"
             }
         }
-        is FailureCode.ModelNotAvailable ->
+        is FailureCode.ModelNotAvailable -> if (code.model == OnDeviceModel.NAME) "手机自己的模型没能启动，多半是内存不够。关掉几个 App 再试。" else
             "模型「${code.model.ifEmpty { "当前模型" }}」这个账号没开通或没权限用。去设置 › 模型换一个模型，或到服务商后台开通。"
         is FailureCode.ToolsUnsupported ->
             "模型「${code.model.ifEmpty { "当前模型" }}」不支持调用工具,Mika 干活要靠工具。去设置 › 模型换一个会调用工具的模型。"

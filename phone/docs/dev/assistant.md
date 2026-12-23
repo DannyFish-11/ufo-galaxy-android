@@ -46,10 +46,10 @@
 ## 验证
 
 ```sh
-adb shell cmd role add-role-holder android.app.role.ASSISTANT com.wangzan101.mika
+adb shell cmd role add-role-holder android.app.role.ASSISTANT com.ufo.galaxy.phone
 adb shell cmd role get-role-holders android.app.role.ASSISTANT
 adb shell cmd voiceinteraction show      # 或长按电源键 / 主屏幕键
-adb shell cmd role remove-role-holder android.app.role.ASSISTANT com.wangzan101.mika
+adb shell cmd role remove-role-holder android.app.role.ASSISTANT com.ufo.galaxy.phone
 ```
 
 取消后系统的默认语音识别不一定自动换回原来的,需要时在系统设置里重选。

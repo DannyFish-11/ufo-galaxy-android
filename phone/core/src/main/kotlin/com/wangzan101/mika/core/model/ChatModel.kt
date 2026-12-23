@@ -6,6 +6,9 @@ interface ChatModel {
     /** 模型名,只用于记录。 */
     val name: String get() = ""
 
+    /** 跑在手机上、不要网络的模型。只在连不上别的模型时才换到它(见 [ModelErrors.unreachable])。 */
+    val onDevice: Boolean get() = false
+
     /** 失败时抛 [ModelError]。 */
     suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply
 }

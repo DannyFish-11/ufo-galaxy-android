@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 5295b43dceb0 -->
+<!-- translated-from: README.md @ cace81bcd7c3 -->
 
 <div align="center">
 
@@ -140,7 +140,7 @@
 - **擴充**：MCP 服務（Notion、GitHub 等照著引導就能接上）和外掛；飛書機器人（[飛書](../feishu.md)）。
 - **過程可查**：每一步點了什麼、輸入了什麼都能回看；Token 用量按天、按服務商統計。
 
-預設是**自主模式**，事情直接做完；在 設定 › 手機操作 裡關掉它，付款、打電話、解除安裝或清空 App 會先問你（[哪些事先問你](../modes.md)）。每一項的細節見[功能詳細說明](../features.md)。
+付款、打電話、解除安裝或清空 App 預設會先問你；想要事情直接做完，在 設定 › 手機操作 裡打開**自主模式**（[哪些事先問你](../modes.md)）。每一項的細節見[功能詳細說明](../features.md)。
 
 <details>
 <summary>已經寫好使用知識的 App 和網站（沒寫到的照樣能用）</summary>

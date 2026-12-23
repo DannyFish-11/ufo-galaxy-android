@@ -29,6 +29,6 @@ class AppAutoPickTest {
         assertFalse(AppAutoPick.adds(auto = true, pkg = "com.shop", allowed = emptySet(), message = false))
         assertFalse(AppAutoPick.adds(auto = false, pkg = "com.chat", allowed = emptySet(), message = true))
         assertFalse(AppAutoPick.adds(auto = true, pkg = "com.chat", allowed = setOf("com.chat"), message = true))
-        assertFalse(AppAutoPick.adds(auto = true, pkg = "com.wangzan101.mika", allowed = emptySet(), message = true))
+        assertFalse(AppAutoPick.adds(auto = true, pkg = "com.ufo.galaxy.phone", allowed = emptySet(), message = true))
     }
 }

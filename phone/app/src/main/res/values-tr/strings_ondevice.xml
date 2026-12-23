@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">Telefondaki model</string>
+    <string name="ondevice_about">İnternet yokken kullanılır · yaklaşık %1$s</string>
+    <string name="ondevice_ready">Yüklü · internet yokken devreye girer</string>
+    <string name="ondevice_no_space">Yeterli alan yok: yaklaşık %1$s gerekli</string>
+    <string name="ondevice_failed">İndirilemedi</string>
+    <string name="ondevice_delete_title">Telefondaki model silinsin mi?</string>
+    <string name="ondevice_delete_body">Yaklaşık %1$s yer açılır. İnternet yokken Mika sohbet edemez ve telefonu kullanamaz.</string>
+    <string name="ondevice_metered_body">Yaklaşık %1$s. Kotalı bir ağdasınız (mobil veri veya hotspot gibi).</string>
+    <string name="ondevice_cannot_start">Cihazdaki model başlatılamadı. Bellek yetersiz olabilir: birkaç uygulamayı kapatıp yeniden deneyin.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">Modelo no telefone</string>
+    <string name="ondevice_about">Usado sem internet · cerca de %1$s</string>
+    <string name="ondevice_ready">Instalado · assume quando não há internet</string>
+    <string name="ondevice_no_space">Espaço insuficiente: precisa de cerca de %1$s</string>
+    <string name="ondevice_failed">Falha no download</string>
+    <string name="ondevice_delete_title">Excluir o modelo do telefone?</string>
+    <string name="ondevice_delete_body">Libera cerca de %1$s. Sem internet, o Mika não poderá conversar nem operar o telefone.</string>
+    <string name="ondevice_metered_body">Cerca de %1$s. Você está em uma rede limitada (como dados móveis ou ponto de acesso).</string>
+    <string name="ondevice_cannot_start">Não foi possível iniciar o modelo do dispositivo. Pode faltar memória: feche alguns apps e tente de novo.</string>
+</resources>

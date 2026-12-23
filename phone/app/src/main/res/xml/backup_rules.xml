@@ -40,6 +40,8 @@
     <exclude domain="file" path="sandbox/" />
     <!-- 离线语音包:换机重新下载 -->
     <exclude domain="file" path="voice-models/" />
+    <!-- 手机自己的模型:体积大,换机重新下载 -->
+    <exclude domain="file" path="models/" />
     <!-- 体积大 -->
     <exclude domain="file" path="library-attachments/" />
     <!-- 实时通话的凭据、本机的后台待机授权 -->

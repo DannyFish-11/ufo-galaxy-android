@@ -4,7 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class AdbPairingNameTest {
-    private val appId = "com.wangzan101.mika"
+    private val appId = "com.ufo.galaxy.phone"
 
     @Test
     fun defaultPackageKeepsOriginalName() {

@@ -68,6 +68,8 @@ internal class ModelCaller(
     private val trialLog = ArrayList<Pair<Int, ModelError>>()
     /** 本任务里因限流冷却先跳过、还没回头问的链上下标([ModelRetry.skipCooling]);[reset] 清空。 */
     private val skippedCooling = ArrayList<Int>()
+    /** 换到手机上自己的模型之后,到这个时刻再试一次原来的(见 [Failover.BACK_ONLINE_PROBE_MS])。 */
+    private var backOnlineAt = 0L
 
     /** 最近一次主模型调用实际用的模型:切到备援后就是备援;[routed] 按它记账。 */
     var lastMainUsed: ChatModel = model
@@ -99,6 +101,7 @@ internal class ModelCaller(
         headError = null
         trialLog.clear()
         skippedCooling.clear()
+        backOnlineAt = 0L
         lastMainUsed = model
         compressors.values.forEach { it.forget() }
         producers.clear()
@@ -203,11 +206,18 @@ internal class ModelCaller(
         // 整条链都失败时的说法(MK-1 第 2 批):以主模型最初的错误为主、附每个备援错在哪(见 [terminalError]);
         // 只试过一个模型就原样交出,和没有备援时一致。每步先把错误记进 [trialLog]:切过去之后,
         // 后面的步直接由备援起问,主模型的错不在手边,靠这份记录才拼得回整条链的说法。
+        val probing = chainIndex > 0 && chain[chainIndex].onDevice && now() >= backOnlineAt
+        if (probing) {
+            // 从头再问一遍链:前面几个之前的错不作数了,这次又够不着会重新记
+            chainIndex = 0
+            trialLog.clear()
+            headError = null
+        }
         while (true) {
             val current = chain[chainIndex]
             // 和前台同一条规则([ModelRetry.skipCooling]):它还在限流冷却、要等的超过换模型的门槛,
             // 后面还没问过的里有不用等这么久的,先问后面的;后面的都没答出来再回头问它
-            val untried = (chainIndex + 1 until chain.size).filter { i -> trialLog.none { it.first == i } }
+            val untried = (chainIndex + 1 until chain.size).filter { i -> !chain[i].onDevice && trialLog.none { it.first == i } }
             if (ModelRetry.skipCooling(current.name, untried.map { chain[it].name })) {
                 skippedCooling += chainIndex
                 emit(RunEvent.State(now(), "model_switch", "${current.name} -> ${chain[untried.first()].name} cooling"))
@@ -216,21 +226,23 @@ internal class ModelCaller(
             }
             try {
                 val result = complete(
-                    viewFor(history, current), specs, current.asPool(), retry, step, onText,
-                    hasFallback = chainIndex + 1 < chain.size,
+                    viewFor(history, current), specs, current.asPool(), if (probing && !current.onDevice) RetryPolicy.NONE else retry, step, onText,
+                    hasFallback = chain.getOrNull(chainIndex + 1)?.onDevice == false,
+                    lastResort = chain.getOrNull(chainIndex + 1)?.onDevice == true,
                 )
                 lastMainUsed = result.second
                 return result
             } catch (e: ModelError) {
                 if (trialLog.none { it.first == chainIndex }) trialLog += chainIndex to e
                 if (chainIndex == 0 && headError == null) headError = e
-                val next = Failover.nextIndex(e, chainIndex, chain.size)
+                val next = Failover.nextIndex(e, chainIndex, chain.size)?.takeIf { Failover.mayTake(e, chain[it]) }
                     // 链走到头:回头问因冷却跳过的,这个错误允许换到它才换
                     ?: skippedCooling.firstOrNull { Failover.nextIndex(e, it - 1, it + 1) == it }
                         ?.also { skippedCooling.remove(it) }
                     ?: throw terminalError(e)
                 onText?.invoke("")
                 emit(RunEvent.State(now(), "model_switch", "${current.name} -> ${chain[next].name} ${RetryPolicy.label(e)}"))
+                if (chain[next].onDevice) backOnlineAt = now() + Failover.BACK_ONLINE_PROBE_MS
                 chainIndex = next
             }
         }
@@ -273,10 +285,11 @@ internal class ModelCaller(
      * 一次调用:按策略排好成员,逐个尝试;成功返回回复和实际用的模型。
      * 组里有多个候选时,同一成员最多只重试一次,把机会留给下一个;单模型保持原来的重试次数。
      * 限流要等得久时([ModelRetry]),后面还有成员就不等、直接换;最后一个成员看 [hasFallback](主模型链上还有没有备援,由 [askRouted] 给)。
+     * [lastResort]:后面只剩手机上自己的模型,重试一次就换过去,不把退避走完。
      */
     private suspend fun complete(
         history: List<Message>, specs: List<ToolSpec>, pool: ModelPool, policy: RetryPolicy, step: Int,
-        onText: ((String) -> Unit)? = null, hasFallback: Boolean = false,
+        onText: ((String) -> Unit)? = null, hasFallback: Boolean = false, lastResort: Boolean = false,
     ): Pair<ModelReply, ChatModel> {
         lastRetryWaitMs = 0
         // 单模型池不看选择条件:不必为它整份估算历史(长对话下这一步很贵)
@@ -290,7 +303,11 @@ internal class ModelCaller(
             try {
                 val reply = attemptMember(
                     viewFor(history, using), specs, using, policy, step, onText, clock,
-                    maxRetries = if (candidates.size > 1) minOf(policy.maxRetries, 1) else policy.maxRetries,
+                    maxRetries = when {
+                        candidates.size > 1 -> minOf(policy.maxRetries, 1)
+                        lastResort -> minOf(policy.maxRetries, Failover.RETRIES_BEFORE_ON_DEVICE)
+                        else -> policy.maxRetries
+                    },
                     hasNext = index < candidates.lastIndex || hasFallback,
                 )
                 pool.noteResult(member, now() - memberBegan, null)

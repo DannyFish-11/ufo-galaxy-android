@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">Modelo en el teléfono</string>
+    <string name="ondevice_about">Se usa sin internet · unos %1$s</string>
+    <string name="ondevice_ready">Instalado · se activa cuando no hay internet</string>
+    <string name="ondevice_no_space">Falta espacio: necesita unos %1$s</string>
+    <string name="ondevice_failed">No se pudo descargar</string>
+    <string name="ondevice_delete_title">¿Eliminar el modelo del teléfono?</string>
+    <string name="ondevice_delete_body">Libera unos %1$s. Sin internet, Mika no podrá conversar ni usar el teléfono.</string>
+    <string name="ondevice_metered_body">Unos %1$s. Estás en una red de uso medido (como datos móviles o un punto de acceso).</string>
+    <string name="ondevice_cannot_start">No se pudo iniciar el modelo del dispositivo. Puede que falte memoria: cierra algunas apps e inténtalo de nuevo.</string>
+</resources>

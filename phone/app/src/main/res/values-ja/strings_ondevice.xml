@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">端末内モデル</string>
+    <string name="ondevice_about">オフライン時に使用 · 約 %1$s</string>
+    <string name="ondevice_ready">準備完了。オフライン時に自動で切り替わります</string>
+    <string name="ondevice_no_space">空き容量が足りません（約 %1$s 必要）</string>
+    <string name="ondevice_failed">ダウンロードできませんでした</string>
+    <string name="ondevice_delete_title">端末内モデルを削除しますか？</string>
+    <string name="ondevice_delete_body">約 %1$s 空きます。削除すると、オフラインでは会話もスマホの操作もできません。</string>
+    <string name="ondevice_metered_body">約 %1$s です。従量制のネットワーク（モバイルデータやテザリングなど）に接続しています。</string>
+    <string name="ondevice_cannot_start">端末内モデルを起動できませんでした。メモリ不足の可能性があります。アプリをいくつか閉じて、もう一度お試しください。</string>
+</resources>

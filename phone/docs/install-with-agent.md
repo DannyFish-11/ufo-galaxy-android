@@ -24,7 +24,7 @@
 6. **每一步先用用户的语言简短说明要做什么、为什么。** 命令失败时，把错误原文给用户看，再说可能的原因。
 7. 下面的命令按类 Unix 的 shell 写（macOS、Linux、Windows 上的 WSL 或 Git Bash）。在 Windows 的 PowerShell 里，按同样的意思改写即可。
 
-下文把包名写作 `com.wangzan101.mika`。
+下文把包名写作 `com.ufo.galaxy.phone`。
 
 ## 第 1 步：检查前提条件
 
@@ -109,7 +109,7 @@ adb install -r Mika.apk
 Mika 用通知告诉用户任务进展、请用户接管。SDK 小于 33 时跳过这一步。
 
 ```
-adb shell pm grant com.wangzan101.mika android.permission.POST_NOTIFICATIONS
+adb shell pm grant com.ufo.galaxy.phone android.permission.POST_NOTIFICATIONS
 ```
 
 成功：没有输出。
@@ -123,19 +123,19 @@ Mika 靠无障碍服务读界面、做点按。通过 adb 直接写系统设置�
 Mika 的无障碍服务组件名（来自 `app/src/main/AndroidManifest.xml` 里的 `MikaAccessibilityService`）：
 
 ```
-com.wangzan101.mika/.a11y.MikaAccessibilityService
+com.ufo.galaxy.phone/com.wangzan101.mika.a11y.MikaAccessibilityService
 ```
 
-它和完整写法 `com.wangzan101.mika/com.wangzan101.mika.a11y.MikaAccessibilityService` 是同一个；判断列表里有没有 Mika 时，两种写法都要认。
+应用编号和代码包名不同，所以类名要写全，不能缩成 `/.a11y.…`。
 
 **不要覆盖用户已经开着的其他无障碍服务。** 先读出现有列表，没有 Mika 才在末尾加上（用冒号分隔），再写回去：
 
 ```
-ME=com.wangzan101.mika/.a11y.MikaAccessibilityService
+ME=com.ufo.galaxy.phone/com.wangzan101.mika.a11y.MikaAccessibilityService
 CUR=$(adb shell settings get secure enabled_accessibility_services | tr -d '\r')
 echo "现有：$CUR"
 case ":$CUR:" in
-  *":$ME:"*|*":com.wangzan101.mika/com.wangzan101.mika.a11y.MikaAccessibilityService:"*)
+  *":$ME:"*)
     NEW="$CUR" ;;
   *)
     if [ -z "$CUR" ] || [ "$CUR" = "null" ]; then NEW="$ME"; else NEW="$CUR:$ME"; fi ;;
@@ -154,16 +154,16 @@ adb shell settings get secure enabled_accessibility_services
 把 Mika 加进系统的省电白名单，免得后台任务、定时任务被系统中途掐掉：
 
 ```
-adb shell cmd deviceidle whitelist +com.wangzan101.mika
+adb shell cmd deviceidle whitelist +com.ufo.galaxy.phone
 ```
 
-成功：输出 `Added: com.wangzan101.mika`（已经在里面时也一样）。
-如果这台手机不认 `cmd`，改用 `adb shell dumpsys deviceidle whitelist +com.wangzan101.mika`，效果相同。
+成功：输出 `Added: com.ufo.galaxy.phone`（已经在里面时也一样）。
+如果这台手机不认 `cmd`，改用 `adb shell dumpsys deviceidle whitelist +com.ufo.galaxy.phone`，效果相同。
 
 检查：
 
 ```
-adb shell cmd deviceidle whitelist | grep com.wangzan101.mika
+adb shell cmd deviceidle whitelist | grep com.ufo.galaxy.phone
 ```
 
 ## 第 7 步：启动 Mika 的手机助手
@@ -171,10 +171,10 @@ adb shell cmd deviceidle whitelist | grep com.wangzan101.mika
 先打开一次 Mika（所有用途都需要，用于初始化 App 和连接脚本）：
 
 ```
-adb shell am start -n com.wangzan101.mika/.ui.MainActivity
+adb shell am start -n com.ufo.galaxy.phone/com.wangzan101.mika.ui.MainActivity
 ```
 
-也可以用 `adb shell monkey -p com.wangzan101.mika 1`。第一次打开时 Mika 会引导用户添加模型；可以先让用户点「稍后再说」之类的按钮跳过，模型放到第 8 步。
+也可以用 `adb shell monkey -p com.ufo.galaxy.phone 1`。第一次打开时 Mika 会引导用户添加模型；可以先让用户点「稍后再说」之类的按钮跳过，模型放到第 8 步。
 
 安卓 10、11 或只用聊天、网页和文件时，打开 App 后直接到第 8 步；手机助手只用于操作手机 App，不需要把「手机操作」设为就绪。
 
@@ -207,8 +207,8 @@ adb shell dumpsys package com.android.settings | grep -iE 'wireless.?debug|AdbWi
 这份授权让 Mika 在已有可用无线调试能力时自己打开它，用于自动恢复；**不是 USB 启动助手的前提，也不会把被删掉的配对页面找回来**。说明它会改变手机的权限状态，征得用户同意后再执行；用户不同意就跳过，不影响 B：
 
 ```
-adb shell pm grant com.wangzan101.mika android.permission.WRITE_SECURE_SETTINGS
-adb shell dumpsys package com.wangzan101.mika | grep 'WRITE_SECURE_SETTINGS: granted'
+adb shell pm grant com.ufo.galaxy.phone android.permission.WRITE_SECURE_SETTINGS
+adb shell dumpsys package com.ufo.galaxy.phone | grep 'WRITE_SECURE_SETTINGS: granted'
 ```
 
 成功：第二条输出中有 `granted=true`。
@@ -235,14 +235,14 @@ adb shell dumpsys package com.wangzan101.mika | grep 'WRITE_SECURE_SETTINGS: gra
 前提：Mika 至少打开过一次，它才会把启动脚本写到手机上。先检查文件，并读一遍脚本，确认是 Mika 生成的启动脚本；不要修改它：
 
 ```
-adb shell ls /sdcard/Android/data/com.wangzan101.mika/files/
-adb shell cat /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh
+adb shell ls /sdcard/Android/data/com.ufo.galaxy.phone/files/
+adb shell cat /sdcard/Android/data/com.ufo.galaxy.phone/files/usb-start.sh
 ```
 
 文件列表里应有 `usb-start.sh`。插着线时运行（和 Mika 向导里「复制」出来的是同一条）：
 
 ```
-adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh
+adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/usb-start.sh
 ```
 
 `adb tcpip 5555` 让手机在本机打开 adb 端口，到下次重启前一直开着；助手起来后，Mika 经手机自己的 `127.0.0.1:5555` 让这个端口记住它，手机会弹一次「允许 USB 调试吗？」，请用户勾上「始终允许」再点「允许」（由用户亲手点）。之后到下次重启前，助手停了或 Mika 更新了，Mika 都会自己把它重新启动，不用再接电脑。`adb tcpip` 没成功也不影响启动助手，只是没有这份自动恢复。
@@ -262,7 +262,7 @@ adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/
 adb shell ps -A -o USER,PID,NAME | grep -i mika
 ```
 
-通常会看到 `shell ... com.wangzan101.mika:helper`，以及 `u0_aXXX ... com.wangzan101.mika`。进程存在不等于交接已经完成；最后请用户打开 Mika 的设置，看「手机操作」那一行显示「可用」；模型也配好、没有别的问题时，顶上的状态卡片显示「一切就绪」。如果状态卡片提示手机操作的问题（比如「手机操作还没设置」「手机操作出了问题」），按卡片上的说明处理或按上面的步骤重做，或者看下面的「常见问题」。
+通常会看到 `shell ... com.ufo.galaxy.phone:helper`，以及 `u0_aXXX ... com.ufo.galaxy.phone`。进程存在不等于交接已经完成；最后请用户打开 Mika 的设置，看「手机操作」那一行显示「可用」；模型也配好、没有别的问题时，顶上的状态卡片显示「一切就绪」。如果状态卡片提示手机操作的问题（比如「手机操作还没设置」「手机操作出了问题」），按卡片上的说明处理或按上面的步骤重做，或者看下面的「常见问题」。
 
 ## 第 8 步：添加模型
 
@@ -273,7 +273,7 @@ adb shell ps -A -o USER,PID,NAME | grep -i mika
 ## 第 9 步：检查结果
 
 ```
-adb shell dumpsys package com.wangzan101.mika | grep versionName
+adb shell dumpsys package com.ufo.galaxy.phone | grep versionName
 adb shell settings get secure enabled_accessibility_services
 ```
 
@@ -299,7 +299,7 @@ ADB 操作始终沿用第 1 步选定的手机：CLI / Skill 命令传同一个 
 1. 打开。这条命令也会在需要时尝试启动第 7 步的手机助手：
 
    ```
-   adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh
+   adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/connect-computer.sh
    ```
 
    成功：最后说「Computer access over USB is on」，并打印一段带 `url`、`headers`、`token` 的 JSON。提示文件不存在时，先打开一次 Mika（第 7 步里的命令），等几秒再试。
@@ -313,7 +313,7 @@ ADB 操作始终沿用第 1 步选定的手机：CLI / Skill 命令传同一个 
 3. 需要时随时再读令牌（`token` 那一项）：
 
    ```
-   adb shell cat /sdcard/Android/data/com.wangzan101.mika/files/mcp-usb.json
+   adb shell cat /sdcard/Android/data/com.ufo.galaxy.phone/files/mcp-usb.json
    ```
 
 4. 试一下能不能连上（把令牌填进去）：
@@ -348,7 +348,7 @@ ADB 操作始终沿用第 1 步选定的手机：CLI / Skill 命令传同一个 
 
 - 拔插数据线之后（或者 adb 重启过），要再运行一次 `adb forward tcp:8765 tcp:8765`。令牌不变。
 - 重启手机后 USB 方式会关掉，要再运行一次第 1 条命令；这时令牌会换新的，MCP 配置里的令牌也要换上。
-- 关掉：`adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh off`，或者在 Mika 的 设置 › 让 AI 用 Mika › 其他连接方式 里关掉「经 USB 连接」，或者点通知上的「关闭」。关掉后旧令牌立即作废。
+- 关掉：`adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/connect-computer.sh off`，或者在 Mika 的 设置 › 让 AI 用 Mika › 其他连接方式 里关掉「经 USB 连接」，或者点通知上的「关闭」。关掉后旧令牌立即作废。
 
 ## 常见问题
 

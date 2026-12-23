@@ -156,7 +156,7 @@ elif args[:2] == ["shell", "cat"]:
         sys.exit(1)
     print(json.dumps(cfg["info"]))
 elif args[:3] == ["shell", "pm", "path"]:
-    print(cfg.get("apk_path", "package:/data/app/~~x/com.wangzan101.mika/base.apk"))
+    print(cfg.get("apk_path", "package:/data/app/~~x/com.ufo.galaxy.phone/base.apk"))
 elif args[:1] == ["exec-out"]:
     if "screen_stdout" in cfg:
         # What the phone sends back verbatim: exec-out mixes the remote stderr into stdout.
@@ -474,12 +474,12 @@ else:
             self.assertEqual("phone-a", body["device"])
             self.assertIn(["-s", "phone-a", "forward", "tcp:0", "tcp:8765"], calls())
             self.assertEqual(["-s", "phone-a", "forward", "--remove", "tcp:" + str(server.server_port)], calls()[-1])
-            root = "/sdcard/Android/data/com.wangzan101.mika/files"
+            root = "/sdcard/Android/data/com.ufo.galaxy.phone/files"
             self.assertIn(["-s", "phone-a", "shell", "sh", root + "/connect-computer.sh"], calls())
             self.assertIn(["-s", "phone-a", "shell", "cat", root + "/mcp-usb.json"], calls())
 
     def test_adb_targets_the_selected_mika_package(self):
-        package = "com.wangzan101.mika.dev"
+        package = "com.ufo.galaxy.phone.dev"
         root = f"/sdcard/Android/data/{package}/files"
         with api() as server:
             adb, env, _, calls = self.fake_adb(
@@ -510,7 +510,7 @@ else:
 
     def test_mika_package_cannot_be_used_with_direct_http(self):
         with api() as server:
-            result, body = self.invoke("doctor", "--package", "com.wangzan101.mika.dev", server=server)
+            result, body = self.invoke("doctor", "--package", "com.ufo.galaxy.phone.dev", server=server)
             self.assertEqual(2, result.returncode, body)
             self.assertEqual("arguments", body["error"]["code"])
             self.assertIn("cannot be used with --url", body["error"]["message"])
@@ -523,7 +523,7 @@ else:
         for command, expected in (("devices", "no build to pick"),
                                   ("notification-doctor --package com.example.app", "names the app to inspect")):
             with self.subTest(command=command):
-                result, body = self.invoke("--package", "com.wangzan101.mika.dev", *command.split())
+                result, body = self.invoke("--package", "com.ufo.galaxy.phone.dev", *command.split())
                 self.assertEqual(2, result.returncode, body)
                 self.assertEqual("arguments", body["error"]["code"])
                 self.assertIn(expected, body["error"]["message"])
@@ -786,16 +786,16 @@ else:
             screen = {"status": "ok", "accessibility_services_suppressed": False, "display_ids": [0, 7],
                       "windows": [{"display_id": 7, "root": {"text": "Example"}}], "node_count": 1, "truncated": False}
             adb, env, _, calls = self.fake_adb(server, screen=screen)
-            result, body = self.invoke("screen", "--adb", str(adb), "--package", "com.wangzan101.mika.dev",
+            result, body = self.invoke("screen", "--adb", str(adb), "--package", "com.ufo.galaxy.phone.dev",
                                        "--adb-server-port", "5038", env=env)
             self.assertEqual(0, result.returncode, result.stdout + result.stderr)
             self.assertEqual(1, body["node_count"])
             self.assertEqual([0, 7], body["display_ids"])
-            self.assertEqual("com.wangzan101.mika.dev", body["package"])
+            self.assertEqual("com.ufo.galaxy.phone.dev", body["package"])
             self.assertEqual("phone-a", body["device"])
             self.assertEqual([], server.calls)
             self.assertTrue(all(call[:2] == ["-P", "5038"] for call in calls()))
-            self.assertTrue(any(c[-3:] == ["pm", "path", "com.wangzan101.mika.dev"] for c in calls()))
+            self.assertTrue(any(c[-3:] == ["pm", "path", "com.ufo.galaxy.phone.dev"] for c in calls()))
             commands = " ".join(" ".join(c) for c in calls())
             self.assertIn("app_process /system/bin com.wangzan101.mika.shell.ScreenInspectMain", commands)
             for forbidden in ("uiautomator", "connect-computer.sh", "forward", "input "):

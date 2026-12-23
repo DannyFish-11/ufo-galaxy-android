@@ -27,7 +27,7 @@ REPO_ROOT = HERE.parents[1]  # tools/release -> 仓库根
 GRADLE_FILE = REPO_ROOT / "app" / "build.gradle.kts"
 APK_DIR = REPO_ROOT / "app" / "build" / "outputs" / "apk" / "release"
 GITHUB_REPO = "wangzan101/Mika"
-PACKAGE = "com.wangzan101.mika"
+PACKAGE = "com.ufo.galaxy.phone"
 # 发布密钥(CN=Mika, O=wangzan101)的证书指纹;签名换成别的证书说明本机签名没配对,老用户会装不上
 RELEASE_CERT_SHA256 = "83a8dbc6ba68887997fe1842529e879eb68b1c2c39482ced4e3455e0596f27d2"
 SIGNING_PROPS = ["mikaReleaseStoreFile", "mikaReleaseStorePassword", "mikaReleaseKeyAlias", "mikaOldStoreFile"]

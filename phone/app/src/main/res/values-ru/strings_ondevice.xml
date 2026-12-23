@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">Модель на телефоне</string>
+    <string name="ondevice_about">Работает без интернета · около %1$s</string>
+    <string name="ondevice_ready">Установлена · включается, когда нет интернета</string>
+    <string name="ondevice_no_space">Мало места: нужно около %1$s</string>
+    <string name="ondevice_failed">Не удалось скачать</string>
+    <string name="ondevice_delete_title">Удалить модель с телефона?</string>
+    <string name="ondevice_delete_body">Освободится около %1$s. Без интернета Mika не сможет общаться и управлять телефоном.</string>
+    <string name="ondevice_metered_body">Около %1$s. Сейчас подключена сеть с оплатой трафика (мобильные данные или точка доступа).</string>
+    <string name="ondevice_cannot_start">Не удалось запустить модель на устройстве. Возможно, не хватает памяти: закройте несколько приложений и попробуйте снова.</string>
+</resources>

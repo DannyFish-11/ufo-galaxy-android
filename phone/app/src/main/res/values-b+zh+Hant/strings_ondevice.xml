@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">手機內建模型</string>
+    <string name="ondevice_about">沒網路時用 · 約 %1$s</string>
+    <string name="ondevice_ready">已裝好，沒網路時自動接上</string>
+    <string name="ondevice_no_space">空間不夠，約要 %1$s</string>
+    <string name="ondevice_failed">沒下載成功</string>
+    <string name="ondevice_delete_title">刪除手機內建模型？</string>
+    <string name="ondevice_delete_body">能騰出約 %1$s。刪掉後，沒網路時不能聊天，也不能操作手機。</string>
+    <string name="ondevice_metered_body">約 %1$s。現在連的是按流量計費的網路（例如行動數據或熱點）。</string>
+    <string name="ondevice_cannot_start">手機自己的模型沒能啟動，多半是記憶體不夠。關掉幾個 App 再試。</string>
+</resources>

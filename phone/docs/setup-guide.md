@@ -222,7 +222,7 @@ Mika 找无线调试的端口时，先试上次连上的、系统给的和局域
 3. 在电脑上运行（连了多台设备时，在每个 `adb` 后面加上 `-s <序列号>`）：
 
 ```
-adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh
+adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/usb-start.sh
 ```
 
 4. 看到 `Mika helper starting...` 后，手机上会再弹一次「允许 USB 调试吗？」：**勾上「始终允许」再点「允许」**。这是 Mika 在手机本机请求以后自己启动助手的许可。

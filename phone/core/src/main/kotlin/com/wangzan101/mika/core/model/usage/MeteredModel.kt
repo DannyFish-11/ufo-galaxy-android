@@ -70,6 +70,7 @@ private open class MeteredModel(
 ) : ChatModel {
     override val capabilities get() = inner.capabilities
     override val name: String get() = inner.name
+    override val onDevice: Boolean get() = inner.onDevice
 
     override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply =
         counted(system, messages, tools) { inner.complete(system, messages, tools) }

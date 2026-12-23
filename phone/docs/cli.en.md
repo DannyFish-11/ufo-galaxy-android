@@ -41,7 +41,7 @@ You may omit `--device` when exactly one device is online; the existing ANDROID_
 
 Each invocation reads the current token, port and boot number, allocates its own temporary `adb forward tcp:0` mapping, then removes only that mapping. Tokens stay in process memory; bootstrap output is captured instead of printed. Exiting the CLI leaves the phone service and ongoing tasks running.
 
-If a debug build is installed alongside Mika, connect with `mika connect --package com.wangzan101.mika.dev`. It is a connection option, accepted by every subcommand that works over ADB, so keep passing the same package to later commands. Omitting `--package` selects `com.wangzan101.mika`. Set different listening ports if both builds have computer access enabled. `--package` selects an ADB target and cannot be used with `--url`.
+If a debug build is installed alongside Mika, connect with `mika connect --package com.ufo.galaxy.phone.dev`. It is a connection option, accepted by every subcommand that works over ADB, so keep passing the same package to later commands. Omitting `--package` selects `com.ufo.galaxy.phone`. Set different listening ports if both builds have computer access enabled. `--package` selects an ADB target and cannot be used with `--url`.
 
 The CLI handles forwarding; you do not need the MCP instructions for manually forwarding a fixed port. After reconnecting the cable, make sure the same phone is back in ADB. After a phone reboot or turning off computer access, run `connect` again.
 
@@ -67,7 +67,7 @@ The private token file contains only the access token. Use the server origin or 
 ```bash
 mika screen --device SERIAL --json
 # A debug build installed alongside
-mika screen --device SERIAL --package com.wangzan101.mika.dev --json
+mika screen --device SERIAL --package com.ufo.galaxy.phone.dev --json
 ```
 
 `screen` uses the authorized ADB connection to run a screen-reading entry point from the Mika APK as the shell user. It returns the accessible window and element trees of every display, including Mika's virtual display, and each window carries its `display_id`. It connects through Android's public `UiAutomation` capability with `FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`, so Mika's accessibility service keeps running during inspection. The stock `adb shell uiautomator dump` uses a suppressing connection that temporarily disconnects Mika, so do not use it instead. If the system cannot provide a non-suppressing connection, the command fails rather than falling back to a suppressing one.

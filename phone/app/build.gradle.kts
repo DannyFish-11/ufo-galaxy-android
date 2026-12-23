@@ -16,7 +16,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.wangzan101.mika"
+        // 我们自己的编号:和原版 Mika、和旧手机端(com.ufo.galaxy)都能并排装;代码的包名(namespace)照原样
+        applicationId = "com.ufo.galaxy.phone"
         minSdk = 29
         targetSdk = 35
         versionCode = 73
@@ -142,6 +143,9 @@ val tailscaleBinary = tasks.register<Exec>("tailscaleBinary") {
     commandLine("go", "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", output.get().asFile.absolutePath, ".")
 }
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach { dependsOn(tailscaleBinary) }
+
+// 手机自己的模型的推理进程(llama.cpp 的 llama-server),也在打包时现编
+apply(from = "llama-server.gradle")
 
 dependencies {
     implementation(project(":core"))

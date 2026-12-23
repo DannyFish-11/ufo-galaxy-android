@@ -333,7 +333,7 @@ REST 和长连接都经 `NetProxy`。
   付款本身(判定是 pay)不经同意,交给用户亲手付(`hand_to_user`,reason=payment)。
   审批结论都记进运行记录(`RunEvent.Approval`,对外的、花钱的和没放行的),核查据此知道任务做过对外的事。
   没有审批档位,也没有任务内、长期授权。
-- **询问 / 自主**:全局一个开关,在设置 › 手机操作的「做事时」一组(「自主模式」,测试标签 `work-autonomous`;安卓 12 以下手机操作用不了时也显示,渠道和定时任务照样用),**默认开即自主**;值存在 `ApprovalStore` 的 JSON 里(`approvals.json` 的 `autonomous`,没存过、读不懂都按开)。
+- **询问 / 自主**:全局一个开关,在设置 › 手机操作的「做事时」一组(「自主模式」,测试标签 `work-autonomous`;安卓 12 以下手机操作用不了时也显示,渠道和定时任务照样用),**默认关即询问**;值存在 `ApprovalStore` 的 JSON 里(`approvals.json` 的 `autonomous`,没存过、读不懂都按关)。
   `ApprovalControl`(`settings/ApprovalControl.kt`)在每个任务开工时给一份 `RunApproval`(自主与否取全局的),`RunToolStage`、`RunAgentStage` 据此装(子任务也一样):自主时 `confirmations = null`、`autonomous = true`,`ConfirmDecision.judge` 开头直接放行(只认出对外动作给间隔用),付款、拨号、重置清空都不问,认不准目标也不拦;这个提前返回排在「不对 Mika 自己动手」(`ownApp`)检查之前,所以这层保护在自主模式下不生效。
   换开关(`ApprovalControl.setAutonomous`)存下来管之后的任务,正在跑的任务都跟着换:开工时是询问的任务中途换成自主,下一步起不再拦(已经弹出的确认照常等回答);开工时是自主的任务中途换成询问,留给下一个任务(工具和提示词一个任务内不变)。
   不管开关一律按询问开工、也不跟开关变的(`ApprovalControl.start(alwaysAsk = true)`):电脑经 CLI / MCP 交来的任务(`OriginCapabilities.alwaysAsk`)、对话里有通知提醒(别人写的字,`TaskRun.noticeTainted`)的任务,以及评测里给了 `EvalHooks.autoDecideConfirmation` 的运行(在测确认关卡)。

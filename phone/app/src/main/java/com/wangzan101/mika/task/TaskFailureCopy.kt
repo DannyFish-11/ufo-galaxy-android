@@ -4,6 +4,7 @@ import com.wangzan101.mika.R
 import com.wangzan101.mika.core.agent.FailureCode
 import com.wangzan101.mika.core.agent.GuardWhy
 import com.wangzan101.mika.core.agent.TaskState
+import com.wangzan101.mika.core.agent.ondevice.OnDeviceModel
 import com.wangzan101.mika.i18n.tr
 
 /**
@@ -31,7 +32,7 @@ internal fun failureText(code: FailureCode): String = when (code) {
             else -> tr(R.string.task_fail_not_found_named, code.model, check)
         }
     }
-    is FailureCode.ModelNotAvailable -> tr(R.string.task_fail_not_available, code.model.ifEmpty { tr(R.string.task_fail_current_model) })
+    is FailureCode.ModelNotAvailable -> if (code.model == OnDeviceModel.NAME) tr(R.string.ondevice_cannot_start) else tr(R.string.task_fail_not_available, code.model.ifEmpty { tr(R.string.task_fail_current_model) })
     is FailureCode.ToolsUnsupported -> tr(R.string.task_fail_tools_unsupported, code.model.ifEmpty { tr(R.string.task_fail_current_model) })
     FailureCode.ContextTooLong -> tr(R.string.task_fail_context_too_long)
     FailureCode.ContentRefused -> tr(R.string.task_fail_content_refused)

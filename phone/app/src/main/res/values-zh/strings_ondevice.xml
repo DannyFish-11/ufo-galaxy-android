@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">手机自带模型</string>
+    <string name="ondevice_about">没网时用 · 约 %1$s</string>
+    <string name="ondevice_ready">已装好，没网时自动接上</string>
+    <string name="ondevice_no_space">空间不够，约要 %1$s</string>
+    <string name="ondevice_failed">没下成</string>
+    <string name="ondevice_delete_title">删除手机自带模型？</string>
+    <string name="ondevice_delete_body">能腾出约 %1$s。删掉后，没网时不能聊天，也不能操作手机。</string>
+    <string name="ondevice_metered_body">约 %1$s。现在连的是按流量计费的网络（比如移动数据或热点）。</string>
+    <string name="ondevice_cannot_start">手机自己的模型没能启动，多半是内存不够。关掉几个 App 再试。</string>
+</resources>

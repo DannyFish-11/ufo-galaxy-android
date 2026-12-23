@@ -222,7 +222,7 @@ If wireless pairing doesn't work (some vendor ROMs have no working "Wireless deb
 3. On the computer, run (if more than one device is connected, add `-s <serial>` after each `adb`):
 
 ```
-adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh
+adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/usb-start.sh
 ```
 
 4. After you see `Mika helper starting...`, the phone shows "Allow USB debugging?" once more: **tick "Always allow" and tap "Allow"**. This is Mika asking, on the phone itself, for permission to start the helper by itself later.

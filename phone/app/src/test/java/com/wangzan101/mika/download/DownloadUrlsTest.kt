@@ -13,7 +13,7 @@ class DownloadUrlsTest {
 
     /** 和更新原来的规则一模一样:官方附件,或「镜像前缀 + 官方地址」,都得是 .apk。 */
     @Test fun apkRulesUnchanged() {
-        val official = "https://github.com/wangzan101/Mika/releases/download/v0.2.0/Mika.apk"
+        val official = "https://github.com/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/Mika.apk"
         DownloadUrls.requireTrusted(official, official, mirrors, ".apk")
         DownloadUrls.requireTrusted("https://ghfast.top/$official", official, mirrors, ".apk")
         DownloadUrls.requireTrusted(official.replace(".apk", ".APK"), official.replace(".apk", ".APK"), mirrors, ".apk")
@@ -23,17 +23,19 @@ class DownloadUrlsTest {
             "https://evil.test/$official" to mirrors,
             "https://ghfast.top/$official?x=1" to mirrors,
             "https://user:pass@ghfast.top/$official" to mirrors,
-            "https://ghfast.top/https://github.com/wangzan101/Mika/releases/download/v0.2.0/other.apk" to mirrors,
-            "https://ghfast.top/https://github.com/wangzan101/Mika/releases/tag/v0.2.0" to mirrors,
+            "https://ghfast.top/https://github.com/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/other.apk" to mirrors,
+            "https://ghfast.top/https://github.com/DannyFish-11/ufo-galaxy-android/releases/tag/v0.2.0" to mirrors,
         )) rejects { DownloadUrls.requireTrusted(url, official, allowed, ".apk") }
         for (url in listOf(
-            "http://github.com/wangzan101/Mika/releases/download/v0.2.0/Mika.apk",
-            "https://github.com.evil.test/wangzan101/Mika/releases/download/v0.2.0/Mika.apk",
-            "https://github.com/other/Mika/releases/download/v0.2.0/Mika.apk",
-            "https://github.com/wangzan101/Mika/releases/download/%2e%2e/%2E%2e/%2e%2e/%2e%2e/other/x.apk",
-            "https://github.com/wangzan101/Mika/releases/download/v0.2.0/Mika.zip",
-            "https://user:pass@github.com/wangzan101/Mika/releases/download/v0.2.0/Mika.apk",
-            "https://github.com:8443/wangzan101/Mika/releases/download/v0.2.0/Mika.apk",
+            "http://github.com/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/Mika.apk",
+            "https://github.com.evil.test/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/Mika.apk",
+            "https://github.com/other/ufo-galaxy-android/releases/download/v0.2.0/Mika.apk",
+            "https://github.com/DannyFish-11/ufo-galaxy-android/releases/download/%2e%2e/%2E%2e/%2e%2e/%2e%2e/other/x.apk",
+            "https://github.com/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/Mika.zip",
+            "https://user:pass@github.com/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/Mika.apk",
+            "https://github.com:8443/DannyFish-11/ufo-galaxy-android/releases/download/v0.2.0/Mika.apk",
+            // 原版 Mika 的安装包不是我们的更新。
+            "https://github.com/wangzan101/Mika/releases/download/v0.2.0/Mika.apk",
             // 语音包的上游主机不能拿来当更新包的官方地址。
             "https://huggingface.co/x/y/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/Mika.apk",
         )) rejects { DownloadUrls.requireTrusted(url, url, mirrors, ".apk") }

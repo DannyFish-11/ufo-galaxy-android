@@ -1,5 +1,6 @@
 package com.wangzan101.mika.cap.phone.shell.adb
 
+import com.wangzan101.mika.core.proactive.NoticeFilter
 import com.wangzan101.mika.diag.MikaLog
 import android.content.Context
 import android.net.ssl.SSLSockets
@@ -20,7 +21,7 @@ import javax.crypto.SecretKey
 import javax.net.ssl.SSLException
 
 internal fun adbPairingName(applicationId: String, model: String): String {
-    val suffix = applicationId.substringAfter("com.wangzan101.mika.", "")
+    val suffix = applicationId.substringAfter("${NoticeFilter.SELF_PREFIX}.", "")
     return if (suffix.isEmpty()) "mika@$model" else "mika-$suffix@$model"
 }
 

@@ -26,7 +26,8 @@ enum class NoticeDecision {
  * 包名这一关([decidePackage])在读通知内容之前就做:不在白名单里的通知连内容都不读。
  */
 object NoticeFilter {
-    const val SELF_PREFIX = "com.wangzan101.mika"
+    /** 应用编号的开头(见 app/build.gradle.kts 的 applicationId)。 */
+    const val SELF_PREFIX = "com.ufo.galaxy.phone"
     const val TITLE_MAX = 200
     const val TEXT_MAX = 2_000
     const val MESSAGES_MAX = 20

@@ -31,8 +31,10 @@ data class TaskModelSnapshot(
     /**
      * 任务主循环之外的一次性调用(起标题、收尾交代、结局判定、记忆提取……)用的模型:自带这个用途的备援链和重试,
      * 和 [com.wangzan101.mika.settings.modelFor] 同一套。主循环自己管备援,用 [main] / [light] 本身。
+     * 手机自己的模型只操作手机、不做这些,不算在内。
      */
-    val oneShotMain: ChatModel? get() = main?.let { RetryingChatModel(listOf(it) + mainFallbacks) }
+    val oneShotMain: ChatModel?
+        get() = (listOfNotNull(main) + mainFallbacks).filterNot { it.onDevice }.takeIf { it.isNotEmpty() }?.let { RetryingChatModel(it) }
     val oneShotLight: ChatModel? get() = light?.let { RetryingChatModel(listOf(it) + lightFallbacks) }
 
     companion object {
@@ -45,9 +47,12 @@ data class TaskModelSnapshot(
         ): TaskModelSnapshot =
             synchronized(store) {
                 val choices = store.effectiveRoles(mainOverride, mainEffort)
-                val mainFallbacks = store.mainFallbackChain(session, mainOverride, mainEffort)
+                val main = store.primaryModelFor(ModelRole.Main, session, mainOverride, mainEffort)
+                // 手机自己的模型:没有别的主模型时就是它,有时垫在备援链最后
+                val onDevice = store.onDevice.model()
+                val mainFallbacks = store.mainFallbackChain(session, mainOverride, mainEffort) + listOfNotNull(onDevice.takeIf { main != null })
                 TaskModelSnapshot(
-                    main = store.primaryModelFor(ModelRole.Main, session, mainOverride, mainEffort),
+                    main = main ?: onDevice,
                     light = store.primaryModelFor(ModelRole.Light, session, mainOverride, mainEffort),
                     vision = store.primaryModelFor(ModelRole.Vision, session, mainOverride, mainEffort),
                     mainFallbacks = mainFallbacks.toList(),

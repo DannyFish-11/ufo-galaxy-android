@@ -57,7 +57,7 @@ def buildLlamaServer = tasks.register("buildLlamaServer") {
     group = "build"
     inputs.property("commit", llamaCommit)
     inputs.property("variants", llamaVariants.toString())
-    inputs.file("llama-server.gradle")
+    inputs.file(buildscript.sourceFile)
     outputs.dir(outDir)
     doLast {
         def ndk = findNdk()

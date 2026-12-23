@@ -103,7 +103,7 @@ AI 电话能力在 `core/calls/`(§19([calls.md](calls.md)))。
   「没存过」和「存着却读不出」严格分开:`AdbKeyStore.read` 前者返回 null,后者(解不开、文件空或截断、解析不了)抛 `AdbKeyUnreadableException`。
   一个进程里只有一份 `AdbIdentitySource`(`AndroidAdb.identities`),配对(`forPairing`)和连接(`forConnect`)拿到的是缓存里的同一把;没存过就新建并存下;存着却读不出时,连接抛出、记日志(标签 MikaAdbKey)、不动文件,引擎报 `BuiltinShellFailure.KeyUnreadable`(「配对用的密钥读不出来了」,一键修复是重新配对,不自动重试),只有配对这一步会删掉读不出的那把、换新的存下(配对随即把新钥匙交给设备);解除配对(`forget`)删钥匙也清缓存。
   诊断信息里 `adb key status` 一行是这个进程里钥匙的状况(NotLoaded / Loaded / Created / Unreadable 及原因),只看状况、不为诊断去读钥匙。
-- **用电脑启动内置助手(USB)**:无线调试配对不成功、或由电脑上的 Agent 来设置时,电脑经 USB 调试跑 `adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/usb-start.sh`(`HelperHandoff.usbCommand`:先打开本机 adb 端口 5555,到下次重启前一直开着;`adb tcpip` 返回时 adbd 往往还没重启,所以先停 3 秒;`adb tcpip` 不成也照旧起助手),起的是同一个助手(同样的 `app_process` 命令和参数),交接也走同一个 `HelperHub.offer`,shell 身份、APK、Binder 所在进程、口令和签名指纹的核对一样不少。
+- **用电脑启动内置助手(USB)**:无线调试配对不成功、或由电脑上的 Agent 来设置时,电脑经 USB 调试跑 `adb tcpip 5555; sleep 3; adb wait-for-device; adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/usb-start.sh`(`HelperHandoff.usbCommand`:先打开本机 adb 端口 5555,到下次重启前一直开着;`adb tcpip` 返回时 adbd 往往还没重启,所以先停 3 秒;`adb tcpip` 不成也照旧起助手),起的是同一个助手(同样的 `app_process` 命令和参数),交接也走同一个 `HelperHub.offer`,shell 身份、APK、Binder 所在进程、口令和签名指纹的核对一样不少。
   脚本由 `UsbStartScript`(`app/cap/phone/setup/UsbStartScript.kt`)写在 `Context.getExternalFilesDir(null)` 里(App 自己写不用权限,shell 读得到,别的 App 读不到),文字是纯函数 `HelperHandoff.usbScript` / `usbStub`。
   跟着 `HelperHub.shell` 重写,口令被整体作废(`HandoffNonces.resets`,如解除配对)时也重写(`HelperHandoff.usbScriptWrites`;不然助手一直不在时脚本里留的是作废的口令,交接被拒 BadNonce):助手不在时(App 启动、有人要用助手却没有、打开引导页)写带一次性口令的脚本,口令是 `HandoffNonces.usbNonce`——和启动口令、续接口令放在一起,任何一枚被用掉几枚都作废;按墙上时钟 24 小时过期(要跨过重启),还剩一半以上时效就沿用,免得电脑正在跑时被换掉;助手连着时换成不带口令的说明(「已经在运行」,进程不在就请用户先打开 Mika),磁盘上不留能用的口令。
   脚本只在 `id -u` 是 2000 时起;助手用 setsid 另起会话、放进后台子 shell(子 shell 退出后归 init),口令经内建 echo 走管道进标准输入,输出丢掉,所以 adb 会话结束、拔线后 adbd 杀掉它那一组进程也碰不到助手;脚本等 2 秒再用 `pidof` 看助手进程还在不在,说一句「正在启动,打开 Mika 确认」或「没起来,先打开 Mika 再跑一次」。
@@ -468,7 +468,7 @@ The MCP client passes each connected server's `instructions` to the model as bou
 - 任务归属(`RemoteOwnership`):按令牌位认,不按令牌值——网络令牌位(局域网、私有组网、远程网关共用的那个令牌)记 `network`,USB 记 `usb`。换令牌(局域网手动换、USB 每次开机换)只撤销旧令牌的访问,原来的任务、附件上传、结果文件和导出照样归这个令牌位。旧版按令牌摘要记的归属,由 `McpSettings` / `McpUsbSettings` 启动时把当前令牌的摘要交给 `RemoteTaskHub.migrateOwner` 迁过来。
 - `McpModes`(`app/mcp/McpModes.kt`):两个开关怎么合起来。端口只开一个:局域网开着绑所有网卡(回环在内,USB 照样能连),只有 USB 开着只绑回环,都关就不听;服务收到的动作 `USB_ON` / `USB_OFF` / `TURN_OFF`(通知上的「关闭」,两种都关)改哪个开关。
 - `McpRuntime`(`app/mcp/McpRuntime.kt`)整个进程一份:有一种开着就起 `McpService`(`app/mcp/McpService.kt`,specialUse 前台服务,常驻一条低优先级通知,只写「Mika 正在运行」),服务在才监听;服务每次收到启动都 `sync` 一遍:监听方式变了(局域网开了、关了)就换一个监听,USB 开着就写连接信息;都关了就停服务、关端口。App 启动时写一次 「connect-computer.sh」。
-- `McpService` 对外开放、要求调用方持有 `INTERACT_ACROSS_USERS_FULL`:shell 有,普通 App 拿不到、adb 也授不了(和助手交接的 provider 用的同一道门),所以 `adb shell am start-foreground-service -n <包名>/.mcp.McpService -a com.wangzan101.mika.mcp.USB_ON` 只有电脑经 USB 调试才发得出。
+- `McpService` 对外开放、要求调用方持有 `INTERACT_ACROSS_USERS_FULL`:shell 有,普通 App 拿不到、adb 也授不了(和助手交接的 provider 用的同一道门),所以 `adb shell am start-foreground-service -n <包名>/com.wangzan101.mika.mcp.McpService -a com.wangzan101.mika.mcp.USB_ON` 只有电脑经 USB 调试才发得出。
   用前台服务而不用广播:安卓 12 起后台 App 一般不能自己开前台服务,而 shell 发起的前台服务启动按系统 uid 一类放行;进前台被拒时服务退出,不崩。
   清单测试(`ManifestProvidersTest`)守着这道权限。
   任务服务没任务时会自己退出,所以监听不放在 `TaskService` 里。

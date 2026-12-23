@@ -29,6 +29,6 @@ def run(device, package):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True)
-    parser.add_argument("--package", default="com.wangzan101.mika")
+    parser.add_argument("--package", default="com.ufo.galaxy.phone")
     args = parser.parse_args()
     run(args.device, args.package)

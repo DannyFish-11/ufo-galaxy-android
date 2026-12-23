@@ -41,7 +41,7 @@ mika doctor --device SERIAL --json
 
 每次调用重新读取当前令牌、端口和开机编号,申请自己的 `adb forward tcp:0` 临时端口,完成后只删除该转发。令牌只保存在进程内存中,启动脚本的原始输出不转发到终端。CLI 退出不关闭手机服务,也不停止正在执行的任务。
 
-同一台手机并排装了调试版时，可以用 `mika connect --package com.wangzan101.mika.dev` 连接。它是连接选项，每个走 ADB 的子命令都接受，后续命令继续指定同一个包名即可。省略 `--package` 时连接 `com.wangzan101.mika`。如果两个版本都开启电脑连接，请为它们设置不同的监听端口。`--package` 用于 ADB 连接，不能与 `--url` 同用。
+同一台手机并排装了调试版时，可以用 `mika connect --package com.ufo.galaxy.phone.dev` 连接。它是连接选项，每个走 ADB 的子命令都接受，后续命令继续指定同一个包名即可。省略 `--package` 时连接 `com.ufo.galaxy.phone`。如果两个版本都开启电脑连接，请为它们设置不同的监听端口。`--package` 用于 ADB 连接，不能与 `--url` 同用。
 
 CLI 会处理端口转发，无需照 MCP 步骤手工转发固定端口。拔插后先让同一台手机重新出现在 ADB 中；手机重启或电脑连接开关被关闭后，再运行 `connect`。
 
@@ -67,7 +67,7 @@ mika --url http://PHONE:8765 --token-file /path/to/private-token-file doctor --j
 ```bash
 mika screen --device SERIAL --json
 # 并排安装的调试版
-mika screen --device SERIAL --package com.wangzan101.mika.dev --json
+mika screen --device SERIAL --package com.ufo.galaxy.phone.dev --json
 ```
 
 `screen` 经已授权的 ADB 以 shell 身份运行 Mika APK 里的读屏入口,读出各显示屏(包括 Mika 的虚拟屏)上可访问的窗口和控件树,每个窗口带 `display_id`。它用安卓公开的 `UiAutomation` 能力连接,并带 `FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`,读屏期间 Mika 的无障碍服务照常运行;系统自带的 `adb shell uiautomator dump` 用的是会压制其他无障碍服务的连接,会让 Mika 暂时断开,所以不要用它代替。系统给不出这种连接时直接报错,不退回会压制的方式。

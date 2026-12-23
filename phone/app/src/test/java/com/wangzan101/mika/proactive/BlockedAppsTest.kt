@@ -131,7 +131,7 @@ class BlockedAppsTest {
         assertTrue(BlockedApps.learnEligible("com.chat", setOf("com.chat"), emptySet()))
         assertFalse(BlockedApps.learnEligible("com.chat", setOf("com.chat"), setOf("com.chat")))
         assertFalse(BlockedApps.learnEligible("com.chat", emptySet(), emptySet()))
-        assertFalse(BlockedApps.learnEligible("com.wangzan101.mika", setOf("com.wangzan101.mika"), emptySet()))
+        assertFalse(BlockedApps.learnEligible("com.ufo.galaxy.phone", setOf("com.ufo.galaxy.phone"), emptySet()))
     }
 
     @Test fun blockingPurgesQueuedRecordsHintsAndEvents() = runTest {

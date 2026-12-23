@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 5295b43dceb0 -->
+<!-- translated-from: README.md @ cace81bcd7c3 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -139,7 +139,7 @@ Sau đó thử nói: "Đặt báo thức lúc 9:40 và 10:00 sáng mai".
 - **Mở rộng**: máy chủ MCP (Notion, GitHub và nhiều hơn nữa, có hướng dẫn thiết lập) và plugin; bot Feishu ([Feishu](../feishu.en.md)).
 - **Xem từng bước**: xem lại nó đã chạm và gõ gì ở mỗi bước; lượng token dùng theo ngày và theo nhà cung cấp.
 
-Mặc định Mika chạy ở **chế độ tự chủ** và tự làm hết; tắt nó trong Cài đặt › Điều khiển điện thoại thì Mika sẽ hỏi bạn trước khi thanh toán, gọi điện, gỡ hoặc đặt lại ứng dụng ([những việc Mika hỏi trước](../modes.en.md)). Chi tiết từng tính năng có trong [tính năng chi tiết](../features.en.md).
+Mặc định Mika sẽ hỏi bạn trước khi thanh toán, gọi điện, gỡ hoặc đặt lại ứng dụng; muốn Mika tự làm hết, hãy bật **chế độ tự chủ** trong Cài đặt › Điều khiển điện thoại ([những việc Mika hỏi trước](../modes.en.md)). Chi tiết từng tính năng có trong [tính năng chi tiết](../features.en.md).
 
 <details>
 <summary>Ứng dụng và trang web có sẵn kiến thức sử dụng tích hợp (không có trong danh sách vẫn dùng được)</summary>

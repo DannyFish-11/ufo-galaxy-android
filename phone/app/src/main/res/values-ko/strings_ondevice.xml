@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">기기 내 모델</string>
+    <string name="ondevice_about">인터넷이 없을 때 사용 · 약 %1$s</string>
+    <string name="ondevice_ready">설치됨 · 인터넷이 없으면 자동으로 사용</string>
+    <string name="ondevice_no_space">공간이 부족합니다. 약 %1$s 필요</string>
+    <string name="ondevice_failed">다운로드하지 못했습니다</string>
+    <string name="ondevice_delete_title">기기 내 모델을 삭제할까요?</string>
+    <string name="ondevice_delete_body">약 %1$s를 확보합니다. 삭제하면 인터넷이 없을 때 대화하거나 휴대폰을 조작할 수 없습니다.</string>
+    <string name="ondevice_metered_body">약 %1$s입니다. 지금 데이터 요금이 부과되는 네트워크(모바일 데이터, 핫스팟 등)에 연결되어 있습니다.</string>
+    <string name="ondevice_cannot_start">기기 내 모델을 시작하지 못했습니다. 메모리가 부족할 수 있으니 앱을 몇 개 닫고 다시 시도하세요.</string>
+</resources>

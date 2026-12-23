@@ -27,7 +27,7 @@ import uuid
 VERSION = "0.1.0"  # pyproject.toml reads its version from here
 API = "/api/v1"
 API_VERSION = 1
-DEFAULT_PACKAGE = "com.wangzan101.mika"
+DEFAULT_PACKAGE = "com.ufo.galaxy.phone"
 # Stable entry point kept in the APK for the CLI; internal classes behind it may move.
 SCREEN_INSPECT = "com.wangzan101.mika.shell.ScreenInspectMain"
 SCREEN_ERRORS = {

@@ -603,7 +603,8 @@ private fun MikaRoot(
     var sourceLegacyText by rememberSaveable { mutableStateOf<String?>(null) }
     val status by monitor.status.collectAsState()
     val roles by store.roles.collectAsState()
-    val hasMain = roles.hasMain
+    val onDeviceReady by store.onDevice.installed.collectAsState()
+    val hasMain = roles.hasMain || onDeviceReady
     val check = Prerequisites.check(status, hasMain)
     val app = context.applicationContext as MikaApp
     val personasOn = FeatureFlags.get(context).persona()

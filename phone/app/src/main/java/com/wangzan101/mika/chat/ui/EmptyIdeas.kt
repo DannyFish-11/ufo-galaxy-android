@@ -101,7 +101,7 @@ internal fun loadEmptyIdeas(context: Context, random: Random): List<Idea> {
 }
 
 /** Mika 自己(以及开发版、测试版)不算接示例的 App。 */
-private fun isOwn(context: Context, pkg: String) = pkg == context.packageName || pkg.startsWith("com.wangzan101.mika")
+private fun isOwn(context: Context, pkg: String) = pkg == context.packageName || com.wangzan101.mika.core.proactive.NoticeFilter.isSelf(pkg)
 
 private fun promoIcon(kind: ChatCopy.ExampleKind): ImageVector = when (kind) {
     ChatCopy.ExampleKind.Web -> MikaIcons.Star

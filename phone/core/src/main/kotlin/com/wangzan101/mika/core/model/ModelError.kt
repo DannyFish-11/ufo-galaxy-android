@@ -111,6 +111,14 @@ object ModelErrors {
     }
 
     /**
+     * 这会儿够不着那个模型:断网、代理连不上、服务端出错。只有这类才换到手机上自己的模型([ChatModel.onDevice]);
+     * Key 不对、额度用完、内容被拒这些要让用户看见,不能悄悄换成小模型蒙混过去。
+     * 模型组报「没人可用」多半是成员刚因断网进了冷却,也算。
+     */
+    fun unreachable(e: Throwable): Boolean =
+        (transient(e) && e !is ModelError.RateLimited) || e is ModelError.GroupUnavailable
+
+    /**
      * 这一次流式回复本身坏了:途中断开([ModelError.StreamCut]),或途中收到读不懂的内容([ModelError.BadResponse.inStream])。
      * 重试、换备援、熔断都把这两种当同一类。
      */

@@ -70,7 +70,7 @@ Add Mika as your MCP server (Streamable HTTP, also called "HTTP"). Full details:
 
 1. USB (if you can run commands):
    ```sh
-   adb shell sh /sdcard/Android/data/com.wangzan101.mika/files/connect-computer.sh
+   adb shell sh /sdcard/Android/data/com.ufo.galaxy.phone/files/connect-computer.sh
    adb forward tcp:8765 tcp:8765
    ```
    The JSON printed by the first command has the `url` (`http://127.0.0.1:8765/mcp`) and the token; use the port shown on the phone.

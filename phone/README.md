@@ -137,7 +137,7 @@ Then try saying: "Set alarms for 9:40 and 10:00 tomorrow morning".
 - **Extensions**: MCP servers (Notion, GitHub and more, with guided setup) and plugins; a Feishu bot ([Feishu](docs/feishu.en.md)).
 - **See every step**: replay what it tapped and typed at each step; token usage by day and by provider.
 
-By default Mika runs in **Autonomous mode** and just does everything; turn it off under Settings › Phone control and Mika checks with you first before paying, calling, or uninstalling and resetting apps ([what Mika asks first](docs/modes.en.md)). For the details of each feature, see [features in detail](docs/features.en.md).
+By default Mika checks with you first before paying, calling, or uninstalling and resetting apps; to have it just do everything, turn on **Autonomous mode** under Settings › Phone control ([what Mika asks first](docs/modes.en.md)). For the details of each feature, see [features in detail](docs/features.en.md).
 
 <details>
 <summary>Apps and websites with built-in usage knowledge (anything not listed still works)</summary>

@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 5295b43dceb0 -->
+<!-- translated-from: README.md @ cace81bcd7c3 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -139,7 +139,7 @@ Depois, experimente dizer: "Coloque alarmes para 9:40 e 10:00 amanhã de manhã"
 - **Extensões**: servidores MCP (Notion, GitHub e outros, com configuração guiada) e plugins; um bot do Feishu ([Feishu](../feishu.en.md)).
 - **Veja cada passo**: reveja o que ele tocou e digitou em cada etapa; uso de tokens por dia e por provedor.
 
-Por padrão o Mika fica no **modo autônomo** e faz tudo sozinho; desative-o em Configurações › Controle do celular e ele consulta você antes de pagar, ligar ou desinstalar e redefinir apps ([o que o Mika pergunta antes](../modes.en.md)). Para os detalhes de cada recurso, veja [recursos em detalhe](../features.en.md).
+Por padrão o Mika consulta você antes de pagar, ligar ou desinstalar e redefinir apps; para ele fazer tudo sozinho, ative o **modo autônomo** em Configurações › Controle do celular ([o que o Mika pergunta antes](../modes.en.md)). Para os detalhes de cada recurso, veja [recursos em detalhe](../features.en.md).
 
 <details>
 <summary>Apps e sites com conhecimento de uso embutido (o que não está na lista também funciona)</summary>

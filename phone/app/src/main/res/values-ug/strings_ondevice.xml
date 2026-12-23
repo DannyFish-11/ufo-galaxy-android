@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">تېلېفوندىكى مودېل</string>
+    <string name="ondevice_about">تور يوق چاغدا ئىشلىتىلىدۇ · تەخمىنەن %1$s</string>
+    <string name="ondevice_ready">ئورنىتىلدى · تور يوق چاغدا ئۆزلۈكىدىن ئىشلەيدۇ</string>
+    <string name="ondevice_no_space">بوشلۇق يېتەرلىك ئەمەس: تەخمىنەن %1$s كېرەك</string>
+    <string name="ondevice_failed">چۈشۈرەلمىدى</string>
+    <string name="ondevice_delete_title">تېلېفوندىكى مودېلنى ئۆچۈرەمسىز؟</string>
+    <string name="ondevice_delete_body">تەخمىنەن %1$s بوشايدۇ. تور يوق چاغدا Mika سۆھبەتلىشەلمەيدۇ ۋە تېلېفوننى باشقۇرالمايدۇ.</string>
+    <string name="ondevice_metered_body">تەخمىنەن %1$s. ھازىر ئېقىم بويىچە ھەق ئالىدىغان تورغا ئۇلانغان (مەسىلەن كۆچمە سانلىق مەلۇمات).</string>
+    <string name="ondevice_cannot_start">تېلېفوندىكى مودېل قوزغالمىدى. ئىچكى ساقلىغۇچ يېتىشمەسلىكى مۇمكىن: بىر نەچچە ئەپنى تاقاپ قايتا سىناڭ.</string>
+</resources>

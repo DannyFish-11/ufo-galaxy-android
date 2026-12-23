@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">Model di ponsel</string>
+    <string name="ondevice_about">Dipakai saat tidak ada internet · sekitar %1$s</string>
+    <string name="ondevice_ready">Terpasang · dipakai saat tidak ada internet</string>
+    <string name="ondevice_no_space">Ruang tidak cukup: perlu sekitar %1$s</string>
+    <string name="ondevice_failed">Gagal mengunduh</string>
+    <string name="ondevice_delete_title">Hapus model di ponsel?</string>
+    <string name="ondevice_delete_body">Mengosongkan sekitar %1$s. Tanpa internet, Mika tidak bisa mengobrol atau mengoperasikan ponsel.</string>
+    <string name="ondevice_metered_body">Sekitar %1$s. Anda memakai jaringan berbayar per kuota (seperti data seluler atau hotspot).</string>
+    <string name="ondevice_cannot_start">Model di perangkat tidak bisa dijalankan. Memori mungkin kurang: tutup beberapa aplikasi lalu coba lagi.</string>
+</resources>

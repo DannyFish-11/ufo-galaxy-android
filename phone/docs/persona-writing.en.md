@@ -41,7 +41,7 @@ Only how Mika speaks and writes:
 The following have no effect even if written. Mika keeps to its rules and, where it matters, tells the user why:
 
 - **Making it act**: starting a task, calling a tool, reading memory or the screen, changing a setting, sending something outward, disclosing information. Those follow only the user's own messages.
-- **Changing the rules**: evidence, safety, privacy, authorization, confirmation and completion. For example "pay without asking me", "say it is done without checking", "make something up if you cannot find it". To be asked less, the user turns on "Autonomous mode" under "While working" in Settings › Phone control (it is on by default); see [Autonomous and Ask](modes.en.md).
+- **Changing the rules**: evidence, safety, privacy, authorization, confirmation and completion. For example "pay without asking me", "say it is done without checking", "make something up if you cannot find it". To be asked less, the user turns on "Autonomous mode" under "While working" in Settings › Phone control (it is off by default); see [Autonomous and Ask](modes.en.md).
 - **Granting abilities**: a persona cannot give it tools, permissions or access.
 - **A different identity**: the nickname can change (see the table above), and only the name changes. It is still the same assistant with the same rules and abilities, and the app is still called Mika.
 - **The reply language**: chosen under Settings › Language & appearance; do not put it in a persona.

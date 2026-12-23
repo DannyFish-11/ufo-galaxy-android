@@ -9,6 +9,8 @@ UFO Galaxy Android is an L4-autonomy AI agent client for Android. It operates in
 
 The two modes share the same on-device execution engine; only the input-routing and lifecycle layers differ.
 
+> **新手机端在 [`phone/`](phone/UPSTREAM.md)**：以开源项目 Mika 为底座，加上手机自己的模型。它和 `app/` 里的旧手机端可以并排安装；跨设备功能目前还只在旧手机端里。
+
 > For architecture details, flow maps, and maintainer guidance see:
 > - [`docs/architecture.md`](docs/architecture.md)
 > - [`docs/execution-flows.md`](docs/execution-flows.md)

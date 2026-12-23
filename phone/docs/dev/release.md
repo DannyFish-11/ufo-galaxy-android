@@ -58,7 +58,7 @@ mikaOldStoreFile=/Users/<you>/.mika-signing/mika-old-debug.keystore
 ### 验证
 
 - **签名**：`apksigner verify -v --print-certs <包>`，应看到用 v3 校验通过、证书是发布密钥。
-- **覆盖升级**：在装着旧版的模拟器上 `adb install -r <包>`，应安装成功，`firstInstallTime` 不变。`dumpsys package com.wangzan101.mika` 的 `past signatures` 里应同时有新旧两个证书。
+- **覆盖升级**：在装着旧版的模拟器上 `adb install -r <包>`，应安装成功，`firstInstallTime` 不变。`dumpsys package com.ufo.galaxy.phone` 的 `past signatures` 里应同时有新旧两个证书。
 
 ### 换钥后的一次性影响
 

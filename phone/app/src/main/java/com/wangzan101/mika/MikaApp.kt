@@ -225,6 +225,9 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     /** 本机的 token 用量账本:经模型配置建出的每个模型的每次调用都记在这里。 */
     val usage: UsageLedger by lazy { UsageLedger(java.io.File(filesDir, "usage-v1.json")) }
 
+    /** 手机自己的模型:文件(下载、删除)和拉起它的运行时。 */
+    val onDevice by lazy { com.wangzan101.mika.ondevice.OnDeviceRuntime.create(this, scope) }
+
     /** 模型配置与 Key;建出的模型都套上计量,记到 [usage]。 */
     override val providers: ProviderStore by lazy {
         ProviderStore.create(this, usage, "Mika/${BuildConfig.VERSION_NAME}",
@@ -235,6 +238,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                     com.wangzan101.mika.voice.model.VoiceModelEnvironment.referencedThinkConfigIds(this)
             },
         ).also { store ->
+            store.onDevice = onDevice.second
             voiceSettings.reconcileTtsChoice(store)
             scope.launch(Dispatchers.Main.immediate) {
                 store.providers.collect { voiceSettings.reconcileTtsChoice(store) }

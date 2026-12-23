@@ -35,6 +35,9 @@ class RetryingChatModel(
     override val name: String
         get() = models.first().name
 
+    override val onDevice: Boolean
+        get() = models.first().onDevice
+
     override suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply =
         attempt(system, messages, tools, onText = null)
 
@@ -52,7 +55,11 @@ class RetryingChatModel(
             val model = models[index]
             // 主模型看原样的上文;换到备援时它读不懂别家的私有字段,原样发过去常被直接拒绝
             val view = if (index == 0) messages else stripForeignPrivate(messages)
-            val again = ModelRetry(retry, hasNext = index < models.lastIndex)
+            val again = when (models.getOrNull(index + 1)?.onDevice) {
+                // 后面只剩手机上自己的模型:重试一次就换过去;限流照旧等,不算有得换
+                true -> ModelRetry(retry, maxRetries = minOf(retry.maxRetries, Failover.RETRIES_BEFORE_ON_DEVICE))
+                else -> ModelRetry(retry, hasNext = index < models.lastIndex)
+            }
             while (true) {
                 try {
                     ModelRetry.beforeSend(model.name)
@@ -71,7 +78,7 @@ class RetryingChatModel(
         val skipped = ArrayList<Int>()
         for (index in models.indices) {
             // 这个模型还在限流冷却、要等的超过换模型的门槛,后面有不用等这么久的:先问后面的
-            if (ModelRetry.skipCooling(models[index].name, models.drop(index + 1).map { it.name })) {
+            if (ModelRetry.skipCooling(models[index].name, models.drop(index + 1).filterNot { it.onDevice }.map { it.name })) {
                 skipped += index
                 continue
             }
@@ -80,8 +87,9 @@ class RetryingChatModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                last = e
-                if (index == models.lastIndex || !canFailover(e)) break
+                // 手机自己的模型也没答出来:照原来连不上的那个错报,用户才知道是网络的事
+                if (last == null || !models[index].onDevice) last = e
+                if (index == models.lastIndex || !canFailover(e, models[index + 1])) break
             }
         }
         // 后面的都没答出来:回头等跳过的模型冷却完再问,和没跳过时一样每个模型都问到
@@ -92,7 +100,7 @@ class RetryingChatModel(
                 throw e
             } catch (e: Exception) {
                 last = e
-                if (!canFailover(e)) break
+                if (!canFailover(e, null)) break
             }
         }
         throw last ?: IllegalStateException("RetryingChatModel has no models")
@@ -110,8 +118,9 @@ class RetryingChatModel(
             }
         }
 
-    private fun canFailover(e: Throwable): Boolean =
+    private fun canFailover(e: Throwable, next: ChatModel?): Boolean = (
         FailoverPolicy.canFailover(e) ||
             e is ModelError.GroupExhausted ||
             e is ModelError.GroupUnavailable
+        ) && (next == null || e !is ModelError || Failover.mayTake(e, next))
 }

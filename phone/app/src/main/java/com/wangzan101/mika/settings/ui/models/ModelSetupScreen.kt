@@ -467,7 +467,7 @@ fun ModelSetupScreen(
             if (ui.chatGptWelcome) ChatGptWelcome(vm::dismissChatGptWelcome)
             BackHandler(onBack = onBack)
             ModelSetupContent(ui, onboarding, actions, voiceChoice = voiceChoice, readAloudOn = voiceState?.enabled ?: false,
-                liveVoiceCatalog = liveVoiceCatalog, onBack = onBack)
+                liveVoiceCatalog = liveVoiceCatalog, onDevice = (context.applicationContext as? MikaApp)?.onDevice?.first, onBack = onBack)
         }
     }
     }
@@ -596,7 +596,7 @@ class ModelSetupActions(
 fun ModelSetupContent(
     ui: ModelSetupUi, onboarding: Boolean, actions: ModelSetupActions,
     voiceChoice: VoiceChoice? = null, readAloudOn: Boolean = false,
-    liveVoiceCatalog: VoiceCatalogSnapshot? = null, onBack: () -> Unit,
+    liveVoiceCatalog: VoiceCatalogSnapshot? = null, onDevice: com.wangzan101.mika.ondevice.OnDeviceFiles? = null, onBack: () -> Unit,
 ) {
     val c = MikaTheme.colors
     // 表单收起(测试通过存好了,或取消)后页面上没有要打字的地方,顺手收起键盘
@@ -659,6 +659,7 @@ fun ModelSetupContent(
                         VoiceCatalogSection(actions.openVoiceCatalog)
                     }
                     WebSearchSection(actions.openWebSearch)
+                    onDevice?.let { OnDeviceSection(it) }
                     // 不设也能正常用的调法(轻量模型、思考强度、上下文、备用模型、模型组、决策模型)收在一页里
                     GroupCard {
                         ListRow(MikaIcons.Sliders, stringResource(R.string.models_advanced), stringResource(R.string.models_advanced_sub),

@@ -48,7 +48,7 @@
 
 1. **开发阶段关掉了最终核查**(用户决定:开发阶段保持关闭)。`app/task/RunAgentStage.kt` 和 `app/task/RunToolStage.kt` 里 `reviewFinalAnswer = false`:
    - 回答一律记为「未核实」;学习看的是交出回答后的结局判定(`LearnGate`,见 architecture §3「结果判定」),不再看核查,所以技能草稿、App 知识、经验路线、试用转正式照常发生;核查以后打开了,跑过却没通过的照样挡住;
-   - 风险审批(见 architecture §4):按全局的询问 / 自主(默认自主,见 architecture §4):询问时花钱的一步,以及工具自己声明要确认的动作(打电话、卸载 App、清 App 数据,见用户文档 modes.md)要同意;自主时都不拦,`ConfirmDecision.judge` 开头的提前返回排在「不对 Mika 自己动手」(`ownApp`)检查之前;
+   - 风险审批(见 architecture §4):按全局的询问 / 自主(默认询问,见 architecture §4):询问时花钱的一步,以及工具自己声明要确认的动作(打电话、卸载 App、清 App 数据,见用户文档 modes.md)要同意;自主时都不拦,`ConfirmDecision.judge` 开头的提前返回排在「不对 Mika 自己动手」(`ownApp`)检查之前;
 2. **崩溃恢复的保护不全**:中断了的运行的善后(补送结果、告知用户、往对话记一轮「任务中断」)由 `RunRecovery`(`app/task/RunRecovery.kt`)做:进程被杀后用户一打开 App(`MikaApp.onCreate`)就能收到「已中断」,任务服务被销毁而进程还在时(`TaskService.onDestroy`)当场告知;是否告知过看送达账本,每个中断的运行只告知一次。连着崩的保护有了(`diag/CrashGuard.kt`,12-07):启动时数最近 10 分钟里算作出错的崩溃,到了 3 次(`CrashRecords.inCrashLoop`),这次启动就不自动拉起渠道和主动能力,开机后也不自动重新监听电脑连接,用户亲手打开 Mika 时再补上(`MikaApp.resumeSkippedAutoStart`)。从中间续跑不做(屏幕状态回不去),只做「中断 → 告知 → 用户重新发起」。
 3. **网页只读脚本的待办**(`core/cap/web/ReadScript.kt`,审查提出,暂不做):
    - 判断「是不是秘密输入框」只看只读环境建起之后的变化,在那之前就被改成 text 的密码框认不出。考虑和页面脚本共用一份「曾是密码框」的记号。

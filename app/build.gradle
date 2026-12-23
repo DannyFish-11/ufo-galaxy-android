@@ -251,7 +251,7 @@ android {
     }
 }
 
-apply from: 'llama-server.gradle'
+apply from: '../phone/app/llama-server.gradle'
 
 dependencies {
     // Kotlin

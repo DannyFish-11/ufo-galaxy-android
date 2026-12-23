@@ -13,7 +13,7 @@ class ApprovalStoreTest {
 
     @Test fun unreadableFileFallsBackToTheDefault() {
         val f = tmp.root.resolve("a.json").apply { writeText("{not json") }
-        assertTrue(ApprovalStore(f).autonomous.value)
+        assertFalse(ApprovalStore(f).autonomous.value)
     }
 
     @Test fun olderFilesKeepTheirAutonomousSwitch() {
@@ -26,12 +26,12 @@ class ApprovalStoreTest {
         assertFalse("mode" in f.readText() || "grants" in f.readText())
     }
 
-    /** 从询问开始的一份(默认是自主,这几条测的是换开关时各任务怎么跟)。 */
+    /** 从询问开始的一份(这几条测的是换开关时各任务怎么跟)。 */
     private fun control() = ApprovalControl(ApprovalStore(tmp.root.resolve("a.json"))).also { it.setAutonomous(false) }
 
-    @Test fun autonomousIsOnByDefaultAndAChoiceSurvivesARestart() {
+    @Test fun asksByDefaultAndAChoiceSurvivesARestart() {
         val f = tmp.root.resolve("a.json")
-        assertTrue(ApprovalStore(f).autonomous.value)
+        assertFalse(ApprovalStore(f).autonomous.value)
         ApprovalControl(ApprovalStore(f)).setAutonomous(false)
         val again = ApprovalStore(f)
         assertFalse(again.autonomous.value)

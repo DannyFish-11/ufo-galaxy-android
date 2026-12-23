@@ -61,7 +61,7 @@ jobs:
       - name: Compile sources
         run: ./gradlew :app:compileDebugKotlin
 
-      # 手机本地推理进程(app/llama-server.gradle):从钉死的源码编两份,头一次十来分钟,之后用缓存。
+      # 手机本地推理进程(phone/app/llama-server.gradle):从钉死的源码编两份,头一次十来分钟,之后用缓存。
       # ubuntu-latest 自带 NDK(ANDROID_NDK_HOME)、CMake;Ninja 没有时装一个。
       - name: Cache llama-server build
         uses: actions/cache@v4
@@ -69,7 +69,7 @@ jobs:
           path: |
             app/build/llama
             app/build/generated/llama
-          key: llama-server-${{ runner.os }}-${{ hashFiles('app/llama-server.gradle') }}
+          key: llama-server-${{ runner.os }}-${{ hashFiles('phone/app/llama-server.gradle') }}
 
       - name: Build llama-server
         run: |

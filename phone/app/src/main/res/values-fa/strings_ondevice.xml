@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">مدل روی گوشی</string>
+    <string name="ondevice_about">بدون اینترنت به کار می‌رود · حدود %1$s</string>
+    <string name="ondevice_ready">نصب شده · وقتی اینترنت نباشد خودکار به کار می‌افتد</string>
+    <string name="ondevice_no_space">فضا کافی نیست: حدود %1$s لازم است</string>
+    <string name="ondevice_failed">دانلود نشد</string>
+    <string name="ondevice_delete_title">مدل روی گوشی حذف شود؟</string>
+    <string name="ondevice_delete_body">حدود %1$s آزاد می‌شود. بدون اینترنت، Mika نمی‌تواند گفتگو کند یا با گوشی کار کند.</string>
+    <string name="ondevice_metered_body">حدود %1$s. به شبکه‌ای با حجم محدود وصل هستید (مثل دادهٔ همراه یا هات‌اسپات).</string>
+    <string name="ondevice_cannot_start">مدل روی دستگاه اجرا نشد. شاید حافظه کم باشد: چند برنامه را ببندید و دوباره امتحان کنید.</string>
+</resources>

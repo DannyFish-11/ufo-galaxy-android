@@ -1,0 +1,24 @@
+# 这个目录从哪来
+
+新的手机端以开源项目 Mika 为底座:<https://github.com/wangzan101/Mika>,Apache-2.0,原样引入 v0.1.72(提交 `cf4a1ee`)。
+许可证和署名在 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[licenses/](licenses/)。引入时没带的只有它的 `.github/`,以及 `docs/design/prototypes/` 里四份体积大的草图(`2026-11-25-empty-chat-greeting.html`、`2026-11-25-empty-chat-ideas.html`、`2026-12-12-visual-pass.html`、`readme-draft/`)。
+
+## 我们改了什么
+
+| 改动 | 位置 |
+|---|---|
+| 手机自己的模型:没网、或没配别的模型时,聊天和操作手机都由它来。只在连不上时才换过去,密钥错、额度用完不换;网络回来自动换回 | `core/agent/ondevice/`、`Failover`、`ModelCaller`、`RetryingChatModel`;App 侧 `ondevice/`、模型页的一行 |
+| 推理程序 `llama-server` 在打包时从钉死版本的 llama.cpp 编出来 | `app/llama-server.gradle`(旧手机端也引用它) |
+| 付款、打电话、卸载清空默认先问人 | `ApprovalStore` |
+| 应用编号 `com.ufo.galaxy.phone`、名字 Galaxy,和旧手机端并排装 | `app/build.gradle.kts` |
+| 更新和反馈指向我们自己的仓库,不会把原版当更新装上来;离线语音包仍用原项目发布的 | `MikaLinks`、`DownloadUrls` |
+
+## 还没换掉的
+
+- 我们还没有发布过安装包。`docs/` 里从 Releases 下载、`pipx install` 的步骤仍指向原项目,照着做装上的是原版 Mika;装这一份要自己构建:`./gradlew :app:assembleDebug`,产物在 `app/build/outputs/apk/debug/`。
+- 界面里的文字、小应用的内部地址和代码包名仍叫 Mika。
+- 跨设备(配对、共享上下文、互传文件)还在旧手机端 `../app/`,没搬过来。
+
+## 跟上游的新版本
+
+代码包名没改,方便合并:取上游两个版本之间的差异,`git apply --directory=phone --3way`。

@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 5295b43dceb0 -->
+<!-- translated-from: README.md @ cace81bcd7c3 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="Mika" width="88" />
@@ -139,7 +139,7 @@ Lalu coba ucapkan: "Pasang alarm jam 9.40 dan 10.00 besok pagi".
 - **Ekstensi**: server MCP (Notion, GitHub, dan lainnya, dengan penyiapan terpandu) dan plugin; bot Feishu ([Feishu](../feishu.en.md)).
 - **Lihat setiap langkah**: putar ulang apa yang diketuk dan diketik di setiap langkah; penggunaan token per hari dan per penyedia.
 
-Secara bawaan Mika berjalan dalam **mode otonom** dan langsung mengerjakan semuanya; matikan di Pengaturan › Kontrol ponsel agar Mika bertanya dulu sebelum membayar, menelepon, atau mencopot dan mereset aplikasi ([apa yang Mika tanyakan dulu](../modes.en.md)). Detail setiap fitur ada di [fitur secara rinci](../features.en.md).
+Secara bawaan Mika bertanya dulu sebelum membayar, menelepon, atau mencopot dan mereset aplikasi; agar Mika langsung mengerjakan semuanya, nyalakan **mode otonom** di Pengaturan › Kontrol ponsel ([apa yang Mika tanyakan dulu](../modes.en.md)). Detail setiap fitur ada di [fitur secara rinci](../features.en.md).
 
 <details>
 <summary>Aplikasi dan situs web dengan pengetahuan penggunaan bawaan (yang tidak tercantum tetap bisa dipakai)</summary>

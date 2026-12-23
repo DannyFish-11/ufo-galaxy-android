@@ -1,5 +1,6 @@
 package com.wangzan101.mika.core.agent
 
+import com.wangzan101.mika.core.model.ChatModel
 import com.wangzan101.mika.core.model.ModelError
 import com.wangzan101.mika.core.model.ModelErrors
 
@@ -11,6 +12,15 @@ import com.wangzan101.mika.core.model.ModelErrors
  * (换个模型多半一样;上下文超长另有压缩处理),原样交出,失败说法和没有备援时一致。
  */
 internal object Failover {
+    /** 换到手机上自己的模型([nextOnDevice])之前同一个模型最多重试几次:断网时用户在等,不把退避走完。 */
+    const val RETRIES_BEFORE_ON_DEVICE = 1
+
+    /** 换到手机上自己的模型之后,隔这么久再问一次原来的:网络回来了就换回去,一次抖动不至于让余下的步都由小模型做。 */
+    const val BACK_ONLINE_PROBE_MS = 60_000L
+
+    /** 链上的下一个是手机上自己的模型时,只有够不着([ModelErrors.unreachable])才换。 */
+    fun mayTake(e: ModelError, next: ChatModel): Boolean = !next.onDevice || ModelErrors.unreachable(e)
+
     /**
      * [e] 是链上第 [fromIndex] 个模型失败的错误。返回下一个要试的下标，不换为 null。
      */

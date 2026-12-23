@@ -10,7 +10,7 @@ All of Mika's documentation lives here. If you're new, reading the "Getting star
 | --- | --- | --- |
 | [Models and sign-in](models.en.md) | Adding a model provider, signing in with an account, reasoning effort, models on your own computer or LAN | First thing after installing |
 | [Setting up phone control](setup-guide.en.md) | Pairing wireless debugging, accessibility, starting from a computer over USB, step by step | When you want Mika to operate phone apps; skip it if you only chat, browse and work with files |
-| [Autonomous and Ask](modes.en.md) | Autonomous mode (on by default) and which steps Mika checks with you first when it's off | Before you hand it real work |
+| [Autonomous and Ask](modes.en.md) | Which steps Mika checks with you first by default, and Autonomous mode, which skips the questions | Before you hand it real work |
 
 ## Using it
 

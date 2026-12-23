@@ -80,6 +80,9 @@ class ProviderStore(
     modelFactory: ((ProviderConfig, String?, ModelEndpoint?, ClientSetup) -> ChatModel)? = null,
 ) {
     internal val modelFactory: (ProviderConfig, String?, ModelEndpoint?, ClientSetup) -> ChatModel = modelFactory ?: ::buildModel
+    /** 手机自己的模型;App 启动时接上。 */
+    @Volatile var onDevice: OnDeviceChat = OnDeviceChat.None
+
     /** 每个 ChatGPT 服务商一份:同一时刻只有一个在换令牌。 */
     internal val chatGptTokens = mutableMapOf<String, ChatGptTokens>()
     /** 每个订阅账号一份,和 ChatGPT 一样同一时刻只有一个在换令牌。 */

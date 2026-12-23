@@ -33,10 +33,10 @@ class NoticeFilterTest {
     }
 
     @Test fun mikaItselfIsAlwaysDroppedEvenWhenWhitelisted() {
-        for (pkg in listOf("com.wangzan101.mika", "com.wangzan101.mika.dev", "com.wangzan101.mika.dev.test")) {
+        for (pkg in listOf("com.ufo.galaxy.phone", "com.ufo.galaxy.phone.dev", "com.ufo.galaxy.phone.dev.test")) {
             assertEquals(pkg, NoticeDecision.SelfPackage, decide(base.copy(packageName = pkg), whitelist = setOf(pkg)))
         }
-        assertTrue(NoticeFilter.isSelf("com.wangzan101.mika.dev"))
+        assertTrue(NoticeFilter.isSelf("com.ufo.galaxy.phone.dev"))
         assertEquals(false, NoticeFilter.isSelf("com.tencent.mm"))
     }
 

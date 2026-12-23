@@ -9,6 +9,16 @@ internal object ScreenElementTable {
 
     fun hasRows(screen: JsonObject) = screen["elements"] is JsonArray || screen[KEY] is JsonArray
 
+    /** 一份读屏结果里的元素,写成普通列表还是省地方的表([text])都认;只有差异、不是整屏的为 null。 */
+    fun rows(screen: JsonObject): List<JsonObject>? {
+        if ("base" in screen || screen["full"] == JsonPrimitive(false)) return null
+        (screen["elements"] as? JsonArray)?.let { return it.filterIsInstance<JsonObject>() }
+        return (screen[KEY] as? JsonArray)?.filterIsInstance<JsonObject>()?.flatMap { table ->
+            val columns = (table["columns"] as? JsonArray).orEmpty().map { it.jsonPrimitive.content }
+            (table["rows"] as? JsonArray).orEmpty().filterIsInstance<JsonArray>().map { JsonObject(columns.zip(it).toMap()) }
+        }
+    }
+
     fun text(result: JsonObject, enabled: Boolean): String {
         val raw = result.toString()
         if (!enabled || raw.length !in 180..2_000_000 || result["ok"] == JsonPrimitive(false)) return raw

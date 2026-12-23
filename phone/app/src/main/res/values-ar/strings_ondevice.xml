@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ondevice_title">نموذج على الهاتف</string>
+    <string name="ondevice_about">يُستخدم دون إنترنت · نحو %1$s</string>
+    <string name="ondevice_ready">مثبّت · يعمل تلقائيًا عند انقطاع الإنترنت</string>
+    <string name="ondevice_no_space">المساحة غير كافية: يلزم نحو %1$s</string>
+    <string name="ondevice_failed">تعذّر التنزيل</string>
+    <string name="ondevice_delete_title">حذف النموذج من الهاتف؟</string>
+    <string name="ondevice_delete_body">يوفّر نحو %1$s. دون إنترنت لن يستطيع Mika المحادثة أو تشغيل الهاتف.</string>
+    <string name="ondevice_metered_body">نحو %1$s. أنت على شبكة محدودة البيانات (مثل بيانات الجوال أو نقطة اتصال).</string>
+    <string name="ondevice_cannot_start">تعذّر تشغيل النموذج على الجهاز. قد تكون الذاكرة غير كافية: أغلق بعض التطبيقات ثم حاول مجددًا.</string>
+</resources>

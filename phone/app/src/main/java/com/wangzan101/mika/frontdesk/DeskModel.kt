@@ -17,7 +17,7 @@ import com.wangzan101.mika.voice.model.VoiceSelections
 
 /**
  * 前台(聊天和通话)用的思考模型:按「通话方式」里选的自定/轻/主模型及其备援链构建。
- * 选了轻模型但没配时退回主模型(并按开关带上主模型备援链)。主模型都没配或自定模型未配时返回 null。
+ * 选了轻模型但没配时退回主模型(并按开关带上主模型备援链)。主模型都没配或自定模型未配时用手机自己的模型,它也没装时返回 null。
  * 一律包一层 [RetryingChatModel]:一时的故障先在同一个模型上重试,再换备援,和任务主循环同一套规则;只有一个模型也重试。
  */
 fun deskModel(
@@ -49,7 +49,8 @@ internal fun resolveDeskModel(
     mainEffort: String? = null,
     effortCap: ((String?) -> String?)? = null,
 ): ChatModel? {
-    val models = resolveDeskModelList(store, selections, session, mainOverride, mainEffort, effortCap)
+    // 手机自己的模型垫在最后:连不上前面的、或一个都没配时由它来
+    val models = resolveDeskModelList(store, selections, session, mainOverride, mainEffort, effortCap) + listOfNotNull(store.onDevice.model())
     return if (models.isEmpty()) null else RetryingChatModel(models)
 }
 

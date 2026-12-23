@@ -140,6 +140,15 @@ Open **Context and compaction** for a role under **Settings › Model › Advanc
 
 The settings apply on the next task and are shared by roles using the same provider and model. Choose **Reset** and save to restore both defaults. If reselecting a model gives it a smaller window, the effective trigger stays within its new bounds. A window override sets the local budget. The provider still enforces its own context limit.
 
+## On-device model (works offline)
+
+Tap “On-device model” under Settings › Model to download it, about 2 GB; Mika asks first on mobile data or a hotspot. Tap it again to delete it. It runs on the phone: chats and screen content never leave it, and it costs nothing.
+
+- **When it's used**: with no other model set up, it handles both chat and phone control. With another model set up, it only takes over when there's no network or the provider can't be reached, and hands back once the network returns. A wrong key, used-up quota or a rate limit doesn't switch; you're told the reason as usual.
+- **What it can do**: chat, open apps, tap, type, scroll and go back. It is much weaker than online models and suits short tasks. Titles, memory, web search and making files don't use it. Steps that need your approval, like paying or calling, still ask first.
+- **Which phones**: 64-bit ARM with a fairly recent processor (roughly mid-range or better since 2018); 8 GB of memory or more is safer. Phones that can't run it don't show the row. It starts when needed and stops after five idle minutes to give the memory back.
+- **Where it comes from**: HuggingFace, or the community mirror hf-mirror.com (run by a third party) when that can't be reached. Size and checksum are verified after download; a mismatch is never installed.
+
 ## Models on your own computer or LAN
 
 When adding a provider choose "Local models" or "Custom endpoint"; the base URL may start with `http://`, e.g. `http://192.168.1.10:11434/v1` (with the phone on the same Wi-Fi). Local and LAN addresses show no warning; an unencrypted address outside your LAN shows a short warning, since your API key and chats could be seen by others on the network. Use `https://` when you can.
