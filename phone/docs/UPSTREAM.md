@@ -1,7 +1,7 @@
 # 这个目录从哪来
 
 新的手机端以开源项目 Mika 为底座:<https://github.com/wangzan101/Mika>,Apache-2.0,原样引入 v0.1.72(提交 `cf4a1ee`)。
-许可证和署名在 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[licenses/](licenses/)。引入时没带的只有它的 `.github/`,以及 `docs/design/prototypes/` 里四份体积大的草图(`2026-11-25-empty-chat-greeting.html`、`2026-11-25-empty-chat-ideas.html`、`2026-12-12-visual-pass.html`、`readme-draft/`)。
+许可证和署名在 [LICENSE](../LICENSE)、[NOTICE](../NOTICE)、[licenses/](../licenses/)。引入时没带的只有它的 `.github/`,以及 `docs/design/prototypes/` 里四份体积大的草图(`2026-11-25-empty-chat-greeting.html`、`2026-11-25-empty-chat-ideas.html`、`2026-12-12-visual-pass.html`、`readme-draft/`)。
 
 ## 我们改了什么
 
@@ -17,7 +17,7 @@
 
 - 我们还没有发布过安装包。`docs/` 里从 Releases 下载、`pipx install` 的步骤仍指向原项目,照着做装上的是原版 Mika;装这一份要自己构建:`./gradlew :app:assembleDebug`,产物在 `app/build/outputs/apk/debug/`。
 - 界面里的文字、小应用的内部地址和代码包名仍叫 Mika。
-- 跨设备(配对、共享上下文、互传文件)还在旧手机端 `../app/`,没搬过来。
+- 跨设备(配对、共享上下文、互传文件)还在旧手机端（仓库根的 `app/`）,没搬过来。
 
 ## 跟上游的新版本
 
