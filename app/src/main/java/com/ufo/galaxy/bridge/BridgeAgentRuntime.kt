@@ -109,6 +109,20 @@ class BridgeAgentRuntime(
         return true
     }
 
+    private val waitingForCenter = mutableListOf<Pair<String, JsonObject>>()
+
+    /** 上一个进程没做完、接着做完了的那件事:结果按原来的号交给中心。中心还没把 Agent 派回来就先留着。 */
+    @Synchronized
+    fun finishGoal(taskId: String, result: JsonObject) {
+        if (installed) emit(A2A.Kind.DELEGATE_RESULT, result, taskId = taskId) else waitingForCenter += taskId to result
+    }
+
+    @Synchronized
+    private fun handOver() {
+        waitingForCenter.forEach { (taskId, result) -> emit(A2A.Kind.DELEGATE_RESULT, result, taskId = taskId) }
+        waitingForCenter.clear()
+    }
+
     /** 重新登记后补发还没确认的(按序号)。返回补发了几条。 */
     fun resendUnacked(): Int = link?.unacked()?.count { send(it.toAipFrame(deviceId()).toString()) } ?: 0
 
@@ -139,6 +153,7 @@ class BridgeAgentRuntime(
                     put("resumed", resumed)
                 }, traceId = env.traceId)
                 host.handoffContext(resumed)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it, traceId = env.traceId) }
+                handOver()
             }
             A2A.Kind.CONVERSATION -> {
                 val text = str(env.body, "text")

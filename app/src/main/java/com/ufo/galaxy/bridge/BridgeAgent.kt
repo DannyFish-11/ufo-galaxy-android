@@ -6,6 +6,7 @@ import com.ufo.galaxy.dialogue.spoken
 import com.ufo.galaxy.history.SessionHistorySummary
 import com.ufo.galaxy.local.LocalLoopExecutor
 import com.ufo.galaxy.local.LocalLoopOptions
+import com.ufo.galaxy.local.LocalLoopResult
 import com.ufo.galaxy.loop.LoopStatus
 import com.ufo.galaxy.network.GalaxyWebSocketClient
 import com.ufo.galaxy.runtime.SourceRuntimePosture
@@ -65,6 +66,22 @@ object BridgeAgent {
         if (runtime?.say(text) != true) return false
         dialogue?.add(PhoneDialogue.ROLE_USER, text, shared = true)
         return true
+    }
+
+    /** 中心交来的、上一个进程没做完的那件事有了结果([result] 为空 = 没接着做,原因在 [why])。 */
+    fun finishGoal(taskId: String, result: LocalLoopResult?, why: String) {
+        runtime?.finishGoal(taskId, result?.let(::report) ?: buildJsonObject { put("success", false); put("error", why) })
+    }
+
+    private fun report(r: LocalLoopResult): JsonObject = buildJsonObject {
+        put("success", r.isSuccess)
+        put("status", r.status)
+        put("steps", r.stepCount)
+        put("summary", r.spoken())
+        // 模型看着屏幕说办完了才算核对过;步骤走完了没人看过结果的,中心别当成一定做成了
+        put("confirmed", r.isConfirmed)
+        r.stopReason?.let { put("stop_reason", it) }
+        r.error?.let { put("error", it) }
     }
 
     @Volatile
@@ -161,19 +178,9 @@ object BridgeAgent {
                         }
                     }
                     val result = try {
-                        val r = executor.execute(
-                            LocalLoopOptions(goal, sourceRuntimePosture = SourceRuntimePosture.JOIN_RUNTIME, constraints = constraints)
-                        )
-                        buildJsonObject {
-                            put("success", r.isSuccess)
-                            put("status", r.status)
-                            put("steps", r.stepCount)
-                            put("summary", r.spoken())
-                            // 模型看着屏幕说办完了才算核对过;步骤走完了没人看过结果的,中心别当成一定做成了
-                            put("confirmed", r.isConfirmed)
-                            r.stopReason?.let { put("stop_reason", it) }
-                            r.error?.let { put("error", it) }
-                        }
+                        report(executor.execute(
+                            LocalLoopOptions(goal, sourceRuntimePosture = SourceRuntimePosture.JOIN_RUNTIME, constraints = constraints, taskId = taskId)
+                        ))
                     } catch (e: Exception) {
                         Log.w(TAG, "delegated goal failed: ${e.message}")
                         buildJsonObject { put("success", false); put("error", e.message ?: "local loop failed") }

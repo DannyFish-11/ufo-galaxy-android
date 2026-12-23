@@ -1,5 +1,7 @@
 package com.ufo.galaxy
 
+import android.os.SystemClock
+import android.annotation.SuppressLint
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -31,6 +33,7 @@ import com.ufo.galaxy.local.DefaultLocalLoopExecutor
 import com.ufo.galaxy.local.DefaultLocalLoopReadinessProvider
 import com.ufo.galaxy.local.LocalLoopExecutor
 import com.ufo.galaxy.local.LocalLoopReadinessProvider
+import com.ufo.galaxy.loop.CarryOn
 import com.ufo.galaxy.loop.ExecutorBridge
 import com.ufo.galaxy.loop.LocalPlanner
 import com.ufo.galaxy.loop.LoopController
@@ -61,6 +64,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
@@ -216,6 +220,12 @@ class UFOGalaxyApplication : Application() {
         /** 整段目标的本地循环(不含对话);中心经桥接 Agent 交来的事走这里。 */
         lateinit var goalLoopExecutor: LocalLoopExecutor
             private set
+
+        /** 做到一半的事,记在盘上。 */
+        lateinit var carryOn: CarryOn
+            private set
+
+        private const val READY_WAIT_MS = 120_000L
 
         /** 手机手里的那份对话上下文,主界面、悬浮窗、桥接 Agent 用同一个。 */
         lateinit var phoneDialogue: PhoneDialogue
@@ -405,6 +415,9 @@ class UFOGalaxyApplication : Application() {
         com.ufo.galaxy.phone.PhoneCommands.install(webSocketClient, this, applicationScope) {
             localLoopReadinessProvider.getReadiness().whyNotWholeGoals()
         }
+        com.ufo.galaxy.phone.PhoneFiles.install(webSocketClient, this, applicationScope)
+        // 上次做到一半被系统杀掉的事接着做
+        applicationScope.launch(Dispatchers.IO) { pickUpUnfinished() }
         // 中心智能体问人:弹通知、把人点的选项回给中心(手机声明了能回答提问,见 PhoneSelfDescription)
         com.ufo.galaxy.phone.PhoneDecisions.install(webSocketClient, this)
         // 手机自己操作屏幕时,通知栏里有一个停止
@@ -418,6 +431,39 @@ class UFOGalaxyApplication : Application() {
         }
         
         Log.i(TAG, "UFO Galaxy Application 初始化完成")
+    }
+
+    private suspend fun pickUpUnfinished() {
+        if (carryOn.left.isEmpty()) return
+        val fx = com.ufo.galaxy.phone.AndroidPhoneEffects(this)
+        carryOn.pickUp(
+            closedByPerson = closedByPerson(),
+            whyNot = {
+                // 无障碍服务和本地模型要一会儿才回来
+                var why = localLoopReadinessProvider.getReadiness().whyNotWholeGoals()
+                val giveUp = SystemClock.elapsedRealtime() + READY_WAIT_MS
+                while (why != null && SystemClock.elapsedRealtime() < giveUp) {
+                    delay(2_000)
+                    why = localLoopReadinessProvider.getReadiness().whyNotWholeGoals()
+                }
+                why
+            },
+            run = goalLoopExecutor::execute,
+            tell = { text ->
+                phoneDialogue.add(PhoneDialogue.ROLE_ASSISTANT, text, shared = false)
+                runCatching { fx.notify("Galaxy", text) }
+            },
+            toCenter = com.ufo.galaxy.bridge.BridgeAgent::finishGoal,
+        )
+    }
+
+    /** 上一个进程是不是人关掉的(设置里强行停止、从最近任务里划掉)。Android 11 以下问不到,按不是算。 */
+    private fun closedByPerson(): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return false
+        val last = getSystemService(android.app.ActivityManager::class.java)
+            ?.getHistoricalProcessExitReasons(null, 0, 1)?.firstOrNull() ?: return false
+        return last.reason == android.app.ApplicationExitInfo.REASON_USER_REQUESTED ||
+            last.reason == android.app.ApplicationExitInfo.REASON_USER_STOPPED
     }
 
     override fun onTerminate() {
@@ -819,9 +865,17 @@ class UFOGalaxyApplication : Application() {
         // Build LocalLoopConfig from the effective settings authority so that runtime
         // planner/grounding parameters reflect the full configuration hierarchy.
         localLoopConfig = LocalLoopConfig.from(appSettings)
+        val unfinished = getSharedPreferences("ufo_galaxy_unfinished", Context.MODE_PRIVATE)
+        carryOn = CarryOn(object : CarryOn.Store {
+            override fun load(): String? = unfinished.getString("items", null)
+
+            @SuppressLint("ApplySharedPref") // 要当场落盘:下一刻进程可能就没了
+            override fun save(text: String) { unfinished.edit().putString("items", text).commit() }
+        })
         goalLoopExecutor = DefaultLocalLoopExecutor(
             loopController = loopController,
             readinessProvider = localLoopReadinessProvider,
+            carryOn = carryOn,
             onFinished = { sessionHistoryStore.save(it) }
         )
         val dialoguePrefs = getSharedPreferences("ufo_galaxy_dialogue", Context.MODE_PRIVATE)

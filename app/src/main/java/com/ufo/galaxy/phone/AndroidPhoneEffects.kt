@@ -29,6 +29,7 @@ import androidx.core.content.ContextCompat
 import com.ufo.galaxy.R
 import com.ufo.galaxy.UFOGalaxyApplication
 import com.ufo.galaxy.nlp.AppAliasRegistry
+import com.ufo.galaxy.perception.AccessibilityUiSnapshotProvider
 import com.ufo.galaxy.phone.PhoneActionCatalog.Need
 import com.ufo.galaxy.service.HardwareKeyListener
 import java.io.ByteArrayOutputStream
@@ -54,6 +55,7 @@ class AndroidPhoneEffects(private val context: Context) : PhoneEffects {
         Need.LOCATION -> granted(Manifest.permission.ACCESS_FINE_LOCATION) || granted(Manifest.permission.ACCESS_COARSE_LOCATION)
         Need.CONTACTS -> granted(Manifest.permission.READ_CONTACTS)
         Need.CALENDAR -> granted(Manifest.permission.READ_CALENDAR)
+        Need.ACCESSIBILITY -> HardwareKeyListener.instance != null
         Need.SCREEN -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && HardwareKeyListener.instance != null
     }
 
@@ -240,6 +242,28 @@ class AndroidPhoneEffects(private val context: Context) : PhoneEffects {
         }
         askToTap(app)
         return AppOpened.WAITING_FOR_TAP
+    }
+
+    // ── 屏幕、文件 ──────────────────────────────────────────────────────────
+
+    override fun readScreen() = AccessibilityUiSnapshotProvider().capture()
+
+    override fun saveFile(order: FileRelay.Order) = PhoneFiles.save(order)
+
+    override fun askForFile(transferId: String) {
+        val pick = Intent(context, SendFileActivity::class.java).putExtra(SendFileActivity.EXTRA_TRANSFER, transferId)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        // 同一单重发一遍时换掉原来那条通知,不叠一条
+        val id = transferId.hashCode()
+        val tap = PendingIntent.getActivity(context, id, pick, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        post("智能体想要手机上的一个文件", "点这里选一个,选好就发到电脑", UFOGalaxyApplication.CHANNEL_ALERTS, tap, id)
+    }
+
+    /** 文件收好了 / 发走了;[open] 给了就点通知打开它。 */
+    fun tellAboutFile(title: String, text: String, open: Intent?) {
+        val id = NEXT_ID.incrementAndGet()
+        val tap = open?.let { PendingIntent.getActivity(context, id, it, PendingIntent.FLAG_IMMUTABLE) }
+        post(title, text, UFOGalaxyApplication.CHANNEL_MESSAGES, tap, id)
     }
 
     // ── 截屏 ────────────────────────────────────────────────────────────────

@@ -1,10 +1,16 @@
 package com.ufo.galaxy.local
 
 import com.ufo.galaxy.history.SessionHistorySummary
+import com.ufo.galaxy.loop.CarryOn
 import com.ufo.galaxy.loop.LoopController
+import com.ufo.galaxy.loop.LoopResult
+import com.ufo.galaxy.loop.LoopStatus
 import com.ufo.galaxy.observability.GalaxyLogger
 import com.ufo.galaxy.runtime.SourceRuntimePosture
 import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -25,7 +31,11 @@ data class LocalLoopOptions(
     val instruction: String,
     val maxSteps: Int? = null,
     val sourceRuntimePosture: String = SourceRuntimePosture.DEFAULT,
-    val constraints: List<String> = emptyList()
+    val constraints: List<String> = emptyList(),
+    /** 中心交来的整段目标的号;人在手机上说的为空。 */
+    val taskId: String = "",
+    /** 上次做到一半断了、现在接着做的那一笔。 */
+    val resumed: CarryOn.Item? = null
 )
 
 /**
@@ -136,6 +146,7 @@ interface LocalLoopExecutor {
 class DefaultLocalLoopExecutor(
     private val loopController: LoopController,
     private val readinessProvider: LocalLoopReadinessProvider,
+    private val carryOn: CarryOn? = null,
     private val onFinished: (SessionHistorySummary) -> Unit = {}
 ) : LocalLoopExecutor {
 
@@ -230,9 +241,16 @@ class DefaultLocalLoopExecutor(
         }
 
         // 手机只有一块屏幕:人直接说的和中心交来的整段目标排队做,不同时在屏幕上动手。
-        val (loopResult, startedAt) = oneAtATime.withLock {
-            val startedAt = System.currentTimeMillis()
-            loopController.execute(options.instruction, options.constraints, options.maxSteps) to startedAt
+        val kept = carryOn?.begin(options)
+        val (loopResult, startedAt) = try {
+            oneAtATime.withLock {
+                val startedAt = System.currentTimeMillis()
+                keepingSteps(kept) {
+                    loopController.execute(options.instruction, options.constraints + CarryOn.note(options), options.maxSteps)
+                } to startedAt
+            }
+        } finally {
+            kept?.let { carryOn?.end(it.id) }
         }
         val endedAt = System.currentTimeMillis()
         onFinished(
@@ -271,5 +289,26 @@ class DefaultLocalLoopExecutor(
             answer = loopResult.answer,
             source_runtime_posture = options.sourceRuntimePosture
         )
+    }
+
+    /** 边做边记走到哪一步了。 */
+    private suspend fun keepingSteps(kept: CarryOn.Item?, run: suspend () -> LoopResult): LoopResult = coroutineScope {
+        val watch = kept?.let {
+            // Unconfined:状态一变当场就记,不等下一次调度 —— 步子快的时候不漏
+            launch(Dispatchers.Unconfined) {
+                var last = 0
+                loopController.status.collect { s ->
+                    if (s is LoopStatus.Running && s.stepIndex > last) {
+                        last = s.stepIndex
+                        carryOn?.step(it.id, s.currentAction)
+                    }
+                }
+            }
+        }
+        try {
+            run()
+        } finally {
+            watch?.cancel()
+        }
     }
 }

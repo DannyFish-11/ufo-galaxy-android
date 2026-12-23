@@ -12,7 +12,7 @@ import kotlinx.serialization.json.JsonObject
  * 对应权限([reportable])。没给权限的不报 —— 报了也只会让智能体去调、再失败。
  *
  * 要碰别人的事(发短信、打电话、加日程)不由手机自己做完:手机把要发的短信 / 要拨的号 / 新日程备好,
- * 弹一条通知,**人点一下**才真的发出去。所以这几项只要「能弹通知」。
+ * 弹一条通知,**人点一下**才真的发出去。所以这几项只要「能弹通知」。手机上的文件也一样:人选哪个就发哪个,不申请存储权限。
  *
  * 不在这里的:
  * - 整段目标(「帮我在手机上订个外卖」)走 `devices__delegate`,交给手机上的桥接 Agent 慢慢做、做完回报;
@@ -32,6 +32,7 @@ object PhoneActionCatalog {
         LOCATION("位置"),
         CONTACTS("通讯录"),
         CALENDAR("日历"),
+        ACCESSIBILITY("Galaxy 的无障碍服务"),
         SCREEN("无障碍截屏(Android 11 以上、打开 Galaxy 的无障碍服务)"),
     }
 
@@ -101,6 +102,22 @@ object PhoneActionCatalog {
         Action(
             "app_control", "打开手机上的一个应用。参数:app(应用名或包名)", setOf(Need.NOTIFICATIONS), Effect.ACT,
             Params.obj("app" to Params.string("应用名或包名"), required = listOf("app")),
+        ),
+        Action(
+            "read_screen",
+            "读手机当前屏幕上有什么:前台应用、屏幕上的文字和能点的东西(比截图快、省流量)。游戏、视频、网页里可能读不到,那时用 screen_capture。无参数",
+            setOf(Need.ACCESSIBILITY),
+            Effect.READ,
+        ),
+        Action(
+            "save_file", "把电脑上的一个文件存到手机的「下载/Galaxy」。参数:path(电脑上的完整路径)", effect = Effect.ACT,
+            params = Params.obj("path" to Params.string("电脑上的完整路径"), required = listOf("path")),
+        ),
+        Action(
+            "send_file", "要手机上的一个文件(照片、文档):手机弹通知,人点开选好就发到电脑,收到了会告诉用户。无参数",
+            setOf(Need.NOTIFICATIONS),
+            Effect.READ,
+            needsHuman = true,
         ),
         Action("screen_capture", "截一张手机当前屏幕,返回 JPEG(base64)。无参数", setOf(Need.SCREEN), Effect.READ),
     )

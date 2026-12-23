@@ -274,6 +274,8 @@ class V2ServerPathContractTest {
          * 取自 core.api_routes 组装出的 350 条权威路由(见本文件顶部的取法)。
          */
         private val APPROVED_PATHS = setOf(
+            "/api/v1/files/transfer",
+            "/api/v1/files/transfer/state",
             "/api/config",
             "/api/devices/heartbeat",
             "/api/devices/list",

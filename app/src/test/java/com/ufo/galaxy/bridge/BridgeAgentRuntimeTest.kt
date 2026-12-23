@@ -243,4 +243,15 @@ class BridgeAgentRuntimeTest {
         val kinds = wire.map { str(it["payload"]!!.jsonObject, "kind") }
         assertTrue("新的一段要重新交接上下文", A2A.Kind.CONTEXT_HANDOFF in kinds)
     }
+
+    @Test
+    fun `what the last process left undone is reported under its old number once the agent is back`() {
+        bridge.finishGoal("t-old", buildJsonObject { put("success", true) })
+        assertTrue("Agent 还没装上,先留着", wire.isEmpty())
+        val out = fromCenter(A2A.Kind.AGENT_DISPATCH)
+        assertEquals("t-old", out.single { it.kind == A2A.Kind.DELEGATE_RESULT }.taskId)
+        wire.clear()
+        bridge.finishGoal("t-2", buildJsonObject { put("success", false) })
+        assertEquals("t-2", drain().single().taskId)
+    }
 }

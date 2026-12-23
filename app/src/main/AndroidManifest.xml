@@ -247,6 +247,23 @@
             </intent-filter>
         </activity>
 
+        <!-- 把手机上的文件发到电脑:智能体要时点通知来选,或在别的应用里「分享 → Galaxy」 -->
+        <activity
+            android:name=".phone.SendFileActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:theme="@style/Theme.UFOGalaxy.Transparent"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
         <!-- 原生表面④:默认助理角色(ROLE_ASSISTANT)。设为默认助理后,
              长按电源/侧滑手势唤起 Galaxy 而非 Gemini —— 系统级身份入口。 -->
         <service

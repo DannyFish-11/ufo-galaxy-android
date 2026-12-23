@@ -4,6 +4,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonPrimitive
+import com.ufo.galaxy.perception.UiStructuredSnapshot
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -80,6 +81,15 @@ interface PhoneEffects {
     fun openApp(app: Prepared.OpenApp): AppOpened
 
     suspend fun screenshotJpeg(): ByteArray
+
+    /** 此刻屏幕上的控件;读不到返回 null。 */
+    fun readScreen(): UiStructuredSnapshot?
+
+    /** 开始收电脑发来的一个文件(后台收,收完自己告诉中心)。 */
+    fun saveFile(order: FileRelay.Order)
+
+    /** 弹通知让人选一个文件;选好就按 [transferId] 发给中心。 */
+    fun askForFile(transferId: String)
 }
 
 data class CommandOutcome(val success: Boolean, val data: JsonObject, val error: String?)
@@ -113,6 +123,9 @@ class PhoneCommandExecutor(
                 "phone_call" -> phoneCall(params)
                 "app_control" -> appControl(params)
                 "screen_capture" -> screenCapture()
+                "read_screen" -> readScreen()
+                "save_file" -> saveFile(params)
+                "send_file" -> sendFile(params)
                 else -> fail(notOffered(action))
             }
         } catch (e: CancellationException) {
@@ -240,6 +253,34 @@ class PhoneCommandExecutor(
         }
     }
 
+    private fun readScreen(): CommandOutcome {
+        val screen = effects.readScreen() ?: return fail("这一屏读不出控件(锁屏、游戏、视频常见),可以改用 screen_capture")
+        val items = screen.toPromptBlock(MAX_SCREEN_ITEMS)
+        if (items.isEmpty()) return fail("这一屏没有带文字的控件,可以改用 screen_capture")
+        return ok {
+            addProperty("app", screen.packageName)
+            addProperty("size", "${screen.screenWidth}x${screen.screenHeight}")
+            addProperty("items", items)
+        }
+    }
+
+    private fun saveFile(p: JsonObject): CommandOutcome {
+        val order = FileRelay.Order(str(p, "transfer_id"), str(p, "name"), str(p, "size").toLongOrNull() ?: -1, str(p, "sha256"))
+        if (order.id.isBlank() || order.name.isBlank() || order.size < 0) return fail("没有传输单(中心的版本太旧?)")
+        effects.saveFile(order)
+        return ok { addProperty("started", true) }
+    }
+
+    private fun sendFile(p: JsonObject): CommandOutcome {
+        val id = str(p, "transfer_id")
+        if (id.isBlank()) return fail("没有传输单(中心的版本太旧?)")
+        effects.askForFile(id)
+        return ok {
+            addProperty("waiting_for_person", true)
+            addProperty("said", "手机上弹了通知,等人选文件;选好发过来后会告诉用户")
+        }
+    }
+
     private fun waitForTap(prepared: Prepared): CommandOutcome {
         effects.askToTap(prepared)
         return waiting(prepared)
@@ -306,6 +347,7 @@ class PhoneCommandExecutor(
         const val DEFAULT_TITLE = "Galaxy"
         const val MAX_TITLE = 60
         const val MAX_TEXT = 500
+        private const val MAX_SCREEN_ITEMS = 120
         private const val DAY_MS = 24L * 3600 * 1000
         private const val MAX_RANGE_MS = 90 * DAY_MS
         private val PHONE = Regex("^\\+?[0-9*#]{3,20}$")

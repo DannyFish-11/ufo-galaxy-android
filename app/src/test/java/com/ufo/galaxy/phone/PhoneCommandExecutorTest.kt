@@ -3,6 +3,7 @@ package com.ufo.galaxy.phone
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.ufo.galaxy.phone.PhoneActionCatalog.Need
+import com.ufo.galaxy.perception.UiStructuredSnapshot
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlinx.coroutines.test.runTest
@@ -47,6 +48,10 @@ class PhoneCommandExecutorTest {
         override fun findApp(app: String) = if (app == "微信") Prepared.OpenApp("com.tencent.mm", "微信") else null
         override fun openApp(app: Prepared.OpenApp): AppOpened { calls += "open:${app.packageName}"; return openResult }
         override suspend fun screenshotJpeg() = byteArrayOf(1, 2, 3)
+        var screen: UiStructuredSnapshot? = null
+        override fun readScreen() = screen
+        override fun saveFile(order: FileRelay.Order) { calls += "save:${order.id}:${order.name}:${order.size}" }
+        override fun askForFile(transferId: String) { calls += "pick:$transferId" }
     }
 
     private fun exec(fx: FakeEffects) = PhoneCommandExecutor(fx, now = { nowMs }, zone = { zone })
@@ -57,7 +62,7 @@ class PhoneCommandExecutorTest {
     fun `only actions whose needs are met are reported`() {
         assertEquals(PhoneActionCatalog.ACTIONS.map { it.name }, PhoneActionCatalog.reportable { true })
         val noPermissions = PhoneActionCatalog.reportable { false }
-        assertEquals(listOf("sensor_data"), noPermissions)
+        assertEquals(listOf("sensor_data", "save_file"), noPermissions)
         val withNotifications = PhoneActionCatalog.reportable { it == Need.NOTIFICATIONS }
         assertTrue(withNotifications.containsAll(listOf("notification", "sms", "phone_call", "calendar_add", "app_control")))
         assertFalse("没给位置权限就不报位置", "location" in withNotifications)
@@ -233,5 +238,28 @@ class PhoneCommandExecutorTest {
         val bad = DeviceCommandFrames.resultFrame("phone-1", "cmd_2", CommandOutcome(false, JsonObject(), "没给位置权限"), 42L)
         assertFalse(bad["payload"].asJsonObject["success"].asBoolean)
         assertEquals("没给位置权限", bad["payload"].asJsonObject["error"].asString)
+    }
+
+    @Test
+    fun `reading the screen gives the app and what is on it, or says why not`() = runTest {
+        val fx = FakeEffects()
+        assertTrue(exec(fx).execute("read_screen", JsonObject()).error!!.contains("screen_capture"))
+        val send = UiStructuredSnapshot.UiElement(0, "发送", "", "android.widget.Button", true, 900, 2000, 1060, 2100)
+        fx.screen = UiStructuredSnapshot("com.tencent.mm", 1080, 2400, listOf(send))
+        val r = exec(fx).execute("read_screen", JsonObject())
+        assertTrue(r.success)
+        assertEquals("com.tencent.mm", r.data["app"].asString)
+        assertTrue(r.data["items"].asString.contains("发送"))
+    }
+
+    @Test
+    fun `files are started and answered at once`() = runTest {
+        val fx = FakeEffects()
+        val save = exec(fx).execute("save_file", params("""{"transfer_id":"t1","name":"a.pdf","size":12,"sha256":"x"}"""))
+        assertTrue(save.success && save.data["started"].asBoolean)
+        assertTrue(exec(fx).execute("send_file", params("""{"transfer_id":"t2"}""")).data["waiting_for_person"].asBoolean)
+        assertEquals(listOf("save:t1:a.pdf:12", "pick:t2"), fx.calls)
+        assertFalse("没有单号就没法对上", exec(fx).execute("save_file", params("""{"path":"/x"}""")).success)
+        assertFalse(exec(fx).execute("send_file", JsonObject()).success)
     }
 }

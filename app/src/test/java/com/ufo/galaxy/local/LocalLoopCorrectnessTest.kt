@@ -626,6 +626,35 @@ class LocalLoopCorrectnessTest {
     }
 
     @Test
+    fun `what is being done is on disk while it runs and gone when it ends`() {
+        val writes = mutableListOf<String>()
+        val store = object : com.ufo.galaxy.loop.CarryOn.Store {
+            override fun load(): String? = null
+            override fun save(text: String) { writes += text }
+        }
+        val executor = DefaultLocalLoopExecutor(
+            loopController = LoopController(
+                localPlanner = LocalPlanner(FakePlannerService.singleStep()),
+                executorBridge = ExecutorBridge(
+                    groundingService = FakeGroundingService.alwaysSucceed(),
+                    accessibilityExecutor = FakeAccessibilityExecutor.alwaysSucceed(),
+                    imageScaler = NoOpImageScaler()
+                ),
+                screenshotProvider = FakeScreenshotProvider.varying(),
+            ),
+            readinessProvider = FakeReadinessProvider.fullyReady(),
+            carryOn = com.ufo.galaxy.loop.CarryOn(store)
+        )
+        val result = runBlocking {
+            executor.execute(LocalLoopOptions("打开设置", sourceRuntimePosture = SourceRuntimePosture.JOIN_RUNTIME))
+        }
+        assertEquals(LocalLoopResult.STATUS_SUCCESS, result.status)
+        assertTrue(writes.first().contains("打开设置"))
+        assertTrue("走到哪一步要记下来: $writes", writes.any { "\"steps\":[\"" in it })
+        assertEquals("[]", writes.last())
+    }
+
+    @Test
     fun `failure result has non-empty sessionId for tracing`() {
         val result = runner.run(
             LocalLoopScenario(
