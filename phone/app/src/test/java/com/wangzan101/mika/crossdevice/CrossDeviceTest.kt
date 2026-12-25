@@ -54,8 +54,11 @@ class CrossDeviceTest {
         AipTransportManager.resetInstance()
     }
 
+    /** 装好以后第一次用时,这个目录还不存在。 */
+    private val folder get() = java.io.File(dir.root, "cross-device")
+
     private fun device(lostAfterMs: Long = 30_000) = CrossDevice(
-        CrossDeviceStore(dir.root, PlainCipher), phone, scope, name = "Test phone", osVersion = "16", lostAfterMs = lostAfterMs)
+        CrossDeviceStore(folder, PlainCipher), phone, scope, name = "Test phone", osVersion = "16", lostAfterMs = lostAfterMs)
 
     private fun CrossDevice.pairNow() = runBlocking {
         assertNull(pair(listOf(computer.address), "ABC123") {})
@@ -196,6 +199,19 @@ class CrossDeviceTest {
         val tries = computer.paths.size
         Thread.sleep(2_500)
         assertEquals(tries, computer.paths.size)
+    }
+
+    @Test
+    fun `the pairing and the phone's own number survive a restart`() {
+        val device = device()
+        device.pairNow()
+        val again = CrossDeviceStore(folder, PlainCipher)
+        assertEquals("token-1", again.account()?.token)
+        assertTrue(again.enabled())
+        assertEquals(device.deviceId(), again.deviceId())
+        again.clear()
+        assertNull(CrossDeviceStore(folder, PlainCipher).account())
+        assertEquals(device.deviceId(), CrossDeviceStore(folder, PlainCipher).deviceId())
     }
 
     @Test

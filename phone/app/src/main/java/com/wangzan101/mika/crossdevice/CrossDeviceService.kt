@@ -76,10 +76,16 @@ class CrossDeviceService : Service() {
         /** 开关开着就把连接拉起来;系统不让从后台起前台服务时先在进程里连着,回到前台再补上服务。 */
         fun ensureRunning(app: MikaApp) {
             if (!app.crossDevice.start()) return
+            val intent = Intent(app, CrossDeviceService::class.java)
             try {
-                app.startForegroundService(Intent(app, CrossDeviceService::class.java))
-            } catch (e: IllegalStateException) {
-                MikaLog.w(TAG, "the service will start when the app is in front", e)
+                // App 在前台时用普通启动:startForegroundService 限几秒内亮出通知,冷启动卡一下就会崩
+                app.startService(intent)
+            } catch (inBackground: IllegalStateException) {
+                try {
+                    app.startForegroundService(intent)
+                } catch (e: IllegalStateException) {
+                    MikaLog.w(TAG, "the service will start when the app is in front", e)
+                }
             }
         }
 

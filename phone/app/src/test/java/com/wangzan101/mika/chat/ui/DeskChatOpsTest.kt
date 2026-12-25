@@ -199,6 +199,7 @@ class DeskChatOpsTest {
         playAudio: suspend (String, String) -> Unit = { _, _ -> },
         clock: () -> Long = System::currentTimeMillis,
         recordReport: suspend (String, DeskReport) -> Unit = { _, _ -> },
+        answeredElsewhere: Boolean = false,
     ): Harness {
         val port = FakePort()
         val sunk = mutableListOf<Pair<String, DeskReport>>()
@@ -220,6 +221,7 @@ class DeskChatOpsTest {
                 DeskToolExecutor(port, ledger, words, { 0L }, id) { desk.track(it.taskId, it.title) }
             },
             brain = { _, choice -> brains(choice) },
+            answeredElsewhere = { answeredElsewhere },
             title = title,
         )
         val vm = ChatViewModel(backgroundScope, MutableStateFlow(TaskState.Idle), MutableStateFlow(Takeover.Stage.None), actions, store,
@@ -822,6 +824,17 @@ class DeskChatOpsTest {
         assertTrue(h.vm.ui.value.exchanges.isEmpty())
         assertEquals("帮我订明天的日料", h.vm.ui.value.input)
         assertTrue(calls.isEmpty())
+    }
+
+    /** 跨设备连着时由电脑答:手机自己没配模型也发得出去。 */
+    @Test fun aComputerThatAnswersDoesNotNeedAModelOnThePhone() = runTest {
+        val h = harness(ScriptBrain({ _, ctx -> ctx.say("好。") }), answeredElsewhere = true)
+        h.vm.openConversation("c")
+        runCurrent()
+        assertTrue(h.vm.send("在吗", Prerequisites.check(ready, hasMainModel = false)))
+        runCurrent()
+        assertEquals("好。", h.vm.ui.value.exchanges.single().deskReply)
+        assertTrue(h.vm.ui.value.blocked.orEmpty().isEmpty())
     }
 
     @Test fun resendingAnEditedMessageWithoutADeskModelKeepsTheOriginalHistory() = runTest {

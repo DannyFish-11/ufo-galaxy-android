@@ -166,6 +166,7 @@ internal fun chatViewModel(app: MikaApp): ChatViewModel = with(app) {
                 desk = { id -> desks.desk(id) },
                 executor = { id, words -> desks.executor(id, words) },
                 brain = { id, mainOverride -> com.wangzan101.mika.frontdesk.textDeskBrain(app, id, mainOverride) },
+                answeredElsewhere = { app.crossDevice.ready() },
                 title = { id, first -> com.wangzan101.mika.frontdesk.titleDeskConversation(app, id, first) },
                 // 和外部入口共用:同一段对话一个回话队列
                 turns = deskTurns,

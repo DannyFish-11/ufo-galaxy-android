@@ -59,6 +59,8 @@ class DeskChatDeps(
      * 每一轮(回话、汇报)都新造一个,所以设置里换了模型,下一句就用新的。
      */
     val brain: (conversationId: String, mainOverride: ModelChoice?) -> DeskBrain?,
+    /** 此刻的话由电脑上的智能体答(跨设备连着),不用手机自己的模型。 */
+    val answeredElsewhere: () -> Boolean = { false },
     /** 给还没有标题、也还没存过一轮的会话按第一句话起标题(见 [com.wangzan101.mika.chat.ConversationTitler.ensure])。 */
     val title: suspend (conversationId: String, first: String) -> Unit = { _, _ -> },
     /** 和外部入口共用的前台一轮(同一段对话一个回话队列);为 null 时聊天页按上面几样自己建一份(测试用)。 */
@@ -73,6 +75,7 @@ internal class ChatDesk(private val vm: ChatViewModel, private val session: Chat
     private val _ui = session._ui
     private val turns = deps.turns ?: DeskTurns(vm.store, deps.executor, deps.title, vm.scope, vm.io)
     private val lines = HashMap<String, DeskChatOps>()
+    val answeredElsewhere: Boolean get() = deps.answeredElsewhere()
     private val _pendingTitles = MutableStateFlow<Map<String, String>>(emptyMap())
     val pendingTitles = _pendingTitles.asStateFlow()
     private val shown = MutableStateFlow(false)

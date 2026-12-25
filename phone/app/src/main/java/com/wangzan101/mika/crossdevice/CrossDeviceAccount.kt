@@ -29,7 +29,7 @@ private data class CrossDeviceSwitch(
 )
 
 /** 配对的凭证(加密)和开关、交接进度(明文)。 */
-class CrossDeviceStore(dir: File, private val cipher: KeyCipher) {
+class CrossDeviceStore(private val dir: File, private val cipher: KeyCipher) {
     private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
     private val credentials = File(dir, "account.enc")
     private val switchFile = File(dir, "state.json")
@@ -44,8 +44,8 @@ class CrossDeviceStore(dir: File, private val cipher: KeyCipher) {
     fun account(): CenterAccount? = account
 
     @Synchronized fun save(value: CenterAccount) {
-        AtomicFiles.write(credentials, cipher.encrypt(json.encodeToString(CenterAccount.serializer(), value).toByteArray()), durable = true)
         account = value
+        write(credentials) { cipher.encrypt(json.encodeToString(CenterAccount.serializer(), value).toByteArray()) }
     }
 
     @Synchronized fun clear() {
@@ -70,11 +70,16 @@ class CrossDeviceStore(dir: File, private val cipher: KeyCipher) {
 
     private fun put(next: CrossDeviceSwitch) {
         switch = next
-        // 开关存不下只影响重启后还开不开、会不会把几句话再交一遍(电脑那边会去重),不拦眼下的事
+        write(switchFile) { json.encodeToString(CrossDeviceSwitch.serializer(), next).toByteArray() }
+    }
+
+    /** 存不下只影响重启以后(要重新配对、开关回到原样、几句话再交一遍,电脑那边会去重),不拦眼下的事。 */
+    private fun write(file: File, bytes: () -> ByteArray) {
         try {
-            AtomicFiles.write(switchFile, json.encodeToString(CrossDeviceSwitch.serializer(), next).toByteArray(), durable = true)
-        } catch (e: java.io.IOException) {
-            MikaLog.w(TAG, "could not save the switch", e)
+            dir.mkdirs()
+            AtomicFiles.write(file, bytes(), durable = true)
+        } catch (e: Exception) {
+            MikaLog.w(TAG, "could not save ${file.name}", e)
         }
     }
 

@@ -272,8 +272,13 @@ internal fun arcLabel(item: ArcItem): String = when (item) {
     is ArcItem.Status -> CapsuleLauncher.statusLabel(item)
     is ArcItem.Result -> CapsuleLauncher.statusLabel(item.status)
     is ArcItem.Slot -> item.label
-    is ArcItem.CrossDevice -> if (item.state == CrossDeviceState.NotPaired) tr(R.string.cross_device_title)
-        else "${tr(R.string.cross_device_title)} · ${item.state.label()}"
+    // 扇形就这么宽:走的哪条路、为什么连不上在设置那一页说,这里只说到开没开、连没连上
+    is ArcItem.CrossDevice -> when (item.state) {
+        CrossDeviceState.NotPaired -> null
+        is CrossDeviceState.Connected -> tr(R.string.state_on)
+        is CrossDeviceState.Retrying -> CrossDeviceState.Connecting.label()
+        else -> item.state.label()
+    }.let { listOfNotNull(tr(R.string.cross_device_title), it).joinToString(" · ") }
     ArcItem.Hide -> tr(R.string.capsule_arc_hide)
 }
 

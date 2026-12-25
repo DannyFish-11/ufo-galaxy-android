@@ -68,6 +68,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
 /**
@@ -148,9 +149,12 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         }
     }
 
+    /** 等人去电脑上点批准的时候离开这一页也接着等,点完就接上。 */
     suspend fun pairCrossDevice(addresses: List<String>, codeOrLink: String, onWaiting: () -> Unit): String? =
-        crossDevice.pair(addresses, codeOrLink, onWaiting)
-            .also { if (it == null) com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this) }
+        ioScope.async {
+            crossDevice.pair(addresses, codeOrLink, onWaiting)
+                .also { if (it == null) com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this@MikaApp) }
+        }.await()
 
     suspend fun unpairCrossDevice() {
         crossDevice.unpair()

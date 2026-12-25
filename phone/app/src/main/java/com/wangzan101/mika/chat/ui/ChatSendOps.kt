@@ -101,6 +101,10 @@ internal class ChatSendOps(private val vm: ChatViewModel, private val session: C
 
     private enum class Routed { NotSent, Sent, Importing }
 
+    /** 走前台的一句话此刻由电脑答时(跨设备连着),手机自己没有模型不挡它。 */
+    private fun forWords(check: Prerequisites.Check, desk: ChatDesk?) =
+        if (desk?.answeredElsewhere == true) Prerequisites.Check(check.problems - Problem.NoModel) else check
+
     private fun withConversationMainModel(check: Prerequisites.Check): Prerequisites.Check {
         if (Problem.NoModel !in check.problems) return check
         val choice = vm.effectiveMainModelChoice(_ui.value.conversationId)
@@ -132,8 +136,9 @@ internal class ChatSendOps(private val vm: ChatViewModel, private val session: C
         }
         // 只有引用、没写话时不发
         if (words.isEmpty()) return Routed.NotSent
-        if (!check.canStartTask) {
-            _ui.update { it.copy(blocked = check.blockers) }
+        val start = forWords(check, desk)
+        if (!start.canStartTask) {
+            _ui.update { it.copy(blocked = start.blockers) }
             return Routed.NotSent
         }
         val id = ui.conversationId ?: store.newConversation()
@@ -547,6 +552,7 @@ internal class ChatSendOps(private val vm: ChatViewModel, private val session: C
         val id = ui.conversationId ?: return false
         if (!canRetryAt(ui.exchanges, turnIndex, false)) return false
         val effectiveCheck = withConversationMainModel(check)
+            .let { if (EditableMessageParts.parse(goal).files.isEmpty()) forWords(it, vm.deskFor(id)) else it }
         if (!effectiveCheck.canStartTask) {
             _ui.update { it.copy(blocked = effectiveCheck.blockers) }
             return false
