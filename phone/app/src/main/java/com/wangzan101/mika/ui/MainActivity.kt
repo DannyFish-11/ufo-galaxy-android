@@ -459,6 +459,10 @@ class MainActivity : ComponentActivity() {
 
     /** 胶囊菜单「跨设备」还没配对时直开配对页:一次性请求,读一次就摘掉。 */
     private fun takeCrossDevice(intent: Intent) {
+        intent.getStringExtra(EXTRA_OPEN_QUESTION)?.let {
+            (application as MikaApp).centerHost.questions.reopen(it)
+            intent.removeExtra(EXTRA_OPEN_QUESTION)
+        }
         if (!intent.getBooleanExtra(EXTRA_OPEN_CROSS_DEVICE, false)) return
         requestedCrossDevice = true
         intent.removeExtra(EXTRA_OPEN_CROSS_DEVICE)
@@ -472,6 +476,8 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_CALL_HISTORY_ID = "call_history_id"
         const val EXTRA_OPEN_CALL_STANDBY = "open_call_standby"
         const val EXTRA_OPEN_CROSS_DEVICE = "open_cross_device"
+        /** 电脑上的智能体在等人答的那一条。 */
+        const val EXTRA_OPEN_QUESTION = "open_question"
         const val EXTRA_OPEN_TEACH = "open_teach"
         const val EXTRA_TEACH_GOAL = "teach_goal"
         const val EXTRA_OPEN_VOICE_CALL = "open_voice_call"
@@ -1148,6 +1154,8 @@ private fun MikaRoot(
         // 标准通话缺的是听和说的模型,去「通话方式」;实时通话缺凭据,去电话页的语音设置
         nav.push(if (gate == com.wangzan101.mika.voicecall.ui.VoiceCallGateStage.NeedListenSpeak) Route.CallMode else Route.Calls)
     })
+
+    com.wangzan101.mika.crossdevice.ui.CenterQuestionDialog(app.centerHost.questions)
 
     // 备份恢复好了:进程里还是导入前那份服务商、对话和项目,盘上已经是恢复回来的数据。
     // 盖在最上面、只留「关闭 Mika」:不点它就够不着任何页面,再写的东西也就不会落在刚恢复的文件上。

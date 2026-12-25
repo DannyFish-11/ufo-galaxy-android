@@ -83,6 +83,8 @@ class CrossDeviceTest {
         assertEquals("token-1", register.str("token"))
         assertEquals("android", register.str("platform"))
         assertTrue(computer.paths.last().endsWith("/ws/device/" + device.deviceId()))
+        assertEquals("files go to the address that answered, not to the first one listed",
+            "ws://127.0.0.1:${computer.server.port}/ws/device/${device.deviceId()}", device.address())
         val report = computer.next("capability_report")
         assertEquals("bridge/1", report.str("bridge_agent"))
         assertTrue(report["self_description"].toString().contains("battery"))
@@ -266,7 +268,7 @@ class CrossDeviceTest {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path.orEmpty()
                     if (path == "/api/v1/pair/claim") return MockResponse().setBody(
-                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":1}]}""")
+                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://192.0.2.2:$port/ws/device/pc","priority":1},{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":2}]}""")
                     if (refuseConnections) return MockResponse().setResponseCode(503)
                     paths += path
                     return MockResponse().withWebSocketUpgrade(object : WebSocketListener() {

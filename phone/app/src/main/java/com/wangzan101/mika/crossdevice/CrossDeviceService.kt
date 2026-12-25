@@ -27,7 +27,7 @@ class CrossDeviceService : Service() {
         val foreground = enterForeground(NOTIFICATION_ID, onFailure = { MikaLog.w(TAG, "could not enter the foreground", it) }) { notification() }
         when (intent?.action) {
             ACTION_TURN_OFF -> (application as MikaApp).turnOffCrossDevice()
-            ACTION_ANSWER -> (application as MikaApp).centerHost.answer(
+            ACTION_ANSWER -> (application as MikaApp).centerHost.questions.answer(
                 intent.getStringExtra(EXTRA_DECISION).orEmpty(),
                 intent.getStringExtra(EXTRA_OPTION),
                 RemoteInput.getResultsFromIntent(intent)?.getCharSequence(EXTRA_TEXT)?.toString(),

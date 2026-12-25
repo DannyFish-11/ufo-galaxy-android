@@ -96,6 +96,7 @@ class CrossDevice(
 
     private var job: Job? = null
     private var lastGoodPath: String? = null
+    @Volatile private var connectedUrl: String? = null
 
     private val keeper = PairingTokenKeeper(
         token = { store.account()?.token.orEmpty() },
@@ -244,6 +245,7 @@ class CrossDevice(
             transport.registerAdapter(ADAPTER, adapter)
             try {
                 lastGoodPath = socket.path.kind
+                connectedUrl = socket.path.url
                 connected()
                 mutableState.value = CrossDeviceState.Connected(socket.path.kind)
                 bridge.resendUnacked()
@@ -306,8 +308,11 @@ class CrossDevice(
     fun send(answer: String): Boolean = transport.sendJson(answer)
     fun deviceId(): String = store.deviceId()
     fun token(): String = store.account()?.token.orEmpty()
-    /** 此刻连着的那条路的地址(传文件走同一台);没连着时是最近能通的或第一条。 */
-    fun address(): String? = store.account()?.paths?.let { paths -> paths.firstOrNull { it.kind == lastGoodPath } ?: paths.firstOrNull() }?.url
+    /**
+     * 连上的那条路的地址(传文件走同一条);这次启动还没连上过是 null。
+     * 不能按类别去名单里找:一台电脑常有好几个局域网地址(虚拟网卡),手机未必都够得着。
+     */
+    fun address(): String? = connectedUrl
 
     // ---- 对话 ----
 

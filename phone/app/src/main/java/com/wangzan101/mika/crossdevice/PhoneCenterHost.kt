@@ -15,6 +15,7 @@ import com.ufo.galaxy.shared.protocol.DeviceState
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
 import com.wangzan101.mika.cap.sandbox.ShareExporter
+import com.wangzan101.mika.core.agent.DeskTurn
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.remote.PhoneTools
 import com.wangzan101.mika.core.remote.RemoteStatus
@@ -23,7 +24,6 @@ import com.wangzan101.mika.core.remote.StartOutcome
 import com.wangzan101.mika.diag.MikaLog
 import com.wangzan101.mika.frontdesk.DeskNotice
 import com.wangzan101.mika.frontdesk.DeskNotifier
-import com.wangzan101.mika.core.agent.DeskTurn
 import com.wangzan101.mika.i18n.tr
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -42,7 +42,8 @@ import java.util.UUID
  * 整件事走电脑交任务的同一条路([MikaApp.remoteTasks]),要确认、要回答的照旧在手机上问。
  */
 class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScope) : CenterHost {
-    private val questions by lazy { CenterQuestions(app) }
+    /** 电脑上的智能体在等人答的事。 */
+    val questions by lazy { CenterQuestions(app) }
     private val tasks get() = app.remoteTasks.scope(OWNER)
 
     private val files by lazy {
@@ -214,8 +215,6 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
 
     override fun question(frame: String) = questions.onFrame(frame)
 
-    /** 人在通知上点了或写了回答。 */
-    fun answer(decisionId: String, option: String?, text: String?, deadlineMs: Long) = questions.answer(decisionId, option, text, deadlineMs)
 
     companion object {
         private const val TAG = "MikaCrossDevice"
