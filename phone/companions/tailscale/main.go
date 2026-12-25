@@ -8,8 +8,9 @@
 // Closing stdin stops the process, so it never outlives Mika.
 //
 // With MIKA_TS_TARGET (host:port in the private network) it works the other way round, for cross-device:
-// no Funnel, just a loopback port that leads to that one address (see dial.go). MIKA_TS_CONTROL is then the
-// owner's Headscale and TS_AUTHKEY the one-time key the computer hands out at pairing.
+// no Funnel, just a loopback port that leads to that one address (see dial.go). MIKA_TS_CONTROL is then
+// Tailscale's own server, where the owner signs in, or the owner's Headscale with TS_AUTHKEY, the one-time key
+// the computer hands out at pairing.
 // This process → Mika: one JSON event per line on stdout ({"state":"login","url":…} and so on).
 //
 // No authentication happens here: Mika checks every request (access token or OAuth), the same as
@@ -130,7 +131,7 @@ func main() {
 		emit(event{State: "loggedOut"})
 		os.Exit(0)
 	}()
-	go watchLogin(ctx, lc)
+	go watchLogin(ctx, lc, target != "")
 
 	st, err := srv.Up(ctx)
 	if err != nil {
@@ -174,18 +175,26 @@ func main() {
 	os.Exit(1)
 }
 
-// watchLogin reports the sign-in link whenever the node needs one.
-func watchLogin(ctx context.Context, lc *local.Client) {
+// watchLogin reports the sign-in link whenever the node needs one. A node that leads to the owner's computer
+// ends when its sign-in runs out: Mika starts it anew, and it asks to sign in then.
+func watchLogin(ctx context.Context, lc *local.Client, leads bool) {
 	w, err := lc.WatchIPNBus(ctx, ipn.NotifyInitialState)
 	if err != nil {
 		log.Printf("watch: %v", err)
 		return
 	}
 	defer w.Close()
+	in := false
 	for {
 		n, err := w.Next()
 		if err != nil {
 			return
+		}
+		if n.State != nil && *n.State == ipn.Running {
+			in = true
+		} else if n.State != nil && *n.State == ipn.NeedsLogin && in && leads {
+			emit(event{State: "error", Message: "this phone has to sign in again"})
+			os.Exit(1)
 		}
 		if n.BrowseToURL != nil && *n.BrowseToURL != "" {
 			emit(event{State: "login", URL: *n.BrowseToURL})

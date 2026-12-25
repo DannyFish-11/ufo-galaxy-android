@@ -1,5 +1,7 @@
 package com.wangzan101.mika.crossdevice.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.Text
@@ -21,8 +23,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.ufo.galaxy.network.GatewayDiscovery
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
+import com.wangzan101.mika.crossdevice.AwayState
 import com.wangzan101.mika.crossdevice.CenterAddress
-import com.wangzan101.mika.crossdevice.CenterUnreachable
 import com.wangzan101.mika.crossdevice.CrossDeviceState
 import com.wangzan101.mika.crossdevice.label
 import com.wangzan101.mika.ui.components.FooterNote
@@ -50,8 +52,6 @@ fun CrossDeviceScreen(app: MikaApp, onBack: () -> Unit) {
             is CrossDeviceState.Retrying, CrossDeviceState.NeedsPairing -> TileTone.Warn
             else -> TileTone.Neutral
         })
-        if (((state as? CrossDeviceState.Retrying)?.why as? CenterUnreachable)?.needsTailscale == true)
-            FooterNote(stringResource(R.string.cross_device_hint_away))
         if (pairs) PairForm(app) else PairedOptions(app, on = state != CrossDeviceState.Off)
     }
 }
@@ -112,6 +112,7 @@ private fun PairedOptions(app: MikaApp, on: Boolean) {
             MikaSwitch(on, null, Modifier.testTag("cross-device-enabled"))
         }
     }
+    if (on) AwayFromHome(app)
     TextButton({ confirming = true }, Modifier.fillMaxWidth().testTag("cross-device-unpair")) {
         Text(stringResource(R.string.cross_device_unpair), color = MikaTheme.colors.bad)
     }
@@ -122,6 +123,29 @@ private fun PairedOptions(app: MikaApp, on: Boolean) {
         confirmButton = { TextButton({ confirming = false; scope.launch { app.unpairCrossDevice() } }) { Text(stringResource(R.string.cross_device_unpair)) } },
         dismissButton = { TextButton({ confirming = false }) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** 出门也能连:电脑和手机各登录一次同一个 Tailscale 账号,不用装它的 App。 */
+@Composable
+private fun AwayFromHome(app: MikaApp) {
+    val context = LocalContext.current
+    val away by app.crossDevice.away.collectAsState()
+    fun signIn() = app.crossDevice.signIn { url ->
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+    when (val a = away) {
+        AwayState.Unavailable -> Unit
+        AwayState.ComputerFirst -> FooterNote(stringResource(R.string.cross_device_hint_away), Modifier.testTag("cross-device-away-computer"))
+        AwayState.Ready -> FooterNote(stringResource(R.string.cross_device_away_ready), Modifier.testTag("cross-device-away-ready"))
+        is AwayState.SignIn, is AwayState.Waiting -> {
+            val starting = a is AwayState.Waiting && a.url == null
+            GroupCard { ListRow(MikaIcons.Globe, stringResource(R.string.ts_login_title), stringResource(R.string.cross_device_sign_in), first = true) }
+            if (a is AwayState.SignIn && a.wrongAccount)
+                FooterNote(stringResource(R.string.cross_device_wrong_account), Modifier.testTag("cross-device-wrong-account"), color = MikaTheme.colors.bad)
+            MikaButton(stringResource(if (starting) R.string.ts_starting else R.string.ts_login), ::signIn,
+                Modifier.fillMaxWidth().testTag("cross-device-sign-in"), enabled = !starting)
+        }
+    }
 }
 
 /** 配对没成的原因([com.ufo.galaxy.config.DevicePairingClient] 给的代号)说成人话。 */

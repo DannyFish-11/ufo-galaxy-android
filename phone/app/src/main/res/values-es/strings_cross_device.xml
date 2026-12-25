@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">red local</string>
     <string name="cross_device_path_internet">internet</string>
     <string name="cross_device_path_private">red privada</string>
-    <string name="cross_device_hint_away">Solo se conoce la dirección de casa de este ordenador. Para conectar fuera de casa, configura la red privada en el ordenador y vincúlalo de nuevo.</string>
+    <string name="cross_device_hint_away">Para conectar fuera de casa, dile al agente del ordenador que quieres acceder desde el teléfono cuando estés fuera. Te pedirá iniciar sesión en Tailscale (gratis).</string>
+    <string name="cross_device_sign_in">Usa la misma cuenta que en el ordenador y este teléfono también conectará fuera de casa. No hace falta la app de Tailscale.</string>
+    <string name="cross_device_wrong_account">El ordenador no está en esa cuenta. Inicia sesión con la cuenta usada en el ordenador.</string>
+    <string name="cross_device_away_ready">También conecta fuera de casa.</string>
     <string name="cross_device_code">Código</string>
     <string name="cross_device_code_hint">Código o enlace del ordenador</string>
     <string name="cross_device_address">Ordenador</string>

@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">yerel ağ</string>
     <string name="cross_device_path_internet">internet</string>
     <string name="cross_device_path_private">özel ağ</string>
-    <string name="cross_device_hint_away">Bu bilgisayarın yalnızca evdeki adresi biliniyor. Dışarıdayken bağlanmak için bilgisayarda özel ağı kur, sonra yeniden eşle.</string>
+    <string name="cross_device_hint_away">Dışarıdayken bağlanmak için bilgisayardaki ajana telefonunun dışarıdan da bağlanmasını istediğini söyle. Tailscale’e (ücretsiz) giriş yapmanı isteyecek.</string>
+    <string name="cross_device_sign_in">Bilgisayardakiyle aynı hesabı kullan, telefon dışarıdayken de bağlansın. Tailscale uygulaması gerekmez.</string>
+    <string name="cross_device_wrong_account">Bilgisayar bu hesapta değil. Bilgisayarda kullanılan hesapla giriş yap.</string>
+    <string name="cross_device_away_ready">Dışarıdayken de bağlanır.</string>
     <string name="cross_device_code">Kod</string>
     <string name="cross_device_code_hint">Bilgisayardaki kod veya bağlantı</string>
     <string name="cross_device_address">Bilgisayar</string>

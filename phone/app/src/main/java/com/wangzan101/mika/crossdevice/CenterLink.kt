@@ -1,7 +1,6 @@
 package com.wangzan101.mika.crossdevice
 
 import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner
-import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner.AttemptOutcome
 import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner.Candidate
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.TimeoutCancellationException
@@ -15,9 +14,6 @@ import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import java.io.IOException
 import java.util.concurrent.TimeUnit
-
-/** 一条路也没通;[needsTailscale]:只有局域网地址可试,人在外面的话要在电脑上开 Tailscale。 */
-class CenterUnreachable(val needsTailscale: Boolean, tried: String) : IOException("no path to the computer ($tried)")
 
 /** 连着的那一条。[inbox] 收到的每一帧;断开时以断开的原因关闭。 */
 class CenterSocket internal constructor(val path: Candidate, /** 实际拨的地址:走 App 自带的内网时是本机的一个口。 */ val url: String, private val socket: WebSocket, val inbox: ReceiveChannel<String>) : AutoCloseable {
@@ -37,21 +33,18 @@ interface Tunnel {
 class CenterLink(private val http: OkHttpClient = client(), private val tunnel: Tunnel? = null) {
 
     suspend fun connect(paths: List<CenterPath>, lastGoodKind: String?): CenterSocket {
-        val tried = mutableListOf<AttemptOutcome>()
+        val tried = mutableListOf<String>()
         for (path in ConnectionPathPlanner.planAttempts(paths.map { it.candidate() }, lastGoodKind)) {
             val started = System.nanoTime()
-            fun took() = (System.nanoTime() - started) / 1_000_000
             try {
                 return open(path)
             } catch (e: TimeoutCancellationException) {
-                tried += AttemptOutcome(path.kind, connected = false, timedOut = true, elapsedMs = took())
+                tried += "${path.kind}: no answer in ${(System.nanoTime() - started) / 1_000_000} ms"
             } catch (e: IOException) {
-                val silent = e is java.net.SocketTimeoutException || e is java.net.NoRouteToHostException || e is java.net.ConnectException
-                tried += AttemptOutcome(path.kind, connected = false, timedOut = silent, elapsedMs = took())
+                tried += "${path.kind}: ${e.message}"
             }
         }
-        val verdict = ConnectionPathPlanner.classify(tried, tailscaleAvailable = paths.any { it.kind == ConnectionPathPlanner.KIND_TAILSCALE })
-        throw CenterUnreachable(verdict == ConnectionPathPlanner.Verdict.NeedsTailscale, tried.joinToString { "${it.kind} ${it.elapsedMs} ms" })
+        throw IOException("no path to the computer (${tried.joinToString()})")
     }
 
     private suspend fun open(path: Candidate): CenterSocket {

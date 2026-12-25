@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">yerlik tor</string>
     <string name="cross_device_path_internet">intérnét</string>
     <string name="cross_device_path_private">xususiy tor</string>
-    <string name="cross_device_hint_away">Bu kompyutérning peqet öydiki adrési melum. Sirttimu ulinish üchün kompyutérda xususiy torni tengshep, qayta jüpleng.</string>
+    <string name="cross_device_hint_away">Sirttimu ulinish üchün kompyutérdiki wakaletchige «téléfonum sirttinmu ulansun» deng. U sizdin Tailscale gha (heqsiz) kirishni soraydu.</string>
+    <string name="cross_device_sign_in">Kompyutérdiki bilen oxshash hésabatta kirsingiz, bu téléfon sirttimu ulinidu. Tailscale epi kérek emes.</string>
+    <string name="cross_device_wrong_account">Bu hésabatta u kompyutér yoq. Kompyutérda ishlitilgen hésabatta kiring.</string>
+    <string name="cross_device_away_ready">Sirttimu ulinidu.</string>
     <string name="cross_device_code">Kod</string>
     <string name="cross_device_code_hint">Kompyutérdiki kod yaki ulanma</string>
     <string name="cross_device_address">Kompyutér</string>

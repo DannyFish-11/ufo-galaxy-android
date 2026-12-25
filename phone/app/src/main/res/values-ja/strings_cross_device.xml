@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">ローカルネットワーク</string>
     <string name="cross_device_path_internet">インターネット</string>
     <string name="cross_device_path_private">専用ネットワーク</string>
-    <string name="cross_device_hint_away">このパソコンは家の中のアドレスしか分かりません。外出先からも接続するには、パソコンで専用ネットワークを設定してから、もう一度ペアリングしてください。</string>
+    <string name="cross_device_hint_away">外出先からも接続するには、パソコンのエージェントに「外からもスマホでつなぎたい」と伝えてください。Tailscale（無料）へのログインを案内します。</string>
+    <string name="cross_device_sign_in">パソコンと同じアカウントでログインすると、外出先からも接続できます。Tailscale アプリは不要です。</string>
+    <string name="cross_device_wrong_account">そのアカウントにパソコンがありません。パソコンで使ったアカウントでログインしてください。</string>
+    <string name="cross_device_away_ready">外出先からも接続できます。</string>
     <string name="cross_device_code">コード</string>
     <string name="cross_device_code_hint">パソコンに表示されたコードまたはリンク</string>
     <string name="cross_device_address">パソコン</string>

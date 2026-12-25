@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">mạng nội bộ</string>
     <string name="cross_device_path_internet">internet</string>
     <string name="cross_device_path_private">mạng riêng</string>
-    <string name="cross_device_hint_away">Mới chỉ biết địa chỉ ở nhà của máy tính này. Để kết nối khi ra ngoài, hãy thiết lập mạng riêng trên máy tính rồi ghép nối lại.</string>
+    <string name="cross_device_hint_away">Để kết nối khi ra ngoài, hãy nói với trợ lý trên máy tính rằng bạn muốn điện thoại kết nối được từ bên ngoài. Trợ lý sẽ yêu cầu bạn đăng nhập Tailscale (miễn phí).</string>
+    <string name="cross_device_sign_in">Dùng cùng tài khoản với máy tính, điện thoại này sẽ kết nối được cả khi ra ngoài. Không cần ứng dụng Tailscale.</string>
+    <string name="cross_device_wrong_account">Máy tính không có trong tài khoản đó. Hãy đăng nhập bằng tài khoản dùng trên máy tính.</string>
+    <string name="cross_device_away_ready">Kết nối được cả khi ra ngoài.</string>
     <string name="cross_device_code">Mã</string>
     <string name="cross_device_code_hint">Mã hoặc liên kết trên máy tính</string>
     <string name="cross_device_address">Máy tính</string>

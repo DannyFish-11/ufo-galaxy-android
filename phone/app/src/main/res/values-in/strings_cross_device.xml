@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">jaringan lokal</string>
     <string name="cross_device_path_internet">internet</string>
     <string name="cross_device_path_private">jaringan pribadi</string>
-    <string name="cross_device_hint_away">Hanya alamat rumah komputer ini yang diketahui. Untuk terhubung dari luar rumah, siapkan jaringan pribadi di komputer, lalu pasangkan ulang.</string>
+    <string name="cross_device_hint_away">Untuk terhubung dari luar rumah, beri tahu agen di komputer bahwa Anda ingin ponsel bisa terhubung dari luar. Agen akan meminta Anda masuk ke Tailscale (gratis).</string>
+    <string name="cross_device_sign_in">Gunakan akun yang sama dengan di komputer, dan ponsel ini juga terhubung dari luar rumah. Tidak perlu aplikasi Tailscale.</string>
+    <string name="cross_device_wrong_account">Komputer tidak ada di akun itu. Masuk dengan akun yang dipakai di komputer.</string>
+    <string name="cross_device_away_ready">Juga terhubung dari luar rumah.</string>
     <string name="cross_device_code">Kode</string>
     <string name="cross_device_code_hint">Kode atau tautan di komputer</string>
     <string name="cross_device_address">Komputer</string>

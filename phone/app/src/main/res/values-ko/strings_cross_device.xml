@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">로컬 네트워크</string>
     <string name="cross_device_path_internet">인터넷</string>
     <string name="cross_device_path_private">전용 네트워크</string>
-    <string name="cross_device_hint_away">이 컴퓨터는 집 안의 주소만 알려져 있습니다. 밖에서도 연결하려면 컴퓨터에서 전용 네트워크를 설정한 뒤 다시 페어링하세요.</string>
+    <string name="cross_device_hint_away">밖에서도 연결하려면 컴퓨터의 에이전트에게 휴대폰을 밖에서도 연결하고 싶다고 말하세요. Tailscale(무료) 로그인을 안내합니다.</string>
+    <string name="cross_device_sign_in">컴퓨터와 같은 계정으로 로그인하면 밖에서도 연결됩니다. Tailscale 앱은 필요 없습니다.</string>
+    <string name="cross_device_wrong_account">그 계정에는 컴퓨터가 없습니다. 컴퓨터에서 쓴 계정으로 로그인하세요.</string>
+    <string name="cross_device_away_ready">밖에서도 연결됩니다.</string>
     <string name="cross_device_code">코드</string>
     <string name="cross_device_code_hint">컴퓨터에 표시된 코드 또는 링크</string>
     <string name="cross_device_address">컴퓨터</string>

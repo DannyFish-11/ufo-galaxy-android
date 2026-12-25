@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">局域网</string>
     <string name="cross_device_path_internet">公网</string>
     <string name="cross_device_path_private">自带内网</string>
-    <string name="cross_device_hint_away">现在只知道这台电脑在家里的地址。想在外面也能连，先在电脑上配好内网，再重新配对。</string>
+    <string name="cross_device_hint_away">想出门也能连：对电脑上的智能体说「我要让手机出门也能连」，它会让你登录一次 Tailscale（免费）。</string>
+    <string name="cross_device_sign_in">和电脑登录同一个账号，出门也能连。不用装 Tailscale 的 App。</string>
+    <string name="cross_device_wrong_account">这个账号里没有那台电脑。请用电脑上登录的那个账号。</string>
+    <string name="cross_device_away_ready">出门也能连。</string>
     <string name="cross_device_code">配对码</string>
     <string name="cross_device_code_hint">电脑上显示的码或链接</string>
     <string name="cross_device_address">电脑</string>

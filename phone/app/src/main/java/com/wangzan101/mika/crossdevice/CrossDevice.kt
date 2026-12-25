@@ -32,7 +32,10 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import java.io.IOException
+import java.util.concurrent.TimeUnit
 
 /** 跨设备此刻的样子,按钮、设置页和通知看的是同一份。 */
 sealed interface CrossDeviceState {
@@ -45,6 +48,19 @@ sealed interface CrossDeviceState {
     data class Retrying(val why: Exception) : CrossDeviceState
     /** 电脑不认这台手机了,重连没有用,要重新配对。 */
     data object NeedsPairing : CrossDeviceState
+}
+
+/** 出门以后还连不连得上这台电脑(经内网),差哪一步。 */
+sealed interface AwayState {
+    /** 没配对,或者这个包里没带内网程序。 */
+    data object Unavailable : AwayState
+    /** 电脑还没进内网,先在电脑上弄好。 */
+    data object ComputerFirst : AwayState
+    /** 差这台手机登录;[wrongAccount]:刚登录了,但在那个账号里找不到这台电脑。 */
+    data class SignIn(val wrongAccount: Boolean = false) : AwayState
+    /** 正在登录;[url] 是要在浏览器里打开的网址,还没拿到时为空。 */
+    data class Waiting(val url: String?) : AwayState
+    data object Ready : AwayState
 }
 
 /** 手机上存下的一句话。 */
@@ -92,6 +108,7 @@ class CrossDevice(
     private val network: PrivateNetwork? = null,
     private val link: CenterLink = CenterLink(tunnel = network),
     private val lostAfterMs: Long = LOST_AFTER_MS,
+    private val reachWaitMs: Long = REACH_WAIT_MS,
 ) {
     private val frames = CenterFrames(store::deviceId, name, osVersion)
     private val mutableState = MutableStateFlow(resting())
@@ -170,6 +187,7 @@ class CrossDevice(
     @Synchronized fun stop() {
         job?.cancel()
         job = null
+        signingIn?.cancel()
         network?.stop()
         mutableState.value = resting()
     }
@@ -197,7 +215,7 @@ class CrossDevice(
         val token = result.token
         if (used == null || !result.ok || token == null) return result.error ?: "claim_rejected"
         // 配对时走通的这条排第一:电脑报的局域网地址可能探错(虚拟网卡、多网卡),也可能一个都没有
-        val proven = CenterPath(ConnectionPathPlanner.KIND_LAN, ownPath(used.replaceFirst("http", "ws")), 0)
+        val proven = CenterPath(ConnectionPathPlanner.KIND_LAN, ownPath(used.replaceFirst("http", "ws")), PROVEN)
         val paths = (listOf(proven) + result.candidates.map { CenterPath(it.kind, ownPath(it.url), it.priority) }).distinctBy { it.url }
         stop()
         // 新门票配新身份:旧的可能已经在电脑那边删掉了
@@ -206,9 +224,78 @@ class CrossDevice(
         store.save(CenterAccount(token, paths, result.gatewayDeviceId,
             result.network?.let { CenterNetwork(it.controlUrl, it.authKey) } ?: store.account()?.network?.copy(key = null)))
         result.networkUnavailable?.let { MikaLog.w(TAG, "no private network: $it") }
+        mutableAway.value = away()
         keeper.onPaired()
         enable()
         return null
+    }
+
+    // ---- 出门也能连 ----
+
+    private val mutableAway = MutableStateFlow(away())
+    val away: StateFlow<AwayState> = mutableAway.asStateFlow()
+    private var signingIn: Job? = null
+
+    private fun away(): AwayState {
+        val account = store.account()
+        return when {
+            network == null || account == null -> AwayState.Unavailable
+            account.network == null || awayPath(account.paths) == null -> AwayState.ComputerFirst
+            account.network.signIn && !account.network.joined -> AwayState.SignIn()
+            else -> AwayState.Ready
+        }
+    }
+
+    private fun awayPath(paths: List<CenterPath>) = paths.firstOrNull { it.kind == ConnectionPathPlanner.KIND_TAILSCALE }
+        ?.url?.substringAfter("://")?.substringBefore('/')
+
+    /** 点了「去登录」:[open] 收到要在浏览器里打开的网址。登录好就试一下够不够得着电脑,够不着多半是登了别的账号。 */
+    @Synchronized fun signIn(open: (String) -> Unit) {
+        val network = network ?: return
+        (away.value as? AwayState.Waiting)?.url?.let { return open(it) }
+        val target = awayPath(store.account()?.paths.orEmpty()) ?: return
+        if (signingIn?.isActive == true) return
+        mutableAway.value = AwayState.Waiting(null)
+        signingIn = scope.launch {
+            var wrongAccount = false
+            try {
+                wrongAccount = !network.signIn(target, open = { url ->
+                    val first = (mutableAway.value as? AwayState.Waiting)?.url == null
+                    mutableAway.value = AwayState.Waiting(url)
+                    if (first) open(url)
+                }, reaches = { local ->
+                    // 电脑正连着却经内网够不着它,才是登错了;电脑没连着时说不准
+                    state.value !is CrossDeviceState.Connected || answers(local)
+                })
+                if (state.value == CrossDeviceState.Connected(ConnectionPathPlanner.KIND_LAN)) network.rest()
+            } finally {
+                mutableAway.value = away().let { if (it is AwayState.SignIn) it.copy(wrongAccount = wrongAccount) else it }
+            }
+        }
+    }
+
+    /** 经内网问电脑一声;刚进去时两边互相认得要几秒,多问几次。 */
+    private suspend fun answers(local: String): Boolean = withTimeoutOrNull(reachWaitMs) {
+        val http = OkHttpClient.Builder().callTimeout(REACH_TRY_MS, TimeUnit.MILLISECONDS).build()
+        val ask = Request.Builder().url("http://$local/health").build()
+        while (withContext(Dispatchers.IO) { runCatching { http.newCall(ask).execute().close() } }.isFailure) delay(500)
+        true
+    } ?: false
+
+    /** 电脑随心跳回执说它现在怎么连:后来才登录 Tailscale、换了地址,都不用重新配对。 */
+    private fun wayIn(ack: JsonObject) {
+        val told = ack["payload"] as? JsonObject ?: return
+        val account = store.account() ?: return
+        val fresh = (told["candidates"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }.mapIndexedNotNull { i, c ->
+            c.str("url").takeIf { it.isNotBlank() }?.let { CenterPath(c.str("kind"), ownPath(it), i + 1) }
+        }
+        if (fresh.isEmpty()) return
+        val paths = (account.paths.filter { it.priority == PROVEN } + fresh).distinctBy { it.url }
+        val control = told.str("sign_in")
+        val joins = if (control.isBlank() || account.network?.controlUrl == control) account.network else CenterNetwork(control, signIn = true)
+        if (paths == account.paths && joins == account.network) return
+        store.save(account.copy(paths = paths, network = joins))
+        if (signingIn?.isActive != true) mutableAway.value = away()
     }
 
     /** 忘掉这台电脑。电脑那边的登记由人在电脑上删。 */
@@ -217,6 +304,7 @@ class CrossDevice(
         withContext(Dispatchers.IO) { network?.forget() }
         store.clear()
         mutableState.value = resting()
+        mutableAway.value = away()
     }
 
     /** 名片里的地址拼的是电脑自己的号,换成这台手机的。 */
@@ -238,6 +326,7 @@ class CrossDevice(
                 return
             } catch (e: Exception) {
                 MikaLog.w(TAG, "connection lost, will retry", e)
+                if (signingIn?.isActive != true) mutableAway.value = away() // 走内网时才发现登录过期了
                 mutableState.value = CrossDeviceState.Retrying(e)
             }
             delay(backoff.nextDelay())
@@ -278,13 +367,13 @@ class CrossDevice(
     /** 走着局域网就用不着内网那条,停掉省电;刚配对的先进去一次再停(钥匙只有十分钟)。 */
     private suspend fun restNetwork(paths: List<CenterPath>) {
         val network = network ?: return
-        val away = paths.firstOrNull { it.kind == ConnectionPathPlanner.KIND_TAILSCALE }
+        val target = awayPath(paths)
         try {
-            if (away != null && network.unused()) network.to(away.url.substringAfter("://").substringBefore('/'))
+            if (target != null && network.unused()) network.to(target)
         } catch (e: IOException) {
             MikaLog.w(TAG, "could not join the private network", e)
         }
-        network.stop()
+        network.rest()
     }
 
     private suspend fun renew() {
@@ -309,7 +398,8 @@ class CrossDevice(
             "a2a" -> bridge.onFrame(text)
             "decision_request", "decision_withdraw" -> host.question(text)
             "command" -> scope.launch { runCommand(frame) }
-            // 心跳回执和别的设备的动静,手机用不着
+            // 别的设备的动静,手机用不着
+            "heartbeat_ack" -> wayIn(frame)
             else -> Unit
         }
     }
@@ -438,5 +528,10 @@ class CrossDevice(
         const val RETURN_WAIT_MS = 5_000L
         const val LOST_AFTER_MS = 30_000L
         const val HANDOVER_LINES = 24
+        /** 刚进内网,最多等这么久让两边认得对方。 */
+        const val REACH_WAIT_MS = 30_000L
+        const val REACH_TRY_MS = 5_000L
+        /** 配对时走通的那条地址排最前。 */
+        const val PROVEN = 0
     }
 }

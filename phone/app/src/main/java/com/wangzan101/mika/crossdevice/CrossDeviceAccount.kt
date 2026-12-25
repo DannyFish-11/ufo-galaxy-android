@@ -19,9 +19,12 @@ data class CenterPath(val kind: String, val url: String, val priority: Int) {
 @Serializable
 data class CenterAccount(val token: String, val paths: List<CenterPath>, val gatewayId: String? = null, val network: CenterNetwork? = null)
 
-/** 自建内网的会合服务器;[key] 是配对时发的一次性钥匙,进去过一次就删掉,以后凭存下的身份。 */
+/**
+ * 内网的会合服务器。第一次怎么进:[key] 是自建服务器配对时发的一次性钥匙,用过就删;
+ * [signIn] 是 Tailscale 官方的,要人在浏览器里登录一次。之后都凭存下的身份,[joined] 说身份能不能用。
+ */
 @Serializable
-data class CenterNetwork(val controlUrl: String, val key: String? = null)
+data class CenterNetwork(val controlUrl: String, val key: String? = null, val signIn: Boolean = false, val joined: Boolean = false)
 
 @Serializable
 private data class CrossDeviceSwitch(

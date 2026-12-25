@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">شبکه محلی</string>
     <string name="cross_device_path_internet">اینترنت</string>
     <string name="cross_device_path_private">شبکه خصوصی</string>
-    <string name="cross_device_hint_away">فقط نشانی خانگی این رایانه شناخته شده است. برای اتصال بیرون از خانه، شبکه خصوصی را در رایانه راه‌اندازی کنید و دوباره جفت کنید.</string>
+    <string name="cross_device_hint_away">برای اتصال بیرون از خانه، به عامل روی رایانه بگویید می‌خواهید گوشی از بیرون هم به آن وصل شود. از شما می‌خواهد وارد Tailscale (رایگان) شوید.</string>
+    <string name="cross_device_sign_in">با همان حساب رایانه وارد شوید تا این گوشی بیرون از خانه هم وصل شود. به برنامهٔ Tailscale نیازی نیست.</string>
+    <string name="cross_device_wrong_account">رایانه در این حساب نیست. با حسابی که روی رایانه استفاده شده وارد شوید.</string>
+    <string name="cross_device_away_ready">بیرون از خانه هم وصل می‌شود.</string>
     <string name="cross_device_code">کد</string>
     <string name="cross_device_code_hint">کد یا پیوند روی رایانه</string>
     <string name="cross_device_address">رایانه</string>

@@ -10,7 +10,10 @@
     <string name="cross_device_path_lan">يەرلىك تور</string>
     <string name="cross_device_path_internet">ئىنتېرنېت</string>
     <string name="cross_device_path_private">خۇسۇسىي تور</string>
-    <string name="cross_device_hint_away">بۇ كومپيۇتېرنىڭ پەقەت ئۆيدىكى ئادرېسى مەلۇم. سىرتتىمۇ ئۇلىنىش ئۈچۈن كومپيۇتېردا خۇسۇسىي تورنى تەڭشەپ، قايتا جۈپلەڭ.</string>
+    <string name="cross_device_hint_away">سىرتتىمۇ ئۇلىنىش ئۈچۈن كومپيۇتېردىكى ۋاكالەتچىگە «تېلېفونۇم سىرتتىنمۇ ئۇلانسۇن» دەڭ. ئۇ سىزدىن Tailscale غا (ھەقسىز) كىرىشنى سورايدۇ.</string>
+    <string name="cross_device_sign_in">كومپيۇتېردىكى بىلەن ئوخشاش ھېساباتتا كىرسىڭىز، بۇ تېلېفون سىرتتىمۇ ئۇلىنىدۇ. Tailscale ئەپى كېرەك ئەمەس.</string>
+    <string name="cross_device_wrong_account">بۇ ھېساباتتا ئۇ كومپيۇتېر يوق. كومپيۇتېردا ئىشلىتىلگەن ھېساباتتا كىرىڭ.</string>
+    <string name="cross_device_away_ready">سىرتتىمۇ ئۇلىنىدۇ.</string>
     <string name="cross_device_code">كود</string>
     <string name="cross_device_code_hint">كومپيۇتېردىكى كود ياكى ئۇلانما</string>
     <string name="cross_device_address">كومپيۇتېر</string>

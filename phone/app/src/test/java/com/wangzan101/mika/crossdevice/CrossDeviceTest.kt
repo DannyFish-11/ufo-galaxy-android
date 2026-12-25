@@ -57,18 +57,25 @@ class CrossDeviceTest {
     private val folder get() = java.io.File(dir.root, "cross-device")
 
     private fun device(lostAfterMs: Long = 30_000, network: PrivateNetwork? = null, store: CrossDeviceStore = CrossDeviceStore(folder, PlainCipher)) =
-        CrossDevice(store, phone, scope, name = "Test phone", osVersion = "16", network = network, lostAfterMs = lostAfterMs)
+        CrossDevice(store, phone, scope, name = "Test phone", osVersion = "16", network = network, lostAfterMs = lostAfterMs, reachWaitMs = 1_500)
 
     /** 内网那个程序的替身:记下每次起来拿到的目的地、会合服务器、钥匙,给出的本机口直接通到假电脑;App 关掉 stdin 就退。 */
     private val joins by lazy { dir.newFile("joins") }
+
+    /** 在浏览器里登录好了才有这个文件,里面是从那个账号的内网里通到的本机口。 */
+    private val account get() = java.io.File(dir.root, "account")
     private fun privateNetwork(store: CrossDeviceStore): PrivateNetwork {
         val program = dir.newFile("tailnet.sh").apply {
             writeText("""
                 #!/bin/sh
                 read network
                 echo "${'$'}MIKA_TS_TARGET ${'$'}MIKA_TS_CONTROL ${'$'}{TS_AUTHKEY:-none} ${'$'}{MIKA_TS_SECRET:-closed} ${'$'}network" >> "${joins.absolutePath}"
-                echo '{"state":"ready","url":"127.0.0.1:${computer.server.port}"}'
-                cat > /dev/null
+                if [ "${'$'}MIKA_TS_CONTROL" = "$OFFICIAL" ] && [ ! -f "${account.absolutePath}" ]; then
+                  echo '{"state":"login","url":"https://login.example/a/1"}'
+                  while [ ! -f "${account.absolutePath}" ]; do sleep 0.05; done
+                fi
+                echo "{\"state\":\"ready\",\"url\":\"127.0.0.1:${'$'}([ -f "${account.absolutePath}" ] && cat "${account.absolutePath}" || echo ${computer.server.port})\"}"
+                while read line; do case "${'$'}line" in *logout*) echo '{"state":"loggedOut"}'; break;; esac; done
                 echo stopped >> "${joins.absolutePath}"
             """.trimIndent() + "\n")
             setExecutable(true)
@@ -204,7 +211,7 @@ class CrossDeviceTest {
         waitUntil { joins.readLines().size == 2 }
         assertEquals(listOf("100.64.0.1:9000 https://hs.example key-1 closed {\"net\":{}}", "stopped"), joins.readLines())
         assertEquals(CrossDeviceState.Connected("lan"), device.state.value)
-        assertEquals("the key works once and is not kept", CenterNetwork("https://hs.example"), store.account()?.network)
+        assertEquals("the key works once and is not kept", CenterNetwork("https://hs.example", joined = true), store.account()?.network)
     }
 
     @Test
@@ -219,6 +226,69 @@ class CrossDeviceTest {
         assertEquals("no key needed any more", "none", joins.readLines().single().split(' ')[2])
         device.disable()
         waitUntil { joins.readLines().last() == "stopped" }
+    }
+
+    /** 在家配好对之后,电脑登录了 Tailscale。 */
+    private fun pairedWithASignedInComputer(store: CrossDeviceStore) = device(network = privateNetwork(store), store = store).also { device ->
+        device.pairNow()
+        assertEquals("the computer is not in the network yet", AwayState.ComputerFirst, device.away.value)
+        computer.signedIn()
+        runBlocking { withTimeout(5_000) { device.away.first { it == AwayState.SignIn() } } }
+    }
+
+    private suspend fun CrossDevice.signInAs(port: Int): List<String> {
+        val opened = java.util.concurrent.CopyOnWriteArrayList<String>()
+        signIn { opened += it }
+        withTimeout(5_000) { away.first { it == AwayState.Waiting("https://login.example/a/1") } }
+        signIn { opened += it }
+        account.writeText("$port")
+        withTimeout(10_000) { away.first { it !is AwayState.Waiting } }
+        return opened
+    }
+
+    @Test
+    fun `with a Tailscale account both sides sign in once and then the phone also connects away from home`() = runBlocking {
+        val store = CrossDeviceStore(folder, PlainCipher)
+        computer.lanOnly = true
+        val device = pairedWithASignedInComputer(store)
+        assertFalse("nothing starts until somebody signs in", joins.exists() && joins.readText().isNotEmpty())
+        assertEquals("a second tap opens the page again", listOf("https://login.example/a/1", "https://login.example/a/1"), device.signInAs(computer.server.port))
+        assertEquals(AwayState.Ready, device.away.value)
+        assertEquals("100.64.0.1:9000 $OFFICIAL none closed {\"net\":{}}", joins.readLines().first())
+        waitUntil { joins.readLines().last() == "stopped" }
+        assertEquals("at home it rests again", CrossDeviceState.Connected("lan"), device.state.value)
+
+        // 出门:局域网的地址都不通了,只剩内网那条
+        store.save(store.account()!!.let { a -> a.copy(paths = a.paths.filter { it.kind == "tailscale" }) })
+        computer.drop()
+        withTimeout(15_000) { device.state.first { it == CrossDeviceState.Connected("tailscale") } }
+        Unit
+    }
+
+    @Test
+    fun `signing in with another account is said and can be done again`() = runBlocking {
+        val store = CrossDeviceStore(folder, PlainCipher)
+        val device = pairedWithASignedInComputer(store)
+        device.signInAs(port = 1)
+        assertEquals(AwayState.SignIn(wrongAccount = true), device.away.value)
+        assertFalse(store.account()!!.network!!.joined)
+        assertTrue(account.delete())
+        device.signInAs(computer.server.port)
+        assertEquals(AwayState.Ready, device.away.value)
+    }
+
+    @Test
+    fun `when the sign-in has run out the phone asks for it again`() = runBlocking {
+        val store = CrossDeviceStore(folder, PlainCipher)
+        store.save(CenterAccount("token-1", listOf(CenterPath("tailscale", "ws://100.64.0.1:9000/ws/device/${store.deviceId()}", 2)),
+            network = CenterNetwork(OFFICIAL, signIn = true, joined = true)))
+        val device = device(network = privateNetwork(store), store = store)
+        assertEquals(AwayState.Ready, device.away.value)
+        device.enable()
+        withTimeout(10_000) { device.away.first { it == AwayState.SignIn() } }
+        device.signInAs(computer.server.port)
+        withTimeout(15_000) { device.state.first { it == CrossDeviceState.Connected("tailscale") } }
+        Unit
     }
 
     @Test
@@ -302,7 +372,13 @@ class CrossDeviceTest {
         assertTrue(what())
     }
 
+    private companion object {
+        const val OFFICIAL = "https://controlplane.example"
+    }
+
     private class FakeComputer {
+        /** 电脑还没进内网。 */
+        @Volatile var lanOnly = false
         val paths = java.util.concurrent.CopyOnWriteArrayList<String>()
         val a2a = LinkedBlockingQueue<A2AEnvelope>()
         private val frames = LinkedBlockingQueue<JsonObject>()
@@ -319,6 +395,9 @@ class CrossDeviceTest {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path.orEmpty()
                     if (path == "/api/v1/pair/claim") claimed = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+                    if (path == "/health") return MockResponse().setBody("{}")
+                    if (path == "/api/v1/pair/claim" && lanOnly) return MockResponse().setBody(
+                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":1}]}""")
                     if (path == "/api/v1/pair/claim") return MockResponse().setBody(
                         """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://192.0.2.2:$port/ws/device/pc","priority":1},{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":2},{"kind":"tailscale","url":"ws://100.64.0.1:9000/ws/device/pc","priority":3}]$network}""")
                     if (refuseConnections) return MockResponse().setResponseCode(503)
@@ -367,6 +446,9 @@ class CrossDeviceTest {
             put("role", "assistant"); put("text", text); put("in_reply_to", inReplyTo); put("success", true)
             if (progress) put("progress", true)
         })
+
+        /** 下一次心跳回执里带上现在的地址和登录用的会合服务器。 */
+        fun signedIn() = frame("""{"type":"heartbeat_ack","payload":{"sign_in":"$OFFICIAL","candidates":[{"kind":"lan","url":"ws://127.0.0.1:${server.port}/ws/device/pc","priority":1},{"kind":"tailscale","url":"ws://100.64.0.1:9000/ws/device/pc","priority":2}]}}""")
 
         fun frame(text: String) { socket!!.send(text) }
         fun drop() { socket!!.close(1001, "going away") }
