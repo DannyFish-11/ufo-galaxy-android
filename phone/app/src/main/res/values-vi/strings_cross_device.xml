@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Cần ghép nối lại</string>
     <string name="cross_device_path_lan">mạng nội bộ</string>
     <string name="cross_device_path_internet">internet</string>
-    <string name="cross_device_hint_tailscale">Mới chỉ biết địa chỉ nội bộ của máy tính này. Để kết nối khi ra ngoài, hãy bật Tailscale trên cả máy tính và điện thoại rồi ghép nối lại.</string>
+    <string name="cross_device_path_private">mạng riêng</string>
+    <string name="cross_device_hint_away">Mới chỉ biết địa chỉ ở nhà của máy tính này. Để kết nối khi ra ngoài, hãy thiết lập mạng riêng trên máy tính rồi ghép nối lại.</string>
     <string name="cross_device_code">Mã</string>
     <string name="cross_device_code_hint">Mã hoặc liên kết trên máy tính</string>
     <string name="cross_device_address">Máy tính</string>

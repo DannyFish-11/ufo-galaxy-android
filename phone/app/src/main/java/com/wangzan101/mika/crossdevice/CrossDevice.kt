@@ -3,16 +3,15 @@ package com.wangzan101.mika.crossdevice
 import com.ufo.galaxy.bridge.BridgeAgentRuntime
 import com.ufo.galaxy.config.DevicePairingClient
 import com.ufo.galaxy.config.PairingTokenKeeper
-import com.ufo.galaxy.network.GatewayClient
 import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner
 import com.ufo.galaxy.shared.protocol.DeviceSelfDescription
 import com.ufo.galaxy.shared.protocol.DeviceState
-import com.ufo.galaxy.transport.AipTransportManager
 import com.wangzan101.mika.channel.ChannelBackoff
 import com.wangzan101.mika.diag.MikaLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -25,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -62,6 +62,8 @@ interface CenterHost {
     fun currentConversation(): String?
     /** [conversation] 里 [afterMs] 之后说过的话,旧的在前。 */
     fun linesAfter(conversation: String, afterMs: Long): List<SpokenLine>
+    /** 手机自己的智能体此刻在做的事,每件一个对象([PhoneTasks.running])。 */
+    fun running(): JsonArray
     /** 没人在等的一句回答(手机断开时答好的、电脑主动说的):写进对话并提醒。[conversation] 为 null 时开新对话。 */
     fun arrived(conversation: String?, text: String)
     /** 关掉跨设备时电脑交还的对话:手机里没有的几句补进来,手机自己接着聊。 */
@@ -78,7 +80,7 @@ interface CenterHost {
  * - 电脑要手机做事时把整件事交过来,由手机自己的智能体去做,手机的模型和循环不变;
  * - 断了自己重连;断着的时候手机照旧自己答,答过的几句连上后先交过去。
  *
- * 先走局域网,不通再走 Tailscale([CenterLink])。
+ * 先走局域网,不通再走 App 自带的内网([PrivateNetwork])。
  */
 class CrossDevice(
     private val store: CrossDeviceStore,
@@ -86,8 +88,9 @@ class CrossDevice(
     private val scope: CoroutineScope,
     private val name: String,
     osVersion: String,
-    private val link: CenterLink = CenterLink(),
-    private val transport: AipTransportManager = AipTransportManager.getInstance(),
+    /** 这台手机的架构没带那个程序时为 null,只能在家用。 */
+    private val network: PrivateNetwork? = null,
+    private val link: CenterLink = CenterLink(tunnel = network),
     private val lostAfterMs: Long = LOST_AFTER_MS,
 ) {
     private val frames = CenterFrames(store::deviceId, name, osVersion)
@@ -97,16 +100,18 @@ class CrossDevice(
     private var job: Job? = null
     private var lastGoodPath: String? = null
     @Volatile private var connectedUrl: String? = null
+    /** 登记过、正连着的那一条。 */
+    @Volatile private var wire: CenterSocket? = null
 
     private val keeper = PairingTokenKeeper(
         token = { store.account()?.token.orEmpty() },
         store = { fresh -> store.account()?.let { store.save(it.copy(token = fresh)) } },
-        paths = { store.account()?.paths.orEmpty().map { it.url } },
+        paths = { (listOfNotNull(connectedUrl) + store.account()?.paths.orEmpty().map { it.url }).distinct() },
         deviceId = store::deviceId,
         onRenewed = {},
     )
 
-    private val bridge = BridgeAgentRuntime(store::deviceId, transport::sendJson, object : BridgeAgentRuntime.Host {
+    private val bridge = BridgeAgentRuntime(store::deviceId, ::send, object : BridgeAgentRuntime.Host {
         override fun handoffContext(resumed: Boolean): JsonObject? = handOver(resumed)
         override fun onReply(text: String, success: Boolean) = onReply(text, success, "")
         override fun onReply(text: String, success: Boolean, inReplyTo: String) = answered(inReplyTo, text)
@@ -121,6 +126,9 @@ class CrossDevice(
     })
 
     // ---- 开关 ----
+
+    /** 出门也能连(App 带着内网那个程序)。 */
+    val roams: Boolean get() = network != null
 
     fun paired(): Boolean = store.account() != null
 
@@ -141,6 +149,7 @@ class CrossDevice(
         if (job?.isActive != true) return
         job?.cancel()
         job = null
+        lastGoodPath = null // 可能回到家了:从局域网试起
         start()
     }
 
@@ -161,6 +170,7 @@ class CrossDevice(
     @Synchronized fun stop() {
         job?.cancel()
         job = null
+        network?.stop()
         mutableState.value = resting()
     }
 
@@ -180,16 +190,22 @@ class CrossDevice(
         val used = addresses.firstOrNull { address ->
             result = DevicePairingClient(address).claim(store.deviceId(), name, CenterFrames.TYPE,
                 code = codeOrLink.trim().takeIf { link == null }, link = link,
-                capabilities = host.describe().actions.map { it.name }, onWaiting = onWaiting)
+                capabilities = host.describe().actions.map { it.name },
+                tailnet = network?.let { DeviceSelfDescription.Tailnet.EMBEDDED }, onWaiting = onWaiting)
             result.error != "network_error"
         }
         val token = result.token
         if (used == null || !result.ok || token == null) return result.error ?: "claim_rejected"
-        // 电脑报的每条路之外,配对时走通的这条也留着(电脑探不到自己的局域网地址时只有它)
-        val proven = CenterPath(ConnectionPathPlanner.KIND_LAN, ownPath(used.replaceFirst("http", "ws")), result.candidates.size + 1)
-        val paths = (result.candidates.map { CenterPath(it.kind, ownPath(it.url), it.priority) } + proven).distinctBy { it.url }
+        // 配对时走通的这条排第一:电脑报的局域网地址可能探错(虚拟网卡、多网卡),也可能一个都没有
+        val proven = CenterPath(ConnectionPathPlanner.KIND_LAN, ownPath(used.replaceFirst("http", "ws")), 0)
+        val paths = (listOf(proven) + result.candidates.map { CenterPath(it.kind, ownPath(it.url), it.priority) }).distinctBy { it.url }
         stop()
-        store.save(CenterAccount(token, paths, result.gatewayDeviceId))
+        // 新门票配新身份:旧的可能已经在电脑那边删掉了
+        if (result.network != null) withContext(Dispatchers.IO) { network?.forget() }
+        // 重新配对没给新门票(电脑那边没开内网):以前进过的照旧能用
+        store.save(CenterAccount(token, paths, result.gatewayDeviceId,
+            result.network?.let { CenterNetwork(it.controlUrl, it.authKey) } ?: store.account()?.network?.copy(key = null)))
+        result.networkUnavailable?.let { MikaLog.w(TAG, "no private network: $it") }
         keeper.onPaired()
         enable()
         return null
@@ -198,6 +214,7 @@ class CrossDevice(
     /** 忘掉这台电脑。电脑那边的登记由人在电脑上删。 */
     suspend fun unpair() {
         disable()
+        withContext(Dispatchers.IO) { network?.forget() }
         store.clear()
         mutableState.value = resting()
     }
@@ -238,27 +255,36 @@ class CrossDevice(
                 null
             } ?: throw IOException("the computer did not answer the registration")
             CenterFrames.refusal(ack)?.let { throw it }
-            val adapter = object : GatewayClient {
-                override fun isConnected() = !socket.inbox.isClosedForReceive
-                override fun sendJson(json: String) = socket.send(json)
-            }
-            transport.registerAdapter(ADAPTER, adapter)
+            wire = socket
             try {
                 lastGoodPath = socket.path.kind
-                connectedUrl = socket.path.url
+                connectedUrl = socket.url
                 connected()
                 mutableState.value = CrossDeviceState.Connected(socket.path.kind)
                 bridge.resendUnacked()
                 socket.send(frames.capabilities(self))
                 coroutineScope {
                     val beat = launch { keepAlive(self) }
+                    if (socket.path.kind == ConnectionPathPlanner.KIND_LAN) launch { restNetwork(account.paths) }
                     for (text in socket.inbox) receive(text)
                     beat.cancel()
                 }
             } finally {
-                transport.unregisterAdapter(ADAPTER)
+                wire = null
             }
         }
+    }
+
+    /** 走着局域网就用不着内网那条,停掉省电;刚配对的先进去一次再停(钥匙只有十分钟)。 */
+    private suspend fun restNetwork(paths: List<CenterPath>) {
+        val network = network ?: return
+        val away = paths.firstOrNull { it.kind == ConnectionPathPlanner.KIND_TAILSCALE }
+        try {
+            if (away != null && network.unused()) network.to(away.url.substringAfter("://").substringBefore('/'))
+        } catch (e: IOException) {
+            MikaLog.w(TAG, "could not join the private network", e)
+        }
+        network.stop()
     }
 
     private suspend fun renew() {
@@ -269,10 +295,10 @@ class CrossDevice(
     private suspend fun keepAlive(first: DeviceSelfDescription) {
         var told = first
         while (true) {
-            transport.sendJson(frames.heartbeat(host.state()))
+            send(frames.heartbeat(host.state()))
             delay(HEARTBEAT_MS)
             val now = host.describe()
-            if (now != told) transport.sendJson(frames.capabilities(now)).also { told = now }
+            if (now != told) send(frames.capabilities(now)).also { told = now }
             renew()
         }
     }
@@ -301,11 +327,11 @@ class CrossDevice(
         } catch (e: Exception) {
             buildJsonObject { put("success", false); put("error", e.message ?: e::class.simpleName.orEmpty()) }
         }
-        transport.sendJson(frames.commandResult(id, result))
+        send(frames.commandResult(id, result))
     }
 
-    /** 人答了电脑问的那件事([answer] 由 [com.ufo.galaxy.phone.DecisionFrames] 拼好)。返回发没发出去。 */
-    fun send(answer: String): Boolean = transport.sendJson(answer)
+    /** 往电脑发一帧;没连着、发不出去返回 false。 */
+    fun send(frame: String): Boolean = wire?.send(frame) == true
     fun deviceId(): String = store.deviceId()
     fun token(): String = store.account()?.token.orEmpty()
     /**
@@ -399,6 +425,7 @@ class CrossDevice(
             put("dialog", JsonArray(lines.map { line ->
                 buildJsonObject { put("role", line.role); put("text", line.text); put("ts", line.atMs) }
             }))
+            host.running().takeIf { it.isNotEmpty() }?.let { put("tasks", it) }
         }
     }
 
@@ -406,7 +433,6 @@ class CrossDevice(
 
     private companion object {
         const val TAG = "MikaCrossDevice"
-        const val ADAPTER = "websocket"
         const val HEARTBEAT_MS = 30_000L
         const val ACK_WAIT_MS = 15_000L
         const val RETURN_WAIT_MS = 5_000L

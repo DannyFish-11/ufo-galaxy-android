@@ -24,6 +24,7 @@ import com.wangzan101.mika.core.remote.StartOutcome
 import com.wangzan101.mika.diag.MikaLog
 import com.wangzan101.mika.frontdesk.DeskNotice
 import com.wangzan101.mika.frontdesk.DeskNotifier
+import com.wangzan101.mika.frontdesk.TaskRunDesk
 import com.wangzan101.mika.i18n.tr
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -56,6 +57,10 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
         )
     }
 
+    private val doing = PhoneTasks { app.taskState.runs.value.map { it.goal to TaskRunDesk(app, it) } }
+
+    override fun running() = doing.running()
+
     // ---- 能做什么、此刻怎么样 ----
 
     /** 每次现取:开关、权限变了,下一次报能力就跟着变。 */
@@ -82,12 +87,12 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
                 Params.obj("path" to Params.string("Full path on the computer"), required = listOf("path"))),
         )
         return DeviceSelfDescription(
-            actions = own + tools,
+            actions = own + doing.actions + tools,
             declares = DeviceSelfDescription.Declares(
                 answersDecisions = canNotify,
                 showsRequestProgress = true,
                 hostsAgent = BridgeAgentRuntime.BRIDGE_VERSION,
-                tailnet = DeviceSelfDescription.Tailnet.SYSTEM,
+                tailnet = if (app.crossDevice.roams) DeviceSelfDescription.Tailnet.EMBEDDED else DeviceSelfDescription.Tailnet.NONE,
             ),
             name = android.os.Build.MODEL,
             kind = "phone",
@@ -125,7 +130,7 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             scope.launch { files.save(order) }
             buildJsonObject { put("receiving", true) }
         }
-        else -> phone().call(name, params)
+        else -> doing.command(name, params) ?: phone().call(name, params)
     }
 
     // ---- 整件事 ----

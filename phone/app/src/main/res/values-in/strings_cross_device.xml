@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Perlu dipasangkan ulang</string>
     <string name="cross_device_path_lan">jaringan lokal</string>
     <string name="cross_device_path_internet">internet</string>
-    <string name="cross_device_hint_tailscale">Hanya alamat lokal komputer ini yang diketahui. Untuk terhubung dari luar rumah, aktifkan Tailscale di komputer dan ponsel, lalu pasangkan ulang.</string>
+    <string name="cross_device_path_private">jaringan pribadi</string>
+    <string name="cross_device_hint_away">Hanya alamat rumah komputer ini yang diketahui. Untuk terhubung dari luar rumah, siapkan jaringan pribadi di komputer, lalu pasangkan ulang.</string>
     <string name="cross_device_code">Kode</string>
     <string name="cross_device_code_hint">Kode atau tautan di komputer</string>
     <string name="cross_device_address">Komputer</string>

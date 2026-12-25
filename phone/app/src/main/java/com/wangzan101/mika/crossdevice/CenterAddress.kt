@@ -40,7 +40,7 @@ fun CrossDeviceState.label(): String = when (this) {
     CrossDeviceState.Connecting -> tr(R.string.cross_device_state_connecting)
     is CrossDeviceState.Connected -> tr(R.string.cross_device_state_connected, when (path) {
         "lan" -> tr(R.string.cross_device_path_lan)
-        "tailscale" -> "Tailscale"
+        "tailscale" -> tr(R.string.cross_device_path_private)
         else -> tr(R.string.cross_device_path_internet)
     })
     is CrossDeviceState.Retrying -> tr(R.string.cross_device_state_retrying)

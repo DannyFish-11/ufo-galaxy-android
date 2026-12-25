@@ -128,10 +128,11 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     /** 跨设备:和配过对的电脑保持一条连接,两边是同一段对话;电脑交来的整件事由手机自己的智能体做。 */
     internal val centerHost by lazy { com.wangzan101.mika.crossdevice.PhoneCenterHost(this, ioScope) }
     val crossDevice by lazy {
+        val store = com.wangzan101.mika.crossdevice.CrossDeviceStore(java.io.File(filesDir, "cross-device"),
+            com.wangzan101.mika.settings.KeystoreKeyCipher("mika-cross-device"))
         com.wangzan101.mika.crossdevice.CrossDevice(
-            com.wangzan101.mika.crossdevice.CrossDeviceStore(java.io.File(filesDir, "cross-device"),
-                com.wangzan101.mika.settings.KeystoreKeyCipher("mika-cross-device")),
-            centerHost, ioScope, name = android.os.Build.MODEL, osVersion = android.os.Build.VERSION.RELEASE)
+            store, centerHost, ioScope, name = android.os.Build.MODEL, osVersion = android.os.Build.VERSION.RELEASE,
+            network = com.wangzan101.mika.crossdevice.PrivateNetwork.of(this, store, ioScope))
     }
 
     /** 按钮、设置页的开关:关着就打开,开着就关掉。 */

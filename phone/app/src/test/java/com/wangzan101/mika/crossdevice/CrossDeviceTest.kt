@@ -3,10 +3,10 @@ package com.wangzan101.mika.crossdevice
 import com.ufo.galaxy.shared.protocol.A2A
 import com.ufo.galaxy.shared.protocol.A2AEnvelope
 import com.ufo.galaxy.shared.protocol.A2ALink
-import com.ufo.galaxy.transport.AipTransportManager
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.frontdesk.DeskBrain
 import com.wangzan101.mika.core.frontdesk.ReplyContext
+import com.wangzan101.mika.core.remote.TailscaleNode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,14 +51,30 @@ class CrossDeviceTest {
     @After fun close() {
         scope.cancel()
         computer.server.shutdown()
-        AipTransportManager.resetInstance()
     }
 
     /** 装好以后第一次用时,这个目录还不存在。 */
     private val folder get() = java.io.File(dir.root, "cross-device")
 
-    private fun device(lostAfterMs: Long = 30_000) = CrossDevice(
-        CrossDeviceStore(folder, PlainCipher), phone, scope, name = "Test phone", osVersion = "16", lostAfterMs = lostAfterMs)
+    private fun device(lostAfterMs: Long = 30_000, network: PrivateNetwork? = null, store: CrossDeviceStore = CrossDeviceStore(folder, PlainCipher)) =
+        CrossDevice(store, phone, scope, name = "Test phone", osVersion = "16", network = network, lostAfterMs = lostAfterMs)
+
+    /** 内网那个程序的替身:记下每次起来拿到的目的地、会合服务器、钥匙,给出的本机口直接通到假电脑;App 关掉 stdin 就退。 */
+    private val joins by lazy { dir.newFile("joins") }
+    private fun privateNetwork(store: CrossDeviceStore): PrivateNetwork {
+        val program = dir.newFile("tailnet.sh").apply {
+            writeText("""
+                #!/bin/sh
+                read network
+                echo "${'$'}MIKA_TS_TARGET ${'$'}MIKA_TS_CONTROL ${'$'}{TS_AUTHKEY:-none} ${'$'}{MIKA_TS_SECRET:-closed} ${'$'}network" >> "${joins.absolutePath}"
+                echo '{"state":"ready","url":"127.0.0.1:${computer.server.port}"}'
+                cat > /dev/null
+                echo stopped >> "${joins.absolutePath}"
+            """.trimIndent() + "\n")
+            setExecutable(true)
+        }
+        return PrivateNetwork(store, { dial -> TailscaleNode(program, java.io.File(dir.root, "identity"), scope, dial = dial) }, { "{}" }, {})
+    }
 
     private fun CrossDevice.pairNow() = runBlocking {
         assertNull(pair(listOf(computer.address), "ABC123") {})
@@ -83,7 +99,9 @@ class CrossDeviceTest {
         assertEquals("token-1", register.str("token"))
         assertEquals("android", register.str("platform"))
         assertTrue(computer.paths.last().endsWith("/ws/device/" + device.deviceId()))
-        assertEquals("files go to the address that answered, not to the first one listed",
+        assertEquals("the address that worked for pairing goes first, whatever the computer thinks its own is",
+            "ws://127.0.0.1:${computer.server.port}/ws/device/${device.deviceId()}", CrossDeviceStore(folder, PlainCipher).account()!!.paths.first().url)
+        assertEquals("files go to the address that answered",
             "ws://127.0.0.1:${computer.server.port}/ws/device/${device.deviceId()}", device.address())
         val report = computer.next("capability_report")
         assertEquals("bridge/1", report.str("bridge_agent"))
@@ -95,10 +113,13 @@ class CrossDeviceTest {
     fun `what was said on the phone before is handed over once and the next line is answered by the computer`() = runBlocking {
         phone.lines += SpokenLine("user", "my dentist is on Friday", 100)
         phone.lines += SpokenLine("assistant", "noted", 100)
+        phone.doing = JsonArray(listOf(buildJsonObject { put("task_id", "r1"); put("goal", "call a taxi"); put("step", 3) }))
         val device = device()
         device.pairNow()
         computer.installAgent()
-        assertEquals(listOf("my dentist is on Friday", "noted"), computer.dialog(computer.nextA2A(A2A.Kind.CONTEXT_HANDOFF)))
+        val handedOver = computer.nextA2A(A2A.Kind.CONTEXT_HANDOFF)
+        assertEquals(listOf("my dentist is on Friday", "noted"), computer.dialog(handedOver))
+        assertEquals("what the phone is doing goes along", phone.doing, handedOver.body["tasks"])
         device.waitReady()
 
         val steps = mutableListOf<String>()
@@ -171,6 +192,33 @@ class CrossDeviceTest {
         assertEquals("false", computer.next("command_result")["success"].toString())
         computer.frame("""{"type":"decision_request","payload":{"decision_id":"d1"}}""")
         waitUntil { phone.questions.isNotEmpty() }
+    }
+
+    @Test
+    fun `at home the private network is joined once with the key from pairing and then rests`() = runBlocking {
+        computer.network = ""","tailnet_join":{"control_url":"https://hs.example","auth_key":"key-1"}"""
+        val store = CrossDeviceStore(folder, PlainCipher)
+        val device = device(network = privateNetwork(store), store = store)
+        device.pairNow()
+        assertEquals("embedded", computer.claimed!!.str("tailnet"))
+        waitUntil { joins.readLines().size == 2 }
+        assertEquals(listOf("100.64.0.1:9000 https://hs.example key-1 closed {\"net\":{}}", "stopped"), joins.readLines())
+        assertEquals(CrossDeviceState.Connected("lan"), device.state.value)
+        assertEquals("the key works once and is not kept", CenterNetwork("https://hs.example"), store.account()?.network)
+    }
+
+    @Test
+    fun `away from home the phone goes through its own private network and files take the same way`() = runBlocking {
+        val store = CrossDeviceStore(folder, PlainCipher)
+        store.save(CenterAccount("token-1", listOf(CenterPath("tailscale", "ws://100.64.0.1:9000/ws/device/${store.deviceId()}", 2)),
+            network = CenterNetwork("https://hs.example")))
+        val device = device(network = privateNetwork(store), store = store)
+        device.enable()
+        withTimeout(10_000) { device.state.first { it == CrossDeviceState.Connected("tailscale") } }
+        assertEquals("ws://127.0.0.1:${computer.server.port}/ws/device/${device.deviceId()}", device.address())
+        assertEquals("no key needed any more", "none", joins.readLines().single().split(' ')[2])
+        device.disable()
+        waitUntil { joins.readLines().last() == "stopped" }
     }
 
     @Test
@@ -258,6 +306,9 @@ class CrossDeviceTest {
         val paths = java.util.concurrent.CopyOnWriteArrayList<String>()
         val a2a = LinkedBlockingQueue<A2AEnvelope>()
         private val frames = LinkedBlockingQueue<JsonObject>()
+        @Volatile var claimed: JsonObject? = null
+        /** 配对回话里关于内网的那几个字段。 */
+        @Volatile var network = ""
         @Volatile var refuseConnections = false
         @Volatile var rejectToken = false
         @Volatile private var socket: WebSocket? = null
@@ -267,8 +318,9 @@ class CrossDeviceTest {
             dispatcher = object : Dispatcher() {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path.orEmpty()
+                    if (path == "/api/v1/pair/claim") claimed = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
                     if (path == "/api/v1/pair/claim") return MockResponse().setBody(
-                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://192.0.2.2:$port/ws/device/pc","priority":1},{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":2}]}""")
+                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://192.0.2.2:$port/ws/device/pc","priority":1},{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":2},{"kind":"tailscale","url":"ws://100.64.0.1:9000/ws/device/pc","priority":3}]$network}""")
                     if (refuseConnections) return MockResponse().setResponseCode(503)
                     paths += path
                     return MockResponse().withWebSocketUpgrade(object : WebSocketListener() {

@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Нужно сопряжение заново</string>
     <string name="cross_device_path_lan">локальная сеть</string>
     <string name="cross_device_path_internet">интернет</string>
-    <string name="cross_device_hint_tailscale">Известен только локальный адрес компьютера. Чтобы подключаться вне дома, включите Tailscale на компьютере и телефоне и выполните сопряжение заново.</string>
+    <string name="cross_device_path_private">частная сеть</string>
+    <string name="cross_device_hint_away">Известен только домашний адрес компьютера. Чтобы подключаться вне дома, настройте частную сеть на компьютере и выполните сопряжение заново.</string>
     <string name="cross_device_code">Код</string>
     <string name="cross_device_code_hint">Код или ссылка с компьютера</string>
     <string name="cross_device_address">Компьютер</string>

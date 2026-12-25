@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">需要重新配對</string>
     <string name="cross_device_path_lan">區域網路</string>
     <string name="cross_device_path_internet">網際網路</string>
-    <string name="cross_device_hint_tailscale">目前只知道這台電腦的區域網路位址。想在外面也能連，在電腦和手機上都開啟 Tailscale，再重新配對。</string>
+    <string name="cross_device_path_private">自帶內網</string>
+    <string name="cross_device_hint_away">目前只知道這台電腦在家裡的位址。想在外面也能連，先在電腦上設定好內網，再重新配對。</string>
     <string name="cross_device_code">配對碼</string>
     <string name="cross_device_code_hint">電腦上顯示的碼或連結</string>
     <string name="cross_device_address">電腦</string>

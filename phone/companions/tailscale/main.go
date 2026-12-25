@@ -6,6 +6,10 @@
 // Mika's loopback endpoint), MIKA_TS_SECRET (proves to Mika that a request came through here),
 // MIKA_TS_HOSTNAME; then JSON lines on stdin ({"net":…} for the current network, {"logout":true}).
 // Closing stdin stops the process, so it never outlives Mika.
+//
+// With MIKA_TS_TARGET (host:port in the private network) it works the other way round, for cross-device:
+// no Funnel, just a loopback port that leads to that one address (see dial.go). MIKA_TS_CONTROL is then the
+// owner's Headscale and TS_AUTHKEY the one-time key the computer hands out at pairing.
 // This process → Mika: one JSON event per line on stdout ({"state":"login","url":…} and so on).
 //
 // No authentication happens here: Mika checks every request (access token or OAuth), the same as
@@ -33,7 +37,7 @@ import (
 // event is one line Mika reads on stdout.
 type event struct {
 	State   string `json:"state"`             // login, funnel, ready, error, loggedOut
-	URL     string `json:"url,omitempty"`     // login: where to sign in; funnel: where to enable Funnel; ready: public base
+	URL     string `json:"url,omitempty"`     // login: where to sign in; funnel: where to enable Funnel; ready: public base, or the loopback host:port
 	User    string `json:"user,omitempty"`    // the Tailscale account, once signed in
 	Message string `json:"message,omitempty"` // error
 }
@@ -56,8 +60,15 @@ type command struct {
 func main() {
 	log.SetOutput(os.Stderr)
 	dir, upstream, secret := os.Getenv("MIKA_TS_DIR"), os.Getenv("MIKA_TS_UPSTREAM"), os.Getenv("MIKA_TS_SECRET")
-	if dir == "" || upstream == "" || len(secret) < 32 {
-		log.Fatal("MIKA_TS_DIR, MIKA_TS_UPSTREAM and MIKA_TS_SECRET are required")
+	target, control := os.Getenv("MIKA_TS_TARGET"), os.Getenv("MIKA_TS_CONTROL")
+	if dir == "" || target == "" && (upstream == "" || len(secret) < 32) {
+		log.Fatal("MIKA_TS_DIR, and MIKA_TS_UPSTREAM with MIKA_TS_SECRET or MIKA_TS_TARGET, are required")
+	}
+	if target != "" {
+		if control == "" {
+			log.Fatal("MIKA_TS_CONTROL is required") // or tsnet would quietly sign in to Tailscale's own servers
+		}
+		os.Setenv("TS_NO_LOGS_NO_SUPPORT", "true") // tsnet uploads its logs to tailscale.com by default
 	}
 	hostname := os.Getenv("MIKA_TS_HOSTNAME")
 	if hostname == "" {
@@ -75,7 +86,8 @@ func main() {
 		}
 	}
 
-	srv := &tsnet.Server{Hostname: hostname, Dir: dir, UserLogf: log.Printf, Logf: func(string, ...any) {}}
+	// A key left out (TS_AUTHKEY) means: the identity kept in dir, or sign in.
+	srv := &tsnet.Server{Hostname: hostname, Dir: dir, ControlURL: control, UserLogf: log.Printf, Logf: func(string, ...any) {}}
 	defer srv.Close()
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -122,6 +134,11 @@ func main() {
 
 	st, err := srv.Up(ctx)
 	if err != nil {
+		emit(event{State: "error", Message: err.Error()})
+		os.Exit(1)
+	}
+	if target != "" {
+		err := lead(ctx, srv.Dial, target)
 		emit(event{State: "error", Message: err.Error()})
 		os.Exit(1)
 	}

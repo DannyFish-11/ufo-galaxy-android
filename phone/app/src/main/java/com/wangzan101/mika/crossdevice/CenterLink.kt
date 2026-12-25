@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit
 class CenterUnreachable(val needsTailscale: Boolean, tried: String) : IOException("no path to the computer ($tried)")
 
 /** 连着的那一条。[inbox] 收到的每一帧;断开时以断开的原因关闭。 */
-class CenterSocket internal constructor(val path: Candidate, private val socket: WebSocket, val inbox: ReceiveChannel<String>) : AutoCloseable {
+class CenterSocket internal constructor(val path: Candidate, /** 实际拨的地址:走 App 自带的内网时是本机的一个口。 */ val url: String, private val socket: WebSocket, val inbox: ReceiveChannel<String>) : AutoCloseable {
     fun send(frame: String): Boolean = socket.send(frame)
     override fun close() {
         socket.close(1000, null)
@@ -28,8 +28,13 @@ class CenterSocket internal constructor(val path: Candidate, private val socket:
     }
 }
 
-/** 按顺序试每一条路(局域网 → Tailscale → 公网),先通的那条就用它。 */
-class CenterLink(private val http: OkHttpClient = client()) {
+/** App 自带的内网([PrivateNetwork]):给内网里的 host:port,还一个本机的 host:port,连它就等于连那边。 */
+interface Tunnel {
+    suspend fun to(target: String): String
+}
+
+/** 按顺序试每一条路(局域网 → 内网 → 公网),先通的那条就用它。内网那条走 [tunnel],不用手机上另装 Tailscale、不占 VPN。 */
+class CenterLink(private val http: OkHttpClient = client(), private val tunnel: Tunnel? = null) {
 
     suspend fun connect(paths: List<CenterPath>, lastGoodKind: String?): CenterSocket {
         val tried = mutableListOf<AttemptOutcome>()
@@ -50,9 +55,10 @@ class CenterLink(private val http: OkHttpClient = client()) {
     }
 
     private suspend fun open(path: Candidate): CenterSocket {
+        val url = if (path.kind == ConnectionPathPlanner.KIND_TAILSCALE && tunnel != null) through(tunnel, path.url) else path.url
         val inbox = Channel<String>(Channel.UNLIMITED)
         val opened = CompletableDeferred<Unit>()
-        val socket = http.newWebSocket(Request.Builder().url(path.url).build(), object : WebSocketListener() {
+        val socket = http.newWebSocket(Request.Builder().url(url).build(), object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) { opened.complete(Unit) }
             override fun onMessage(webSocket: WebSocket, text: String) { inbox.trySend(text) }
             override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
@@ -73,7 +79,12 @@ class CenterLink(private val http: OkHttpClient = client()) {
             socket.cancel()
             throw e
         }
-        return CenterSocket(path, socket, inbox)
+        return CenterSocket(path, url, socket, inbox)
+    }
+
+    private suspend fun through(tunnel: Tunnel, url: String): String {
+        val target = url.substringAfter("://").substringBefore('/')
+        return url.replaceFirst(target, tunnel.to(target))
     }
 
     companion object {

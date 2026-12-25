@@ -51,7 +51,7 @@ fun CrossDeviceScreen(app: MikaApp, onBack: () -> Unit) {
             else -> TileTone.Neutral
         })
         if (((state as? CrossDeviceState.Retrying)?.why as? CenterUnreachable)?.needsTailscale == true)
-            FooterNote(stringResource(R.string.cross_device_hint_tailscale))
+            FooterNote(stringResource(R.string.cross_device_hint_away))
         if (pairs) PairForm(app) else PairedOptions(app, on = state != CrossDeviceState.Off)
     }
 }

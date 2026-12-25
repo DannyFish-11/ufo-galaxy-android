@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">다시 페어링 필요</string>
     <string name="cross_device_path_lan">로컬 네트워크</string>
     <string name="cross_device_path_internet">인터넷</string>
-    <string name="cross_device_hint_tailscale">이 컴퓨터는 로컬 주소만 알려져 있습니다. 밖에서도 연결하려면 컴퓨터와 휴대전화에서 모두 Tailscale을 켠 뒤 다시 페어링하세요.</string>
+    <string name="cross_device_path_private">전용 네트워크</string>
+    <string name="cross_device_hint_away">이 컴퓨터는 집 안의 주소만 알려져 있습니다. 밖에서도 연결하려면 컴퓨터에서 전용 네트워크를 설정한 뒤 다시 페어링하세요.</string>
     <string name="cross_device_code">코드</string>
     <string name="cross_device_code_hint">컴퓨터에 표시된 코드 또는 링크</string>
     <string name="cross_device_address">컴퓨터</string>

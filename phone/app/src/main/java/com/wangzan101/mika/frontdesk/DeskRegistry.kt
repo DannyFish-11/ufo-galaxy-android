@@ -178,8 +178,8 @@ internal fun steerLocally(words: String, steer: (text: String, messageId: String
     }
 }
 
-/** 任务服务里的一件任务,给前台端口用。 */
-private class TaskRunDesk(private val app: MikaApp, private val run: TaskRun) : DeskRun {
+/** 任务服务里的一件任务,给前台端口和跨设备用。 */
+internal class TaskRunDesk(private val app: MikaApp, private val run: TaskRun) : DeskRun {
     override val conversationId: String get() = run.conversationId
     override val key: String get() = run.key
     override val state: StateFlow<TaskState> get() = run.state

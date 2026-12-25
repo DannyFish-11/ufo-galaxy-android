@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Hay que vincular de nuevo</string>
     <string name="cross_device_path_lan">red local</string>
     <string name="cross_device_path_internet">internet</string>
-    <string name="cross_device_hint_tailscale">Solo se conoce la dirección local de este ordenador. Para conectar fuera de casa, activa Tailscale en el ordenador y en el teléfono y vincúlalos de nuevo.</string>
+    <string name="cross_device_path_private">red privada</string>
+    <string name="cross_device_hint_away">Solo se conoce la dirección de casa de este ordenador. Para conectar fuera de casa, configura la red privada en el ordenador y vincúlalo de nuevo.</string>
     <string name="cross_device_code">Código</string>
     <string name="cross_device_code_hint">Código o enlace del ordenador</string>
     <string name="cross_device_address">Ordenador</string>

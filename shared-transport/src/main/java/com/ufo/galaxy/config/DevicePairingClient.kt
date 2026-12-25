@@ -54,6 +54,7 @@ class DevicePairingClient(
      * @param candidates 桌面的可达路径,已按可达性排序(lan → tailscale → funnel)。
      *   **必须存下来**:只留 `endpoints` 里那个内网地址的话,出了网段就是死地址,
      *   带流量单独出门时一条都连不上。
+     * @param network 进自建内网的门票;没要、网关没配时为 null,原因在 [networkUnavailable]。
      */
     data class PairingResult(
         val ok: Boolean,
@@ -63,7 +64,12 @@ class DevicePairingClient(
         val scopes: List<String> = emptyList(),
         val status: String? = null,
         val error: String? = null,
+        val network: NetworkJoin? = null,
+        val networkUnavailable: String? = null,
     )
+
+    /** 往哪台会合服务器登记、凭哪把钥匙(一次性、十分钟内有效)。 */
+    data class NetworkJoin(val controlUrl: String, val authKey: String)
 
     /** 一条候选路径。[priority] 从 1 起连续编号,设备端按它依次试。 */
     data class Candidate(val kind: String, val url: String, val priority: Int)
@@ -73,6 +79,7 @@ class DevicePairingClient(
      *
      * @param code 面板上的 6 位短码(大小写不敏感,服务端会归一)。与 [link] 二选一。
      * @param link 扫码得到的 `galaxy://pair?...` 链接。与 [code] 二选一。
+     * @param tailnet 本机怎么进自建内网(`embedded`:App 自带);声明了网关才发钥匙。
      * @param onWaiting 网关收下了,正等人在电脑上点「批准」。这时拿同一个码接着问,直到有结果。
      */
     suspend fun claim(
@@ -82,6 +89,7 @@ class DevicePairingClient(
         code: String? = null,
         link: String? = null,
         capabilities: List<String>? = null,
+        tailnet: String? = null,
         onWaiting: () -> Unit = {},
     ): PairingResult {
         if (code.isNullOrBlank() && link.isNullOrBlank()) {
@@ -98,6 +106,7 @@ class DevicePairingClient(
             if (!deviceName.isNullOrBlank()) put("name", deviceName)
             put("device_type", deviceType)
             if (capabilities != null) put("capabilities", JSONArray(capabilities))
+            if (!tailnet.isNullOrBlank()) put("tailnet", tailnet)
         }
 
         var res = post("${base()}$PATH_CLAIM", body)
@@ -144,6 +153,9 @@ class DevicePairingClient(
             gatewayDeviceId = json.optString("gateway_device_id").takeIf { it.isNotBlank() },
             scopes = parseStrings(json.optJSONArray("token_scopes")),
             status = "paired",
+            network = json.optJSONObject("tailnet_join")?.let { NetworkJoin(it.optString("control_url"), it.optString("auth_key")) }
+                ?.takeIf { it.controlUrl.isNotBlank() && it.authKey.isNotBlank() },
+            networkUnavailable = json.optJSONObject("tailnet_join_unavailable")?.optString("how_to_fix")?.takeIf { it.isNotBlank() },
         )
     }
 

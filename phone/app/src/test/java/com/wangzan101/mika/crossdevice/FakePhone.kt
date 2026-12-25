@@ -3,6 +3,7 @@ package com.wangzan101.mika.crossdevice
 import com.ufo.galaxy.shared.protocol.DeviceSelfDescription
 import com.ufo.galaxy.shared.protocol.DeviceState
 import com.wangzan101.mika.settings.KeyCipher
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -32,6 +33,8 @@ class FakePhone : CenterHost {
     }
     override fun currentConversation() = "chat"
     override fun linesAfter(conversation: String, afterMs: Long) = lines.filter { it.atMs > afterMs }
+    var doing = JsonArray(emptyList())
+    override fun running() = doing
     override fun arrived(conversation: String?, text: String) { arrivals += conversation to text }
     override fun returned(conversation: String?, lines: List<Pair<String, String>>) { returns += lines }
     override fun question(frame: String) { questions += frame }

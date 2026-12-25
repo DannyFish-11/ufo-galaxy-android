@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Yeniden eşleme gerekli</string>
     <string name="cross_device_path_lan">yerel ağ</string>
     <string name="cross_device_path_internet">internet</string>
-    <string name="cross_device_hint_tailscale">Bu bilgisayarın yalnızca yerel adresi biliniyor. Dışarıdayken bağlanmak için bilgisayarda ve telefonda Tailscale\'i aç, sonra yeniden eşle.</string>
+    <string name="cross_device_path_private">özel ağ</string>
+    <string name="cross_device_hint_away">Bu bilgisayarın yalnızca evdeki adresi biliniyor. Dışarıdayken bağlanmak için bilgisayarda özel ağı kur, sonra yeniden eşle.</string>
     <string name="cross_device_code">Kod</string>
     <string name="cross_device_code_hint">Bilgisayardaki kod veya bağlantı</string>
     <string name="cross_device_address">Bilgisayar</string>

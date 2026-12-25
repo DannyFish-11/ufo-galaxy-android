@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">需要重新配对</string>
     <string name="cross_device_path_lan">局域网</string>
     <string name="cross_device_path_internet">公网</string>
-    <string name="cross_device_hint_tailscale">现在只知道这台电脑的局域网地址。想在外面也能连，在电脑和手机上都打开 Tailscale，再重新配对。</string>
+    <string name="cross_device_path_private">自带内网</string>
+    <string name="cross_device_hint_away">现在只知道这台电脑在家里的地址。想在外面也能连，先在电脑上配好内网，再重新配对。</string>
     <string name="cross_device_code">配对码</string>
     <string name="cross_device_code_hint">电脑上显示的码或链接</string>
     <string name="cross_device_address">电脑</string>

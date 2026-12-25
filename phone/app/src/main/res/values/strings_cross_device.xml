@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Needs pairing again</string>
     <string name="cross_device_path_lan">local network</string>
     <string name="cross_device_path_internet">internet</string>
-    <string name="cross_device_hint_tailscale">Only a local address is known for this computer. To connect away from home, turn on Tailscale on both the computer and this phone, then pair again.</string>
+    <string name="cross_device_path_private">private network</string>
+    <string name="cross_device_hint_away">Only a home address is known for this computer. To connect away from home, set up the private network on the computer, then pair again.</string>
     <string name="cross_device_code">Code</string>
     <string name="cross_device_code_hint">Code or link shown on the computer</string>
     <string name="cross_device_address">Computer</string>

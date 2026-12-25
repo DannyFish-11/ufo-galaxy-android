@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">يلزم الاقتران من جديد</string>
     <string name="cross_device_path_lan">الشبكة المحلية</string>
     <string name="cross_device_path_internet">الإنترنت</string>
-    <string name="cross_device_hint_tailscale">لا يُعرف سوى العنوان المحلي لهذا الحاسوب. للاتصال خارج المنزل، شغّل Tailscale على الحاسوب والهاتف ثم أعد الاقتران.</string>
+    <string name="cross_device_path_private">الشبكة الخاصة</string>
+    <string name="cross_device_hint_away">لا يُعرف سوى العنوان المنزلي لهذا الحاسوب. للاتصال خارج المنزل، أعدّ الشبكة الخاصة على الحاسوب ثم أعد الاقتران.</string>
     <string name="cross_device_code">الرمز</string>
     <string name="cross_device_code_hint">الرمز أو الرابط الظاهر على الحاسوب</string>
     <string name="cross_device_address">الحاسوب</string>

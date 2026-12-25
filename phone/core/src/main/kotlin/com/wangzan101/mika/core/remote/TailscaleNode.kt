@@ -23,16 +23,23 @@ import java.util.concurrent.TimeUnit
  * 请求走同一个认证门口。子进程认不出 Mika 也就不收它的请求:每个请求带着启动时给它的 [secret](不对一律 403)。
  *
  * 进程的事件(要登录、要开 Funnel、就绪)变成 [state];进程意外退出就隔一会儿重起,登录状态留在 [stateDir] 里不丢。
+ * 给了 [dial] 就反过来用(跨设备):不开 Funnel、不收请求,进用户自建的内网,在本机回环上开一个只通向一个地址的口,
+ * [State.Ready.url] 就是那个口(host:port)。[dial] 每次起进程时问一次,给出通向哪、会合服务器和第一次加入的钥匙。
+ *
  * [network] 是当前网络的 JSON(网卡、默认网卡、DNS),安卓不让子进程自己读,由 App 给、换网时再给。
  */
 class TailscaleNode(
     private val binary: File,
     private val stateDir: File,
     private val scope: CoroutineScope,
-    private val handler: (HttpRequest) -> HttpResponse,
+    private val handler: (HttpRequest) -> HttpResponse = { HttpResponse.empty(403) },
     private val onError: (Throwable) -> Unit = {},
     private val hostname: String = "mika",
+    private val dial: (() -> Dial)? = null,
 ) {
+    /** [target] 是内网里的 host:port;[key] 只在第一次加入时要。 */
+    data class Dial(val target: String, val controlUrl: String, val key: String?)
+
     sealed interface State {
         data object Off : State
         data object Starting : State
@@ -40,7 +47,7 @@ class TailscaleNode(
         data class Login(val url: String) : State
         /** 登录好了,等用户在 Tailscale 网页上开 Funnel([url] 是那一页;拿不到时为空)。 */
         data class Funnel(val url: String, val user: String) : State
-        /** [url] 是公网地址(https://<名字>.<tailnet>.ts.net,不带结尾斜杠)。 */
+        /** [url] 是公网地址(https://<名字>.<tailnet>.ts.net,不带结尾斜杠);给了 [dial] 时是本机的 host:port。 */
         data class Ready(val url: String, val user: String) : State
         /** 进程报错或意外退出,正在重试。 */
         data class Failed(val message: String) : State
@@ -62,14 +69,14 @@ class TailscaleNode(
     @Synchronized fun start(network: String) {
         this.network = network
         if (job?.isActive == true) return
-        val server = ingress ?: MiniHttpServer(InetSocketAddress(LOOPBACK, 0), ::ingress,
+        val server = if (dial != null) null else ingress ?: MiniHttpServer(InetSocketAddress(LOOPBACK, 0), ::ingress,
             accept = { _, remote -> remote.isLoopbackAddress }, onError = onError).also { it.start(); ingress = it }
         mutable.value = State.Starting
         job = scope.launch {
             var backoff = 2_000L
             while (true) {
                 val started = System.currentTimeMillis()
-                val code = try { runOnce(server.port) } catch (e: Exception) {
+                val code = try { runOnce(server?.port) } catch (e: Exception) {
                     // 起不来(程序缺了、没有执行权限):照常当一次失败,隔一会儿再试
                     onError(e); mutable.value = State.Failed(e.message ?: e::class.simpleName.orEmpty()); -1
                 }
@@ -83,15 +90,20 @@ class TailscaleNode(
     }
 
     /** 跑一次子进程直到它退出;返回 null 表示是我们让它停的。 */
-    private fun runOnce(port: Int): Int? {
+    private fun runOnce(port: Int?): Int? {
         stateDir.mkdirs()
         val p = synchronized(this) {
             if (job == null) return null
             ProcessBuilder(binary.absolutePath).apply {
-                environment().putAll(mapOf("MIKA_TS_DIR" to stateDir.absolutePath, "MIKA_TS_UPSTREAM" to "127.0.0.1:$port",
-                    "MIKA_TS_SECRET" to secret, "MIKA_TS_HOSTNAME" to hostname, "HOME" to stateDir.absolutePath))
+                environment().putAll(mapOf("MIKA_TS_DIR" to stateDir.absolutePath, "MIKA_TS_HOSTNAME" to hostname, "HOME" to stateDir.absolutePath))
+                val out = dial?.invoke()
+                if (out == null) environment().putAll(mapOf("MIKA_TS_UPSTREAM" to "127.0.0.1:$port", "MIKA_TS_SECRET" to secret))
+                else {
+                    environment().putAll(mapOf("MIKA_TS_TARGET" to out.target, "MIKA_TS_CONTROL" to out.controlUrl))
+                    out.key?.let { environment()["TS_AUTHKEY"] = it }
+                }
                 // 子进程自己的日志(登录、Funnel、证书)留一份最近一次的,排查用;安卓上没有 Redirect.DISCARD
-                redirectError(ProcessBuilder.Redirect.to(File(stateDir.parentFile, "tailscale.log")))
+                redirectError(ProcessBuilder.Redirect.to(File(stateDir.parentFile, "${stateDir.name}.log")))
             }.start().also { proc ->
                 process = proc
                 stdin = proc.outputStream.bufferedWriter()

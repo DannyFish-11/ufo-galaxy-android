@@ -9,7 +9,8 @@
     <string name="cross_device_state_repair">Qayta jüplesh kérek</string>
     <string name="cross_device_path_lan">yerlik tor</string>
     <string name="cross_device_path_internet">intérnét</string>
-    <string name="cross_device_hint_tailscale">Bu kompyutérning peqet yerlik adrési melum. Sirttimu ulinish üchün kompyutér we téléfonda Tailscale ni échip, qayta jüpleng.</string>
+    <string name="cross_device_path_private">xususiy tor</string>
+    <string name="cross_device_hint_away">Bu kompyutérning peqet öydiki adrési melum. Sirttimu ulinish üchün kompyutérda xususiy torni tengshep, qayta jüpleng.</string>
     <string name="cross_device_code">Kod</string>
     <string name="cross_device_code_hint">Kompyutérdiki kod yaki ulanma</string>
     <string name="cross_device_address">Kompyutér</string>

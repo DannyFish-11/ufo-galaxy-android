@@ -17,7 +17,11 @@ data class CenterPath(val kind: String, val url: String, val priority: Int) {
 
 /** 和一台电脑配对后手里的东西。 */
 @Serializable
-data class CenterAccount(val token: String, val paths: List<CenterPath>, val gatewayId: String? = null)
+data class CenterAccount(val token: String, val paths: List<CenterPath>, val gatewayId: String? = null, val network: CenterNetwork? = null)
+
+/** 自建内网的会合服务器;[key] 是配对时发的一次性钥匙,进去过一次就删掉,以后凭存下的身份。 */
+@Serializable
+data class CenterNetwork(val controlUrl: String, val key: String? = null)
 
 @Serializable
 private data class CrossDeviceSwitch(

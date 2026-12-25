@@ -9,10 +9,16 @@ every request (access token or OAuth), exactly as for requests through the self-
 The Android app builds it (`:app:tailscaleBinary`, needs Go) into `lib/arm64-v8a/libmikats.so` and runs it
 as a child process while remote access via Tailscale is on.
 
+The same program is also the phone's own way into the owner's private network, for reaching their computer
+away from home (`crossdevice/PrivateNetwork.kt`). With `MIKA_TS_TARGET` set it publishes nothing: it signs in to
+the owner's Headscale and opens a loopback port that leads to that one address. No Tailscale app, no VPN slot.
+
 ## Protocol with Mika
 
 - Environment: `MIKA_TS_DIR` (node state), `MIKA_TS_UPSTREAM` (`127.0.0.1:port` of Mika's endpoint),
   `MIKA_TS_SECRET` (sent as `X-Mika-Tailscale` on every forwarded request), `MIKA_TS_HOSTNAME` (default `mika`).
+  To reach the owner's computer instead: `MIKA_TS_TARGET` (`100.x.y.z:port`), `MIKA_TS_CONTROL` (Headscale's
+  address) and, the first time, `TS_AUTHKEY`; `ready` then carries the loopback `host:port`.
 - stdin, one JSON object per line: `{"net":{"ifaces":[{"name":"wlan0","addrs":["192.168.1.10/24"]}],"default":"wlan0","dns":["192.168.1.1"]}}`
   (the first line must carry the network), `{"logout":true}`. Closing stdin stops the process.
 - stdout, one JSON object per line: `{"state":"login","url":…}`, `{"state":"funnel","url":…,"user":…}`,
