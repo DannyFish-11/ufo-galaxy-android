@@ -4,10 +4,10 @@ name: Phone CI
 on:
   push:
     branches: [ "main", "master" ]
-    paths: [ "phone/**", ".github/workflows/phone-ci.yml" ]
+    paths: [ "phone/**", "shared-protocol/**", "shared-transport/**", ".github/workflows/phone-ci.yml" ]
   pull_request:
     branches: [ "main", "master" ]
-    paths: [ "phone/**", ".github/workflows/phone-ci.yml" ]
+    paths: [ "phone/**", "shared-protocol/**", "shared-transport/**", ".github/workflows/phone-ci.yml" ]
   workflow_dispatch:
 
 permissions:

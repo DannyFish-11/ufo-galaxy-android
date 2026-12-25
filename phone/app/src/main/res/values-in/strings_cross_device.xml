@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Lintas perangkat</string>
+    <string name="cross_device_intro">Saat aktif, ponsel dan agen di komputer berbagi satu percakapan. Ponsel tetap mengerjakan tugasnya sendiri dan menjawab sendiri saat komputer tidak terjangkau.</string>
+    <string name="cross_device_state_unpaired">Belum dipasangkan</string>
+    <string name="cross_device_state_connecting">Menghubungkan</string>
+    <string name="cross_device_state_connected">Terhubung (%1$s)</string>
+    <string name="cross_device_state_retrying">Komputer tidak terjangkau, mencoba lagi</string>
+    <string name="cross_device_state_repair">Perlu dipasangkan ulang</string>
+    <string name="cross_device_path_lan">jaringan lokal</string>
+    <string name="cross_device_path_internet">internet</string>
+    <string name="cross_device_hint_tailscale">Hanya alamat lokal komputer ini yang diketahui. Untuk terhubung dari luar rumah, aktifkan Tailscale di komputer dan ponsel, lalu pasangkan ulang.</string>
+    <string name="cross_device_code">Kode</string>
+    <string name="cross_device_code_hint">Kode atau tautan di komputer</string>
+    <string name="cross_device_address">Komputer</string>
+    <string name="cross_device_connect">Hubungkan</string>
+    <string name="cross_device_waiting">Klik Setujui di komputer.</string>
+    <string name="cross_device_error_address">Masukkan alamat komputer. Alamat di internet harus diawali https://.</string>
+    <string name="cross_device_error_network">Komputer tidak menjawab. Periksa apakah komputer menyala dan berada di jaringan yang sama dengan ponsel.</string>
+    <string name="cross_device_error_nobody">Tidak ada yang menyetujui ponsel ini di komputer tepat waktu. Coba lagi.</string>
+    <string name="cross_device_error_refused">Komputer menolak ponsel ini.</string>
+    <string name="cross_device_error_busy">Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.</string>
+    <string name="cross_device_error_code">Kode salah atau sudah kedaluwarsa. Ambil kode baru di komputer.</string>
+    <string name="cross_device_unpair">Lupakan komputer ini</string>
+    <string name="cross_device_unpair_note">Ponsel ini tidak akan terhubung lagi ke komputer itu. Untuk memakainya lagi, pasangkan ulang.</string>
+    <string name="cross_device_notification">Berbagi satu percakapan dengan komputer Anda</string>
+    <string name="cross_device_turn_off">Matikan</string>
+    <string name="cross_device_from_computer">Dari komputer Anda</string>
+    <string name="cross_device_file_arrived">File dari komputer Anda</string>
+    <string name="cross_device_answer">Jawab</string>
+    <string name="cross_device_offline">Komputer tidak terjangkau dan ponsel ini belum punya model sendiri.</string>
+</resources>

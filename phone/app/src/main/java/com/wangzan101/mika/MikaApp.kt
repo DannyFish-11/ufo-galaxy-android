@@ -79,6 +79,8 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     com.wangzan101.mika.settings.VoiceSettings.Owner {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     /** 比页面长寿的作用域:页面销毁后仍要跑完的收尾(如通话转写写回)放这里。 */
     val appScope: CoroutineScope get() = scope
 
@@ -120,6 +122,39 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.wangzan101.mika.wechat.WechatRuntime(this,
             com.wangzan101.mika.wechat.WechatStore(java.io.File(filesDir, "wechat"),
                 com.wangzan101.mika.settings.KeystoreKeyCipher("mika-wechat-account")))
+    }
+
+    /** 跨设备:和配过对的电脑保持一条连接,两边是同一段对话;电脑交来的整件事由手机自己的智能体做。 */
+    internal val centerHost by lazy { com.wangzan101.mika.crossdevice.PhoneCenterHost(this, ioScope) }
+    val crossDevice by lazy {
+        com.wangzan101.mika.crossdevice.CrossDevice(
+            com.wangzan101.mika.crossdevice.CrossDeviceStore(java.io.File(filesDir, "cross-device"),
+                com.wangzan101.mika.settings.KeystoreKeyCipher("mika-cross-device")),
+            centerHost, ioScope, name = android.os.Build.MODEL, osVersion = android.os.Build.VERSION.RELEASE)
+    }
+
+    /** 按钮、设置页的开关:关着就打开,开着就关掉。 */
+    fun toggleCrossDevice() {
+        if (crossDevice.on()) return turnOffCrossDevice()
+        crossDevice.enable()
+        com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this)
+    }
+
+    /** 先等电脑把对话交回来,再停服务。 */
+    fun turnOffCrossDevice() {
+        ioScope.launch {
+            crossDevice.disable()
+            com.wangzan101.mika.crossdevice.CrossDeviceService.stop(this@MikaApp)
+        }
+    }
+
+    suspend fun pairCrossDevice(addresses: List<String>, codeOrLink: String, onWaiting: () -> Unit): String? =
+        crossDevice.pair(addresses, codeOrLink, onWaiting)
+            .also { if (it == null) com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this) }
+
+    suspend fun unpairCrossDevice() {
+        crossDevice.unpair()
+        com.wangzan101.mika.crossdevice.CrossDeviceService.stop(this)
     }
 
     /** Telegram Bot channel: encrypted token, long-polling monitor, and Channel adapter. */
@@ -594,6 +629,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         if (com.wangzan101.mika.diag.CrashGuard.crashLoop) skippedAutoStart = true
         else {
             t.step("channels") { channels.ensureRunning() }
+            t.step("cross-device") { com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this) }
             if (flags.proactive()) t.step("proactive") { proactive.start() }
         }
         // 小应用的通知数据来源开着时启用监听、请系统绑上(不看主动能力)

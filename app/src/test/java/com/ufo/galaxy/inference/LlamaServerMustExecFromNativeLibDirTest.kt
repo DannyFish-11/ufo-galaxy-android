@@ -111,7 +111,7 @@ class LlamaServerMustExecFromNativeLibDirTest {
 
     @Test
     fun `构建脚本编出来的文件名和运行时找的是同一组`() {
-        val script = listOf(File("llama-server.gradle"), File("app/llama-server.gradle")).first { it.isFile }.readText()
+        val script = listOf(File("../phone/app/llama-server.gradle"), File("phone/app/llama-server.gradle")).first { it.isFile }.readText()
         for (name in listOf(NativeExecutable.LLAMA_SERVER_SO, NativeExecutable.LLAMA_SERVER_I8MM_SO)) {
             assertTrue("$name 没有在 llama-server.gradle 里编", script.contains("\"$name\""))
         }

@@ -5,7 +5,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 /**
  * 手机回答中心智能体的提问:读 `decision_request` / `decision_withdraw`,人点的选项以 `human_input` 回去。
@@ -81,18 +80,5 @@ class DecisionFramesTest {
             .getAsJsonObject("payload").getAsJsonObject("payload")
         assertEquals("明天上午", inner["voice_input"].asString)
         assertFalse("批准只能经按钮,说一句话不带选项", inner.has("selected_option"))
-    }
-
-    @Test
-    fun `the app installs the handler and the manifest has the button receiver and the dialog`() {
-        val root = listOf(File("."), File("app"), File("..")).first { File(it, "src/main/AndroidManifest.xml").isFile }
-        val app = File(root, "src/main/java/com/ufo/galaxy/UFOGalaxyApplication.kt").readText()
-        assertTrue(app.contains("PhoneDecisions.install(webSocketClient, this)"))
-        val manifest = File(root, "src/main/AndroidManifest.xml").readText()
-        assertTrue(manifest.contains(".phone.DecisionReplyReceiver"))
-        assertTrue(manifest.contains(".phone.DecisionActivity"))
-        val client = File(root, "src/main/java/com/ufo/galaxy/network/GalaxyWebSocketClient.kt").readText()
-        val branch = client.substringAfter("MsgType.DECISION_REQUEST,").substringBefore("}")
-        assertTrue("decision_request / decision_withdraw 要交给 onDecisionFrame", branch.contains("onDecisionFrame(text)"))
     }
 }

@@ -426,8 +426,7 @@ class SkydiveLiveTest {
         org.junit.Assert.assertEquals(listOf("tapXY 20 40"), screen.calls)
         live.stop()
         link.messages.send(cmd.replace("c1", "c2"))
-        kotlinx.coroutines.withTimeout(3000) { while (link.sent.none { "c2" in it }) kotlinx.coroutines.delay(20) }
-        org.junit.Assert.assertTrue(link.sent.last().contains("stopped_by_user"))
+        kotlinx.coroutines.withTimeout(3000) { while (link.sent.none { "c2" in it && "stopped_by_user" in it }) kotlinx.coroutines.delay(20) }
         org.junit.Assert.assertEquals(1, screen.calls.size)
         live.close(); scope.cancel(); server.shutdown()
     }

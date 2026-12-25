@@ -1,7 +1,6 @@
 package com.ufo.galaxy.config
 
 import android.util.Log
-import com.ufo.galaxy.data.AppSettings
 import java.net.URI
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,11 +14,15 @@ import kotlinx.coroutines.sync.withLock
  * 令牌 7 天有效。此前手机配完对就再没人管它:到期后网关不认了,连接层停止重连,界面上只有一句
  * `gateway_auth_failed` —— 手机每天掉一次线,而人不知道要做什么。
  *
+ * @param token 此刻手里的令牌;[store] 存下新的。
+ * @param paths 配对时拿到的每条路(WebSocket 地址),依次去续;手填的网关写成 http 地址也行。
  * @param renewAt 去某个网关地址续一次,默认走 [DevicePairingClient.renew]。
  * @param onRenewed 新令牌已经存好,交给连接层(之后的重连用它)。
  */
 class PairingTokenKeeper(
-    private val settings: AppSettings,
+    private val token: () -> String,
+    private val store: (String) -> Unit,
+    private val paths: () -> List<String>,
     private val deviceId: () -> String,
     private val onRenewed: (token: String) -> Unit,
     private val renewAt: suspend (base: String, deviceId: String, token: String) -> DevicePairingClient.RenewResult =
@@ -36,16 +39,16 @@ class PairingTokenKeeper(
 
     /** 该续就续。网络不通回 [Outcome.FAILED],令牌留着下次再试。 */
     suspend fun renewIfDue(): Outcome = mutex.withLock {
-        val old = settings.gatewayToken
+        val old = token()
         if (CapabilityTokenExpiry.isExpired(old, nowMs())) return needsRepair("expired")
         if (!CapabilityTokenExpiry.shouldRenew(old, nowMs())) return Outcome.NOT_NEEDED
         for (base in bases()) {
             val result = renewAt(base, deviceId(), old)
             // 续的这几秒里人重新配了对:手里已经是更新的令牌,别拿旧的结果盖掉它
-            if (settings.gatewayToken != old) return Outcome.NOT_NEEDED
+            if (token() != old) return Outcome.NOT_NEEDED
             when (result) {
                 is DevicePairingClient.RenewResult.Renewed -> {
-                    settings.gatewayToken = result.token
+                    store(result.token)
                     _needsRepair.value = false
                     onRenewed(result.token)
                     Log.i(TAG, "[PAIR] 令牌已续期")
@@ -75,11 +78,9 @@ class PairingTokenKeeper(
         return Outcome.NEEDS_REPAIR
     }
 
-    /** 能去续的地址:配对时拿到的每条路,再加手填的那个。 */
+    /** 能去续的地址:每条路各自的 http 入口。 */
     private fun bases(): List<String> =
-        (settings.effectiveCandidateWsUrls().mapNotNull(::httpBase) + settings.effectiveRestBaseUrl().trimEnd('/'))
-            .filter { it.isNotBlank() }
-            .distinct()
+        paths().mapNotNull(::httpBase).distinct()
 
     companion object {
         private const val TAG = "PairingTokenKeeper"

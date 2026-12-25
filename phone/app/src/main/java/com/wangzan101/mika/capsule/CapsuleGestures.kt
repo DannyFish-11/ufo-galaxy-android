@@ -99,6 +99,12 @@ internal fun CapsuleController.openTeach(hint: String? = null) {
     runCatching { context.startActivity(intent) }.onFailure { MikaLog.w(TAG, "could not open teaching from capsule", it) }
 }
 
+/** 跨设备还没配对(或要重新配):打开配对那一页。 */
+internal fun CapsuleController.openCrossDevice() {
+    val intent = TaskService.openAppIntent(context).putExtra(com.wangzan101.mika.ui.MainActivity.EXTRA_OPEN_CROSS_DEVICE, true)
+    runCatching { context.startActivity(intent) }.onFailure { MikaLog.w(TAG, "could not open pairing from capsule", it) }
+}
+
 /** 点在窗口外面:先关掉放大的画面,再收起卡片;正常显示的一颗收起贴边(和空闲到时同一条路)。 */
 internal fun CapsuleController.outside() {
     val v = view

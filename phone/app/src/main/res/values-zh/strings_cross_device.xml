@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">跨设备</string>
+    <string name="cross_device_intro">打开后，手机和电脑上的智能体是同一段对话。手机照旧自己做事，连不上电脑时自己回答。</string>
+    <string name="cross_device_state_unpaired">还没配对</string>
+    <string name="cross_device_state_connecting">正在连接</string>
+    <string name="cross_device_state_connected">已连接（%1$s）</string>
+    <string name="cross_device_state_retrying">连不上电脑，正在重试</string>
+    <string name="cross_device_state_repair">需要重新配对</string>
+    <string name="cross_device_path_lan">局域网</string>
+    <string name="cross_device_path_internet">公网</string>
+    <string name="cross_device_hint_tailscale">现在只知道这台电脑的局域网地址。想在外面也能连，在电脑和手机上都打开 Tailscale，再重新配对。</string>
+    <string name="cross_device_code">配对码</string>
+    <string name="cross_device_code_hint">电脑上显示的码或链接</string>
+    <string name="cross_device_address">电脑</string>
+    <string name="cross_device_connect">连接</string>
+    <string name="cross_device_waiting">请在电脑上点「批准」。</string>
+    <string name="cross_device_error_address">请填电脑的地址。公网上的地址要以 https:// 开头。</string>
+    <string name="cross_device_error_network">电脑没有回应。看一下它是不是开着、和手机在不在同一个网络。</string>
+    <string name="cross_device_error_nobody">电脑上没人及时点批准，请再试一次。</string>
+    <string name="cross_device_error_refused">电脑拒绝了这台手机。</string>
+    <string name="cross_device_error_busy">试的次数太多了，等一分钟再试。</string>
+    <string name="cross_device_error_code">配对码不对或已经过期，请在电脑上重新出一个。</string>
+    <string name="cross_device_unpair">忘掉这台电脑</string>
+    <string name="cross_device_unpair_note">手机不会再连它。想再用要重新配对。</string>
+    <string name="cross_device_notification">正和电脑共用同一段对话</string>
+    <string name="cross_device_turn_off">关闭</string>
+    <string name="cross_device_from_computer">电脑发来的</string>
+    <string name="cross_device_file_arrived">电脑发来了文件</string>
+    <string name="cross_device_answer">回答</string>
+    <string name="cross_device_offline">连不上电脑，这台手机自己也还没配模型。</string>
+</resources>

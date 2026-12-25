@@ -33,6 +33,7 @@ service	com.wangzan101.mika.calls.CallStandbyRecoveryJob
 service	com.wangzan101.mika.calls.CallStandbyService
 service	com.wangzan101.mika.calls.MikaInCallService
 service	com.wangzan101.mika.capsule.CapsuleTileService
+service	com.wangzan101.mika.crossdevice.CrossDeviceService
 service	com.wangzan101.mika.discord.DiscordService
 service	com.wangzan101.mika.mcp.McpService
 service	com.wangzan101.mika.media.ReadAloudService

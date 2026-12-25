@@ -24,6 +24,10 @@ android {
         jvmTarget = '17'
     }
 
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
     buildFeatures {
         buildConfig true
     }
@@ -32,6 +36,11 @@ android {
 dependencies {
     // Shared protocol module (AipMessage, AuthMessage, MsgType)
     api project(':shared-protocol')
+
+    // 配对 / 续期 / 传文件走 HTTP,两个手机端的 WebSocket 也用它
+    api 'com.squareup.okhttp3:okhttp:4.12.0'
+    // 提问帧(DecisionFrames);版本和 shared-protocol 一致
+    api 'com.google.code.gson:gson:2.8.9'
 
     // Kotlin coroutines (for CancellationException handling)
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
@@ -44,4 +53,8 @@ dependencies {
     // 并在 CI 里显式跑 :shared-transport:testDebugUnitTest(既有工作流只跑
     // :app:testDebugUnitTest,不加这一步等于把一组正在跑的用例悄悄关掉)。
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    // android.jar 里的 org.json 是桩,单测要真的
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
 }

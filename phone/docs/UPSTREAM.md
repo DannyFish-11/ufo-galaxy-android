@@ -9,6 +9,7 @@
 |---|---|
 | 手机自己的模型:没网、或没配别的模型时,聊天和操作手机都由它来。只在连不上时才换过去,密钥错、额度用完不换;网络回来自动换回 | `core/agent/ondevice/`、`Failover`、`ModelCaller`、`RetryingChatModel`;App 侧 `ondevice/`、模型页的一行 |
 | 推理程序 `llama-server` 在打包时从钉死版本的 llama.cpp 编出来 | `app/llama-server.gradle`(旧手机端也引用它) |
+| 跨设备:和配过对的电脑保持一条连接,两边是同一段对话;电脑交来的整件事由手机自己的智能体做,电脑要人点头时手机上弹通知。先走局域网,不通再走 Tailscale;断着的时候手机自己答,连上后把那几句交过去 | `crossdevice/`(连接 `CrossDevice`、手机这一侧 `PhoneCenterHost`、前台 `CenterBrain`)、胶囊菜单的 `ArcItem.CrossDevice`、设置里的一行。协议和传输用仓库根的 `shared-protocol`、`shared-transport`,和旧手机端、手表是同一份 |
 | 付款、打电话、卸载清空默认先问人 | `ApprovalStore` |
 | 应用编号 `com.ufo.galaxy.phone`、名字 Galaxy,和旧手机端并排装 | `app/build.gradle.kts` |
 | 更新和反馈指向我们自己的仓库,不会把原版当更新装上来;离线语音包仍用原项目发布的 | `MikaLinks`、`DownloadUrls` |
@@ -17,7 +18,7 @@
 
 - 我们还没有发布过安装包。`docs/` 里从 Releases 下载、`pipx install` 的步骤仍指向原项目,照着做装上的是原版 Mika;装这一份要自己构建:`./gradlew :app:assembleDebug`,产物在 `app/build/outputs/apk/debug/`。
 - 界面里的文字、小应用的内部地址和代码包名仍叫 Mika。
-- 跨设备(配对、共享上下文、互传文件)还在旧手机端（仓库根的 `app/`）,没搬过来。
+- 跨设备里这几样还只有旧手机端(仓库根的 `app/`)有:手机把文件发到电脑、App 自带的 Tailscale、WebSocket 断了改走 TCP 直连。语音通话里说的话仍由手机自己答,记进对话后再交给电脑。
 
 ## 跟上游的新版本
 

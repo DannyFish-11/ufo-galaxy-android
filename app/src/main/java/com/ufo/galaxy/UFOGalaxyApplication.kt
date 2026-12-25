@@ -707,7 +707,10 @@ class UFOGalaxyApplication : Application() {
     /** 启动时、每次连上时、之后每半小时看一次令牌该不该续;网关不认了就记下来,界面据此提示重新配对。 */
     private fun keepPairingTokenFresh(client: GalaxyWebSocketClient) {
         val keeper = com.ufo.galaxy.config.PairingTokenKeeper(
-            settings = appSettings,
+            token = { appSettings.gatewayToken },
+            store = { appSettings.gatewayToken = it },
+            // 配对时拿到的每条路,再加手填的那个
+            paths = { appSettings.effectiveCandidateWsUrls() + appSettings.effectiveRestBaseUrl() },
             deviceId = client::currentDeviceId,
             onRenewed = { token -> client.updateRuntimeConnectionConfig(gatewayToken = token) },
         )

@@ -1,6 +1,7 @@
 package com.wangzan101.mika.frontdesk
 
 import com.wangzan101.mika.MikaApp
+import com.wangzan101.mika.R
 import com.wangzan101.mika.chat.ConversationTitler
 import com.wangzan101.mika.core.assembly.DeskToolIndex
 import com.wangzan101.mika.core.frontdesk.DeskBrain
@@ -9,17 +10,25 @@ import com.wangzan101.mika.core.frontdesk.DeskToolSet
 import com.wangzan101.mika.core.frontdesk.DeskTools
 import com.wangzan101.mika.core.frontdesk.LlmBrain
 import com.wangzan101.mika.core.model.ModelSession
+import com.wangzan101.mika.crossdevice.CenterBrain
 import com.wangzan101.mika.diag.MikaLog
 import com.wangzan101.mika.i18n.AppLanguage
+import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.settings.ModelChoice
 import kotlinx.coroutines.withContext
 
 /**
  * 按此刻设置里的模型新造一个对话 [conversationId] 的文字前台(聊天页和外部入口用同一个);没配模型时为 null。
  * 每一轮(回话、汇报)都新造一个,所以设置里换了模型,下一句就用新的。
+ * 跨设备连着时由电脑上的智能体在两边共用的那段对话里回答([CenterBrain]),没连着、中途断了由手机自己答。
  * [via] 是用户此刻经哪个别的 AI 在说(外部入口);在 Mika 里说时为 null。
  */
 fun textDeskBrain(app: MikaApp, conversationId: String, mainOverride: ModelChoice?, via: String? = null): DeskBrain? {
+    val local = localDeskBrain(app, conversationId, mainOverride, via)
+    return if (app.crossDevice.ready()) CenterBrain(app.crossDevice, conversationId, local) { tr(R.string.cross_device_offline) } else local
+}
+
+private fun localDeskBrain(app: MikaApp, conversationId: String, mainOverride: ModelChoice?, via: String?): DeskBrain? {
     val session = ModelSession.of(conversationId)
     val model = deskModel(app, session, mainOverride, app.conversations.runReasoningEffort(conversationId)) ?: return null
     return LlmBrain(

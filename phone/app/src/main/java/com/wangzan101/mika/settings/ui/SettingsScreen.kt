@@ -91,6 +91,9 @@ import com.wangzan101.mika.calls.ui.CallSettingsScreen
 import com.wangzan101.mika.capsule.ui.CapsuleEntriesScreen
 import com.wangzan101.mika.capsule.ui.CapsuleScreen
 import com.wangzan101.mika.capsule.ui.CapsuleSettingsCopy
+import com.wangzan101.mika.crossdevice.CrossDeviceState
+import com.wangzan101.mika.crossdevice.label
+import com.wangzan101.mika.crossdevice.ui.CrossDeviceScreen
 import com.wangzan101.mika.files.ui.DeviceDirectoriesScreen
 import com.wangzan101.mika.mcp.ui.McpScreen
 import com.wangzan101.mika.mcp.ui.McpServersScreen
@@ -321,6 +324,8 @@ fun SettingsScreen(
             slack = slack,
             onOpenProactive = { page = SettingsPage.Proactive },
             readNotices = remember { (context.applicationContext as com.wangzan101.mika.MikaApp).proactive.enabled }.collectAsState().value,
+            crossDevice = remember { (context.applicationContext as com.wangzan101.mika.MikaApp).crossDevice.state }.collectAsState().value,
+            onOpenCrossDevice = { page = SettingsPage.CrossDevice },
             computerAccess = mcpOn, connectedAis = mcpClients.size + mcpTokenClients.size, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
             mcpServersCount = mcpServerList?.size, onOpenMcpServers = { page = SettingsPage.McpServers },
             memorySummary = rememberMemorySummary(remember { MemoryRuntime.of(context) }).value,
@@ -448,6 +453,7 @@ fun SettingsScreen(
         }
         SettingsPage.Sandbox -> SandboxScreen(onBack = back)
         SettingsPage.SelfCheck -> SelfCheckScreen(status, onBack = back)
+        SettingsPage.CrossDevice -> CrossDeviceScreen(context.applicationContext as com.wangzan101.mika.MikaApp, onBack = back)
         SettingsPage.ComputerAccess -> McpScreen(mcp, onBack = back, onOpenConversation = onOpenConversation)
         SettingsPage.McpServers -> mcpServers?.let { McpServersScreen(it, onBack = back) }
         SettingsPage.Root -> RootScreen(helperRow = status.sdkInt >= Prerequisites.MIN_SDK, onBack = back)
@@ -543,6 +549,9 @@ internal fun SettingsContent(
     onOpenProactive: () -> Unit = {},
     readNotices: Boolean = false,
     /** 应用访问里禁用了几个 App;有才在那一行右边写。 */
+    /** 「跨设备」此刻的样子,写在那一行右边;为空时不显示这一行。在「远程」里。 */
+    crossDevice: CrossDeviceState? = null,
+    onOpenCrossDevice: () -> Unit = {},
     /** 「连接电脑」开着没有,写在那一行右边;为空时不显示这一行。在「远程」里。 */
     computerAccess: Boolean? = null,
     /** 经授权接入的 AI 有几个:开着、有的时候行尾写它,否则写开没开。 */
@@ -637,6 +646,12 @@ internal fun SettingsContent(
             ListRow(MikaIcons.Chats, stringResource(R.string.messaging_channels_title), first = true, onClick = onOpenMessagingChannels) {
                 MessagingChannelsSummary(wechatState, telegramState, discord, slack)
                 RowChevron()
+            }
+            crossDevice?.let { state ->
+                ListRow(MikaIcons.Desktop, stringResource(R.string.cross_device_title), onClick = onOpenCrossDevice) {
+                    RowValue(state.label())
+                    RowChevron()
+                }
             }
             computerAccess?.let { on ->
                 ListRow(MikaIcons.Link, stringResource(R.string.mcp_title), onClick = onOpenComputerAccess) {

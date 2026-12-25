@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Cross-device</string>
+    <string name="cross_device_intro">When this is on, your phone and the agent on your computer share one conversation. The phone still does its own work, and answers by itself when the computer is out of reach.</string>
+    <string name="cross_device_state_unpaired">Not paired</string>
+    <string name="cross_device_state_connecting">Connecting</string>
+    <string name="cross_device_state_connected">Connected (%1$s)</string>
+    <string name="cross_device_state_retrying">Computer out of reach, retrying</string>
+    <string name="cross_device_state_repair">Needs pairing again</string>
+    <string name="cross_device_path_lan">local network</string>
+    <string name="cross_device_path_internet">internet</string>
+    <string name="cross_device_hint_tailscale">Only a local address is known for this computer. To connect away from home, turn on Tailscale on both the computer and this phone, then pair again.</string>
+    <string name="cross_device_code">Code</string>
+    <string name="cross_device_code_hint">Code or link shown on the computer</string>
+    <string name="cross_device_address">Computer</string>
+    <string name="cross_device_connect">Connect</string>
+    <string name="cross_device_waiting">Click Approve on the computer.</string>
+    <string name="cross_device_error_address">Enter the computer\'s address. An address on the internet must start with https://.</string>
+    <string name="cross_device_error_network">The computer did not answer. Check that it is on and on the same network as this phone.</string>
+    <string name="cross_device_error_nobody">Nobody approved this phone on the computer in time. Try again.</string>
+    <string name="cross_device_error_refused">The computer declined this phone.</string>
+    <string name="cross_device_error_busy">Too many attempts. Wait a minute and try again.</string>
+    <string name="cross_device_error_code">The code is wrong or has expired. Get a new one on the computer.</string>
+    <string name="cross_device_unpair">Forget this computer</string>
+    <string name="cross_device_unpair_note">This phone will no longer connect to it. To use it again, pair again.</string>
+    <string name="cross_device_notification">Sharing one conversation with your computer</string>
+    <string name="cross_device_turn_off">Turn off</string>
+    <string name="cross_device_from_computer">From your computer</string>
+    <string name="cross_device_file_arrived">File from your computer</string>
+    <string name="cross_device_answer">Answer</string>
+    <string name="cross_device_offline">The computer is out of reach, and this phone has no model of its own set up.</string>
+</resources>

@@ -149,6 +149,8 @@ apply(from = "llama-server.gradle")
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":shared-protocol"))
+    implementation(project(":shared-transport"))
     implementation(libs.protobuf.lite)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
@@ -181,6 +183,8 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
+    // 跨设备的共享传输层用安卓自带的 org.json,JVM 测试里给一份真的
+    testImplementation(libs.json)
     // 沙箱路径契约(core 的 testFixtures):AndroidSandbox 在 JVM 与真机上都跑同一套
     testImplementation(testFixtures(project(":core")))
     androidTestImplementation(testFixtures(project(":core")))

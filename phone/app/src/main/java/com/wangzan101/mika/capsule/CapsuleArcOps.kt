@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
+import com.wangzan101.mika.crossdevice.CrossDeviceState
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.miniapp.MiniAppActivity
 import com.wangzan101.mika.miniapp.MiniApps
@@ -141,6 +142,7 @@ internal fun CapsuleController.layoutArc(): Boolean {
     val a = area() ?: return false
     val items = CapsuleLauncher.items(
         v, statusTitle(v), flags.capsuleSlots(), savedTasks(), canTalk = canTalk(), miniApps = miniAppNames, unseen = model.unseen(),
+        crossDevice = (context.applicationContext as MikaApp).crossDevice.state.value,
     )
     val room = room()
     val density = context.resources.displayMetrics.density
@@ -206,7 +208,7 @@ internal suspend fun CapsuleController.launchTarget(): CardView.Chat? {
  * 有任务在进行时另开新对话,不插进、不打断那件事,那件事只从状态入口进。
  * 去卡片的(状态入口、问这一屏、打字、新对话、常用任务、要先填的那条)直接收起不放动效:收起那 180ms 扇形窗口还压在卡片上面,
  * 会吞掉点在重叠处的那一下;问这一屏截屏前扇形也得已经不在屏幕上。这几个从点下到卡片出来,胶囊一直让开([launchCard])。
- * 去别处的(说话、直接发的那条、语音通话、教 Mika、打开 Mika、隐藏)照常放收起动效。
+ * 去别处的(说话、直接发的那条、语音通话、教 Mika、打开 Mika、跨设备、隐藏)照常放收起动效。
  */
 internal fun CapsuleController.onArcItem(item: ArcItem) {
     if (!arcOpen || arcClosing) return
@@ -231,6 +233,10 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
         }
         // 还没看的结果:胶囊已不在说它,直接开那件事所在对话的卡片(回答已记在对话里)
         is ArcItem.Result -> launchCard { showResult(item.conversationId) }
+        is ArcItem.CrossDevice -> when (item.state) {
+            CrossDeviceState.NotPaired, CrossDeviceState.NeedsPairing -> openCrossDevice()
+            else -> (context.applicationContext as MikaApp).toggleCrossDevice()
+        }
         ArcItem.Hide -> actions.hideCapsule()
         is ArcItem.Slot -> when (item.slot.entry) {
             // 截屏放进卡片预览,等你说要问什么(截之前浮层照旧藏起来)

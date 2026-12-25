@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Üsküniler ara</string>
+    <string name="cross_device_intro">Achqanda, téléfon bilen kompyutérdiki wakaletchi bir söhbetni ortaq ishlitidu. Téléfon öz ishini yenila özi qilidu, kompyutérgha ulinalmisa özi jawab béridu.</string>
+    <string name="cross_device_state_unpaired">Téxi jüplenmigen</string>
+    <string name="cross_device_state_connecting">Uliniwatidu</string>
+    <string name="cross_device_state_connected">Ulandi (%1$s)</string>
+    <string name="cross_device_state_retrying">Kompyutérgha ulinalmidi, qayta sinawatidu</string>
+    <string name="cross_device_state_repair">Qayta jüplesh kérek</string>
+    <string name="cross_device_path_lan">yerlik tor</string>
+    <string name="cross_device_path_internet">intérnét</string>
+    <string name="cross_device_hint_tailscale">Bu kompyutérning peqet yerlik adrési melum. Sirttimu ulinish üchün kompyutér we téléfonda Tailscale ni échip, qayta jüpleng.</string>
+    <string name="cross_device_code">Kod</string>
+    <string name="cross_device_code_hint">Kompyutérdiki kod yaki ulanma</string>
+    <string name="cross_device_address">Kompyutér</string>
+    <string name="cross_device_connect">Ulash</string>
+    <string name="cross_device_waiting">Kompyutérda «Testiqlash» ni chéking.</string>
+    <string name="cross_device_error_address">Kompyutérning adrésini kirgüzüng. Intérnét adrési https:// bilen bashlinishi kérek.</string>
+    <string name="cross_device_error_network">Kompyutér jawab bermidi. Ochuqluqini we téléfon bilen bir tordiliqini tekshürüng.</string>
+    <string name="cross_device_error_nobody">Kompyutérda héchkim waqtida testiqlimidi. Qayta sinang.</string>
+    <string name="cross_device_error_refused">Kompyutér bu téléfonni ret qildi.</string>
+    <string name="cross_device_error_busy">Sinash sani bek köp. Bir minut saqlap qayta sinang.</string>
+    <string name="cross_device_error_code">Kod xata yaki waqti ötken. Kompyutérdin yéngi kod éling.</string>
+    <string name="cross_device_unpair">Bu kompyutérni untush</string>
+    <string name="cross_device_unpair_note">Bu téléfon uninggha emdi ulanmaydu. Yene ishlitish üchün qayta jüpleng.</string>
+    <string name="cross_device_notification">Kompyutéringiz bilen bir söhbetni ortaq ishlitiwatidu</string>
+    <string name="cross_device_turn_off">Taqash</string>
+    <string name="cross_device_from_computer">Kompyutéringizdin</string>
+    <string name="cross_device_file_arrived">Kompyutéringizdin kelgen höjjet</string>
+    <string name="cross_device_answer">Jawab bérish</string>
+    <string name="cross_device_offline">Kompyutérgha ulinalmidi, bu téléfonda özining modélimu tengshelmigen.</string>
+</resources>

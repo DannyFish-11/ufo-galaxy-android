@@ -113,12 +113,11 @@ class V2ServerPathContractTest {
 
     @Test
     fun `every server path referenced in production code exists on V2`() {
-        val root = locateMainSourceRoot()
+        val sources = mainSources()
         val offenders = mutableListOf<String>()
         var scanned = 0
 
-        root.walkTopDown()
-            .filter { it.isFile && (it.extension == "kt" || it.extension == "java") }
+        sources
             .forEach { file ->
                 scanned++
                 pathsInStringLiterals(file.readText()).forEach { path ->
@@ -128,7 +127,7 @@ class V2ServerPathContractTest {
                 }
             }
 
-        assertTrue("没扫到任何源码文件,清单等于没在查(root=$root)", scanned > 0)
+        assertTrue("没扫到任何源码文件,清单等于没在查", scanned > 0)
         if (offenders.isNotEmpty()) {
             fail(
                 "以下服务端路径不在 V2 的权威路由清单里(共 ${offenders.size} 条):\n" +
@@ -172,10 +171,9 @@ class V2ServerPathContractTest {
     /** 已被实测证伪的路径,任何时候都不许再出现在生产代码里。 */
     @Test
     fun `paths proven absent on V2 never come back`() {
-        val root = locateMainSourceRoot()
+        val sources = mainSources()
         val resurrected = mutableListOf<String>()
-        root.walkTopDown()
-            .filter { it.isFile && (it.extension == "kt" || it.extension == "java") }
+        sources
             .forEach { file ->
                 // 这里只比**裸路径**。末尾带斜杠的 token 是"调用点在后面拼了一个
                 // 路径参数",那是另一条路由,不该拿来和裸路径黑名单比。
@@ -235,6 +233,16 @@ class V2ServerPathContractTest {
             return token.trimEnd('/') in APPROVED_PARAM_PARENTS
         }
         return token in APPROVED_PATHS || APPROVED_PREFIXES.any { token.startsWith(it) }
+    }
+
+    /** 手机的代码:`:app` 和两个共享模块(配对、传文件这些在共享模块里)。 */
+    private fun mainSources(): List<File> {
+        val app = locateMainSourceRoot()
+        val shared = listOf("shared-transport", "shared-protocol").map { app.canonicalFile.resolve("../../../../$it/src/main/java") }
+        shared.forEach { assertTrue("找不到共享模块的源码:$it", it.isDirectory) }
+        return (shared + app).flatMap { root ->
+            root.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "java") }
+        }
     }
 
     private fun locateMainSourceRoot(): File {

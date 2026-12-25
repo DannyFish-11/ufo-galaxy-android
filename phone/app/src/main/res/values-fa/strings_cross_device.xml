@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">بین دستگاه‌ها</string>
+    <string name="cross_device_intro">با روشن بودن این گزینه، گوشی و عامل روی رایانه یک گفتگوی مشترک دارند. گوشی همچنان کار خودش را انجام می‌دهد و وقتی رایانه در دسترس نباشد خودش پاسخ می‌دهد.</string>
+    <string name="cross_device_state_unpaired">جفت نشده</string>
+    <string name="cross_device_state_connecting">در حال اتصال</string>
+    <string name="cross_device_state_connected">متصل (%1$s)</string>
+    <string name="cross_device_state_retrying">رایانه در دسترس نیست، تلاش دوباره</string>
+    <string name="cross_device_state_repair">باید دوباره جفت شود</string>
+    <string name="cross_device_path_lan">شبکه محلی</string>
+    <string name="cross_device_path_internet">اینترنت</string>
+    <string name="cross_device_hint_tailscale">فقط نشانی محلی این رایانه شناخته شده است. برای اتصال بیرون از خانه، Tailscale را در رایانه و گوشی روشن کنید و دوباره جفت کنید.</string>
+    <string name="cross_device_code">کد</string>
+    <string name="cross_device_code_hint">کد یا پیوند روی رایانه</string>
+    <string name="cross_device_address">رایانه</string>
+    <string name="cross_device_connect">اتصال</string>
+    <string name="cross_device_waiting">روی رایانه «تأیید» را بزنید.</string>
+    <string name="cross_device_error_address">نشانی رایانه را وارد کنید. نشانی اینترنتی باید با https:// شروع شود.</string>
+    <string name="cross_device_error_network">رایانه پاسخ نداد. بررسی کنید روشن باشد و با گوشی در یک شبکه باشد.</string>
+    <string name="cross_device_error_nobody">کسی به‌موقع روی رایانه تأیید نکرد. دوباره تلاش کنید.</string>
+    <string name="cross_device_error_refused">رایانه این گوشی را رد کرد.</string>
+    <string name="cross_device_error_busy">تلاش‌های زیاد. یک دقیقه صبر کنید و دوباره امتحان کنید.</string>
+    <string name="cross_device_error_code">کد نادرست است یا منقضی شده. کد تازه‌ای از رایانه بگیرید.</string>
+    <string name="cross_device_unpair">فراموش کردن این رایانه</string>
+    <string name="cross_device_unpair_note">این گوشی دیگر به آن وصل نمی‌شود. برای استفاده دوباره، از نو جفت کنید.</string>
+    <string name="cross_device_notification">یک گفتگوی مشترک با رایانه شما</string>
+    <string name="cross_device_turn_off">خاموش کردن</string>
+    <string name="cross_device_from_computer">از رایانه شما</string>
+    <string name="cross_device_file_arrived">فایل از رایانه شما</string>
+    <string name="cross_device_answer">پاسخ</string>
+    <string name="cross_device_offline">رایانه در دسترس نیست و مدلی برای خود این گوشی تنظیم نشده است.</string>
+</resources>

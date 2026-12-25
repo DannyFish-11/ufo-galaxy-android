@@ -32,6 +32,9 @@
         <exclude domain="file" path="telegram/account.enc" />
         <exclude domain="file" path="discord/account.enc" />
         <exclude domain="file" path="slack/account.enc" />
+        <exclude domain="file" path="cross-device/account.enc" />
+        <!-- 这台手机的号:带到另一台手机上,电脑会把两台认成同一台 -->
+        <exclude domain="file" path="cross-device/state.json" />
         <exclude domain="file" path="settings/skydive.bin" />
         <!-- 通知原文,最多留两天,加密的缓存 -->
         <exclude domain="file" path="proactive/journal.bin" />
@@ -85,6 +88,9 @@
         <exclude domain="file" path="telegram/account.enc" />
         <exclude domain="file" path="discord/account.enc" />
         <exclude domain="file" path="slack/account.enc" />
+        <exclude domain="file" path="cross-device/account.enc" />
+        <!-- 这台手机的号:带到另一台手机上,电脑会把两台认成同一台 -->
+        <exclude domain="file" path="cross-device/state.json" />
         <exclude domain="file" path="settings/skydive.bin" />
         <!-- 通知原文,最多留两天,加密的缓存 -->
         <exclude domain="file" path="proactive/journal.bin" />

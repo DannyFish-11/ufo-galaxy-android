@@ -1,0 +1,310 @@
+package com.wangzan101.mika.crossdevice
+
+import com.ufo.galaxy.shared.protocol.A2A
+import com.ufo.galaxy.shared.protocol.A2AEnvelope
+import com.ufo.galaxy.shared.protocol.A2ALink
+import com.ufo.galaxy.transport.AipTransportManager
+import com.wangzan101.mika.core.agent.Turn
+import com.wangzan101.mika.core.frontdesk.DeskBrain
+import com.wangzan101.mika.core.frontdesk.ReplyContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.put
+import okhttp3.Response
+import okhttp3.WebSocket
+import okhttp3.WebSocketListener
+import okhttp3.mockwebserver.Dispatcher
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
+
+/** 真的 WebSocket、真的配对接口,对面是一台照线上帧说话的假电脑。 */
+class CrossDeviceTest {
+    @get:Rule val dir = TemporaryFolder()
+
+    private val computer = FakeComputer()
+    private val phone = FakePhone()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    @After fun close() {
+        scope.cancel()
+        computer.server.shutdown()
+        AipTransportManager.resetInstance()
+    }
+
+    private fun device(lostAfterMs: Long = 30_000) = CrossDevice(
+        CrossDeviceStore(dir.root, PlainCipher), phone, scope, name = "Test phone", osVersion = "16", lostAfterMs = lostAfterMs)
+
+    private fun CrossDevice.pairNow() = runBlocking {
+        assertNull(pair(listOf(computer.address), "ABC123") {})
+        withTimeout(10_000) { state.first { it is CrossDeviceState.Connected } }
+        Unit
+    }
+
+    /** 电脑装好桥接 Agent 之后,话才交得过去。 */
+    private fun CrossDevice.waitReady() {
+        val until = System.nanoTime() + 5_000_000_000
+        while (!ready() && System.nanoTime() < until) Thread.sleep(10)
+        assertTrue(ready())
+    }
+
+    @Test
+    fun `pairing registers with the issued token and reports what the phone can do`() {
+        val device = device()
+        assertEquals(CrossDeviceState.NotPaired, device.state.value)
+        device.pairNow()
+
+        val register = computer.next("device_register")
+        assertEquals("token-1", register.str("token"))
+        assertEquals("android", register.str("platform"))
+        assertTrue(computer.paths.last().endsWith("/ws/device/" + device.deviceId()))
+        val report = computer.next("capability_report")
+        assertEquals("bridge/1", report.str("bridge_agent"))
+        assertTrue(report["self_description"].toString().contains("battery"))
+        assertEquals("0.5", (computer.next("heartbeat")["payload"]!!.jsonObject["state"]!!.jsonObject["battery"]).toString())
+    }
+
+    @Test
+    fun `what was said on the phone before is handed over once and the next line is answered by the computer`() = runBlocking {
+        phone.lines += SpokenLine("user", "my dentist is on Friday", 100)
+        phone.lines += SpokenLine("assistant", "noted", 100)
+        val device = device()
+        device.pairNow()
+        computer.installAgent()
+        assertEquals(listOf("my dentist is on Friday", "noted"), computer.dialog(computer.nextA2A(A2A.Kind.CONTEXT_HANDOFF)))
+        device.waitReady()
+
+        val steps = mutableListOf<String>()
+        val asked = async(Dispatchers.IO) { device.ask("chat", "when is my dentist?") { steps += it } }
+        val said = computer.nextA2A(A2A.Kind.CONVERSATION)
+        assertEquals("when is my dentist?", said.body.str("text"))
+        computer.say("checking", progress = true)
+        computer.say("Friday", inReplyTo = said.msgId)
+        assertEquals("Friday", withTimeout(5_000) { asked.await() })
+        assertEquals(listOf("checking"), steps)
+        assertTrue("already known lines are not sent twice", computer.a2a.none { it.kind == A2A.Kind.CONTEXT_HANDOFF })
+    }
+
+    @Test
+    fun `while disconnected the phone answers itself and hands those lines over after reconnecting`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        computer.installAgent()
+        device.waitReady()
+        computer.refuseConnections = true
+        computer.drop()
+        withTimeout(5_000) { device.state.first { it !is CrossDeviceState.Connected } }
+        assertNull(device.ask("chat", "hello?") {})
+
+        phone.lines += SpokenLine("user", "said offline", System.currentTimeMillis())
+        computer.refuseConnections = false
+        withTimeout(20_000) { device.state.first { it is CrossDeviceState.Connected } }
+        computer.installAgent()
+        computer.nextA2A(A2A.Kind.AGENT_INSTALLED)
+        val handed = generateSequence { computer.nextA2A(A2A.Kind.CONTEXT_HANDOFF) }.map(computer::dialog).first { it.isNotEmpty() }
+        assertEquals(listOf("said offline"), handed)
+    }
+
+    @Test
+    fun `an answer that comes after the wait was given up lands in the conversation it was asked in`() = runBlocking {
+        val device = device(lostAfterMs = 200)
+        device.pairNow()
+        computer.installAgent()
+        device.waitReady()
+        val asked = async(Dispatchers.IO) { runCatching { device.ask("holiday", "plan the trip") {} } }
+        val said = computer.nextA2A(A2A.Kind.CONVERSATION)
+        computer.refuseConnections = true
+        computer.drop()
+        assertTrue(withTimeout(10_000) { asked.await() }.isFailure)
+
+        computer.refuseConnections = false
+        withTimeout(20_000) { device.state.first { it is CrossDeviceState.Connected } }
+        computer.say("three days in Kyoto", inReplyTo = said.msgId)
+        waitUntil { phone.arrivals.isNotEmpty() }
+        assertEquals("holiday" to "three days in Kyoto", phone.arrivals.single())
+    }
+
+    @Test
+    fun `a whole goal runs on the phone and single actions answer over the same connection`() {
+        val device = device()
+        device.pairNow()
+        computer.installAgent()
+        device.waitReady()
+        computer.send(A2A.Kind.DELEGATE_GOAL, buildJsonObject { put("goal", "book a table") }, taskId = "t1")
+        val result = computer.nextA2A(A2A.Kind.DELEGATE_RESULT)
+        assertEquals("t1", result.taskId)
+        assertEquals("did: book a table", result.body.str("summary"))
+        assertEquals(listOf("book a table"), phone.goals.toList())
+
+        computer.frame("""{"type":"command","command_id":"c1","command":"battery","params":{}}""")
+        val ok = computer.next("command_result")
+        assertEquals("c1", ok.str("command_id"))
+        assertEquals(Json.parseToJsonElement("""{"success":true,"level":50}"""), ok["payload"])
+        computer.frame("""{"type":"command","command_id":"c2","command":"fly","params":{}}""")
+        assertEquals("false", computer.next("command_result")["success"].toString())
+        computer.frame("""{"type":"decision_request","payload":{"decision_id":"d1"}}""")
+        waitUntil { phone.questions.isNotEmpty() }
+    }
+
+    @Test
+    fun `turning it off brings the conversation back first`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        computer.installAgent()
+        device.waitReady()
+        val off = async(Dispatchers.IO) { device.disable() }
+        assertEquals("true", computer.nextA2A(A2A.Kind.CONTEXT_RETURN).body["request"].toString())
+        computer.send(A2A.Kind.CONTEXT_RETURN, buildJsonObject {
+            put("summary", "")
+            put("turns", JsonArray(listOf(buildJsonObject { put("role", "user"); put("text", "said on the computer") })))
+        })
+        withTimeout(4_000) { off.await() }
+        assertEquals(listOf("user" to "said on the computer"), phone.returns.single())
+        assertEquals(CrossDeviceState.Off, device.state.value)
+        assertFalse(device.start())
+    }
+
+    @Test
+    fun `a computer that no longer knows this phone asks for pairing again instead of retrying`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        computer.rejectToken = true
+        computer.drop()
+        withTimeout(10_000) { device.state.first { it == CrossDeviceState.NeedsPairing } }
+        val tries = computer.paths.size
+        Thread.sleep(2_500)
+        assertEquals(tries, computer.paths.size)
+    }
+
+    @Test
+    fun `without a connection the phone's own brain answers`() = runBlocking {
+        val said = StringBuilder()
+        val ctx = object : ReplyContext {
+            override suspend fun say(delta: String) { said.append(delta) }
+            override suspend fun callTool(name: String, arguments: JsonObject): JsonObject? = null
+        }
+        val own = object : DeskBrain {
+            override suspend fun reply(userText: String, ctx: ReplyContext) = ctx.say("local: $userText")
+            override suspend fun lateResult(name: String, result: JsonObject, ctx: ReplyContext) = Unit
+            override suspend fun notice(text: String, ctx: ReplyContext) = Unit
+            override fun remember(assistantText: String) = Unit
+            override fun seed(prior: List<Turn>) = Unit
+        }
+        CenterBrain(device(), "chat", own) { "offline" }.reply("hi", ctx)
+        assertEquals("local: hi", said.toString())
+        assertEquals("offline", runCatching { CenterBrain(device(), "chat", null) { "offline" }.reply("hi", ctx) }.exceptionOrNull()?.message)
+    }
+
+    @Test
+    fun `addresses can be typed loosely and unencrypted ones only inside the home network`() {
+        assertEquals("http://192.168.1.5:9000", CenterAddress.normalize(" 192.168.1.5 "))
+        assertEquals("http://192.168.1.5:8000", CenterAddress.normalize("192.168.1.5:8000/"))
+        assertEquals("https://pc.example", CenterAddress.normalize("https://pc.example"))
+        assertNull(CenterAddress.normalize("two words"))
+        assertEquals(listOf("http://10.0.0.2:9000"), CenterAddress.candidates("ABC123", "10.0.0.2"))
+        assertEquals(emptyList<String>(), CenterAddress.candidates("ABC123", "http://pc.example"))
+        val card = java.util.Base64.getUrlEncoder().withoutPadding()
+            .encodeToString("""{"candidates":[{"kind":"lan","url":"ws://192.168.1.9:9000/ws/device/pc"}]}""".toByteArray())
+        assertEquals(listOf("http://192.168.1.9:9000"), CenterAddress.candidates("galaxy://pair?c=$card&s=x", ""))
+    }
+
+    private fun waitUntil(what: () -> Boolean) {
+        val until = System.nanoTime() + 5_000_000_000
+        while (!what() && System.nanoTime() < until) Thread.sleep(10)
+        assertTrue(what())
+    }
+
+    private class FakeComputer {
+        val paths = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val a2a = LinkedBlockingQueue<A2AEnvelope>()
+        private val frames = LinkedBlockingQueue<JsonObject>()
+        @Volatile var refuseConnections = false
+        @Volatile var rejectToken = false
+        @Volatile private var socket: WebSocket? = null
+        private var link: A2ALink? = null
+
+        val server = MockWebServer().apply {
+            dispatcher = object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse {
+                    val path = request.path.orEmpty()
+                    if (path == "/api/v1/pair/claim") return MockResponse().setBody(
+                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":1}]}""")
+                    if (refuseConnections) return MockResponse().setResponseCode(503)
+                    paths += path
+                    return MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
+                        override fun onOpen(webSocket: WebSocket, response: Response) { socket = webSocket }
+                        override fun onMessage(webSocket: WebSocket, text: String) = heard(webSocket, text)
+                        override fun onClosing(webSocket: WebSocket, code: Int, reason: String) { webSocket.close(1000, null) }
+                    })
+                }
+            }
+            start()
+        }
+        val address get() = "http://127.0.0.1:${server.port}"
+
+        private fun heard(from: WebSocket, text: String) {
+            val frame = Json.parseToJsonElement(text).jsonObject
+            when (frame.str("type")) {
+                "device_register" -> {
+                    frames += frame
+                    from.send(if (rejectToken) """{"type":"device_register_ack","success":false,"error_code":"INGRESS_AUTHENTICATION_FAILED"}"""
+                        else """{"type":"device_register_ack","success":true}""")
+                }
+                "a2a" -> {
+                    val got = link(frame.str("device_id")).accept(checkNotNull(A2AEnvelope.fromJson(frame["payload"]!!.jsonObject)))
+                    got.ack?.let { from.send(it.toAipFrame(frame.str("device_id")).toString()) }
+                    a2a += got.deliver
+                }
+                else -> frames += frame
+            }
+        }
+
+        private fun link(device: String) = link ?: A2ALink("s1", "center", "agent:$device").also { link = it; id = device }
+        private var id = ""
+
+        fun send(kind: String, body: JsonObject, taskId: String = "") {
+            socket!!.send(link!!.make(kind, body, taskId = taskId).toAipFrame(id).toString())
+        }
+
+        fun installAgent() {
+            link(paths.last().substringAfterLast('/'))
+            send(A2A.Kind.AGENT_DISPATCH, buildJsonObject { put("bridge_version", "bridge/1") })
+        }
+
+        fun say(text: String, inReplyTo: String = "", progress: Boolean = false) = send(A2A.Kind.CONVERSATION, buildJsonObject {
+            put("role", "assistant"); put("text", text); put("in_reply_to", inReplyTo); put("success", true)
+            if (progress) put("progress", true)
+        })
+
+        fun frame(text: String) { socket!!.send(text) }
+        fun drop() { socket!!.close(1001, "going away") }
+
+        fun next(type: String): JsonObject = generateSequence { frames.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("no $type frame") }
+            .first { it.str("type") == type }
+        fun nextA2A(kind: String): A2AEnvelope = generateSequence { a2a.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("no $kind") }
+            .first { it.kind == kind }
+        fun dialog(env: A2AEnvelope) = (env.body["dialog"] as JsonArray).map { (it as JsonObject).str("text") }
+    }
+}

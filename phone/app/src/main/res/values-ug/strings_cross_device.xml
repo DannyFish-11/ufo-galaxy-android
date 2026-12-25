@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">ئۈسكۈنىلەر ئارا</string>
+    <string name="cross_device_intro">ئاچقاندا، تېلېفون بىلەن كومپيۇتېردىكى ۋاكالەتچى بىر سۆھبەتنى ئورتاق ئىشلىتىدۇ. تېلېفون ئۆز ئىشىنى يەنىلا ئۆزى قىلىدۇ، كومپيۇتېرغا ئۇلىنالمىسا ئۆزى جاۋاب بېرىدۇ.</string>
+    <string name="cross_device_state_unpaired">تېخى جۈپلەنمىگەن</string>
+    <string name="cross_device_state_connecting">ئۇلىنىۋاتىدۇ</string>
+    <string name="cross_device_state_connected">ئۇلاندى (%1$s)</string>
+    <string name="cross_device_state_retrying">كومپيۇتېرغا ئۇلىنالمىدى، قايتا سىناۋاتىدۇ</string>
+    <string name="cross_device_state_repair">قايتا جۈپلەش كېرەك</string>
+    <string name="cross_device_path_lan">يەرلىك تور</string>
+    <string name="cross_device_path_internet">ئىنتېرنېت</string>
+    <string name="cross_device_hint_tailscale">بۇ كومپيۇتېرنىڭ پەقەت يەرلىك ئادرېسى مەلۇم. سىرتتىمۇ ئۇلىنىش ئۈچۈن كومپيۇتېر ۋە تېلېفوندا Tailscale نى ئېچىپ، قايتا جۈپلەڭ.</string>
+    <string name="cross_device_code">كود</string>
+    <string name="cross_device_code_hint">كومپيۇتېردىكى كود ياكى ئۇلانما</string>
+    <string name="cross_device_address">كومپيۇتېر</string>
+    <string name="cross_device_connect">ئۇلاش</string>
+    <string name="cross_device_waiting">كومپيۇتېردا «تەستىقلاش» نى چېكىڭ.</string>
+    <string name="cross_device_error_address">كومپيۇتېرنىڭ ئادرېسىنى كىرگۈزۈڭ. ئىنتېرنېت ئادرېسى https:// بىلەن باشلىنىشى كېرەك.</string>
+    <string name="cross_device_error_network">كومپيۇتېر جاۋاب بەرمىدى. ئوچۇقلۇقىنى ۋە تېلېفون بىلەن بىر توردىلىقىنى تەكشۈرۈڭ.</string>
+    <string name="cross_device_error_nobody">كومپيۇتېردا ھېچكىم ۋاقتىدا تەستىقلىمىدى. قايتا سىناڭ.</string>
+    <string name="cross_device_error_refused">كومپيۇتېر بۇ تېلېفوننى رەت قىلدى.</string>
+    <string name="cross_device_error_busy">سىناش سانى بەك كۆپ. بىر مىنۇت ساقلاپ قايتا سىناڭ.</string>
+    <string name="cross_device_error_code">كود خاتا ياكى ۋاقتى ئۆتكەن. كومپيۇتېردىن يېڭى كود ئېلىڭ.</string>
+    <string name="cross_device_unpair">بۇ كومپيۇتېرنى ئۇنتۇش</string>
+    <string name="cross_device_unpair_note">بۇ تېلېفون ئۇنىڭغا ئەمدى ئۇلانمايدۇ. يەنە ئىشلىتىش ئۈچۈن قايتا جۈپلەڭ.</string>
+    <string name="cross_device_notification">كومپيۇتېرىڭىز بىلەن بىر سۆھبەتنى ئورتاق ئىشلىتىۋاتىدۇ</string>
+    <string name="cross_device_turn_off">تاقاش</string>
+    <string name="cross_device_from_computer">كومپيۇتېرىڭىزدىن</string>
+    <string name="cross_device_file_arrived">كومپيۇتېرىڭىزدىن كەلگەن ھۆججەت</string>
+    <string name="cross_device_answer">جاۋاب بېرىش</string>
+    <string name="cross_device_offline">كومپيۇتېرغا ئۇلىنالمىدى، بۇ تېلېفوندا ئۆزىنىڭ مودېلىمۇ تەڭشەلمىگەن.</string>
+</resources>

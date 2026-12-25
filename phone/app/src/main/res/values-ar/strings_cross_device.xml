@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">عبر الأجهزة</string>
+    <string name="cross_device_intro">عند التشغيل، يتشارك هاتفك والوكيل على حاسوبك محادثة واحدة. يواصل الهاتف عمله بنفسه، ويجيب بنفسه عندما يتعذر الوصول إلى الحاسوب.</string>
+    <string name="cross_device_state_unpaired">غير مقترن</string>
+    <string name="cross_device_state_connecting">جارٍ الاتصال</string>
+    <string name="cross_device_state_connected">متصل (%1$s)</string>
+    <string name="cross_device_state_retrying">تعذر الوصول إلى الحاسوب، تجري إعادة المحاولة</string>
+    <string name="cross_device_state_repair">يلزم الاقتران من جديد</string>
+    <string name="cross_device_path_lan">الشبكة المحلية</string>
+    <string name="cross_device_path_internet">الإنترنت</string>
+    <string name="cross_device_hint_tailscale">لا يُعرف سوى العنوان المحلي لهذا الحاسوب. للاتصال خارج المنزل، شغّل Tailscale على الحاسوب والهاتف ثم أعد الاقتران.</string>
+    <string name="cross_device_code">الرمز</string>
+    <string name="cross_device_code_hint">الرمز أو الرابط الظاهر على الحاسوب</string>
+    <string name="cross_device_address">الحاسوب</string>
+    <string name="cross_device_connect">اتصال</string>
+    <string name="cross_device_waiting">انقر «موافقة» على الحاسوب.</string>
+    <string name="cross_device_error_address">أدخل عنوان الحاسوب. يجب أن يبدأ عنوان الإنترنت بـ https://.</string>
+    <string name="cross_device_error_network">لم يستجب الحاسوب. تأكد من أنه يعمل وعلى الشبكة نفسها مع الهاتف.</string>
+    <string name="cross_device_error_nobody">لم يوافق أحد على هذا الهاتف في الوقت المناسب. حاول مرة أخرى.</string>
+    <string name="cross_device_error_refused">رفض الحاسوب هذا الهاتف.</string>
+    <string name="cross_device_error_busy">محاولات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.</string>
+    <string name="cross_device_error_code">الرمز خاطئ أو انتهت صلاحيته. احصل على رمز جديد من الحاسوب.</string>
+    <string name="cross_device_unpair">نسيان هذا الحاسوب</string>
+    <string name="cross_device_unpair_note">لن يتصل هذا الهاتف به بعد الآن. لاستخدامه مجددًا، أعد الاقتران.</string>
+    <string name="cross_device_notification">محادثة واحدة مشتركة مع حاسوبك</string>
+    <string name="cross_device_turn_off">إيقاف</string>
+    <string name="cross_device_from_computer">من حاسوبك</string>
+    <string name="cross_device_file_arrived">ملف من حاسوبك</string>
+    <string name="cross_device_answer">إجابة</string>
+    <string name="cross_device_offline">يتعذر الوصول إلى الحاسوب، ولم يُضبط نموذج خاص على هذا الهاتف.</string>
+</resources>

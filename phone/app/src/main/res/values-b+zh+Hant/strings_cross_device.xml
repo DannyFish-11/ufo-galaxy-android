@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">跨裝置</string>
+    <string name="cross_device_intro">開啟後，手機和電腦上的智慧體是同一段對話。手機照舊自己做事，連不上電腦時自己回答。</string>
+    <string name="cross_device_state_unpaired">尚未配對</string>
+    <string name="cross_device_state_connecting">正在連線</string>
+    <string name="cross_device_state_connected">已連線（%1$s）</string>
+    <string name="cross_device_state_retrying">連不上電腦，正在重試</string>
+    <string name="cross_device_state_repair">需要重新配對</string>
+    <string name="cross_device_path_lan">區域網路</string>
+    <string name="cross_device_path_internet">網際網路</string>
+    <string name="cross_device_hint_tailscale">目前只知道這台電腦的區域網路位址。想在外面也能連，在電腦和手機上都開啟 Tailscale，再重新配對。</string>
+    <string name="cross_device_code">配對碼</string>
+    <string name="cross_device_code_hint">電腦上顯示的碼或連結</string>
+    <string name="cross_device_address">電腦</string>
+    <string name="cross_device_connect">連線</string>
+    <string name="cross_device_waiting">請在電腦上點「核准」。</string>
+    <string name="cross_device_error_address">請填電腦的位址。網際網路上的位址要以 https:// 開頭。</string>
+    <string name="cross_device_error_network">電腦沒有回應。看一下它是不是開著、和手機在不在同一個網路。</string>
+    <string name="cross_device_error_nobody">電腦上沒人及時點核准，請再試一次。</string>
+    <string name="cross_device_error_refused">電腦拒絕了這支手機。</string>
+    <string name="cross_device_error_busy">嘗試次數太多，等一分鐘再試。</string>
+    <string name="cross_device_error_code">配對碼不對或已過期，請在電腦上重新產生一個。</string>
+    <string name="cross_device_unpair">忘掉這台電腦</string>
+    <string name="cross_device_unpair_note">手機不會再連它。想再用要重新配對。</string>
+    <string name="cross_device_notification">正和電腦共用同一段對話</string>
+    <string name="cross_device_turn_off">關閉</string>
+    <string name="cross_device_from_computer">電腦傳來的</string>
+    <string name="cross_device_file_arrived">電腦傳來了檔案</string>
+    <string name="cross_device_answer">回答</string>
+    <string name="cross_device_offline">連不上電腦，這支手機自己也還沒設定模型。</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Liên thiết bị</string>
+    <string name="cross_device_intro">Khi bật, điện thoại và tác nhân trên máy tính dùng chung một cuộc trò chuyện. Điện thoại vẫn tự làm việc của mình và tự trả lời khi không kết nối được máy tính.</string>
+    <string name="cross_device_state_unpaired">Chưa ghép nối</string>
+    <string name="cross_device_state_connecting">Đang kết nối</string>
+    <string name="cross_device_state_connected">Đã kết nối (%1$s)</string>
+    <string name="cross_device_state_retrying">Không kết nối được máy tính, đang thử lại</string>
+    <string name="cross_device_state_repair">Cần ghép nối lại</string>
+    <string name="cross_device_path_lan">mạng nội bộ</string>
+    <string name="cross_device_path_internet">internet</string>
+    <string name="cross_device_hint_tailscale">Mới chỉ biết địa chỉ nội bộ của máy tính này. Để kết nối khi ra ngoài, hãy bật Tailscale trên cả máy tính và điện thoại rồi ghép nối lại.</string>
+    <string name="cross_device_code">Mã</string>
+    <string name="cross_device_code_hint">Mã hoặc liên kết trên máy tính</string>
+    <string name="cross_device_address">Máy tính</string>
+    <string name="cross_device_connect">Kết nối</string>
+    <string name="cross_device_waiting">Hãy bấm Phê duyệt trên máy tính.</string>
+    <string name="cross_device_error_address">Nhập địa chỉ máy tính. Địa chỉ trên internet phải bắt đầu bằng https://.</string>
+    <string name="cross_device_error_network">Máy tính không phản hồi. Kiểm tra xem máy đã bật và cùng mạng với điện thoại chưa.</string>
+    <string name="cross_device_error_nobody">Không ai phê duyệt kịp trên máy tính. Hãy thử lại.</string>
+    <string name="cross_device_error_refused">Máy tính đã từ chối điện thoại này.</string>
+    <string name="cross_device_error_busy">Thử quá nhiều lần. Đợi một phút rồi thử lại.</string>
+    <string name="cross_device_error_code">Mã sai hoặc đã hết hạn. Hãy lấy mã mới trên máy tính.</string>
+    <string name="cross_device_unpair">Quên máy tính này</string>
+    <string name="cross_device_unpair_note">Điện thoại sẽ không kết nối với máy này nữa. Muốn dùng lại, hãy ghép nối lại.</string>
+    <string name="cross_device_notification">Đang dùng chung một cuộc trò chuyện với máy tính</string>
+    <string name="cross_device_turn_off">Tắt</string>
+    <string name="cross_device_from_computer">Từ máy tính của bạn</string>
+    <string name="cross_device_file_arrived">Tệp từ máy tính của bạn</string>
+    <string name="cross_device_answer">Trả lời</string>
+    <string name="cross_device_offline">Không kết nối được máy tính và điện thoại này chưa thiết lập mô hình riêng.</string>
+</resources>

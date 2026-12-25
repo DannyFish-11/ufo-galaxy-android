@@ -163,6 +163,7 @@ class MainActivity : ComponentActivity() {
     private var requestedCallHistoryId by mutableStateOf<String?>(null)
     private var voiceCallSignal by mutableIntStateOf(0)
     private var requestedCallStandby by mutableStateOf(false)
+    private var requestedCrossDevice by mutableStateOf(false)
     private var openTeach by mutableStateOf(false)
     private var requestedSharedDraft by mutableStateOf<SharedDraftRequest?>(null)
     private var shareJob: Job? = null
@@ -193,6 +194,7 @@ class MainActivity : ComponentActivity() {
         requestedCallHistoryId = intent.getStringExtra(EXTRA_CALL_HISTORY_ID)
         takeVoiceCall(intent)
         takeCallStandby(intent)
+        takeCrossDevice(intent)
         takeTeach(intent)
         shareInCurrent = savedInstanceState?.getBoolean(STATE_SHARE_IN_CURRENT, false) ?: false
         shareHandled = savedInstanceState?.getBoolean(STATE_SHARE_HANDLED, false) ?: false
@@ -228,6 +230,8 @@ class MainActivity : ComponentActivity() {
                         },
                         openTeach = openTeach,
                         onTeachOpened = { openTeach = false },
+                        requestedCrossDevice = requestedCrossDevice,
+                        onCrossDeviceOpened = { requestedCrossDevice = false },
                         requestedCallStandby = requestedCallStandby,
                         onCallStandbyOpened = { requestedCallStandby = false },
                     )
@@ -255,6 +259,7 @@ class MainActivity : ComponentActivity() {
         }
         takeVoiceCall(intent)
         takeCallStandby(intent)
+        takeCrossDevice(intent)
         takeTeach(intent)
         requestedSharedDraft?.let { app.sharedDrafts.discard(it.draft.attachments) }
         requestedSharedDraft = null
@@ -344,6 +349,7 @@ class MainActivity : ComponentActivity() {
         (application as MikaApp).mcp.ensureRunning()
         // 远程渠道的保活服务同理:Android 12+ 后台拉不起来,回到前台一并补上
         (application as MikaApp).channels.ensureRunning()
+        com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(application as MikaApp)
         // 启动时因为连着崩跳过的主动能力,用户亲手打开后补上
         (application as MikaApp).resumeSkippedAutoStart()
     }
@@ -451,6 +457,13 @@ class MainActivity : ComponentActivity() {
         intent.removeExtra(EXTRA_OPEN_CALL_STANDBY)
     }
 
+    /** 胶囊菜单「跨设备」还没配对时直开配对页:一次性请求,读一次就摘掉。 */
+    private fun takeCrossDevice(intent: Intent) {
+        if (!intent.getBooleanExtra(EXTRA_OPEN_CROSS_DEVICE, false)) return
+        requestedCrossDevice = true
+        intent.removeExtra(EXTRA_OPEN_CROSS_DEVICE)
+    }
+
     companion object {
         const val EXTRA_OPEN_CONVERSATION = "open_conversation"
         /** 开一个新对话，输入框里预填这段文字（不发出）。 */
@@ -458,6 +471,7 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_OPEN_CALLS = "open_calls"
         const val EXTRA_CALL_HISTORY_ID = "call_history_id"
         const val EXTRA_OPEN_CALL_STANDBY = "open_call_standby"
+        const val EXTRA_OPEN_CROSS_DEVICE = "open_cross_device"
         const val EXTRA_OPEN_TEACH = "open_teach"
         const val EXTRA_TEACH_GOAL = "teach_goal"
         const val EXTRA_OPEN_VOICE_CALL = "open_voice_call"
@@ -546,6 +560,8 @@ private fun MikaRoot(
     onSharedDraftOpened: (Boolean, SharedDraft) -> Unit,
     openTeach: Boolean,
     onTeachOpened: () -> Unit,
+    requestedCrossDevice: Boolean = false,
+    onCrossDeviceOpened: () -> Unit = {},
     requestedCallStandby: Boolean = false,
     onCallStandbyOpened: () -> Unit = {},
 ) {
@@ -675,6 +691,13 @@ private fun MikaRoot(
         }
     }
     // 只负责把电话页摆到最上面;请求留到电话页真的打开检查页时才清(onCallStandbyOpened)
+    LaunchedEffect(requestedCrossDevice) {
+        if (requestedCrossDevice) {
+            settingsOpen = SettingsPage.CrossDevice
+            nav.push(Route.Settings)
+            onCrossDeviceOpened()
+        }
+    }
     LaunchedEffect(requestedCallStandby) {
         if (requestedCallStandby) {
             focusedCallHistoryId = null

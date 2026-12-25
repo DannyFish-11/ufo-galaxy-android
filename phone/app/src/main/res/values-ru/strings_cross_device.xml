@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Связь устройств</string>
+    <string name="cross_device_intro">Когда функция включена, телефон и агент на компьютере ведут один общий разговор. Телефон по-прежнему работает сам и сам отвечает, если компьютер недоступен.</string>
+    <string name="cross_device_state_unpaired">Не сопряжено</string>
+    <string name="cross_device_state_connecting">Подключение</string>
+    <string name="cross_device_state_connected">Подключено (%1$s)</string>
+    <string name="cross_device_state_retrying">Компьютер недоступен, повторяем</string>
+    <string name="cross_device_state_repair">Нужно сопряжение заново</string>
+    <string name="cross_device_path_lan">локальная сеть</string>
+    <string name="cross_device_path_internet">интернет</string>
+    <string name="cross_device_hint_tailscale">Известен только локальный адрес компьютера. Чтобы подключаться вне дома, включите Tailscale на компьютере и телефоне и выполните сопряжение заново.</string>
+    <string name="cross_device_code">Код</string>
+    <string name="cross_device_code_hint">Код или ссылка с компьютера</string>
+    <string name="cross_device_address">Компьютер</string>
+    <string name="cross_device_connect">Подключить</string>
+    <string name="cross_device_waiting">Нажмите «Одобрить» на компьютере.</string>
+    <string name="cross_device_error_address">Введите адрес компьютера. Адрес в интернете должен начинаться с https://.</string>
+    <string name="cross_device_error_network">Компьютер не ответил. Проверьте, что он включён и находится в одной сети с телефоном.</string>
+    <string name="cross_device_error_nobody">Телефон не одобрили на компьютере вовремя. Попробуйте ещё раз.</string>
+    <string name="cross_device_error_refused">Компьютер отклонил этот телефон.</string>
+    <string name="cross_device_error_busy">Слишком много попыток. Подождите минуту и повторите.</string>
+    <string name="cross_device_error_code">Код неверен или истёк. Получите новый на компьютере.</string>
+    <string name="cross_device_unpair">Забыть этот компьютер</string>
+    <string name="cross_device_unpair_note">Телефон больше не будет к нему подключаться. Чтобы пользоваться снова, выполните сопряжение ещё раз.</string>
+    <string name="cross_device_notification">Общий разговор с вашим компьютером</string>
+    <string name="cross_device_turn_off">Выключить</string>
+    <string name="cross_device_from_computer">С вашего компьютера</string>
+    <string name="cross_device_file_arrived">Файл с вашего компьютера</string>
+    <string name="cross_device_answer">Ответить</string>
+    <string name="cross_device_offline">Компьютер недоступен, а на этом телефоне не настроена своя модель.</string>
+</resources>

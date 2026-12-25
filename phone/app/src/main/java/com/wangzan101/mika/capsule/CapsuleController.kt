@@ -275,6 +275,7 @@ class CapsuleController(
         // 「长按胶囊直接说话」开关变了:长按马上按新的来(见 [applyDrag])
         scope.launch { flags.capsuleHoldToTalkChanges().collect { applyDrag() } }
         // 设置里换了、排了固定四格:扇形开着时按新的四格重拼(正在收起时不动,让它缩完)
+        scope.launch { (context.applicationContext as MikaApp).crossDevice.state.collect { if (arcOpen && !arcClosing) layoutArc() } }
         scope.launch { flags.capsuleSlotsChanges().collect { refreshMiniApps(); if (arcOpen && !arcClosing) layoutArc() } }
         // 小应用存了新版本(可能改了名)、回退了:钉着的那格跟着换名字
         scope.launch { com.wangzan101.mika.miniapp.MiniApps.get(context).changes.collect { refreshMiniApps() } }

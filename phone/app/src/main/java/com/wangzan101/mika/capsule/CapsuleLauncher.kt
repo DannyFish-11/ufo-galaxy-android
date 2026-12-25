@@ -1,5 +1,6 @@
 package com.wangzan101.mika.capsule
 
+import com.wangzan101.mika.crossdevice.CrossDeviceState
 import androidx.annotation.StringRes
 import com.wangzan101.mika.R
 import com.wangzan101.mika.i18n.tr
@@ -40,7 +41,7 @@ data class LaunchSlot(val entry: LaunchEntry, val taskId: String? = null)
 /** 长按胶囊做什么:[Talk] 按住说话;[Ignore] 什么都不做(关了「长按胶囊直接说话」);[Tap] 照旧当成点了一下(本来就说不了话时)。 */
 enum class CapsuleLongPress { Talk, Ignore, Tap }
 
-/** 扇形里的一个按钮,从上到下:状态入口(有事时才有)、还没看的结果、固定四格、隐藏。 */
+/** 扇形里的一个按钮,从上到下:状态入口(有事时才有)、还没看的结果、固定四格、跨设备、隐藏。 */
 sealed interface ArcItem {
     /** 胶囊此刻说的那件事:[title] 是那件事的标题,[count] 只在 [CapsuleKind.Notice] 时有(还没看的提醒条数)。文字见 [CapsuleLauncher.statusLabel]。 */
     data class Status(val kind: CapsuleKind, val title: String?, val count: Int = 0) : ArcItem
@@ -58,6 +59,9 @@ sealed interface ArcItem {
 
     /** 是不是「问这一屏」这一格:只有这一格长按才进区域截图,别的入口没有。 */
     fun isAskScreen(): Boolean = this is Slot && slot.entry == LaunchEntry.AskScreen
+
+    /** 跨设备的开关:没配过对时点了去配对,配过就是开和关。不能换、不能删。 */
+    data class CrossDevice(val state: CrossDeviceState) : ArcItem
 
     /** 收起胶囊。不能换、不能删。 */
     data object Hide : ArcItem
@@ -108,12 +112,12 @@ object CapsuleLauncher {
 
     /**
      * 此刻扇形里的按钮:状态入口([CapsuleKind.Idle] 时没有;[CapsuleKind.Notice] 时带上还没看的条数)+ 还没看的结果([unseen],
-     * 胶囊此刻说的就是那件时不重复)+ 四格([resolve]) + 隐藏。
+     * 胶囊此刻说的就是那件时不重复)+ 四格([resolve]) + 跨设备 + 隐藏。
      * [canTalk] 为 false(没开语音)时「说话」去掉。
      * [miniApps] 是此刻有的小应用(编号 → 名字);为 null 表示还没读到,小应用那格照留,用「小应用」兜底。
      */
     fun items(view: CapsuleView.Shown, statusTitle: String?, slots: List<LaunchSlot>, saved: List<RecommendedTask>, canTalk: Boolean,
-              miniApps: Map<String, String>? = null, unseen: List<CardRun> = emptyList()): List<ArcItem> {
+              miniApps: Map<String, String>? = null, unseen: List<CardRun> = emptyList(), crossDevice: CrossDeviceState? = null): List<ArcItem> {
         val status = if (view.kind == CapsuleKind.Idle) null
         else ArcItem.Status(view.kind, statusTitle, if (view.kind == CapsuleKind.Notice) view.count else 0)
         val results = unseen.filter { it.run.key != view.runKey }
@@ -125,7 +129,7 @@ object CapsuleLauncher {
                 else -> ArcItem.Slot(slot, label(slot.entry))
             }
         }.filter { canTalk || it.slot.entry != LaunchEntry.Talk }
-        return listOfNotNull(status) + results + four + ArcItem.Hide
+        return listOfNotNull(status) + results + four + listOfNotNull(crossDevice?.let(ArcItem::CrossDevice)) + ArcItem.Hide
     }
 
     /** 任务目标压成一行当入口上的标题;空白为 null。 */

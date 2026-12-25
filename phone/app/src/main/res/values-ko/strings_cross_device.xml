@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">기기 연동</string>
+    <string name="cross_device_intro">켜면 휴대전화와 컴퓨터의 에이전트가 같은 대화를 공유합니다. 휴대전화는 그대로 스스로 일하고, 컴퓨터에 연결되지 않으면 스스로 답합니다.</string>
+    <string name="cross_device_state_unpaired">페어링 안 됨</string>
+    <string name="cross_device_state_connecting">연결 중</string>
+    <string name="cross_device_state_connected">연결됨(%1$s)</string>
+    <string name="cross_device_state_retrying">컴퓨터에 연결할 수 없어 다시 시도 중</string>
+    <string name="cross_device_state_repair">다시 페어링 필요</string>
+    <string name="cross_device_path_lan">로컬 네트워크</string>
+    <string name="cross_device_path_internet">인터넷</string>
+    <string name="cross_device_hint_tailscale">이 컴퓨터는 로컬 주소만 알려져 있습니다. 밖에서도 연결하려면 컴퓨터와 휴대전화에서 모두 Tailscale을 켠 뒤 다시 페어링하세요.</string>
+    <string name="cross_device_code">코드</string>
+    <string name="cross_device_code_hint">컴퓨터에 표시된 코드 또는 링크</string>
+    <string name="cross_device_address">컴퓨터</string>
+    <string name="cross_device_connect">연결</string>
+    <string name="cross_device_waiting">컴퓨터에서 승인을 클릭하세요.</string>
+    <string name="cross_device_error_address">컴퓨터 주소를 입력하세요. 인터넷 주소는 https://로 시작해야 합니다.</string>
+    <string name="cross_device_error_network">컴퓨터가 응답하지 않습니다. 켜져 있는지, 휴대전화와 같은 네트워크에 있는지 확인하세요.</string>
+    <string name="cross_device_error_nobody">제시간에 컴퓨터에서 승인되지 않았습니다. 다시 시도하세요.</string>
+    <string name="cross_device_error_refused">컴퓨터가 이 휴대전화를 거부했습니다.</string>
+    <string name="cross_device_error_busy">시도 횟수가 너무 많습니다. 1분 뒤 다시 시도하세요.</string>
+    <string name="cross_device_error_code">코드가 틀렸거나 만료되었습니다. 컴퓨터에서 새 코드를 받으세요.</string>
+    <string name="cross_device_unpair">이 컴퓨터 삭제</string>
+    <string name="cross_device_unpair_note">이 휴대전화는 더 이상 연결하지 않습니다. 다시 사용하려면 다시 페어링하세요.</string>
+    <string name="cross_device_notification">컴퓨터와 같은 대화를 공유하는 중</string>
+    <string name="cross_device_turn_off">끄기</string>
+    <string name="cross_device_from_computer">컴퓨터에서 보냄</string>
+    <string name="cross_device_file_arrived">컴퓨터에서 보낸 파일</string>
+    <string name="cross_device_answer">답하기</string>
+    <string name="cross_device_offline">컴퓨터에 연결할 수 없고 이 휴대전화에도 모델이 설정되어 있지 않습니다.</string>
+</resources>

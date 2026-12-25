@@ -25,3 +25,9 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Mika"
 include(":core", ":app")
+
+// 和电脑、手表说话用的那一套(AIP v3、A2A、配对、连接路径):三端同一份,在仓库根,不抄
+listOf("shared-protocol", "shared-transport").forEach {
+    include(":$it")
+    project(":$it").projectDir = file("../$it")
+}

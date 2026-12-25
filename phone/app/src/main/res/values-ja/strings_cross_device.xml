@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">デバイス連携</string>
+    <string name="cross_device_intro">オンにすると、スマホとパソコンのエージェントが同じ会話を共有します。スマホは今までどおり自分で作業し、パソコンにつながらないときは自分で答えます。</string>
+    <string name="cross_device_state_unpaired">未ペアリング</string>
+    <string name="cross_device_state_connecting">接続中</string>
+    <string name="cross_device_state_connected">接続済み（%1$s）</string>
+    <string name="cross_device_state_retrying">パソコンにつながりません。再試行中</string>
+    <string name="cross_device_state_repair">再ペアリングが必要</string>
+    <string name="cross_device_path_lan">ローカルネットワーク</string>
+    <string name="cross_device_path_internet">インターネット</string>
+    <string name="cross_device_hint_tailscale">このパソコンはローカルのアドレスしか分かりません。外出先からも接続するには、パソコンとスマホの両方で Tailscale をオンにして、もう一度ペアリングしてください。</string>
+    <string name="cross_device_code">コード</string>
+    <string name="cross_device_code_hint">パソコンに表示されたコードまたはリンク</string>
+    <string name="cross_device_address">パソコン</string>
+    <string name="cross_device_connect">接続</string>
+    <string name="cross_device_waiting">パソコンで「承認」をクリックしてください。</string>
+    <string name="cross_device_error_address">パソコンのアドレスを入力してください。インターネット上のアドレスは https:// で始まる必要があります。</string>
+    <string name="cross_device_error_network">パソコンが応答しません。電源が入っていて、スマホと同じネットワークにあるか確認してください。</string>
+    <string name="cross_device_error_nobody">時間内にパソコンで承認されませんでした。もう一度お試しください。</string>
+    <string name="cross_device_error_refused">パソコンがこのスマホを拒否しました。</string>
+    <string name="cross_device_error_busy">試行回数が多すぎます。1 分待ってからお試しください。</string>
+    <string name="cross_device_error_code">コードが違うか期限切れです。パソコンで新しいコードを表示してください。</string>
+    <string name="cross_device_unpair">このパソコンを削除</string>
+    <string name="cross_device_unpair_note">このスマホは接続しなくなります。もう一度使うには再ペアリングが必要です。</string>
+    <string name="cross_device_notification">パソコンと同じ会話を共有しています</string>
+    <string name="cross_device_turn_off">オフにする</string>
+    <string name="cross_device_from_computer">パソコンから</string>
+    <string name="cross_device_file_arrived">パソコンからファイルが届きました</string>
+    <string name="cross_device_answer">回答</string>
+    <string name="cross_device_offline">パソコンにつながらず、このスマホにもモデルが設定されていません。</string>
+</resources>

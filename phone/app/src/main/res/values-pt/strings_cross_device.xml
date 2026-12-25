@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Entre dispositivos</string>
+    <string name="cross_device_intro">Quando ativado, o telefone e o agente do computador compartilham uma única conversa. O telefone continua fazendo o próprio trabalho e responde sozinho quando não alcança o computador.</string>
+    <string name="cross_device_state_unpaired">Não pareado</string>
+    <string name="cross_device_state_connecting">Conectando</string>
+    <string name="cross_device_state_connected">Conectado (%1$s)</string>
+    <string name="cross_device_state_retrying">Computador fora de alcance, tentando de novo</string>
+    <string name="cross_device_state_repair">É preciso parear de novo</string>
+    <string name="cross_device_path_lan">rede local</string>
+    <string name="cross_device_path_internet">internet</string>
+    <string name="cross_device_hint_tailscale">Só o endereço local deste computador é conhecido. Para conectar fora de casa, ative o Tailscale no computador e no telefone e pareie de novo.</string>
+    <string name="cross_device_code">Código</string>
+    <string name="cross_device_code_hint">Código ou link do computador</string>
+    <string name="cross_device_address">Computador</string>
+    <string name="cross_device_connect">Conectar</string>
+    <string name="cross_device_waiting">Clique em Aprovar no computador.</string>
+    <string name="cross_device_error_address">Digite o endereço do computador. Um endereço na internet deve começar com https://.</string>
+    <string name="cross_device_error_network">O computador não respondeu. Verifique se ele está ligado e na mesma rede do telefone.</string>
+    <string name="cross_device_error_nobody">Ninguém aprovou este telefone a tempo no computador. Tente de novo.</string>
+    <string name="cross_device_error_refused">O computador recusou este telefone.</string>
+    <string name="cross_device_error_busy">Tentativas demais. Espere um minuto e tente de novo.</string>
+    <string name="cross_device_error_code">O código está errado ou expirou. Gere outro no computador.</string>
+    <string name="cross_device_unpair">Esquecer este computador</string>
+    <string name="cross_device_unpair_note">Este telefone não vai mais se conectar a ele. Para usar de novo, pareie outra vez.</string>
+    <string name="cross_device_notification">Compartilhando uma conversa com seu computador</string>
+    <string name="cross_device_turn_off">Desativar</string>
+    <string name="cross_device_from_computer">Do seu computador</string>
+    <string name="cross_device_file_arrived">Arquivo do seu computador</string>
+    <string name="cross_device_answer">Responder</string>
+    <string name="cross_device_offline">O computador está fora de alcance e este telefone não tem um modelo próprio configurado.</string>
+</resources>

@@ -157,6 +157,7 @@ class BackupEngine(
             "telegram/account.enc" to "mika-telegram-account",
             "discord/account.enc" to "mika-discord-account",
             "slack/account.enc" to "mika-slack-account",
+            "cross-device/account.enc" to "mika-cross-device",
             "settings/skydive.bin" to "mika-skydive-account",
         )
 

@@ -13,6 +13,7 @@ import com.wangzan101.mika.cap.sandbox.RuntimePreparer
 import com.wangzan101.mika.mcp.McpService
 import com.wangzan101.mika.miniapp.NoticeFeedListener
 import com.wangzan101.mika.sandbox.SandboxService
+import com.wangzan101.mika.crossdevice.CrossDeviceService
 import com.wangzan101.mika.settings.ChatGptSignInService
 import com.wangzan101.mika.settings.FeatureFlags
 import com.wangzan101.mika.task.TaskService
@@ -45,6 +46,7 @@ object MikaRestart {
         CallStandbyRecoveryJob.reconcile(app, authorized = false)
         runCatching { RuntimePreparer.stop(app) }
         runCatching { app.channels.stopAll { app.stopService(Intent(app, it)) } }
+        runCatching { app.crossDevice.stop(); CrossDeviceService.stop(app) }
         runCatching { if (FeatureFlags.get(app).proactive()) app.proactive.pause() }
         runCatching { NoticeFeedListener.release(app) }
         runCatching { app.mcp.stopServer() }

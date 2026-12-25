@@ -1,0 +1,411 @@
+package com.wangzan101.mika.crossdevice
+
+import com.ufo.galaxy.bridge.BridgeAgentRuntime
+import com.ufo.galaxy.config.DevicePairingClient
+import com.ufo.galaxy.config.PairingTokenKeeper
+import com.ufo.galaxy.network.GatewayClient
+import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner
+import com.ufo.galaxy.shared.protocol.DeviceSelfDescription
+import com.ufo.galaxy.shared.protocol.DeviceState
+import com.ufo.galaxy.transport.AipTransportManager
+import com.wangzan101.mika.channel.ChannelBackoff
+import com.wangzan101.mika.diag.MikaLog
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import java.io.IOException
+
+/** 跨设备此刻的样子,按钮、设置页和通知看的是同一份。 */
+sealed interface CrossDeviceState {
+    data object NotPaired : CrossDeviceState
+    data object Off : CrossDeviceState
+    data object Connecting : CrossDeviceState
+    /** 连上了,走的是哪条路(lan / tailscale / funnel)。 */
+    data class Connected(val path: String) : CrossDeviceState
+    /** 没连上,过会儿自己再试;[why] 说得清时是哪一种不通。 */
+    data class Retrying(val why: Exception) : CrossDeviceState
+    /** 电脑不认这台手机了,重连没有用,要重新配对。 */
+    data object NeedsPairing : CrossDeviceState
+}
+
+/** 手机上存下的一句话。 */
+data class SpokenLine(val role: String, val text: String, val atMs: Long)
+
+/** 连接要用到的手机这一侧;安卓实现见 [PhoneCenterHost]。除 [command] 外都要很快返回。 */
+interface CenterHost {
+    fun describe(): DeviceSelfDescription
+    fun state(): DeviceState
+    /** 做一件单个的动作(电脑点名调的)。 */
+    suspend fun command(name: String, params: JsonObject): JsonObject
+    /** 把整件事交给手机自己的智能体去做;[done] 只调一次。 */
+    fun startGoal(taskId: String, goal: String, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit)
+    /** 手机上正聊着的那条对话;一条都没有时为 null。 */
+    fun currentConversation(): String?
+    /** [conversation] 里 [afterMs] 之后说过的话,旧的在前。 */
+    fun linesAfter(conversation: String, afterMs: Long): List<SpokenLine>
+    /** 没人在等的一句回答(手机断开时答好的、电脑主动说的):写进对话并提醒。[conversation] 为 null 时开新对话。 */
+    fun arrived(conversation: String?, text: String)
+    /** 关掉跨设备时电脑交还的对话:手机里没有的几句补进来,手机自己接着聊。 */
+    fun returned(conversation: String?, lines: List<Pair<String, String>>)
+    /** 电脑上的智能体要人点头或回答([frame] 是 `decision_request` 或 `decision_withdraw` 原帧)。 */
+    fun question(frame: String)
+}
+
+/**
+ * 手机的跨设备连接:一个开关、一条连接。
+ *
+ * 开着的时候和配过对的电脑保持一条 AIP v3 连接,电脑上的智能体在手机里装一个桥接 Agent([BridgeAgentRuntime]):
+ * - 手机上说的话进电脑上的同一段对话([ask]),两边不是各聊各的;
+ * - 电脑要手机做事时把整件事交过来,由手机自己的智能体去做,手机的模型和循环不变;
+ * - 断了自己重连;断着的时候手机照旧自己答,答过的几句连上后先交过去。
+ *
+ * 先走局域网,不通再走 Tailscale([CenterLink])。
+ */
+class CrossDevice(
+    private val store: CrossDeviceStore,
+    private val host: CenterHost,
+    private val scope: CoroutineScope,
+    private val name: String,
+    osVersion: String,
+    private val link: CenterLink = CenterLink(),
+    private val transport: AipTransportManager = AipTransportManager.getInstance(),
+    private val lostAfterMs: Long = LOST_AFTER_MS,
+) {
+    private val frames = CenterFrames(store::deviceId, name, osVersion)
+    private val mutableState = MutableStateFlow(resting())
+    val state: StateFlow<CrossDeviceState> = mutableState.asStateFlow()
+
+    private var job: Job? = null
+    private var lastGoodPath: String? = null
+
+    private val keeper = PairingTokenKeeper(
+        token = { store.account()?.token.orEmpty() },
+        store = { fresh -> store.account()?.let { store.save(it.copy(token = fresh)) } },
+        paths = { store.account()?.paths.orEmpty().map { it.url } },
+        deviceId = store::deviceId,
+        onRenewed = {},
+    )
+
+    private val bridge = BridgeAgentRuntime(store::deviceId, transport::sendJson, object : BridgeAgentRuntime.Host {
+        override fun handoffContext(resumed: Boolean): JsonObject? = handOver(resumed)
+        override fun onReply(text: String, success: Boolean) = onReply(text, success, "")
+        override fun onReply(text: String, success: Boolean, inReplyTo: String) = answered(inReplyTo, text)
+        override fun onProgress(text: String) { waiting?.progress?.invoke(text) }
+        override fun runGoal(taskId: String, goal: String, constraints: List<String>, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit) =
+            host.startGoal(taskId, (listOf(goal) + constraints).joinToString("\n"), progress, done)
+        override fun onReturned(summary: String, openItems: List<String>, turns: List<Pair<String, String>>) {
+            host.returned(conversation(), turns)
+            conversation()?.let { store.markHeard(it, System.currentTimeMillis()) }
+            handedBack?.complete(Unit)
+        }
+    })
+
+    // ---- 开关 ----
+
+    fun paired(): Boolean = store.account() != null
+
+    fun on(): Boolean = store.enabled()
+
+    /** 开着、而且现在就能把话交给电脑。 */
+    fun ready(): Boolean = state.value is CrossDeviceState.Connected && bridge.installed
+
+    /** 该连就连着(App 启动、服务起来时调);返回开关是不是开着。 */
+    @Synchronized fun start(): Boolean {
+        if (!store.enabled()) return false.also { if (job?.isActive != true) mutableState.value = resting() }
+        if (job?.isActive != true) job = scope.launch { keepConnected() }
+        return true
+    }
+
+    /** 网络换了:马上重连,不等退避。 */
+    @Synchronized fun reconnect() {
+        if (job?.isActive != true) return
+        job?.cancel()
+        job = null
+        start()
+    }
+
+    fun enable() {
+        store.setEnabled(true)
+        start()
+    }
+
+    /** 关掉:先请电脑把对话交回来(连着才有得交),再断开。 */
+    suspend fun disable() {
+        store.setEnabled(false)
+        val back = CompletableDeferred<Unit>().also { handedBack = it }
+        if (ready() && bridge.requestReturn()) withTimeoutOrNull(RETURN_WAIT_MS) { back.await() }
+        handedBack = null
+        stop()
+    }
+
+    @Synchronized fun stop() {
+        job?.cancel()
+        job = null
+        mutableState.value = resting()
+    }
+
+    private var handedBack: CompletableDeferred<Unit>? = null
+
+    private fun resting() = if (store.account() == null) CrossDeviceState.NotPaired else CrossDeviceState.Off
+
+    // ---- 配对 ----
+
+    /**
+     * 用电脑上显示的短码或链接配对,成了就连上;[addresses] 依次试,连不上才换下一个。
+     * 返回没成的原因(见 [DevicePairingClient.PairingResult.error]),成了是 null。
+     */
+    suspend fun pair(addresses: List<String>, codeOrLink: String, onWaiting: () -> Unit): String? {
+        val link = codeOrLink.trim().takeIf { it.startsWith("galaxy://") }
+        var result = DevicePairingClient.PairingResult(ok = false, error = "network_error")
+        val used = addresses.firstOrNull { address ->
+            result = DevicePairingClient(address).claim(store.deviceId(), name, CenterFrames.TYPE,
+                code = codeOrLink.trim().takeIf { link == null }, link = link,
+                capabilities = host.describe().actions.map { it.name }, onWaiting = onWaiting)
+            result.error != "network_error"
+        }
+        val token = result.token
+        if (used == null || !result.ok || token == null) return result.error ?: "claim_rejected"
+        // 电脑报的每条路之外,配对时走通的这条也留着(电脑探不到自己的局域网地址时只有它)
+        val proven = CenterPath(ConnectionPathPlanner.KIND_LAN, ownPath(used.replaceFirst("http", "ws")), result.candidates.size + 1)
+        val paths = (result.candidates.map { CenterPath(it.kind, ownPath(it.url), it.priority) } + proven).distinctBy { it.url }
+        stop()
+        store.save(CenterAccount(token, paths, result.gatewayDeviceId))
+        keeper.onPaired()
+        enable()
+        return null
+    }
+
+    /** 忘掉这台电脑。电脑那边的登记由人在电脑上删。 */
+    suspend fun unpair() {
+        disable()
+        store.clear()
+        mutableState.value = resting()
+    }
+
+    /** 名片里的地址拼的是电脑自己的号,换成这台手机的。 */
+    private fun ownPath(url: String) = url.substringBefore("/ws/device/").trimEnd('/') + "/ws/device/" + store.deviceId()
+
+    // ---- 连接 ----
+
+    private suspend fun keepConnected() {
+        val backoff = ChannelBackoff()
+        while (true) {
+            mutableState.value = CrossDeviceState.Connecting
+            try {
+                session(backoff::reset)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: CenterRefused) {
+                MikaLog.w(TAG, "the computer no longer accepts this phone", e)
+                mutableState.value = CrossDeviceState.NeedsPairing
+                return
+            } catch (e: Exception) {
+                MikaLog.w(TAG, "connection lost, will retry", e)
+                mutableState.value = CrossDeviceState.Retrying(e)
+            }
+            delay(backoff.nextDelay())
+        }
+    }
+
+    private suspend fun session(connected: () -> Unit) {
+        renew()
+        val account = store.account() ?: throw CenterRefused("not paired")
+        link.connect(account.paths, lastGoodPath).use { socket ->
+            val self = host.describe()
+            socket.send(frames.register(account.token, self))
+            val ack = withTimeoutOrNull(ACK_WAIT_MS) {
+                for (text in socket.inbox) frame(text)?.takeIf { it.str("type") == "device_register_ack" }?.let { return@withTimeoutOrNull it }
+                null
+            } ?: throw IOException("the computer did not answer the registration")
+            CenterFrames.refusal(ack)?.let { throw it }
+            val adapter = object : GatewayClient {
+                override fun isConnected() = !socket.inbox.isClosedForReceive
+                override fun sendJson(json: String) = socket.send(json)
+            }
+            transport.registerAdapter(ADAPTER, adapter)
+            try {
+                lastGoodPath = socket.path.kind
+                connected()
+                mutableState.value = CrossDeviceState.Connected(socket.path.kind)
+                bridge.resendUnacked()
+                socket.send(frames.capabilities(self))
+                coroutineScope {
+                    val beat = launch { keepAlive(self) }
+                    for (text in socket.inbox) receive(text)
+                    beat.cancel()
+                }
+            } finally {
+                transport.unregisterAdapter(ADAPTER)
+            }
+        }
+    }
+
+    private suspend fun renew() {
+        if (keeper.renewIfDue() == PairingTokenKeeper.Outcome.NEEDS_REPAIR) throw CenterRefused("the pairing expired")
+    }
+
+    /** 30 秒一次心跳,带着手机此刻的状态;能做的事变了(关了权限、开了通话)就重报一次。令牌也在这里按天续。 */
+    private suspend fun keepAlive(first: DeviceSelfDescription) {
+        var told = first
+        while (true) {
+            transport.sendJson(frames.heartbeat(host.state()))
+            delay(HEARTBEAT_MS)
+            val now = host.describe()
+            if (now != told) transport.sendJson(frames.capabilities(now)).also { told = now }
+            renew()
+        }
+    }
+
+    private fun receive(text: String) {
+        val frame = frame(text) ?: return
+        when (frame.str("type")) {
+            "a2a" -> bridge.onFrame(text)
+            "decision_request", "decision_withdraw" -> host.question(text)
+            "command" -> scope.launch { runCommand(frame) }
+            // 心跳回执和别的设备的动静,手机用不着
+            else -> Unit
+        }
+    }
+
+    private suspend fun runCommand(frame: JsonObject) {
+        val payload = frame["payload"] as? JsonObject ?: JsonObject(emptyMap())
+        val id = frame.str("command_id").ifBlank { payload.str("command_id") }.ifBlank { frame.str("message_id") }
+        val name = frame.str("command").ifBlank { payload.str("command") }
+        val params = frame["params"] as? JsonObject ?: payload["params"] as? JsonObject ?: JsonObject(emptyMap())
+        val result = try {
+            val out = host.command(name, params)
+            if ("success" in out) out else JsonObject(mapOf("success" to JsonPrimitive("error" !in out)) + out)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            buildJsonObject { put("success", false); put("error", e.message ?: e::class.simpleName.orEmpty()) }
+        }
+        transport.sendJson(frames.commandResult(id, result))
+    }
+
+    /** 人答了电脑问的那件事([answer] 由 [com.ufo.galaxy.phone.DecisionFrames] 拼好)。返回发没发出去。 */
+    fun send(answer: String): Boolean = transport.sendJson(answer)
+    fun deviceId(): String = store.deviceId()
+    fun token(): String = store.account()?.token.orEmpty()
+    /** 此刻连着的那条路的地址(传文件走同一台);没连着时是最近能通的或第一条。 */
+    fun address(): String? = store.account()?.paths?.let { paths -> paths.firstOrNull { it.kind == lastGoodPath } ?: paths.firstOrNull() }?.url
+
+    // ---- 对话 ----
+
+    /** 正等着电脑回答的那一句。 */
+    private class Waiting(val conversation: String, val progress: (String) -> Unit) {
+        val reply = CompletableDeferred<String>()
+        var id: String? = null
+    }
+
+    private val turn = Mutex()
+    private val bridgeLock = Any()
+    @Volatile private var waiting: Waiting? = null
+    @Volatile private var talkingIn: String? = null
+
+    /** 问出去还没等到回答的:哪一句是在哪条对话里问的,回答迟到时写回那条对话。 */
+    private val asked = object : LinkedHashMap<String, String>() {
+        override fun removeEldestEntry(eldest: Map.Entry<String, String>) = size > 32
+    }
+
+    private fun conversation(): String? = talkingIn ?: host.currentConversation()
+
+    /**
+     * 在对话 [conversation] 里说一句,由电脑上的智能体回答。返回 null 表示这会儿交不过去(没连着),手机自己答。
+     * 连接断了 [lostAfterMs] 还没连回来就不再等,抛 [IOException];回答之后到了会写进这条对话。
+     */
+    suspend fun ask(conversation: String, text: String, progress: (String) -> Unit): String? = turn.withLock {
+        val mine = Waiting(conversation, progress)
+        synchronized(bridgeLock) {
+            if (!ready()) return null
+            talkingIn = conversation
+            val id = bridge.ask(text) ?: return null
+            mine.id = id
+            asked[id] = conversation
+            waiting = mine
+            // 这一句电脑已经听到了,之后不用再交一遍
+            store.markHeard(conversation, System.currentTimeMillis())
+        }
+        try {
+            coroutineScope {
+                val lost = async { untilLost() }
+                try {
+                    select {
+                        mine.reply.onAwait { it }
+                        lost.onAwait { throw IOException("the connection to the computer was lost") }
+                    }
+                } finally {
+                    lost.cancel()
+                }
+            }
+        } finally {
+            synchronized(bridgeLock) { waiting = null }
+            store.markHeard(conversation, System.currentTimeMillis())
+        }
+    }
+
+    private suspend fun untilLost() {
+        while (true) {
+            state.first { it !is CrossDeviceState.Connected }
+            withTimeoutOrNull(lostAfterMs) { state.first { it is CrossDeviceState.Connected } } ?: return
+        }
+    }
+
+    private fun answered(inReplyTo: String, text: String) {
+        val late = synchronized(bridgeLock) {
+            val from = asked.remove(inReplyTo)
+            val now = waiting
+            if (now != null && now.id == inReplyTo) {
+                now.reply.complete(text)
+                return
+            }
+            from ?: conversation()
+        }
+        host.arrived(late, text)
+        late?.let { store.markHeard(it, System.currentTimeMillis()) }
+    }
+
+    /** 电脑还没听过的那几句:断着的时候手机自己答的、开开关之前聊的。没有新的时重连不交,刚装上交一份空的。 */
+    private fun handOver(resumed: Boolean): JsonObject? {
+        val conversation = conversation()
+        val lines = conversation?.let { host.linesAfter(it, store.heardUntil(it)) }.orEmpty().takeLast(HANDOVER_LINES)
+        if (lines.isEmpty() && resumed) return null
+        if (conversation != null && lines.isNotEmpty()) store.markHeard(conversation, lines.maxOf { it.atMs })
+        return buildJsonObject {
+            put("dialog", JsonArray(lines.map { line ->
+                buildJsonObject { put("role", line.role); put("text", line.text); put("ts", line.atMs) }
+            }))
+        }
+    }
+
+    private fun frame(text: String): JsonObject? = runCatching { Json.parseToJsonElement(text) as? JsonObject }.getOrNull()
+
+    private companion object {
+        const val TAG = "MikaCrossDevice"
+        const val ADAPTER = "websocket"
+        const val HEARTBEAT_MS = 30_000L
+        const val ACK_WAIT_MS = 15_000L
+        const val RETURN_WAIT_MS = 5_000L
+        const val LOST_AFTER_MS = 30_000L
+        const val HANDOVER_LINES = 24
+    }
+}

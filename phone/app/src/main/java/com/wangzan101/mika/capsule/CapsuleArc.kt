@@ -14,6 +14,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import com.wangzan101.mika.crossdevice.CrossDeviceState
+import com.wangzan101.mika.crossdevice.label
 import com.wangzan101.mika.capsule.region.pressOrHold
 import com.wangzan101.mika.capsule.region.RegionCopy
 import androidx.compose.ui.semantics.onLongClick
@@ -259,6 +261,7 @@ private enum class ArcTone {
             is ArcItem.Status -> if (item.kind == CapsuleKind.Done) Done else Status
             is ArcItem.Result -> of(item.status)
             is ArcItem.Slot -> if (item.slot.entry == LaunchEntry.AskScreen) Primary else Plain
+            is ArcItem.CrossDevice -> if (item.state is CrossDeviceState.Connected) Done else Plain
             ArcItem.Hide -> Quiet
         }
     }
@@ -269,6 +272,8 @@ internal fun arcLabel(item: ArcItem): String = when (item) {
     is ArcItem.Status -> CapsuleLauncher.statusLabel(item)
     is ArcItem.Result -> CapsuleLauncher.statusLabel(item.status)
     is ArcItem.Slot -> item.label
+    is ArcItem.CrossDevice -> if (item.state == CrossDeviceState.NotPaired) tr(R.string.cross_device_title)
+        else "${tr(R.string.cross_device_title)} · ${item.state.label()}"
     ArcItem.Hide -> tr(R.string.capsule_arc_hide)
 }
 
@@ -283,6 +288,7 @@ private fun arcIcon(item: ArcItem): ImageVector = when (item) {
     }
     is ArcItem.Result -> arcIcon(item.status)
     is ArcItem.Slot -> launchIcon(item.slot.entry)
+    is ArcItem.CrossDevice -> MikaIcons.Desktop
     ArcItem.Hide -> MikaIcons.EyeOff
 }
 

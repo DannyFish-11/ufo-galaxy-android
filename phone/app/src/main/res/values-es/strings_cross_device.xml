@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cross_device_title">Entre dispositivos</string>
+    <string name="cross_device_intro">Al activarlo, el teléfono y el agente de tu ordenador comparten una misma conversación. El teléfono sigue haciendo su propio trabajo y responde por sí solo si no alcanza el ordenador.</string>
+    <string name="cross_device_state_unpaired">Sin vincular</string>
+    <string name="cross_device_state_connecting">Conectando</string>
+    <string name="cross_device_state_connected">Conectado (%1$s)</string>
+    <string name="cross_device_state_retrying">No se alcanza el ordenador, reintentando</string>
+    <string name="cross_device_state_repair">Hay que vincular de nuevo</string>
+    <string name="cross_device_path_lan">red local</string>
+    <string name="cross_device_path_internet">internet</string>
+    <string name="cross_device_hint_tailscale">Solo se conoce la dirección local de este ordenador. Para conectar fuera de casa, activa Tailscale en el ordenador y en el teléfono y vincúlalos de nuevo.</string>
+    <string name="cross_device_code">Código</string>
+    <string name="cross_device_code_hint">Código o enlace del ordenador</string>
+    <string name="cross_device_address">Ordenador</string>
+    <string name="cross_device_connect">Conectar</string>
+    <string name="cross_device_waiting">Haz clic en Aprobar en el ordenador.</string>
+    <string name="cross_device_error_address">Escribe la dirección del ordenador. Una dirección de internet debe empezar por https://.</string>
+    <string name="cross_device_error_network">El ordenador no respondió. Comprueba que está encendido y en la misma red que el teléfono.</string>
+    <string name="cross_device_error_nobody">Nadie aprobó este teléfono a tiempo en el ordenador. Inténtalo de nuevo.</string>
+    <string name="cross_device_error_refused">El ordenador rechazó este teléfono.</string>
+    <string name="cross_device_error_busy">Demasiados intentos. Espera un minuto e inténtalo de nuevo.</string>
+    <string name="cross_device_error_code">El código es incorrecto o ha caducado. Genera otro en el ordenador.</string>
+    <string name="cross_device_unpair">Olvidar este ordenador</string>
+    <string name="cross_device_unpair_note">Este teléfono ya no se conectará a él. Para usarlo de nuevo, vincúlalo otra vez.</string>
+    <string name="cross_device_notification">Compartiendo una conversación con tu ordenador</string>
+    <string name="cross_device_turn_off">Desactivar</string>
+    <string name="cross_device_from_computer">Desde tu ordenador</string>
+    <string name="cross_device_file_arrived">Archivo desde tu ordenador</string>
+    <string name="cross_device_answer">Responder</string>
+    <string name="cross_device_offline">No se alcanza el ordenador y este teléfono no tiene un modelo propio configurado.</string>
+</resources>

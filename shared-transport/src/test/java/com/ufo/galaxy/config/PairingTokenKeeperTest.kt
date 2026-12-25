@@ -1,7 +1,6 @@
 package com.ufo.galaxy.config
 
 import com.ufo.galaxy.config.DevicePairingClient.RenewResult
-import com.ufo.galaxy.data.InMemoryAppSettings
 import java.util.Base64
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
@@ -23,23 +22,19 @@ class PairingTokenKeeperTest {
         return "v1.${Base64.getUrlEncoder().withoutPadding().encodeToString(claims.toByteArray())}.sig"
     }
 
-    private fun settings(token: String) = InMemoryAppSettings(
-        gatewayToken = token,
-        gatewayHost = "192.168.1.5",
-        gatewayPort = 9000,
-        useTls = false,
-        deviceId = "phone-1",
-        gatewayCandidatesJson = """[
-            {"kind":"lan","url":"ws://192.168.1.5:9000/ws/device/phone-1","priority":1},
-            {"kind":"tailscale","url":"wss://desk.ts.net/ws/device/phone-1","priority":2}
-        ]""",
-    )
+    private class Held(var token: String)
+
+    private fun held(token: String) = Held(token)
+
+    private val paths = listOf("ws://192.168.1.5:9000/ws/device/phone-1", "wss://desk.ts.net/ws/device/phone-1", "http://192.168.1.5:9000")
 
     private val applied = mutableListOf<String>()
     private val asked = mutableListOf<String>()
 
-    private fun keeper(s: InMemoryAppSettings, answer: (String) -> RenewResult) = PairingTokenKeeper(
-        settings = s,
+    private fun keeper(s: Held, answer: (String) -> RenewResult) = PairingTokenKeeper(
+        token = { s.token },
+        store = { s.token = it },
+        paths = { paths },
         deviceId = { "phone-1" },
         onRenewed = { applied += it },
         renewAt = { base, _, _ -> asked += base; answer(base) },
@@ -49,22 +44,22 @@ class PairingTokenKeeperTest {
     @Test
     fun `a fresh token or a hand-typed one is left alone`() = runBlocking {
         for (t in listOf(token(6 * 24 * hour + hour), "my-static-api-token", "")) {
-            assertEquals(PairingTokenKeeper.Outcome.NOT_NEEDED, keeper(settings(t)) { error("不该去问") }.renewIfDue())
+            assertEquals(PairingTokenKeeper.Outcome.NOT_NEEDED, keeper(held(t)) { error("不该去问") }.renewIfDue())
         }
     }
 
     @Test
     fun `a renewed token is stored and handed to the connection at once`() = runBlocking {
-        val s = settings(token(6 * 24 * hour - hour)) // 7 天的令牌用过一天就换新
+        val s = held(token(6 * 24 * hour - hour)) // 7 天的令牌用过一天就换新
         val fresh = token(7 * 24 * hour, "b")
         assertEquals(PairingTokenKeeper.Outcome.RENEWED, keeper(s) { RenewResult.Renewed(fresh) }.renewIfDue())
-        assertEquals(fresh, s.gatewayToken)
+        assertEquals(fresh, s.token)
         assertEquals(listOf(fresh), applied)
     }
 
     @Test
     fun `away from home the next path is tried`() = runBlocking {
-        val s = settings(token(hour))
+        val s = held(token(hour))
         val k = keeper(s) {
             if (it.startsWith("https://desk.ts.net")) RenewResult.Renewed(token(7 * 24 * hour, "b"))
             else RenewResult.Unreachable("network_error")
@@ -76,20 +71,20 @@ class PairingTokenKeeperTest {
     @Test
     fun `no network keeps the token and does not ask the person to pair again`() = runBlocking {
         val old = token(hour)
-        val s = settings(old)
+        val s = held(old)
         val k = keeper(s) { RenewResult.Unreachable("network_error") }
         assertEquals(PairingTokenKeeper.Outcome.FAILED, k.renewIfDue())
-        assertEquals(old, s.gatewayToken)
+        assertEquals(old, s.token)
         assertFalse(k.needsRepair.value)
     }
 
     @Test
     fun `an expired or refused token asks for pairing until it is done`() = runBlocking {
-        val expired = keeper(settings(token(-hour))) { error("过期的不用去问") }
+        val expired = keeper(held(token(-hour))) { error("过期的不用去问") }
         assertEquals(PairingTokenKeeper.Outcome.NEEDS_REPAIR, expired.renewIfDue())
         assertTrue(expired.needsRepair.value)
 
-        val removed = keeper(settings(token(hour))) { RenewResult.Rejected("这台设备已被移除或拉黑") }
+        val removed = keeper(held(token(hour))) { RenewResult.Rejected("这台设备已被移除或拉黑") }
         assertEquals(PairingTokenKeeper.Outcome.NEEDS_REPAIR, removed.renewIfDue())
         removed.onPaired()
         assertFalse(removed.needsRepair.value)
@@ -97,11 +92,11 @@ class PairingTokenKeeperTest {
 
     @Test
     fun `pairing again while a renewal is on its way wins`() = runBlocking {
-        val s = settings(token(hour))
+        val s = held(token(hour))
         val paired = token(7 * 24 * hour, "new-pairing")
-        val k = keeper(s) { s.gatewayToken = paired; RenewResult.Renewed(token(7 * 24 * hour, "late")) }
+        val k = keeper(s) { s.token = paired; RenewResult.Renewed(token(7 * 24 * hour, "late")) }
         assertEquals(PairingTokenKeeper.Outcome.NOT_NEEDED, k.renewIfDue())
-        assertEquals(paired, s.gatewayToken)
+        assertEquals(paired, s.token)
         assertTrue(applied.isEmpty())
     }
 

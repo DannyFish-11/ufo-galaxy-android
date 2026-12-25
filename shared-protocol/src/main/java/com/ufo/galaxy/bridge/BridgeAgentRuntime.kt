@@ -48,6 +48,9 @@ class BridgeAgentRuntime(
         /** 中心智能体的回答到了,显示给人。 */
         fun onReply(text: String, success: Boolean)
 
+        /** 同上,带着它答的是哪一句([ask] 给的编号;中心主动说的是空串)。 */
+        fun onReply(text: String, success: Boolean, inReplyTo: String) = onReply(text, success)
+
         /**
          * 中心说的一句进度(对话下行带 `progress: true`,如「这一步要你点头才做:…已在电脑面板上问你」):
          * 显示成状态,不结束「正在处理」、不当最终回答(V2 `docs/DEVICE_CLIENT_REQUIREMENTS.md` A3)。
@@ -94,12 +97,14 @@ class BridgeAgentRuntime(
     }
 
     /** 人在手机上说了一句话:桥接 Agent 装上了就交给中心智能体,返回 true;没装上返回 false(调用方走原来的路)。 */
-    fun say(text: String): Boolean {
-        if (!installed || text.isBlank()) return false
+    fun say(text: String): Boolean = ask(text) != null
+
+    /** 同 [say],返回这一句的编号,回答带着它回来;没装上(走原来的路)是 null。 */
+    fun ask(text: String): String? {
+        if (!installed || text.isBlank()) return null
         // 断网那会儿手机自己说的几句先交过去,中心再听这一句 —— 不然它接不上「刚才那个」
         host.handoffContext(resumed = true)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it) }
-        emit(A2A.Kind.CONVERSATION, buildJsonObject { put("text", text.trim()); put("role", "user") })
-        return true
+        return emit(A2A.Kind.CONVERSATION, buildJsonObject { put("text", text.trim()); put("role", "user") })
     }
 
     /** 要关跨设备:请中心交还上下文。没装桥接 Agent 时返回 false。 */
@@ -134,10 +139,11 @@ class BridgeAgentRuntime(
         return A2ALink(sessionId, "agent:${deviceId()}", A2A_CENTER, clock = clock, newId = newId).also { link = it }
     }
 
-    private fun emit(kind: String, body: JsonObject, taskId: String = "", traceId: String = "", ackRequired: Boolean = true) {
-        val l = link ?: return
+    private fun emit(kind: String, body: JsonObject, taskId: String = "", traceId: String = "", ackRequired: Boolean = true): String? {
+        val l = link ?: return null
         val env = l.make(kind, body, taskId = taskId, traceId = traceId, ackRequired = ackRequired)
         send(env.toAipFrame(deviceId()).toString())
+        return env.msgId
     }
 
     private fun handle(env: A2AEnvelope) {
@@ -161,7 +167,7 @@ class BridgeAgentRuntime(
                 when {
                     text.isEmpty() -> Unit
                     progress -> host.onProgress(text)
-                    else -> host.onReply(text, (env.body["success"] as? JsonPrimitive)?.booleanOrNull ?: true)
+                    else -> host.onReply(text, (env.body["success"] as? JsonPrimitive)?.booleanOrNull ?: true, str(env.body, "in_reply_to"))
                 }
             }
             A2A.Kind.DELEGATE_GOAL -> {
