@@ -15,6 +15,7 @@ import com.ufo.galaxy.shared.protocol.DeviceState
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
 import com.wangzan101.mika.cap.sandbox.ShareExporter
+import com.wangzan101.mika.channel.AndroidChannelOwnerPort
 import com.wangzan101.mika.core.agent.DeskTurn
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.remote.PhoneTools
@@ -59,6 +60,8 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
 
     private val doing = PhoneTasks { app.taskState.runs.value.map { it.goal to TaskRunDesk(app, it) } }
 
+    private val ownerChat = OwnerChat { AndroidChannelOwnerPort(app, "computer:${UUID.randomUUID()}") }
+
     override fun running() = doing.running()
 
     // ---- 能做什么、此刻怎么样 ----
@@ -85,6 +88,7 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
                 Params.obj("text" to Params.string("What to tell the user", 1_000), "title" to Params.string("Title", 80), required = listOf("text"))).takeIf { canNotify },
             Action(SAVE_FILE, "Save a file from the computer to the phone's Download/Mika folder.", Effect.ACT,
                 Params.obj("path" to Params.string("Full path on the computer"), required = listOf("path"))),
+            ownerChat.action(),
         )
         return DeviceSelfDescription(
             actions = own + doing.actions + tools,
@@ -130,6 +134,7 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             scope.launch { files.save(order) }
             buildJsonObject { put("receiving", true) }
         }
+        OwnerChat.NAME -> ownerChat.send(params)
         else -> doing.command(name, params) ?: phone().call(name, params)
     }
 
