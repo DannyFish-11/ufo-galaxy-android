@@ -6,7 +6,7 @@
 # 这样收掉的位置不会被新文件悄悄补回去。
 set -euo pipefail
 
-BASELINE=154
+BASELINE=137
 
 DIR="$(cd "$(dirname "$0")/.." && pwd)/app/src/main/java/com/ufo/galaxy/runtime"
 n=$(find "$DIR" -type f | wc -l | tr -d ' ')
