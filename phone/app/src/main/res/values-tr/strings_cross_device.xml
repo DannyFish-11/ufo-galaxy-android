@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Bilgisayardaki kod veya bağlantı</string>
     <string name="cross_device_address">Bilgisayar</string>
     <string name="cross_device_connect">Bağlan</string>
-    <string name="cross_device_waiting">Bilgisayarda «接入» (Bağlan) düğmesine tıkla.</string>
+    <string name="cross_device_waiting">Bilgisayarda bağlantıya izin ver.</string>
     <string name="cross_device_looking">Bilgisayarın bu Wi-Fi ağında aranıyor…</string>
     <string name="cross_device_waiting_number">Bilgisayarda da %1$s görünüyorsa bağlantıya oradan izin ver.</string>
     <string name="cross_device_use_code">Kod kullan</string>

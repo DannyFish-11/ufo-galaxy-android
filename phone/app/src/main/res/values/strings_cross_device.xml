@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Code or link shown on the computer</string>
     <string name="cross_device_address">Computer</string>
     <string name="cross_device_connect">Connect</string>
-    <string name="cross_device_waiting">Click 接入 (Connect) on the computer.</string>
+    <string name="cross_device_waiting">On the computer, let this phone in.</string>
     <string name="cross_device_looking">Looking for your computer on this Wi-Fi…</string>
     <string name="cross_device_waiting_number">On the computer, let this phone in only if it shows %1$s.</string>
     <string name="cross_device_use_code">Use a pairing code</string>

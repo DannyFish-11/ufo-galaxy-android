@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Mã hoặc liên kết trên máy tính</string>
     <string name="cross_device_address">Máy tính</string>
     <string name="cross_device_connect">Kết nối</string>
-    <string name="cross_device_waiting">Hãy bấm “接入” (Kết nối) trên máy tính.</string>
+    <string name="cross_device_waiting">Hãy cho điện thoại này vào trên máy tính.</string>
     <string name="cross_device_looking">Đang tìm máy tính trong Wi-Fi này…</string>
     <string name="cross_device_waiting_number">Chỉ cho điện thoại này vào trên máy tính nếu ở đó hiện %1$s.</string>
     <string name="cross_device_use_code">Dùng mã</string>

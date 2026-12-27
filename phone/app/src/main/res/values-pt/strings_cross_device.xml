@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Código ou link do computador</string>
     <string name="cross_device_address">Computador</string>
     <string name="cross_device_connect">Conectar</string>
-    <string name="cross_device_waiting">Clique em “接入” (Conectar) no computador.</string>
+    <string name="cross_device_waiting">No computador, deixe este telefone entrar.</string>
     <string name="cross_device_looking">Procurando seu computador neste Wi-Fi…</string>
     <string name="cross_device_waiting_number">No computador, deixe este telefone entrar só se aparecer %1$s.</string>
     <string name="cross_device_use_code">Usar um código</string>

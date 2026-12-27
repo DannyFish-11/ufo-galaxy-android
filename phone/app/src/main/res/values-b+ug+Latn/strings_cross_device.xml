@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Kompyutérdiki kod yaki ulanma</string>
     <string name="cross_device_address">Kompyutér</string>
     <string name="cross_device_connect">Ulash</string>
-    <string name="cross_device_waiting">Kompyutérda «接入» ni chéking.</string>
+    <string name="cross_device_waiting">Kompyutérda ulashqa ruxset qiling.</string>
     <string name="cross_device_looking">Bu Wi-Fi da kompyutéringiz izdiliwatidu…</string>
     <string name="cross_device_waiting_number">Kompyutérdimu %1$s körünse, shu yerde ulashqa ruxset qiling.</string>
     <string name="cross_device_use_code">Kod ishlitish</string>

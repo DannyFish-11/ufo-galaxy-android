@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">الرمز أو الرابط الظاهر على الحاسوب</string>
     <string name="cross_device_address">الحاسوب</string>
     <string name="cross_device_connect">اتصال</string>
-    <string name="cross_device_waiting">انقر «接入» (اتصال) على الحاسوب.</string>
+    <string name="cross_device_waiting">اسمح لهذا الهاتف على الحاسوب.</string>
     <string name="cross_device_looking">جارٍ البحث عن حاسوبك على شبكة Wi-Fi هذه…</string>
     <string name="cross_device_waiting_number">اسمح لهذا الهاتف على الحاسوب فقط إذا ظهر هناك %1$s.</string>
     <string name="cross_device_use_code">استخدام رمز</string>

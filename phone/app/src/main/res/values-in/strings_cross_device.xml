@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Kode atau tautan di komputer</string>
     <string name="cross_device_address">Komputer</string>
     <string name="cross_device_connect">Hubungkan</string>
-    <string name="cross_device_waiting">Klik “接入” (Hubungkan) di komputer.</string>
+    <string name="cross_device_waiting">Di komputer, izinkan ponsel ini.</string>
     <string name="cross_device_looking">Mencari komputer Anda di Wi-Fi ini…</string>
     <string name="cross_device_waiting_number">Di komputer, izinkan ponsel ini hanya jika tampil %1$s.</string>
     <string name="cross_device_use_code">Pakai kode</string>

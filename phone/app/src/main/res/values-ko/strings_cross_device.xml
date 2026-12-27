@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">컴퓨터에 표시된 코드 또는 링크</string>
     <string name="cross_device_address">컴퓨터</string>
     <string name="cross_device_connect">연결</string>
-    <string name="cross_device_waiting">컴퓨터에서 「接入」(연결)을 클릭하세요.</string>
+    <string name="cross_device_waiting">컴퓨터에서 연결을 허용하세요.</string>
     <string name="cross_device_looking">이 Wi-Fi에서 컴퓨터를 찾는 중…</string>
     <string name="cross_device_waiting_number">컴퓨터에도 %1$s 이(가) 보이면 거기서 연결을 허용하세요.</string>
     <string name="cross_device_use_code">코드 사용</string>

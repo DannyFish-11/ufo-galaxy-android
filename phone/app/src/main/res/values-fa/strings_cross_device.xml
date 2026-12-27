@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">کد یا پیوند روی رایانه</string>
     <string name="cross_device_address">رایانه</string>
     <string name="cross_device_connect">اتصال</string>
-    <string name="cross_device_waiting">روی رایانه «接入» (اتصال) را بزنید.</string>
+    <string name="cross_device_waiting">روی رایانه به این گوشی اجازه بدهید.</string>
     <string name="cross_device_looking">در حال جستجوی رایانه در این Wi-Fi…</string>
     <string name="cross_device_waiting_number">روی رایانه فقط اگر %1$s نشان داده شد، به این گوشی اجازه بدهید.</string>
     <string name="cross_device_use_code">استفاده از کد</string>

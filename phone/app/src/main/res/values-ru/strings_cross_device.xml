@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">Код или ссылка с компьютера</string>
     <string name="cross_device_address">Компьютер</string>
     <string name="cross_device_connect">Подключить</string>
-    <string name="cross_device_waiting">Нажмите «接入» (Подключить) на компьютере.</string>
+    <string name="cross_device_waiting">Разрешите подключение на компьютере.</string>
     <string name="cross_device_looking">Ищем ваш компьютер в этой сети Wi-Fi…</string>
     <string name="cross_device_waiting_number">Разрешите подключение на компьютере, только если там показано %1$s.</string>
     <string name="cross_device_use_code">Ввести код</string>
