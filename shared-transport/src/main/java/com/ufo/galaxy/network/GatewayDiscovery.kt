@@ -54,8 +54,8 @@ class GatewayDiscovery(private val context: Context) {
         const val DEFAULT_TIMEOUT_MS = 2500L
     }
 
-    /** 一台发现到的网关。 */
-    data class Found(val host: String, val port: Int) {
+    /** 一台发现到的网关。[name] 是那台电脑自己的名字,给人看是哪一台;旧版网关不报,是 null。 */
+    data class Found(val host: String, val port: Int, val name: String? = null) {
         /**
          * 组播发现到的地址天然是明文局域网地址，这里给出 `ws://`。
          *
@@ -111,7 +111,7 @@ class GatewayDiscovery(private val context: Context) {
                             Log.i(TAG, "发现网关: $host:${s.port}")
                             // complete 幂等：多台网关同时应答时取先到的那台，
                             // 后到的 complete 返回 false 被丢弃，不会覆盖。
-                            result.complete(Found(host, s.port))
+                            result.complete(Found(host, s.port, s.attributes["name"]?.decodeToString()?.takeIf { it.isNotBlank() }))
                         }
                     })
                 }.onFailure { Log.w(TAG, "resolveService 抛出: ${it.message}") }

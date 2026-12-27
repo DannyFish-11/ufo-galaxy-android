@@ -19,6 +19,10 @@
     <string name="cross_device_address">Computer</string>
     <string name="cross_device_connect">Connect</string>
     <string name="cross_device_waiting">Click Approve on the computer.</string>
+    <string name="cross_device_looking">Looking for your computer on this Wi-Fi…</string>
+    <string name="cross_device_waiting_number">On the computer, let this phone in only if it shows %1$s.</string>
+    <string name="cross_device_use_code">Use a pairing code</string>
+    <string name="cross_device_error_need_code">This computer needs a pairing code. Ask the agent on it for one.</string>
     <string name="cross_device_error_address">Enter the computer\'s address. An address on the internet must start with https://.</string>
     <string name="cross_device_error_network">The computer did not answer. Check that it is on and on the same network as this phone.</string>
     <string name="cross_device_error_nobody">Nobody approved this phone on the computer in time. Try again.</string>

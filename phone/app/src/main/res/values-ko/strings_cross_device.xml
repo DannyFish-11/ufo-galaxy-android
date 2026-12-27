@@ -19,6 +19,10 @@
     <string name="cross_device_address">컴퓨터</string>
     <string name="cross_device_connect">연결</string>
     <string name="cross_device_waiting">컴퓨터에서 승인을 클릭하세요.</string>
+    <string name="cross_device_looking">이 Wi-Fi에서 컴퓨터를 찾는 중…</string>
+    <string name="cross_device_waiting_number">컴퓨터에도 %1$s 이(가) 보이면 거기서 연결을 허용하세요.</string>
+    <string name="cross_device_use_code">코드 사용</string>
+    <string name="cross_device_error_need_code">이 컴퓨터에는 코드가 필요합니다. 컴퓨터의 에이전트에게 요청하세요.</string>
     <string name="cross_device_error_address">컴퓨터 주소를 입력하세요. 인터넷 주소는 https://로 시작해야 합니다.</string>
     <string name="cross_device_error_network">컴퓨터가 응답하지 않습니다. 켜져 있는지, 휴대전화와 같은 네트워크에 있는지 확인하세요.</string>
     <string name="cross_device_error_nobody">제시간에 컴퓨터에서 승인되지 않았습니다. 다시 시도하세요.</string>

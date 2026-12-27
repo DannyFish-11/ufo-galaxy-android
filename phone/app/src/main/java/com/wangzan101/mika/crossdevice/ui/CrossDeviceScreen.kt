@@ -39,9 +39,10 @@ import com.wangzan101.mika.ui.components.StateCard
 import com.wangzan101.mika.ui.components.TileTone
 import com.wangzan101.mika.ui.theme.MikaIcons
 import com.wangzan101.mika.ui.theme.MikaTheme
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** 跨设备:没配过对(或要重新配)时填电脑上显示的码;配过之后就是一个开关。 */
+/** 跨设备:没配过对(或要重新配)时先接上电脑;配过之后就是一个开关。 */
 @Composable
 fun CrossDeviceScreen(app: MikaApp, onBack: () -> Unit) {
     val state by app.crossDevice.state.collectAsState()
@@ -56,23 +57,29 @@ fun CrossDeviceScreen(app: MikaApp, onBack: () -> Unit) {
     }
 }
 
+/** 同一个 Wi-Fi 里找到了电脑:点「连接」、两边核对数字。不在一个网络里,或者就想用码:填码。 */
 @Composable
 private fun PairForm(app: MikaApp) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var code by rememberSaveable { mutableStateOf("") }
     var address by rememberSaveable { mutableStateOf("") }
+    var withCode by rememberSaveable { mutableStateOf(false) }
+    var found by remember { mutableStateOf<GatewayDiscovery.Found?>(null) }
     var busy by remember { mutableStateOf(false) }
-    var waiting by remember { mutableStateOf(false) }
+    var waiting by remember { mutableStateOf<String?>(null) }
     var problem by remember { mutableStateOf<Int?>(null) }
 
-    // 同一个局域网里的电脑自己会报地址;找不到就手填
-    LaunchedEffect(Unit) {
-        GatewayDiscovery(context.applicationContext).discover()?.let { if (address.isBlank()) address = it.restUrl }
+    // 找到为止:人可能打开这一页之后才去开电脑、才连上 Wi-Fi;找到的那台连不上(换了地址)就重新找
+    LaunchedEffect(found == null) {
+        while (found == null) {
+            found = GatewayDiscovery(context.applicationContext).discover()
+            if (found == null) delay(LOOK_AGAIN_MS)
+        }
+        if (address.isBlank()) address = found!!.restUrl
     }
 
-    fun connect() {
-        val bases = CenterAddress.candidates(code, address)
+    fun connect(bases: List<String>, codeOrLink: String) {
         if (bases.isEmpty()) {
             problem = R.string.cross_device_error_address
             return
@@ -81,27 +88,45 @@ private fun PairForm(app: MikaApp) {
         problem = null
         scope.launch {
             try {
-                problem = app.pairCrossDevice(bases, code) { waiting = true }?.let(::problemText)
+                val error = app.pairCrossDevice(bases, codeOrLink) { number ->
+                    waiting = number?.let { context.getString(R.string.cross_device_waiting_number, it) }
+                        ?: context.getString(R.string.cross_device_waiting)
+                }
+                if (error == "need_code") withCode = true
+                if (error == "network_error") found = null
+                problem = error?.let(::problemText)
             } finally {
                 busy = false
-                waiting = false
+                waiting = null
             }
         }
     }
 
-    GroupCard {
+    if (withCode) GroupCard {
         InputRow(stringResource(R.string.cross_device_code), code, { code = it; problem = null }, stringResource(R.string.cross_device_code_hint),
             first = true, keyboard = KeyboardType.Ascii, modifier = Modifier.testTag("cross-device-code"))
         InputRow(stringResource(R.string.cross_device_address), address, { address = it; problem = null }, "192.168.1.5:${CenterAddress.DEFAULT_PORT}",
             keyboard = KeyboardType.Uri, modifier = Modifier.testTag("cross-device-address"))
+    } else found?.let {
+        GroupCard {
+            ListRow(MikaIcons.Desktop, it.name ?: stringResource(R.string.cross_device_address), it.host, first = true,
+                modifier = Modifier.testTag("cross-device-found"))
+        }
     }
     when {
-        waiting -> FooterNote(stringResource(R.string.cross_device_waiting), Modifier.testTag("cross-device-waiting"))
+        waiting != null -> FooterNote(waiting!!, Modifier.testTag("cross-device-waiting"))
         problem != null -> FooterNote(stringResource(problem!!), Modifier.testTag("cross-device-problem"), color = MikaTheme.colors.bad)
+        !withCode && found == null -> FooterNote(stringResource(R.string.cross_device_looking), Modifier.testTag("cross-device-looking"))
     }
-    MikaButton(stringResource(R.string.cross_device_connect), ::connect, Modifier.fillMaxWidth().testTag("cross-device-connect"),
-        enabled = !busy && code.isNotBlank())
+    MikaButton(stringResource(R.string.cross_device_connect), {
+        if (withCode) connect(CenterAddress.candidates(code, address), code) else found?.let { connect(listOf(it.restUrl), "") }
+    }, Modifier.fillMaxWidth().testTag("cross-device-connect"), enabled = !busy && if (withCode) code.isNotBlank() else found != null)
+    if (!withCode) TextButton({ withCode = true; problem = null }, Modifier.fillMaxWidth().testTag("cross-device-use-code"), enabled = !busy) {
+        Text(stringResource(R.string.cross_device_use_code))
+    }
 }
+
+private const val LOOK_AGAIN_MS = 1_500L
 
 @Composable
 private fun PairedOptions(app: MikaApp, on: Boolean) {
@@ -153,6 +178,7 @@ private fun problemText(error: String): Int = when (error) {
     "network_error" -> R.string.cross_device_error_network
     "nobody_clicked" -> R.string.cross_device_error_nobody
     "not_approved" -> R.string.cross_device_error_refused
+    "need_code" -> R.string.cross_device_error_need_code
     "too_many_attempts" -> R.string.cross_device_error_busy
     else -> R.string.cross_device_error_code
 }

@@ -19,6 +19,10 @@
     <string name="cross_device_address">Bilgisayar</string>
     <string name="cross_device_connect">Bağlan</string>
     <string name="cross_device_waiting">Bilgisayarda Onayla\'ya tıkla.</string>
+    <string name="cross_device_looking">Bilgisayarın bu Wi-Fi ağında aranıyor…</string>
+    <string name="cross_device_waiting_number">Bilgisayarda da %1$s görünüyorsa bağlantıya oradan izin ver.</string>
+    <string name="cross_device_use_code">Kod kullan</string>
+    <string name="cross_device_error_need_code">Bu bilgisayar kod istiyor. Bilgisayardaki ajandan bir kod iste.</string>
     <string name="cross_device_error_address">Bilgisayarın adresini gir. İnternet adresi https:// ile başlamalıdır.</string>
     <string name="cross_device_error_network">Bilgisayar yanıt vermedi. Açık olduğunu ve telefonla aynı ağda bulunduğunu kontrol et.</string>
     <string name="cross_device_error_nobody">Bilgisayarda kimse zamanında onaylamadı. Yeniden dene.</string>

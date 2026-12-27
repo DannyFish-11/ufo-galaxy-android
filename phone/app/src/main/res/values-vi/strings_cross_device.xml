@@ -19,6 +19,10 @@
     <string name="cross_device_address">Máy tính</string>
     <string name="cross_device_connect">Kết nối</string>
     <string name="cross_device_waiting">Hãy bấm Phê duyệt trên máy tính.</string>
+    <string name="cross_device_looking">Đang tìm máy tính trong Wi-Fi này…</string>
+    <string name="cross_device_waiting_number">Chỉ cho điện thoại này vào trên máy tính nếu ở đó hiện %1$s.</string>
+    <string name="cross_device_use_code">Dùng mã</string>
+    <string name="cross_device_error_need_code">Máy tính này cần mã. Hãy xin mã từ tác nhân trên máy tính.</string>
     <string name="cross_device_error_address">Nhập địa chỉ máy tính. Địa chỉ trên internet phải bắt đầu bằng https://.</string>
     <string name="cross_device_error_network">Máy tính không phản hồi. Kiểm tra xem máy đã bật và cùng mạng với điện thoại chưa.</string>
     <string name="cross_device_error_nobody">Không ai phê duyệt kịp trên máy tính. Hãy thử lại.</string>

@@ -200,14 +200,15 @@ class CrossDevice(
 
     /**
      * 用电脑上显示的短码或链接配对,成了就连上;[addresses] 依次试,连不上才换下一个。
+     * [codeOrLink] 空着 = 在同一个局域网里直接请求,[onWaiting] 会拿到要和电脑上核对的数字。
      * 返回没成的原因(见 [DevicePairingClient.PairingResult.error]),成了是 null。
      */
-    suspend fun pair(addresses: List<String>, codeOrLink: String, onWaiting: () -> Unit): String? {
+    suspend fun pair(addresses: List<String>, codeOrLink: String, onWaiting: (String?) -> Unit): String? {
         val link = codeOrLink.trim().takeIf { it.startsWith("galaxy://") }
         var result = DevicePairingClient.PairingResult(ok = false, error = "network_error")
         val used = addresses.firstOrNull { address ->
             result = DevicePairingClient(address).claim(store.deviceId(), name, CenterFrames.TYPE,
-                code = codeOrLink.trim().takeIf { link == null }, link = link,
+                code = codeOrLink.trim().takeIf { link == null }, link = link, nearby = codeOrLink.isBlank(),
                 capabilities = host.describe().actions.map { it.name },
                 tailnet = network?.let { DeviceSelfDescription.Tailnet.EMBEDDED }, onWaiting = onWaiting)
             result.error != "network_error"

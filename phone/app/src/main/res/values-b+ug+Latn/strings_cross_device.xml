@@ -19,6 +19,10 @@
     <string name="cross_device_address">Kompyutér</string>
     <string name="cross_device_connect">Ulash</string>
     <string name="cross_device_waiting">Kompyutérda «Testiqlash» ni chéking.</string>
+    <string name="cross_device_looking">Bu Wi-Fi da kompyutéringiz izdiliwatidu…</string>
+    <string name="cross_device_waiting_number">Kompyutérdimu %1$s körünse, shu yerde ulashqa ruxset qiling.</string>
+    <string name="cross_device_use_code">Kod ishlitish</string>
+    <string name="cross_device_error_need_code">Bu kompyutérgha kod kérek. Kompyutérdiki wakaletchidin sorang.</string>
     <string name="cross_device_error_address">Kompyutérning adrésini kirgüzüng. Intérnét adrési https:// bilen bashlinishi kérek.</string>
     <string name="cross_device_error_network">Kompyutér jawab bermidi. Ochuqluqini we téléfon bilen bir tordiliqini tekshürüng.</string>
     <string name="cross_device_error_nobody">Kompyutérda héchkim waqtida testiqlimidi. Qayta sinang.</string>

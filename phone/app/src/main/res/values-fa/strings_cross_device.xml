@@ -19,6 +19,10 @@
     <string name="cross_device_address">رایانه</string>
     <string name="cross_device_connect">اتصال</string>
     <string name="cross_device_waiting">روی رایانه «تأیید» را بزنید.</string>
+    <string name="cross_device_looking">در حال جستجوی رایانه در این Wi-Fi…</string>
+    <string name="cross_device_waiting_number">روی رایانه فقط اگر %1$s نشان داده شد، به این گوشی اجازه بدهید.</string>
+    <string name="cross_device_use_code">استفاده از کد</string>
+    <string name="cross_device_error_need_code">این رایانه به کد نیاز دارد. آن را از عامل روی رایانه بگیرید.</string>
     <string name="cross_device_error_address">نشانی رایانه را وارد کنید. نشانی اینترنتی باید با https:// شروع شود.</string>
     <string name="cross_device_error_network">رایانه پاسخ نداد. بررسی کنید روشن باشد و با گوشی در یک شبکه باشد.</string>
     <string name="cross_device_error_nobody">کسی به‌موقع روی رایانه تأیید نکرد. دوباره تلاش کنید.</string>

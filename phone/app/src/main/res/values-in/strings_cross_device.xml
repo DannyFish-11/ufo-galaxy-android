@@ -19,6 +19,10 @@
     <string name="cross_device_address">Komputer</string>
     <string name="cross_device_connect">Hubungkan</string>
     <string name="cross_device_waiting">Klik Setujui di komputer.</string>
+    <string name="cross_device_looking">Mencari komputer Anda di Wi-Fi ini…</string>
+    <string name="cross_device_waiting_number">Di komputer, izinkan ponsel ini hanya jika tampil %1$s.</string>
+    <string name="cross_device_use_code">Pakai kode</string>
+    <string name="cross_device_error_need_code">Komputer ini memerlukan kode. Mintalah kepada agen di komputer.</string>
     <string name="cross_device_error_address">Masukkan alamat komputer. Alamat di internet harus diawali https://.</string>
     <string name="cross_device_error_network">Komputer tidak menjawab. Periksa apakah komputer menyala dan berada di jaringan yang sama dengan ponsel.</string>
     <string name="cross_device_error_nobody">Tidak ada yang menyetujui ponsel ini di komputer tepat waktu. Coba lagi.</string>

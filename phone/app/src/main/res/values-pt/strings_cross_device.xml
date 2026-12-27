@@ -19,6 +19,10 @@
     <string name="cross_device_address">Computador</string>
     <string name="cross_device_connect">Conectar</string>
     <string name="cross_device_waiting">Clique em Aprovar no computador.</string>
+    <string name="cross_device_looking">Procurando seu computador neste Wi-Fi…</string>
+    <string name="cross_device_waiting_number">No computador, deixe este telefone entrar só se aparecer %1$s.</string>
+    <string name="cross_device_use_code">Usar um código</string>
+    <string name="cross_device_error_need_code">Este computador precisa de um código. Peça ao agente dele.</string>
     <string name="cross_device_error_address">Digite o endereço do computador. Um endereço na internet deve começar com https://.</string>
     <string name="cross_device_error_network">O computador não respondeu. Verifique se ele está ligado e na mesma rede do telefone.</string>
     <string name="cross_device_error_nobody">Ninguém aprovou este telefone a tempo no computador. Tente de novo.</string>

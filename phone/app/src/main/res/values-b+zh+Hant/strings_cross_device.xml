@@ -18,10 +18,14 @@
     <string name="cross_device_code_hint">電腦上顯示的碼或連結</string>
     <string name="cross_device_address">電腦</string>
     <string name="cross_device_connect">連線</string>
-    <string name="cross_device_waiting">請在電腦上點「核准」。</string>
+    <string name="cross_device_waiting">請在電腦上點「接入」。</string>
+    <string name="cross_device_looking">正在找同一個 Wi-Fi 裡的電腦…</string>
+    <string name="cross_device_waiting_number">電腦上顯示的也是 %1$s，就在那邊點「接入」。</string>
+    <string name="cross_device_use_code">用配對碼</string>
+    <string name="cross_device_error_need_code">這裡要用配對碼。讓電腦上的智慧體給你一個。</string>
     <string name="cross_device_error_address">請填電腦的位址。網際網路上的位址要以 https:// 開頭。</string>
     <string name="cross_device_error_network">電腦沒有回應。看一下它是不是開著、和手機在不在同一個網路。</string>
-    <string name="cross_device_error_nobody">電腦上沒人及時點核准，請再試一次。</string>
+    <string name="cross_device_error_nobody">電腦上沒人及時點「接入」，請再試一次。</string>
     <string name="cross_device_error_refused">電腦拒絕了這支手機。</string>
     <string name="cross_device_error_busy">嘗試次數太多，等一分鐘再試。</string>
     <string name="cross_device_error_code">配對碼不對或已過期，請在電腦上重新產生一個。</string>

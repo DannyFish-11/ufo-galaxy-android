@@ -130,6 +130,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     val crossDevice by lazy {
         val store = com.wangzan101.mika.crossdevice.CrossDeviceStore(java.io.File(filesDir, "cross-device"),
             com.wangzan101.mika.settings.KeystoreKeyCipher("mika-cross-device"))
+        com.ufo.galaxy.network.LanSockets.use(this)
         com.wangzan101.mika.crossdevice.CrossDevice(
             store, centerHost, ioScope, name = android.os.Build.MODEL, osVersion = android.os.Build.VERSION.RELEASE,
             network = com.wangzan101.mika.crossdevice.PrivateNetwork.of(this, store, ioScope))
@@ -151,7 +152,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     }
 
     /** 等人去电脑上点批准的时候离开这一页也接着等,点完就接上。 */
-    suspend fun pairCrossDevice(addresses: List<String>, codeOrLink: String, onWaiting: () -> Unit): String? =
+    suspend fun pairCrossDevice(addresses: List<String>, codeOrLink: String, onWaiting: (String?) -> Unit): String? =
         ioScope.async {
             crossDevice.pair(addresses, codeOrLink, onWaiting)
                 .also { if (it == null) com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this@MikaApp) }

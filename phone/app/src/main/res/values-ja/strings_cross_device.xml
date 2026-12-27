@@ -19,6 +19,10 @@
     <string name="cross_device_address">パソコン</string>
     <string name="cross_device_connect">接続</string>
     <string name="cross_device_waiting">パソコンで「承認」をクリックしてください。</string>
+    <string name="cross_device_looking">この Wi-Fi でパソコンを探しています…</string>
+    <string name="cross_device_waiting_number">パソコンにも %1$s と表示されていたら、そちらで接続を許可してください。</string>
+    <string name="cross_device_use_code">コードを使う</string>
+    <string name="cross_device_error_need_code">このパソコンにはコードが必要です。パソコンのエージェントに発行してもらってください。</string>
     <string name="cross_device_error_address">パソコンのアドレスを入力してください。インターネット上のアドレスは https:// で始まる必要があります。</string>
     <string name="cross_device_error_network">パソコンが応答しません。電源が入っていて、スマホと同じネットワークにあるか確認してください。</string>
     <string name="cross_device_error_nobody">時間内にパソコンで承認されませんでした。もう一度お試しください。</string>

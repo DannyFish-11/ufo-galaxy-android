@@ -19,6 +19,10 @@
     <string name="cross_device_address">الحاسوب</string>
     <string name="cross_device_connect">اتصال</string>
     <string name="cross_device_waiting">انقر «موافقة» على الحاسوب.</string>
+    <string name="cross_device_looking">جارٍ البحث عن حاسوبك على شبكة Wi-Fi هذه…</string>
+    <string name="cross_device_waiting_number">اسمح لهذا الهاتف على الحاسوب فقط إذا ظهر هناك %1$s.</string>
+    <string name="cross_device_use_code">استخدام رمز</string>
+    <string name="cross_device_error_need_code">يحتاج هذا الحاسوب إلى رمز. اطلبه من الوكيل على الحاسوب.</string>
     <string name="cross_device_error_address">أدخل عنوان الحاسوب. يجب أن يبدأ عنوان الإنترنت بـ https://.</string>
     <string name="cross_device_error_network">لم يستجب الحاسوب. تأكد من أنه يعمل وعلى الشبكة نفسها مع الهاتف.</string>
     <string name="cross_device_error_nobody">لم يوافق أحد على هذا الهاتف في الوقت المناسب. حاول مرة أخرى.</string>

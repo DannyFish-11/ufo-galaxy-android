@@ -1,5 +1,6 @@
 package com.ufo.galaxy.phone
 
+import com.ufo.galaxy.network.LanSockets
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -230,7 +231,7 @@ class FileRelay(
         private val JSON = "application/json; charset=utf-8".toMediaType()
         private val BYTES = "application/octet-stream".toMediaType()
 
-        fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
+        fun defaultClient(): OkHttpClient = OkHttpClient.Builder().socketFactory(LanSockets)
             .connectTimeout(10, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS).build()
 
         /** 连着的那条 WebSocket 地址 → 同一个入口的 http 地址。 */

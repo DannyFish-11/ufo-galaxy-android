@@ -105,7 +105,7 @@ class DevicePairingClientTest {
         assertFalse("扫码时不该再塞一个 code", body.has("code"))
     }
 
-    // ── 等人在电脑上点「批准」 ────────────────────────────────────────────────
+    // ── 等人在电脑上点「接入」 ────────────────────────────────────────────────
 
     private val waiting = MockResponse().setResponseCode(202).setBody("""{"success":false,"pending":true}""")
 
@@ -122,6 +122,38 @@ class DevicePairingClientTest {
         assertTrue(r.ok)
         assertEquals("只提示一次", 1, told)
         assertEquals("HQ25G6", JSONObject(server.takeRequest().body.readUtf8()).getString("code"))
+    }
+
+    @Test
+    fun `on the same wifi it asks without a code and shows the number to compare`() = runBlocking {
+        val number = MockResponse().setResponseCode(202).setBody("""{"success":false,"pending":true,"number":"4827"}""")
+        server.enqueue(number)
+        server.enqueue(number)
+        server.enqueue(MockResponse().setResponseCode(200).setBody(okBody()))
+        val shown = mutableListOf<String?>()
+
+        val r = client().claim(deviceId = "phone-1", deviceName = null, nearby = true, onWaiting = { shown += it })
+
+        assertTrue(r.ok)
+        assertEquals(listOf<String?>("4827"), shown)
+        val asks = List(3) { JSONObject(server.takeRequest().body.readUtf8()) }.map { it.getString("ask") to it.has("code") }
+        assertEquals("每次来问都带同一串,令牌只交给拿得出它的那台", 1, asks.distinct().size)
+        assertTrue(asks.first().first.length >= 16 && !asks.first().second)
+    }
+
+    @Test
+    fun `when the computer will not take it without a code it says so`() = runBlocking {
+        for (code in listOf(403, 400)) {
+            server.enqueue(MockResponse().setResponseCode(code).setBody("""{"success":false,"error":"不在同一个局域网"}"""))
+            assertEquals("need_code", client().claim(deviceId = "phone-1", deviceName = null, nearby = true).error)
+        }
+    }
+
+    @Test
+    fun `a code wins over asking nearby`() = runBlocking {
+        server.enqueue(MockResponse().setResponseCode(200).setBody(okBody()))
+        client().claim(deviceId = "phone-1", deviceName = null, code = "HQ25G6", nearby = true)
+        assertFalse(JSONObject(server.takeRequest().body.readUtf8()).has("ask"))
     }
 
     @Test

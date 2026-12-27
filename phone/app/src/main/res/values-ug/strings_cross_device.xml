@@ -19,6 +19,10 @@
     <string name="cross_device_address">كومپيۇتېر</string>
     <string name="cross_device_connect">ئۇلاش</string>
     <string name="cross_device_waiting">كومپيۇتېردا «تەستىقلاش» نى چېكىڭ.</string>
+    <string name="cross_device_looking">بۇ Wi-Fi دا كومپيۇتېرىڭىز ئىزدىلىۋاتىدۇ…</string>
+    <string name="cross_device_waiting_number">كومپيۇتېردىمۇ %1$s كۆرۈنسە، شۇ يەردە ئۇلاشقا رۇخسەت قىلىڭ.</string>
+    <string name="cross_device_use_code">كود ئىشلىتىش</string>
+    <string name="cross_device_error_need_code">بۇ كومپيۇتېرغا كود كېرەك. كومپيۇتېردىكى ۋاكالەتچىدىن سوراڭ.</string>
     <string name="cross_device_error_address">كومپيۇتېرنىڭ ئادرېسىنى كىرگۈزۈڭ. ئىنتېرنېت ئادرېسى https:// بىلەن باشلىنىشى كېرەك.</string>
     <string name="cross_device_error_network">كومپيۇتېر جاۋاب بەرمىدى. ئوچۇقلۇقىنى ۋە تېلېفون بىلەن بىر توردىلىقىنى تەكشۈرۈڭ.</string>
     <string name="cross_device_error_nobody">كومپيۇتېردا ھېچكىم ۋاقتىدا تەستىقلىمىدى. قايتا سىناڭ.</string>

@@ -1,5 +1,6 @@
 package com.ufo.galaxy.config
 
+import com.ufo.galaxy.network.LanSockets
 import android.util.Log
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -24,7 +25,10 @@ import kotlinx.coroutines.suspendCancellableCoroutine
  * ==========
  * 桌面面板出示名片(二维码 + 6 位短码),本机把**码**连同**自己的身份**交给
  * `/api/v1/pair/claim`,当场换回一枚属于自己的能力令牌,外加"接下来往哪儿连"的
- * 候选路径清单。没有轮询、没有等待批准 —— 你手里的那个码就是凭证。
+ * 候选路径清单。第一次接入要人在电脑上点一下「接入」,没点之前拿同一份凭据接着问。
+ *
+ * 和电脑在同一个局域网里时**不用码**([claim] 的 `nearby`):本机自己带一串随机数去请求,
+ * 网关回一个四位数,两边屏幕上对得上人才点。
  *
  * 换掉了什么
  * ==========
@@ -80,7 +84,9 @@ class DevicePairingClient(
      * @param code 面板上的 6 位短码(大小写不敏感,服务端会归一)。与 [link] 二选一。
      * @param link 扫码得到的 `galaxy://pair?...` 链接。与 [code] 二选一。
      * @param tailnet 本机怎么进自建内网(`embedded`:App 自带);声明了网关才发钥匙。
-     * @param onWaiting 网关收下了,正等人在电脑上点「批准」。这时拿同一个码接着问,直到有结果。
+     * @param nearby 没有码,在同一个局域网里直接请求;只在 [code]、[link] 都没给时算数。
+     * @param onWaiting 网关收下了,正等人在电脑上点「接入」。这时拿同一份凭据接着问,直到有结果。
+     *   参数是要显示给人核对的数字;凭码来的没有。
      */
     suspend fun claim(
         deviceId: String,
@@ -90,9 +96,11 @@ class DevicePairingClient(
         link: String? = null,
         capabilities: List<String>? = null,
         tailnet: String? = null,
-        onWaiting: () -> Unit = {},
+        nearby: Boolean = false,
+        onWaiting: (number: String?) -> Unit = {},
     ): PairingResult {
-        if (code.isNullOrBlank() && link.isNullOrBlank()) {
+        val ask = nearby && code.isNullOrBlank() && link.isNullOrBlank()
+        if (!ask && code.isNullOrBlank() && link.isNullOrBlank()) {
             return PairingResult(ok = false, error = "need_code_or_link")
         }
         if (deviceId.isBlank()) {
@@ -102,6 +110,7 @@ class DevicePairingClient(
         val body = JSONObject().apply {
             if (!code.isNullOrBlank()) put("code", code.trim().uppercase())
             if (!link.isNullOrBlank()) put("link", link.trim())
+            if (ask) put("ask", NearbyAsk.secret())
             put("device_id", deviceId)
             if (!deviceName.isNullOrBlank()) put("name", deviceName)
             put("device_type", deviceType)
@@ -113,7 +122,7 @@ class DevicePairingClient(
         val giveUpAt = System.nanoTime() + WAIT_FOR_CLICK_NS
         var misses = 0
         val asked = res.isWaiting()
-        if (asked) onWaiting()
+        if (asked) onWaiting(res?.body?.optString("number")?.takeIf { it.isNotBlank() })
         // 等的时候偶尔断一下不算失败:同一个码再问,网关给的是同一个结果
         while ((res.isWaiting() || (asked && res == null && misses <= MAX_MISSES)) && System.nanoTime() < giveUpAt) {
             delay(ASK_AGAIN_MS)
@@ -132,6 +141,8 @@ class DevicePairingClient(
         if (json == null) {
             return PairingResult(ok = false, error = "bad_response_${res.code}")
         }
+        // 没问到人就被回绝:不在同一个局域网,或者那台电脑的版本还不认识这种请求 —— 都是改用码
+        if (ask && !asked && !json.optBoolean("success", false)) return PairingResult(ok = false, error = "need_code")
         if (res.code == HTTP_FORBIDDEN) return PairingResult(ok = false, error = "not_approved")
         if (!json.optBoolean("success", false)) {
             val why = json.optString("error").takeIf { it.isNotBlank() } ?: "claim_rejected"
@@ -268,6 +279,7 @@ class DevicePairingClient(
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
+            .socketFactory(LanSockets)
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(15, TimeUnit.SECONDS)
             .writeTimeout(15, TimeUnit.SECONDS)

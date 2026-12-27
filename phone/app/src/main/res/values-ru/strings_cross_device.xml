@@ -19,6 +19,10 @@
     <string name="cross_device_address">Компьютер</string>
     <string name="cross_device_connect">Подключить</string>
     <string name="cross_device_waiting">Нажмите «Одобрить» на компьютере.</string>
+    <string name="cross_device_looking">Ищем ваш компьютер в этой сети Wi-Fi…</string>
+    <string name="cross_device_waiting_number">Разрешите подключение на компьютере, только если там показано %1$s.</string>
+    <string name="cross_device_use_code">Ввести код</string>
+    <string name="cross_device_error_need_code">Этому компьютеру нужен код. Попросите его у агента на компьютере.</string>
     <string name="cross_device_error_address">Введите адрес компьютера. Адрес в интернете должен начинаться с https://.</string>
     <string name="cross_device_error_network">Компьютер не ответил. Проверьте, что он включён и находится в одной сети с телефоном.</string>
     <string name="cross_device_error_nobody">Телефон не одобрили на компьютере вовремя. Попробуйте ещё раз.</string>

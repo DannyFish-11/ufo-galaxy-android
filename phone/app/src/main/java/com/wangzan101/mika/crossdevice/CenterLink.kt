@@ -1,5 +1,6 @@
 package com.wangzan101.mika.crossdevice
 
+import com.ufo.galaxy.network.LanSockets
 import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner
 import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner.Candidate
 import kotlinx.coroutines.CompletableDeferred
@@ -84,7 +85,7 @@ class CenterLink(private val http: OkHttpClient = client(), private val tunnel: 
         private const val FAR_TIMEOUT_MS = 10_000L
 
         /** 20 秒一次 ping:网断了、电脑睡了,最多 20 秒就知道。 */
-        fun client(): OkHttpClient = OkHttpClient.Builder()
+        fun client(): OkHttpClient = OkHttpClient.Builder().socketFactory(LanSockets)
             .connectTimeout(10, TimeUnit.SECONDS).readTimeout(0, TimeUnit.SECONDS).pingInterval(20, TimeUnit.SECONDS).build()
     }
 }
