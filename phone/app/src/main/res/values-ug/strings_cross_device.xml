@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">كومپيۇتېردىكى كود ياكى ئۇلانما</string>
     <string name="cross_device_address">كومپيۇتېر</string>
     <string name="cross_device_connect">ئۇلاش</string>
-    <string name="cross_device_waiting">كومپيۇتېردا «تەستىقلاش» نى چېكىڭ.</string>
+    <string name="cross_device_waiting">كومپيۇتېردا «接入» نى چېكىڭ.</string>
     <string name="cross_device_looking">بۇ Wi-Fi دا كومپيۇتېرىڭىز ئىزدىلىۋاتىدۇ…</string>
     <string name="cross_device_waiting_number">كومپيۇتېردىمۇ %1$s كۆرۈنسە، شۇ يەردە ئۇلاشقا رۇخسەت قىلىڭ.</string>
     <string name="cross_device_use_code">كود ئىشلىتىش</string>

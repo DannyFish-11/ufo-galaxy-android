@@ -18,7 +18,7 @@
     <string name="cross_device_code_hint">パソコンに表示されたコードまたはリンク</string>
     <string name="cross_device_address">パソコン</string>
     <string name="cross_device_connect">接続</string>
-    <string name="cross_device_waiting">パソコンで「承認」をクリックしてください。</string>
+    <string name="cross_device_waiting">パソコンで「接入」(接続)をクリックしてください。</string>
     <string name="cross_device_looking">この Wi-Fi でパソコンを探しています…</string>
     <string name="cross_device_waiting_number">パソコンにも %1$s と表示されていたら、そちらで接続を許可してください。</string>
     <string name="cross_device_use_code">コードを使う</string>
