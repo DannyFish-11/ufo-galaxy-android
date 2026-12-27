@@ -191,6 +191,12 @@ class DevicePairingClient(
         }
     }
 
+    /** 这台设备自己退出:网关作废令牌、把它移出名册。返回网关有没有给明确回答(原本就不认识它也算)。 */
+    suspend fun leave(deviceId: String, token: String): Boolean {
+        val res = post("${base()}$PATH_LEAVE", JSONObject().put("device_id", deviceId).put("token", token))
+        return res?.body?.has("success") == true && (res.success || res.code == 401 || res.code == 403)
+    }
+
     // ── 解析 ─────────────────────────────────────────────────────────────────
 
     private fun parseCandidates(arr: JSONArray?): List<Candidate> {
@@ -269,6 +275,9 @@ class DevicePairingClient(
 
         /** 续期端点,凭手里还有效的配对令牌。 */
         const val PATH_RENEW = "/api/v1/pair/renew"
+
+        /** 退出端点,凭手里的配对令牌。 */
+        const val PATH_LEAVE = "/api/v1/pair/leave"
         private const val HTTP_TOO_MANY_REQUESTS = 429
         private const val HTTP_FORBIDDEN = 403
         private const val ASK_AGAIN_MS = 1_000L

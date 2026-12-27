@@ -300,4 +300,20 @@ class DevicePairingClientTest {
         assertFalse(r.ok)
         assertTrue(r.error!!.startsWith("bad_response_"))
     }
+
+    @Test
+    fun `leaving hands over this device's own token and tells an answer from silence`() = runBlocking {
+        server.enqueue(MockResponse().setBody("""{"success":true}"""))
+        assertTrue(client().leave("phone-1", "v1.tok"))
+        val request = server.takeRequest()
+        assertEquals("/api/v1/pair/leave", request.path)
+        val sent = JSONObject(request.body.readUtf8())
+        assertEquals("phone-1", sent.getString("device_id"))
+        assertEquals("v1.tok", sent.getString("token"))
+
+        server.enqueue(MockResponse().setResponseCode(401).setBody("""{"success":false,"error":"expired"}"""))
+        assertTrue("网关说它本来就不认识这台:也算退出了", client().leave("phone-1", "v1.tok"))
+        server.enqueue(MockResponse().setResponseCode(200).setBody("<html>login</html>"))
+        assertFalse("路上的登录页不是网关的回答", client().leave("phone-1", "v1.tok"))
+    }
 }

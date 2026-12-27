@@ -299,9 +299,15 @@ class CrossDevice(
         if (signingIn?.isActive != true) mutableAway.value = away()
     }
 
-    /** 忘掉这台电脑。电脑那边的登记由人在电脑上删。 */
+    /** 忘掉这台电脑,也请它把这台手机移出去。此刻连不上它照样忘掉:它那边的令牌最多 7 天就失效。 */
     suspend fun unpair() {
         disable()
+        store.account()?.let { account ->
+            withTimeoutOrNull(LEAVE_WAIT_MS) {
+                account.paths.mapNotNull { PairingTokenKeeper.httpBase(it.url) }.distinct()
+                    .any { DevicePairingClient(it).leave(store.deviceId(), account.token) }
+            }
+        }
         withContext(Dispatchers.IO) { network?.forget() }
         store.clear()
         mutableState.value = resting()
@@ -527,6 +533,9 @@ class CrossDevice(
         const val HEARTBEAT_MS = 30_000L
         const val ACK_WAIT_MS = 15_000L
         const val RETURN_WAIT_MS = 5_000L
+
+        /** 忘掉电脑时最多等它这么久。 */
+        const val LEAVE_WAIT_MS = 8_000L
         const val LOST_AFTER_MS = 30_000L
         const val HANDOVER_LINES = 24
         /** 刚进内网,最多等这么久让两边认得对方。 */

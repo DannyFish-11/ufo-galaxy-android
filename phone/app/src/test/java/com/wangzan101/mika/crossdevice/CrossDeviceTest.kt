@@ -322,6 +322,25 @@ class CrossDeviceTest {
     }
 
     @Test
+    fun `forgetting the computer also takes this phone off the computer's list`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        device.unpair()
+        assertEquals(device.deviceId(), computer.left!!.str("device_id"))
+        assertEquals("token-1", computer.left!!.str("token"))
+        assertEquals(CrossDeviceState.NotPaired, device.state.value)
+    }
+
+    @Test
+    fun `a computer that cannot be reached is forgotten all the same`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        computer.server.shutdown()
+        withTimeout(20_000) { device.unpair() }
+        assertNull(CrossDeviceStore(folder, PlainCipher).account())
+    }
+
+    @Test
     fun `the pairing and the phone's own number survive a restart`() {
         val device = device()
         device.pairNow()
@@ -383,6 +402,7 @@ class CrossDeviceTest {
         val a2a = LinkedBlockingQueue<A2AEnvelope>()
         private val frames = LinkedBlockingQueue<JsonObject>()
         @Volatile var claimed: JsonObject? = null
+        @Volatile var left: JsonObject? = null
         /** 配对回话里关于内网的那几个字段。 */
         @Volatile var network = ""
         @Volatile var refuseConnections = false
@@ -395,6 +415,10 @@ class CrossDeviceTest {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     val path = request.path.orEmpty()
                     if (path == "/api/v1/pair/claim") claimed = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+                    if (path == "/api/v1/pair/leave") {
+                        left = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+                        return MockResponse().setBody("""{"success":true}""")
+                    }
                     if (path == "/health") return MockResponse().setBody("{}")
                     if (path == "/api/v1/pair/claim" && lanOnly) return MockResponse().setBody(
                         """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":1}]}""")
