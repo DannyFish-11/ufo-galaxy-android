@@ -57,6 +57,9 @@ class BridgeAgentRuntime(
          */
         fun onProgress(text: String)
 
+        /** 同上,带着它说的是哪一句(同 [onReply];说不上是哪一句时是空串)。 */
+        fun onProgress(text: String, inReplyTo: String) = onProgress(text)
+
         /** 中心交来一整段目标,用手机本地循环去做;[progress] 可多次调,[done] 调一次。 */
         fun runGoal(taskId: String, goal: String, constraints: List<String>, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit)
 
@@ -105,6 +108,11 @@ class BridgeAgentRuntime(
         // 断网那会儿手机自己说的几句先交过去,中心再听这一句 —— 不然它接不上「刚才那个」
         host.handoffContext(resumed = true)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it) }
         return emit(A2A.Kind.CONVERSATION, buildJsonObject { put("text", text.trim()); put("role", "user") })
+    }
+
+    /** 人按了停止:请中心停下 [ask] 给的编号为 [asked] 的那一句,别的照做。旧版中心不认,当空话忽略。 */
+    fun stop(asked: String) {
+        if (installed) emit(A2A.Kind.CONVERSATION, buildJsonObject { put("stop", asked); put("role", "user") })
     }
 
     /** 要关跨设备:请中心交还上下文。没装桥接 Agent 时返回 false。 */
@@ -166,7 +174,7 @@ class BridgeAgentRuntime(
                 val progress = (env.body["progress"] as? JsonPrimitive)?.booleanOrNull == true
                 when {
                     text.isEmpty() -> Unit
-                    progress -> host.onProgress(text)
+                    progress -> host.onProgress(text, str(env.body, "in_reply_to"))
                     else -> host.onReply(text, (env.body["success"] as? JsonPrimitive)?.booleanOrNull ?: true, str(env.body, "in_reply_to"))
                 }
             }

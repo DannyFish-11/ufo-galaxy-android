@@ -6,13 +6,16 @@ import com.ufo.galaxy.shared.protocol.A2ALink
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.frontdesk.DeskBrain
 import com.wangzan101.mika.core.frontdesk.ReplyContext
+import com.wangzan101.mika.core.frontdesk.StoppedByUser
 import com.wangzan101.mika.core.remote.TailscaleNode
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
@@ -138,6 +141,48 @@ class CrossDeviceTest {
         assertEquals("Friday", withTimeout(5_000) { asked.await() })
         assertEquals(listOf("checking"), steps)
         assertTrue("already known lines are not sent twice", computer.a2a.none { it.kind == A2A.Kind.CONTEXT_HANDOFF })
+    }
+
+    @Test
+    fun `while the computer works on one thing the next line goes out and each answer finds its own`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        computer.installAgent()
+        device.waitReady()
+        val steps = mutableListOf<String>()
+        val job = async(Dispatchers.IO) { device.ask("chat", "sort my photos") { synchronized(steps) { steps += "job: $it" } } }
+        val first = computer.nextSaid()
+        val aside = async(Dispatchers.IO) { device.ask("chat", "how is the weather?") { synchronized(steps) { steps += "aside: $it" } } }
+        val second = computer.nextSaid()
+        assertEquals("how is the weather?", second.body.str("text"))
+        computer.say("thinking", inReplyTo = second.msgId, progress = true)
+        computer.say("needs your OK", inReplyTo = first.msgId, progress = true)
+        computer.say("sunny", inReplyTo = second.msgId)
+        assertEquals("sunny", withTimeout(5_000) { aside.await() })
+        assertTrue(job.isActive)
+        computer.say("done", inReplyTo = first.msgId)
+        assertEquals("done", withTimeout(5_000) { job.await() })
+        assertEquals(listOf("aside: thinking", "job: needs your OK"), steps)
+
+        computer.say("the rest needs your OK", inReplyTo = first.msgId, progress = true)
+        waitUntil { phone.arrivals.isNotEmpty() }
+        assertEquals("nobody waits for it any more, so it is told", "the rest needs your OK", phone.arrivals.single().second)
+    }
+
+    @Test
+    fun `pressing stop reaches the computer and leaving does not`() = runBlocking {
+        val device = device()
+        device.pairNow()
+        computer.installAgent()
+        device.waitReady()
+        val left = scope.launch { device.ask("chat", "count the files") {} }
+        computer.nextSaid()
+        left.cancelAndJoin()
+        val stopped = scope.launch { device.ask("chat", "sort my photos") {} }
+        val said = computer.nextA2A(A2A.Kind.CONVERSATION)
+        assertEquals("sort my photos", said.body.str("text"))
+        stopped.cancel(StoppedByUser())
+        assertEquals(said.msgId, computer.nextA2A(A2A.Kind.CONVERSATION).body.str("stop"))
     }
 
     @Test
@@ -367,9 +412,9 @@ class CrossDeviceTest {
             override fun remember(assistantText: String) = Unit
             override fun seed(prior: List<Turn>) = Unit
         }
-        CenterBrain(device(), "chat", own) { "offline" }.reply("hi", ctx)
+        CenterBrain(device(), "chat", own, { _, answer -> answer() }) { "offline" }.reply("hi", ctx)
         assertEquals("local: hi", said.toString())
-        assertEquals("offline", runCatching { CenterBrain(device(), "chat", null) { "offline" }.reply("hi", ctx) }.exceptionOrNull()?.message)
+        assertEquals("offline", runCatching { CenterBrain(device(), "chat", null, { _, answer -> answer() }) { "offline" }.reply("hi", ctx) }.exceptionOrNull()?.message)
     }
 
     @Test
@@ -465,6 +510,8 @@ class CrossDeviceTest {
             link(paths.last().substringAfterLast('/'))
             send(A2A.Kind.AGENT_DISPATCH, buildJsonObject { put("bridge_version", "bridge/1") })
         }
+
+        fun nextSaid(): A2AEnvelope = generateSequence { nextA2A(A2A.Kind.CONVERSATION) }.first { it.body.str("text").isNotEmpty() }
 
         fun say(text: String, inReplyTo: String = "", progress: Boolean = false) = send(A2A.Kind.CONVERSATION, buildJsonObject {
             put("role", "assistant"); put("text", text); put("in_reply_to", inReplyTo); put("success", true)

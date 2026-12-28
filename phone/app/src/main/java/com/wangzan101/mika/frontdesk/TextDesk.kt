@@ -25,7 +25,8 @@ import kotlinx.coroutines.withContext
  */
 fun textDeskBrain(app: MikaApp, conversationId: String, mainOverride: ModelChoice?, via: String? = null): DeskBrain? {
     val local = localDeskBrain(app, conversationId, mainOverride, via)
-    return if (app.crossDevice.ready()) CenterBrain(app.crossDevice, conversationId, local) { tr(R.string.cross_device_offline) } else local
+    if (!app.crossDevice.ready()) return local
+    return CenterBrain(app.crossDevice, conversationId, local, app.deskTurns.line(conversationId)::onItsOwn) { tr(R.string.cross_device_offline) }
 }
 
 private fun localDeskBrain(app: MikaApp, conversationId: String, mainOverride: ModelChoice?, via: String?): DeskBrain? {

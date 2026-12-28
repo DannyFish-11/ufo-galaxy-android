@@ -45,8 +45,14 @@ interface ReplyContext {
     suspend fun nextRound() {}
 }
 
+/** The person pressed stop on this reply. A brain that has the work done elsewhere passes the stop on. */
+class StoppedByUser : CancellationException("Stopped by the user")
+
 /** The conversational brain: the "think" step of a standard call, and the front desk that talks while tasks run behind it. */
 interface DeskBrain {
+    /** Answered elsewhere, where the order of replies is decided too: this reply does not wait for the ones before it. */
+    val alongside: Boolean get() = false
+
     /** Answers [userText]; cancelled when the user starts talking again. */
     suspend fun reply(userText: String, ctx: ReplyContext)
 

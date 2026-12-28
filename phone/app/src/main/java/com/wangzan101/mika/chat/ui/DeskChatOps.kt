@@ -14,6 +14,7 @@ import com.wangzan101.mika.core.frontdesk.DeskToolExecutor
 import com.wangzan101.mika.core.frontdesk.DeskTools
 import com.wangzan101.mika.core.frontdesk.DeskWords
 import com.wangzan101.mika.core.frontdesk.FrontDesk
+import com.wangzan101.mika.core.frontdesk.StoppedByUser
 import com.wangzan101.mika.frontdesk.DeskLine
 import com.wangzan101.mika.frontdesk.DeskNotifier
 import com.wangzan101.mika.frontdesk.DeskTurnSink
@@ -207,7 +208,7 @@ internal class ChatDesk(private val vm: ChatViewModel, private val session: Chat
  * ([Exchange.deskReply]),派出的任务挂成同一轮下面的卡片([Exchange.deskTasks])。
  * 后台有该说的变化、页面正开着这条会话时,由前台说一句,存成一行 `desk_report`;页面不在时返回 false,交给兜底。
  *
- * 回话和汇报一条一条来(前一句回完才回下一句,见 [DeskLine.queue]):前台还在回的时候输入框照样能发,发出去的排在后面,派单不会因为抢话丢掉。
+ * 手机自己的回话和汇报一条一条来(前一句回完才回下一句,见 [DeskLine.queue]),跨设备时电脑答的不用等前一句([DeskLine.inTurn]):前台还在回的时候输入框照样能发,发出去的排在后面,派单不会因为抢话丢掉。
  * 带附件的一句不经前台模型,直接派成一件新任务([sendFiles])。
  */
 internal class DeskChatOps(
@@ -232,10 +233,8 @@ internal class DeskChatOps(
 
     fun pendingReplies(): List<Exchange> = synchronized(pendingText) { pendingText.values.toList() }
 
-    private class Stopped : CancellationException("Chat stopped")
-
     /** 停下这条会话的前台工作,不取消常驻前台的汇报投递循环。 */
-    fun stopReplies() { replies.toList().forEach { it.cancel(Stopped()) } }
+    fun stopReplies() { replies.toList().forEach { it.cancel(StoppedByUser()) } }
 
     /** 先让排队轮次失效，再取消模型；已经派出的任务仍由原来的删除流程处理。 */
     fun discardTextReplies() {
@@ -301,7 +300,7 @@ internal class DeskChatOps(
             val replyContext = currentCoroutineContext()
             // 先按发送顺序排上队;停止只取消回话,不取消等待落库的位置。
             withContext(NonCancellable) {
-                line.queue.withLock {
+                line.inTurn(brain) {
                     var answering = false
                     try {
                         // 模型仍在原来的可取消上下文里运行。
@@ -408,7 +407,7 @@ internal class DeskChatOps(
                 reply.await()
             } catch (e: CancellationException) {
                 currentCoroutineContext().ensureActive()
-                if (e is Stopped) kept else throw e
+                if (e is StoppedByUser) kept else throw e
             }
         }
     }
@@ -440,7 +439,7 @@ internal class DeskChatOps(
                 line.notice(brain, noticeText(report), taskId, reply, tasks, sink(runId))
             } catch (e: CancellationException) {
                 val text = reply.toString()
-                if (e is Stopped && text.isNotBlank()) {
+                if (e is StoppedByUser && text.isNotBlank()) {
                     finishNotice(text, stopped = true)
                     kept()
                 } else remove(runId)

@@ -12,6 +12,7 @@ import com.wangzan101.mika.core.frontdesk.DispatchOutcome
 import com.wangzan101.mika.core.frontdesk.ReplyContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -149,5 +150,21 @@ class DeskTurnsTest {
         assertEquals(listOf("定时结果", "新话"), store.turns("c").map { it.userText })
         // 迟到的删除通知只丢掉旧入口,新入口还在
         assertSame(fresh, turns.line("c"))
+    }
+
+    /** 电脑答的不排队;电脑临了接不上、改由手机答的一句照样排队,「取消」认得出是它说的。 */
+    @Test fun aReplyThatFallsBackToThePhoneTakesItsTurn() = runTest {
+        val line = turns(ConversationStore(tmp.newFolder())).line("c")
+        val elsewhere = object : DeskBrain by SaysBrain("") { override val alongside = true }
+        val saidNow = mutableListOf<String?>()
+        line.queue.lock()
+        backgroundScope.launch { line.inTurn(elsewhere) { saidNow += "computer" } }
+        backgroundScope.launch { line.onItsOwn("取消刚才那件") { saidNow += line.words.saidNow("取消刚才那件") } }
+        runCurrent()
+        assertEquals(listOf<String?>("computer"), saidNow)
+        line.queue.unlock()
+        runCurrent()
+        assertEquals(listOf<String?>("computer", "取消刚才那件"), saidNow)
+        assertEquals(null, line.words.saidNow("取消刚才那件"))
     }
 }

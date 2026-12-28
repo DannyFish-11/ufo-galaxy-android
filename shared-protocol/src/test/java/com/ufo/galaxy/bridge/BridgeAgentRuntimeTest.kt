@@ -124,6 +124,19 @@ class BridgeAgentRuntimeTest {
     }
 
     @Test
+    fun `stopping names the sentence and is not something the person said`() {
+        bridge.stop("too early")
+        assertTrue(wire.isEmpty())
+        fromCenter(A2A.Kind.AGENT_DISPATCH)
+        val asked = bridge.ask("整理照片")!!
+        bridge.stop(asked)
+        val stop = drain().last()
+        assertEquals(A2A.Kind.CONVERSATION, stop.kind)
+        assertEquals(asked, str(stop.body, "stop"))
+        assertEquals("旧版中心按空话忽略", null, str(stop.body, "text"))
+    }
+
+    @Test
     fun `once installed what the person says goes to the central agent and the answer comes back`() {
         fromCenter(A2A.Kind.AGENT_DISPATCH)
         assertTrue(bridge.say("明早七点的车"))

@@ -18,6 +18,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -80,7 +81,7 @@ interface DeskTurnSink {
 data class DeskTurnOutcome(val spoken: String, val failure: String?, val tasks: List<String>)
 
 /**
- * 一条对话的前台一轮。回话和汇报一条一条来:都在 [queue] 里排着,前一句回完才回下一句。
+ * 一条对话的前台一轮。手机自己的回话和汇报一条一条来:都在 [queue] 里排着,前一句回完才回下一句。电脑答的不排([inTurn])。
  * 前台交给后台的原话要核对:是用户在这条对话里说过的话(这一句或之前的,整句或其中一段)才认,交给后台的是那一整句;
  * 取消只认用户正在回的这一句。汇报的一轮不是用户开的口,前台的工具一概不认原话。
  *
@@ -99,6 +100,15 @@ class DeskLine internal constructor(
 ) {
     /** 回话队列:这条对话的每一轮回话、汇报、带附件派单的落库都排在这里。 */
     val queue = Mutex()
+
+    /** 轮到这一句回话时做 [block]:由 [brain] 在别处回答的马上就做,前面那件还没做完也能接着说、能叫停它。 */
+    suspend fun <T> inTurn(brain: DeskBrain, block: suspend () -> T): T = if (brain.alongside) block() else queue.withLock { block() }
+
+    /** 本来由电脑答、临了交不过去的一句([text]),改由手机答:照样排队,也照样认作正在回的这一句。 */
+    suspend fun onItsOwn(text: String, block: suspend () -> Unit) = queue.withLock {
+        current = UserWords.saidToDesk(text).ifBlank { null }
+        try { block() } finally { current = null }
+    }
 
     private var executor: DeskToolExecutor? = null
 
@@ -151,7 +161,7 @@ class DeskLine internal constructor(
 
     /**
      * 用户说的一句 [text](已带上引用)交给前台 [brain],回话经 [sink] 一段一段给出,说完存成 `status = desk` 的一轮,
-     * 带这一轮派出的任务。调用方已在 [queue] 里排到。被停下时说出的那部分照样存下,再抛出取消。
+     * 带这一轮派出的任务。调用方已轮到([inTurn])。被停下时说出的那部分照样存下,再抛出取消。
      * [via]:这句话是从哪个别的 AI 转来的(在 Mika 里说的为 null),记进这一轮。
      */
     suspend fun reply(brain: DeskBrain, text: String, runId: String, startedAt: Long, sink: DeskTurnSink, via: String? = null): DeskTurnOutcome {
@@ -160,12 +170,12 @@ class DeskLine internal constructor(
         var failure: String? = null
         try {
             prepare(brain)
-            current = UserWords.saidToDesk(text).ifBlank { null }
+            if (!brain.alongside) current = UserWords.saidToDesk(text).ifBlank { null }
             withContext(store.meter(conversationId)) {
                 brain.reply(text, context(reply, tasks, executor(words), sink))
             }
         } catch (e: CancellationException) {
-            current = null
+            if (!brain.alongside) current = null
             // 被停下:已经说出来的留着,这一轮收尾
             val spoken = reply.toString()
             sink.finished(spoken, null, stopped = true)
@@ -175,7 +185,7 @@ class DeskLine internal constructor(
         } catch (e: Exception) {
             failure = (e as? ModelError)?.let { FailureTexts.text(FailureCode.of(it)) } ?: e.message ?: e::class.simpleName ?: "error"
         }
-        current = null
+        if (!brain.alongside) current = null
         val spoken = reply.toString()
         sink.finished(spoken, failure, stopped = false)
         persist(Turn(text, spoken, DeskTurn.STATUS, note = failure, runId = runId, atMs = startedAt, deskTasks = tasks, via = via))

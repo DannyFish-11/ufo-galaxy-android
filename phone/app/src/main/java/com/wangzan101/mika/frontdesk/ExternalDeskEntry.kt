@@ -101,7 +101,7 @@ class ExternalDeskEntry(
         val startedAt = System.currentTimeMillis()
         val write = if (brain != null) {
             writes.launch(scope, caller.key, id, runId) {
-                line.queue.withLock { line.reply(brain, text, runId, startedAt, object : DeskTurnSink {}, via = caller.label) }
+                line.inTurn(brain) { line.reply(brain, text, runId, startedAt, object : DeskTurnSink {}, via = caller.label) }
             }
         } else {
             // 带附件的一句和 Mika 里一样不经前台模型,直接派成一件新任务;文件先放进这段对话,再复制进那件任务

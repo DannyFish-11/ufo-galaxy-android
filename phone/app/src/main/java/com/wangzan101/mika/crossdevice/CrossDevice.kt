@@ -7,6 +7,7 @@ import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner
 import com.ufo.galaxy.shared.protocol.DeviceSelfDescription
 import com.ufo.galaxy.shared.protocol.DeviceState
 import com.wangzan101.mika.channel.ChannelBackoff
+import com.wangzan101.mika.core.frontdesk.StoppedByUser
 import com.wangzan101.mika.diag.MikaLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -22,8 +23,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
@@ -132,7 +131,8 @@ class CrossDevice(
         override fun handoffContext(resumed: Boolean): JsonObject? = handOver(resumed)
         override fun onReply(text: String, success: Boolean) = onReply(text, success, "")
         override fun onReply(text: String, success: Boolean, inReplyTo: String) = answered(inReplyTo, text)
-        override fun onProgress(text: String) { waiting?.progress?.invoke(text) }
+        override fun onProgress(text: String) = onProgress(text, "")
+        override fun onProgress(text: String, inReplyTo: String) = moved(inReplyTo, text)
         override fun runGoal(taskId: String, goal: String, constraints: List<String>, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit) =
             host.startGoal(taskId, (listOf(goal) + constraints).joinToString("\n"), progress, done)
         override fun onReturned(summary: String, openItems: List<String>, turns: List<Pair<String, String>>) {
@@ -439,15 +439,15 @@ class CrossDevice(
 
     // ---- 对话 ----
 
-    /** 正等着电脑回答的那一句。 */
-    private class Waiting(val conversation: String, val progress: (String) -> Unit) {
+    /** 正等着电脑回答的一句。 */
+    private class Waiting(val progress: (String) -> Unit) {
         val reply = CompletableDeferred<String>()
-        var id: String? = null
     }
 
-    private val turn = Mutex()
     private val bridgeLock = Any()
-    @Volatile private var waiting: Waiting? = null
+
+    /** 正等着的每一句,按电脑认得的编号、先问的在前:一件事还在做,也能接着说下一句。 */
+    private val waiting = LinkedHashMap<String, Waiting>()
     @Volatile private var talkingIn: String? = null
 
     /** 问出去还没等到回答的:哪一句是在哪条对话里问的,回答迟到时写回那条对话。 */
@@ -460,21 +460,22 @@ class CrossDevice(
     /**
      * 在对话 [conversation] 里说一句,由电脑上的智能体回答。返回 null 表示这会儿交不过去(没连着),手机自己答。
      * 连接断了 [lostAfterMs] 还没连回来就不再等,抛 [IOException];回答之后到了会写进这条对话。
+     * 可以同时问好几句,哪句先答、要不要排队由电脑定。被 [StoppedByUser] 停下的,电脑上那一句也停。
      */
-    suspend fun ask(conversation: String, text: String, progress: (String) -> Unit): String? = turn.withLock {
-        val mine = Waiting(conversation, progress)
-        synchronized(bridgeLock) {
+    suspend fun ask(conversation: String, text: String, progress: (String) -> Unit): String? {
+        val mine = Waiting(progress)
+        val id = synchronized(bridgeLock) {
             if (!ready()) return null
             talkingIn = conversation
-            val id = bridge.ask(text) ?: return null
-            mine.id = id
-            asked[id] = conversation
-            waiting = mine
-            // 这一句电脑已经听到了,之后不用再交一遍
-            store.markHeard(conversation, System.currentTimeMillis())
+            bridge.ask(text)?.also {
+                asked[it] = conversation
+                waiting[it] = mine
+                // 这一句电脑已经听到了,之后不用再交一遍
+                store.markHeard(conversation, System.currentTimeMillis())
+            } ?: return null
         }
         try {
-            coroutineScope {
+            return coroutineScope {
                 val lost = async { untilLost() }
                 try {
                     select {
@@ -485,8 +486,11 @@ class CrossDevice(
                     lost.cancel()
                 }
             }
+        } catch (e: StoppedByUser) {
+            synchronized(bridgeLock) { bridge.stop(id) }
+            throw e
         } finally {
-            synchronized(bridgeLock) { waiting = null }
+            synchronized(bridgeLock) { waiting.remove(id) }
             store.markHeard(conversation, System.currentTimeMillis())
         }
     }
@@ -501,13 +505,27 @@ class CrossDevice(
     private fun answered(inReplyTo: String, text: String) {
         val late = synchronized(bridgeLock) {
             val from = asked.remove(inReplyTo)
-            val now = waiting
-            if (now != null && now.id == inReplyTo) {
-                now.reply.complete(text)
+            waiting[inReplyTo]?.let {
+                it.reply.complete(text)
                 return
             }
             from ?: conversation()
         }
+        arrived(late, text)
+    }
+
+    /** 做到哪了。问的那一句已经回过话、转到后台去做的:没有哪一行在等它,当一句话说出来。 */
+    private fun moved(inReplyTo: String, text: String) {
+        val conversation = synchronized(bridgeLock) {
+            val row = if (inReplyTo.isEmpty()) waiting.values.firstOrNull() else waiting[inReplyTo]
+            row?.let { return it.progress(text) }
+            if (inReplyTo in asked) return
+            conversation()
+        }
+        arrived(conversation, text)
+    }
+
+    private fun arrived(late: String?, text: String) {
         host.arrived(late, text)
         late?.let { store.markHeard(it, System.currentTimeMillis()) }
     }

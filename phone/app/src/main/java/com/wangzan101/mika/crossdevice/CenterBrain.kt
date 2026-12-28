@@ -16,8 +16,12 @@ class CenterBrain(
     private val center: CrossDevice,
     private val conversationId: String,
     private val local: DeskBrain?,
+    /** 临了交不过去、改由手机答的那一句怎么轮到(DeskLine.onItsOwn)。电脑答的不排队,先后由电脑定。 */
+    private val onItsOwn: suspend (String, suspend () -> Unit) -> Unit,
     private val offline: () -> String,
 ) : DeskBrain {
+    override val alongside get() = true
+
     override suspend fun reply(userText: String, ctx: ReplyContext) {
         val answer = coroutineScope {
             val steps = Channel<String>(Channel.UNLIMITED)
@@ -36,7 +40,8 @@ class CenterBrain(
             asked.await()
         }
         if (answer != null) return ctx.say(answer)
-        (local ?: throw java.io.IOException(offline())).reply(userText, ctx)
+        val own = local ?: throw java.io.IOException(offline())
+        onItsOwn(userText) { own.reply(userText, ctx) }
     }
 
     override suspend fun lateResult(name: String, result: kotlinx.serialization.json.JsonObject, ctx: ReplyContext) {

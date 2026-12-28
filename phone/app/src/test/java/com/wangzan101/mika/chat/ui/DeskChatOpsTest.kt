@@ -33,6 +33,7 @@ import com.wangzan101.mika.core.frontdesk.DispatchOutcome
 import com.wangzan101.mika.core.frontdesk.FrontDesk
 import com.wangzan101.mika.core.frontdesk.LlmBrain
 import com.wangzan101.mika.core.frontdesk.ReplyContext
+import com.wangzan101.mika.core.frontdesk.StoppedByUser
 import com.wangzan101.mika.core.frontdesk.ReportPolicy
 import com.wangzan101.mika.core.miniapp.MiniAppMark
 import com.wangzan101.mika.core.miniapp.PageValues
@@ -59,6 +60,7 @@ import com.wangzan101.mika.settings.Problem
 import com.wangzan101.mika.settings.SystemStatus
 import com.wangzan101.mika.core.device.shell.BuiltinShellStatus
 import com.wangzan101.mika.takeover.Takeover
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -149,6 +151,7 @@ class DeskChatOpsTest {
     private class ScriptBrain(
         val onReply: suspend (String, ReplyContext) -> Unit,
         val onNotice: suspend (String, ReplyContext) -> Unit = { _, _ -> },
+        override val alongside: Boolean = false,
     ) : DeskBrain {
         val replies = mutableListOf<String>()
         val notices = mutableListOf<String>()
@@ -835,6 +838,27 @@ class DeskChatOpsTest {
         runCurrent()
         assertEquals("好。", h.vm.ui.value.exchanges.single().deskReply)
         assertTrue(h.vm.ui.value.blocked.orEmpty().isEmpty())
+    }
+
+    /** 电脑在做一件久的事:接着说的话不等它,停止键一起停。 */
+    @Test fun whatTheComputerAnswersDoesNotWaitInLine() = runTest {
+        val gate = CompletableDeferred<Unit>()
+        var stopped: Throwable? = null
+        val h = harness(ScriptBrain({ text, ctx ->
+            if (text == "整理照片") try { gate.await() } catch (e: CancellationException) { stopped = e; throw e }
+            ctx.say("答:$text")
+        }, alongside = true), answeredElsewhere = true)
+        h.vm.openConversation("c")
+        runCurrent()
+        listOf("整理照片", "天气怎么样").forEach { assertTrue(h.vm.send(it, ok)); runCurrent() }
+        assertEquals(listOf("", "答:天气怎么样"), h.vm.ui.value.exchanges.map { it.deskReply })
+        assertEquals(ExchangeStatus.Working, h.vm.ui.value.exchanges.first().status)
+
+        h.vm.stopAll()
+        runCurrent()
+        assertTrue(stopped is StoppedByUser)
+        assertTrue(h.vm.ui.value.exchanges.all { it.status is ExchangeStatus.Done })
+        assertEquals("saved in the order they were said", listOf("整理照片", "天气怎么样"), h.store.turns("c").map { it.userText })
     }
 
     @Test fun resendingAnEditedMessageWithoutADeskModelKeepsTheOriginalHistory() = runTest {
