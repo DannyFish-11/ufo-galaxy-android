@@ -844,10 +844,11 @@ class DeskChatOpsTest {
     @Test fun whatTheComputerAnswersDoesNotWaitInLine() = runTest {
         val gate = CompletableDeferred<Unit>()
         var stopped: Throwable? = null
+        var now = 0L // 真时钟下两句可能落在同一毫秒,先后就分不出来
         val h = harness(ScriptBrain({ text, ctx ->
             if (text == "整理照片") try { gate.await() } catch (e: CancellationException) { stopped = e; throw e }
             ctx.say("答:$text")
-        }, alongside = true), answeredElsewhere = true)
+        }, alongside = true), answeredElsewhere = true, clock = { ++now })
         h.vm.openConversation("c")
         runCurrent()
         listOf("整理照片", "天气怎么样").forEach { assertTrue(h.vm.send(it, ok)); runCurrent() }
