@@ -11,6 +11,7 @@ import com.wangzan101.mika.core.frontdesk.DeskToolSet
 import com.wangzan101.mika.core.frontdesk.DeskTools
 import com.wangzan101.mika.core.frontdesk.LlmBrain
 import com.wangzan101.mika.core.model.ChatModel
+import com.wangzan101.mika.core.model.ModelFacts
 import com.wangzan101.mika.core.model.ModelSession
 import com.wangzan101.mika.crossdevice.CenterBrain
 import com.wangzan101.mika.diag.MikaLog
@@ -36,6 +37,13 @@ fun textDeskBrain(app: MikaApp, conversationId: String, mainOverride: ModelChoic
     val alone = judge?.let { AloneJudge(it) { problem -> MikaLog.w("MikaDesk", problem) } }
     return CenterBrain(app.crossDevice, conversationId, local, alone, app.deskTurns.line(conversationId)::onItsOwn,
         onPhone = { tr(R.string.cross_device_on_phone) }) { tr(R.string.cross_device_offline) }
+}
+
+/** 前台要的提示词、工具说明和模型资料先在后台读好:它们只在第一次用到时读,不然开 App 后的第一句会卡着界面读。 */
+fun warmTextDesk() {
+    DeskPrompt.user(spoken = false, toolIndex = DeskToolIndex.text)
+    DeskTools.specs(DeskToolSet.User)
+    ModelFacts.outputTokens("", "")
 }
 
 private fun localDeskBrain(app: MikaApp, conversationId: String, model: ChatModel, judge: ChatModel, via: String?): DeskBrain = LlmBrain(

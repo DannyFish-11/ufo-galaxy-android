@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /** 目录迁移后，系统朗读和云端朗读都只看目录里的选择，旧设置里可能没有模型。 */
 internal fun canReadAloud(settings: VoiceSettingsState, catalog: VoiceCatalogSnapshot): Boolean {
@@ -47,6 +48,7 @@ internal fun canReadAloud(settings: VoiceSettingsState, catalog: VoiceCatalogSna
 internal fun chatViewModel(app: MikaApp): ChatViewModel = with(app) {
         val catalog = VoiceModelEnvironment.get(app).catalog.state
         ReadAloudService.observe(app)
+        appScope.launch(Dispatchers.Default) { com.wangzan101.mika.frontdesk.warmTextDesk() }
         ChatViewModel(
             CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
             taskState.state,
