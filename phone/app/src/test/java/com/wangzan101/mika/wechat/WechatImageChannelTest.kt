@@ -10,6 +10,8 @@ import com.wangzan101.mika.core.run.SendOutcome
 import com.wangzan101.mika.core.cap.wechat.WechatAccount
 import com.wangzan101.mika.core.cap.wechat.WechatApi
 import com.wangzan101.mika.core.workspace.SandboxTree
+import com.wangzan101.mika.i18n.ResFileTexts
+import com.wangzan101.mika.i18n.UiText
 import com.wangzan101.mika.settings.KeyCipher
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +31,8 @@ import java.util.Base64
 import java.util.concurrent.TimeUnit
 
 class WechatImageChannelTest {
+    init { UiText.source = ResFileTexts.chinese }
+
     @get:Rule val tmp = TemporaryFolder()
     private val png = Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPj/HwADAgH/5ncLrgAAAABJRU5ErkJggg==")
     private val cipher = object : KeyCipher {
