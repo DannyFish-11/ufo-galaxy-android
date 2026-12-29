@@ -603,6 +603,9 @@ fun ModelSetupContent(
     val focus = LocalFocusManager.current
     LaunchedEffect(ui.showForm) { if (!ui.showForm) focus.clearFocus() }
     val onPick = actions.pickRole
+    // 手机自带模型装好了或者正在下,也算有模型了
+    val onDeviceChosen = onDevice != null && (onDevice.installed.collectAsState().value ||
+        onDevice.progress.collectAsState(null).value?.phase == com.wangzan101.mika.about.DownloadPhase.Downloading)
     val scrollState = rememberSaveable(saver = androidx.compose.foundation.ScrollState.Saver) {
         androidx.compose.foundation.ScrollState(initial = 0)
     }
@@ -611,7 +614,8 @@ fun ModelSetupContent(
             TopBar(if (onboarding) ModelSetupCopy.TITLE else ModelsCopy.TITLE, MikaIcons.Back, onBack, stringResource(R.string.back))
             Column(Modifier.weight(1f).verticalScroll(scrollState).padding(horizontal = 16.dp)) {
                 if (onboarding) {
-                    PageIntro(ModelSetupCopy.LEAD)
+                    PageIntro(stringResource(R.string.model_setup_optional))
+                    onDevice?.let { OnDeviceSection(it) }
                 }
                 // 上手时先连服务商再选模型;设置里先看用途
                 if (onboarding) {
@@ -672,7 +676,7 @@ fun ModelSetupContent(
             if (onboarding && WindowInsets.ime.getBottom(LocalDensity.current) == 0) {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp)) {
                     ProgressDots(Onboarding.DOTS, Onboarding.dot(OnboardingStep.Model), Modifier.padding(bottom = 14.dp))
-                    MikaButton(ModelSetupCopy.NEXT, actions.next, Modifier.fillMaxWidth().testTag("setup-next"), enabled = ui.canNext)
+                    MikaButton(ModelSetupCopy.NEXT, actions.next, Modifier.fillMaxWidth().testTag("setup-next"), enabled = ui.canNext || onDeviceChosen)
                     // 没有 Key、不想登录也能先进 App:和「下一步」一样往后走,和手机操作那一步的「稍后再说」一个样子
                     MikaButton(
                         stringResource(R.string.phone_later), actions.next, Modifier.fillMaxWidth().testTag("setup-later"),

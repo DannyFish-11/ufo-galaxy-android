@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">Telefondaki model</string>
-    <string name="ondevice_about">İnternet yokken kullanılır · yaklaşık %1$s</string>
-    <string name="ondevice_ready">Yüklü · internet yokken devreye girer</string>
+    <string name="ondevice_about">Anahtar veya internet yokken kullanılır · yaklaşık %1$s</string>
+    <string name="ondevice_ready">Yüklü · anahtar veya internet yokken kullanılır</string>
     <string name="ondevice_no_space">Yeterli alan yok: yaklaşık %1$s gerekli</string>
     <string name="ondevice_failed">İndirilemedi</string>
     <string name="ondevice_delete_title">Telefondaki model silinsin mi?</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">نموذج على الهاتف</string>
-    <string name="ondevice_about">يُستخدم دون إنترنت · نحو %1$s</string>
-    <string name="ondevice_ready">مثبّت · يعمل تلقائيًا عند انقطاع الإنترنت</string>
+    <string name="ondevice_about">يعمل دون مفتاح أو إنترنت · نحو %1$s</string>
+    <string name="ondevice_ready">مثبّت · يُستخدم عند عدم وجود مفتاح أو إنترنت</string>
     <string name="ondevice_no_space">المساحة غير كافية: يلزم نحو %1$s</string>
     <string name="ondevice_failed">تعذّر التنزيل</string>
     <string name="ondevice_delete_title">حذف النموذج من الهاتف؟</string>

@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">跨裝置</string>
     <string name="cross_device_intro">開啟後，手機和電腦上的智慧體是同一段對話。手機照舊自己做事，連不上電腦時自己回答。</string>
+    <string name="cross_device_setup_title">連接電腦</string>
+    <string name="cross_device_setup_lead">選填。連上後，手機和電腦是同一段對話。配對碼和 Tailscale 都可以先不填，以後在設定 › 跨裝置裡再填。</string>
     <string name="cross_device_state_unpaired">尚未配對</string>
     <string name="cross_device_state_connecting">正在連線</string>
     <string name="cross_device_state_connected">已連線（%1$s）</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">自帶內網</string>
     <string name="cross_device_hint_away">想出門也能連：對電腦上的智能體說「我要讓手機出門也能連」，它會請你登入一次 Tailscale（免費）。</string>
     <string name="cross_device_sign_in">和電腦登入同一個帳號，出門也能連。不用裝 Tailscale 的 App。</string>
+    <string name="cross_device_signed_in">Tailscale 已登入。連上電腦後，出門也能用。</string>
     <string name="cross_device_wrong_account">這個帳號裡沒有那台電腦。請用電腦上登入的那個帳號。</string>
     <string name="cross_device_away_ready">出門也能連。</string>
     <string name="cross_device_code">配對碼</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">電腦傳來了檔案</string>
     <string name="cross_device_answer">回答</string>
     <string name="cross_device_offline">連不上電腦，這支手機自己也還沒設定模型。</string>
+    <string name="cross_device_on_phone">這件事手機自己來做。</string>
 </resources>

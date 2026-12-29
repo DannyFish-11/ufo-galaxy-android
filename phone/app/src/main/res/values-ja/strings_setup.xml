@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">こんにちは、Mika です</string>
     <string name="welcome_lead">スマホの中のあなた専用アシスタントです。\nやってほしいことを伝えてください。バックグラウンドで片付けます。</string>
-    <string name="welcome_note">はじめる前に: モデルを設定して、スマホの操作をオンにします。約 3 分かかります。</string>
+    <string name="welcome_note">すぐに始められます。モデル、パソコン、スマホの操作は、今でも後でも設定できます。</string>
     <string name="welcome_start">はじめる</string>
     <string name="welcome_apps">アプリを使う</string>
     <string name="welcome_apps_body">バックグラウンドの画面でタップ、入力、スクロールをするので、あなたの画面は空いたままです</string>
@@ -17,6 +17,7 @@
     <string name="show">表示</string>
     <string name="model_setup_title">モデルを設定</string>
     <string name="model_setup_lead">Mika は、あなたが用意したモデルのサービスで考えます。まずプロバイダーを接続してください。接続するとメインモデルが自動で選ばれます。</string>
+    <string name="model_setup_optional">任意です。スキップして、後で設定から設定できます。より高い性能がほしいときは、自分のモデルプロバイダーを接続してください。接続するとメインモデルが自動で選ばれます。</string>
     <string name="model_setup_onboarding_note">必須なのはメインモデルだけです。ビジョンモデルはあとで大丈夫です。</string>
     <string name="model_kind">API の種類</string>
     <string name="model_base_url">ベース URL</string>

@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">기기 연동</string>
     <string name="cross_device_intro">켜면 휴대전화와 컴퓨터의 에이전트가 같은 대화를 공유합니다. 휴대전화는 그대로 스스로 일하고, 컴퓨터에 연결되지 않으면 스스로 답합니다.</string>
+    <string name="cross_device_setup_title">컴퓨터 연결</string>
+    <string name="cross_device_setup_lead">선택 사항이에요. 연결하면 휴대전화와 컴퓨터가 같은 대화를 공유해요. 페어링 코드와 Tailscale은 건너뛰고 나중에 설정 › 기기 연동에서 입력할 수 있어요.</string>
     <string name="cross_device_state_unpaired">페어링 안 됨</string>
     <string name="cross_device_state_connecting">연결 중</string>
     <string name="cross_device_state_connected">연결됨(%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">전용 네트워크</string>
     <string name="cross_device_hint_away">밖에서도 연결하려면 컴퓨터의 에이전트에게 휴대폰을 밖에서도 연결하고 싶다고 말하세요. Tailscale(무료) 로그인을 안내합니다.</string>
     <string name="cross_device_sign_in">컴퓨터와 같은 계정으로 로그인하면 밖에서도 연결됩니다. Tailscale 앱은 필요 없습니다.</string>
+    <string name="cross_device_signed_in">Tailscale에 로그인했어요. 컴퓨터를 연결하면 밖에서도 쓸 수 있어요.</string>
     <string name="cross_device_wrong_account">그 계정에는 컴퓨터가 없습니다. 컴퓨터에서 쓴 계정으로 로그인하세요.</string>
     <string name="cross_device_away_ready">밖에서도 연결됩니다.</string>
     <string name="cross_device_code">코드</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">컴퓨터에서 보낸 파일</string>
     <string name="cross_device_answer">답하기</string>
     <string name="cross_device_offline">컴퓨터에 연결할 수 없고 이 휴대전화에도 모델이 설정되어 있지 않습니다.</string>
+    <string name="cross_device_on_phone">이 일은 휴대전화가 직접 합니다.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">سلام، من میکا هستم</string>
     <string name="welcome_lead">دستیار شخصی شما در گوشی.\nبگویید چه کاری انجام دهم تا آن را در پس‌زمینه انجام دهم.</string>
-    <string name="welcome_note">پیش از شروع، یک مدل تنظیم کنید و کنترل گوشی را روشن کنید. حدود ۳ دقیقه طول می‌کشد.</string>
+    <string name="welcome_note">همین حالا می‌توانید شروع کنید. مدل، رایانه و کنترل گوشی را می‌توانید اکنون یا بعداً تنظیم کنید.</string>
     <string name="welcome_start">شروع</string>
     <string name="welcome_apps">استفاده از برنامه‌ها</string>
     <string name="welcome_apps_body">لمس، تایپ و پیمایش در صفحه‌ای در پس‌زمینه، بدون اشغال صفحهٔ شما</string>
@@ -17,6 +17,7 @@
     <string name="show">نمایش</string>
     <string name="model_setup_title">تنظیم مدل</string>
     <string name="model_setup_lead">میکا با سرویس مدل شما فکر می‌کند. ابتدا یک ارائه‌دهنده متصل کنید؛ پس از اتصال، مدل اصلی خودکار انتخاب می‌شود.</string>
+    <string name="model_setup_optional">اختیاری است. می‌توانید رد شوید و بعداً در تنظیمات انجامش دهید. برای نتیجهٔ بهتر، ارائه‌دهندهٔ مدل خودتان را متصل کنید؛ مدل اصلی خودکار انتخاب می‌شود.</string>
     <string name="model_setup_onboarding_note">فقط مدل اصلی لازم است؛ مدل بینایی را می‌توانید بعداً تنظیم کنید.</string>
     <string name="model_kind">نوع API</string>
     <string name="model_base_url">نشانی پایه</string>

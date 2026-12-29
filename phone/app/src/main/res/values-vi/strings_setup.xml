@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Xin chào, tôi là Mika</string>
     <string name="welcome_lead">Trợ lý cá nhân trên điện thoại của bạn.\nCứ nói việc cần làm, tôi sẽ xử lý ở chế độ nền.</string>
-    <string name="welcome_note">Trước khi bắt đầu: thiết lập một mô hình và bật điều khiển điện thoại. Khoảng 3 phút.</string>
+    <string name="welcome_note">Bạn có thể bắt đầu ngay. Mô hình, máy tính và điều khiển điện thoại có thể thiết lập bây giờ hoặc sau này.</string>
     <string name="welcome_start">Bắt đầu</string>
     <string name="welcome_apps">Dùng ứng dụng</string>
     <string name="welcome_apps_body">Nhấn, nhập và cuộn trên màn hình nền, để màn hình của bạn luôn trống</string>
@@ -17,6 +17,7 @@
     <string name="show">Hiện</string>
     <string name="model_setup_title">Thiết lập mô hình</string>
     <string name="model_setup_lead">Mika suy nghĩ bằng dịch vụ mô hình của chính bạn. Kết nối một nhà cung cấp trước; khi đã kết nối, mô hình chính sẽ được chọn tự động.</string>
+    <string name="model_setup_optional">Không bắt buộc. Bạn có thể bỏ qua và thiết lập sau trong Cài đặt. Để có kết quả tốt hơn, hãy kết nối nhà cung cấp mô hình của riêng bạn; mô hình chính sẽ được chọn tự động.</string>
     <string name="model_setup_onboarding_note">Chỉ mô hình chính là bắt buộc; mô hình thị giác có thể để sau.</string>
     <string name="model_kind">Loại API</string>
     <string name="model_base_url">URL cơ sở</string>

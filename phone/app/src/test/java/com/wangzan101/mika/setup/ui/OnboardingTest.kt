@@ -5,14 +5,15 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class OnboardingTest {
-    private fun inputs(hasMain: Boolean = false, modelDone: Boolean = false, phoneNeeded: Boolean = true, phoneSeen: Boolean = false) =
-        Onboarding.Inputs(hasMain, modelDone, phoneNeeded, phoneSeen)
+    private fun inputs(hasMain: Boolean = false, modelDone: Boolean = false, phoneNeeded: Boolean = true, phoneSeen: Boolean = false, paired: Boolean = false) =
+        Onboarding.Inputs(hasMain, modelDone, phoneNeeded, phoneSeen, paired)
 
-    @Test fun freshInstallStartsWithWelcomeThenModelThenPhone() {
+    @Test fun freshInstallGoesWelcomeModelComputerPhone() {
         val i = inputs()
         assertEquals(OnboardingStep.Welcome, Onboarding.start(i))
         assertEquals(OnboardingStep.Model, Onboarding.next(OnboardingStep.Welcome, i))
-        assertEquals(OnboardingStep.Phone, Onboarding.next(OnboardingStep.Model, i))
+        assertEquals(OnboardingStep.Computer, Onboarding.next(OnboardingStep.Model, i))
+        assertEquals(OnboardingStep.Phone, Onboarding.next(OnboardingStep.Computer, i))
         assertNull(Onboarding.next(OnboardingStep.Phone, i))
     }
 
@@ -28,11 +29,16 @@ class OnboardingTest {
     }
 
     @Test fun phoneStepSkippedWhenReadyOrSeen() {
-        assertNull(Onboarding.next(OnboardingStep.Model, inputs(phoneNeeded = false)))
-        assertNull(Onboarding.next(OnboardingStep.Model, inputs(phoneSeen = true)))
+        assertNull(Onboarding.next(OnboardingStep.Computer, inputs(phoneNeeded = false)))
+        assertNull(Onboarding.next(OnboardingStep.Computer, inputs(phoneSeen = true)))
+    }
+
+    @Test fun computerStepSkippedWhenAlreadyPaired() {
+        assertEquals(OnboardingStep.Phone, Onboarding.next(OnboardingStep.Model, inputs(paired = true)))
+        assertNull(Onboarding.next(OnboardingStep.Model, inputs(paired = true, phoneSeen = true)))
     }
 
     @Test fun dotsFollowSteps() {
-        assertEquals(listOf(0, 1, 2), OnboardingStep.entries.map(Onboarding::dot))
+        assertEquals((0 until Onboarding.DOTS).toList(), OnboardingStep.entries.map(Onboarding::dot))
     }
 }

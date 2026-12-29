@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">端末内モデル</string>
-    <string name="ondevice_about">オフライン時に使用 · 約 %1$s</string>
-    <string name="ondevice_ready">準備完了。オフライン時に自動で切り替わります</string>
+    <string name="ondevice_about">キーなし・オフラインで使用 · 約 %1$s</string>
+    <string name="ondevice_ready">準備完了。キーがないときやオフライン時に使います</string>
     <string name="ondevice_no_space">空き容量が足りません（約 %1$s 必要）</string>
     <string name="ondevice_failed">ダウンロードできませんでした</string>
     <string name="ondevice_delete_title">端末内モデルを削除しますか？</string>

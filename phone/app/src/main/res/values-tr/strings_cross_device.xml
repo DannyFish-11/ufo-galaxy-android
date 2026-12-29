@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Cihazlar arası</string>
     <string name="cross_device_intro">Açıkken telefon ve bilgisayarındaki ajan tek bir sohbeti paylaşır. Telefon kendi işini yapmayı sürdürür, bilgisayara ulaşamadığında kendisi yanıt verir.</string>
+    <string name="cross_device_setup_title">Bilgisayarınızı bağlayın</string>
+    <string name="cross_device_setup_lead">İsteğe bağlı. Bağlandığında telefon ve bilgisayar aynı konuşmayı paylaşır. Eşleştirme kodunu ve Tailscale’i atlayıp daha sonra Ayarlar › Cihazlar arası bölümünden doldurabilirsiniz.</string>
     <string name="cross_device_state_unpaired">Eşlenmedi</string>
     <string name="cross_device_state_connecting">Bağlanıyor</string>
     <string name="cross_device_state_connected">Bağlandı (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">özel ağ</string>
     <string name="cross_device_hint_away">Dışarıdayken bağlanmak için bilgisayardaki ajana telefonunun dışarıdan da bağlanmasını istediğini söyle. Tailscale’e (ücretsiz) giriş yapmanı isteyecek.</string>
     <string name="cross_device_sign_in">Bilgisayardakiyle aynı hesabı kullan, telefon dışarıdayken de bağlansın. Tailscale uygulaması gerekmez.</string>
+    <string name="cross_device_signed_in">Tailscale’e giriş yapıldı. Bilgisayarınız bağlandığında dışarıdayken de çalışır.</string>
     <string name="cross_device_wrong_account">Bilgisayar bu hesapta değil. Bilgisayarda kullanılan hesapla giriş yap.</string>
     <string name="cross_device_away_ready">Dışarıdayken de bağlanır.</string>
     <string name="cross_device_code">Kod</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">Bilgisayarından dosya</string>
     <string name="cross_device_answer">Yanıtla</string>
     <string name="cross_device_offline">Bilgisayara ulaşılamıyor ve bu telefonda kendi modeli ayarlanmamış.</string>
+    <string name="cross_device_on_phone">Bunu telefon kendisi yapıyor.</string>
 </resources>

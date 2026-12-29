@@ -9,7 +9,7 @@
 |---|---|
 | 手机自己的模型:没网、或没配别的模型时,聊天和操作手机都由它来。只在连不上时才换过去,密钥错、额度用完不换;网络回来自动换回 | `core/agent/ondevice/`、`Failover`、`ModelCaller`、`RetryingChatModel`;App 侧 `ondevice/`、模型页的一行 |
 | 推理程序 `llama-server` 在打包时从钉死版本的 llama.cpp 编出来 | `app/llama-server.gradle`(旧手机端也引用它) |
-| 跨设备:和配过对的电脑保持一条连接,两边是同一段对话;电脑交来的整件事由手机自己的智能体做,电脑要人点头时手机上弹通知。先走局域网,不通再走 App 自带的内网(免费的 Tailscale 账号登录一次,或自己的 Headscale;不装它的 App、不占 VPN);断着的时候手机自己答,连上后把那几句交过去 | `crossdevice/`(连接 `CrossDevice`、手机这一侧 `PhoneCenterHost`、前台 `CenterBrain`)、胶囊菜单的 `ArcItem.CrossDevice`、设置里的一行。协议和传输用仓库根的 `shared-protocol`、`shared-transport`,和旧手机端、手表是同一份 |
+| 跨设备:和配过对的电脑保持一条连接,两边是同一段对话;电脑交来的整件事由手机自己的智能体做,电脑要人点头时手机上弹通知。先走局域网,不通再走 App 自带的内网(免费的 Tailscale 账号登录一次,或自己的 Headscale;不装它的 App、不占 VPN);断着的时候手机自己答,连上后把那几句交过去。手机单独就能做完的事(轻量模型看意思判断,提示词 `roles/desk_phone_alone.md`),话照样到电脑,事当场在手机上做,做完的结果马上交过去;电脑已经动手的归电脑。主界面右下角的按钮点一下就接上或断开 | `crossdevice/`(连接 `CrossDevice`、手机这一侧 `PhoneCenterHost`、前台 `CenterBrain`、判断 `AloneJudge`)、主界面的 `CrossDeviceButton`、引导里的一步、胶囊菜单的 `ArcItem.CrossDevice`、设置里的一行。协议和传输用仓库根的 `shared-protocol`、`shared-transport`,和旧手机端、手表是同一份 |
 | 付款、打电话、卸载清空默认先问人 | `ApprovalStore` |
 | 应用编号 `com.ufo.galaxy.phone`、名字 Galaxy,和旧手机端并排装 | `app/build.gradle.kts` |
 | 更新和反馈指向我们自己的仓库,不会把原版当更新装上来;离线语音包仍用原项目发布的 | `MikaLinks`、`DownloadUrls` |

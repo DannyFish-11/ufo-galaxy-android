@@ -51,6 +51,9 @@ class BridgeAgentRuntime(
         /** 同上,带着它答的是哪一句([ask] 给的编号;中心主动说的是空串)。 */
         fun onReply(text: String, success: Boolean, inReplyTo: String) = onReply(text, success)
 
+        /** 中心把 [ask] 编号为 [inReplyTo] 的那一句让给手机自己做([take]),不会再回答它。 */
+        fun onTaken(inReplyTo: String) = Unit
+
         /**
          * 中心说的一句进度(对话下行带 `progress: true`,如「这一步要你点头才做:…已在电脑面板上问你」):
          * 显示成状态,不结束「正在处理」、不当最终回答(V2 `docs/DEVICE_CLIENT_REQUIREMENTS.md` A3)。
@@ -115,6 +118,19 @@ class BridgeAgentRuntime(
         if (installed) emit(A2A.Kind.CONVERSATION, buildJsonObject { put("stop", asked); put("role", "user") })
     }
 
+    /**
+     * [ask] 给的编号为 [asked] 的那一句手机自己就能做:请中心让给它。中心还没动手才让([Host.onTaken]),
+     * 已经动手的(和旧版中心)不作声,照常等它的回答。
+     */
+    fun take(asked: String) {
+        if (installed) emit(A2A.Kind.CONVERSATION, buildJsonObject { put("take", asked); put("role", "user") })
+    }
+
+    /** 手机上有了中心还没听过的话(自己做完的结果):现在就交过去,不等人说下一句。 */
+    fun catchUp() {
+        if (installed) host.handoffContext(resumed = true)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it) }
+    }
+
     /** 要关跨设备:请中心交还上下文。没装桥接 Agent 时返回 false。 */
     fun requestReturn(): Boolean {
         if (!installed) return false
@@ -173,6 +189,7 @@ class BridgeAgentRuntime(
                 val text = str(env.body, "text")
                 val progress = (env.body["progress"] as? JsonPrimitive)?.booleanOrNull == true
                 when {
+                    (env.body["taken"] as? JsonPrimitive)?.booleanOrNull == true -> host.onTaken(str(env.body, "in_reply_to"))
                     text.isEmpty() -> Unit
                     progress -> host.onProgress(text, str(env.body, "in_reply_to"))
                     else -> host.onReply(text, (env.body["success"] as? JsonPrimitive)?.booleanOrNull ?: true, str(env.body, "in_reply_to"))

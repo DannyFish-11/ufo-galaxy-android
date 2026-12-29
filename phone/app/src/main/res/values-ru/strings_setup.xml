@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Привет, я Mika</string>
     <string name="welcome_lead">Ваш личный помощник в телефоне.\nСкажите, что нужно сделать, и я выполню это в фоне.</string>
-    <string name="welcome_note">Прежде чем начать: настройте модель и включите управление телефоном. Это займёт около 3 минут.</string>
+    <string name="welcome_note">Можно начать сразу. Модель, компьютер и управление телефоном настраиваются сейчас или позже.</string>
     <string name="welcome_start">Начать</string>
     <string name="welcome_apps">Работа с приложениями</string>
     <string name="welcome_apps_body">Нажимает, вводит текст и прокручивает на фоновом экране, не занимая ваш</string>
@@ -17,6 +17,7 @@
     <string name="show">Показать</string>
     <string name="model_setup_title">Настройка модели</string>
     <string name="model_setup_lead">Mika думает с помощью вашего собственного сервиса моделей. Сначала подключите провайдера — основная модель выберется автоматически.</string>
+    <string name="model_setup_optional">Необязательно. Можно пропустить и настроить позже в настройках. Для лучших результатов подключите своего провайдера моделей — основная модель выберется автоматически.</string>
     <string name="model_setup_onboarding_note">Обязательна только основная модель; зрительную можно настроить позже.</string>
     <string name="model_kind">Тип API</string>
     <string name="model_base_url">Базовый URL</string>

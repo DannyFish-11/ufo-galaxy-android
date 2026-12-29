@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">Mô hình trên máy</string>
-    <string name="ondevice_about">Dùng khi không có mạng · khoảng %1$s</string>
-    <string name="ondevice_ready">Đã cài · tự dùng khi không có mạng</string>
+    <string name="ondevice_about">Dùng khi không có khóa hoặc không có mạng · khoảng %1$s</string>
+    <string name="ondevice_ready">Đã cài · dùng khi không có khóa hoặc không có mạng</string>
     <string name="ondevice_no_space">Không đủ dung lượng: cần khoảng %1$s</string>
     <string name="ondevice_failed">Không tải được</string>
     <string name="ondevice_delete_title">Xóa mô hình trên máy?</string>

@@ -129,6 +129,7 @@ import com.wangzan101.mika.memory.ui.MemoryPart
 import com.wangzan101.mika.settings.ui.Fix
 import com.wangzan101.mika.settings.ui.PersonaScreen
 import com.wangzan101.mika.settings.ui.PhoneSetupScreen
+import com.wangzan101.mika.crossdevice.ui.CrossDeviceSetupScreen
 import com.wangzan101.mika.settings.ui.SettingsPage
 import com.wangzan101.mika.settings.ui.SettingsModelRoute
 import com.wangzan101.mika.settings.ui.SettingsScreen
@@ -782,13 +783,14 @@ private fun MikaRoot(
             onTeachOpened()
         }
     }
-    // 第一次打开:欢迎 → 配置模型 → 手机操作;配过模型的跳过前两步,手机操作已就绪或看过引导的跳过最后一步
+    // 第一次打开:欢迎 → 配置模型 → 连接电脑 → 手机操作;配过模型的跳过前三步,手机操作已就绪或看过引导的跳过最后一步
     val onboardingState = remember { OnboardingState(context) }
     fun onboardingInputs() = Onboarding.Inputs(
         hasMainModel = store.roles.value.hasMain,
         modelSetupDone = onboardingState.modelSetupDone(),
         phoneNeeded = status.builtinShell != BuiltinShellStatus.Running && status.sdkInt >= Prerequisites.MIN_SDK,
         phoneGuideSeen = phoneSetup.guideSeen(),
+        computerPaired = app.crossDevice.paired(),
     )
     fun goOnboarding(step: OnboardingStep?) {
         onboarding = step
@@ -796,6 +798,7 @@ private fun MikaRoot(
             // 上手的每一步都直接放在对话页上面一层,做完回到对话页
             OnboardingStep.Welcome -> nav.show(Route.Welcome)
             OnboardingStep.Model -> nav.show(Route.ModelSetup)
+            OnboardingStep.Computer -> nav.show(Route.ComputerSetup)
             OnboardingStep.Phone -> { setupRepair = false; nav.show(Route.PhoneSetup) }
             null -> nav.reset()
         }
@@ -834,6 +837,9 @@ private fun MikaRoot(
         Route.PhoneSetup -> PhoneSetupScreen(status, setupRepair, onFix, onboarding = onboarding == OnboardingStep.Phone) {
             phoneSetup.markGuideSeen()
             if (onboarding == OnboardingStep.Phone) goOnboarding(null) else nav.back()
+        }
+        Route.ComputerSetup -> CrossDeviceSetupScreen(app, onBack = { goOnboarding(OnboardingStep.Model) }) {
+            goOnboarding(Onboarding.next(OnboardingStep.Computer, onboardingInputs()))
         }
         Route.Welcome -> WelcomeScreen { goOnboarding(OnboardingStep.Model) }
         Route.ModelSetup -> {
@@ -876,6 +882,13 @@ private fun MikaRoot(
                             onOpenDrawer = openDrawer,
                             openSettings = { nav.push(Route.Settings) },
                             openUsage = { nav.push(Route.Usage) },
+                            crossDevice = app.crossDevice.state.collectAsState().value,
+                            onCrossDevice = {
+                                app.tapCrossDevice {
+                                    settingsOpen = SettingsPage.CrossDevice
+                                    nav.push(Route.Settings)
+                                }
+                            },
                             onOpenBrowser = { nav.push(Route.Browser) },
                             openRun = { runId = it; nav.push(Route.Run) },
                             phoneSetupNeed = (if (status.builtinShell != BuiltinShellStatus.Running) phoneSetupNeed else null),

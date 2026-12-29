@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Lintas perangkat</string>
     <string name="cross_device_intro">Saat aktif, ponsel dan agen di komputer berbagi satu percakapan. Ponsel tetap mengerjakan tugasnya sendiri dan menjawab sendiri saat komputer tidak terjangkau.</string>
+    <string name="cross_device_setup_title">Hubungkan komputer</string>
+    <string name="cross_device_setup_lead">Opsional. Setelah terhubung, ponsel dan komputer berbagi satu percakapan. Kode penyandingan dan Tailscale bisa dilewati dan diisi nanti di Setelan › Lintas perangkat.</string>
     <string name="cross_device_state_unpaired">Belum dipasangkan</string>
     <string name="cross_device_state_connecting">Menghubungkan</string>
     <string name="cross_device_state_connected">Terhubung (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">jaringan pribadi</string>
     <string name="cross_device_hint_away">Untuk terhubung dari luar rumah, beri tahu agen di komputer bahwa Anda ingin ponsel bisa terhubung dari luar. Agen akan meminta Anda masuk ke Tailscale (gratis).</string>
     <string name="cross_device_sign_in">Gunakan akun yang sama dengan di komputer, dan ponsel ini juga terhubung dari luar rumah. Tidak perlu aplikasi Tailscale.</string>
+    <string name="cross_device_signed_in">Sudah masuk ke Tailscale. Setelah komputer terhubung, bisa juga dipakai dari luar rumah.</string>
     <string name="cross_device_wrong_account">Komputer tidak ada di akun itu. Masuk dengan akun yang dipakai di komputer.</string>
     <string name="cross_device_away_ready">Juga terhubung dari luar rumah.</string>
     <string name="cross_device_code">Kode</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">File dari komputer Anda</string>
     <string name="cross_device_answer">Jawab</string>
     <string name="cross_device_offline">Komputer tidak terjangkau dan ponsel ini belum punya model sendiri.</string>
+    <string name="cross_device_on_phone">Ponsel mengerjakan ini sendiri.</string>
 </resources>

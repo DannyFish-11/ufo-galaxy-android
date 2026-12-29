@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">ئۈسكۈنىلەر ئارا</string>
     <string name="cross_device_intro">ئاچقاندا، تېلېفون بىلەن كومپيۇتېردىكى ۋاكالەتچى بىر سۆھبەتنى ئورتاق ئىشلىتىدۇ. تېلېفون ئۆز ئىشىنى يەنىلا ئۆزى قىلىدۇ، كومپيۇتېرغا ئۇلىنالمىسا ئۆزى جاۋاب بېرىدۇ.</string>
+    <string name="cross_device_setup_title">كومپيۇتېرغا ئۇلاش</string>
+    <string name="cross_device_setup_lead">ئىختىيارىي. ئۇلانغاندىن كېيىن تېلېفون بىلەن كومپيۇتېر بىر سۆھبەتنى ئورتاق ئىشلىتىدۇ. جۈپلەش كودى ۋە Tailscale نى ئاتلاپ ئۆتۈپ، كېيىن تەڭشەك › ئۈسكۈنىلەر ئارا دىن تولدۇرسىڭىز بولىدۇ.</string>
     <string name="cross_device_state_unpaired">تېخى جۈپلەنمىگەن</string>
     <string name="cross_device_state_connecting">ئۇلىنىۋاتىدۇ</string>
     <string name="cross_device_state_connected">ئۇلاندى (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">خۇسۇسىي تور</string>
     <string name="cross_device_hint_away">سىرتتىمۇ ئۇلىنىش ئۈچۈن كومپيۇتېردىكى ۋاكالەتچىگە «تېلېفونۇم سىرتتىنمۇ ئۇلانسۇن» دەڭ. ئۇ سىزدىن Tailscale غا (ھەقسىز) كىرىشنى سورايدۇ.</string>
     <string name="cross_device_sign_in">كومپيۇتېردىكى بىلەن ئوخشاش ھېساباتتا كىرسىڭىز، بۇ تېلېفون سىرتتىمۇ ئۇلىنىدۇ. Tailscale ئەپى كېرەك ئەمەس.</string>
+    <string name="cross_device_signed_in">Tailscale غا كىردىڭىز. كومپيۇتېر ئۇلانغاندىن كېيىن سىرتتىمۇ ئىشلىتەلەيسىز.</string>
     <string name="cross_device_wrong_account">بۇ ھېساباتتا ئۇ كومپيۇتېر يوق. كومپيۇتېردا ئىشلىتىلگەن ھېساباتتا كىرىڭ.</string>
     <string name="cross_device_away_ready">سىرتتىمۇ ئۇلىنىدۇ.</string>
     <string name="cross_device_code">كود</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">كومپيۇتېرىڭىزدىن كەلگەن ھۆججەت</string>
     <string name="cross_device_answer">جاۋاب بېرىش</string>
     <string name="cross_device_offline">كومپيۇتېرغا ئۇلىنالمىدى، بۇ تېلېفوندا ئۆزىنىڭ مودېلىمۇ تەڭشەلمىگەن.</string>
+    <string name="cross_device_on_phone">بۇ ئىشنى تېلېفون ئۆزى قىلىۋاتىدۇ.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Hai, saya Mika</string>
     <string name="welcome_lead">Asisten pribadi di ponsel Anda.\nBilang saja apa yang harus dikerjakan, dan saya selesaikan di latar belakang.</string>
-    <string name="welcome_note">Sebelum mulai: atur model dan aktifkan kontrol ponsel. Sekitar 3 menit.</string>
+    <string name="welcome_note">Anda bisa langsung mulai. Model, komputer, dan kontrol ponsel bisa diatur sekarang atau nanti.</string>
     <string name="welcome_start">Mulai</string>
     <string name="welcome_apps">Pakai aplikasi</string>
     <string name="welcome_apps_body">Mengetuk, mengetik, dan menggulir di layar latar belakang, sehingga layar Anda tetap bebas</string>
@@ -17,6 +17,7 @@
     <string name="show">Tampilkan</string>
     <string name="model_setup_title">Atur model</string>
     <string name="model_setup_lead">Mika berpikir dengan layanan model Anda sendiri. Hubungkan penyedia dulu; setelah terhubung, model utama dipilih otomatis.</string>
+    <string name="model_setup_optional">Opsional. Anda bisa melewatinya dan mengaturnya nanti di Setelan. Untuk hasil lebih baik, hubungkan penyedia model Anda sendiri; model utama dipilih otomatis.</string>
     <string name="model_setup_onboarding_note">Hanya model utama yang wajib; model visual bisa menyusul.</string>
     <string name="model_kind">Jenis API</string>
     <string name="model_base_url">URL dasar</string>

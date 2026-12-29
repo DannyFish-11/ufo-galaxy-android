@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Cross-device</string>
     <string name="cross_device_intro">When this is on, your phone and the agent on your computer share one conversation. The phone still does its own work, and answers by itself when the computer is out of reach.</string>
+    <string name="cross_device_setup_title">Connect your computer</string>
+    <string name="cross_device_setup_lead">Optional. Once connected, the phone and the computer share one conversation. You can skip the pairing code and Tailscale and fill them in later in Settings › Cross-device.</string>
     <string name="cross_device_state_unpaired">Not paired</string>
     <string name="cross_device_state_connecting">Connecting</string>
     <string name="cross_device_state_connected">Connected (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">private network</string>
     <string name="cross_device_hint_away">To connect away from home, tell the agent on your computer that you want your phone to reach it from outside. It will ask you to sign in to Tailscale (free).</string>
     <string name="cross_device_sign_in">Use the same account as on the computer, and this phone connects away from home too. No Tailscale app needed.</string>
+    <string name="cross_device_signed_in">Signed in to Tailscale. Once your computer is connected, it also works away from home.</string>
     <string name="cross_device_wrong_account">The computer is not in that account. Sign in with the account used on the computer.</string>
     <string name="cross_device_away_ready">Also connects away from home.</string>
     <string name="cross_device_code">Code</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">File from your computer</string>
     <string name="cross_device_answer">Answer</string>
     <string name="cross_device_offline">The computer is out of reach, and this phone has no model of its own set up.</string>
+    <string name="cross_device_on_phone">The phone is doing this itself.</string>
 </resources>

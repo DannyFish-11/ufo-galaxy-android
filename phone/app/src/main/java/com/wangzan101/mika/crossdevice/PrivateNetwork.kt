@@ -29,7 +29,7 @@ class PrivateNetwork(
     private val waitMs: Long = JOIN_WAIT_MS,
 ) : Tunnel {
     @Volatile private var target = ""
-    private val node = node { store.account()?.network.let { TailscaleNode.Dial(target, it?.controlUrl.orEmpty(), it?.key) } }
+    private val node = node { store.account()?.network.let { TailscaleNode.Dial(target, it?.controlUrl ?: OFFICIAL, it?.key) } }
 
     /** 正等人在浏览器里登录:这时别的都不去停它、也不去用它。 */
     @Volatile private var signingIn = false
@@ -102,6 +102,8 @@ class PrivateNetwork(
     }
 
     companion object {
+        /** Tailscale 官方的会合服务器:还没连过电脑就先登录时用它;连上以后以电脑说的为准。 */
+        const val OFFICIAL = "https://controlplane.tailscale.com"
         private const val JOIN_WAIT_MS = 45_000L
 
         /** 安装包里没有这台手机能用的程序(不是 arm64)时为 null。 */

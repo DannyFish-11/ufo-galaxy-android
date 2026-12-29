@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">تېلېفوندىكى مودېل</string>
-    <string name="ondevice_about">تور يوق چاغدا ئىشلىتىلىدۇ · تەخمىنەن %1$s</string>
-    <string name="ondevice_ready">ئورنىتىلدى · تور يوق چاغدا ئۆزلۈكىدىن ئىشلەيدۇ</string>
+    <string name="ondevice_about">ئاچقۇچ ياكى تور يوق چاغدا ئىشلىتىلىدۇ · تەخمىنەن %1$s</string>
+    <string name="ondevice_ready">ئورنىتىلدى · ئاچقۇچ ياكى تور يوق چاغدا ئىشلىتىلىدۇ</string>
     <string name="ondevice_no_space">بوشلۇق يېتەرلىك ئەمەس: تەخمىنەن %1$s كېرەك</string>
     <string name="ondevice_failed">چۈشۈرەلمىدى</string>
     <string name="ondevice_delete_title">تېلېفوندىكى مودېلنى ئۆچۈرەمسىز؟</string>

@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Связь устройств</string>
     <string name="cross_device_intro">Когда функция включена, телефон и агент на компьютере ведут один общий разговор. Телефон по-прежнему работает сам и сам отвечает, если компьютер недоступен.</string>
+    <string name="cross_device_setup_title">Подключите компьютер</string>
+    <string name="cross_device_setup_lead">Необязательно. После подключения у телефона и компьютера общий разговор. Код сопряжения и Tailscale можно пропустить и заполнить позже: Настройки › Связь устройств.</string>
     <string name="cross_device_state_unpaired">Не сопряжено</string>
     <string name="cross_device_state_connecting">Подключение</string>
     <string name="cross_device_state_connected">Подключено (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">частная сеть</string>
     <string name="cross_device_hint_away">Чтобы подключаться вне дома, скажите агенту на компьютере, что телефон должен подключаться и извне. Он попросит войти в Tailscale (бесплатно).</string>
     <string name="cross_device_sign_in">Войдите в тот же аккаунт, что и на компьютере, и телефон будет подключаться и вне дома. Приложение Tailscale не нужно.</string>
+    <string name="cross_device_signed_in">Вход в Tailscale выполнен. Когда компьютер подключится, всё будет работать и вне дома.</string>
     <string name="cross_device_wrong_account">В этом аккаунте нет компьютера. Войдите в аккаунт, который используется на компьютере.</string>
     <string name="cross_device_away_ready">Подключается и вне дома.</string>
     <string name="cross_device_code">Код</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">Файл с вашего компьютера</string>
     <string name="cross_device_answer">Ответить</string>
     <string name="cross_device_offline">Компьютер недоступен, а на этом телефоне не настроена своя модель.</string>
+    <string name="cross_device_on_phone">Это телефон делает сам.</string>
 </resources>

@@ -5,7 +5,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
-import com.wangzan101.mika.crossdevice.CrossDeviceState
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.miniapp.MiniAppActivity
 import com.wangzan101.mika.miniapp.MiniApps
@@ -233,10 +232,7 @@ internal fun CapsuleController.onArcItem(item: ArcItem) {
         }
         // 还没看的结果:胶囊已不在说它,直接开那件事所在对话的卡片(回答已记在对话里)
         is ArcItem.Result -> launchCard { showResult(item.conversationId) }
-        is ArcItem.CrossDevice -> when (item.state) {
-            CrossDeviceState.NotPaired, CrossDeviceState.NeedsPairing -> openCrossDevice()
-            else -> (context.applicationContext as MikaApp).toggleCrossDevice()
-        }
+        is ArcItem.CrossDevice -> (context.applicationContext as MikaApp).tapCrossDevice(::openCrossDevice)
         ArcItem.Hide -> actions.hideCapsule()
         is ArcItem.Slot -> when (item.slot.entry) {
             // 截屏放进卡片预览,等你说要问什么(截之前浮层照旧藏起来)

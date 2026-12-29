@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">デバイス連携</string>
     <string name="cross_device_intro">オンにすると、スマホとパソコンのエージェントが同じ会話を共有します。スマホは今までどおり自分で作業し、パソコンにつながらないときは自分で答えます。</string>
+    <string name="cross_device_setup_title">パソコンに接続</string>
+    <string name="cross_device_setup_lead">任意です。接続すると、スマホとパソコンで同じ会話を共有します。ペアリングコードも Tailscale もスキップでき、後で「設定 › デバイス連携」から入力できます。</string>
     <string name="cross_device_state_unpaired">未ペアリング</string>
     <string name="cross_device_state_connecting">接続中</string>
     <string name="cross_device_state_connected">接続済み（%1$s）</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">専用ネットワーク</string>
     <string name="cross_device_hint_away">外出先からも接続するには、パソコンのエージェントに「外からもスマホでつなぎたい」と伝えてください。Tailscale（無料）へのログインを案内します。</string>
     <string name="cross_device_sign_in">パソコンと同じアカウントでログインすると、外出先からも接続できます。Tailscale アプリは不要です。</string>
+    <string name="cross_device_signed_in">Tailscale にログイン済みです。パソコンに接続すると、外出先でも使えます。</string>
     <string name="cross_device_wrong_account">そのアカウントにパソコンがありません。パソコンで使ったアカウントでログインしてください。</string>
     <string name="cross_device_away_ready">外出先からも接続できます。</string>
     <string name="cross_device_code">コード</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">パソコンからファイルが届きました</string>
     <string name="cross_device_answer">回答</string>
     <string name="cross_device_offline">パソコンにつながらず、このスマホにもモデルが設定されていません。</string>
+    <string name="cross_device_on_phone">これはスマホ自身が進めます。</string>
 </resources>

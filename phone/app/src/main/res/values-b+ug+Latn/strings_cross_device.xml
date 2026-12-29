@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Üsküniler ara</string>
     <string name="cross_device_intro">Achqanda, téléfon bilen kompyutérdiki wakaletchi bir söhbetni ortaq ishlitidu. Téléfon öz ishini yenila özi qilidu, kompyutérgha ulinalmisa özi jawab béridu.</string>
+    <string name="cross_device_setup_title">Kompyutërgha ulash</string>
+    <string name="cross_device_setup_lead">Ixtiyariy. Ulanghandin këyin tëlëfon bilen kompyutër bir söhbetni ortaq ishlitidu. Jüplesh kodi we Tailscale ni atlap ötüp, këyin tengshek › Üsküniler ara din toldursingiz bolidu.</string>
     <string name="cross_device_state_unpaired">Téxi jüplenmigen</string>
     <string name="cross_device_state_connecting">Uliniwatidu</string>
     <string name="cross_device_state_connected">Ulandi (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">xususiy tor</string>
     <string name="cross_device_hint_away">Sirttimu ulinish üchün kompyutérdiki wakaletchige «téléfonum sirttinmu ulansun» deng. U sizdin Tailscale gha (heqsiz) kirishni soraydu.</string>
     <string name="cross_device_sign_in">Kompyutérdiki bilen oxshash hésabatta kirsingiz, bu téléfon sirttimu ulinidu. Tailscale epi kérek emes.</string>
+    <string name="cross_device_signed_in">Tailscale gha kirdingiz. Kompyutër ulanghandin këyin sirttimu ishliteleysiz.</string>
     <string name="cross_device_wrong_account">Bu hésabatta u kompyutér yoq. Kompyutérda ishlitilgen hésabatta kiring.</string>
     <string name="cross_device_away_ready">Sirttimu ulinidu.</string>
     <string name="cross_device_code">Kod</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">Kompyutéringizdin kelgen höjjet</string>
     <string name="cross_device_answer">Jawab bérish</string>
     <string name="cross_device_offline">Kompyutérgha ulinalmidi, bu téléfonda özining modélimu tengshelmigen.</string>
+    <string name="cross_device_on_phone">Bu ishni téléfon özi qiliwatidu.</string>
 </resources>

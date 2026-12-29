@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">مدل روی گوشی</string>
-    <string name="ondevice_about">بدون اینترنت به کار می‌رود · حدود %1$s</string>
-    <string name="ondevice_ready">نصب شده · وقتی اینترنت نباشد خودکار به کار می‌افتد</string>
+    <string name="ondevice_about">بدون کلید یا اینترنت به کار می‌رود · حدود %1$s</string>
+    <string name="ondevice_ready">نصب شده · وقتی کلید یا اینترنت نباشد به کار می‌رود</string>
     <string name="ondevice_no_space">فضا کافی نیست: حدود %1$s لازم است</string>
     <string name="ondevice_failed">دانلود نشد</string>
     <string name="ondevice_delete_title">مدل روی گوشی حذف شود؟</string>

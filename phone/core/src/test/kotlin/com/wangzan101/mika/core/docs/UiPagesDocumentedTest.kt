@@ -71,6 +71,7 @@ class UiPagesDocumentedTest {
 
         /** 文档里不写类名、用这个说法指它的页面。 */
         private val NAMED = mapOf(
+            "ComputerSetup" to "CrossDeviceSetupScreen",
             "RealtimeVoice" to "实时语音",
             "MiniAppImportActivity" to "小应用",
             "MikaAssistActivity" to "默认数字助理",

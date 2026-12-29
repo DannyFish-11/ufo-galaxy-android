@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">ياخشىمۇسىز، مەن مۇكا</string>
     <string name="welcome_lead">تېلېفونىڭىزدىكى شەخسىي ياردەمچى.\nنېمە قىلىدىغانلىقىڭىزنى ئېيتسىڭىز، ئارقا سۇپىدا سىزنىڭ ئورنىڭىزدا پۈتتۈرىمەن.</string>
-    <string name="welcome_note">باشلاشتىن بۇرۇن بىر مودېل سەپلەش ۋە تېلېفون مەشغۇلاتىنى ئېچىش كېرەك، تەخمىنەن 3 مىنۇت</string>
+    <string name="welcome_note">ھازىرلا باشلىسىڭىز بولىدۇ. مودېل، كومپيۇتېر ۋە تېلېفون مەشغۇلاتىنى ھازىر ياكى كېيىن سەپلىسىڭىز بولىدۇ</string>
     <string name="welcome_start">تەڭشەشنى باشلاش</string>
     <string name="welcome_apps">ئەپلەرنى مەشغۇلات قىلىش</string>
     <string name="welcome_apps_body">ئارقا سۇپىدىكى بىر ئېكراندا چېكىدۇ، كىرگۈزىدۇ، بەت ئۆرۈيدۇ، سىزنىڭ ئېكرانىڭىزنى ئىگىلىمەيدۇ</string>
@@ -17,6 +17,7 @@
     <string name="show">كۆرسىتىش</string>
     <string name="model_setup_title">مودېل سەپلەش</string>
     <string name="model_setup_lead">مۇكا ئۆزىڭىزنىڭ مودېل مۇلازىمىتى ئارقىلىق ئويلايدۇ. ئاۋۋال بىر مۇلازىمەت تەمىنلىگۈچىگە ئۇلاڭ، ئۇلانغاندىن كېيىن ئاساسىي مودېل ئاپتوماتىك تاللىنىدۇ.</string>
+    <string name="model_setup_optional">ئىختىيارىي. ئاتلاپ ئۆتۈپ، كېيىن تەڭشەكتە سەپلىسىڭىز بولىدۇ. تېخىمۇ ياخشى نەتىجە ئۈچۈن ئۆزىڭىزنىڭ مودېل تەمىنلىگۈچىسىنى ئۇلاڭ، ئاساسىي مودېل ئاپتوماتىك تاللىنىدۇ.</string>
     <string name="model_setup_onboarding_note">پەقەت ئاساسىي مودېلنىلا تاللاش شەرت، رەسىم كۆرۈش مودېلىنى كېيىن تاللىسىڭىزمۇ بولىدۇ.</string>
     <string name="model_kind">ئۇلانما تىپى</string>
     <string name="model_base_url">ئۇلانما ئادرېسى</string>

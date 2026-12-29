@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">手機內建模型</string>
-    <string name="ondevice_about">沒網路時用 · 約 %1$s</string>
-    <string name="ondevice_ready">已裝好，沒網路時自動接上</string>
+    <string name="ondevice_about">沒填 Key 或沒網路時用它 · 約 %1$s</string>
+    <string name="ondevice_ready">已裝好，沒填 Key 或沒網路時就用它</string>
     <string name="ondevice_no_space">空間不夠，約要 %1$s</string>
     <string name="ondevice_failed">沒下載成功</string>
     <string name="ondevice_delete_title">刪除手機內建模型？</string>

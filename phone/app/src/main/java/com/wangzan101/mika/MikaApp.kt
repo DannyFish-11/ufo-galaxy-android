@@ -134,6 +134,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.wangzan101.mika.crossdevice.CrossDevice(
             store, centerHost, ioScope, name = android.os.Build.MODEL, osVersion = android.os.Build.VERSION.RELEASE,
             network = com.wangzan101.mika.crossdevice.PrivateNetwork.of(this, store, ioScope))
+            .also { device -> ioScope.launch { conversations.changes.collect(device::catchUp) } }
     }
 
     /** 按钮、设置页的开关:关着就打开,开着就关掉。 */
@@ -141,6 +142,13 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         if (crossDevice.on()) return turnOffCrossDevice()
         crossDevice.enable()
         com.wangzan101.mika.crossdevice.CrossDeviceService.ensureRunning(this)
+    }
+
+    /** 点了跨设备按钮:连过电脑的直接接上或断开;没连过、要重新配对的去 [openPage] 那一页。 */
+    fun tapCrossDevice(openPage: () -> Unit) = when (crossDevice.state.value) {
+        com.wangzan101.mika.crossdevice.CrossDeviceState.NotPaired,
+        com.wangzan101.mika.crossdevice.CrossDeviceState.NeedsPairing -> openPage()
+        else -> toggleCrossDevice()
     }
 
     /** 先等电脑把对话交回来,再停服务。 */

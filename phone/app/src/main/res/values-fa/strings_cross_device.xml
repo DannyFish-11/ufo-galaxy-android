@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">بین دستگاه‌ها</string>
     <string name="cross_device_intro">با روشن بودن این گزینه، گوشی و عامل روی رایانه یک گفتگوی مشترک دارند. گوشی همچنان کار خودش را انجام می‌دهد و وقتی رایانه در دسترس نباشد خودش پاسخ می‌دهد.</string>
+    <string name="cross_device_setup_title">اتصال رایانه</string>
+    <string name="cross_device_setup_lead">اختیاری است. پس از اتصال، گوشی و رایانه یک گفتگوی مشترک دارند. می‌توانید کد جفت‌سازی و Tailscale را رد کنید و بعداً در تنظیمات › بین دستگاه‌ها وارد کنید.</string>
     <string name="cross_device_state_unpaired">جفت نشده</string>
     <string name="cross_device_state_connecting">در حال اتصال</string>
     <string name="cross_device_state_connected">متصل (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">شبکه خصوصی</string>
     <string name="cross_device_hint_away">برای اتصال بیرون از خانه، به عامل روی رایانه بگویید می‌خواهید گوشی از بیرون هم به آن وصل شود. از شما می‌خواهد وارد Tailscale (رایگان) شوید.</string>
     <string name="cross_device_sign_in">با همان حساب رایانه وارد شوید تا این گوشی بیرون از خانه هم وصل شود. به برنامهٔ Tailscale نیازی نیست.</string>
+    <string name="cross_device_signed_in">وارد Tailscale شده‌اید. پس از اتصال رایانه، بیرون از خانه هم کار می‌کند.</string>
     <string name="cross_device_wrong_account">رایانه در این حساب نیست. با حسابی که روی رایانه استفاده شده وارد شوید.</string>
     <string name="cross_device_away_ready">بیرون از خانه هم وصل می‌شود.</string>
     <string name="cross_device_code">کد</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">فایل از رایانه شما</string>
     <string name="cross_device_answer">پاسخ</string>
     <string name="cross_device_offline">رایانه در دسترس نیست و مدلی برای خود این گوشی تنظیم نشده است.</string>
+    <string name="cross_device_on_phone">این کار را خود گوشی انجام می‌دهد.</string>
 </resources>

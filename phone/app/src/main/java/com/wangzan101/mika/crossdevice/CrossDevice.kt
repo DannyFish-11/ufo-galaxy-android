@@ -51,8 +51,10 @@ sealed interface CrossDeviceState {
 
 /** 出门以后还连不连得上这台电脑(经内网),差哪一步。 */
 sealed interface AwayState {
-    /** 没配对,或者这个包里没带内网程序。 */
+    /** 这个包里没带内网程序。 */
     data object Unavailable : AwayState
+    /** 手机先登录好了,还没连过电脑。 */
+    data object SignedIn : AwayState
     /** 电脑还没进内网,先在电脑上弄好。 */
     data object ComputerFirst : AwayState
     /** 差这台手机登录;[wrongAccount]:刚登录了,但在那个账号里找不到这台电脑。 */
@@ -131,6 +133,7 @@ class CrossDevice(
         override fun handoffContext(resumed: Boolean): JsonObject? = handOver(resumed)
         override fun onReply(text: String, success: Boolean) = onReply(text, success, "")
         override fun onReply(text: String, success: Boolean, inReplyTo: String) = answered(inReplyTo, text)
+        override fun onTaken(inReplyTo: String) = answered(inReplyTo, TAKEN)
         override fun onProgress(text: String) = onProgress(text, "")
         override fun onProgress(text: String, inReplyTo: String) = moved(inReplyTo, text)
         override fun runGoal(taskId: String, goal: String, constraints: List<String>, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit) =
@@ -220,7 +223,10 @@ class CrossDevice(
         val paths = (listOf(proven) + result.candidates.map { CenterPath(it.kind, ownPath(it.url), it.priority) }).distinctBy { it.url }
         stop()
         // 新门票配新身份:旧的可能已经在电脑那边删掉了
-        if (result.network != null) withContext(Dispatchers.IO) { network?.forget() }
+        if (result.network != null) {
+            withContext(Dispatchers.IO) { network?.forget() }
+            store.setSignedInAhead(false)
+        }
         // 重新配对没给新门票(电脑那边没开内网):以前进过的照旧能用
         store.save(CenterAccount(token, paths, result.gatewayDeviceId,
             result.network?.let { CenterNetwork(it.controlUrl, it.authKey) } ?: store.account()?.network?.copy(key = null)))
@@ -240,7 +246,8 @@ class CrossDevice(
     private fun away(): AwayState {
         val account = store.account()
         return when {
-            network == null || account == null -> AwayState.Unavailable
+            network == null -> AwayState.Unavailable
+            account == null -> if (store.signedInAhead()) AwayState.SignedIn else AwayState.SignIn()
             account.network == null || awayPath(account.paths) == null -> AwayState.ComputerFirst
             account.network.signIn && !account.network.joined -> AwayState.SignIn()
             else -> AwayState.Ready
@@ -250,25 +257,30 @@ class CrossDevice(
     private fun awayPath(paths: List<CenterPath>) = paths.firstOrNull { it.kind == ConnectionPathPlanner.KIND_TAILSCALE }
         ?.url?.substringAfter("://")?.substringBefore('/')
 
-    /** 点了「去登录」:[open] 收到要在浏览器里打开的网址。登录好就试一下够不够得着电脑,够不着多半是登了别的账号。 */
+    /**
+     * 点了「去登录」:[open] 收到要在浏览器里打开的网址。登录好就试一下够不够得着电脑,够不着多半是登了别的账号。
+     * 还没连过电脑也能先登录,这时没有电脑可试,记下来等连上再试([wayIn])。
+     */
     @Synchronized fun signIn(open: (String) -> Unit) {
         val network = network ?: return
         (away.value as? AwayState.Waiting)?.url?.let { return open(it) }
-        val target = awayPath(store.account()?.paths.orEmpty()) ?: return
+        val account = store.account()
+        val target = if (account == null) null else awayPath(account.paths) ?: return
         if (signingIn?.isActive == true) return
         mutableAway.value = AwayState.Waiting(null)
         signingIn = scope.launch {
             var wrongAccount = false
             try {
-                wrongAccount = !network.signIn(target, open = { url ->
+                wrongAccount = !network.signIn(target ?: NOWHERE, open = { url ->
                     val first = (mutableAway.value as? AwayState.Waiting)?.url == null
                     mutableAway.value = AwayState.Waiting(url)
                     if (first) open(url)
                 }, reaches = { local ->
                     // 电脑正连着却经内网够不着它,才是登错了;电脑没连着时说不准
-                    state.value !is CrossDeviceState.Connected || answers(local)
+                    target == null || state.value !is CrossDeviceState.Connected || answers(local)
                 })
-                if (state.value == CrossDeviceState.Connected(ConnectionPathPlanner.KIND_LAN)) network.rest()
+                if (target == null) store.setSignedInAhead(true)
+                if (target == null || state.value == CrossDeviceState.Connected(ConnectionPathPlanner.KIND_LAN)) network.rest()
             } finally {
                 mutableAway.value = away().let { if (it is AwayState.SignIn) it.copy(wrongAccount = wrongAccount) else it }
             }
@@ -296,7 +308,16 @@ class CrossDevice(
         val joins = if (control.isBlank() || account.network?.controlUrl == control) account.network else CenterNetwork(control, signIn = true)
         if (paths == account.paths && joins == account.network) return
         store.save(account.copy(paths = paths, network = joins))
-        if (signingIn?.isActive != true) mutableAway.value = away()
+        if (signingIn?.isActive == true) return
+        mutableAway.value = away()
+        if (mutableAway.value is AwayState.SignIn && store.signedInAhead()) {
+            store.setSignedInAhead(false)
+            // 身份已经有了,不用再打开浏览器;身份过期、又要登录时不在这里等,留给人点
+            signIn {
+                network?.stop()
+                signingIn?.cancel()
+            }
+        }
     }
 
     /** 忘掉这台电脑,也请它把这台手机移出去。此刻连不上它照样忘掉:它那边的令牌最多 7 天就失效。 */
@@ -461,8 +482,11 @@ class CrossDevice(
      * 在对话 [conversation] 里说一句,由电脑上的智能体回答。返回 null 表示这会儿交不过去(没连着),手机自己答。
      * 连接断了 [lostAfterMs] 还没连回来就不再等,抛 [IOException];回答之后到了会写进这条对话。
      * 可以同时问好几句,哪句先答、要不要排队由电脑定。被 [StoppedByUser] 停下的,电脑上那一句也停。
+     *
+     * 话总是先交过去,[alone] 同时判断这件事手机单独就能做完不能:能就请电脑让给手机,省掉一来一回。电脑还没动手、
+     * 让了,返回 [TAKEN],由调用方在手机上开工;电脑已经动手的不让,照常返回它的回答。
      */
-    suspend fun ask(conversation: String, text: String, progress: (String) -> Unit): String? {
+    suspend fun ask(conversation: String, text: String, alone: suspend () -> Boolean = { false }, progress: (String) -> Unit): String? {
         val mine = Waiting(progress)
         val id = synchronized(bridgeLock) {
             if (!ready()) return null
@@ -477,6 +501,7 @@ class CrossDevice(
         try {
             return coroutineScope {
                 val lost = async { untilLost() }
+                val judging = launch { if (alone()) synchronized(bridgeLock) { bridge.take(id) } }
                 try {
                     select {
                         mine.reply.onAwait { it }
@@ -484,6 +509,7 @@ class CrossDevice(
                     }
                 } finally {
                     lost.cancel()
+                    judging.cancel()
                 }
             }
         } catch (e: StoppedByUser) {
@@ -509,6 +535,7 @@ class CrossDevice(
                 it.reply.complete(text)
                 return
             }
+            if (text == TAKEN) return
             from ?: conversation()
         }
         arrived(late, text)
@@ -525,10 +552,13 @@ class CrossDevice(
         arrived(conversation, text)
     }
 
-    private fun arrived(late: String?, text: String) {
+    private fun arrived(late: String?, text: String) = synchronized(bridgeLock) { // 写进去和记成听过之间,别让 [catchUp] 又交回去
         host.arrived(late, text)
         late?.let { store.markHeard(it, System.currentTimeMillis()) }
     }
+
+    /** 对话 [conversation] 里多了几句:正和电脑共用着这条的,没听过的(手机自己做完的结果)马上交过去。 */
+    fun catchUp(conversation: String) = synchronized(bridgeLock) { if (conversation == talkingIn && ready()) bridge.catchUp() }
 
     /** 电脑还没听过的那几句:断着的时候手机自己答的、开开关之前聊的。没有新的时重连不交,刚装上交一份空的。 */
     private fun handOver(resumed: Boolean): JsonObject? {
@@ -546,20 +576,24 @@ class CrossDevice(
 
     private fun frame(text: String): JsonObject? = runCatching { Json.parseToJsonElement(text) as? JsonObject }.getOrNull()
 
-    private companion object {
-        const val TAG = "MikaCrossDevice"
-        const val HEARTBEAT_MS = 30_000L
-        const val ACK_WAIT_MS = 15_000L
-        const val RETURN_WAIT_MS = 5_000L
+    companion object {
+        /** [ask] 的回答:这一句归手机自己做。电脑的回答不会是空的。 */
+        const val TAKEN = ""
+        private const val TAG = "MikaCrossDevice"
+        private const val HEARTBEAT_MS = 30_000L
+        private const val ACK_WAIT_MS = 15_000L
+        private const val RETURN_WAIT_MS = 5_000L
 
         /** 忘掉电脑时最多等它这么久。 */
-        const val LEAVE_WAIT_MS = 8_000L
-        const val LOST_AFTER_MS = 30_000L
-        const val HANDOVER_LINES = 24
+        private const val LEAVE_WAIT_MS = 8_000L
+        private const val LOST_AFTER_MS = 30_000L
+        private const val HANDOVER_LINES = 24
         /** 刚进内网,最多等这么久让两边认得对方。 */
-        const val REACH_WAIT_MS = 30_000L
-        const val REACH_TRY_MS = 5_000L
+        private const val REACH_WAIT_MS = 30_000L
+        private const val REACH_TRY_MS = 5_000L
+        /** 先登录、还没有电脑可去时填的目的地,用不上。 */
+        private const val NOWHERE = "127.0.0.1:9"
         /** 配对时走通的那条地址排最前。 */
-        const val PROVEN = 0
+        private const val PROVEN = 0
     }
 }

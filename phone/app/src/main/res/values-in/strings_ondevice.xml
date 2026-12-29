@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">Model di ponsel</string>
-    <string name="ondevice_about">Dipakai saat tidak ada internet · sekitar %1$s</string>
-    <string name="ondevice_ready">Terpasang · dipakai saat tidak ada internet</string>
+    <string name="ondevice_about">Dipakai tanpa kunci atau internet · sekitar %1$s</string>
+    <string name="ondevice_ready">Terpasang · dipakai saat tidak ada kunci atau internet</string>
     <string name="ondevice_no_space">Ruang tidak cukup: perlu sekitar %1$s</string>
     <string name="ondevice_failed">Gagal mengunduh</string>
     <string name="ondevice_delete_title">Hapus model di ponsel?</string>

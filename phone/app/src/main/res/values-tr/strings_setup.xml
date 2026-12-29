@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Merhaba, ben Mika</string>
     <string name="welcome_lead">Telefonunuzdaki kişisel asistanınız.\nBana ne yapacağımı söyleyin, arka planda halledeyim.</string>
-    <string name="welcome_note">Başlamadan önce: bir model kurun ve telefon kontrolünü açın. Yaklaşık 3 dakika.</string>
+    <string name="welcome_note">Hemen başlayabilirsiniz. Model, bilgisayar ve telefon kontrolü şimdi ya da sonra ayarlanabilir.</string>
     <string name="welcome_start">Başlayın</string>
     <string name="welcome_apps">Uygulamaları kullan</string>
     <string name="welcome_apps_body">Arka plan ekranında dokunur, yazar ve kaydırır; sizinkini serbest bırakır</string>
@@ -17,6 +17,7 @@
     <string name="show">Göster</string>
     <string name="model_setup_title">Bir model kurun</string>
     <string name="model_setup_lead">Mika, kendi model hizmetinizle düşünür. Önce bir sağlayıcı bağlayın; bağlandığında ana model otomatik seçilir.</string>
+    <string name="model_setup_optional">İsteğe bağlı. Atlayıp daha sonra Ayarlar’dan yapabilirsiniz. Daha iyi sonuçlar için kendi model sağlayıcınızı bağlayın; ana model otomatik seçilir.</string>
     <string name="model_setup_onboarding_note">Yalnızca ana model gerekir; görüntü modeli bekleyebilir.</string>
     <string name="model_kind">API türü</string>
     <string name="model_base_url">Temel URL</string>

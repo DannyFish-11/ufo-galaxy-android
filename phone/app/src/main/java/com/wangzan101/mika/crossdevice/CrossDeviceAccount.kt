@@ -33,6 +33,8 @@ private data class CrossDeviceSwitch(
     val deviceId: String? = null,
     /** 每条对话里,电脑上的智能体已经知道到哪一刻(毫秒);之后手机自己答的几句,下次说话前先交过去。 */
     val heard: Map<String, Long> = emptyMap(),
+    /** 还没连过电脑就先登录了 Tailscale:身份存着,连上电脑后核对一次是不是同一个账号。 */
+    val signedInAhead: Boolean = false,
 )
 
 /** 配对的凭证(加密)和开关、交接进度(明文)。 */
@@ -67,6 +69,12 @@ class CrossDeviceStore(private val dir: File, private val cipher: KeyCipher) {
     fun enabled(): Boolean = switch.enabled && account != null
 
     @Synchronized fun setEnabled(value: Boolean) = put(switch.copy(enabled = value))
+
+    fun signedInAhead(): Boolean = switch.signedInAhead
+
+    @Synchronized fun setSignedInAhead(value: Boolean) {
+        if (value != switch.signedInAhead) put(switch.copy(signedInAhead = value))
+    }
 
     fun heardUntil(conversation: String): Long = switch.heard[conversation] ?: 0L
 

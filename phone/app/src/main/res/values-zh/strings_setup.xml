@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">你好，我是 Mika</string>
     <string name="welcome_lead">你手机上的私人助理。\n说要做什么，我在后台替你办完。</string>
-    <string name="welcome_note">开始前需要配一个模型、打开手机操作，约 3 分钟</string>
+    <string name="welcome_note">可以直接开始。模型、电脑、手机操作，现在配或以后配都行</string>
     <string name="welcome_start">开始设置</string>
     <string name="welcome_apps">操作 App</string>
     <string name="welcome_apps_body">在后台的一块屏幕上点、输入、翻页，不占用你的屏幕</string>
@@ -17,6 +17,7 @@
     <string name="show">显示</string>
     <string name="model_setup_title">配置模型</string>
     <string name="model_setup_lead">Mika 用你自己的模型服务来思考。先连一家服务商，连好后会自动选好主模型。</string>
+    <string name="model_setup_optional">选填。可以先不填，以后在设置里再配。想让它更能干，就连一家你自己的模型服务商，连好后会自动选好主模型。</string>
     <string name="model_setup_onboarding_note">只有主模型必须选，看图模型可以以后再说。</string>
     <string name="model_kind">接口</string>
     <string name="model_base_url">接口地址</string>

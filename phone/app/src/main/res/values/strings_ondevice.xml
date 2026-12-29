@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">On-device model</string>
-    <string name="ondevice_about">Used when there’s no internet · about %1$s</string>
-    <string name="ondevice_ready">Installed · takes over when there’s no internet</string>
+    <string name="ondevice_about">Works without a key or internet · about %1$s</string>
+    <string name="ondevice_ready">Installed · used when there’s no key or no internet</string>
     <string name="ondevice_no_space">Not enough space: needs about %1$s</string>
     <string name="ondevice_failed">Download failed</string>
     <string name="ondevice_delete_title">Delete the on-device model?</string>

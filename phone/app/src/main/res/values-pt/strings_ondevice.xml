@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">Modelo no telefone</string>
-    <string name="ondevice_about">Usado sem internet · cerca de %1$s</string>
-    <string name="ondevice_ready">Instalado · assume quando não há internet</string>
+    <string name="ondevice_about">Funciona sem chave ou sem internet · cerca de %1$s</string>
+    <string name="ondevice_ready">Instalado · usado quando não há chave ou internet</string>
     <string name="ondevice_no_space">Espaço insuficiente: precisa de cerca de %1$s</string>
     <string name="ondevice_failed">Falha no download</string>
     <string name="ondevice_delete_title">Excluir o modelo do telefone?</string>

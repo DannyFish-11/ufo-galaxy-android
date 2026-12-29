@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Entre dispositivos</string>
     <string name="cross_device_intro">Al activarlo, el teléfono y el agente de tu ordenador comparten una misma conversación. El teléfono sigue haciendo su propio trabajo y responde por sí solo si no alcanza el ordenador.</string>
+    <string name="cross_device_setup_title">Conecta tu ordenador</string>
+    <string name="cross_device_setup_lead">Opcional. Al conectarlo, el teléfono y el ordenador comparten una conversación. Puedes omitir el código de emparejamiento y Tailscale y rellenarlos después en Ajustes › Entre dispositivos.</string>
     <string name="cross_device_state_unpaired">Sin vincular</string>
     <string name="cross_device_state_connecting">Conectando</string>
     <string name="cross_device_state_connected">Conectado (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">red privada</string>
     <string name="cross_device_hint_away">Para conectar fuera de casa, dile al agente del ordenador que quieres acceder desde el teléfono cuando estés fuera. Te pedirá iniciar sesión en Tailscale (gratis).</string>
     <string name="cross_device_sign_in">Usa la misma cuenta que en el ordenador y este teléfono también conectará fuera de casa. No hace falta la app de Tailscale.</string>
+    <string name="cross_device_signed_in">Sesión iniciada en Tailscale. Cuando conectes el ordenador, también funcionará fuera de casa.</string>
     <string name="cross_device_wrong_account">El ordenador no está en esa cuenta. Inicia sesión con la cuenta usada en el ordenador.</string>
     <string name="cross_device_away_ready">También conecta fuera de casa.</string>
     <string name="cross_device_code">Código</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">Archivo desde tu ordenador</string>
     <string name="cross_device_answer">Responder</string>
     <string name="cross_device_offline">No se alcanza el ordenador y este teléfono no tiene un modelo propio configurado.</string>
+    <string name="cross_device_on_phone">De esto se encarga el teléfono.</string>
 </resources>

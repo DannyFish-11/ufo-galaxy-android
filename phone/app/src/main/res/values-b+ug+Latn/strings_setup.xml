@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Yaxshimusiz, men Muka</string>
     <string name="welcome_lead">Tëlëfoningizdiki shexsiy yardemchi.\nNëme qilidighanliqingizni ëytsingiz, arqa supida sizning orningizda püttürimen.</string>
-    <string name="welcome_note">Bashlashtin burun bir modël seplesh we tëlëfon meshghulatini ëchish kërek, texminen 3 minut</string>
+    <string name="welcome_note">Hazirla bashlisingiz bolidu. Modël, kompyutër we tëlëfon meshghulatini hazir yaki këyin seplisingiz bolidu</string>
     <string name="welcome_start">Tengsheshni bashlash</string>
     <string name="welcome_apps">Eplerni meshghulat qilish</string>
     <string name="welcome_apps_body">Arqa supidiki bir ëkranda chëkidu, kirgüzidu, bet örüydu, sizning ëkraningizni igilimeydu</string>
@@ -17,6 +17,7 @@
     <string name="show">Körsitish</string>
     <string name="model_setup_title">Modël seplesh</string>
     <string name="model_setup_lead">Muka özingizning modël mulazimiti arqiliq oylaydu. Awwal bir mulazimet teminligüchige ulang, ulan\'ghandin këyin asasiy modël aptomatik tallinidu.</string>
+    <string name="model_setup_optional">Ixtiyariy. Atlap ötüp, këyin tengshekte seplisingiz bolidu. Tëximu yaxshi netije üchün özingizning modël teminligüchisini ulang, asasiy modël aptomatik tallinidu.</string>
     <string name="model_setup_onboarding_note">Peqet asasiy modëlnila tallash shert, resim körüsh modëlini këyin tallisingizmu bolidu.</string>
     <string name="model_kind">Ulanma tipi</string>
     <string name="model_base_url">Ulanma adrësi</string>

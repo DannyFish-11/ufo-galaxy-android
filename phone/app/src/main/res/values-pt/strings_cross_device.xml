@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">Entre dispositivos</string>
     <string name="cross_device_intro">Quando ativado, o telefone e o agente do computador compartilham uma única conversa. O telefone continua fazendo o próprio trabalho e responde sozinho quando não alcança o computador.</string>
+    <string name="cross_device_setup_title">Conecte seu computador</string>
+    <string name="cross_device_setup_lead">Opcional. Depois de conectar, o celular e o computador compartilham uma conversa. Você pode pular o código de pareamento e o Tailscale e preenchê-los depois em Configurações › Entre dispositivos.</string>
     <string name="cross_device_state_unpaired">Não pareado</string>
     <string name="cross_device_state_connecting">Conectando</string>
     <string name="cross_device_state_connected">Conectado (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">rede privada</string>
     <string name="cross_device_hint_away">Para conectar fora de casa, diga ao agente no computador que quer acessá-lo pelo celular quando estiver fora. Ele vai pedir para você entrar no Tailscale (grátis).</string>
     <string name="cross_device_sign_in">Use a mesma conta do computador e este celular também conecta fora de casa. Não precisa do app do Tailscale.</string>
+    <string name="cross_device_signed_in">Conectado ao Tailscale. Quando o computador estiver conectado, também funciona fora de casa.</string>
     <string name="cross_device_wrong_account">O computador não está nessa conta. Entre com a conta usada no computador.</string>
     <string name="cross_device_away_ready">Também conecta fora de casa.</string>
     <string name="cross_device_code">Código</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">Arquivo do seu computador</string>
     <string name="cross_device_answer">Responder</string>
     <string name="cross_device_offline">O computador está fora de alcance e este telefone não tem um modelo próprio configurado.</string>
+    <string name="cross_device_on_phone">O próprio telefone está fazendo isto.</string>
 </resources>

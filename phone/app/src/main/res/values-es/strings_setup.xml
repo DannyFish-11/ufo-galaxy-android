@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Hola, soy Mika</string>
     <string name="welcome_lead">Tu asistente personal en el teléfono.\nDime qué hacer y lo resuelvo en segundo plano.</string>
-    <string name="welcome_note">Antes de empezar: configura un modelo y activa el control del teléfono. Unos 3 minutos.</string>
+    <string name="welcome_note">Puedes empezar ya. El modelo, el ordenador y el control del teléfono se pueden configurar ahora o más tarde.</string>
     <string name="welcome_start">Empezar</string>
     <string name="welcome_apps">Usar apps</string>
     <string name="welcome_apps_body">Toca, escribe y se desplaza en una pantalla en segundo plano, dejando libre la tuya</string>
@@ -17,6 +17,7 @@
     <string name="show">Mostrar</string>
     <string name="model_setup_title">Configurar un modelo</string>
     <string name="model_setup_lead">Mika piensa con tu propio servicio de modelos. Conecta primero un proveedor; al conectarlo, el modelo principal se elige solo.</string>
+    <string name="model_setup_optional">Opcional. Puedes omitirlo y configurarlo después en Ajustes. Para mejores resultados, conecta un proveedor de modelos propio; el modelo principal se elige solo.</string>
     <string name="model_setup_onboarding_note">Solo el modelo principal es obligatorio; el modelo de visión puede esperar.</string>
     <string name="model_kind">Tipo de API</string>
     <string name="model_base_url">URL base</string>

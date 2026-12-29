@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ondevice_title">Téléfondiki modél</string>
-    <string name="ondevice_about">Tor yoq chaghda ishlitilidu · texminen %1$s</string>
-    <string name="ondevice_ready">Ornitildi · tor yoq chaghda özlükidin ishleydu</string>
+    <string name="ondevice_about">Achquch yaki tor yoq chaghda ishlitilidu · texminen %1$s</string>
+    <string name="ondevice_ready">Ornitildi · achquch yaki tor yoq chaghda ishlitilidu</string>
     <string name="ondevice_no_space">Boshluq yéterlik emes: texminen %1$s kérek</string>
     <string name="ondevice_failed">Chüshürelmidi</string>
     <string name="ondevice_delete_title">Téléfondiki modélni öchüremsiz?</string>

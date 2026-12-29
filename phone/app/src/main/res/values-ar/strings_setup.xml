@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">مرحبًا، أنا Mika</string>
     <string name="welcome_lead">مساعدك الشخصي على هاتفك.\nأخبرني بما تريد وسأنجزه في الخلفية.</string>
-    <string name="welcome_note">قبل البدء: أعد إعداد نموذج وفعّل التحكم بالهاتف. يستغرق ذلك نحو 3 دقائق.</string>
+    <string name="welcome_note">يمكنك البدء فورًا. يمكن إعداد النموذج والحاسوب والتحكم بالهاتف الآن أو لاحقًا.</string>
     <string name="welcome_start">ابدأ</string>
     <string name="welcome_apps">استخدام التطبيقات</string>
     <string name="welcome_apps_body">ينقر ويكتب ويمرر على شاشة تعمل في الخلفية، تاركًا شاشتك متاحة لك</string>
@@ -17,6 +17,7 @@
     <string name="show">إظهار</string>
     <string name="model_setup_title">إعداد نموذج</string>
     <string name="model_setup_lead">يفكر Mika بخدمة النماذج الخاصة بك. ابدأ بتوصيل مزوّد، وبعد توصيله يُختار النموذج الرئيسي تلقائيًا.</string>
+    <string name="model_setup_optional">اختياري. يمكنك التخطي والإعداد لاحقًا من الإعدادات. لنتائج أفضل، وصّل مزوّد نماذج خاصًا بك، ويُختار النموذج الرئيسي تلقائيًا.</string>
     <string name="model_setup_onboarding_note">النموذج الرئيسي وحده مطلوب؛ يمكن تأجيل نموذج الرؤية.</string>
     <string name="model_kind">نوع واجهة API</string>
     <string name="model_base_url">عنوان URL الأساسي</string>

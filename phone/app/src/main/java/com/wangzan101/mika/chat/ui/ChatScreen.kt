@@ -67,6 +67,8 @@ import com.wangzan101.mika.settings.RecommendedTask
 import com.wangzan101.mika.settings.TaskTemplate
 import com.wangzan101.mika.settings.RecommendedTaskStore
 import com.wangzan101.mika.ui.components.ActionSheet
+import com.wangzan101.mika.crossdevice.CrossDeviceState
+import com.wangzan101.mika.crossdevice.ui.CrossDeviceButton
 import com.wangzan101.mika.ui.components.SheetAction
 import com.wangzan101.mika.ui.components.MikaDialog
 import com.wangzan101.mika.ui.components.PageBackground
@@ -119,6 +121,9 @@ fun ChatScreen(
     openSettings: () -> Unit,
     /** 用量面板里的「查看 Token 用量」:跳到设置里的 Token 用量页。 */
     openUsage: () -> Unit = {},
+    /** 右下角的跨设备按钮此刻的样子;为 null 时不显示。 */
+    crossDevice: CrossDeviceState? = null,
+    onCrossDevice: () -> Unit = {},
     /** 「＋」面板里的「浏览器」:打开内置浏览器。 */
     onOpenBrowser: () -> Unit = {},
     openRun: (String) -> Unit = {},
@@ -435,6 +440,8 @@ fun ChatScreen(
         })
     }
     val menuOpen = menu != null
+    /** 输入栏上面给右下角的按钮留的一条,最后一句话不会被它盖住。 */
+    val cornerRoom = if (crossDevice != null) MikaSize.IconButton + 8.dp else 0.dp
     /** 空对话:只有问候和推荐卡片,左右不套消息列表那圈留白,由卡片自己和输入栏对齐。 */
     val emptyConversation = ui.exchanges.isEmpty() && ui.blocked == null && calls.isEmpty()
     PageBackground {
@@ -448,7 +455,7 @@ fun ChatScreen(
                 contentPadding = with(density) {
                     PaddingValues(
                         start = if (emptyConversation) 0.dp else 16.dp, end = if (emptyConversation) 0.dp else 16.dp,
-                                        top = topHeight.toDp() + 4.dp, bottom = composerHeight.toDp() + if (emptyConversation) 0.dp else 12.dp,
+                                        top = topHeight.toDp() + 4.dp, bottom = composerHeight.toDp() + cornerRoom + if (emptyConversation) 0.dp else 12.dp,
                     )
                 },
             ) {
@@ -647,6 +654,13 @@ fun ChatScreen(
             reduceMotion = reduceMotion,
         )
 
+        if (crossDevice != null) CrossDeviceButton(
+            crossDevice, onCrossDevice,
+            Modifier.align(Alignment.BottomEnd).behindMenu(menuOpen) { lift.value }.voiceDim(voiceHolding, reduceMotion)
+                .padding(end = 16.dp, bottom = composerBottomDp + 8.dp),
+            haze,
+        )
+
         if (showMainModel) {
             MainModelSheet(
                 ui = ui.mainModel,
@@ -731,7 +745,7 @@ fun ChatScreen(
             soundOn = pipSoundOn.collectAsState().value,
             reduceMotion = reduceMotion,
             topInset = topHeight.toFloat(),
-            bottomInset = composerHeight.toFloat(),
+            bottomInset = composerHeight + with(density) { cornerRoom.toPx() },
             onExpand = { if (deskPip != null) deskPipExpanded = deskPip.taskId else vm.expandPip() },
             onCollapse = { if (deskPip != null) deskPipExpanded = null else vm.collapsePip() },
             // 关掉小画面:这个任务结束前只剩右下角的小按钮;提示一句还能去哪看

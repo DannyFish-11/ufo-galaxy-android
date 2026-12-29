@@ -2,6 +2,8 @@
 <resources>
     <string name="cross_device_title">عبر الأجهزة</string>
     <string name="cross_device_intro">عند التشغيل، يتشارك هاتفك والوكيل على حاسوبك محادثة واحدة. يواصل الهاتف عمله بنفسه، ويجيب بنفسه عندما يتعذر الوصول إلى الحاسوب.</string>
+    <string name="cross_device_setup_title">وصّل حاسوبك</string>
+    <string name="cross_device_setup_lead">اختياري. بعد الاتصال يتشارك الهاتف والحاسوب محادثة واحدة. يمكنك تخطي رمز الاقتران وTailscale وإدخالهما لاحقًا من الإعدادات › عبر الأجهزة.</string>
     <string name="cross_device_state_unpaired">غير مقترن</string>
     <string name="cross_device_state_connecting">جارٍ الاتصال</string>
     <string name="cross_device_state_connected">متصل (%1$s)</string>
@@ -12,6 +14,7 @@
     <string name="cross_device_path_private">الشبكة الخاصة</string>
     <string name="cross_device_hint_away">للاتصال خارج المنزل، أخبر الوكيل على حاسوبك أنك تريد أن يصل هاتفك إليه من الخارج. سيطلب منك تسجيل الدخول إلى Tailscale (مجانًا).</string>
     <string name="cross_device_sign_in">استخدم الحساب نفسه المستخدم على الحاسوب ليتصل هذا الهاتف خارج المنزل أيضًا. لا حاجة إلى تطبيق Tailscale.</string>
+    <string name="cross_device_signed_in">تم تسجيل الدخول إلى Tailscale. بعد توصيل حاسوبك يعمل خارج المنزل أيضًا.</string>
     <string name="cross_device_wrong_account">الحاسوب ليس في هذا الحساب. سجّل الدخول بالحساب المستخدم على الحاسوب.</string>
     <string name="cross_device_away_ready">يتصل خارج المنزل أيضًا.</string>
     <string name="cross_device_code">الرمز</string>
@@ -37,4 +40,5 @@
     <string name="cross_device_file_arrived">ملف من حاسوبك</string>
     <string name="cross_device_answer">إجابة</string>
     <string name="cross_device_offline">يتعذر الوصول إلى الحاسوب، ولم يُضبط نموذج خاص على هذا الهاتف.</string>
+    <string name="cross_device_on_phone">الهاتف ينجز هذا بنفسه.</string>
 </resources>

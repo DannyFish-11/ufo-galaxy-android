@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">안녕하세요, Mika예요</string>
     <string name="welcome_lead">내 휴대전화 속 개인 비서예요.\n할 일을 말씀하시면 백그라운드에서 처리해 드릴게요.</string>
-    <string name="welcome_note">시작하기 전에 모델을 설정하고 휴대전화 제어를 켜세요. 3분 정도 걸려요.</string>
+    <string name="welcome_note">바로 시작할 수 있어요. 모델, 컴퓨터, 휴대전화 제어는 지금 또는 나중에 설정해도 돼요.</string>
     <string name="welcome_start">시작하기</string>
     <string name="welcome_apps">앱 사용</string>
     <string name="welcome_apps_body">백그라운드 화면에서 탭, 입력, 스크롤을 해서 내 화면은 자유롭게 쓸 수 있어요</string>
@@ -17,6 +17,7 @@
     <string name="show">표시</string>
     <string name="model_setup_title">모델 설정</string>
     <string name="model_setup_lead">Mika는 직접 연결한 모델 서비스로 생각해요. 먼저 제공업체를 연결하세요. 연결하면 기본 모델이 자동으로 정해져요.</string>
+    <string name="model_setup_optional">선택 사항이에요. 건너뛰고 나중에 설정에서 할 수 있어요. 더 좋은 결과를 원하면 직접 쓰는 모델 제공업체를 연결하세요. 연결하면 기본 모델이 자동으로 정해져요.</string>
     <string name="model_setup_onboarding_note">메인 모델만 필수예요. 비전 모델은 나중에 해도 돼요.</string>
     <string name="model_kind">API 유형</string>
     <string name="model_base_url">기본 URL</string>

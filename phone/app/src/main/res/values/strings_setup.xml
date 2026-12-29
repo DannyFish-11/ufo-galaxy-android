@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_title">Hi, I’m Mika</string>
     <string name="welcome_lead">Your personal assistant on your phone.\nTell me what to do and I’ll get it done in the background.</string>
-    <string name="welcome_note">Before you start: set up a model and turn on phone control. About 3 minutes.</string>
+    <string name="welcome_note">You can start right away. A model, your computer and phone control can all be set up now or later.</string>
     <string name="welcome_start">Get started</string>
     <string name="welcome_apps">Use apps</string>
     <string name="welcome_apps_body">Taps, types and scrolls on a background screen, leaving yours free</string>
@@ -17,6 +17,7 @@
     <string name="show">Show</string>
     <string name="model_setup_title">Set up a model</string>
     <string name="model_setup_lead">Mika thinks with your own model service. Connect a provider first; once it\'s connected, the main model is picked for you.</string>
+    <string name="model_setup_optional">Optional. You can skip this and set it up later in Settings. For stronger results, connect a model provider of your own; the main model is then picked for you.</string>
     <string name="model_setup_onboarding_note">Only the main model is required; the vision model can wait.</string>
     <string name="model_kind">API type</string>
     <string name="model_base_url">Base URL</string>
