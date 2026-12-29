@@ -19,6 +19,7 @@ import com.wangzan101.mika.frontdesk.DeskLine
 import com.wangzan101.mika.frontdesk.DeskNotifier
 import com.wangzan101.mika.frontdesk.DeskTurnSink
 import com.wangzan101.mika.frontdesk.DeskTurns
+import com.wangzan101.mika.frontdesk.LiveTurn
 import com.wangzan101.mika.frontdesk.TaskOutput
 import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.settings.ModelChoice
@@ -126,8 +127,9 @@ internal class ChatDesk(private val vm: ChatViewModel, private val session: Chat
     /** 接上还没写进历史的文字回复（含排队消息）；[tracked] 是屏上其余尚未匹配到历史的行。 */
     fun withPendingReplies(conversationId: String, saved: List<Exchange>, tracked: List<Exchange> = emptyList()): List<Exchange> {
         val line = synchronized(lines) { lines[conversationId] } ?: return saved + tracked
-        val pending = line.pendingReplies()
-        if (pending.isEmpty() || line.epoch != vm.store.epoch(conversationId)) return saved + tracked
+        if (line.epoch != vm.store.epoch(conversationId)) return saved + tracked
+        val pending = line.pendingReplies() + line.elsewhere()
+        if (pending.isEmpty()) return saved + tracked
         // 写完后回话协程才退出，重读历史时可能同时拿到两份。
         val savedIds = saved.mapTo(HashSet()) { it.runId }
         val pendingIds = pending.mapTo(HashSet()) { it.runId }
@@ -193,6 +195,8 @@ internal class ChatDesk(private val vm: ChatViewModel, private val session: Chat
         try {
             // 页面开着才接上前台;别的入口(比如通话)正接着时不抢,它断开、空出来了再接回
             if (attach) launch { desk.attached.collect { if (it == null) handle = desk.attach(surface) } }
+            // 别的窗口(悬浮胶囊的卡片、别的 AI)在这段对话里说的话:当场看得见,答的字跟着长
+            launch { surface.watchElsewhere() }
             // 和界面状态一起看:换对话重建界面时任务板清空了,编号没变也要补回去
             combine(desk.active, _ui) { views, _ -> views }.collect { views ->
                 _ui.update { if (it.conversationId == id && it.deskTasks != views) it.copy(deskTasks = views) else it }
@@ -233,8 +237,32 @@ internal class DeskChatOps(
 
     fun pendingReplies(): List<Exchange> = synchronized(pendingText) { pendingText.values.toList() }
 
+    /** 别的窗口在这段对话里说了、还没存下的几句(这里自己发的不算)。 */
+    fun elsewhere(now: List<LiveTurn> = line.live.value): List<Exchange> {
+        val mine = synchronized(pendingText) { pendingText.keys.toSet() }
+        return now.filter { it.runId !in mine }.map {
+            Exchange(it.text, emptyList(), ExchangeStatus.Working, live = false, runId = it.runId, startedAt = it.startedAt, deskReply = it.spoken)
+        }
+    }
+
+    /** 把 [elsewhere] 画在屏上:新的一句接在后面,答的字跟着长;存下以后由重读历史换成存下的那份。 */
+    suspend fun watchElsewhere(): Unit = line.live.collect { now ->
+        val others = elsewhere(now)
+        if (others.isEmpty()) return@collect
+        _ui.update { ui ->
+            if (ui.conversationId != conversationId) return@update ui
+            val known = ui.exchanges.mapTo(HashSet()) { it.runId }
+            ui.copy(exchanges = ui.exchanges.map { row ->
+                others.firstOrNull { it.runId == row.runId && row.status == ExchangeStatus.Working }?.let { row.copy(deskReply = it.deskReply) } ?: row
+            } + others.filter { it.runId !in known })
+        }
+    }
+
     /** 停下这条会话的前台工作,不取消常驻前台的汇报投递循环。 */
-    fun stopReplies() { replies.toList().forEach { it.cancel(StoppedByUser()) } }
+    fun stopReplies() {
+        replies.toList().forEach { it.cancel(StoppedByUser()) }
+        line.stop()
+    }
 
     /** 先让排队轮次失效，再取消模型；已经派出的任务仍由原来的删除流程处理。 */
     fun discardTextReplies() {

@@ -96,14 +96,16 @@ class CapsuleWindowDeviceTest {
 
             // 参照 = 测试页窗口(铺满主屏可用区);卡片窗口 = 里面有收起按钮(×)的那个浮层窗口
             val screen = windowBounds(service) { it.text?.toString() == "taps:0" } ?: error("test page window not found")
-            val card = pollUntil(5_000) { windowBounds(service) { it.contentDescription?.toString() == CardCopy.COLLAPSE } }
+            val window = pollUntil(5_000) { windowBounds(service) { it.contentDescription?.toString() == CardCopy.COLLAPSE } }
                 ?: error("card window not found")
+            // 卡片窗口和屏幕一样宽(要能滑到边上),左右量的是卡片里看得见的东西
+            val card = contentBounds(service, window) ?: error("card content not found")
             assertTrue("card extends past the screen: $card vs $screen", card.left >= screen.left - 8 && card.right <= screen.right + 8)
             val drift = abs(card.centerX() - screen.centerX())
             assertTrue("card is not centered: drift ${drift}px of ${screen.width()}px", drift <= screen.width() * 0.06f)
             assertTrue(
-                "card is shorter than a fully opened card: ${card.height()}px of ${screen.height()}px",
-                card.height() >= screen.height() * 0.45f,
+                "card is shorter than a fully opened card: ${window.height()}px of ${screen.height()}px",
+                window.height() >= screen.height() * 0.45f,
             )
         } finally {
             find(service, CardCopy.COLLAPSE)?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
@@ -115,7 +117,7 @@ class CapsuleWindowDeviceTest {
         }
     }
 
-    /** 开启「贴边自动隐藏」后,初次出现与熄屏唤醒重新出现都应直接保持贴边半圆与闲置透明度,不再先弹出完整图标 3 秒。 */
+    /** 开启「贴边自动隐藏」后,初次出现与熄屏唤醒重新出现都应直接保持贴边的侧键与闲置透明度,不再先弹出完整图标 3 秒。 */
     @Test fun edgeAutoHideStaysTuckedOnAppearAndScreenWake() {
         val service = DeviceSupport.service()
         val oldMode = flags.capsuleMode()
@@ -131,6 +133,11 @@ class CapsuleWindowDeviceTest {
                 currentAlpha = app.capsule.alpha
             }
             return hidden to currentAlpha
+        }
+        fun arcOpen(): Boolean {
+            var open = false
+            instrumentation.runOnMainSync { open = app.capsule.arcOpen }
+            return open
         }
         try {
             DeviceSupport.sh("input keyevent 224")
@@ -148,15 +155,15 @@ class CapsuleWindowDeviceTest {
             val (initialHidden, initialAlpha) = readTuckState()
             assertTrue("capsule should appear tucked at edge without waiting 3s", initialHidden)
             assertEquals(CapsuleIdleOpacity.P40.alpha, initialAlpha, 0.001f)
-            // 贴边半圆和一颗共用同一块窗口(整块在屏幕外,只露半圆),所以量的是半圆自己的节点,不是窗口
+            // 贴边的侧键和一颗共用同一块窗口(整块在屏幕外,只露侧键),所以量的是侧键自己的节点,不是窗口
             val edgeNode = pollUntil(5_000) { find(service, revealLabel) }
                 ?: error("edge capsule reveal node not found on appear")
             val edgeBounds = android.graphics.Rect().also(edgeNode::getBoundsInScreen)
-            assertTrue("half-circle should be narrower than tall: $edgeBounds", edgeBounds.width() < edgeBounds.height())
+            assertTrue("side key should be narrower than tall: $edgeBounds", edgeBounds.width() < edgeBounds.height())
             assertNull("full idle ball should not appear on start", find(service, CapsuleCopy.IDLE))
 
-            assertTrue("edge capsule was not clickable", click(service, revealLabel))
-            assertNotNull("idle ball did not reveal on tap", pollUntil(5_000) { find(service, CapsuleCopy.IDLE) })
+            assertTrue("side key was not clickable", click(service, revealLabel))
+            assertNotNull("arc did not open on tap", pollUntil(5_000) { true.takeIf { arcOpen() } })
             assertFalse("capsule should no longer be edge-hidden after tap", readTuckState().first)
 
             DeviceSupport.sh("input keyevent 223")
@@ -172,9 +179,10 @@ class CapsuleWindowDeviceTest {
             assertNotNull("edge capsule reveal node not found after wake", pollUntil(5_000) { find(service, revealLabel) })
             assertNull("full idle ball should not pop out on screen wake", find(service, CapsuleCopy.IDLE))
 
-            assertTrue("edge capsule was not clickable after wake", click(service, revealLabel))
-            assertNotNull("idle ball did not reveal on tap after wake", pollUntil(5_000) { find(service, CapsuleCopy.IDLE) })
-            assertNotNull("revealed ball did not tuck again after idle delay", pollUntil(6_000) {
+            assertTrue("side key was not clickable after wake", click(service, revealLabel))
+            assertNotNull("arc did not open on tap after wake", pollUntil(5_000) { true.takeIf { arcOpen() } })
+            instrumentation.runOnMainSync { app.capsule.tapCapsule() } // 扇形开着时再点就是收起
+            assertNotNull("capsule did not go back to the side key after idle delay", pollUntil(10_000) {
                 true.takeIf { readTuckState().first && find(service, revealLabel) != null }
             })
         } finally {
@@ -197,6 +205,21 @@ class CapsuleWindowDeviceTest {
         assertNotNull("arc did not open", pollUntil(5_000) { find(service, entry) })
         assertTrue("arc entry $entry was not clickable", click(service, entry))
         assertNotNull("card did not open", pollUntil(5_000) { find(service, CardCopy.COLLAPSE) })
+    }
+
+    /** 占着 [window] 的那个浮层里,有字或有说明的节点合起来的边界。 */
+    private fun contentBounds(service: ScreenAccessibility, window: android.graphics.Rect): android.graphics.Rect? {
+        val all = android.graphics.Rect()
+        for (w in service.windowsOn(Display.DEFAULT_DISPLAY)) {
+            if (android.graphics.Rect().also(w::getBoundsInScreen) != window) continue
+            val queue = ArrayDeque<AccessibilityNodeInfo>().apply { w.root?.let(::add) }
+            while (queue.isNotEmpty()) {
+                val node = queue.removeFirst()
+                if (!node.text.isNullOrEmpty() || !node.contentDescription.isNullOrEmpty()) all.union(android.graphics.Rect().also(node::getBoundsInScreen))
+                for (i in 0 until node.childCount) node.getChild(i)?.let(queue::add)
+            }
+        }
+        return all.takeIf { !it.isEmpty }
     }
 
     /** 第一个有节点满足 [match] 的窗口的屏幕边界;没有为 null。浮层窗口不经 uiautomator,只有自己服务看得见。 */

@@ -128,7 +128,7 @@ internal fun CapsuleController.outside() {
 
 /**
  * 把正常显示的一颗贴边收起:和空闲到时走同一条路,先把上次活动的时刻清零再 [fade] 起收起动效,
- * 播完由 [finishTuck] 挪窗口、[commitTuck] 换半圆;不另造动画。
+ * 播完由 [finishTuck] 挪窗口、[commitTuck] 换侧键;不另造动画。
  */
 internal fun CapsuleController.tuckAtEdge() {
     lastActive = 0L

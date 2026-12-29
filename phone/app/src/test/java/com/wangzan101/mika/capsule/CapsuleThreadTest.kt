@@ -7,6 +7,7 @@ import com.wangzan101.mika.core.agent.FailKind
 import com.wangzan101.mika.core.agent.TaskState
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.run.record.RunEvent
+import com.wangzan101.mika.frontdesk.LiveTurn
 import com.wangzan101.mika.task.SteerNote
 import com.wangzan101.mika.task.SteerState
 import com.wangzan101.mika.chat.ui.Exchange
@@ -236,5 +237,21 @@ class CapsuleThreadTest {
         assertEquals(listOf("你:问题a", "答:今天晴", "你:改成查明天", "答:明天多", "你:简短点"), texts(t))
         assertEquals(t.items.size, t.items.map { it.key }.toSet().size)
         assertEquals("你:简短点", texts(t)[t.anchor])
+    }
+
+    // ---------- 正在说的 ----------
+
+    @Test fun wordsBeingSaidFollowTheSavedTurnsAndKeepTheirPlaceOnceSaved() {
+        val past = listOf(PastTurn(turn("在吗", "在", status = DeskTurn.STATUS, runId = "desk-0")))
+        val waiting = CapsuleThreads.build(past, 10, emptyList(), said = listOf(LiveTurn("desk-1", "明天天气", 5L)), doing = listOf("订日料 · 在选餐厅"))
+        assertEquals(listOf("你:在吗", "答:在", "你:明天天气", "注:在想", "注:订日料 · 在选餐厅"), texts(waiting))
+        val streaming = CapsuleThreads.build(past, 10, emptyList(), said = listOf(LiveTurn("desk-1", "明天天气", 5L, "明天有")))
+        assertEquals(listOf("你:明天天气", "答:明天有"), texts(streaming).takeLast(2))
+        val saved = CapsuleThreads.build(past + PastTurn(turn("明天天气", "明天有雨", status = DeskTurn.STATUS, runId = "desk-1")), 10, emptyList())
+        assertEquals("换成存下的那份时列表不跳", streaming.items.map { it.key }, saved.items.map { it.key })
+    }
+
+    @Test fun aNewConversationIsNamedByWhatIsBeingSaid() {
+        assertEquals("明天天气", CapsuleThreads.build(emptyList(), 10, emptyList(), said = listOf(LiveTurn("desk-1", "明天天气", 5L))).title)
     }
 }

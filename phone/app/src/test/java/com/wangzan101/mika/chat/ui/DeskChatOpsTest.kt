@@ -29,6 +29,7 @@ import com.wangzan101.mika.core.frontdesk.DeskTaskPort
 import com.wangzan101.mika.core.frontdesk.DeskToolExecutor
 import com.wangzan101.mika.core.frontdesk.DeskToolSet
 import com.wangzan101.mika.core.frontdesk.DeskTools
+import com.wangzan101.mika.core.frontdesk.DeskWords
 import com.wangzan101.mika.core.frontdesk.DispatchOutcome
 import com.wangzan101.mika.core.frontdesk.FrontDesk
 import com.wangzan101.mika.core.frontdesk.LlmBrain
@@ -57,6 +58,7 @@ import com.wangzan101.mika.settings.AccessibilityState
 import com.wangzan101.mika.settings.ModelChoice
 import com.wangzan101.mika.settings.Prerequisites
 import com.wangzan101.mika.settings.Problem
+import com.wangzan101.mika.frontdesk.DeskTurns
 import com.wangzan101.mika.settings.SystemStatus
 import com.wangzan101.mika.core.device.shell.BuiltinShellStatus
 import com.wangzan101.mika.takeover.Takeover
@@ -65,6 +67,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -165,7 +168,7 @@ class DeskChatOpsTest {
 
     private class Harness(
         val vm: ChatViewModel, val store: ConversationStore, val port: FakePort, val sunk: MutableList<Pair<String, DeskReport>>,
-        val desk: (String) -> FrontDesk,
+        val lines: DeskTurns, val desk: (String) -> FrontDesk,
     ) {
         fun drawer(): DrawerSections {
             val id = vm.ui.value.conversationId
@@ -217,12 +220,15 @@ class DeskChatOpsTest {
             val ledger = DeskLedger()
             FrontDesk(id, backgroundScope, port, ledger, ReportPolicy({ 0L }), sink) to ledger
         }
+        val executor = { id: String, words: DeskWords ->
+            val (desk, ledger) = entry(id)
+            DeskToolExecutor(port, ledger, words, { 0L }, id) { desk.track(it.taskId, it.title) }
+        }
+        val lines = DeskTurns(store, executor, title, backgroundScope, io)
         val deps = DeskChatDeps(
             desk = { entry(it).first },
-            executor = { id, words ->
-                val (desk, ledger) = entry(id)
-                DeskToolExecutor(port, ledger, words, { 0L }, id) { desk.track(it.taskId, it.title) }
-            },
+            executor = executor,
+            turns = lines,
             brain = { _, choice -> brains(choice) },
             answeredElsewhere = { answeredElsewhere },
             title = title,
@@ -233,7 +239,7 @@ class DeskChatOpsTest {
             sharedDrafts = sharedDrafts, importAttachments = importAttachments, branchWorkspace = branchWorkspace,
             voiceReady = MutableStateFlow(true), autoRead = autoRead, speakText = speakText,
             playAudio = playAudio, clock = clock).also { runCurrent() }
-        return Harness(vm, store, port, sunk) { entry(it).first }
+        return Harness(vm, store, port, sunk, lines) { entry(it).first }
     }
 
     private fun dispatch(words: String, title: String) = buildJsonObject { put("words", words); put("title", title) }
@@ -1942,5 +1948,34 @@ class DeskChatOpsTest {
         assertEquals(200.0 / 300.0, afterNotice.cacheRate!!, 0.0001)
         assertEquals(1, afterNotice.latest?.step)
         assertTrue(afterNotice.latest!!.runtime > 0)
+    }
+
+    /** 在缩小版的对话框里说的话,主界面同一段对话里当场看得见、跟着往下写,存下后还是同一行;在这里也停得下。 */
+    @Test fun wordsSaidInAnotherWindowShowUpHereWhileTheyAreAnswered() = runTest {
+        val gate = CompletableDeferred<Unit>()
+        val brain = ScriptBrain({ text, ctx -> ctx.say("一半"); if (text == "讲个长故事") awaitCancellation(); gate.await(); ctx.say("，说完了") }, alongside = true)
+        val h = harness(brain)
+        h.vm.openConversation("c")
+        h.vm.pageShown(true)
+        runCurrent()
+        backgroundScope.launch { h.lines.line("c").say(brain, "明天天气", "desk-1", 5L) }
+        runCurrent()
+        val row = h.vm.ui.value.exchanges.single()
+        assertEquals(listOf("明天天气", "一半", ExchangeStatus.Working), listOf(row.goal, row.deskReply, row.status))
+        gate.complete(Unit)
+        runCurrent()
+        val done = h.vm.ui.value.exchanges.single()
+        assertEquals("desk-1", done.runId)
+        assertEquals("一半，说完了", done.deskReply)
+        assertTrue(done.status is ExchangeStatus.Done)
+
+        backgroundScope.launch { h.lines.line("c").say(brain, "讲个长故事", "desk-2", 6L) }
+        runCurrent()
+        assertEquals(ExchangeStatus.Working, h.vm.ui.value.exchanges.last().status)
+        h.vm.stopAll()
+        runCurrent()
+        assertEquals("一半", h.vm.ui.value.exchanges.last().deskReply)
+        assertTrue(h.vm.ui.value.exchanges.last().status is ExchangeStatus.Done)
+        assertEquals(listOf("明天天气", "讲个长故事"), h.store.turns("c").map { it.userText })
     }
 }

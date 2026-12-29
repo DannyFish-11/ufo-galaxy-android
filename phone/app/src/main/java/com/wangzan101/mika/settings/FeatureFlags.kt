@@ -169,7 +169,7 @@ class FeatureFlags(private val prefs: SharedPreferences) {
         setCapsuleMode(if (capsuleMode() == CapsuleMode.Off) saved.takeIf { it != CapsuleMode.Off } ?: CapsuleMode.Always else CapsuleMode.Off)
     }
 
-    fun capsuleHideAtEdge(): Boolean = prefs.getBoolean(CAPSULE_HIDE_AT_EDGE, false)
+    fun capsuleHideAtEdge(): Boolean = prefs.getBoolean(CAPSULE_HIDE_AT_EDGE, true)
     fun setCapsuleHideAtEdge(on: Boolean) { prefs.edit().putBoolean(CAPSULE_HIDE_AT_EDGE, on).commit() }
     fun capsuleHideAtEdgeChanges(): Flow<Boolean> = changes(setOf(CAPSULE_HIDE_AT_EDGE), ::capsuleHideAtEdge)
 
@@ -222,10 +222,10 @@ class FeatureFlags(private val prefs: SharedPreferences) {
     fun setCapsuleHoldToTalk(on: Boolean) { prefs.edit().putBoolean(CAPSULE_HOLD_TO_TALK, on).commit() }
     fun capsuleHoldToTalkChanges(): Flow<Boolean> = changes(setOf(CAPSULE_HOLD_TO_TALK), ::capsuleHoldToTalk)
 
-    /** 胶囊停在哪:左边还是右边、高度占可摆范围的比例;没拖过时在右上角。 */
+    /** 胶囊停在哪:左边还是右边、高度占可摆范围的比例;没拖过时在右边、和手机的电源键差不多高。 */
     fun capsuleDock(): CapsuleDock = CapsuleDock(
         if (prefs.getString(CAPSULE_SIDE, null) == DockSide.Left.name) DockSide.Left else DockSide.Right,
-        prefs.getFloat(CAPSULE_HEIGHT, 0f).coerceIn(0f, 1f),
+        prefs.getFloat(CAPSULE_HEIGHT, 0.36f).coerceIn(0f, 1f),
     )
 
     fun setCapsuleDock(dock: CapsuleDock) {

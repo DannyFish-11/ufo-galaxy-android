@@ -6,6 +6,8 @@ import com.wangzan101.mika.R
 import com.wangzan101.mika.i18n.tr
 import com.wangzan101.mika.chat.ConversationStore
 import com.wangzan101.mika.chat.UserScreenSend
+import com.wangzan101.mika.core.agent.DeskTurn
+import com.wangzan101.mika.frontdesk.textDeskBrain
 import java.util.UUID
 import kotlinx.coroutines.withContext
 import com.wangzan101.mika.MikaApp
@@ -25,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import com.wangzan101.mika.capsule.CapsuleController.Companion.IME_GONE_MS
 import com.wangzan101.mika.capsule.CapsuleController.Companion.IME_POLL_MS
+import com.wangzan101.mika.capsule.CapsuleController.Companion.NOTE_LONG_MS
 
 // 胶囊:输入框、发送与截屏附图
 /** 点了输入框:这时才让浮层能接收键盘,输入法对着它弹出。 */
@@ -105,8 +108,6 @@ internal fun CapsuleController.submit(c: CardView, kind: CardInputKind, text: St
         CardInputKind.Continue -> run?.let { startIn(it.conversationId, text) }
         CardInputKind.Start -> {
             startIn(conversationId ?: ConversationStore.shared(context).newConversation(), text)
-            // 扇形入口指定的那张用完了:卡片接着 [follow] 看回答
-            pinned = null
         }
     }
 }
@@ -237,12 +238,36 @@ internal class FreshShot(
 )
 
 /**
- * 在对话 [conversationId] 里开始说 [text];别的任务在跑时排上,不丢。卡片接着跟这个对话;
- * 空闲卡片也改成接着这个对话(新开的对话标题就是这句话),并把它记为当前对话,下次展开重读空闲卡片时还是它。
+ * 在对话 [conversationId] 里说 [text]:和对话页打的字走同一条路([com.wangzan101.mika.frontdesk.DeskLine]),卡片就是那段对话的缩小版——
+ * 跨设备连着时由电脑上的智能体答,没连着由手机自己的前台答,要动手的由前台派出去。回答在卡片里跟着写出来;卡片收着时说完闪一句。
+ * 带着屏幕的一句、直接对一件任务说的话(任务自己的对话)、没配模型时,照旧在这个对话里开始一件任务,卡片接着看它的回答。
  */
 internal fun CapsuleController.startIn(conversationId: String, text: String) {
-    TaskService.start(context, text, conversationId)
-    follow = conversationId
-    CapsuleIdle.started(ConversationStore.shared(context), conversationId)
-    idle = idle?.let { CardView.Chat(conversationId, title = if (it.target == conversationId) it.title else ScreenCopy.plain(text)) }
+    val app = context.applicationContext as MikaApp
+    CapsuleIdle.started(app.conversations, conversationId)
+    val chat = CardView.Chat(conversationId, title = idle?.takeIf { it.target == conversationId }?.title ?: ScreenCopy.plain(text), current = true)
+    if (idle != null) idle = chat
+    if (expanded) pinned = chat
+    scope.launch {
+        val brain = withContext(Dispatchers.IO) {
+            if (UserScreenMessage.has(text) || app.conversations.deskParent(conversationId) != null) null
+            else textDeskBrain(app, conversationId, app.conversations.runMainChoice(conversationId))
+        }
+        if (brain == null) {
+            TaskService.start(context, text, conversationId)
+            follow = conversationId
+            pinned = null
+            refresh()
+            return@launch
+        }
+        answering++
+        val said = try {
+            app.deskTurns.line(conversationId).say(brain, text, DeskTurn.RUN_PREFIX + UUID.randomUUID(), System.currentTimeMillis())
+        } finally {
+            answering--
+        }
+        if (expanded) return@launch
+        val line = said.failure ?: ScreenCopy.plain(said.spoken).lineSequence().firstOrNull(String::isNotBlank) ?: return@launch
+        showNote(line, if (said.failure == null) CapsuleKind.Done else CapsuleKind.Failed, opensMika = true, NOTE_LONG_MS)
+    }
 }

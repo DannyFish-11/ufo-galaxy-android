@@ -175,6 +175,8 @@ fun CapsuleCard(
     /** 这个对话明确排队、还没开始的件数;卡片上显示一行,点它到对话页管理。 */
     queuedCount: Int = 0,
     onQueued: (() -> Unit)? = null,
+    /** 这段对话里有话还没回完时,停下它;没有时为 null。 */
+    onStopReply: (() -> Unit)? = null,
 ) {
     val field = CapsuleCards.input(card)
     // 任务还在进行(干活中、Mika 问你、等条件)时,停止和对话页一样放在输入框右边,不另占一个按钮
@@ -186,7 +188,7 @@ fun CapsuleCard(
         report(Rect(b.left.toInt(), b.top.toInt(), b.right.toInt(), b.bottom.toInt()))
     }
     val inputRow: @Composable () -> Unit = {
-        field?.let { InputRow(it, input, actions, stop = stopKey?.let { k -> { actions.stop(k) } }) }
+        field?.let { InputRow(it, input, actions, stop = stopKey?.let { k -> { actions.stop(k) } } ?: onStopReply) }
     }
     Box(modifier.padding(CapsuleShadowRoom)) {
         when {
@@ -208,11 +210,9 @@ fun CapsuleCard(
 @Composable
 fun OverlayMotion(
     open: Boolean, origin: (Size) -> TransformOrigin, onClosed: () -> Unit, onOpened: () -> Unit = {},
-    /** 这一下直接到位、不动效:从贴边半圆出来的一颗要跟手,等它淡入、放大看着像卡住。 */
-    instant: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val still = MikaTheme.reduceMotion || instant
+    val still = MikaTheme.reduceMotion
     val shown = remember { Animatable(if (still) 1f else 0f) }
     val closed by rememberUpdatedState(onClosed)
     val opened by rememberUpdatedState(onOpened)

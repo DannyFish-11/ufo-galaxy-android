@@ -3,7 +3,9 @@ package com.wangzan101.mika.capsule
 import android.view.Choreographer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.chat.ConversationStore
+import com.wangzan101.mika.chat.ui.inProgress
 import kotlinx.coroutines.withContext
 import com.wangzan101.mika.cap.phone.a11y.ScreenAccessibility
 import com.wangzan101.mika.task.ConfirmationNotifier
@@ -50,6 +52,9 @@ internal fun CapsuleController.updateThread(chat: CardView.Chat?, runs: List<Cap
     val id = chat?.target
     if (id == null) {
         threadJob?.cancel()
+        saidJob?.cancel()
+        said = emptyList()
+        doing = emptyList()
         threadOf = null
         past = null
         threadMark = null
@@ -64,6 +69,7 @@ internal fun CapsuleController.updateThread(chat: CardView.Chat?, runs: List<Cap
         past = null
         shownTurns = CapsuleThreads.PAGE
         thread = null
+        watchSaid(id)
     }
     if (mark != threadMark) {
         threadMark = mark
@@ -76,9 +82,34 @@ internal fun CapsuleController.updateThread(chat: CardView.Chat?, runs: List<Cap
 internal fun CapsuleController.rebuildThread() {
     val id = threadOf ?: return
     val p = past ?: return
-    val live = CapsuleThreads.liveTail(model.cardRuns(), id, p.mapNotNull { it.turn.runId }.toSet())
-    val built = CapsuleThreads.build(p, shownTurns, live, tasks.summarizing.value) { CapsuleThreads.places(it.run.exchange?.activities.orEmpty(), ::appLabel) }
+    val saved = p.mapNotNull { it.turn.runId }.toSet()
+    val live = CapsuleThreads.liveTail(model.cardRuns(), id, saved)
+    val built = CapsuleThreads.build(p, shownTurns, live, tasks.summarizing.value, said.filter { it.runId !in saved }, doing) { CapsuleThreads.places(it.run.exchange?.activities.orEmpty(), ::appLabel) }
     thread = pastTitle?.let { built.copy(title = it) } ?: built
+}
+
+/** 跟着对话 [id] 里说了、还没存下的几句,和前台派出去还在办的事(派出去的任务有自己的对话,不在这段的任务里)。 */
+private fun CapsuleController.watchSaid(id: String) {
+    saidJob?.cancel()
+    said = emptyList()
+    doing = emptyList()
+    val app = context.applicationContext as MikaApp
+    saidJob = scope.launch {
+        launch {
+            val desk = withContext(Dispatchers.IO) { if (app.conversations.deskParent(id) == null) app.desks.desk(id) else null } ?: return@launch
+            desk.active.collect { views ->
+                doing = views.filter { it.inProgress }.map { listOfNotNull(it.title, it.line).filter(String::isNotBlank).joinToString(" · ") }
+                rebuildThread()
+            }
+        }
+        app.deskTurns.line(id).live.collect { now ->
+            val saved = past?.mapNotNull { it.turn.runId }.orEmpty()
+            // 有一句刚存下:等重读到它再换([loadPast]),中间不空一下
+            if (said.any { old -> old.runId !in saved && now.none { it.runId == old.runId } }) return@collect loadPast(id)
+            said = now
+            rebuildThread()
+        }
+    }
 }
 
 /** 后台读对话 [id] 记下的轮次,连同要排出来的那几轮操作过的 App 和网站(从运行记录里读,读过的记着),读到后重排。 */
@@ -96,6 +127,7 @@ internal fun CapsuleController.loadPast(id: String) {
         if (threadOf != id) return@launch
         pastTitle = title
         past = turns.map { PastTurn(it, it.runId?.let(placesOf::get).orEmpty()) }
+        said = (context.applicationContext as MikaApp).deskTurns.line(id).live.value
         rebuildThread()
     }
 }
@@ -148,12 +180,14 @@ internal fun CapsuleController.fade() {
     val v = view ?: return
     val idleFor = if (lastActive == 0L) CapsuleFade.IDLE_MS else (System.currentTimeMillis() - lastActive).coerceAtLeast(0L)
     val wantHidden = CapsuleEdge.hidden(last?.hideAtEdge == true, v.kind, v.pill, v.needCount,
-        expanded || arcOpen || capturing, dragging, talk.active, note != null, idleFor)
-    // 收起:先让一颗放一遍收起动效([OverlayMotion] 的 open=false),播完由 [finishTuck] 挪窗口、下一帧换半圆;
+        // 从侧键拉出来的卡片开着、手指正拉着侧键时,边上一直是那颗侧键
+        (expanded && !pulled) || arcOpen || capturing, dragging && grip == null, talk.active, note != null,
+        if (pulled || grip != null) CapsuleFade.IDLE_MS else idleFor)
+    // 收起:先让一颗放一遍收起动效([OverlayMotion] 的 open=false),播完由 [finishTuck] 挪窗口、下一帧换侧键;
     // 收起过程中又醒了(点它、拖它、来了新事项)就把动效放回去
     if (tucking && !wantHidden) tucking = false
     if (tuckPending && !wantHidden) {
-        // 刚好在换半圆之前那一帧醒了:窗口挪回停靠位,不换半圆
+        // 刚好在换侧键之前那一帧醒了:窗口挪回停靠位,不换侧键
         tuckJob?.cancel()
         tuckPending = false
         place()
@@ -174,8 +208,8 @@ internal fun CapsuleController.fade() {
 
 /**
  * 收起动效播完:一颗已经淡到看不见了。先把窗口挪到屏幕外(这一帧画面上什么都没有),
- * **下一帧**才换成半圆([commitTuck]):半圆一出来就在实边上,不会先在停靠位闪一下。
- * 窗口尺寸不变(半圆和一颗共用一块窗口,见 [CapsuleEdge.tuckedOffset])。
+ * **下一帧**才换成侧键([commitTuck]):侧键一出来就在实边上,不会先在停靠位闪一下。
+ * 窗口尺寸不变(侧键和一颗共用一块窗口,见 [CapsuleEdge.tuckedOffset])。
  */
 internal fun CapsuleController.finishTuck() {
     if (!tucking) return
@@ -183,7 +217,7 @@ internal fun CapsuleController.finishTuck() {
     tuckPending = true
     place()
     tuckJob?.cancel()
-    // 浮层收不到下一帧时也要换过去:不能一直停在"一颗已经淡没了、半圆还没出来"
+    // 浮层收不到下一帧时也要换过去:不能一直停在"一颗已经淡没了、侧键还没出来"
     tuckJob = scope.launch {
         delay(CapsuleController.TUCK_COMMIT_MS)
         commitTuck()
@@ -191,7 +225,7 @@ internal fun CapsuleController.finishTuck() {
     Choreographer.getInstance().postFrameCallback { commitTuck() }
 }
 
-/** [finishTuck] 之后的那一帧:窗口已经在屏幕外了,换成贴边半圆。 */
+/** [finishTuck] 之后的那一帧:窗口已经在屏幕外了,换成贴边的侧键。 */
 internal fun CapsuleController.commitTuck() {
     if (!tuckPending) return
     tuckJob?.cancel()

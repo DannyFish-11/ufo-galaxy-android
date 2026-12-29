@@ -95,9 +95,9 @@ internal fun CapsuleController.openWindows(service: ScreenAccessibility): Overla
     val overlays = service.overlays()
     // 面板先加,在一颗下面:按着说话时压暗的那层不盖住胶囊
     val panel = overlays.open(OverlayPlacement(Gravity.TOP or Gravity.LEFT), touchable = false) { VoicePanelOverlay() }
-    // 正常显示的一颗:点在它外面收起贴边(半圆状态、卡片/扇形开着时由 [CapsuleEdge.shouldTuckOnOutside] 挡掉)
-    val ball = overlays.open(OverlayPlacement(Gravity.TOP or Gravity.RIGHT), onOutside = ::outside, allowOffscreen = true) { CapsuleOverlay() }
-    val cardW = ball?.let { overlays.open(OverlayPlacement(Gravity.TOP or Gravity.CENTER_HORIZONTAL), ::outside) { CardOverlay() } }
+    // 正常显示的一颗:点在它外面收起贴边(侧键状态、卡片/扇形开着时由 [CapsuleEdge.shouldTuckOnOutside] 挡掉)
+    val ball = overlays.open(OverlayPlacement(Gravity.TOP or Gravity.RIGHT), onOutside = ::outside, allowOffscreen = true) { CapsuleOverlay() }?.also { it.ownEdge() }
+    val cardW = ball?.let { overlays.open(OverlayPlacement(Gravity.TOP or Gravity.CENTER_HORIZONTAL), ::outside, wide = true) { CardOverlay() } }
     // 扇形一块窗口:点在它外面收起扇形(没开时什么都不做)
     val arcW = cardW?.let { overlays.open(OverlayPlacement(Gravity.TOP or Gravity.LEFT), ::closeArc) { ArcOverlay() } }
     if (ball == null || cardW == null || arcW == null) {
@@ -118,7 +118,7 @@ internal fun CapsuleController.openWindows(service: ScreenAccessibility): Overla
     syncPanelWindow()
     for (it in listOf(ball, cardW)) it.onResize(::place)
     ball.onTouch {
-        // Replacing the half-circle on ACTION_DOWN would turn the same touch into a full-ball click.
+        // Replacing the side key on ACTION_DOWN would turn the same touch into a full-ball click.
         if (!edgeHidden) wake()
     }
     cardW.onTouch { wake() }
@@ -161,7 +161,7 @@ internal fun CapsuleController.hide(clearLastLook: Boolean = false) {
     tucking = false
     tuckJob?.cancel()
     tuckPending = false
-    revealInstant = false
+    grip = null
     edgeHidden = false
     talk.abort()
     talkIdle = null
@@ -193,6 +193,10 @@ internal fun CapsuleController.resetCard() {
     closing = false
     cardOut = false
     launching = false
+    // 从侧键拉出来的:收起后边上直接还是侧键
+    if (pulled) lastActive = 0L
+    pulled = false
+    cardPush = 0f
     syncWindowVisibility()
     follow = null
     pinned = null

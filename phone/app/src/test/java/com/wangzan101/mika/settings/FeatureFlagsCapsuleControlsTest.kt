@@ -23,15 +23,15 @@ class FeatureFlagsCapsuleControlsTest {
         }
     }
 
-    @Test fun automaticHidePreferencesDefaultOffAndPersist() {
+    @Test fun sideKeyIsTheDefaultAndHidePreferencesPersist() {
         val prefs = FeatureFlagsCapsuleTest.MemoryPrefs()
         val flags = FeatureFlags(prefs)
         assertFalse(flags.capsuleHideFullscreen())
-        assertFalse(flags.capsuleHideAtEdge())
+        assertTrue(flags.capsuleHideAtEdge())
         flags.setCapsuleHideFullscreen(true)
-        flags.setCapsuleHideAtEdge(true)
+        flags.setCapsuleHideAtEdge(false)
         assertTrue(FeatureFlags(prefs).capsuleHideFullscreen())
-        assertTrue(FeatureFlags(prefs).capsuleHideAtEdge())
+        assertFalse(FeatureFlags(prefs).capsuleHideAtEdge())
     }
 
     @Test fun fullscreenPreferenceEmitsLiveChanges() = runTest {
@@ -52,10 +52,10 @@ class FeatureFlagsCapsuleControlsTest {
         val values = mutableListOf<Boolean>()
         val job = launch { flags.capsuleHideAtEdgeChanges().take(3).toList(values) }
         runCurrent()
-        flags.setCapsuleHideAtEdge(true)
-        runCurrent()
         flags.setCapsuleHideAtEdge(false)
+        runCurrent()
+        flags.setCapsuleHideAtEdge(true)
         job.join()
-        assertEquals(listOf(false, true, false), values)
+        assertEquals(listOf(true, false, true), values)
     }
 }

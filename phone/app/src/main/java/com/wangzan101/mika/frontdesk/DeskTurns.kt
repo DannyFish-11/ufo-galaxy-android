@@ -12,10 +12,17 @@ import com.wangzan101.mika.core.frontdesk.DeskToolExecutor
 import com.wangzan101.mika.core.frontdesk.DeskTools
 import com.wangzan101.mika.core.frontdesk.DeskWords
 import com.wangzan101.mika.core.frontdesk.ReplyContext
+import com.wangzan101.mika.core.frontdesk.StoppedByUser
 import com.wangzan101.mika.core.model.ModelError
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -27,7 +34,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.coroutines.CoroutineContext
 
 /**
- * 前台的一轮里和界面无关的部分,按对话一条 [DeskLine]:聊天页和外部入口(别的 AI 经 MCP 交来的话)用的是同一条,
+ * 前台的一轮里和界面无关的部分,按对话一条 [DeskLine]:聊天页、悬浮胶囊的卡片和外部入口(别的 AI 经 MCP 交来的话)用的是同一条,
  * 所以同一段对话只有一个回话队列,说过的话、起没起过标题也只记一份。界面上的事(气泡、卡片、停止键)由各入口自己做,
  * 经 [DeskTurnSink] 知道这一轮说到哪、派了什么。
  * 对话删掉后它的那一条一并丢掉;删后复用编号时即使删除通知还没到,也换用新的一条。
@@ -77,6 +84,9 @@ interface DeskTurnSink {
     fun finished(spoken: String, failure: String?, stopped: Boolean) {}
 }
 
+/** 说了、还没存下的一句:[runId] 和存下后那一轮的编号相同,[spoken] 是到此刻答出的全部。 */
+data class LiveTurn(val runId: String, val text: String, val startedAt: Long, val spoken: String = "")
+
 /** 一轮说完的结果:说了什么、没说成的原因、这一轮派出去的任务。 */
 data class DeskTurnOutcome(val spoken: String, val failure: String?, val tasks: List<String>)
 
@@ -100,6 +110,37 @@ class DeskLine internal constructor(
 ) {
     /** 回话队列:这条对话的每一轮回话、汇报、带附件派单的落库都排在这里。 */
     val queue = Mutex()
+
+    private val _live = MutableStateFlow<List<LiveTurn>>(emptyList())
+
+    /** 说了、还没存下的几句,按说的先后:哪个窗口里说的都在,别的窗口照着画,同一段对话在哪儿看都一样。存下了就从这里拿掉。 */
+    val live = _live.asStateFlow()
+
+    /** 正在说的每一句各自的协程,停下时一起取消。 */
+    private val saying = java.util.concurrent.ConcurrentHashMap.newKeySet<Job>()
+
+    /** 停下这段对话里还没回完的话,不管是哪个窗口里说的;说出来的那部分照样存下。 */
+    fun stop() = saying.toList().forEach { it.cancel(StoppedByUser()) }
+
+    /** [turn] 这一句从开始到存下:看得见([live])、停得下([stop])。 */
+    private suspend fun <T> heard(turn: LiveTurn, block: suspend () -> T): T {
+        val job = currentCoroutineContext().job
+        saying += job
+        _live.update { now -> if (now.any { it.runId == turn.runId }) now else now + turn }
+        try {
+            return block()
+        } finally {
+            saying -= job
+            _live.update { now -> now.filterNot { it.runId == turn.runId } }
+        }
+    }
+
+    /** 用户在一个窗口里说的一句:马上看得见([live]),轮到了由 [brain] 回([inTurn]、[reply])。 */
+    suspend fun say(brain: DeskBrain, text: String, runId: String, startedAt: Long, sink: DeskTurnSink = object : DeskTurnSink {}): DeskTurnOutcome {
+        remember(text)
+        name(text)
+        return heard(LiveTurn(runId, text, startedAt)) { inTurn(brain) { reply(brain, text, runId, startedAt, sink) } }
+    }
 
     /** 轮到这一句回话时做 [block]:由 [brain] 在别处回答的马上就做,前面那件还没做完也能接着说、能叫停它。 */
     suspend fun <T> inTurn(brain: DeskBrain, block: suspend () -> T): T = if (brain.alongside) block() else queue.withLock { block() }
@@ -165,6 +206,16 @@ class DeskLine internal constructor(
      * [via]:这句话是从哪个别的 AI 转来的(在 Mika 里说的为 null),记进这一轮。
      */
     suspend fun reply(brain: DeskBrain, text: String, runId: String, startedAt: Long, sink: DeskTurnSink, via: String? = null): DeskTurnOutcome {
+        val shown = object : DeskTurnSink by sink {
+            override suspend fun said(now: String) {
+                _live.update { all -> all.map { if (it.runId == runId) it.copy(spoken = now) else it } }
+                sink.said(now)
+            }
+        }
+        return heard(LiveTurn(runId, text, startedAt)) { replied(brain, text, runId, startedAt, shown, via) }
+    }
+
+    private suspend fun replied(brain: DeskBrain, text: String, runId: String, startedAt: Long, sink: DeskTurnSink, via: String?): DeskTurnOutcome {
         val reply = StringBuilder()
         val tasks = mutableListOf<String>()
         var failure: String? = null

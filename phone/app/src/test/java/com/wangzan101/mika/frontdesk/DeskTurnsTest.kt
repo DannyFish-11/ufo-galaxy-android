@@ -10,7 +10,10 @@ import com.wangzan101.mika.core.frontdesk.DeskTaskPort
 import com.wangzan101.mika.core.frontdesk.DeskToolExecutor
 import com.wangzan101.mika.core.frontdesk.DispatchOutcome
 import com.wangzan101.mika.core.frontdesk.ReplyContext
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -166,5 +169,41 @@ class DeskTurnsTest {
         runCurrent()
         assertEquals(listOf<String?>("computer", "取消刚才那件"), saidNow)
         assertEquals(null, line.words.saidNow("取消刚才那件"))
+    }
+
+    /** 一个窗口里说的话,说完存下之前别的窗口也看得见:原话先在,答的字跟着长,存下了就拿掉。 */
+    @Test fun everyWindowSeesWhatIsBeingSaidInTheConversation() = runTest {
+        val store = ConversationStore(tmp.newFolder())
+        val line = turns(store).line("c")
+        val more = CompletableDeferred<Unit>()
+        val brain = object : DeskBrain by SaysBrain("") {
+            override val alongside = true
+            override suspend fun reply(userText: String, ctx: ReplyContext) { ctx.say("明天"); more.await(); ctx.say("有雨。") }
+        }
+        line.queue.lock() // 前面那件还没做完,电脑答的这句照样马上答
+        val said = async { line.say(brain, "明天天气", "desk-1", 5L) }
+        runCurrent()
+        assertEquals(listOf(LiveTurn("desk-1", "明天天气", 5L, "明天")), line.live.value)
+        assertTrue(store.turns("c").isEmpty())
+        more.complete(Unit)
+        assertEquals("明天有雨。", said.await().spoken)
+        assertTrue(line.live.value.isEmpty())
+        assertEquals("明天有雨。", store.turns("c").single { it.runId == "desk-1" }.outcome)
+    }
+
+    /** 停下:不管哪个窗口里说的,没回完的都停,说出来的那部分留着。 */
+    @Test fun stoppingTheLineKeepsWhatWasAlreadySaid() = runTest {
+        val store = ConversationStore(tmp.newFolder())
+        val line = turns(store).line("c")
+        val brain = object : DeskBrain by SaysBrain("") {
+            override suspend fun reply(userText: String, ctx: ReplyContext) { ctx.say("说了一半"); awaitCancellation() }
+        }
+        val said = backgroundScope.launch { line.say(brain, "讲个长故事", "desk-1", 5L) }
+        runCurrent()
+        line.stop()
+        runCurrent()
+        assertTrue(said.isCancelled)
+        assertTrue(line.live.value.isEmpty())
+        assertEquals("说了一半", store.turns("c").single().outcome)
     }
 }

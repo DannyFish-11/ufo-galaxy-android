@@ -132,6 +132,7 @@ class OverlayHost internal constructor(private val service: ScreenAccessibility)
      * 加一个包住内容大小的浮层窗口。平时不抢焦点、点不到的地方照常交给下面的 App;
      * [onOutside] 给了时,在窗口外面按下会通知它(收起卡片用)。[touchable] 为 false 时窗口只画、不接触摸(按在上面等于按在下面的 App 上)。
      * [allowOffscreen] 为 true 时窗口可以摆到屏幕外、系统不再把它夹回屏内;只给确实要半露在屏外的窗口(胶囊贴边)用,其余浮层保留这层保护。
+     * [wide] 为 true 时窗口和屏幕一样宽(卡片要能一直滑到屏幕边上),高还是包住内容。
      * 加不上(服务已断开、系统不让)时返回 null,不抛错。
      */
     fun open(
@@ -140,6 +141,7 @@ class OverlayHost internal constructor(private val service: ScreenAccessibility)
         touchable: Boolean = true,
         secure: Boolean = false,
         allowOffscreen: Boolean = false,
+        wide: Boolean = false,
         content: @Composable () -> Unit,
     ): OverlayWindow? {
         val owners = OverlayOwners()
@@ -154,11 +156,12 @@ class OverlayHost internal constructor(private val service: ScreenAccessibility)
             this.onOutside = onOutside
         }
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+            // 包住内容的窗口系统会先按对话框的宽度量,内容要占满屏宽时得明说
+            if (wide) WindowManager.LayoutParams.MATCH_PARENT else WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
                 WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                // 胶囊贴边时把整块窗口挪出去只留半圆,要系统别把它夹回屏内
+                // 胶囊贴边时把整块窗口挪出去只留侧键,要系统别把它夹回屏内
                 (if (allowOffscreen) WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS else 0) or
                 (if (touchable && !injectedGestures.isolated) 0 else WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE) or
                 (if (secure) WindowManager.LayoutParams.FLAG_SECURE else 0),
@@ -375,6 +378,16 @@ class OverlayWindow internal constructor(
         update()
     }
 
+    /** 贴着屏幕边的窗口:手指从这里往里拉是拉它,不是系统的侧滑返回(只占窗口这么高的一段,别处照常能返回)。 */
+    fun ownEdge() {
+        if (isOpen) frame.ownEdge = true
+    }
+
+    /** 轻震一下。 */
+    fun tick() {
+        if (isOpen) frame.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
+    }
+
     /** 能接收键盘时(见 [setFocusable])用户按了返回键;输入法开着时返回键先收起输入法,不到这里。 */
     fun onBack(onBack: (() -> Unit)?) {
         if (isOpen) frame.onBack = onBack
@@ -527,6 +540,11 @@ suspend fun awaitOverlaysGone(windows: List<OverlayWindow?>) {
 internal class OverlayFrame(context: Context) : FrameLayout(context) {
     var onOutside: (() -> Unit)? = null
     var onResize: (() -> Unit)? = null
+    var ownEdge = false
+        set(on) {
+            field = on
+            systemGestureExclusionRects = if (on) listOf(Rect(0, 0, width, height)) else emptyList()
+        }
     var onBack: (() -> Unit)? = null
     var onTouch: ((MotionEvent) -> Unit)? = null
     var drag: OverlayDrag? = null
@@ -550,7 +568,10 @@ internal class OverlayFrame(context: Context) : FrameLayout(context) {
 
     init {
         addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or, ob ->
-            if (r - l != or - ol || b - t != ob - ot) onResize?.invoke()
+            if (r - l != or - ol || b - t != ob - ot) {
+                if (ownEdge) ownEdge = true
+                onResize?.invoke()
+            }
         }
     }
 

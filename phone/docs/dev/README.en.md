@@ -39,7 +39,7 @@ Apart from the knowledge format, the developer docs are in Chinese for now.
 | [teach-mika.md](teach-mika.md) | How a demonstration becomes a skill draft waiting for review |
 | [anywhere.md](anywhere.md) | Phone-side endpoints for the read-only web console: contract for conversations and running tasks, safety boundaries, known limits and checks; gateway side: [CONSOLE.md](../../companions/relay/CONSOLE.md) |
 | [assistant.md](assistant.md) | Default digital assistant: invoking with a long press of the power button, the screen the system hands over, and how it shares sending and speech recognition with the capsule |
-| [capsule-controls.md](capsule-controls.md) | Floating capsule: edge half-circle, Quick Settings tile, auto-hide in full screen, arc launcher and resizing the chat's mini screen |
+| [capsule-controls.md](capsule-controls.md) | Floating capsule: side key and mini chat, Quick Settings tile, auto-hide in full screen, arc launcher and resizing the chat's mini screen |
 | [model-groups.md](model-groups.md) | Model groups: several models for one role, picked by a strategy, falling over to the next on failure |
 | [doubao-asr.md](doubao-asr.md) | Doubao streaming speech recognition: credentials, the live recognition path and cost boundaries |
 | [live-asr.md](live-asr.md) | Qwen live speech recognition: deploying your own recognition server, and using Alibaba Cloud Bailian |

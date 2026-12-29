@@ -8,6 +8,7 @@ import com.wangzan101.mika.core.agent.TaskState
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.run.record.RunEvent
 import com.wangzan101.mika.core.tool.PACKAGE_NAME_RE
+import com.wangzan101.mika.frontdesk.LiveTurn
 import com.wangzan101.mika.settings.ui.StatusCopy
 import com.wangzan101.mika.chat.ui.answerParts
 import com.wangzan101.mika.task.SteerNote
@@ -53,16 +54,19 @@ object CapsuleThreads {
 
     /**
      * [past] 是这个对话记下的全部轮次,排最后 [shown] 轮;[live] 是还没记进去的任务(见 [liveTail]),
+     * [said] 是说了、还没存下的几句(哪个窗口说的都在),[doing] 是这段对话派出去、还在办的事,一件一行小字。
      * [livePlaces] 给出它们操作过的 App 和网站;[summarizing] 是停止后交代还在写的那几次运行(运行编号)。
      */
     fun build(
         past: List<PastTurn>, shown: Int, live: List<CardRun>, summarizing: Set<String> = emptySet(),
+        said: List<LiveTurn> = emptyList(), doing: List<String> = emptyList(),
         livePlaces: (CardRun) -> List<String> = { emptyList() },
     ): ChatThread {
         val from = (past.size - shown).coerceAtLeast(0)
         val items = (from until past.size).flatMap { i -> pastItems(i, past[i], summarizing) } +
-            live.flatMap { liveItems(it, livePlaces(it), summarizing) }
-        val title = past.firstOrNull()?.turn?.userText ?: live.firstOrNull()?.run?.goal
+            live.flatMap { liveItems(it, livePlaces(it), summarizing) } + said.flatMap(::saidItems) +
+            doing.mapIndexed { i, line -> ThreadItem.Note("doing$i", line, CapsuleKind.Running) }
+        val title = past.firstOrNull()?.turn?.userText ?: live.firstOrNull()?.run?.goal ?: said.firstOrNull()?.text
         return ChatThread(items, hasEarlier = from > 0, title = title?.takeIf(String::isNotBlank))
     }
 
@@ -77,6 +81,13 @@ object CapsuleThreads {
         val (active, ended) = mine.partition { it.kind.active }
         return ended.reversed() + active
     }
+
+    /** 说了、还没存下的一句:原话,和到此刻答出的(还没出字时一行「在想」)。编号和存下后一样,换成存下的那份时列表不跳。 */
+    private fun saidItems(t: LiveTurn): List<ThreadItem> = listOf(
+        ThreadItem.User("r${t.runId}-u0", t.text),
+        if (t.spoken.isBlank()) ThreadItem.Note("r${t.runId}-n", tr(R.string.desk_thinking), CapsuleKind.Running)
+        else ThreadItem.Answer("r${t.runId}-a", t.spoken, streaming = true),
+    )
 
     /** 记下的一轮:你说的话(和插的话)、操作过 App 时那一行、回答或没办成的原因;停了的是停止后补上的交代。 */
     fun pastItems(index: Int, t: PastTurn, summarizing: Set<String> = emptySet()): List<ThreadItem> {
