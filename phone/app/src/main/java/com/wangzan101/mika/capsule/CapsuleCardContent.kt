@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wangzan101.mika.core.screen.user.CapturedScreen
 import com.wangzan101.mika.chat.ui.FollowUpMode
+import com.wangzan101.mika.chat.ui.PendingAttachment
 import androidx.compose.ui.graphics.ImageBitmap
 import com.wangzan101.mika.ui.theme.MikaMotion
 import com.wangzan101.mika.ui.theme.MikaTheme
@@ -126,6 +127,12 @@ interface CardActions {
     fun voiceChat() {}
     /** 胶囊卡片里切换「引导 / 排队」。 */
     fun setFollowUpMode(mode: FollowUpMode) {}
+    /** 「＋」里的拍照、照片、文件:去系统界面里挑。 */
+    fun pick(kind: PickKind) {}
+    /** 挑好的一份点了 ×。 */
+    fun dropFile(uri: String) {}
+    /** 点开挑好的一份看看。 */
+    fun openFile(file: PendingAttachment) {}
 }
 
 /** 截下来、挂在输入框上面等着发的一屏:[thumb] 是缩略图(不让截图的页面没有)。 */
@@ -137,12 +144,14 @@ data class PendingScreen(val shot: CapturedScreen, val thumb: ImageBitmap?)
  */
 data class CardInputUi(val open: Boolean = false, val draft: String = "", val screen: PendingScreen? = null,
     /** 任务进行中这句话交给谁;卡片收起或发送后回到引导。 */
-    val followUpMode: FollowUpMode = FollowUpMode.Steer) {
-    /** 写了字或挂着一屏:可以发。 */
-    val canSend: Boolean get() = draft.isNotBlank() || screen != null
+    val followUpMode: FollowUpMode = FollowUpMode.Steer,
+    /** 从「＋」里挑好的照片、文件,随下一句发出。 */
+    val files: List<PendingAttachment> = emptyList()) {
+    /** 写了字,或挂着一屏、挑了照片文件:可以发。 */
+    val canSend: Boolean get() = draft.isNotBlank() || screen != null || files.isNotEmpty()
 
-    /** 卡片收起、胶囊藏起时:输入框收起,截下的那一屏不留,没发出的字留着,下次展开接着改。 */
-    fun collapsed(): CardInputUi = CardInputUi(draft = draft)
+    /** 卡片收起、胶囊藏起时:输入框收起,截下的那一屏不留,没发出的字和挑好的照片文件留着,下次展开接着改。 */
+    fun collapsed(): CardInputUi = CardInputUi(draft = draft, files = files)
 
     /** 说的话接在没发出的字后面(和对话页输入框同一个接法)。 */
     fun withSpoken(text: String): CardInputUi = copy(draft = HoldToTalk.join(draft, text))

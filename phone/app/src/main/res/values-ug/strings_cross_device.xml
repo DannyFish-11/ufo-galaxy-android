@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">كومپيۇتېرىڭىزدىن كەلگەن ھۆججەت</string>
     <string name="cross_device_answer">جاۋاب بېرىش</string>
     <string name="cross_device_offline">كومپيۇتېرغا ئۇلىنالمىدى، بۇ تېلېفوندا ئۆزىنىڭ مودېلىمۇ تەڭشەلمىگەن.</string>
+    <string name="cross_device_files_failed">رەسىم ياكى ھۆججەتلەر كومپيۇتېرغا يەتمىدى، قايتا ئەۋەتىپ بېقىڭ.</string>
     <string name="cross_device_on_phone">بۇ ئىشنى تېلېفون ئۆزى قىلىۋاتىدۇ.</string>
 </resources>

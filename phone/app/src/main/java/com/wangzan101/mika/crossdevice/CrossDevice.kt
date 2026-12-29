@@ -75,6 +75,8 @@ interface CenterHost {
     suspend fun command(name: String, params: JsonObject): JsonObject
     /** 把整件事交给手机自己的智能体去做;[done] 只调一次。 */
     fun startGoal(taskId: String, goal: String, progress: (JsonObject) -> Unit, done: (JsonObject) -> Unit)
+    /** 对话 [conversation] 里的这句话带着的照片、文件、屏幕先交给电脑;交不过去抛 [IOException],这句话也不过去。 */
+    suspend fun carry(conversation: String, text: String): Carried
     /** 手机上正聊着的那条对话;一条都没有时为 null。 */
     fun currentConversation(): String?
     /** [conversation] 里 [afterMs] 之后说过的话,旧的在前。 */
@@ -88,6 +90,9 @@ interface CenterHost {
     /** 电脑上的智能体要人点头或回答([frame] 是 `decision_request` 或 `decision_withdraw` 原帧)。 */
     fun question(frame: String)
 }
+
+/** 交给电脑的一句话:[words] 是用户自己说的字,[files] 是跟着交过去的几份的单号。 */
+data class Carried(val words: String, val files: List<String> = emptyList())
 
 /**
  * 手机的跨设备连接:一个开关、一条连接。
@@ -487,11 +492,13 @@ class CrossDevice(
      * 让了,返回 [TAKEN],由调用方在手机上开工;电脑已经动手的不让,照常返回它的回答。
      */
     suspend fun ask(conversation: String, text: String, alone: suspend () -> Boolean = { false }, progress: (String) -> Unit): String? {
+        if (!ready()) return null
+        val said = host.carry(conversation, text)
         val mine = Waiting(progress)
         val id = synchronized(bridgeLock) {
             if (!ready()) return null
             talkingIn = conversation
-            bridge.ask(text)?.also {
+            bridge.ask(said.words, said.files)?.also {
                 asked[it] = conversation
                 waiting[it] = mine
                 // 这一句电脑已经听到了,之后不用再交一遍

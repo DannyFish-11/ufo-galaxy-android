@@ -1365,6 +1365,21 @@ class DeskChatOpsTest {
         assertEquals(choice, store.settings(id).main)
     }
 
+    // 跨设备连着:带附件的一句和别的话一样交给电脑,不在手机上另派一件任务
+    @Test fun withTheComputerAnsweringASentenceWithFilesGoesToItInsteadOfAPhoneTask() = runTest {
+        val brain = ScriptBrain({ _, ctx -> ctx.say("好。") })
+        val h = harness(brain, answeredElsewhere = true)
+        val id = h.vm.claimConversation()
+        val files = listOf("/workspace/inbox/合同.pdf" to 12L)
+        val goal = ChatReduce.withAttachments("看看合同", files)
+
+        h.vm.desking!!.line(id).sendFiles("看看合同", goal, files, "看看合同")
+        runCurrent()
+
+        assertEquals(listOf(goal), brain.replies)
+        assertTrue(h.port.dispatched.isEmpty())
+    }
+
     // 编辑后重发和输入框发送走同一条分发:原话带着工作区里的附件时照样派成带文件的后台任务(文件复制进子会话),不交给前台模型
     @Test fun resendingAnEditedMessageWithAttachmentsDispatchesTheFilesLikeANormalSend() = runTest {
         val brain = ScriptBrain({ _, ctx -> ctx.say("好。") })

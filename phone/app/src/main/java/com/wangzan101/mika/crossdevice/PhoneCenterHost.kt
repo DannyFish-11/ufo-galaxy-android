@@ -16,27 +16,35 @@ import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
 import com.wangzan101.mika.cap.sandbox.ShareExporter
 import com.wangzan101.mika.channel.AndroidChannelOwnerPort
+import com.wangzan101.mika.chat.ui.AttachFiles
+import com.wangzan101.mika.chat.ui.ScreenCopy
+import com.wangzan101.mika.core.agent.AttachmentLines
 import com.wangzan101.mika.core.agent.DeskTurn
 import com.wangzan101.mika.core.agent.Turn
 import com.wangzan101.mika.core.remote.PhoneTools
 import com.wangzan101.mika.core.remote.RemoteStatus
 import com.wangzan101.mika.core.remote.RemoteTaskService
 import com.wangzan101.mika.core.remote.StartOutcome
+import com.wangzan101.mika.core.screen.user.UserScreenMessage
 import com.wangzan101.mika.diag.MikaLog
 import com.wangzan101.mika.frontdesk.DeskNotice
 import com.wangzan101.mika.frontdesk.DeskNotifier
 import com.wangzan101.mika.frontdesk.TaskRunDesk
 import com.wangzan101.mika.i18n.tr
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 import java.io.File
+import java.io.IOException
+import java.io.OutputStream
 import java.util.UUID
 
 /**
@@ -136,6 +144,39 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
         }
         OwnerChat.NAME -> ownerChat.send(params)
         else -> doing.command(name, params) ?: phone().call(name, params)
+    }
+
+    override suspend fun carry(conversation: String, text: String): Carried {
+        val screens = UserScreenMessage.parse(text)
+        val attached = AttachmentLines.parse(screens.words)
+        if (screens.screens.isEmpty() && attached.files.isEmpty()) return Carried(text)
+        val words = mutableListOf(attached.words)
+        val ids = mutableListOf<String>()
+        try {
+            for (id in screens.screens) {
+                val app = this.app.userScreens.screen(conversation, id)?.app.orEmpty()
+                val image = this.app.userScreens.image(conversation, id)
+                if (image == null) words += "$app: ${ScreenCopy.BLOCKED}"
+                else ids += hand("screen-$app.jpg") { it.write(image) }
+            }
+            for ((path, _) in attached.files) ids += hand(path.substringAfterLast('/')) { out ->
+                AttachFiles.copySent(this.app, conversation, path, out)
+            }
+        } catch (e: IOException) {
+            MikaLog.w(TAG, "could not send the files to the computer", e)
+            throw IOException(tr(R.string.cross_device_files_failed), e)
+        }
+        return Carried(words.filter(String::isNotBlank).joinToString("\n"), ids)
+    }
+
+    private suspend fun hand(name: String, write: (OutputStream) -> Unit): String = withContext(Dispatchers.IO) {
+        val copy = File.createTempFile("hand", null, app.cacheDir)
+        try {
+            copy.outputStream().use(write)
+            files.hand(copy, name)
+        } finally {
+            copy.delete()
+        }
     }
 
     // ---- 整件事 ----

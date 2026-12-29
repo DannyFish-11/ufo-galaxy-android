@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">电脑发来了文件</string>
     <string name="cross_device_answer">回答</string>
     <string name="cross_device_offline">连不上电脑，这台手机自己也还没配模型。</string>
+    <string name="cross_device_files_failed">照片或文件没能交到电脑上，再发一次试试。</string>
     <string name="cross_device_on_phone">这件事手机自己来做。</string>
 </resources>

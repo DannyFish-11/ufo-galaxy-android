@@ -1,7 +1,6 @@
 package com.wangzan101.mika.chat.ui
 
 import com.wangzan101.mika.cap.sandbox.AttachmentFailure
-import com.wangzan101.mika.cap.sandbox.AttachmentFailureReason
 import com.wangzan101.mika.core.agent.QuoteMessage
 import com.wangzan101.mika.ui.components.keepsKeyboard
 import com.wangzan101.mika.ui.components.pageBackground
@@ -63,7 +62,6 @@ import com.wangzan101.mika.ui.theme.MikaTheme
 import com.wangzan101.mika.ui.theme.MikaType
 import com.wangzan101.mika.voice.HoldToTalk
 import com.wangzan101.mika.voice.VoiceSource
-import com.wangzan101.mika.i18n.trPlural
 import com.wangzan101.mika.voice.ui.VoiceBarCover
 import com.wangzan101.mika.voice.ui.VoiceConverting
 import com.wangzan101.mika.voice.ui.VoiceFloat
@@ -210,17 +208,8 @@ internal fun Composer(
                 Column(Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (importing) Text(AttachCopy.IMPORTING, style = MikaType.Caption, color = c.ink3)
                     if (rejected.isNotEmpty() || overLimit > 0) {
-                        val attachmentLimitLabel = trPlural(R.plurals.settings_attachment_file_limit_mb_n,
-                            (com.wangzan101.mika.cap.sandbox.Attachments.MAX_BYTES shr 20).toInt())
                         val why = listOfNotNull(
-                            rejected.takeIf { it.isNotEmpty() }?.map { failure ->
-                                when (failure.reason) {
-                                    AttachmentFailureReason.TOO_LARGE -> stringResource(R.string.chat_attach_too_large, failure.name, attachmentLimitLabel)
-                                    AttachmentFailureReason.LOW_DEVICE_SPACE -> stringResource(R.string.chat_attach_low_device_space, failure.name)
-                                    AttachmentFailureReason.WORKSPACE_LIMIT -> stringResource(R.string.chat_attach_workspace_limit, failure.name)
-                                    AttachmentFailureReason.IO_ERROR -> stringResource(R.string.chat_attach_io_error, failure.name)
-                                }
-                            }?.joinToString("\n"),
+                            rejected.takeIf { it.isNotEmpty() }?.let(AttachCopy::rejected),
                             overLimit.takeIf { it > 0 }?.let(AttachCopy::overLimit),
                         ).joinToString("\n")
                         Row(verticalAlignment = Alignment.CenterVertically) {

@@ -8,6 +8,10 @@ import com.wangzan101.mika.chat.ConversationStore
 import com.wangzan101.mika.chat.UserScreenSend
 import com.wangzan101.mika.core.agent.DeskTurn
 import com.wangzan101.mika.frontdesk.textDeskBrain
+import com.wangzan101.mika.core.agent.AttachmentLines
+import com.wangzan101.mika.chat.ui.AttachCopy
+import com.wangzan101.mika.chat.ui.AttachFiles
+import com.wangzan101.mika.chat.ui.ChatReduce
 import java.util.UUID
 import kotlinx.coroutines.withContext
 import com.wangzan101.mika.MikaApp
@@ -67,16 +71,41 @@ internal fun CapsuleController.zoom(on: Boolean) {
 internal fun CapsuleController.send() {
     // 在教 Mika:输入框里的话原样留着,不清掉、不发
     if (sendBlocked()) return
-    val text = inputUi.draft.trim()
-    val shot = inputUi.screen?.shot
+    val ui = inputUi
     val c = card ?: return
     val kind = CapsuleCards.input(c)?.kind ?: return
-    if (text.isEmpty() && shot == null) return
-    val mode = inputUi.followUpMode
+    if (!ui.canSend) return
+    val bar = showsBar()
     inputUi = CardInputUi()
     cardWindow?.setFocusable(false)
-    if (shot != null) deliver(c, kind, shot, text, mode) else submit(c, kind, text, CapsuleCards.conversationOf(c), mode)
+    say(c, kind, ui)
     refresh()
+    // 只有一条发送框时没有地方看回答:收起来,答了在侧键旁边闪那一句
+    if (bar) collapse()
+}
+
+/** 说出 [ui] 里的这一句:写的字、截下的屏幕、挑好的照片文件。文件先放进那段对话再发;有一份放不进去就都不发,照原样回到框里。 */
+internal fun CapsuleController.say(c: CardView, kind: CardInputKind, ui: CardInputUi) {
+    fun out(at: CardView, words: String) {
+        val shot = ui.screen?.shot
+        if (shot != null) deliver(at, kind, shot, words, ui.followUpMode)
+        else submit(at, kind, words, CapsuleCards.conversationOf(at), ui.followUpMode)
+    }
+    if (ui.files.isEmpty()) return out(c, ui.draft.trim())
+    scope.launch {
+        val id = CapsuleCards.conversationOf(c) ?: ConversationStore.shared(context).newConversation()
+        val uris = ui.files.map { it.uri }
+        val got = AttachFiles.importInto(context, id, uris)
+        if (got.failures.isNotEmpty()) {
+            got.discard()
+            if (!inputUi.canSend) inputUi = ui.copy(open = false)
+            showNote(AttachCopy.rejected(got.failures), CapsuleKind.Failed, opensMika = false, NOTE_LONG_MS)
+            return@launch
+        }
+        AttachFiles.letGo(context, uris)
+        out(if (CapsuleCards.conversationOf(c) == null) CardView.Chat(id) else c, ChatReduce.withAttachments(ui.draft.trim(), got.added))
+        refresh()
+    }
 }
 
 /** 在教 Mika 时不发:提示一句,返回 true。 */
@@ -143,9 +172,11 @@ internal fun CapsuleController.previewScreen(into: CardView.Chat? = null) {
             expand()
             return@launch
         }
-        if (into != null) pinned = into else CapsuleCards.conversationOf(target)?.let { follow = it }
-        open()
-        refresh()
+        if (into != null) openBar(into) else {
+            CapsuleCards.conversationOf(target)?.let { follow = it }
+            open()
+            refresh()
+        }
         val shot = captureScreen() ?: return@launch
         val thumb = withContext(Dispatchers.Default) { shot.jpeg?.let(::screenThumbnail) }
         if (expanded) inputUi = inputUi.copy(screen = PendingScreen(shot, thumb))
@@ -237,20 +268,24 @@ internal class FreshShot(
     val conceal: com.wangzan101.mika.cap.phone.a11y.OverlayConceal?,
 )
 
+/** 这句话带着屏幕、照片或文件。 */
+private fun carriesFiles(text: String) = UserScreenMessage.has(text) || AttachmentLines.parse(text).files.isNotEmpty()
+
 /**
  * 在对话 [conversationId] 里说 [text]:和对话页打的字走同一条路([com.wangzan101.mika.frontdesk.DeskLine]),卡片就是那段对话的缩小版——
  * 跨设备连着时由电脑上的智能体答,没连着由手机自己的前台答,要动手的由前台派出去。回答在卡片里跟着写出来;卡片收着时说完闪一句。
- * 带着屏幕的一句、直接对一件任务说的话(任务自己的对话)、没配模型时,照旧在这个对话里开始一件任务,卡片接着看它的回答。
+ * 带着屏幕、照片、文件的一句,连着时也跟着这句话交给电脑;没连着时手机的前台收不了它们,就和直接对一件任务说的话
+ * (任务自己的对话)、没配模型时一样,在这个对话里开始一件任务,卡片接着看它的回答。
  */
 internal fun CapsuleController.startIn(conversationId: String, text: String) {
     val app = context.applicationContext as MikaApp
     CapsuleIdle.started(app.conversations, conversationId)
-    val chat = CardView.Chat(conversationId, title = idle?.takeIf { it.target == conversationId }?.title ?: ScreenCopy.plain(text), current = true)
+    val chat = CardView.Chat(conversationId, title = idle?.takeIf { it.target == conversationId }?.title ?: AttachmentLines.parse(ScreenCopy.plain(text)).words, current = true)
     if (idle != null) idle = chat
     if (expanded) pinned = chat
     scope.launch {
         val brain = withContext(Dispatchers.IO) {
-            if (UserScreenMessage.has(text) || app.conversations.deskParent(conversationId) != null) null
+            if (app.conversations.deskParent(conversationId) != null || (carriesFiles(text) && !app.crossDevice.ready())) null
             else textDeskBrain(app, conversationId, app.conversations.runMainChoice(conversationId))
         }
         if (brain == null) {

@@ -5,6 +5,7 @@ import android.Manifest
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.ImageDecoder
 import android.net.Uri
@@ -24,8 +25,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.wangzan101.mika.cap.sandbox.AndroidSandbox
 import com.wangzan101.mika.cap.sandbox.Attachments
+import com.wangzan101.mika.cap.sandbox.ImportResult
 import com.wangzan101.mika.cap.sandbox.SandboxDirs
+import com.wangzan101.mika.cap.sandbox.SandboxState
 import com.wangzan101.mika.chat.AttachFilesProvider
 import com.wangzan101.mika.chat.WorkspaceResolver
 import com.wangzan101.mika.core.workspace.SandboxPaths
@@ -75,6 +79,15 @@ object AttachFiles {
         return FileProvider.getUriForFile(context, AttachFilesProvider.authority(context.packageName), f)
     }
 
+    /** 选文件的那一页关掉以后还读得到 [uris]:系统给那一页的权限随它一起没了,这里要成长期的;用完 [letGo]。 */
+    fun hold(context: Context, uris: List<String>) = uris.forEach {
+        runCatching { context.contentResolver.takePersistableUriPermission(Uri.parse(it), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+    }
+
+    fun letGo(context: Context, uris: List<String>) = uris.forEach {
+        runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(it), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+    }
+
     /** 拍照没成(取消了):把空文件删掉。 */
     fun discardCamera(context: Context, uri: Uri) {
         val name = uri.lastPathSegment ?: return
@@ -101,6 +114,26 @@ object AttachFiles {
             }.getOrNull()
         } ?: return null
         return FileProvider.getUriForFile(context, AttachFilesProvider.authority(context.packageName), file)
+    }
+
+    /** 选中的文件复制进对话 [conversationId] 的工作区。 */
+    suspend fun importInto(context: Context, conversationId: String, uris: List<String>): ImportResult {
+        val sandbox = AndroidSandbox(context, SandboxState.get(context))
+        val dirs = SandboxDirs(context)
+        val key = WorkspaceResolver.resolveFor(context, conversationId)
+        return Attachments.importInto(context, uris.map(Uri::parse), dirs.workspace(key), dirs.gate, dirs.tree,
+            freeBytes = sandbox::freeBytes, workspaceBytes = { sandbox.workspaceBytes(key) })
+    }
+
+    /** 已发出的附件的全部内容(经文件闸门)写进 [out];读不到抛 [java.io.IOException]。在后台线程调。 */
+    fun copySent(context: Context, conversationId: String, path: String, out: java.io.OutputStream) {
+        val rel = relative(path) ?: throw java.io.IOException("not in the workspace: $path")
+        val dirs = SandboxDirs(context)
+        try {
+            dirs.gate.openRead(dirs.workspace(WorkspaceResolver.resolveFor(context, conversationId)), rel).use { it.input().copyTo(out) }
+        } catch (e: com.wangzan101.mika.core.workspace.SandboxError) {
+            throw java.io.IOException("cannot read $path", e)
+        }
     }
 
     /**
@@ -135,14 +168,9 @@ object AttachFiles {
     }
 
     suspend fun openSent(context: Context, conversationId: String, path: String): Boolean {
-        val rel = relative(path) ?: return false
+        relative(path) ?: return false
         val name = path.substringAfterLast('/')
-        val uri = copyToViewing(context, name) { out ->
-            val dirs = SandboxDirs(context)
-            dirs.gate.openRead(dirs.workspace(WorkspaceResolver.resolveFor(context, conversationId)), rel).use { g ->
-                out.outputStream().use { g.input().copyTo(it) }
-            }
-        } ?: return false
+        val uri = copyToViewing(context, name) { out -> out.outputStream().use { copySent(context, conversationId, path, it) } } ?: return false
         FileViewer.open(context, uri, name)
         return true
     }

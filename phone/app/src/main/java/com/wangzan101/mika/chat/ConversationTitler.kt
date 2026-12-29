@@ -1,6 +1,7 @@
 package com.wangzan101.mika.chat
 
 import com.wangzan101.mika.core.agent.AttachedPage
+import com.wangzan101.mika.core.agent.AttachmentLines
 import com.wangzan101.mika.core.agent.SystemPrompt
 import com.wangzan101.mika.core.model.Author
 import com.wangzan101.mika.core.model.ChatModel
@@ -23,7 +24,7 @@ object ConversationTitler {
 
     /**
      * 对话 [id] 还没有标题、也还没存过任何一轮时,按 [first] 起一个记下。[models] 依次试(轻量模型在前,主模型兜底)。
-     * 只发了屏幕、没有文字时不起。从不抛(取消照常往外抛)。
+     * 只发了屏幕、照片或文件,没有文字时不起。从不抛(取消照常往外抛)。
      */
     suspend fun ensure(
         store: ConversationStore,
@@ -46,7 +47,7 @@ object ConversationTitler {
         // 网页说明不算第一句话;只带着选中的字、没写话时按选中的字起
         val page = AttachedPage.parse(first)
         val said = page.words.ifBlank { page.page?.selection.orEmpty() }
-        val words = UserScreenMessage.parse(said).words.take(MAX_INPUT)
+        val words = AttachmentLines.parse(UserScreenMessage.parse(said).words).words.take(MAX_INPUT)
         if (words.isBlank()) return null
         val input = "<message>\n" + words.replace(TAG, "") + "\n</message>"
         val messages = listOf(Message(Role.User, listOf(Part.Text(input)), Author.User))

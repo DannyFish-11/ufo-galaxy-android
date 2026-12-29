@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">パソコンからファイルが届きました</string>
     <string name="cross_device_answer">回答</string>
     <string name="cross_device_offline">パソコンにつながらず、このスマホにもモデルが設定されていません。</string>
+    <string name="cross_device_files_failed">写真やファイルがパソコンに届きませんでした。もう一度送ってください。</string>
     <string name="cross_device_on_phone">これはスマホ自身が進めます。</string>
 </resources>

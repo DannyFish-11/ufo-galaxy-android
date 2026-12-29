@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">File from your computer</string>
     <string name="cross_device_answer">Answer</string>
     <string name="cross_device_offline">The computer is out of reach, and this phone has no model of its own set up.</string>
+    <string name="cross_device_files_failed">Your photos or files did not reach the computer. Please send them again.</string>
     <string name="cross_device_on_phone">The phone is doing this itself.</string>
 </resources>

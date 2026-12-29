@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">Bilgisayarından dosya</string>
     <string name="cross_device_answer">Yanıtla</string>
     <string name="cross_device_offline">Bilgisayara ulaşılamıyor ve bu telefonda kendi modeli ayarlanmamış.</string>
+    <string name="cross_device_files_failed">Fotoğraflar veya dosyalar bilgisayara ulaşmadı. Yeniden gönder.</string>
     <string name="cross_device_on_phone">Bunu telefon kendisi yapıyor.</string>
 </resources>

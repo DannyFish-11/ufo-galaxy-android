@@ -2,6 +2,10 @@ package com.wangzan101.mika.chat.ui
 
 import com.wangzan101.mika.R
 import com.wangzan101.mika.i18n.tr
+import com.wangzan101.mika.i18n.trPlural
+import com.wangzan101.mika.cap.sandbox.AttachmentFailure
+import com.wangzan101.mika.cap.sandbox.AttachmentFailureReason
+import com.wangzan101.mika.cap.sandbox.Attachments
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import android.app.Activity
@@ -109,9 +113,83 @@ object AttachCopy {
 
     fun remove(name: String) = tr(R.string.attach_remove, name)
     fun overLimit(n: Int) = tr(R.string.attach_over_limit, AttachTray.LIMIT, n)
+
+    /** 没收下的那几个各是为什么,一个一行。 */
+    fun rejected(failures: List<AttachmentFailure>) = failures.joinToString("\n") { f ->
+        when (f.reason) {
+            AttachmentFailureReason.TOO_LARGE ->
+                tr(R.string.chat_attach_too_large, f.name, trPlural(R.plurals.settings_attachment_file_limit_mb_n, (Attachments.MAX_BYTES shr 20).toInt()))
+            AttachmentFailureReason.LOW_DEVICE_SPACE -> tr(R.string.chat_attach_low_device_space, f.name)
+            AttachmentFailureReason.WORKSPACE_LIMIT -> tr(R.string.chat_attach_workspace_limit, f.name)
+            AttachmentFailureReason.IO_ERROR -> tr(R.string.chat_attach_io_error, f.name)
+        }
+    }
 }
 
 // ---------- ＋ 里要系统界面的活 ----------
+
+/** 系统的相机、相册、文件三个界面;挑完、拍完的结果交给 [onPicked],什么都没挑(取消、没给权限)时是空的。 */
+internal class AttachPickers(val camera: () -> Unit, val album: () -> Unit, val files: () -> Unit)
+
+@Composable
+internal fun rememberAttachPickers(onPicked: (List<String>) -> Unit): AttachPickers {
+    val context = LocalContext.current
+    var cameraUri by rememberSaveable { mutableStateOf<String?>(null) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val uri = cameraUri ?: return@rememberLauncherForActivityResult
+        cameraUri = null
+        if (ok) return@rememberLauncherForActivityResult onPicked(listOf(uri))
+        AttachFiles.discardCamera(context, Uri.parse(uri))
+        onPicked(emptyList())
+    }
+    // 声明了 CAMERA 权限后,系统相机要求应用先拿到授权;没授权时 ACTION_IMAGE_CAPTURE 会抛 SecurityException
+    fun startCamera() {
+        val uri = AttachFiles.newCameraUri(context)
+        cameraUri = uri.toString()
+        fun none() {
+            cameraUri = null
+            AttachFiles.discardCamera(context, uri)
+            Toast.makeText(context, AttachCopy.NO_CAMERA, Toast.LENGTH_SHORT).show()
+            onPicked(emptyList())
+        }
+        try {
+            camera.launch(uri)
+        } catch (e: ActivityNotFoundException) {
+            none()
+        } catch (e: SecurityException) {
+            none()
+        }
+    }
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        CameraDenial.record(context, denied = !granted)
+        // 拒绝时只说一声:这时还分不清是拒了、还是按返回取消了弹框,不当场甩去设置页;
+        // 下次点「拍照」时系统已不再弹框,才去 App 信息页(见 PermissionDenial)
+        if (granted) return@rememberLauncherForActivityResult startCamera()
+        Toast.makeText(context, AttachCopy.CAMERA_DENIED, Toast.LENGTH_SHORT).show()
+        onPicked(emptyList())
+    }
+    val album = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(AttachTray.LIMIT)) { uris ->
+        onPicked(uris.map { it.toString() })
+    }
+    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        onPicked(uris.map { it.toString() })
+    }
+    return AttachPickers(
+        camera = {
+            when {
+                ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED -> startCamera()
+                // 拒过而且系统不再弹框:只能去 App 信息里开
+                CameraDenial.blocked(context) -> {
+                    context.startActivity(appDetailsIntent(context))
+                    onPicked(emptyList())
+                }
+                else -> cameraPermission.launch(Manifest.permission.CAMERA)
+            }
+        },
+        album = { album.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+        files = { files.launch(arrayOf("*/*")) },
+    )
+}
 
 /**
  * 「＋」面板里要系统界面或照片的那几件活:相机、相册、文件、照片权限(第一次打开时问一次)和最近的照片。
@@ -164,52 +242,11 @@ internal fun rememberAttachLaunchers(
             permissions.launch(RecentPhotos.permissions())
         }
     }
-    var cameraUri by rememberSaveable { mutableStateOf<String?>(null) }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        val uri = cameraUri ?: return@rememberLauncherForActivityResult
-        cameraUri = null
-        if (ok) onPicked(listOf(uri)) else AttachFiles.discardCamera(context, Uri.parse(uri))
-    }
-    // 声明了 CAMERA 权限后,系统相机要求应用先拿到授权;没授权时 ACTION_IMAGE_CAPTURE 会抛 SecurityException
-    fun startCamera() {
-        val uri = AttachFiles.newCameraUri(context)
-        cameraUri = uri.toString()
-        try {
-            camera.launch(uri)
-        } catch (e: ActivityNotFoundException) {
-            cameraUri = null
-            AttachFiles.discardCamera(context, uri)
-            Toast.makeText(context, AttachCopy.NO_CAMERA, Toast.LENGTH_SHORT).show()
-        } catch (e: SecurityException) {
-            cameraUri = null
-            AttachFiles.discardCamera(context, uri)
-            Toast.makeText(context, AttachCopy.NO_CAMERA, Toast.LENGTH_SHORT).show()
-        }
-    }
-    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        CameraDenial.record(context, denied = !granted)
-        // 拒绝时只说一声:这时还分不清是拒了、还是按返回取消了弹框,不当场甩去设置页;
-        // 下次点「拍照」时系统已不再弹框,才去 App 信息页(见 PermissionDenial)
-        if (granted) startCamera() else Toast.makeText(context, AttachCopy.CAMERA_DENIED, Toast.LENGTH_SHORT).show()
-    }
-    val album = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(AttachTray.LIMIT)) { uris ->
-        onPicked(uris.map { it.toString() })
-    }
-    val files = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        onPicked(uris.map { it.toString() })
-    }
-    val openAlbum = { album.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val pickers = rememberAttachPickers { if (it.isNotEmpty()) onPicked(it) }
     return AttachLaunchers(
-        camera = {
-            when {
-                ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED -> startCamera()
-                // 拒过而且系统不再弹框:只能去 App 信息里开
-                CameraDenial.blocked(context) -> context.startActivity(appDetailsIntent(context))
-                else -> cameraPermission.launch(Manifest.permission.CAMERA)
-            }
-        },
-        album = openAlbum,
-        files = { files.launch(arrayOf("*/*")) },
+        camera = pickers.camera,
+        album = pickers.album,
+        files = pickers.files,
         deviceFiles = onDeviceFiles,
         access = access,
         recent = recent,

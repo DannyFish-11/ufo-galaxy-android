@@ -72,11 +72,14 @@ internal fun CapsuleController.CardOverlay() {
                                 },
                                 onClose = ::collapse, height = height,
                             )
+                        } else if (showsBar()) {
+                            SayBar(
+                                CapsuleCards.input(c)?.hint ?: CapsuleCards.HINT_START, inputUi, actions, replyStop(c),
+                                onTalk = if (voiceOn()) ::talkFromBar else null, pushable(),
+                            )
                         } else CapsuleCard(
                             c, preview, zoomed, actions, { elapsed(it) }, pushable(), input = inputUi, thread = thread, height = height, onHandle = ::onHandle,
-                            onStopReply = (c as? CardView.Chat)?.target?.takeIf { it == threadOf && said.isNotEmpty() }?.let { id ->
-                                { (context.applicationContext as MikaApp).deskTurns.line(id).stop() }
-                            },
+                            onStopReply = replyStop(c),
                             queuedCount = CapsuleCards.conversationOf(c)?.let { id ->
                                 followUps.count { it.conversationId == id && !it.claimed && it.source == com.wangzan101.mika.task.QueuedSource.Explicit }
                             } ?: 0,
@@ -88,6 +91,10 @@ internal fun CapsuleController.CardOverlay() {
         }
     }
 }
+
+/** 这段对话里有一句还没回完时,停下它。 */
+private fun CapsuleController.replyStop(c: CardView): (() -> Unit)? = (c as? CardView.Chat)?.target?.takeIf { it == threadOf && said.isNotEmpty() }
+    ?.let { id -> { (context.applicationContext as MikaApp).deskTurns.line(id).stop() } }
 
 /** 整张卡片往停靠的那一边推就收起:推的时候跟着手指走,推够了松手缩回边上,没推够弹回来。里面能左右滑的(表格、代码块)先用掉自己的。 */
 @Composable

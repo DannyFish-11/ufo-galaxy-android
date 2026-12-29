@@ -36,7 +36,9 @@ import com.wangzan101.mika.task.TaskRun
 import com.wangzan101.mika.task.TaskService
 import com.wangzan101.mika.task.TaskService.Companion.isActive
 import com.wangzan101.mika.takeover.TakeoverQueue
+import com.wangzan101.mika.chat.ui.AttachFiles
 import com.wangzan101.mika.chat.ui.FollowUpMode
+import com.wangzan101.mika.chat.ui.PendingAttachment
 import com.wangzan101.mika.chat.ui.ChatViewModel
 import com.wangzan101.mika.chat.ui.Exchange
 import com.wangzan101.mika.chat.ui.ExchangeStatus
@@ -216,6 +218,10 @@ class CapsuleController(
     internal var grip: EdgeGrip? = null
     /** 卡片是从侧键拉出来的:收起后边上直接还是那颗侧键,不先冒出一颗圆的。 */
     internal var pulled = false
+    /** 开着的不是整张卡片,只有一条发送框([SayBar])。 */
+    internal var slim by mutableStateOf(false)
+    /** 发送框让开一会儿(去挑照片、在听你说话):说给哪段对话、当时写到哪了,回来照原样接上。 */
+    internal var aside: AsideBar? = null
     /** 卡片被往边上推了多远(像素,朝停靠的那一边);推够了松手就收起。 */
     internal var cardPush by mutableStateOf(0f)
     private var pushing: Boolean? = null
@@ -541,6 +547,15 @@ class CapsuleController(
         }
         override fun setFollowUpMode(mode: FollowUpMode) {
             inputUi = inputUi.copy(followUpMode = mode)
+        }
+        override fun pick(kind: PickKind) = this@CapsuleController.pick(kind)
+        override fun dropFile(uri: String) {
+            inputUi = inputUi.copy(files = inputUi.files.filterNot { it.uri == uri })
+            AttachFiles.letGo(context, listOf(uri))
+        }
+        override fun openFile(file: PendingAttachment) {
+            collapse()
+            scope.launch { AttachFiles.openPending(context, file.uri, file.name) }
         }
         override fun closeKeptPage() {
             keeper.close(KeptPageClose.User)

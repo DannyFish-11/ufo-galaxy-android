@@ -205,7 +205,7 @@ internal suspend fun CapsuleController.launchTarget(): CardView.Chat? {
 /**
  * 点了扇形里的一个入口:先收起扇形(收起动效放着时点的不算),再去那个入口该去的地方。固定四格发给 [launchTarget] 挑的那个对话:
  * 有任务在进行时另开新对话,不插进、不打断那件事,那件事只从状态入口进。
- * 去卡片的(状态入口、问这一屏、打字、新对话、常用任务、要先填的那条)直接收起不放动效:收起那 180ms 扇形窗口还压在卡片上面,
+ * 去卡片的(状态入口、常用任务、要先填的那条)和去发送框的(问这一屏、打字、新对话)直接收起不放动效:收起那 180ms 扇形窗口还压在卡片上面,
  * 会吞掉点在重叠处的那一下;问这一屏截屏前扇形也得已经不在屏幕上。这几个从点下到卡片出来,胶囊一直让开([launchCard])。
  * 去别处的(说话、直接发的那条、语音通话、教 Mika、打开 Mika、跨设备、隐藏)照常放收起动效。
  */
@@ -341,12 +341,10 @@ internal fun CapsuleController.endLaunch() {
     syncWindowVisibility()
 }
 
-/** 「打字」「新对话」:展开 [chat] 那张聊天卡片(从不是后台网页那张),输入框直接拿到焦点。 */
-internal fun CapsuleController.typeInto(chat: CardView.Chat) {
+/** 「打字」「新对话」:打开发送框,说给 [chat] 那段对话,直接拿到焦点。 */
+internal fun CapsuleController.typeInto(chat: CardView.Chat, ui: CardInputUi = inputUi) {
     if (view == null) return
-    pinned = chat
-    open()
-    refresh()
+    openBar(chat, ui)
     // 这一下变成了急事、卡片换成了那件事(没有输入框):不抢下面 App 的键盘
     if (card?.let(CapsuleCards::input) != null) openInput()
 }

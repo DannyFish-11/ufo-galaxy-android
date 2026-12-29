@@ -49,10 +49,11 @@ internal fun CapsuleController.render(s: Snapshot) {
         pinned = null
         savedList = false
         savedFill = null
+        slim = false
     }
     card = if (expanded) pinned ?: CapsuleCards.of(model.cardRuns(), follow, idle, s.kept) else null
-    // 卡片里展开着哪个对话(不是被常用任务列表、填写框盖着),它办完的结果就算看过了,扇形里不再留「看结果」
-    if (!savedList && savedFill == null) (card as? CardView.Chat)?.let(CapsuleCards::conversationOf)?.let(model::viewed)
+    // 卡片里展开着哪个对话(不是被常用任务列表、填写框盖着,也不是只有一条发送框),它办完的结果就算看过了,扇形里不再留「看结果」
+    if (!savedList && savedFill == null && !showsBar()) (card as? CardView.Chat)?.let(CapsuleCards::conversationOf)?.let(model::viewed)
     if (expanded && card == null) resetCard()
     updateThread(card as? CardView.Chat, s.runs)
     // 换成了没有输入框的内容(例如变成要你同意):输入框收起,焦点还给下面的 App
@@ -196,6 +197,7 @@ internal fun CapsuleController.resetCard() {
     // 从侧键拉出来的:收起后边上直接还是侧键
     if (pulled) lastActive = 0L
     pulled = false
+    slim = false
     cardPush = 0f
     syncWindowVisibility()
     follow = null

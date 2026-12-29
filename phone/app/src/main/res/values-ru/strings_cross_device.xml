@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">Файл с вашего компьютера</string>
     <string name="cross_device_answer">Ответить</string>
     <string name="cross_device_offline">Компьютер недоступен, а на этом телефоне не настроена своя модель.</string>
+    <string name="cross_device_files_failed">Фото или файлы не дошли до компьютера. Отправьте ещё раз.</string>
     <string name="cross_device_on_phone">Это телефон делает сам.</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.wangzan101.mika.crossdevice
 
+import com.wangzan101.mika.core.agent.AttachmentLines
 import com.wangzan101.mika.core.agent.Turn
+import com.wangzan101.mika.core.screen.user.UserScreenMessage
 import com.wangzan101.mika.core.agent.UserWords
 import com.wangzan101.mika.core.frontdesk.AloneJudge
 import com.wangzan101.mika.core.frontdesk.DeskBrain
@@ -28,6 +30,8 @@ class CenterBrain(
     private val onItsOwn: suspend (String, suspend () -> Unit) -> Unit,
     /** 让给手机做的那一句,对人说的一声。 */
     private val onPhone: () -> String,
+    /** 带着照片、文件的一句没交过去时说的;它们不经手机的前台([com.wangzan101.mika.chat.ui.DeskChatOps.sendFiles]),再发一次就由手机自己做。 */
+    private val undelivered: () -> String,
     private val offline: () -> String,
 ) : DeskBrain {
     override val alongside get() = true
@@ -44,6 +48,7 @@ class CenterBrain(
             answer = ask(userText, ctx) { false } // 手机上没开成工,还是请电脑来
         }
         if (answer != null) return ctx.say(answer)
+        if (UserScreenMessage.has(userText) || AttachmentLines.parse(userText).files.isNotEmpty()) throw java.io.IOException(undelivered())
         val brain = local ?: throw java.io.IOException(offline())
         onItsOwn(userText) { brain.reply(userText, ctx) }
     }

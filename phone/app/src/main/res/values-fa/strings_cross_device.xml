@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">فایل از رایانه شما</string>
     <string name="cross_device_answer">پاسخ</string>
     <string name="cross_device_offline">رایانه در دسترس نیست و مدلی برای خود این گوشی تنظیم نشده است.</string>
+    <string name="cross_device_files_failed">عکس‌ها یا فایل‌ها به رایانه نرسید. دوباره بفرستید.</string>
     <string name="cross_device_on_phone">این کار را خود گوشی انجام می‌دهد.</string>
 </resources>

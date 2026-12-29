@@ -69,12 +69,22 @@ internal fun CapsuleController.placeCard() {
     val c = card ?: return
     val a = cardArea() ?: return
     windowOn?.overlays()?.area()?.let { cardHeight = CardDocking.maxHeight(it.height, a, room()) }
+    if (showsBar()) {
+        // 发送框和那一颗一样高;上面多出一排(＋、挑好的照片)、字多了换行时往上长,底边不动
+        cardY = CapsuleDocking.fitY(anchorY + dp(BAR_REST_DP) / 2 + room() - maxOf(w.height, dp(BAR_REST_DP) + 2 * room()), a, w.height)
+        cardTop = cardY
+        w.place(OverlayPlacement(Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, cardY))
+        return
+    }
     val base = area(ime = false) ?: a
     val expected = if (c is CardView.Chat) cardHeight + 2 * room() else dp(PILL_DP)
     cardY = CardDocking.y(cardFraction, base, a, cardFull(base), maxOf(w.height, expected))
     cardTop = cardY
     w.place(OverlayPlacement(Gravity.TOP or Gravity.CENTER_HORIZONTAL, 0, cardY))
 }
+
+/** 发送框只有一行时多高(不含阴影边)。 */
+private const val BAR_REST_DP = 52
 
 /** 最高的卡片(对话卡片)在没让输入法的范围 [base] 里的窗口高(含阴影边):卡片上边的比例按它算。 */
 internal fun CapsuleController.cardFull(base: DockArea): Int =

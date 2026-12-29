@@ -19,14 +19,17 @@ class AppForeground : Application.ActivityLifecycleCallbacks {
     private val _visible = MutableStateFlow(false)
     val visible: StateFlow<Boolean> = _visible.asStateFlow()
 
+    /** 没有自己画面的页:锁屏用的空白窗口、替发送框去开相机和相册的那一页。 */
+    private fun blank(activity: Activity) = activity is ScreenOffFocusActivity || activity is CapsulePickActivity
+
     override fun onActivityStarted(activity: Activity) {
-        if (activity is ScreenOffFocusActivity) return
+        if (blank(activity)) return
         if (recreating > 0) recreating-- else started++
         _visible.value = started > 0
     }
 
     override fun onActivityStopped(activity: Activity) {
-        if (activity is ScreenOffFocusActivity) return
+        if (blank(activity)) return
         if (activity.isChangingConfigurations) recreating++ else started = (started - 1).coerceAtLeast(0)
         _visible.value = started > 0
     }

@@ -37,6 +37,13 @@ class FakePhone : CenterHost {
     override fun running() = doing
     override fun arrived(conversation: String?, text: String) { arrivals += conversation to text }
     override fun returned(conversation: String?, lines: List<Pair<String, String>>) { returns += lines }
+    /** 跟着话走的文件:哪几份的单号;不为 null 的 [stuck] 是交不过去。 */
+    var stuck: String? = null
+    override suspend fun carry(conversation: String, text: String): Carried {
+        stuck?.let { throw java.io.IOException(it) }
+        val said = com.wangzan101.mika.core.agent.AttachmentLines.parse(text)
+        return Carried(said.words, said.files.map { "id-" + it.first.substringAfterLast('/') })
+    }
     override fun question(frame: String) { questions += frame }
 }
 

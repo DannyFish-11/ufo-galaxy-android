@@ -106,11 +106,15 @@ class BridgeAgentRuntime(
     fun say(text: String): Boolean = ask(text) != null
 
     /** 同 [say],返回这一句的编号,回答带着它回来;没装上(走原来的路)是 null。 */
-    fun ask(text: String): String? {
-        if (!installed || text.isBlank()) return null
+    fun ask(text: String, files: List<String> = emptyList()): String? {
+        if (!installed || (text.isBlank() && files.isEmpty())) return null
         // 断网那会儿手机自己说的几句先交过去,中心再听这一句 —— 不然它接不上「刚才那个」
         host.handoffContext(resumed = true)?.let { emit(A2A.Kind.CONTEXT_HANDOFF, it) }
-        return emit(A2A.Kind.CONVERSATION, buildJsonObject { put("text", text.trim()); put("role", "user") })
+        return emit(A2A.Kind.CONVERSATION, buildJsonObject {
+            put("text", text.trim())
+            put("role", "user")
+            if (files.isNotEmpty()) put("files", JsonArray(files.map(::JsonPrimitive)))
+        })
     }
 
     /** 人按了停止:请中心停下 [ask] 给的编号为 [asked] 的那一句,别的照做。旧版中心不认,当空话忽略。 */

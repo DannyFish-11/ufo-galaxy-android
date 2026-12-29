@@ -18,7 +18,10 @@ import com.wangzan101.mika.capsule.CapsuleController.Companion.NOTE_LONG_MS
 
 // 胶囊:按住说话与说话结果、提示条
 /** 此刻能不能在胶囊上说话:有面板窗口、不是「你来处理」那一条、语音输入没设成不用。 */
-internal fun CapsuleController.canTalk(): Boolean = panelWindow != null && !isBar() && !edgeHidden &&
+internal fun CapsuleController.canTalk(): Boolean = panelWindow != null && !isBar() && !edgeHidden && voiceOn()
+
+/** 语音输入没设成不用。 */
+internal fun CapsuleController.voiceOn(): Boolean =
     (context.applicationContext as MikaApp).speech.choice.value != SpeechChoice.Off
 
 /** 扇形「说话」在听:没有手指按着,面板上有能点的「取消」([cancelTalk])。 */
@@ -31,6 +34,23 @@ internal fun CapsuleController.cancelTalk() {
     talkIdle?.cancel()
     talkIdle = null
     talkInto = null
+    aside?.let(::comeBack)
+}
+
+/** 发送框上的话筒:框让开,听你说;说完连同框里写了的、挑好的一起发出,「取消」就回到框里。 */
+internal fun CapsuleController.talkFromBar() {
+    val chat = card as? CardView.Chat ?: return
+    val ui = inputUi
+    resetCard()
+    aside = AsideBar(chat, ui)
+    wake()
+    refresh()
+    beginTalk(byTouch = false, into = chat)
+    if (!talk.active) {
+        // 没能开始听:框里原来的还在,再拉开接着用
+        aside = null
+        inputUi = ui.copy(open = false)
+    }
 }
 
 /** 读屏的「说话」:没在说就开始(没有手指,只能发出),在说就发出。 */
@@ -81,13 +101,17 @@ internal fun CapsuleController.spoken(drop: CapsuleVoice.Drop, state: HoldToTalk
     talkIdle = null
     val into = talkInto
     talkInto = null
+    val bar = aside.also { aside = null }
     when (state) {
         is HoldToTalk.State.Done -> scope.launch {
             idleJob?.let { idle = it.await() }
-            if (drop == CapsuleVoice.Drop.Edit) editSpoken(state.text, into) else sendSpoken(state.text, into)
+            val ui = bar?.ui
+            if (drop == CapsuleVoice.Drop.Edit) editSpoken(state.text, into, ui ?: inputUi) else sendSpoken(state.text, into, ui)
         }
         is HoldToTalk.State.Problem -> {
             idleJob?.cancel()
+            // 没听成:框里原来的还在,再拉开接着用
+            if (bar != null) inputUi = bar.ui.copy(open = false)
             when (val why = state.why) {
                 null -> showNote(VoiceCopy.NO_MATCH, CapsuleKind.Failed, opensMika = false, NOTE_SHORT_MS)
                 SpeechFailure.NoPermission -> showNote(tr(R.string.capsule_voice_need_mic), CapsuleKind.Failed, opensMika = true, NOTE_LONG_MS)
@@ -105,8 +129,9 @@ internal fun CapsuleController.spoken(drop: CapsuleVoice.Drop, state: HoldToTalk
 /**
  * 松开直接发出:发给 [expand] 会展开的那张卡片里的对话(和发送屏幕同一套),胶囊上闪「已插话 / 已回答 / 已发出:…」。
  * 那张卡片没有输入框(要你接管、同意)时不发,展开卡片,字先放进输入框。给了 [into](扇形「说话」)时发给它,不再挑。
+ * [bar] 是从发送框上说的:框里写了的、挑好的连同这句话一起发。
  */
-internal fun CapsuleController.sendSpoken(text: String, into: CardView.Chat? = null) {
+internal fun CapsuleController.sendSpoken(text: String, into: CardView.Chat? = null, bar: CardInputUi? = null) {
     val target = into ?: CapsuleCards.of(model.cardRuns(), follow, idle)
     val kind = target?.let(CapsuleCards::input)?.kind
     if (target == null || kind == null) {
@@ -115,14 +140,15 @@ internal fun CapsuleController.sendSpoken(text: String, into: CardView.Chat? = n
         refresh()
         return
     }
-    submit(target, kind, text, CapsuleCards.conversationOf(target), inputUi.followUpMode)
+    if (bar != null) inputUi = CardInputUi()
+    say(target, kind, bar?.withSpoken(text) ?: CardInputUi(draft = text, followUpMode = inputUi.followUpMode))
     showNote(CapsuleVoice.sent(kind, text), CapsuleKind.Done, opensMika = false, NOTE_SENT_MS)
     refresh()
 }
 
 /** 拖到「改一改」松开:展开卡片([into] 给了时是那张),字在输入框里、键盘弹出,改完自己发。 */
-internal fun CapsuleController.editSpoken(text: String, into: CardView.Chat? = null) {
-    if (into != null) pinned = into
+internal fun CapsuleController.editSpoken(text: String, into: CardView.Chat? = null, ui: CardInputUi = inputUi) {
+    if (into != null) return typeInto(into, ui.withSpoken(text))
     open()
     inputUi = inputUi.withSpoken(text)
     refresh()

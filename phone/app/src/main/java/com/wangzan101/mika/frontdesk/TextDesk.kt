@@ -36,7 +36,7 @@ fun textDeskBrain(app: MikaApp, conversationId: String, mainOverride: ModelChoic
     if (!app.crossDevice.ready()) return local
     val alone = judge?.let { AloneJudge(it) { problem -> MikaLog.w("MikaDesk", problem) } }
     return CenterBrain(app.crossDevice, conversationId, local, alone, app.deskTurns.line(conversationId)::onItsOwn,
-        onPhone = { tr(R.string.cross_device_on_phone) }) { tr(R.string.cross_device_offline) }
+        onPhone = { tr(R.string.cross_device_on_phone) }, undelivered = { tr(R.string.cross_device_files_failed) }) { tr(R.string.cross_device_offline) }
 }
 
 /** 前台要的提示词、工具说明和模型资料先在后台读好:它们只在第一次用到时读,不然开 App 后的第一句会卡着界面读。 */

@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">Tệp từ máy tính của bạn</string>
     <string name="cross_device_answer">Trả lời</string>
     <string name="cross_device_offline">Không kết nối được máy tính và điện thoại này chưa thiết lập mô hình riêng.</string>
+    <string name="cross_device_files_failed">Ảnh hoặc tệp chưa đến được máy tính. Hãy gửi lại.</string>
     <string name="cross_device_on_phone">Điện thoại đang tự làm việc này.</string>
 </resources>

@@ -463,7 +463,7 @@ class CrossDeviceTest {
         val device = device().apply { pairNow(); computer.installAgent(); waitReady() }
         val started = java.util.concurrent.CopyOnWriteArrayList<String>()
         val said = java.util.concurrent.CopyOnWriteArrayList<String>()
-        private val ctx = object : ReplyContext {
+        val ctx = object : ReplyContext {
             override suspend fun say(delta: String) { said += delta }
             override suspend fun callTool(name: String, arguments: JsonObject): JsonObject? {
                 assertEquals(DeskTools.DISPATCH, name)
@@ -473,7 +473,7 @@ class CrossDeviceTest {
             }
         }
         fun say(text: String, prior: List<Turn> = emptyList()) = scope.async {
-            CenterBrain(device, "chat", null, AloneJudge(light) {}, { _, answer -> answer() }, { "on the phone" }) { "offline" }.apply { seed(prior) }.reply(text, ctx)
+            CenterBrain(device, "chat", null, AloneJudge(light) {}, { _, answer -> answer() }, { "on the phone" }, { "not delivered" }) { "offline" }.apply { seed(prior) }.reply(text, ctx)
         }
         fun give(asked: A2AEnvelope) = computer.send(A2A.Kind.CONVERSATION, buildJsonObject { put("in_reply_to", asked.msgId); put("taken", true) })
     }
@@ -551,9 +551,31 @@ class CrossDeviceTest {
             override fun remember(assistantText: String) = Unit
             override fun seed(prior: List<Turn>) = Unit
         }
-        CenterBrain(device(), "chat", own, null, { _, answer -> answer() }, { "on the phone" }) { "offline" }.reply("hi", ctx)
+        CenterBrain(device(), "chat", own, null, { _, answer -> answer() }, { "on the phone" }, { "not delivered" }) { "offline" }.reply("hi", ctx)
         assertEquals("local: hi", said.toString())
-        assertEquals("offline", runCatching { CenterBrain(device(), "chat", null, null, { _, answer -> answer() }, { "on the phone" }) { "offline" }.reply("hi", ctx) }.exceptionOrNull()?.message)
+        assertEquals("offline", runCatching { CenterBrain(device(), "chat", null, null, { _, answer -> answer() }, { "on the phone" }, { "not delivered" }) { "offline" }.reply("hi", ctx) }.exceptionOrNull()?.message)
+    }
+
+    @Test
+    fun `photos and files go to the computer with the sentence, and it says so when they did not`() = runBlocking {
+        val t = Talking()
+        val sentence = com.wangzan101.mika.core.agent.AttachmentLines.compose("open this", listOf("/workspace/inbox/a.jpg" to "2 KB"))
+        val reply = t.say(sentence)
+        val asked = computer.nextSaid()
+        assertEquals("open this", asked.body.str("text"))
+        assertEquals("[\"id-a.jpg\"]", asked.body["files"].toString())
+        computer.say("a cat", inReplyTo = asked.msgId)
+        withTimeout(5_000) { reply.await() }
+        assertEquals("a cat", t.said.last())
+        assertTrue("a sentence with files is never left to the phone alone", t.light.asked.isEmpty() && t.started.isEmpty())
+
+        phone.stuck = "not sent"
+        assertEquals("not sent", runCatching { withTimeout(5_000) { t.say(sentence).await() } }.exceptionOrNull()?.message)
+        // 刚断开:手机的前台看不到文件,不能让它对着空话瞎答
+        val gone = runCatching {
+            CenterBrain(device(), "chat", null, null, { _, answer -> answer() }, { "" }, { "not delivered" }) { "offline" }.reply(sentence, t.ctx)
+        }
+        assertEquals("not delivered", gone.exceptionOrNull()?.message)
     }
 
     @Test

@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">Kompyutéringizdin kelgen höjjet</string>
     <string name="cross_device_answer">Jawab bérish</string>
     <string name="cross_device_offline">Kompyutérgha ulinalmidi, bu téléfonda özining modélimu tengshelmigen.</string>
+    <string name="cross_device_files_failed">Resim yaki höjjetler kompyutérgha yetmidi, qayta ewetip béqing.</string>
     <string name="cross_device_on_phone">Bu ishni téléfon özi qiliwatidu.</string>
 </resources>

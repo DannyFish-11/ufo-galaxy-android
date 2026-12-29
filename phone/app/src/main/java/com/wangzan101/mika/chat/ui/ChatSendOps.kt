@@ -235,8 +235,9 @@ internal class ChatSendOps(private val vm: ChatViewModel, private val session: C
         editHistory: List<String> = emptyList(),
         commit: () -> Boolean = { true },
     ): Boolean {
-        if (!check.canStartTask) {
-            _ui.update { it.copy(blocked = check.blockers) }
+        val start = forWords(check, vm.deskFor(_ui.value.conversationId))
+        if (!start.canStartTask) {
+            _ui.update { it.copy(blocked = start.blockers) }
             return false
         }
         val id = session.draftConversation()
@@ -551,8 +552,7 @@ internal class ChatSendOps(private val vm: ChatViewModel, private val session: C
         val ui = _ui.value
         val id = ui.conversationId ?: return false
         if (!canRetryAt(ui.exchanges, turnIndex, false)) return false
-        val effectiveCheck = withConversationMainModel(check)
-            .let { if (EditableMessageParts.parse(goal).files.isEmpty()) forWords(it, vm.deskFor(id)) else it }
+        val effectiveCheck = forWords(withConversationMainModel(check), vm.deskFor(id))
         if (!effectiveCheck.canStartTask) {
             _ui.update { it.copy(blocked = effectiveCheck.blockers) }
             return false

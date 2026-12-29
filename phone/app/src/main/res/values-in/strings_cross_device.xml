@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">File dari komputer Anda</string>
     <string name="cross_device_answer">Jawab</string>
     <string name="cross_device_offline">Komputer tidak terjangkau dan ponsel ini belum punya model sendiri.</string>
+    <string name="cross_device_files_failed">Foto atau file tidak sampai ke komputer. Kirim lagi.</string>
     <string name="cross_device_on_phone">Ponsel mengerjakan ini sendiri.</string>
 </resources>

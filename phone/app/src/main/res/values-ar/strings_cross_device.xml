@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">ملف من حاسوبك</string>
     <string name="cross_device_answer">إجابة</string>
     <string name="cross_device_offline">يتعذر الوصول إلى الحاسوب، ولم يُضبط نموذج خاص على هذا الهاتف.</string>
+    <string name="cross_device_files_failed">لم تصل الصور أو الملفات إلى الحاسوب. أعد إرسالها.</string>
     <string name="cross_device_on_phone">الهاتف ينجز هذا بنفسه.</string>
 </resources>

@@ -31,6 +31,7 @@ import org.json.JSONObject
  * - 发:要发的先在 `outgoing/<单号>/` 里留一份(别的应用给的读权限过一会儿就没了),交完就删。
  *   所以还没发完的就是这个目录里的,进程重启、重新连上后 [sendAll] 接着发。手机自己发起的还没有单号,
  *   目录名以 [NEW] 开头,发的时候先跟中心要一个。
+ * - 跟着一句话走的([hand]):现在就交,交到了这句话才过去;没交成当场说,不留到以后。
  *
  * 纯 JVM,不碰 Android。
  */
@@ -135,9 +136,13 @@ class FileRelay(
     private fun numbered(box: File): File {
         if (!box.name.startsWith(NEW)) return box
         val file = box.listFiles()?.singleOrNull() ?: throw GiveUp("要发的那份不见了")
-        val about = JSONObject().put("device_id", deviceId()).put("name", file.name).put("size", file.length())
-        val id = call("POST", TRANSFER, about.toString().toRequestBody(JSON)).use { json(it).getString("id") }
-        return File(outgoing, safe(id)).also { if (!box.renameTo(it)) throw GiveUp("存不下这个文件") }
+        return File(outgoing, safe(number(file, file.name))).also { if (!box.renameTo(it)) throw GiveUp("存不下这个文件") }
+    }
+
+    /** 跟中心要一个单号。[withWords] = 跟着一句话来的,中心不用另说一声「收到了」。 */
+    private fun number(file: File, name: String, withWords: Boolean = false): String {
+        val about = JSONObject().put("device_id", deviceId()).put("name", name).put("size", file.length()).put("with_words", withWords)
+        return call("POST", TRANSFER, about.toString().toRequestBody(JSON)).use { json(it).getString("id") }
     }
 
     /** 中心已经收到多少;[ALL] = 其实交到了,只是没听到回执。 */
@@ -147,14 +152,32 @@ class FileRelay(
 
     private fun send(box: File, have: Long, moved: (Long) -> Unit) {
         val file = box.listFiles()?.singleOrNull() ?: throw GiveUp("要发的那份不见了")
-        if (have != ALL) {
-            if (have < file.length()) {
-                call("PUT", "$TRANSFER?id=${box.name}&offset=$have", from(file, have)).use { moved(json(it).getLong("received")) }
-            }
-            state(JSONObject().put("id", box.name).put("name", file.name).put("sha256", sha256(file)))
-        }
+        push(box.name, file, file.name, have, moved)
         box.deleteRecursively()
         sent(file.name, null)
+    }
+
+    private fun push(id: String, file: File, name: String, have: Long, moved: (Long) -> Unit) {
+        if (have == ALL) return
+        if (have < file.length()) {
+            call("PUT", "$TRANSFER?id=$id&offset=$have", from(file, have)).use { moved(json(it).getLong("received")) }
+        }
+        state(JSONObject().put("id", id).put("name", name).put("sha256", sha256(file)))
+    }
+
+    /** 把 [file] 跟着一句话交过去,返回中心给的单号;没交成抛 [IOException]。 */
+    suspend fun hand(file: File, name: String): String {
+        var id: String? = null
+        var there = 0L
+        var arrived = false
+        var refused: String? = null
+        keepAtIt({ there }, once = {
+            val order = id ?: number(file, name, withWords = true).also { id = it }
+            there = received(order)
+            push(order, file, name, there) { there = it }
+            arrived = true
+        }) { refused = it }
+        return id?.takeIf { arrived } ?: throw IOException(refused ?: "没交过去")
     }
 
     private fun from(file: File, offset: Long) = object : RequestBody() {

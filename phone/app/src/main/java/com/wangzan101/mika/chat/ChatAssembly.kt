@@ -1,11 +1,7 @@
 package com.wangzan101.mika.chat
 
-import android.net.Uri
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
-import com.wangzan101.mika.cap.sandbox.AndroidSandbox
-import com.wangzan101.mika.cap.sandbox.Attachments
-import com.wangzan101.mika.cap.sandbox.SandboxDirs
 import com.wangzan101.mika.cap.sandbox.SandboxState
 import com.wangzan101.mika.chat.ui.AttachFiles
 import com.wangzan101.mika.chat.ui.ChatCopy
@@ -120,13 +116,7 @@ internal fun chatViewModel(app: MikaApp): ChatViewModel = with(app) {
             activities = taskState.activities,
             steers = taskState.steers,
             summarizing = taskState.summarizing,
-            importAttachments = { id, uris ->
-                val sandbox = AndroidSandbox(app, SandboxState.get(app))
-                val dirs = SandboxDirs(app)
-                val key = workspaceResolver.resolve(id)
-                Attachments.importInto(app, uris.map(Uri::parse), dirs.workspace(key), dirs.gate, dirs.tree,
-                    freeBytes = sandbox::freeBytes, workspaceBytes = { sandbox.workspaceBytes(key) })
-            },
+            importAttachments = { id, uris -> AttachFiles.importInto(app, id, uris) },
             describeAttachments = { uris -> AttachFiles.describe(app, uris) },
             deletionImpact = conversationDeleter::impact,
             removeConversation = { id -> followUpQueue.dropConversation(id); conversationDeleter.delete(id) },

@@ -35,6 +35,7 @@ class FileRelayTest {
         val got = Buffer()
         val offsets = mutableListOf<Long>()
         val finished = mutableListOf<JSONObject>()
+        val asked = mutableListOf<JSONObject>()
         var outcome = ""
         /** 收到这几次之前先出事。 */
         var cutDownloads = 0
@@ -68,7 +69,10 @@ class FileRelayTest {
                     outcome = "done"
                     json("{}")
                 }
-                else -> json("""{"id":"from-center"}""")
+                else -> {
+                    asked += JSONObject(request.body.readUtf8())
+                    json("""{"id":"from-center"}""")
+                }
             }
         }
 
@@ -171,6 +175,20 @@ class FileRelayTest {
         relay().sendAll()
         assertTrue(sent.single().second!!.contains("没有这一单"))
         assertNull(File(tmp.root, "outgoing").listFiles()!!.firstOrNull())
+    }
+
+    @Test
+    fun `a file handed over with a sentence is there before the sentence goes, or it says so`() = runBlocking {
+        val bytes = Random.nextBytes(300_000)
+        val file = File(tmp.root, "hand1").apply { writeBytes(bytes) }
+        center.losePosts = 1
+        assertEquals("from-center", relay().hand(file, "照片.jpg"))
+        assertArrayEquals(bytes, center.got.readByteArray())
+        assertEquals("中心不用另说一声", true, center.asked.single().getBoolean("with_words"))
+        assertEquals("照片.jpg", center.finished.single().getString("name"))
+        assertTrue("不是后台发的那种,不留、不另报", sent.isEmpty() && file.exists())
+        center.refuse = 404
+        assertTrue(runCatching { relay().hand(file, "照片.jpg") }.exceptionOrNull() is java.io.IOException)
     }
 
     @Test

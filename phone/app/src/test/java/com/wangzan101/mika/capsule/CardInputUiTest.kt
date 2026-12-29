@@ -19,6 +19,14 @@ class CardInputUiTest {
         assertNull(ui.screen)
     }
 
+    @Test fun pickedPhotosStayWhenTheBarClosesAndCanBeSentOnTheirOwn() {
+        val photo = com.wangzan101.mika.chat.ui.PendingAttachment("content://a/1", "a.jpg", 10)
+        val ui = CardInputUi(open = true, files = listOf(photo))
+        assertEquals(true, ui.canSend)
+        assertEquals(listOf(photo), ui.collapsed().files)
+        assertEquals(listOf(photo), ui.withSpoken("这是什么").files)
+    }
+
     @Test fun spokenTextFollowsTheDraft() {
         assertEquals("帮我把这段话发给小王", CardInputUi(draft = "帮我把这段话").withSpoken("发给小王").draft)
         assertEquals("send it to Tom", CardInputUi(draft = "send it").withSpoken("to Tom").draft)

@@ -294,6 +294,8 @@ internal class DeskChatOps(
         text: String,
         editHistory: List<String> = emptyList(),
         beforeSend: (() -> Boolean)? = null,
+        /** 起标题用的话;带附件时不算附件行。 */
+        named: String = text,
     ): Boolean {
         val brain = deps.brain(conversationId, vm.effectiveMainModelChoice(conversationId))
         if (brain == null) {
@@ -303,7 +305,7 @@ internal class DeskChatOps(
         if (beforeSend?.invoke() == false) return false
         line.remember(text)
         vm.flushPendingMainModel(conversationId)
-        line.name(text)
+        line.name(named)
         val runId = newRunId()
         val startedAt = vm.clock()
         val row = Exchange(
@@ -318,7 +320,7 @@ internal class DeskChatOps(
         )
         synchronized(pendingText) {
             pendingText[runId] = row
-            if (pendingText.size == 1) page.pendingTitleChanged(conversationId, this, text)
+            if (pendingText.size == 1) page.pendingTitleChanged(conversationId, this, named)
         }
         _ui.update {
             if (it.conversationId != null && it.conversationId != conversationId) it
@@ -366,8 +368,10 @@ internal class DeskChatOps(
      * 带着附件发来的一句:[goal] 是 [text] 加上文件行,文件已在这条会话的工作区里(气泡和「重新问」看的是这里)。
      * 不经前台模型(前台的工具不收文件),直接派成一件新的后台任务:文件复制进它的子会话,卡片挂在这一轮下面。
      * 有没有任务在跑都一样,输入框不因此变忙。[title] 是卡片上的标题。
+     * 话由电脑答时(跨设备连着)和别的话一样交过去,文件跟着走。
      */
     fun sendFiles(text: String, goal: String, files: List<Pair<String, Long>>, title: String, editHistory: List<String> = emptyList()) {
+        if (page.answeredElsewhere && send(goal, editHistory, named = title)) return
         val typed = line.remember(text)
         vm.flushPendingMainModel(conversationId)
         line.name(text)

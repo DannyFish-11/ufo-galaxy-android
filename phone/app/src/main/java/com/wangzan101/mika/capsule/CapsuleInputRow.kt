@@ -109,7 +109,7 @@ private fun CameraKey(onClick: () -> Unit, onRegion: () -> Unit) {
 
 /** 输入框上面那一条:缩略图、「你此刻的屏幕」、App · 时刻,右边 × 不要它;不让截图的页面写「没截到」。 */
 @Composable
-private fun ScreenChip(p: PendingScreen, onRemove: () -> Unit) {
+internal fun ScreenChip(p: PendingScreen, onRemove: () -> Unit) {
     val c = MikaTheme.colors
     val s = p.shot.screen
     Row(
@@ -153,27 +153,33 @@ private fun SendKey(enabled: Boolean, onSend: () -> Unit, start: Dp = 0.dp) {
 private fun InputField(field: CardInput, ui: CardInputUi, actions: CardActions, stop: (() -> Unit)?) {
     val c = MikaTheme.colors
     val shape = RoundedCornerShape(14.dp)
-    val focus = remember { FocusRequester() }
-    val keyboard = LocalSoftwareKeyboardController.current
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 42.dp).clip(shape).background(c.ink.copy(alpha = 0.05f))
+            .then(if (ui.open) Modifier.border(1.dp, c.accent.copy(alpha = 0.5f), shape) else Modifier).padding(start = 12.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FieldText(field.hint, ui, actions, Modifier.weight(1f))
+        stop?.let { StopKey(it) }
+        // 挂着一屏时不用打开输入框也能直接发
+        if (if (ui.open) stop == null || ui.canSend else ui.screen != null) SendKey(ui.canSend, actions::send, start = if (stop != null) 4.dp else 0.dp)
+    }
+}
+
+/** 打字的那一块:平时是一行提示(浮层不抢键盘),点了才是能打字的框,输入法跟着弹出;回车发出。 */
+@Composable
+internal fun FieldText(hint: String, ui: CardInputUi, actions: CardActions, modifier: Modifier = Modifier) {
+    val c = MikaTheme.colors
     if (!ui.open) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 42.dp).clip(shape).background(c.ink.copy(alpha = 0.05f))
-                .padding(end = if (stop != null || ui.screen != null) 4.dp else 0.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier.testTag("capsule-input").heightIn(min = 42.dp).clickable(role = Role.Button, onClickLabel = hint, onClick = actions::openInput),
+            contentAlignment = Alignment.CenterStart,
         ) {
-            Box(
-                Modifier.testTag("capsule-input").weight(1f).heightIn(min = 42.dp)
-                    .clickable(role = Role.Button, onClickLabel = field.hint, onClick = actions::openInput).padding(horizontal = 12.dp),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Text(ui.draft.ifEmpty { field.hint }, style = Body, color = if (ui.draft.isEmpty()) c.ink3 else c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-            stop?.let { StopKey(it) }
-            // 挂着一屏时不用打开输入框也能直接发
-            if (ui.screen != null) SendKey(true, actions::send, start = if (stop != null) 4.dp else 0.dp)
+            Text(ui.draft.ifEmpty { hint }, style = Body, color = if (ui.draft.isEmpty()) c.ink3 else c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         return
     }
+    val focus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) {
         focus.requestFocus()
         keyboard?.show()
@@ -181,23 +187,15 @@ private fun InputField(field: CardInput, ui: CardInputUi, actions: CardActions, 
     // 和对话页一样:打开时、外面的字一变(说完接上来),光标放到末尾,接着打都在后面
     var fieldValue by remember { mutableStateOf(TextFieldValue(ui.draft, TextRange(ui.draft.length))) }
     val shownValue = if (fieldValue.text == ui.draft) fieldValue else TextFieldValue(ui.draft, TextRange(ui.draft.length))
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 42.dp).clip(shape).background(c.ink.copy(alpha = 0.05f))
-            .border(1.dp, c.accent.copy(alpha = 0.5f), shape).padding(start = 12.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.weight(1f).padding(vertical = 10.dp)) {
-            if (ui.draft.isEmpty()) Text(field.hint, style = Body, color = c.ink3, maxLines = 1)
-            BasicTextField(
-                shownValue, { v -> fieldValue = v; if (v.text != ui.draft) actions.draft(v.text) },
-                Modifier.testTag("capsule-field").fillMaxWidth().focusRequester(focus).semantics { contentDescription = field.hint },
-                textStyle = Body.copy(color = c.ink, textDirection = TextDirection.Content), maxLines = 4, cursorBrush = SolidColor(c.accent),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                keyboardActions = KeyboardActions(onSend = { if (ui.canSend) actions.send() }),
-            )
-        }
-        stop?.let { StopKey(it) }
-        if (stop == null || ui.canSend) SendKey(ui.canSend, actions::send, start = if (stop != null) 4.dp else 0.dp)
+    Box(modifier.padding(vertical = 10.dp)) {
+        if (ui.draft.isEmpty()) Text(hint, style = Body, color = c.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        BasicTextField(
+            shownValue, { v -> fieldValue = v; if (v.text != ui.draft) actions.draft(v.text) },
+            Modifier.testTag("capsule-field").fillMaxWidth().focusRequester(focus).semantics { contentDescription = hint },
+            textStyle = Body.copy(color = c.ink, textDirection = TextDirection.Content), maxLines = 4, cursorBrush = SolidColor(c.accent),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+            keyboardActions = KeyboardActions(onSend = { if (ui.canSend) actions.send() }),
+        )
     }
 }
 

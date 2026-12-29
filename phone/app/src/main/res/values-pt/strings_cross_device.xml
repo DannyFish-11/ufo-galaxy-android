@@ -40,5 +40,6 @@
     <string name="cross_device_file_arrived">Arquivo do seu computador</string>
     <string name="cross_device_answer">Responder</string>
     <string name="cross_device_offline">O computador está fora de alcance e este telefone não tem um modelo próprio configurado.</string>
+    <string name="cross_device_files_failed">As fotos ou os arquivos não chegaram ao computador. Envie de novo.</string>
     <string name="cross_device_on_phone">O próprio telefone está fazendo isto.</string>
 </resources>

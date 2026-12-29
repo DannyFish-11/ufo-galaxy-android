@@ -51,6 +51,7 @@ internal fun CapsuleController.expand(): Job? {
     pinned = null
     savedList = false
     savedFill = null
+    slim = false
     // 值得提醒:点开时把挑出来的几条通知写进今天的提醒对话(Mika 的一条消息,不调模型),那个对话成为当前对话;
     // 再和空闲时一样展开卡片,卡片接着的就是它。没写成(出了错)也照常展开。发送屏幕、长按说话和空闲时一样
     if (v.kind == CapsuleKind.Notice) {

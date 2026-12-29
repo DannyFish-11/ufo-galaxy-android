@@ -137,6 +137,17 @@ class BridgeAgentRuntimeTest {
     }
 
     @Test
+    fun `files go along with the sentence, or on their own`() {
+        fromCenter(A2A.Kind.AGENT_DISPATCH)
+        bridge.ask("看看这张", listOf("t1", "t2"))
+        assertEquals("""["t1","t2"]""", drain().last().body["files"].toString())
+        assertTrue(bridge.ask("", listOf("t3")) != null)
+        assertEquals("""["t3"]""", drain().last().body["files"].toString())
+        bridge.ask("没有东西")
+        assertTrue("files" !in drain().last().body)
+    }
+
+    @Test
     fun `once installed what the person says goes to the central agent and the answer comes back`() {
         fromCenter(A2A.Kind.AGENT_DISPATCH)
         assertTrue(bridge.say("明早七点的车"))

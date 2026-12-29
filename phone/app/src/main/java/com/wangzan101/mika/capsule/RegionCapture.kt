@@ -121,9 +121,7 @@ internal suspend fun CapsuleController.runRegionCapture(snapshot: CardInputUi, i
     when (finish.attach) {
         RegionCaptureAttach.OpenTarget -> {
             val target = into ?: return
-            pinned = target
-            open()
-            refresh()
+            openBar(target)
             inputUi = inputUi.copy(open = false, screen = pending)
             if (confirmed) {
                 flash++
