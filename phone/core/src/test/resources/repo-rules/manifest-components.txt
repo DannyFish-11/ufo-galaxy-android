@@ -1,4 +1,5 @@
 activity	com.wangzan101.mika.assist.MikaAssistActivity
+activity	com.wangzan101.mika.capsule.CapsulePickActivity
 activity	com.wangzan101.mika.miniapp.MiniAppActivity
 activity	com.wangzan101.mika.miniapp.MiniAppImportActivity
 activity	com.wangzan101.mika.self.SelfNotificationActivity
