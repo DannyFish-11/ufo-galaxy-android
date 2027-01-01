@@ -133,7 +133,8 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.ufo.galaxy.network.LanSockets.use(this)
         com.wangzan101.mika.crossdevice.CrossDevice(
             store, centerHost, ioScope, name = android.os.Build.MODEL, osVersion = android.os.Build.VERSION.RELEASE,
-            network = com.wangzan101.mika.crossdevice.PrivateNetwork.of(this, store, ioScope))
+            network = com.wangzan101.mika.crossdevice.PrivateNetwork.of(this, store, ioScope),
+            nearby = com.ufo.galaxy.network.GatewayDiscovery(this)::refind)
             .also { device -> ioScope.launch { conversations.changes.collect(device::catchUp) } }
     }
 

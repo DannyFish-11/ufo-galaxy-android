@@ -4,7 +4,10 @@ import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.util.Log
+import com.ufo.galaxy.config.DevicePairingClient
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -52,10 +55,16 @@ class GatewayDiscovery(private val context: Context) {
          * 首次设置页，用户已经在等，多半秒换一次成功率是划算的。
          */
         const val DEFAULT_TIMEOUT_MS = 2500L
+
+        /** 一台解析多久没动静就看下一台:关掉的电脑会在名单里留一阵子,解析它没有回音。 */
+        private const val RESOLVE_MS = 1000L
     }
 
-    /** 一台发现到的网关。[name] 是那台电脑自己的名字,给人看是哪一台;旧版网关不报,是 null。 */
-    data class Found(val host: String, val port: Int, val name: String? = null) {
+    /**
+     * 一台发现到的网关。[name] 是那台电脑自己的名字,给人看是哪一台;[agent] 是跑在上面的智能体
+     * (V2 `core/agent_identity.py`)。旧版网关不报,是 null。
+     */
+    data class Found(val host: String, val port: Int, val name: String? = null, val agent: String? = null) {
         /**
          * 组播发现到的地址天然是明文局域网地址，这里给出 `ws://`。
          *
@@ -70,11 +79,19 @@ class GatewayDiscovery(private val context: Context) {
     }
 
     /**
-     * 发现网关，返回第一个解析成功的。找不到返回 null。
+     * 配过对的智能体换了电脑、或者电脑换了地址:在同一个 Wi-Fi 里把它认回来。
+     *
+     * 报同一个名字的不一定是它,先让它证明([DevicePairingClient.proves]);[token] 不交出去。
+     */
+    suspend fun refind(agent: String, token: String, timeoutMs: Long = DEFAULT_TIMEOUT_MS): Found? =
+        discover(timeoutMs) { it.agent == agent && DevicePairingClient(it.restUrl).proves(token, it.host) }
+
+    /**
+     * 发现网关，返回第一台 [accept] 收下的。找不到返回 null。
      *
      * @param timeoutMs 发现窗口。超时即返回，不抛异常。
      */
-    suspend fun discover(timeoutMs: Long = DEFAULT_TIMEOUT_MS): Found? {
+    suspend fun discover(timeoutMs: Long = DEFAULT_TIMEOUT_MS, accept: suspend (Found) -> Boolean = { true }): Found? {
         val nsd = runCatching {
             context.getSystemService(Context.NSD_SERVICE) as? NsdManager
         }.getOrNull()
@@ -83,7 +100,7 @@ class GatewayDiscovery(private val context: Context) {
             return null
         }
 
-        val result = CompletableDeferred<Found?>()
+        val services = Channel<NsdServiceInfo>(Channel.UNLIMITED)
 
         val listener = object : NsdManager.DiscoveryListener {
             override fun onDiscoveryStarted(regType: String) {
@@ -95,26 +112,7 @@ class GatewayDiscovery(private val context: Context) {
                 // "_galaxy._tcp"，但部分机型的 onServiceFound 报回来带尾点。
                 // 严格 == 在那些机型上永远不匹配 —— 发现得到却从不解析，
                 // 表现为"明明同一个 Wi-Fi 却发现不了"。两边都去掉尾点再比。
-                if (service.serviceType.trimEnd('.') != SERVICE_TYPE.trimEnd('.')) return
-                // resolveService / NsdServiceInfo.host 在 API 34 起标记为过时（新 API 是
-                // registerServiceInfoCallback），但 minSdk 是 26，两条路都要覆盖时旧 API 仍是
-                // 唯一在全区间可用的那条。过时只是告警，本模块没开 allWarningsAsErrors。
-                @Suppress("DEPRECATION")
-                runCatching {
-                    nsd.resolveService(service, object : NsdManager.ResolveListener {
-                        override fun onResolveFailed(s: NsdServiceInfo, errorCode: Int) {
-                            Log.w(TAG, "解析失败 errorCode=$errorCode")
-                        }
-
-                        override fun onServiceResolved(s: NsdServiceInfo) {
-                            val host = s.host?.hostAddress ?: return
-                            Log.i(TAG, "发现网关: $host:${s.port}")
-                            // complete 幂等：多台网关同时应答时取先到的那台，
-                            // 后到的 complete 返回 false 被丢弃，不会覆盖。
-                            result.complete(Found(host, s.port, s.attributes["name"]?.decodeToString()?.takeIf { it.isNotBlank() }))
-                        }
-                    })
-                }.onFailure { Log.w(TAG, "resolveService 抛出: ${it.message}") }
+                if (service.serviceType.trimEnd('.') == SERVICE_TYPE.trimEnd('.')) services.trySend(service)
             }
 
             override fun onServiceLost(service: NsdServiceInfo) {}
@@ -122,7 +120,7 @@ class GatewayDiscovery(private val context: Context) {
 
             override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
                 Log.w(TAG, "发现启动失败 errorCode=$errorCode")
-                result.complete(null)
+                services.close()
             }
 
             override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {}
@@ -130,7 +128,16 @@ class GatewayDiscovery(private val context: Context) {
 
         return try {
             nsd.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
-            withTimeoutOrNull(timeoutMs) { result.await() }
+            withTimeoutOrNull(timeoutMs) {
+                // 一台一台来:安卓 14 以前同时只能解析一个,第二个当场失败
+                for (service in services) {
+                    val found = withTimeoutOrNull(RESOLVE_MS) { resolve(nsd, service) } ?: continue
+                    if (accept(found)) return@withTimeoutOrNull found
+                }
+                null
+            }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w(TAG, "mDNS 发现异常: ${e.message}")
             null
@@ -139,5 +146,27 @@ class GatewayDiscovery(private val context: Context) {
             // 反复进出设置页会累积。
             runCatching { nsd.stopServiceDiscovery(listener) }
         }
+    }
+
+    private suspend fun resolve(nsd: NsdManager, service: NsdServiceInfo): Found? {
+        val result = CompletableDeferred<Found?>()
+        // resolveService / NsdServiceInfo.host 在 API 34 起标记为过时（新 API 是
+        // registerServiceInfoCallback），但 minSdk 是 26，两条路都要覆盖时旧 API 仍是
+        // 唯一在全区间可用的那条。过时只是告警，本模块没开 allWarningsAsErrors。
+        @Suppress("DEPRECATION")
+        nsd.resolveService(service, object : NsdManager.ResolveListener {
+            override fun onResolveFailed(s: NsdServiceInfo, errorCode: Int) {
+                Log.w(TAG, "解析失败 errorCode=$errorCode")
+                result.complete(null)
+            }
+
+            override fun onServiceResolved(s: NsdServiceInfo) {
+                val host = s.host?.hostAddress
+                Log.i(TAG, "发现网关: $host:${s.port}")
+                fun told(key: String) = s.attributes[key]?.decodeToString()?.takeIf { it.isNotBlank() }
+                result.complete(host?.let { Found(it, s.port, told("name"), told("agent")) })
+            }
+        })
+        return result.await()
     }
 }

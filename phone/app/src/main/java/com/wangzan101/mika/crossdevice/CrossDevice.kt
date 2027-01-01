@@ -3,6 +3,7 @@ package com.wangzan101.mika.crossdevice
 import com.ufo.galaxy.bridge.BridgeAgentRuntime
 import com.ufo.galaxy.config.DevicePairingClient
 import com.ufo.galaxy.config.PairingTokenKeeper
+import com.ufo.galaxy.network.GatewayDiscovery
 import com.ufo.galaxy.shared.protocol.ConnectionPathPlanner
 import com.ufo.galaxy.shared.protocol.DeviceSelfDescription
 import com.ufo.galaxy.shared.protocol.DeviceState
@@ -102,7 +103,8 @@ data class Carried(val words: String, val files: List<String> = emptyList())
  * - 电脑要手机做事时把整件事交过来,由手机自己的智能体去做,手机的模型和循环不变;
  * - 断了自己重连;断着的时候手机照旧自己答,答过的几句连上后先交过去。
  *
- * 先走局域网,不通再走 App 自带的内网([PrivateNetwork])。
+ * 先走局域网,不通再走 App 自带的内网([PrivateNetwork])。认的是那个智能体,不是哪台电脑:它带着数据搬到另一台,
+ * 内网地址跟着走;只在家里用的,在同一个 Wi-Fi 里把它认回来([refind]),都不用重新配对。
  */
 class CrossDevice(
     private val store: CrossDeviceStore,
@@ -113,6 +115,8 @@ class CrossDevice(
     /** 这台手机的架构没带那个程序时为 null,只能在家用。 */
     private val network: PrivateNetwork? = null,
     private val link: CenterLink = CenterLink(tunnel = network),
+    /** 在同一个 Wi-Fi 里找报这个名字、又证明得了自己的智能体([GatewayDiscovery.refind])。 */
+    private val nearby: suspend (agent: String, token: String) -> GatewayDiscovery.Found? = { _, _ -> null },
     private val lostAfterMs: Long = LOST_AFTER_MS,
     private val reachWaitMs: Long = REACH_WAIT_MS,
 ) {
@@ -234,7 +238,7 @@ class CrossDevice(
         }
         // 重新配对没给新门票(电脑那边没开内网):以前进过的照旧能用
         store.save(CenterAccount(token, paths, result.gatewayDeviceId,
-            result.network?.let { CenterNetwork(it.controlUrl, it.authKey) } ?: store.account()?.network?.copy(key = null)))
+            result.network?.let { CenterNetwork(it.controlUrl, it.authKey) } ?: store.account()?.network?.copy(key = null), result.agentId))
         result.networkUnavailable?.let { MikaLog.w(TAG, "no private network: $it") }
         mutableAway.value = away()
         keeper.onPaired()
@@ -311,8 +315,10 @@ class CrossDevice(
         val paths = (account.paths.filter { it.priority == PROVEN } + fresh).distinctBy { it.url }
         val control = told.str("sign_in")
         val joins = if (control.isBlank() || account.network?.controlUrl == control) account.network else CenterNetwork(control, signIn = true)
-        if (paths == account.paths && joins == account.network) return
-        store.save(account.copy(paths = paths, network = joins))
+        val agent = told.str("agent_id").ifBlank { null } ?: account.agentId
+        val now = account.copy(paths = paths, network = joins, agentId = agent)
+        if (now == account) return
+        store.save(now)
         if (signingIn?.isActive == true) return
         mutableAway.value = away()
         if (mutableAway.value is AwayState.SignIn && store.signedInAhead()) {
@@ -354,16 +360,31 @@ class CrossDevice(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: CenterRefused) {
+                // 原来那个地址上现在是别人的智能体:自己的那个可能就在旁边
+                if (refind()) continue
                 MikaLog.w(TAG, "the computer no longer accepts this phone", e)
                 mutableState.value = CrossDeviceState.NeedsPairing
                 return
             } catch (e: Exception) {
                 MikaLog.w(TAG, "connection lost, will retry", e)
+                if (refind()) continue
                 if (signingIn?.isActive != true) mutableAway.value = away() // 走内网时才发现登录过期了
                 mutableState.value = CrossDeviceState.Retrying(e)
             }
             delay(backoff.nextDelay())
         }
+    }
+
+    /** 知道的路都不通时在同一个 Wi-Fi 里找回自己的智能体;只有找到一个没试过的地址才算。 */
+    private suspend fun refind(): Boolean {
+        val account = store.account() ?: return false
+        val found = nearby(account.agentId ?: return false, account.token) ?: return false
+        val path = CenterPath(ConnectionPathPlanner.KIND_LAN, ownPath(found.wsUrl), PROVEN)
+        if (account.paths.any { it.url == path.url }) return false
+        store.save(account.copy(paths = listOf(path) + account.paths.filter { it.priority != PROVEN }))
+        lastGoodPath = null
+        connectedUrl = null // 续令牌也别再先去问原来那台
+        return true
     }
 
     private suspend fun session(connected: () -> Unit) {

@@ -1,5 +1,6 @@
 package com.wangzan101.mika.crossdevice
 
+import com.ufo.galaxy.network.GatewayDiscovery
 import com.ufo.galaxy.shared.protocol.A2A
 import com.ufo.galaxy.shared.protocol.A2AEnvelope
 import com.ufo.galaxy.shared.protocol.A2ALink
@@ -69,8 +70,9 @@ class CrossDeviceTest {
     /** 装好以后第一次用时,这个目录还不存在。 */
     private val folder get() = java.io.File(dir.root, "cross-device")
 
-    private fun device(lostAfterMs: Long = 30_000, network: PrivateNetwork? = null, store: CrossDeviceStore = CrossDeviceStore(folder, PlainCipher)) =
-        CrossDevice(store, phone, scope, name = "Test phone", osVersion = "16", network = network, lostAfterMs = lostAfterMs, reachWaitMs = 1_500)
+    private fun device(lostAfterMs: Long = 30_000, network: PrivateNetwork? = null, store: CrossDeviceStore = CrossDeviceStore(folder, PlainCipher),
+                       nearby: suspend (String, String) -> GatewayDiscovery.Found? = { _, _ -> null }) =
+        CrossDevice(store, phone, scope, name = "Test phone", osVersion = "16", network = network, lostAfterMs = lostAfterMs, reachWaitMs = 1_500, nearby = nearby)
 
     /** 内网那个程序的替身:记下每次起来拿到的目的地、会合服务器、钥匙,给出的本机口直接通到假电脑;App 关掉 stdin 就退。 */
     private val joins by lazy { dir.newFile("joins") }
@@ -591,6 +593,49 @@ class CrossDeviceTest {
         assertEquals(listOf("http://192.168.1.9:9000"), CenterAddress.candidates("galaxy://pair?c=$card&s=x", ""))
     }
 
+    @Test
+    fun `the agent that moved to another computer is found again and nobody pairs twice`() {
+        val other = FakeComputer()
+        try {
+            val looked = java.util.concurrent.CopyOnWriteArrayList<String>()
+            val device = device(nearby = { agent, token ->
+                looked += "$agent $token"
+                GatewayDiscovery.Found("127.0.0.1", other.server.port)
+            })
+            device.pairNow()
+            computer.next("heartbeat")
+            computer.frame("""{"type":"heartbeat_ack","payload":{"agent_id":"1e7df8aa0011","candidates":[{"kind":"lan","url":"ws://127.0.0.1:${computer.server.port}/ws/device/pc","priority":1}]}}""")
+            waitUntil { CrossDeviceStore(folder, PlainCipher).account()?.agentId != null }
+            computer.server.shutdown()
+
+            assertEquals("the same token works there", "token-1", other.next("device_register").str("token"))
+            assertEquals("1e7df8aa0011 token-1", looked.first())
+            assertEquals("ws://127.0.0.1:${other.server.port}/ws/device/${device.deviceId()}", CrossDeviceStore(folder, PlainCipher).account()!!.paths.first().url)
+        } finally {
+            other.server.shutdown()
+        }
+    }
+
+    @Test
+    fun `another agent at the old address does not end the pairing while ours is nearby`() {
+        val other = FakeComputer()
+        try {
+            val device = device(nearby = { _, _ -> GatewayDiscovery.Found("127.0.0.1", other.server.port) })
+            computer.agent = "1e7df8aa0011"
+            device.pairNow()
+            computer.rejectToken = true
+            computer.drop()
+            other.next("device_register")
+            runBlocking { withTimeout(5_000) { device.state.first { it is CrossDeviceState.Connected } } }
+        } finally {
+            other.server.shutdown()
+        }
+    }
+
+    @Test
+    fun `its name on the private network is its own and the same the computer expects`() =
+        assertEquals("galaxy-phone-46001a", PrivateNetwork.hostnameFor("android-46001A2b-7b0e-4d0e-9b55-0a1b2c3d4e5f"))
+
     private fun waitUntil(what: () -> Boolean) {
         val until = System.nanoTime() + 5_000_000_000
         while (!what() && System.nanoTime() < until) Thread.sleep(10)
@@ -611,6 +656,7 @@ class CrossDeviceTest {
         @Volatile var left: JsonObject? = null
         /** 配对回话里关于内网的那几个字段。 */
         @Volatile var network = ""
+        @Volatile var agent = ""
         @Volatile var refuseConnections = false
         @Volatile var rejectToken = false
         @Volatile private var socket: WebSocket? = null
@@ -629,7 +675,7 @@ class CrossDeviceTest {
                     if (path == "/api/v1/pair/claim" && lanOnly) return MockResponse().setBody(
                         """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":1}]}""")
                     if (path == "/api/v1/pair/claim") return MockResponse().setBody(
-                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","candidates":[{"kind":"lan","url":"ws://192.0.2.2:$port/ws/device/pc","priority":1},{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":2},{"kind":"tailscale","url":"ws://100.64.0.1:9000/ws/device/pc","priority":3}]$network}""")
+                        """{"success":true,"capability_token":"token-1","gateway_device_id":"pc","agent_id":"$agent","candidates":[{"kind":"lan","url":"ws://192.0.2.2:$port/ws/device/pc","priority":1},{"kind":"lan","url":"ws://127.0.0.1:$port/ws/device/pc","priority":2},{"kind":"tailscale","url":"ws://100.64.0.1:9000/ws/device/pc","priority":3}]$network}""")
                     if (refuseConnections) return MockResponse().setResponseCode(503)
                     paths += path
                     return MockResponse().withWebSocketUpgrade(object : WebSocketListener() {

@@ -8,7 +8,12 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
+import java.security.MessageDigest
+import java.security.SecureRandom
+import java.util.Base64
 import java.util.concurrent.TimeUnit
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
 import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -70,6 +75,8 @@ class DevicePairingClient(
         val error: String? = null,
         val network: NetworkJoin? = null,
         val networkUnavailable: String? = null,
+        /** 配上的是哪个智能体;它换了电脑还是这个名字([com.ufo.galaxy.network.GatewayDiscovery.refind])。 */
+        val agentId: String? = null,
     )
 
     /** 往哪台会合服务器登记、凭哪把钥匙(一次性、十分钟内有效)。 */
@@ -167,6 +174,7 @@ class DevicePairingClient(
             network = json.optJSONObject("tailnet_join")?.let { NetworkJoin(it.optString("control_url"), it.optString("auth_key")) }
                 ?.takeIf { it.controlUrl.isNotBlank() && it.authKey.isNotBlank() },
             networkUnavailable = json.optJSONObject("tailnet_join_unavailable")?.optString("how_to_fix")?.takeIf { it.isNotBlank() },
+            agentId = json.optString("agent_id").takeIf { it.isNotBlank() },
         )
     }
 
@@ -195,6 +203,18 @@ class DevicePairingClient(
     suspend fun leave(deviceId: String, token: String): Boolean {
         val res = post("${base()}$PATH_LEAVE", JSONObject().put("device_id", deviceId).put("token", token))
         return res?.body?.has("success") == true && (res.success || res.code == 401 || res.code == 403)
+    }
+
+    /**
+     * 那边是不是签发 [token] 的智能体。只交令牌里不保密的那一段和一串随机数,令牌本身不离开这台设备;
+     * [host] 是正在拨的地址,算在答案里 —— 别人把问题转给真的那台去问,答案对不上。
+     */
+    suspend fun proves(token: String, host: String): Boolean {
+        val (head, claims, signature) = token.split('.').takeIf { it.size == 3 } ?: return false
+        val nonce = ByteArray(24).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
+        val told = post("${base()}$PATH_PROVE", JSONObject().put("claims", claims).put("nonce", nonce).put("host", host))
+            ?.takeIf { it.success }?.body?.optString("proof").orEmpty()
+        return head == "v1" && MessageDigest.isEqual(told.toByteArray(), proof(signature, nonce, host).toByteArray())
     }
 
     // ── 解析 ─────────────────────────────────────────────────────────────────
@@ -278,6 +298,16 @@ class DevicePairingClient(
 
         /** 退出端点,凭手里的配对令牌。 */
         const val PATH_LEAVE = "/api/v1/pair/leave"
+
+        /** 让那边证明自己是谁的端点。 */
+        const val PATH_PROVE = "/api/v1/pair/prove"
+
+        /** 与 V2 `core/agent_identity.py::prove` 同一个算法。 */
+        internal fun proof(signature: String, nonce: String, host: String): String {
+            val mac = Mac.getInstance("HmacSHA256").apply { init(SecretKeySpec(signature.toByteArray(), "HmacSHA256")) }
+            return Base64.getUrlEncoder().withoutPadding().encodeToString(mac.doFinal("galaxy-agent-proof:$nonce@$host".toByteArray()))
+        }
+
         private const val HTTP_TOO_MANY_REQUESTS = 429
         private const val HTTP_FORBIDDEN = 403
         private const val ASK_AGAIN_MS = 1_000L

@@ -106,6 +106,10 @@ class PrivateNetwork(
         const val OFFICIAL = "https://controlplane.tailscale.com"
         private const val JOIN_WAIT_MS = 45_000L
 
+        /** 这台手机在内网里的名字;电脑凭它认出是哪一台(V2 `core/tailnet_membership.py::phone_hostname` 同一规则)。 */
+        internal fun hostnameFor(deviceId: String): String =
+            "galaxy-phone-" + deviceId.lowercase().removePrefix("android-").filter { it in 'a'..'z' || it in '0'..'9' }.take(6)
+
         /** 安装包里没有这台手机能用的程序(不是 arm64)时为 null。 */
         fun of(app: Context, store: CrossDeviceStore, scope: CoroutineScope): PrivateNetwork? {
             val program = File(app.applicationInfo.nativeLibraryDir, TailscaleNode.BINARY).takeIf { it.isFile } ?: return null
@@ -114,7 +118,7 @@ class PrivateNetwork(
             return PrivateNetwork(store,
                 node = { dial ->
                     TailscaleNode(program, File(app.noBackupFilesDir, "cross-device-network"), scope,
-                        onError = { MikaLog.w("MikaCrossDevice", "private network", it) }, hostname = "mika-phone", dial = dial)
+                        onError = { MikaLog.w("MikaCrossDevice", "private network", it) }, hostname = hostnameFor(store.deviceId()), dial = dial)
                 },
                 watch = { changed -> tell = changed; phone.start(); phone.current() },
                 unwatch = phone::stop)

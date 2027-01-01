@@ -15,9 +15,9 @@ data class CenterPath(val kind: String, val url: String, val priority: Int) {
     fun candidate() = ConnectionPathPlanner.Candidate(kind, url, priority)
 }
 
-/** 和一台电脑配对后手里的东西。 */
+/** 配对后手里的东西。[agentId] 是配上的那个智能体:它换了电脑,凭这个认回来([CrossDevice] 的 refind)。 */
 @Serializable
-data class CenterAccount(val token: String, val paths: List<CenterPath>, val gatewayId: String? = null, val network: CenterNetwork? = null)
+data class CenterAccount(val token: String, val paths: List<CenterPath>, val gatewayId: String? = null, val network: CenterNetwork? = null, val agentId: String? = null)
 
 /**
  * 内网的会合服务器。第一次怎么进:[key] 是自建服务器配对时发的一次性钥匙,用过就删;

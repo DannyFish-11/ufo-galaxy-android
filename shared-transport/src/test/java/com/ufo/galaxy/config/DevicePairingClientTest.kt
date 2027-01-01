@@ -316,4 +316,35 @@ class DevicePairingClientTest {
         server.enqueue(MockResponse().setResponseCode(200).setBody("<html>login</html>"))
         assertFalse("路上的登录页不是网关的回答", client().leave("phone-1", "v1.tok"))
     }
+
+    // ── 认回自己的智能体 ─────────────────────────────────────────────────────
+
+    private val signature = "DgFE0MlvYE_Xnf7wDDWR1Csg7qkbYzBJ8VZ_uB-Tvws"
+    private val mine = "v1.eyJzdWIiOiJwIn0.$signature"
+
+    /** 答案是 V2 的 `core/agent_identity.py::prove` 算出来的,两边不一样就谁也认不回谁。 */
+    @Test
+    fun `the proof is the one the gateway computes`() =
+        assertEquals("hKHy28rq2Y9bBcftOMqMNgicdBNoGM-BC4CjhkPedDE", DevicePairingClient.proof(signature, "0123456789abcdef0123", "192.168.1.7"))
+
+    @Test
+    fun `only the one that signed the token is believed and the token stays here`() = runBlocking {
+        var answer: (JSONObject) -> String = { DevicePairingClient.proof(signature, it.getString("nonce"), it.getString("host")) }
+        val heard = mutableListOf<String>()
+        server.dispatcher = object : okhttp3.mockwebserver.Dispatcher() {
+            override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest): MockResponse {
+                val body = request.body.readUtf8().also { heard += it }
+                return MockResponse().setBody(JSONObject().put("success", true).put("proof", answer(JSONObject(body))).toString())
+            }
+        }
+        assertTrue(client().proves(mine, "192.168.1.7"))
+        // 别人把问题转给真的那台去问:真的那台答的是它自己的地址
+        answer = { DevicePairingClient.proof(signature, it.getString("nonce"), "192.168.1.8") }
+        assertFalse(client().proves(mine, "192.168.1.7"))
+        answer = { "" }
+        assertFalse(client().proves(mine, "192.168.1.7"))
+        assertFalse("旧格式的令牌没法核对", client().proves("token-1", "192.168.1.7"))
+        assertEquals(3, heard.size)
+        assertTrue(heard.none { signature in it })
+    }
 }
