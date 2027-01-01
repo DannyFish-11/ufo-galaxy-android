@@ -311,6 +311,8 @@ class V2ServerPathContractTest {
             "/api/v1/pair/claim",
             "/api/v1/pair/renew",
             "/api/v1/pair/leave",
+            // 换了地址以后先让对方证明自己就是原来那个智能体,再把令牌交过去(DevicePairingClient.proves)。
+            "/api/v1/pair/prove",
             // 预留:服务端补上之后 RemoteConfigFetcher 会自动切过去(当前实测 404,
             // 只作为第二跳,不作为首选)。
             "/api/v1/config",
