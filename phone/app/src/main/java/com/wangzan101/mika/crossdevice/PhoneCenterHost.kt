@@ -97,6 +97,9 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             Action(SAVE_FILE, "Save a file from the computer to the phone's Download/Mika folder.", Effect.ACT,
                 Params.obj("path" to Params.string("Full path on the computer"), required = listOf("path"))),
             ownerChat.action(),
+            Action(GET_CLIPBOARD, "Read the text on the phone's clipboard.", Effect.READ),
+            Action(SET_CLIPBOARD, "Put a piece of text on the phone's clipboard.", Effect.ACT,
+                Params.obj("text" to Params.string("The text"), required = listOf("text"))),
         )
         return DeviceSelfDescription(
             actions = own + doing.actions + tools,
@@ -143,6 +146,13 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             buildJsonObject { put("receiving", true) }
         }
         OwnerChat.NAME -> ownerChat.send(params)
+        GET_CLIPBOARD -> app.phoneData.read("clipboard", JsonObject(emptyMap())).also {
+            check(it.str("text").isNotEmpty()) { it.str("note").ifBlank { "the clipboard is empty" } }
+        }
+        SET_CLIPBOARD -> app.phoneData.write("clipboard", JsonObject(mapOf("value" to JsonPrimitive(params.str("text"))))).let {
+            // 写进去了没有,以系统收没收下为准;后台读不回来不算没写成
+            if ("error" in it) it else buildJsonObject { put("copied", true) }
+        }
         else -> doing.command(name, params) ?: phone().call(name, params)
     }
 
@@ -273,6 +283,8 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
         const val OWNER = "cross-device"
         private const val NOTIFY = "notify"
         private const val SAVE_FILE = "save_file"
+        private const val GET_CLIPBOARD = "get_clipboard"
+        private const val SET_CLIPBOARD = "set_clipboard"
         /** 做了就到了别人那里、收不回来的。 */
         private val REACHES_OTHERS = setOf("mika_call_dial", "mika_call_answer")
         private const val POLL_MS = 1_000L
