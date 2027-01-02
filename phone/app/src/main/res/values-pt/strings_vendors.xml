@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">Lê todos os modelos que esta chave pode usar</string>
     <string name="vendor_step_listing">Lendo a lista de modelos…</string>
     <string name="vendor_step_listed">Modelos encontrados: %1$d</string>
-    <string name="vendor_step_catalog">Sem lista de modelos; usando a lista integrada do Mika (%1$d)</string>
+    <string name="vendor_step_catalog">Sem lista de modelos; usando a lista integrada do Galaxy (%1$d)</string>
     <string name="vendor_step_trying">Testando se %1$s consegue usar ferramentas</string>
     <string name="vendor_saved_title">Salvo · modelos: %1$d</string>
-    <string name="vendor_saved_catalog">Este provedor não oferece lista de modelos; usando a lista integrada do Mika.</string>
+    <string name="vendor_saved_catalog">Este provedor não oferece lista de modelos; usando a lista integrada do Galaxy.</string>
     <string name="vendor_saved_main">Modelo principal: %1$s</string>
     <string name="vendor_group_chat">Chat · %1$d</string>
     <string name="vendor_group_other">Outros usos · %1$d</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">WeChat terhubung</string>
-    <string name="wechat_notif_body">Pesan pribadi dapat memulai tugas Mika</string>
+    <string name="wechat_notif_body">Pesan pribadi dapat memulai tugas Galaxy</string>
     <string name="wechat_turn_off">Matikan</string>
     <string name="wechat_title">WeChat</string>
     <string name="wechat_status_disconnected">Belum terhubung</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">Perlu ditautkan ulang</string>
     <string name="wechat_status_waiting">Menunggu pemindaian</string>
     <string name="wechat_status_preparing">Menyiapkan</string>
-    <string name="wechat_state_disconnected_detail">Tautkan untuk memberi tugas kepada Mika langsung dari WeChat</string>
+    <string name="wechat_state_disconnected_detail">Tautkan untuk memberi tugas kepada Galaxy langsung dari WeChat</string>
     <string name="wechat_state_connecting_detail">Menghubungkan ke WeChat…</string>
-    <string name="wechat_state_connected_detail">Chat pribadi WeChat kini dapat memberi tugas kepada Mika</string>
+    <string name="wechat_state_connected_detail">Chat pribadi WeChat kini dapat memberi tugas kepada Galaxy</string>
     <string name="wechat_state_paused_detail">Penerimaan pesan WeChat baru dijeda</string>
-    <string name="wechat_state_failed_detail">Pesan baru belum dapat diterima; Mika akan mencoba lagi secara otomatis</string>
+    <string name="wechat_state_failed_detail">Pesan baru belum dapat diterima; Galaxy akan mencoba lagi secara otomatis</string>
     <string name="wechat_state_rebind_detail">Login ini tidak lagi valid. Pindai kode QR baru untuk menghubungkan kembali</string>
     <string name="wechat_state_waiting_detail">Konfirmasi otorisasi di WeChat</string>
     <string name="wechat_state_preparing_detail">Meminta kode QR…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">Tautkan lagi</string>
     <string name="wechat_unbind">Hapus tautan</string>
     <string name="wechat_unbind_title">Hapus tautan WeChat?</string>
-    <string name="wechat_unbind_body">Mika berhenti menerima pesan WeChat baru dan menghapus informasi tautan yang tersimpan di ponsel ini.</string>
+    <string name="wechat_unbind_body">Galaxy berhenti menerima pesan WeChat baru dan menghapus informasi tautan yang tersimpan di ponsel ini.</string>
     <string name="wechat_capabilities">Versi pertama</string>
     <string name="wechat_capability_text">Teks dan gambar pribadi serta tugas nyata</string>
-    <string name="wechat_capability_replies">Pertanyaan, hasil, dan pemberitahuan Mika</string>
+    <string name="wechat_capability_replies">Pertanyaan, hasil, dan pemberitahuan Galaxy</string>
     <string name="wechat_capability_phone">Konfirmasi pembayaran dan pengambilalihan ponsel</string>
     <string name="wechat_capability_later">Suara, file, grup, dan beberapa akun</string>
     <string name="wechat_supported">Didukung</string>
     <string name="wechat_phone_only">Ponsel</string>
     <string name="wechat_later">Nanti</string>
-    <string name="wechat_footer">Mika tidak memiliki server perantara, tetapi memerlukan internet. Pesan tetap melalui WeChat; model cloud menggunakan pengaturan jaringan saat ini. Kredensial bot dienkripsi dengan Android Keystore dan hanya disimpan di ponsel ini.</string>
-    <string name="wechat_image_receive_failed">Mika tidak dapat menerima gambar, jadi pesan ini tidak diteruskan ke tugas. Periksa koneksi dan kirim ulang hingga 10 gambar, masing-masing maksimal 10 MiB.</string>
+    <string name="wechat_footer">Galaxy tidak memiliki server perantara, tetapi memerlukan internet. Pesan tetap melalui WeChat; model cloud menggunakan pengaturan jaringan saat ini. Kredensial bot dienkripsi dengan Android Keystore dan hanya disimpan di ponsel ini.</string>
+    <string name="wechat_image_receive_failed">Galaxy tidak dapat menerima gambar, jadi pesan ini tidak diteruskan ke tugas. Periksa koneksi dan kirim ulang hingga 10 gambar, masing-masing maksimal 10 MiB.</string>
 </resources>

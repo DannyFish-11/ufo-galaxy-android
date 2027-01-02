@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">Mika のブラウザでログインしてから、「完了」をタップしてください</string>
-    <string name="web_takeover_waiting">Mika があなたを待っています: %1$s</string>
+    <string name="web_takeover_login">Galaxy のブラウザでログインしてから、「完了」をタップしてください</string>
+    <string name="web_takeover_waiting">Galaxy があなたを待っています: %1$s</string>
     <string name="web_reason_security">セキュリティ確認</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">バックグラウンドで動作中のウェブページ</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">ページがクラッシュ</string>
     <string name="kept_reason_user">あなたが閉じました</string>
     <string name="kept_reason_replaced">別のページが残されました</string>
-    <string name="kept_reason_app_exit">Mika が終了</string>
+    <string name="kept_reason_app_exit">Galaxy が終了</string>
     <string name="kept_chat_sub">1 つのウェブページがバックグラウンドで動作中</string>
     <string name="kept_capsule">バックグラウンドのページが動作中</string>
     <string name="kept_card_title">バックグラウンドのページ</string>

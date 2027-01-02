@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mcp_title">Mika для других ИИ</string>
+    <string name="mcp_title">Galaxy для других ИИ</string>
     <string name="mcp_starting">Запуск…</string>
     <string name="mcp_failed">Не удалось запустить: %1$s</string>
     <string name="mcp_no_address">Сейчас нет подключения к Wi-Fi или частной сети</string>
@@ -8,7 +8,7 @@
     <string name="mcp_copy">Копировать</string>
     <string name="mcp_copy_config">Копировать конфигурацию MCP</string>
     <string name="mcp_copied">Скопировано</string>
-    <string name="mcp_notif_title">Mika работает</string>
+    <string name="mcp_notif_title">Galaxy работает</string>
     <string name="mcp_usb_title">Подключение по USB</string>
     <string name="mcp_network_title">Подключение по Wi-Fi</string>
     <string name="mcp_port_title">Порт прослушивания</string>
@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">Порт</string>
     <string name="mcp_port_invalid">Введите целое число от 1024 до 65535.</string>
     <string name="mcp_port_apply">Применить</string>
-    <string name="mcp_cli_install_prompt">Следуя https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md, подключи этот компьютер к Mika на моём телефоне: если можешь добавлять MCP-серверы, добавь Mika как MCP-сервер по разделу MCP; иначе установи Skill, если поддерживаешь Skills, или Mika CLI, если можешь запускать команды. Если телефон подключён кабелем, используй авторизованный ADB, если нет — HTTP-адрес Wi-Fi/частной VPN и закрытый файл с токеном. Проверь подключение по списку MCP-инструментов (или через connect). После этого, когда я прошу Mika о чём-то, передавай мои слова как есть через mika_send и показывай мне ответы Mika без изменений. Во время подключения ничего не отправляй Mika и не выводи токены в разговор.</string>
+    <string name="mcp_cli_install_prompt">Следуя https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md, подключи этот компьютер к Galaxy на моём телефоне: если можешь добавлять MCP-серверы, добавь Galaxy как MCP-сервер по разделу MCP; иначе установи Skill, если поддерживаешь Skills, или Galaxy CLI, если можешь запускать команды. Если телефон подключён кабелем, используй авторизованный ADB, если нет — HTTP-адрес Wi-Fi/частной VPN и закрытый файл с токеном. Проверь подключение по списку MCP-инструментов (или через connect). После этого, когда я прошу Galaxy о чём-то, передавай мои слова как есть через mika_send и показывай мне ответы Galaxy без изменений. Во время подключения ничего не отправляй Galaxy и не выводи токены в разговор.</string>
     <string name="progress_calling_mcp">Вызов %1$s через MCP…</string>
     <string name="progress_called_mcp">Вызван %1$s через MCP</string>
     <string name="mcp_change_port">Сменить порт</string>
@@ -26,17 +26,17 @@
     <string name="mcp_wifi_foot">Подключение по Wi-Fi не шифруется. Включайте его только в доверенных сетях: дома или через свою точку доступа.</string>
     <string name="mcp_relay_row">Удалённое подключение</string>
     <string name="mcp_cli_remote_hint">Удалённое подключение включено. Подключайся к этому телефону удалённо, не по USB-кабелю: %1$s (MCP: %1$s/mcp), токен доступа %2$s. Сохрани токен в закрытый файл токена; не показывай его и не вставляй обратно в чат.</string>
-    <string name="external_nothing_to_send">Нечего отправить Mika.</string>
-    <string name="external_no_model">В Mika ещё не настроена модель. Откройте Mika на телефоне и выберите её в настройках.</string>
+    <string name="external_nothing_to_send">Нечего отправить Galaxy.</string>
+    <string name="external_no_model">В Galaxy ещё не настроена модель. Откройте Galaxy на телефоне и выберите её в настройках.</string>
     <string name="external_conversation_gone">Этот разговор удалён на телефоне.</string>
     <string name="external_conversation_replaced">Прежний разговор удалён на телефоне, поэтому начат новый.</string>
-    <string name="external_save_failed">Mika не удалось сохранить ответ. Перед повторной попыткой проверьте память телефона и состояние задачи.</string>
+    <string name="external_save_failed">Galaxy не удалось сохранить ответ. Перед повторной попыткой проверьте память телефона и состояние задачи.</string>
     <string name="external_file_gone">Этого файла больше нет на телефоне.</string>
     <string name="external_no_files">Этот телефон не может принимать файлы.</string>
-    <string name="mcp_external_title">Разговоры с Mika</string>
+    <string name="mcp_external_title">Разговоры с Galaxy</string>
     <string name="mcp_external_count">%1$d</string>
-    <string name="mcp_external_empty">Другие ИИ пока не говорили с Mika. Добавьте в «Подключить новый ИИ».</string>
-    <string name="mcp_external_foot">Разговоры, в которых другой ИИ говорил с Mika. Это те же разговоры, что и на боковой панели; удаление убирает их из обоих мест.</string>
+    <string name="mcp_external_empty">Другие ИИ пока не говорили с Galaxy. Добавьте в «Подключить новый ИИ».</string>
+    <string name="mcp_external_foot">Разговоры, в которых другой ИИ говорил с Galaxy. Это те же разговоры, что и на боковой панели; удаление убирает их из обоих мест.</string>
     <string name="connect_ais">Подключённые ИИ</string>
     <string name="connect_ais_in_use">Используют: %1$d</string>
     <string name="connect_add">Подключить новый ИИ</string>
@@ -46,8 +46,8 @@
     <string name="connect_down_body">Подключённые ИИ не нужно авторизовать заново: они продолжат, когда связь вернётся.</string>
     <string name="connect_local_title">Доступно только рядом</string>
     <string name="connect_intro_title">Подключите ИИ, которым вы пользуетесь</string>
-    <string name="connect_intro_body">Claude Code, claude.ai, Manus, Today и другие ИИ могут поручать дела Mika на этом телефоне, следить за ходом и получать результаты. Сначала включите удалённое подключение: с вашим бесплатным аккаунтом Tailscale Mika будет доступна откуда угодно.</string>
-    <string name="connect_intro_body_gateway">Claude Code, claude.ai, Manus, Today и другие ИИ могут поручать дела Mika на этом телефоне, следить за ходом и получать результаты. Сначала настройте удалённое подключение через свой шлюз, чтобы Mika была доступна откуда угодно.</string>
+    <string name="connect_intro_body">Claude Code, claude.ai, Manus, Today и другие ИИ могут поручать дела Galaxy на этом телефоне, следить за ходом и получать результаты. Сначала включите удалённое подключение: с вашим бесплатным аккаунтом Tailscale Galaxy будет доступна откуда угодно.</string>
+    <string name="connect_intro_body_gateway">Claude Code, claude.ai, Manus, Today и другие ИИ могут поручать дела Galaxy на этом телефоне, следить за ходом и получать результаты. Сначала настройте удалённое подключение через свой шлюз, чтобы Galaxy была доступна откуда угодно.</string>
     <string name="connect_setup_remote">Настроить удалённое подключение</string>
     <string name="connect_ais_empty">Пока нет. Добавьте в «Подключить новый ИИ».</string>
     <string name="connect_way_config_field">Конфигурация MCP (JSON)</string>
@@ -84,7 +84,7 @@
     <string name="connect_local_hint">Включите удалённое подключение, чтобы подключаться откуда угодно</string>
     <string name="connect_tag_remote">Удалённо</string>
     <string name="connect_unnamed">ИИ без имени</string>
-    <string name="connect_ais_foot">Нажмите, чтобы увидеть его разговоры или удалить, если он больше не должен пользоваться Mika.</string>
+    <string name="connect_ais_foot">Нажмите, чтобы увидеть его разговоры или удалить, если он больше не должен пользоваться Galaxy.</string>
     <string name="connect_ai_gone">Этот ИИ удалён.</string>
     <string name="connect_ai_via">Подключение</string>
     <string name="connect_ai_how">Подключён через</string>
@@ -101,11 +101,11 @@
     <string name="connect_ai_convs">Его разговоры</string>
     <string name="connect_ai_no_convs">Разговоров пока нет.</string>
     <string name="connect_ai_remove">Удалить %1$s</string>
-    <string name="connect_remove_foot">После удаления он сразу теряет доступ к Mika. Разговоры остаются.</string>
+    <string name="connect_remove_foot">После удаления он сразу теряет доступ к Galaxy. Разговоры остаются.</string>
     <string name="connect_usb_unplug">Подключён по USB-кабелю; отключите кабель, чтобы разорвать связь.</string>
     <string name="connect_shared_body">Он использует тот же старый общий токен, что и %1$s, поэтому они тоже отключатся. Чтобы продолжить, подключите их заново.</string>
     <string name="connect_just_now">только что</string>
-    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy, Doubao и другие ИИ могут подключиться к Mika и поручать задачи телефону. Посмотрите, что просит ваш, и выберите один из трёх способов.</string>
+    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy, Doubao и другие ИИ могут подключиться к Galaxy и поручать задачи телефону. Посмотрите, что просит ваш, и выберите один из трёх способов.</string>
     <string name="connect_way_header">Указать адрес и токен</string>
     <string name="connect_way_url">Только адрес и код на странице авторизации</string>
     <string name="connect_way_text">Отправить сообщение, чтобы он подключился сам</string>

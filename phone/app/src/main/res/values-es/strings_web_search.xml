@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">Búsqueda web</string>
-    <string name="web_search_sub">Permite que Mika busque en internet</string>
+    <string name="web_search_sub">Permite que Galaxy busque en internet</string>
     <string name="web_search_sub_google">Búsqueda integrada del modelo principal Gemini</string>
     <string name="web_search_sub_you">100 búsquedas gratis al día sin clave</string>
     <string name="web_search_sub_key">Requiere clave de API</string>

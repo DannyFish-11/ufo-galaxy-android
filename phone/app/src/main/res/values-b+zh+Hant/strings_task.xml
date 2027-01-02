@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notif_channel_prepare">背景準備</string>
-    <string name="notif_preparing">Mika 正在準備</string>
-    <string name="notif_result_title">Mika 任務結果</string>
+    <string name="notif_preparing">Galaxy 正在準備</string>
+    <string name="notif_result_title">Galaxy 任務結果</string>
     <string name="parallel_needs_14">同時操作手機需要 Android 14 或更新的系統</string>
     <string name="parallel_low_ram">這臺手機記憶體較小，一次只操作一個 App</string>
     <string name="skill_suspended">這項技能最近不靈，先停用了：%1$s</string>
@@ -21,7 +21,7 @@
     <string name="gate_finish_unknown">剛開啟的 App 要你在螢幕上處理，處理好了點繼續</string>
     <string name="gate_moved_away">你打開了這個 App，用完點繼續</string>
     <string name="gate_moved_away_gave_up">你打開了這個 App，等了 %1$d 分鐘沒人點繼續，任務已停下</string>
-    <string name="gate_move_back_failed">沒能把 App 挪回 Mika 的螢幕，點繼續再試一次</string>
+    <string name="gate_move_back_failed">沒能把 App 挪回 Galaxy 的螢幕，點繼續再試一次</string>
     <string name="gate_shell_down">手機操作中斷了，等它重新連上（或到設定裡處理）後點繼續</string>
     <plurals name="queue_ahead">
         <item quantity="other">排隊中：前面還有 %1$d 個任務</item>
@@ -32,18 +32,18 @@
     <string name="task_waiting_display">排隊中：等另一個任務做完再開始</string>
     <string name="task_waiting_seat">等「%1$s」用完手機</string>
     <string name="task_waiting_seat_other">等另一個任務用完手機</string>
-    <string name="task_no_phone_helper">手機操作還沒準備好：請在 Mika 裡完成「設定手機操作」。網頁和檔案類的事不受影響。</string>
-    <string name="task_no_a11y">Mika 的無障礙服務沒有開啟：請在系統設定的無障礙裡開啟 Mika。</string>
-    <string name="task_a11y_not_running">Mika 的無障礙服務已開啟，但 Android 尚未連接它。請在系統設定的無障礙裡將 Mika 關閉後重新開啟；如果 Android 阻止開啟，請先在 Mika 的應用程式資訊裡允許受限制的設定。</string>
+    <string name="task_no_phone_helper">手機操作還沒準備好：請在 Galaxy 裡完成「設定手機操作」。網頁和檔案類的事不受影響。</string>
+    <string name="task_no_a11y">Galaxy 的無障礙服務沒有開啟：請在系統設定的無障礙裡開啟 Galaxy。</string>
+    <string name="task_a11y_not_running">Galaxy 的無障礙服務已開啟，但 Android 尚未連接它。請在系統設定的無障礙裡將 Galaxy 關閉後重新開啟；如果 Android 阻止開啟，請先在 Galaxy 的應用程式資訊裡允許受限制的設定。</string>
     <string name="task_error">任務出錯：%1$s</string>
-    <string name="task_app_blocked">「%1$s」已被設為禁用，Mika 不能自動讀取或操作它。到 設定 › 手機操作 › 應用程式存取 裡允許後再試。</string>
+    <string name="task_app_blocked">「%1$s」已被設為禁用，Galaxy 不能自動讀取或操作它。到 設定 › 手機操作 › 應用程式存取 裡允許後再試。</string>
     <string name="task_app_this_app">該應用</string>
-    <string name="task_app_protected">這個介面需要你親自操作，Mika 不能自動處理。</string>
+    <string name="task_app_protected">這個介面需要你親自操作，Galaxy 不能自動處理。</string>
     <string name="task_app_unverified">沒能確認目前是哪個應用，這次沒有繼續操作。請重試，或先開啟目標應用。</string>
     <string name="task_condition_interrupted">條件檢查中斷</string>
     <string name="task_check_unfinished">定時檢查未完成：%1$s</string>
     <string name="task_may_make_sound">該 App 可能會出聲</string>
-    <string name="task_notif_title">Mika:%1$s</string>
+    <string name="task_notif_title">Galaxy:%1$s</string>
     <plurals name="task_active">
         <item quantity="other">%1$d 個任務進行中</item>
     </plurals>
@@ -57,7 +57,7 @@
     <string name="task_running">正在執行</string>
     <string name="chip_thinking">正在思考</string>
     <string name="chip_take_over">等你接手</string>
-    <string name="channel_task_accepted">Mika 正在思考…</string>
+    <string name="channel_task_accepted">Galaxy 正在思考…</string>
     <string name="task_step_note">第 %1$d 步：%2$s</string>
     <string name="task_wait_unlock">等待解鎖</string>
     <string name="task_wait_unlock_body">解鎖手機後會自動繼續</string>
@@ -66,17 +66,17 @@
     <string name="task_not_done">任務沒有完成</string>
     <string name="task_stopped">任務已停止</string>
     <string name="task_stopped_body">你停止了這個任務</string>
-    <string name="gate_user_on_page">你在操作，Mika 已暫停</string>
-    <string name="task_no_phone_helper_usb">手機助手已停止（多半是手機重啟過）：開啟 Mika，再執行一次 USB 啟動指令，指令在「設定手機操作」裡可以複製。網頁和檔案類的事不受影響。</string>
+    <string name="gate_user_on_page">你在操作，Galaxy 已暫停</string>
+    <string name="task_no_phone_helper_usb">手機助手已停止（多半是手機重啟過）：開啟 Galaxy，再執行一次 USB 啟動指令，指令在「設定手機操作」裡可以複製。網頁和檔案類的事不受影響。</string>
     <string name="screens_preview">看畫面</string>
     <string name="screens_hide_preview">收起畫面</string>
     <string name="screens_waiting">等待中</string>
     <string name="screens_needs_you">等你處理</string>
     <string name="trigger_failed_streak">定時任務已連續失敗 %1$d 次</string>
     <string name="trigger_failed_streak_hint">可以在定時任務頁暫停或修改這個計畫。</string>
-    <string name="task_no_phone_helper_shizuku">手機控制尚未就緒。請先啟動 Shizuku 並給 Mika 授權（或到「設定 › 手機操作」裡檢查）。網頁和檔案任務不受影響。</string>
+    <string name="task_no_phone_helper_shizuku">手機控制尚未就緒。請先啟動 Shizuku 並給 Galaxy 授權（或到「設定 › 手機操作」裡檢查）。網頁和檔案任務不受影響。</string>
     <string name="task_video_submitted">影片任務已提交</string>
     <string name="task_video_queued">影片任務排隊中</string>
     <string name="task_video_running">正在生成影片…</string>
-    <string name="skill_learned_trial">Mika 學會了一項技能，先試用：%1$s</string>
+    <string name="skill_learned_trial">Galaxy 學會了一項技能，先試用：%1$s</string>
 </resources>

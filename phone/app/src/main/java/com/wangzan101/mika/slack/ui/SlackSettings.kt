@@ -309,7 +309,7 @@ fun SlackSettingsScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(
-                            stringResource(R.string.slack_bot_verified, bot.user.ifBlank { "Mika" }, bot.team),
+                            stringResource(R.string.slack_bot_verified, bot.user.ifBlank { "Galaxy" }, bot.team),
                             style = MikaType.Body,
                             color = c.ink,
                             modifier = Modifier.fillMaxWidth(),

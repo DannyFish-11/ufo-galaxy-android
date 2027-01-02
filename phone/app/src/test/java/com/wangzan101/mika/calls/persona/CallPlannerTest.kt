@@ -28,7 +28,7 @@ class CallPlannerTest {
     fun answeredOpeningPlaysThePreparedPurpose() = runTest {
         val p = planner(decide = { _, _, _ -> "go" to 0.95 }, dispatcher = StandardTestDispatcher(testScheduler))
         assertTrue(p.prep())
-        p.said("您好，我是 Mika AI 电话助手。请问现在方便通话吗？")
+        p.said("您好，我是 Galaxy AI 电话助手。请问现在方便通话吗？")
         assertEquals(PlannedTurn.Say("嗯，是这样，想订周五晚上的位子。"), p.turn("方便，你说"))
         p.close()
     }

@@ -76,7 +76,7 @@
     <string name="tool_type">輸入文字</string>
     <string name="tool_clear">清空輸入框</string>
     <string name="tool_mika_status">查看自身狀態</string>
-    <string name="tool_mika_open_screen">開啟 Mika 的頁面</string>
+    <string name="tool_mika_open_screen">開啟 Galaxy 的頁面</string>
     <string name="tool_mika_open_file">開啟檔案</string>
     <string name="tool_mika_notify">傳送通知</string>
     <string name="tool_mika_copy">複製文字</string>

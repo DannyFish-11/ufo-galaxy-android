@@ -18,6 +18,6 @@
     <string name="viewer_copied_part">Köchürüldi, peqet aldinqi bir qisminila öz ichige alidu</string>
     <string name="viewer_copy_failed">Mezmun bek chong, köchürgili bolmaydu</string>
     <string name="viewer_save_to_phone">Tëlëfon\'gha saqlash</string>
-    <string name="viewer_saved_to_phone">Download/Mika qisquchigha saqlandi</string>
+    <string name="viewer_saved_to_phone">Download/Galaxy qisquchigha saqlandi</string>
     <string name="viewer_save_failed">Tëlëfon\'gha saqlighili bolmidi</string>
 </resources>

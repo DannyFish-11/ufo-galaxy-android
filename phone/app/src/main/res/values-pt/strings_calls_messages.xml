@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">Ative primeiro as chamadas de IA</string>
     <string name="calls_msg_prepare_when_idle">Configure as chamadas de IA quando não houver chamada em andamento</string>
     <string name="calls_msg_companion_unsupported">O modo de companheiro de telefone exige Android 12 ou superior, o usuário principal e chamadas da operadora</string>
-    <string name="calls_msg_allow_phone_permission">Permita a permissão de telefone do Mika</string>
+    <string name="calls_msg_allow_phone_permission">Permita a permissão de telefone do Galaxy</string>
     <string name="calls_msg_prepare_busy">O Android está em chamada ou não foi possível confirmar que está livre; configure novamente mais tarde</string>
-    <string name="calls_msg_connect_helper_first">Conecte primeiro o assistente integrado do Mika</string>
+    <string name="calls_msg_connect_helper_first">Conecte primeiro o assistente integrado do Galaxy</string>
     <string name="calls_msg_turned_off">Chamadas de IA desativadas</string>
     <string name="calls_msg_turned_off_handled_by_system">Chamadas de IA desativadas; o sistema está cuidando da chamada</string>
     <string name="calls_msg_locked_turned_off">Chamadas de IA desativadas; chamada com tela bloqueada não realizada</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">O atendimento automático está pausado</string>
     <string name="calls_msg_standby_start_on_calls_page">Inicie a espera em segundo plano na página Chamadas</string>
     <string name="calls_msg_standby_starting">Iniciando a espera em segundo plano</string>
-    <string name="calls_msg_unobserved_call">O Android está em uma chamada, mas o Mika ainda não recebeu o retorno dela</string>
+    <string name="calls_msg_unobserved_call">O Android está em uma chamada, mas o Galaxy ainda não recebeu o retorno dela</string>
     <string name="calls_msg_auto_list_empty">A lista de atendimento automático está vazia</string>
     <string name="calls_msg_device_audio_not_ready">O áudio de chamada do dispositivo ainda não está pronto</string>
     <string name="calls_msg_configuring">Configurando as chamadas de IA</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">Não foi possível retornar o resultado do teclado; devolvido ao sistema</string>
     <string name="calls_msg_session_ended">A sessão de voz em tempo real terminou; o sistema está cuidando da chamada</string>
     <string name="calls_msg_connection_lost">A conexão de voz em tempo real caiu; o sistema está cuidando da chamada</string>
-    <string name="calls_msg_allow_phone_permission_system">Permita a permissão de telefone nas permissões do sistema do Mika</string>
+    <string name="calls_msg_allow_phone_permission_system">Permita a permissão de telefone nas permissões do sistema do Galaxy</string>
     <string name="calls_msg_cannot_read_permission">Não foi possível reler o estado da permissão de telefone</string>
     <string name="calls_msg_cannot_read_dialer">Não foi possível reler o discador padrão do sistema</string>
     <string name="calls_msg_cannot_save_permission_restore">Não foi possível salvar as informações de restauração da permissão de telefone</string>
-    <string name="calls_msg_system_disallows_manage">Este sistema não permite que o Mika gerencie chamadas da operadora</string>
+    <string name="calls_msg_system_disallows_manage">Este sistema não permite que o Galaxy gerencie chamadas da operadora</string>
     <string name="calls_msg_cannot_save_companion_restore">Não foi possível salvar as informações de restauração do companheiro de telefone</string>
     <string name="calls_msg_companion_rejected">Este sistema não aceitou o registro do companheiro de telefone</string>
     <string name="calls_msg_dialer_changed">O discador padrão do sistema mudou; configuração interrompida</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">O Android não confirmou que o serviço de chamadas realizadas iniciou; não discou</string>
     <string name="calls_msg_outgoing_service_unavailable">O serviço de chamadas realizadas não está disponível; a IA não tomou outras ações</string>
     <string name="calls_msg_need_call_notifications">Ative as notificações de chamadas de IA para poder cancelar ou assumir a qualquer momento</string>
-    <string name="calls_msg_helper_not_connected">O assistente integrado do Mika não está conectado</string>
+    <string name="calls_msg_helper_not_connected">O assistente integrado do Galaxy não está conectado</string>
     <string name="calls_msg_voice_config_unavailable_model">Configuração de voz em tempo real indisponível; verifique o modelo de voz</string>
     <string name="calls_msg_voice_config_unavailable_reselect">Configuração de voz em tempo real indisponível; escolha novamente</string>
     <string name="calls_msg_voice_credentials_unavailable">Credenciais de voz em tempo real indisponíveis; salve-as novamente</string>

@@ -24,7 +24,7 @@
     <string name="about_follow">Seguir en X</string>
     <string name="about_repo">Código fuente</string>
     <string name="about_guide">Guía</string>
-    <string name="about_data_note">Mika no tiene servidores propios; lo que envías solo va al proveedor de modelos que configuraste</string>
+    <string name="about_data_note">Galaxy no tiene servidores propios; lo que envías solo va al proveedor de modelos que configuraste</string>
     <string name="about_license_link">Licencia Apache-2.0</string>
     <string name="about_author">Hecho por Wang Zan · © 2026</string>
     <string name="about_license_title">Licencia Apache-2.0</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Descargar de nuevo</string>
     <string name="about_update_cancel">Eliminar descarga</string>
     <string name="about_update_working">Trabajando…</string>
-    <string name="about_update_install_hint">Cuando se descargue, toca “Instalar actualización” y confirma en el instalador del sistema. Puede que primero tengas que permitir que Mika instale apps desconocidas.</string>
+    <string name="about_update_install_hint">Cuando se descargue, toca “Instalar actualización” y confirma en el instalador del sistema. Puede que primero tengas que permitir que Galaxy instale apps desconocidas.</string>
     <string name="about_update_error">La descarga o la instalación no se completó. Inténtalo de nuevo más tarde.</string>
     <string name="about_update_bad_file">El paquete descargado está incompleto o no coincide con la versión publicada. Se eliminó; descárgalo de nuevo.</string>
-    <string name="about_update_not_newer">El paquete descargado no es más reciente que el Mika instalado. Se eliminó.</string>
-    <string name="about_update_bad_signer">Este paquete está firmado de forma distinta al Mika instalado, así que no puede actualizarlo. Se eliminó. Si compilaste Mika tú mismo, desinstálalo primero y luego instala la versión oficial.</string>
+    <string name="about_update_not_newer">El paquete descargado no es más reciente que el Galaxy instalado. Se eliminó.</string>
+    <string name="about_update_bad_signer">Este paquete está firmado de forma distinta al Galaxy instalado, así que no puede actualizarlo. Se eliminó. Si compilaste Galaxy tú mismo, desinstálalo primero y luego instala la versión oficial.</string>
     <string name="about_update_later">Más tarde</string>
     <string name="about_no_browser">No hay ningún navegador disponible para abrir el enlace</string>
     <string name="about_version">Versión %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Actualización automática</string>
     <string name="about_auto_update_detail">Descarga en segundo plano con Wi-Fi; pregunta antes de instalar</string>
     <string name="about_auto_update_disable">Desactivar la actualización automática</string>
-    <string name="about_auto_update_ready">Mika %1$s descargado</string>
-    <string name="about_auto_update_confirm_title">La nueva versión de Mika está lista</string>
+    <string name="about_auto_update_ready">Galaxy %1$s descargado</string>
+    <string name="about_auto_update_confirm_title">La nueva versión de Galaxy está lista</string>
     <string name="about_auto_update_confirm_detail">Instala %1$s ahora o desactiva las actualizaciones automáticas y búscalas manualmente en Ajustes.</string>
     <string name="about_auto_update_now">Actualizar ahora</string>
     <string name="about_mirror_download">Usar réplicas para descargar</string>

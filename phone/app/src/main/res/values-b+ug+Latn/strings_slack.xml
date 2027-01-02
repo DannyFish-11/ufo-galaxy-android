@@ -82,7 +82,7 @@
     <string name="slack_group_step1_sub">Muka bergen seplime bilen yëngi qurulghan epni özgertish kërek emes; kona epni özgertish usuli tepsilatta.</string>
     <string name="slack_group_old_app">Kona ep @ ni tapshuruwëlishi üchün: OAuth &amp; Permissions gha app_mentions:read ni, Event Subscriptions gha app_mention ni qoshup, andin Reinstall to Workspace ni chëking.</string>
     <string name="slack_group_step2_title">2. Epni qanalgha teklip qilish</string>
-    <string name="slack_group_step2_sub">Qanalda /invite @Mika ni eweting (özingizning ep namigha almashturung).</string>
+    <string name="slack_group_step2_sub">Qanalda /invite @Galaxy ni eweting (özingizning ep namigha almashturung).</string>
     <string name="slack_group_step3_title">3. Epni @ qilish</string>
-    <string name="slack_group_step3_sub">«@Mika + qilidighan ish» ni eweting. Muka shu uchuringizning astidiki uchur tizmisida jawab bëridu.</string>
+    <string name="slack_group_step3_sub">«@Galaxy + qilidighan ish» ni eweting. Muka shu uchuringizning astidiki uchur tizmisida jawab bëridu.</string>
 </resources>

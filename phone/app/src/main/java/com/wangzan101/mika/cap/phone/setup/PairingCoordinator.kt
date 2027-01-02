@@ -133,7 +133,7 @@ class PairingCoordinator(context: Context, private val control: BuiltinShellCont
         if (!DeveloperOptionsNavigator.awaitSettingsAfterPairing(service)) return@withContext
         runCatching {
             service.startActivity(Intent().setClassName(service, SystemIntents.MAIN_PAGE_CLASS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }.onFailure { MikaLog.w(TAG, "could not return to Mika after pairing", it) }
+        }.onFailure { MikaLog.w(TAG, "could not return to Galaxy after pairing", it) }
     }
 
     /** 发出 [notice];没人理就隔一阵再弹,次数有上限。 */

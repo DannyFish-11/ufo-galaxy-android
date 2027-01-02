@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">Bu bir GitHub deposu ya da SKILL.md veya zip bağlantısı değil.</string>
     <string name="skill_import_add_selected">Seçilenleri ekle (%1$d)</string>
     <string name="skill_import_add">Ekle ve dene</string>
-    <string name="skill_import_rewrite">Mika yeniden yazsın</string>
+    <string name="skill_import_rewrite">Galaxy yeniden yazsın</string>
     <string name="skill_import_added">%1$d beceri eklendi. Şu an denemede.</string>
     <string name="skill_import_source">Kaynak</string>
     <string name="skill_import_license">Lisans</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">Güncelle</string>
     <string name="skill_update_overwrites">Bu telefondaki düzenlemeleriniz değiştirilecek.</string>
     <string name="skill_update_done">Güncellendi. “Önceki sürümü geri yükle” eskisini geri getirir.</string>
-    <string name="skill_rewrite_prompt">Aşağıdaki beceriyi Mika\'nın beceri biçiminde yeniden yaz ve yeni bir kişisel beceri olarak kaydet. Adımlarını ve kontrollerini koru; asıl beceriyi değiştirme.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">Aşağıdaki beceriyi Galaxy\'nin beceri biçiminde yeniden yaz ve yeni bir kişisel beceri olarak kaydet. Adımlarını ve kontrollerini koru; asıl beceriyi değiştirme.\n\n%1$s</string>
     <string name="skill_fix_line_endings">Satır sonları birleştirildi</string>
     <string name="skill_fix_skill_file_renamed">Ana dosya SKILL.md olarak kullanıldı</string>
     <string name="skill_fix_name_from_path">Ad klasörden alındı</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">Codex görünüm bilgisi okundu</string>
     <string name="skill_fix_name_deduplicated">Çakışmayı önlemek için yeniden adlandırıldı</string>
     <string name="skill_warn_description_long">Açıklama uzun; beceri dizininde kısaltılır</string>
-    <string name="skill_warn_body_long">Metin uzun; Mika onu parça parça okur</string>
+    <string name="skill_warn_body_long">Metin uzun; Galaxy onu parça parça okur</string>
     <string name="skill_warn_sensitive">Kişisel veya gizli bilgi içerebilir. Eklemeden önce göz atın.</string>
-    <string name="skill_warn_needs_mcp">Mika\'da olmayabilecek MCP sunucuları gerekiyor</string>
+    <string name="skill_warn_needs_mcp">Galaxy\'de olmayabilecek MCP sunucuları gerekiyor</string>
     <string name="skill_blocked_empty">Beceri boş</string>
     <string name="skill_blocked_too_large">Çok büyük (10 MB\'tan fazla)</string>
     <string name="skill_blocked_too_many_files">Çok fazla dosya (1000\'den fazla)</string>

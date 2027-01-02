@@ -84,7 +84,7 @@
     <string name="timeline_exported">使用量の記録を保存しました</string>
     <string name="timeline_export_failed">使用量の記録をエクスポートできませんでした。記録が利用できることと、保存先に書き込めることを確認してください。</string>
     <string name="timeline_export_run">この実行記録をエクスポート</string>
-    <string name="timeline_export_run_hint">今回の実行ステップ(機密情報は伏せ字)、Mika の最近の警告とクラッシュ記録を zip にまとめて共有します。スクリーンショットは含みません。</string>
+    <string name="timeline_export_run_hint">今回の実行ステップ(機密情報は伏せ字)、Galaxy の最近の警告とクラッシュ記録を zip にまとめて共有します。スクリーンショットは含みません。</string>
     <string name="timeline_export_run_failed">この実行記録をエクスポートできませんでした。記録が削除された可能性があります。</string>
     <string name="timeline_running">実行中</string>
     <string name="timeline_step_limit">ステップ</string>

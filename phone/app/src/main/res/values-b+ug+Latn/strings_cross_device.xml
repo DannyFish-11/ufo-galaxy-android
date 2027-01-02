@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Taqash</string>
     <string name="cross_device_from_computer">Kompyutéringizdin</string>
     <string name="cross_device_file_arrived">Kompyutéringizdin kelgen höjjet</string>
+    <string name="cross_device_file_wanted">Kompyutéringizgha bir höjjet kérek</string>
+    <string name="cross_device_file_wanted_hint">Chékip tallang, tallighan höjjet kompyutérgha ewetilidu.</string>
+    <string name="cross_device_file_sending">Kompyutérgha ewetiliwatidu</string>
     <string name="cross_device_answer">Jawab bérish</string>
     <string name="cross_device_offline">Kompyutérgha ulinalmidi, bu téléfonda özining modélimu tengshelmigen.</string>
     <string name="cross_device_files_failed">Resim yaki höjjetler kompyutérgha yetmidi, qayta ewetip béqing.</string>

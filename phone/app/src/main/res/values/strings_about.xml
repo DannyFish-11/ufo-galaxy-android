@@ -24,7 +24,7 @@
     <string name="about_follow">Follow on X</string>
     <string name="about_repo">Source code</string>
     <string name="about_guide">Guide</string>
-    <string name="about_data_note">Mika has no servers of its own; what you send goes only to the model provider you set up</string>
+    <string name="about_data_note">Galaxy has no servers of its own; what you send goes only to the model provider you set up</string>
     <string name="about_license_link">Apache-2.0 license</string>
     <string name="about_author">Made by Wang Zan · © 2026</string>
     <string name="about_license_title">Apache-2.0 License</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Download again</string>
     <string name="about_update_cancel">Delete download</string>
     <string name="about_update_working">Working…</string>
-    <string name="about_update_install_hint">When downloaded, tap “Install update” and confirm in the system installer. You may first need to allow Mika to install unknown apps.</string>
+    <string name="about_update_install_hint">When downloaded, tap “Install update” and confirm in the system installer. You may first need to allow Galaxy to install unknown apps.</string>
     <string name="about_update_error">Download or installation did not complete. Please try again later.</string>
     <string name="about_update_bad_file">The downloaded package is incomplete or does not match the release. It was deleted; please download again.</string>
-    <string name="about_update_not_newer">The downloaded package is not newer than the installed Mika. It was deleted.</string>
-    <string name="about_update_bad_signer">This package is signed differently from the installed Mika, so it cannot update it. It was deleted. If you built Mika yourself, uninstall it first, then install the official version.</string>
+    <string name="about_update_not_newer">The downloaded package is not newer than the installed Galaxy. It was deleted.</string>
+    <string name="about_update_bad_signer">This package is signed differently from the installed Galaxy, so it cannot update it. It was deleted. If you built Galaxy yourself, uninstall it first, then install the official version.</string>
     <string name="about_update_later">Later</string>
     <string name="about_no_browser">No browser available to open the link</string>
     <string name="about_version">Version %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Auto-update</string>
     <string name="about_auto_update_detail">Downloads in the background on Wi-Fi; asks before installing</string>
     <string name="about_auto_update_disable">Turn off auto-update</string>
-    <string name="about_auto_update_ready">Mika %1$s downloaded</string>
-    <string name="about_auto_update_confirm_title">A new Mika version is ready</string>
+    <string name="about_auto_update_ready">Galaxy %1$s downloaded</string>
+    <string name="about_auto_update_confirm_title">A new Galaxy version is ready</string>
     <string name="about_auto_update_confirm_detail">Install %1$s now, or turn off auto-update and check for updates manually in Settings.</string>
     <string name="about_auto_update_now">Update now</string>
     <string name="about_mirror_download">Use mirrors for downloads</string>

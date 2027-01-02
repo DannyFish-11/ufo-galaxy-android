@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">網頁搜尋</string>
-    <string name="web_search_sub">讓 Mika 能上網查資料</string>
+    <string name="web_search_sub">讓 Galaxy 能上網查資料</string>
     <string name="web_search_sub_google">用 Gemini 主模型內建的搜尋</string>
     <string name="web_search_sub_you">不填金鑰每天免費 100 次</string>
     <string name="web_search_sub_key">需要 API 金鑰</string>

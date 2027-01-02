@@ -104,7 +104,7 @@ class LegacySseMcpEndpoint private constructor(
             http: OkHttpClient = OkHttpClient(),
             headers: Map<String, String> = emptyMap(),
             timeoutSec: Int = 60,
-            clientName: String = "Mika",
+            clientName: String = "Galaxy",
             clientVersion: String = "1",
             protocolVersion: String = MCP_LEGACY_SSE_PROTOCOL_VERSION,
             headerSource: (suspend () -> Map<String, String>)? = null,

@@ -52,7 +52,7 @@ class KeyPoolSingleKeyTest {
     )
 
     /** 每个用例一个独立的目录:ProviderStore 会把服务商和用途写进文件,共用目录会让上一个用例的选择漏到下一个。 */
-    private fun store() = ProviderStore(tmp.newFolder(), AesGcmKeyCipher { aes }, userAgent = "Mika/1.2.3")
+    private fun store() = ProviderStore(tmp.newFolder(), AesGcmKeyCipher { aes }, userAgent = "Galaxy/1.2.3")
 
     private fun connected(
         s: ProviderStore, name: String, kind: ProviderConfig.Kind, baseUrl: String, keys: String,

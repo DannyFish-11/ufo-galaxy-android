@@ -203,7 +203,7 @@ class LocalMiniAppPortTest {
         val id = create()
         val params = obj("""{"what":"牛奶"}""")
         assertEquals(
-            ActionResult.Rejected("ask_from_mika", "you are Mika; do the task yourself"),
+            ActionResult.Rejected("ask_from_mika", "you are Galaxy; do the task yourself"),
             port.run(id, "look_up", params, "mika:run-1", allowAsk = false),
         )
         assertTrue(host.asked.isEmpty())

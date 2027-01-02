@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">Bu arama için deşifre kaydedilmedi.</string>
     <string name="calls_only_list">Yalnızca listedeki numaralar</string>
     <string name="calls_original_transcript">Arama deşifresi</string>
-    <string name="calls_setup_shell">Önce yerleşik Mika asistanını bağlayın.</string>
+    <string name="calls_setup_shell">Önce yerleşik Galaxy asistanını bağlayın.</string>
     <string name="calls_sim_preferred">Tercih edilen SIM: %1$s</string>
     <string name="calls_sim_unavailable">Tercih edilen SIM kullanılamıyor. Başka bir SIM seçin.</string>
     <string name="calls_system_active">Sistem araması sürüyor</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">Yapay zeka bağlandı. İstediğiniz an devralabilirsiniz.</string>
     <string name="calls_only_types">Yalnızca seçili arama türleri</string>
     <string name="calls_pick_types">En az bir arama türü seçin</string>
-    <string name="calls_type_note">Mika, telefon uygulamasındaki etiket ve numarayı gelen aramayla eşleştirmek için erişilebilirliği kullanır. Eşleşme doğrulanamazsa aramayı kendiniz yanıtlayabilirsiniz.</string>
+    <string name="calls_type_note">Galaxy, telefon uygulamasındaki etiket ve numarayı gelen aramayla eşleştirmek için erişilebilirliği kullanır. Eşleşme doğrulanamazsa aramayı kendiniz yanıtlayabilirsiniz.</string>
     <string name="calls_type_accessibility">Erişilebilirlik ayarlarını aç</string>
     <string name="calls_type_takeout">Yemek teslimatı</string>
     <string name="calls_type_parcel">Kargo</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">Şirketler ve müşteri hizmetleri</string>
     <string name="calls_type_transport">Taksi ve araç çağırma</string>
     <string name="calls_only_strangers">Yalnızca rehberde olmayan numaralar</string>
-    <string name="calls_strangers_note">Mika uygulamasına kişileri okuma izni verin. Yapay zekâ yalnızca numaranın kayıtlı olmadığını doğrularsa yanıtlar. Gizli numaraları ve sorgulanamayan aramaları siz yanıtlarsınız.</string>
+    <string name="calls_strangers_note">Galaxy uygulamasına kişileri okuma izni verin. Yapay zekâ yalnızca numaranın kayıtlı olmadığını doğrularsa yanıtlar. Gizli numaraları ve sorgulanamayan aramaları siz yanıtlarsınız.</string>
     <string name="calls_show_dialpad">Tuş takımını göster</string>
     <string name="calls_hide_dialpad">Tuş takımını gizle</string>
     <string name="calls_delete_digit">Sil</string>
     <string name="calls_clear_draft">Taslağı temizle</string>
     <string name="calls_reset_history_filters">Filtreleri sıfırla</string>
-    <string name="calls_default_greeting">Merhaba, ben yapay zeka telefon asistanı Mika. İletmemi istediğiniz bir şey var mı?</string>
-    <string name="calls_task_greeting">Merhaba, ben yapay zeka telefon asistanı Mika. Şimdi konuşmak için uygun bir zaman mı?</string>
+    <string name="calls_default_greeting">Merhaba, ben yapay zeka telefon asistanı Galaxy. İletmemi istediğiniz bir şey var mı?</string>
+    <string name="calls_task_greeting">Merhaba, ben yapay zeka telefon asistanı Galaxy. Şimdi konuşmak için uygun bir zaman mı?</string>
     <string name="calls_closing_line">Süremiz neredeyse doldu, burada bitirelim. Hoşça kalın.</string>
     <string name="calls_audio_probe_ready">Ses yolu hazır</string>
     <string name="calls_audio_probe_unavailable">Yerleşik yardımcı arama sesini algılayamadı</string>
-    <string name="calls_audio_needs_shell">Arama sesi shell olarak çalışmalı, ancak yardımcı root olarak çalışıyor. Shizuku\'yu root yerine kablosuz hata ayıklama ile başlatın ya da Mika\'da Bağlantı ayarını Kablosuz hata ayıklama yapın.</string>
+    <string name="calls_audio_needs_shell">Arama sesi shell olarak çalışmalı, ancak yardımcı root olarak çalışıyor. Shizuku\'yu root yerine kablosuz hata ayıklama ile başlatın ya da Galaxy\'de Bağlantı ayarını Kablosuz hata ayıklama yapın.</string>
     <string name="calls_history_summary_updated">Özet güncellendi</string>
     <string name="calls_voice_briefing_left_foreground">Ön plandan ayrılındı, arama yapılmadı</string>
     <string name="calls_voice_briefing_greeting">Lütfen bu aramanın ne için olduğunu anlatın, dinliyorum.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">Xiaomi, Redmi ve POCO telefonlarda: Telefon uygulamasının ayarlarında otomatik arama kaydını ve yapay zekâ arama asistanını (Xiao Ai aramaları) kapatın.</string>
     <string name="calls_voice_openai_key">OpenAI API anahtarı</string>
     <string name="calls_audio_check_title">İki taraf da birbirini duydu mu?</string>
-    <string name="calls_audio_check_text">O yapay zeka aramasında Mika ve karşı taraf birbirini duydu mu? Arama kaydında neyin duyulduğu görünür.</string>
+    <string name="calls_audio_check_text">O yapay zeka aramasında Galaxy ve karşı taraf birbirini duydu mu? Arama kaydında neyin duyulduğu görünür.</string>
     <string name="calls_audio_check_ok">Evet</string>
     <string name="calls_audio_check_bad">Hayır</string>
     <string name="calls_audio_check_off">Otomatik yanıt kapatıldı. “%1$s” bölümünde başka bir yol deneyip yeniden açın.</string>
-    <string name="calls_audio_check_note">İlk yapay zeka aramasından sonra Mika, iki tarafın birbirini duyup duymadığını bir kez sorar. Duymadıysa otomatik yanıt kapanır.</string>
+    <string name="calls_audio_check_note">İlk yapay zeka aramasından sonra Galaxy, iki tarafın birbirini duyup duymadığını bir kez sorar. Duymadıysa otomatik yanıt kapanır.</string>
 </resources>

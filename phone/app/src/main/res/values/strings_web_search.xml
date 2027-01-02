@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">Web search</string>
-    <string name="web_search_sub">Lets Mika look things up online</string>
+    <string name="web_search_sub">Lets Galaxy look things up online</string>
     <string name="web_search_sub_google">Built into your Gemini main model</string>
     <string name="web_search_sub_you">100 free searches a day without a key</string>
     <string name="web_search_sub_key">Needs an API key</string>

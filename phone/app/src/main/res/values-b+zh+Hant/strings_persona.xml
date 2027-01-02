@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">人格</string>
     <string name="persona_default">預設</string>
-    <string name="persona_default_sub">Mika 平常的說話方式</string>
+    <string name="persona_default_sub">Galaxy 平常的說話方式</string>
     <string name="persona_prompt">指令</string>
     <string name="persona_prompt_hint">語氣、長度、措辭、格式……</string>
     <string name="persona_counter">%1$d 字</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">辦事時每一步旁邊那句話寫多少。</string>
     <string name="persona_my_style">我的風格</string>
     <string name="persona_adjusted">已調整</string>
-    <string name="persona_applies_note">只改 Mika 怎麼說話，從下一則訊息起生效。</string>
+    <string name="persona_applies_note">只改 Galaxy 怎麼說話，從下一則訊息起生效。</string>
     <string name="persona_nickname">稱呼</string>
-    <string name="persona_nickname_about">Mika 提到自己時用的名字，留空就是 Mika。App 的名字不變。</string>
+    <string name="persona_nickname_about">Galaxy 提到自己時用的名字，留空就是 Galaxy。App 的名字不變。</string>
     <string name="persona_nickname_invalid">最多 %1$d 個字，只能用文字、數字和空格。</string>
 </resources>

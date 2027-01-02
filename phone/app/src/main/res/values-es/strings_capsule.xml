@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="card_approve_once">Aprobar solo esta vez</string>
-    <string name="card_see_process">Volver a Mika para ver todo el proceso</string>
-    <string name="card_back_to_mika">Volver a Mika</string>
+    <string name="card_see_process">Volver a Galaxy para ver todo el proceso</string>
+    <string name="card_back_to_mika">Volver a Galaxy</string>
     <string name="card_continue_last">Continuar el último chat</string>
     <string name="card_screen">Pantalla en segundo plano, toca para ampliar</string>
     <string name="card_screen_label">Segundo plano</string>
     <string name="card_zoomed">Pantalla en segundo plano ampliada, toca para cerrar</string>
-    <string name="card_zoom_hint">Mika está trabajando en segundo plano · toca para cerrar</string>
+    <string name="card_zoom_hint">Galaxy está trabajando en segundo plano · toca para cerrar</string>
     <string name="card_continuing">Continuar “%1$s”</string>
     <string name="card_queued_ahead">Termina primero la otra tarea que te necesita y luego esta</string>
-    <string name="card_hint_answer">Responde a Mika…</string>
+    <string name="card_hint_answer">Responde a Galaxy…</string>
     <string name="card_hint_continue">Sigue hablando…</string>
     <plurals name="capsule_behind">
         <item quantity="one">Después de esta, te espera %1$d más</item>
@@ -27,8 +27,8 @@
     <string name="capsule_expand">Ampliar esta tarea</string>
     <string name="capsule_swap_side">Mover al otro lado</string>
     <string name="capsule_desc_needs">%1$s, toca para atenderlo</string>
-    <string name="capsule_desc_running">Mika está trabajando: %1$s, toca para ver detalles</string>
-    <string name="capsule_desc_other">Mika: %1$s, toca para ver detalles</string>
+    <string name="capsule_desc_running">Galaxy está trabajando: %1$s, toca para ver detalles</string>
+    <string name="capsule_desc_other">Galaxy: %1$s, toca para ver detalles</string>
     <string name="capsule_then_tap_right">Toca el lado derecho cuando termines</string>
     <string name="capsule_need_of_total">%1$d te necesitan · %2$d en total</string>
     <string name="capsule_of_total">%1$s · %2$d en total</string>
@@ -37,7 +37,7 @@
     <string name="capsule_needs_you">Te necesita: %1$s</string>
     <string name="capsule_handle_it">échale un vistazo</string>
     <string name="capsule_needs_ok">Necesita tu visto bueno: %1$s</string>
-    <string name="capsule_asks">Mika pregunta: %1$s</string>
+    <string name="capsule_asks">Galaxy pregunta: %1$s</string>
     <string name="capsule_hold_why">En espera: %1$s</string>
     <string name="capsule_you_handle">Te toca a ti</string>
     <string name="capsule_thinking">Pensando el siguiente paso</string>
@@ -68,5 +68,5 @@
     <string name="region_capture_frozen">Pantalla congelada</string>
     <string name="region_capture_rotated">La pantalla giró, así que se canceló esta captura de zona</string>
     <string name="capsule_look_group">Aspecto</string>
-    <string name="capsule_assistant_group">Llamar a Mika sin la cápsula</string>
+    <string name="capsule_assistant_group">Llamar a Galaxy sin la cápsula</string>
 </resources>

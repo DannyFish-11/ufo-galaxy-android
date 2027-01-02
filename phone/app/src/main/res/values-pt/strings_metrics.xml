@@ -6,8 +6,8 @@
     <string name="metrics_other">Outros (esperas, novas tentativas)</string>
     <string name="metrics_title">Estatísticas de execução</string>
     <string name="metrics_sub">Tempo, idas e vindas ao modelo e tokens das execuções recentes</string>
-    <string name="metrics_empty">Ainda não há estatísticas. Peça algo ao Mika e o registro aparecerá aqui.</string>
-    <string name="metrics_note">Só as últimas %1$d execuções neste celular são contadas. O tempo começa quando o Mika começa a trabalhar; o primeiro retorno é quando você vê pela primeira vez o que ele está fazendo.</string>
+    <string name="metrics_empty">Ainda não há estatísticas. Peça algo ao Galaxy e o registro aparecerá aqui.</string>
+    <string name="metrics_note">Só as últimas %1$d execuções neste celular são contadas. O tempo começa quando o Galaxy começa a trabalhar; o primeiro retorno é quando você vê pela primeira vez o que ele está fazendo.</string>
     <string name="metrics_copy">Copiar JSON</string>
     <string name="metrics_share">Compartilhar JSON</string>
     <string name="metrics_last_10">Últimas 10</string>

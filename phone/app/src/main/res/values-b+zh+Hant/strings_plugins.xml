@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">解除安裝這個外掛和它的技能？對話和記憶不受影響。</string>
     <string name="plugins_install_failed">安裝失敗：%1$s</string>
     <string name="plugins_unsupported_in_version">這個版本只支援技能外掛。</string>
-    <string name="plugins_error_too_new">這個外掛需要更新版本的 Mika。</string>
+    <string name="plugins_error_too_new">這個外掛需要更新版本的 Galaxy。</string>
     <string name="plugins_error_unsafe">安裝包裡有不安全的路徑，已拒絕安裝。</string>
     <string name="plugins_error_too_large">安裝包太大。</string>
     <string name="plugins_error_missing_manifest">安裝包根目錄沒有 manifest.json。</string>
@@ -43,7 +43,7 @@
     <string name="env_vars_overwrite_hint">已有同名變數，儲存後會取代它的值。</string>
     <string name="plugins_disclosure_title">這個外掛能做什麼</string>
     <string name="plugins_disclosure_prompt">改寫系統提示詞</string>
-    <string name="plugins_disclosure_reads">它的腳本以 Mika 的身分執行：能讀到對話、記憶和模型金鑰，也能改動 Mika 的資料和設定。信得過再留著。</string>
+    <string name="plugins_disclosure_reads">它的腳本以 Galaxy 的身分執行：能讀到對話、記憶和模型金鑰，也能改動 Galaxy 的資料和設定。信得過再留著。</string>
     <string name="plugins_rules">提示詞規則</string>
     <string name="plugins_rules_view">查看</string>
     <string name="plugins_rules_restore">還原預設</string>

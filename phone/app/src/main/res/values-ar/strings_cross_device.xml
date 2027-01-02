@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">إيقاف</string>
     <string name="cross_device_from_computer">من حاسوبك</string>
     <string name="cross_device_file_arrived">ملف من حاسوبك</string>
+    <string name="cross_device_file_wanted">حاسوبك يحتاج إلى ملف</string>
+    <string name="cross_device_file_wanted_hint">انقر لاختيار ملف، وسيُرسل مباشرة إلى حاسوبك.</string>
+    <string name="cross_device_file_sending">جارٍ الإرسال إلى الحاسوب</string>
     <string name="cross_device_answer">إجابة</string>
     <string name="cross_device_offline">يتعذر الوصول إلى الحاسوب، ولم يُضبط نموذج خاص على هذا الهاتف.</string>
     <string name="cross_device_files_failed">لم تصل الصور أو الملفات إلى الحاسوب. أعد إرسالها.</string>

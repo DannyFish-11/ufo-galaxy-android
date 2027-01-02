@@ -28,7 +28,7 @@ class OneShotModelFailoverTest {
     private val calls = mutableMapOf<String, Int>()
     private val failing = mutableSetOf<String>()
 
-    private fun store() = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "Mika/test") { cfg, _, _, _ ->
+    private fun store() = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "Galaxy/test") { cfg, _, _, _ ->
         object : ChatModel {
             override val name = cfg.model
             override val capabilities = cfg.capabilities

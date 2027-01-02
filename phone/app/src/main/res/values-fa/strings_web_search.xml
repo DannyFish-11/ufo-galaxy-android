@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">جست‌وجوی وب</string>
-    <string name="web_search_sub">Mika می‌تواند در اینترنت جستجو کند</string>
+    <string name="web_search_sub">Galaxy می‌تواند در اینترنت جستجو کند</string>
     <string name="web_search_sub_google">جستجوی داخلی مدل اصلی Gemini</string>
     <string name="web_search_sub_you">بدون کلید روزانه ۱۰۰ جستجوی رایگان</string>
     <string name="web_search_sub_key">کلید API لازم است</string>

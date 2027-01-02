@@ -24,7 +24,7 @@
     <string name="about_follow">Seguir no X</string>
     <string name="about_repo">Código-fonte</string>
     <string name="about_guide">Guia</string>
-    <string name="about_data_note">O Mika não tem servidores próprios; o que você envia vai só para o provedor de modelos que configurou</string>
+    <string name="about_data_note">O Galaxy não tem servidores próprios; o que você envia vai só para o provedor de modelos que configurou</string>
     <string name="about_license_link">Licença Apache-2.0</string>
     <string name="about_author">Feito por Wang Zan · © 2026</string>
     <string name="about_license_title">Licença Apache-2.0</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Baixar de novo</string>
     <string name="about_update_cancel">Excluir download</string>
     <string name="about_update_working">Processando…</string>
-    <string name="about_update_install_hint">Quando o download terminar, toque em “Instalar atualização” e confirme no instalador do sistema. Talvez seja preciso antes permitir que o Mika instale apps desconhecidos.</string>
+    <string name="about_update_install_hint">Quando o download terminar, toque em “Instalar atualização” e confirme no instalador do sistema. Talvez seja preciso antes permitir que o Galaxy instale apps desconhecidos.</string>
     <string name="about_update_error">O download ou a instalação não foi concluído. Tente de novo mais tarde.</string>
     <string name="about_update_bad_file">O pacote baixado está incompleto ou não corresponde à versão publicada. Ele foi excluído; baixe de novo.</string>
-    <string name="about_update_not_newer">O pacote baixado não é mais novo que o Mika instalado. Ele foi excluído.</string>
-    <string name="about_update_bad_signer">Este pacote tem uma assinatura diferente da do Mika instalado, então não pode atualizá-lo. Ele foi excluído. Se você compilou o Mika por conta própria, desinstale-o primeiro e depois instale a versão oficial.</string>
+    <string name="about_update_not_newer">O pacote baixado não é mais novo que o Galaxy instalado. Ele foi excluído.</string>
+    <string name="about_update_bad_signer">Este pacote tem uma assinatura diferente da do Galaxy instalado, então não pode atualizá-lo. Ele foi excluído. Se você compilou o Galaxy por conta própria, desinstale-o primeiro e depois instale a versão oficial.</string>
     <string name="about_update_later">Depois</string>
     <string name="about_no_browser">Nenhum navegador disponível para abrir o link</string>
     <string name="about_version">Versão %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Atualização automática</string>
     <string name="about_auto_update_detail">Baixa em segundo plano no Wi-Fi; pergunta antes de instalar</string>
     <string name="about_auto_update_disable">Desativar a atualização automática</string>
-    <string name="about_auto_update_ready">Mika %1$s baixado</string>
-    <string name="about_auto_update_confirm_title">A nova versão do Mika está pronta</string>
+    <string name="about_auto_update_ready">Galaxy %1$s baixado</string>
+    <string name="about_auto_update_confirm_title">A nova versão do Galaxy está pronta</string>
     <string name="about_auto_update_confirm_detail">Instale %1$s agora ou desative as atualizações automáticas e verifique manualmente em Configurações.</string>
     <string name="about_auto_update_now">Atualizar agora</string>
     <string name="about_mirror_download">Usar espelhos para downloads</string>

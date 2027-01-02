@@ -45,6 +45,9 @@ class FakePhone : CenterHost {
         return Carried(said.words, said.files.map { "id-" + it.first.substringAfterLast('/') })
     }
     override fun question(frame: String) { questions += frame }
+    /** 连上了几次:每次都该接着发没发完的文件。 */
+    @Volatile var connections = 0
+    override fun connected() { connections++ }
 }
 
 /** 不加密的替身:密钥库只有真机上有。 */

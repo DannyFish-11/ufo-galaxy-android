@@ -9,7 +9,7 @@
     <string name="skydive_signin_note">Bu OpenAI ning üchinchi terëpke resmiy ëchip bërgen API si emes, her waqit ishlimes bolup qëlishi mumkin</string>
     <string name="skydive_signin_failed">Kirish tamamlanmidi</string>
     <string name="skydive_noplan_title">Bu hésabat Skydive ni ishlitelmeydu</string>
-    <string name="skydive_noplan_body">Bu hésabatqa Skydive téxi échilmighan yaki Mika neshri bek kona bolushi mumkin. Mika ni yéngilap qayta sinang yaki bashqa hésabat ishliting. Business hésabati bolsa, kirgende orningiz bar xizmet boshluqini tallang.</string>
+    <string name="skydive_noplan_body">Bu hésabatqa Skydive téxi échilmighan yaki Galaxy neshri bek kona bolushi mumkin. Galaxy ni yéngilap qayta sinang yaki bashqa hésabat ishliting. Business hésabati bolsa, kirgende orningiz bar xizmet boshluqini tallang.</string>
     <string name="skydive_switch_account">Bashqa hësabat ishlitish</string>
     <string name="skydive_hint">Sözleng yaki yëzing. Skydive udul mushu ëkranda meshghulat qilidu.</string>
     <string name="skydive_input">Skydive qa nëme qilish këreklikini ëyting</string>

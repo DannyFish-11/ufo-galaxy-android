@@ -71,8 +71,8 @@ internal fun grantCommands(pkg: String, user: Int, missing: List<String>, appOps
  */
 internal fun <T> requireOtherApps(installed: List<T>, ownPackage: String, name: (T) -> String): List<T> {
     if (installed.none { name(it) != ownPackage }) throw SecurityException(
-        "Android lets Mika see only itself in the installed-apps list: reading the app list is not allowed " +
-            "(some phones have a separate 'read installed apps' permission in Mika's app permissions).",
+        "Android lets Galaxy see only itself in the installed-apps list: reading the app list is not allowed " +
+            "(some phones have a separate 'read installed apps' permission in Galaxy's app permissions).",
     )
     return installed
 }

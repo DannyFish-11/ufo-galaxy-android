@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">Karar modeli</string>
     <string name="jev_enabled">Karar modelini kullan</string>
-    <string name="jev_privacy">Açıkken isteğiniz ve son konuşmanız bu sağlayıcıya gönderilir. Başarısız olursa Mika mevcut modele döner.</string>
+    <string name="jev_privacy">Açıkken isteğiniz ve son konuşmanız bu sağlayıcıya gönderilir. Başarısız olursa Galaxy mevcut modele döner.</string>
     <string name="jev_provider">Sağlayıcı</string>
     <string name="jev_endpoint">Uç nokta</string>
     <string name="jev_model">Model kimliği</string>

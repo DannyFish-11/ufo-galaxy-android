@@ -56,7 +56,7 @@ fun CapsuleEntriesScreen(onBack: () -> Unit) {
     // 常用任务和对话页同一份;还没读过时先读一次(和设置 › 常用任务一样)
     val store = remember {
         (context.applicationContext as? MikaApp)?.recommendedTasks?.apply {
-            ensureLoaded(seed = { ChatCopy.recommendationSeeds() }, retired = { ChatCopy.retiredRecommendationSeeds(context.applicationContext) })
+            ensureLoaded { ChatCopy.recommendationSeeds() }
         }
     }
     val saved by remember(store) { store?.tasks ?: MutableStateFlow(emptyList()) }.collectAsState()

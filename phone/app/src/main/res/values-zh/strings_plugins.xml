@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">卸载这个插件和它的技能？对话和记忆不受影响。</string>
     <string name="plugins_install_failed">安装失败：%1$s</string>
     <string name="plugins_unsupported_in_version">这个版本只支持技能插件。</string>
-    <string name="plugins_error_too_new">这个插件需要更新版本的 Mika。</string>
+    <string name="plugins_error_too_new">这个插件需要更新版本的 Galaxy。</string>
     <string name="plugins_error_unsafe">安装包里有不安全的路径，已拒绝安装。</string>
     <string name="plugins_error_too_large">安装包太大。</string>
     <string name="plugins_error_missing_manifest">安装包根目录没有 manifest.json。</string>
@@ -43,7 +43,7 @@
     <string name="env_vars_overwrite_hint">已有同名变量，保存后会替换它的值。</string>
     <string name="plugins_disclosure_title">这个插件能做什么</string>
     <string name="plugins_disclosure_prompt">改写系统提示词</string>
-    <string name="plugins_disclosure_reads">它的脚本以 Mika 的身份运行：能读到对话、记忆和模型密钥，也能改动 Mika 的数据和设置。信得过再留着。</string>
+    <string name="plugins_disclosure_reads">它的脚本以 Galaxy 的身份运行：能读到对话、记忆和模型密钥，也能改动 Galaxy 的数据和设置。信得过再留着。</string>
     <string name="plugins_rules">提示词规则</string>
     <string name="plugins_rules_view">查看</string>
     <string name="plugins_rules_restore">还原默认</string>

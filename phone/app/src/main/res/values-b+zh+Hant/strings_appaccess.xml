@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">應用程式存取</string>
-    <string name="appaccess_intro">選擇 Mika 能打開和操作的 App。</string>
+    <string name="appaccess_intro">選擇 Galaxy 能打開和操作的 App。</string>
     <string name="appaccess_unavailable">應用程式存取設定無法讀取，目前先全部允許。重設後可以重新設定。</string>
     <string name="appaccess_reset">重設應用程式存取</string>
     <string name="appaccess_search">搜尋 App</string>

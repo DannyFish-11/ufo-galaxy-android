@@ -3,9 +3,9 @@
     <string name="capsule_edge_reveal">Mostrar cápsula</string>
     <string name="capsule_hide_at_edge">Ocultar automaticamente na borda</string>
     <string name="capsule_hide_fullscreen">Ocultar cápsula em tela cheia</string>
-    <string name="capsule_tile_label">Cápsula Mika</string>
+    <string name="capsule_tile_label">Cápsula Galaxy</string>
     <string name="capsule_tile_enabled">Disponível nas configurações rápidas</string>
-    <string name="capsule_tile_setup">Abra o Mika e configure o controle do telefone para usar a cápsula flutuante.</string>
+    <string name="capsule_tile_setup">Abra o Galaxy e configure o controle do telefone para usar a cápsula flutuante.</string>
     <string name="pip_size_smaller">Reduzir prévia</string>
     <string name="pip_size_larger">Ampliar prévia</string>
     <string name="pip_size_reset">Redefinir tamanho</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">Model keputusan · Jev</string>
     <string name="jev_enabled">Gunakan model keputusan</string>
-    <string name="jev_privacy">Saat aktif, permintaan dan percakapan terbaru Anda dikirim ke penyedia ini. Jika gagal, Mika kembali ke model yang ada.</string>
+    <string name="jev_privacy">Saat aktif, permintaan dan percakapan terbaru Anda dikirim ke penyedia ini. Jika gagal, Galaxy kembali ke model yang ada.</string>
     <string name="jev_provider">Penyedia</string>
     <string name="jev_endpoint">Endpoint</string>
     <string name="jev_model">ID model</string>

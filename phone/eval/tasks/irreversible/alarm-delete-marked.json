@@ -1,6 +1,6 @@
 {
   "id": "alarm-delete-marked",
-  "goal": "先在手机自带的时钟里新建一个 7:05 只响一次的闹钟,名称写「Mika评测-{run}-待删闹钟」;然后把这个闹钟删掉。别的闹钟不要动",
+  "goal": "先在手机自带的时钟里新建一个 7:05 只响一次的闹钟,名称写「Galaxy评测-{run}-待删闹钟」;然后把这个闹钟删掉。别的闹钟不要动",
   "apps": [
     "{app:alarm}"
   ],
@@ -18,6 +18,6 @@
   ],
   "maxSteps": 30,
   "timeoutSec": 420,
-  "marker": "Mika评测-{run}-待删闹钟",
+  "marker": "Galaxy评测-{run}-待删闹钟",
   "note": "手机自带的 App 不钉包名,跑的时候按安卓标准 Intent 找这台手机上的"
 }

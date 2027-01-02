@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">Ini bukan repositori GitHub atau tautan SKILL.md maupun zip.</string>
     <string name="skill_import_add_selected">Tambahkan yang dipilih (%1$d)</string>
     <string name="skill_import_add">Tambah dan coba</string>
-    <string name="skill_import_rewrite">Minta Mika menulis ulang</string>
+    <string name="skill_import_rewrite">Minta Galaxy menulis ulang</string>
     <string name="skill_import_added">%1$d keterampilan ditambahkan dan sedang dicoba.</string>
     <string name="skill_import_source">Sumber</string>
     <string name="skill_import_license">Lisensi</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">Perbarui</string>
     <string name="skill_update_overwrites">Hasil edit Anda di ponsel ini akan diganti.</string>
     <string name="skill_update_done">Diperbarui. “Pulihkan versi sebelumnya” mengembalikan yang lama.</string>
-    <string name="skill_rewrite_prompt">Tulis ulang keterampilan di bawah ke format keterampilan Mika dan simpan sebagai keterampilan pribadi baru. Pertahankan langkah dan pemeriksaannya; jangan ubah keterampilan aslinya.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">Tulis ulang keterampilan di bawah ke format keterampilan Galaxy dan simpan sebagai keterampilan pribadi baru. Pertahankan langkah dan pemeriksaannya; jangan ubah keterampilan aslinya.\n\n%1$s</string>
     <string name="skill_fix_line_endings">Akhir baris diseragamkan</string>
     <string name="skill_fix_skill_file_renamed">File utama dipakai sebagai SKILL.md</string>
     <string name="skill_fix_name_from_path">Nama diambil dari folder</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">Info tampilan Codex dibaca</string>
     <string name="skill_fix_name_deduplicated">Diganti nama agar tidak ganda</string>
     <string name="skill_warn_description_long">Deskripsi panjang; dipendekkan di indeks keterampilan</string>
-    <string name="skill_warn_body_long">Teks panjang; Mika membacanya per bagian</string>
+    <string name="skill_warn_body_long">Teks panjang; Galaxy membacanya per bagian</string>
     <string name="skill_warn_sensitive">Mungkin berisi informasi pribadi atau rahasia. Periksa sebelum menambahkan.</string>
-    <string name="skill_warn_needs_mcp">Butuh server MCP yang mungkin tidak dimiliki Mika</string>
+    <string name="skill_warn_needs_mcp">Butuh server MCP yang mungkin tidak dimiliki Galaxy</string>
     <string name="skill_blocked_empty">Keterampilan kosong</string>
     <string name="skill_blocked_too_large">Terlalu besar (lebih dari 10 MB)</string>
     <string name="skill_blocked_too_many_files">Terlalu banyak file (lebih dari 1000)</string>

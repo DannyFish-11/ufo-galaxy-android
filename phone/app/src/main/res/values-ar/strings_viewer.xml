@@ -3,7 +3,7 @@
     <string name="viewer_no_open_app">لا يوجد تطبيق يمكنه فتح هذا الملف</string>
     <string name="viewer_no_share_app">لا يوجد تطبيق يمكنه مشاركة هذا الملف</string>
     <string name="viewer_open_elsewhere">الفتح باستخدام تطبيق آخر</string>
-    <string name="viewer_unsupported">لا يمكن عرض هذا الملف في Mika.</string>
+    <string name="viewer_unsupported">لا يمكن عرض هذا الملف في Galaxy.</string>
     <string name="viewer_read_error">حدث خطأ أثناء قراءة هذا الملف.</string>
     <string name="viewer_page">الصفحة %1$d</string>
     <string name="viewer_truncated">هذا الملف كبير؛ لا يُعرض سوى بدايته.</string>
@@ -18,6 +18,6 @@
     <string name="viewer_copied_part">تم النسخ (البداية فقط)</string>
     <string name="viewer_copy_failed">المحتوى كبير جدًا للنسخ</string>
     <string name="viewer_save_to_phone">حفظ في الهاتف</string>
-    <string name="viewer_saved_to_phone">تم الحفظ في Download/Mika</string>
+    <string name="viewer_saved_to_phone">تم الحفظ في Download/Galaxy</string>
     <string name="viewer_save_failed">تعذّر الحفظ في الهاتف</string>
 </resources>

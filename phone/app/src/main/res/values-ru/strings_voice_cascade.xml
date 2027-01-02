@@ -21,7 +21,7 @@
     <string name="call_mode_silence">Когда собеседник закончил</string>
     <string name="call_mode_silence_sub">%1$s с тишины — реплика закончена</string>
     <string name="call_mode_barge">Замолкать, когда говорят</string>
-    <string name="call_mode_barge_sub">Если собеседник заговорит, Mika замолкает и слушает</string>
+    <string name="call_mode_barge_sub">Если собеседник заговорит, Galaxy замолкает и слушает</string>
     <string name="call_mode_realtime_model">Модель реального времени</string>
     <string name="call_mode_realtime_note">В реальном времени одна эта модель слушает, думает и говорит.</string>
     <string name="voice_vendors_lead">Введите ключ один раз для сервиса — и все его модели распознавания, синтеза и реального времени станут доступны.</string>
@@ -53,14 +53,14 @@
     <string name="calls_voice_own_settings_sub">Например, модель распознавания 8 кГц или более спокойный голос</string>
     <string name="calls_voice_device_warn">Распознавание на устройстве не слышит собеседника. Выберите онлайн-модель распознавания для звонков.</string>
     <string name="calls_voice_for_calls">Только для звонков</string>
-    <string name="voicecall_standard_title">Выберите, как Mika слушает и говорит</string>
+    <string name="voicecall_standard_title">Выберите, как Galaxy слушает и говорит</string>
     <string name="voicecall_standard_body">Голосовой звонок: слушать → думать → говорить. Модель распознавания слышит вас, модель чата отвечает, модель синтеза читает ответ.</string>
     <string name="call_mode_idle">Автоматически завершать</string>
     <string name="call_mode_idle_minutes">%1$d мин</string>
     <string name="call_mode_idle_custom">Своё значение</string>
     <string name="call_mode_idle_custom_sub">После %1$d мин тишины</string>
     <string name="call_mode_idle_never">Никогда</string>
-    <string name="call_mode_idle_note">Вызов завершается, если за это время в нём ничего не происходит: никто не говорит и не пишет, задачи не продвигаются. За 30 секунд до этого Mika спросит, здесь ли вы.</string>
+    <string name="call_mode_idle_note">Вызов завершается, если за это время в нём ничего не происходит: никто не говорит и не пишет, задачи не продвигаются. За 30 секунд до этого Galaxy спросит, здесь ли вы.</string>
     <string name="call_mode_idle_dialog_title">Завершать через</string>
     <string name="call_mode_idle_dialog_hint">От 1 до 120 минут</string>
     <string name="call_think_backups_badge">+%1$d резерв.</string>

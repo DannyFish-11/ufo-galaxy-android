@@ -89,7 +89,7 @@ class DeskTurnsTest {
 
     @Test fun wordsFromAnotherAssistantAreStoredWithWhereTheyCameFrom() = runTest {
         val store = ConversationStore(tmp.newFolder())
-        store.append("c", Turn("在 Mika 里说的", "好", DeskTurn.STATUS))
+        store.append("c", Turn("在 Galaxy 里说的", "好", DeskTurn.STATUS))
         val line = turns(store).line("c")
         val brain = SaysBrain("好的,我去查。")
         val outcome = line.queue.withLock { line.reply(brain, "帮我比较三款扫地机器人", "desk-1", 5L, object : DeskTurnSink {}, via = "Claude") }
@@ -100,7 +100,7 @@ class DeskTurnsTest {
         assertEquals("帮我比较三款扫地机器人", saved.userText)
         assertEquals("好的,我去查。", saved.outcome)
         // 垫给前台的是存下的轮次,在 Mika 里说的也在
-        assertEquals(listOf("在 Mika 里说的"), brain.seeded.single().map { it.userText })
+        assertEquals(listOf("在 Galaxy 里说的"), brain.seeded.single().map { it.userText })
     }
 
     /** 按步说话的前台:每一项是一步说的话(空串是这一步没开口)。 */

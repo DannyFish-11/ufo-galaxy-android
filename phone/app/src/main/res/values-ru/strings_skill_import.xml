@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">Это не репозиторий GitHub и не ссылка на SKILL.md или zip.</string>
     <string name="skill_import_add_selected">Добавить выбранные (%1$d)</string>
     <string name="skill_import_add">Добавить и попробовать</string>
-    <string name="skill_import_rewrite">Попросить Mika переписать</string>
+    <string name="skill_import_rewrite">Попросить Galaxy переписать</string>
     <string name="skill_import_added">Добавлено навыков: %1$d. Они в пробном режиме.</string>
     <string name="skill_import_source">Источник</string>
     <string name="skill_import_license">Лицензия</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">Обновить</string>
     <string name="skill_update_overwrites">Ваши правки на этом телефоне будут заменены.</string>
     <string name="skill_update_done">Обновлено. «Восстановить предыдущую версию» вернёт старую.</string>
-    <string name="skill_rewrite_prompt">Перепиши навык ниже в формате навыков Mika и сохрани его как новый личный навык. Сохрани шаги и проверки; исходный навык не меняй.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">Перепиши навык ниже в формате навыков Galaxy и сохрани его как новый личный навык. Сохрани шаги и проверки; исходный навык не меняй.\n\n%1$s</string>
     <string name="skill_fix_line_endings">Переводы строк приведены к одному виду</string>
     <string name="skill_fix_skill_file_renamed">Основной файл использован как SKILL.md</string>
     <string name="skill_fix_name_from_path">Имя взято из названия папки</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">Прочитаны сведения Codex</string>
     <string name="skill_fix_name_deduplicated">Переименован, чтобы избежать дубликата</string>
     <string name="skill_warn_description_long">Длинное описание; в списке навыков сокращается</string>
-    <string name="skill_warn_body_long">Длинный текст; Mika читает его по частям</string>
+    <string name="skill_warn_body_long">Длинный текст; Galaxy читает его по частям</string>
     <string name="skill_warn_sensitive">Может содержать личные или секретные данные. Проверьте перед добавлением.</string>
-    <string name="skill_warn_needs_mcp">Нужны серверы MCP, которых у Mika может не быть</string>
+    <string name="skill_warn_needs_mcp">Нужны серверы MCP, которых у Galaxy может не быть</string>
     <string name="skill_blocked_empty">Навык пуст</string>
     <string name="skill_blocked_too_large">Слишком большой (больше 10 МБ)</string>
     <string name="skill_blocked_too_many_files">Слишком много файлов (больше 1000)</string>

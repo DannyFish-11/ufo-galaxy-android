@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mcp_title">讓 AI 用 Mika</string>
+    <string name="mcp_title">讓 AI 用 Galaxy</string>
     <string name="mcp_starting">正在開啟…</string>
     <string name="mcp_failed">沒能開啟：%1$s</string>
     <string name="mcp_no_address">現在沒連著 Wi-Fi 或私有網路</string>
@@ -8,7 +8,7 @@
     <string name="mcp_copy">複製</string>
     <string name="mcp_copy_config">複製 MCP 設定</string>
     <string name="mcp_copied">已複製</string>
-    <string name="mcp_notif_title">Mika 正在運行</string>
+    <string name="mcp_notif_title">Galaxy 正在運行</string>
     <string name="mcp_usb_title">經 USB 連線</string>
     <string name="mcp_network_title">經 Wi-Fi 連線</string>
     <string name="mcp_port_title">監聽埠</string>
@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">埠</string>
     <string name="mcp_port_invalid">請輸入 1024 到 65535 的整數。</string>
     <string name="mcp_port_apply">套用</string>
-    <string name="mcp_cli_install_prompt">請按 https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.md 把這台電腦連到我手機上的 Mika：你能加 MCP 伺服器就按文中「MCP」一節把 Mika 加成 MCP 伺服器，不能就在支援 Skill 時裝 Skill、能執行指令時裝 Mika CLI。手機用傳輸線接著時用已授權的 ADB；沒接線時用 Wi-Fi/私有 VPN 的 HTTP 位址和私有權杖檔案。連好後列出 MCP 工具（或執行 connect）驗證。之後我要 Mika 做什麼，就用 mika_send 把我的原話交給它，把 Mika 的回話原樣給我看。連線時不要給 Mika 傳訊息，也不要將權杖貼回對話。</string>
+    <string name="mcp_cli_install_prompt">請按 https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.md 把這台電腦連到我手機上的 Galaxy：你能加 MCP 伺服器就按文中「MCP」一節把 Galaxy 加成 MCP 伺服器，不能就在支援 Skill 時裝 Skill、能執行指令時裝 Galaxy CLI。手機用傳輸線接著時用已授權的 ADB；沒接線時用 Wi-Fi/私有 VPN 的 HTTP 位址和私有權杖檔案。連好後列出 MCP 工具（或執行 connect）驗證。之後我要 Galaxy 做什麼，就用 mika_send 把我的原話交給它，把 Galaxy 的回話原樣給我看。連線時不要給 Galaxy 傳訊息，也不要將權杖貼回對話。</string>
     <string name="progress_calling_mcp">正在呼叫 %1$s MCP…</string>
     <string name="progress_called_mcp">已呼叫 %1$s MCP</string>
     <string name="mcp_change_port">換個連接埠</string>
@@ -26,16 +26,16 @@
     <string name="mcp_wifi_foot">Wi-Fi 連線不加密，只在家裡、自己的熱點這類信得過的網路裡開。</string>
     <string name="mcp_relay_row">遠端連線</string>
     <string name="mcp_cli_remote_hint">手機開了遠端連線，就用遠端連這台手機，不走傳輸線：位址 %1$s（MCP 用 %1$s/mcp），存取權杖是 %2$s。把權杖存成私有權杖檔案，不要顯示或貼回對話。</string>
-    <string name="external_nothing_to_send">沒有要交給 Mika 的話。</string>
-    <string name="external_no_model">Mika 還沒設定模型，請在手機上打開 Mika 設定。</string>
+    <string name="external_nothing_to_send">沒有要交給 Galaxy 的話。</string>
+    <string name="external_no_model">Galaxy 還沒設定模型，請在手機上打開 Galaxy 設定。</string>
     <string name="external_conversation_gone">這段對話已在手機上刪除。</string>
     <string name="external_conversation_replaced">之前那段對話已在手機上刪除，這是一段新對話。</string>
-    <string name="external_save_failed">Mika 沒能儲存這則回覆。重試前請檢查手機儲存空間和任務狀態。</string>
+    <string name="external_save_failed">Galaxy 沒能儲存這則回覆。重試前請檢查手機儲存空間和任務狀態。</string>
     <string name="external_file_gone">這個檔案已不在手機上。</string>
     <string name="external_no_files">這支手機收不了檔案。</string>
-    <string name="mcp_external_title">和 Mika 的對話</string>
+    <string name="mcp_external_title">和 Galaxy 的對話</string>
     <string name="mcp_external_count">%1$d 段</string>
-    <string name="mcp_external_empty">還沒有其他 AI 跟 Mika 說過話。在「接一個新的 AI」裡把它接上。</string>
+    <string name="mcp_external_empty">還沒有其他 AI 跟 Galaxy 說過話。在「接一個新的 AI」裡把它接上。</string>
     <string name="mcp_external_foot">其他 AI 說過話的對話都在這裡，和側欄裡是同一段，刪掉就兩邊都沒了。</string>
     <string name="connect_ais">已接入的 AI</string>
     <string name="connect_ais_in_use">%1$d 個在用</string>
@@ -46,8 +46,8 @@
     <string name="connect_down_body">已接入的 AI 不用重新授權，恢復後接著用。</string>
     <string name="connect_local_title">只在身邊能連</string>
     <string name="connect_intro_title">接上你在用的 AI</string>
-    <string name="connect_intro_body">Claude Code、claude.ai、Manus、Today 這些 AI 可以把事交給手機上的 Mika 去辦，看進度、拿結果。先打開遠端連接：用你自己的免費 Tailscale 帳號，在哪都能連。</string>
-    <string name="connect_intro_body_gateway">Claude Code、claude.ai、Manus、Today 這些 AI 可以把事交給手機上的 Mika 去辦，看進度、拿結果。先設定遠端連接：經你自建的閘道，在哪都能連。</string>
+    <string name="connect_intro_body">Claude Code、claude.ai、Manus、Today 這些 AI 可以把事交給手機上的 Galaxy 去辦，看進度、拿結果。先打開遠端連接：用你自己的免費 Tailscale 帳號，在哪都能連。</string>
+    <string name="connect_intro_body_gateway">Claude Code、claude.ai、Manus、Today 這些 AI 可以把事交給手機上的 Galaxy 去辦，看進度、拿結果。先設定遠端連接：經你自建的閘道，在哪都能連。</string>
     <string name="connect_setup_remote">設定遠端連接</string>
     <string name="connect_ais_empty">還沒有。在「接一個新的 AI」裡接。</string>
     <string name="connect_way_config_field">MCP 設定（JSON）</string>
@@ -101,11 +101,11 @@
     <string name="connect_ai_convs">它交來的對話</string>
     <string name="connect_ai_no_convs">還沒有交來對話。</string>
     <string name="connect_ai_remove">移除 %1$s</string>
-    <string name="connect_remove_foot">移除後它立刻不能再用 Mika，交來的對話留著。</string>
+    <string name="connect_remove_foot">移除後它立刻不能再用 Galaxy，交來的對話留著。</string>
     <string name="connect_usb_unplug">經資料線連著的，拔線就斷。</string>
     <string name="connect_shared_body">它和 %1$s 用的是同一個以前共用的權杖，移除會一起斷開。要接著用，重新接一次就好。</string>
     <string name="connect_just_now">剛剛</string>
-    <string name="connect_add_intro">claude.ai、Claude Desktop、Today、Manus、Claude Code、Codex、WorkBuddy、豆包工作這些 AI 都能接上 Mika，把事交給手機去辦。看它讓你填什麼，三種接法選一種就行。</string>
+    <string name="connect_add_intro">claude.ai、Claude Desktop、Today、Manus、Claude Code、Codex、WorkBuddy、豆包工作這些 AI 都能接上 Galaxy，把事交給手機去辦。看它讓你填什麼，三種接法選一種就行。</string>
     <string name="connect_way_header">填位址和令牌</string>
     <string name="connect_way_url">只填網址，授權頁輸入授權碼</string>
     <string name="connect_way_text">發一段話，讓它自己連</string>

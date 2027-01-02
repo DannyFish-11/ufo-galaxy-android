@@ -116,13 +116,13 @@ class SettingsScreenTest {
             "模型已配置 · 手机操作可用",
             "模型、服务商与 Token 用量",
             "实时语音 · 运营商电话",
-            "在微信里给 Mika 安排任务",
+            "在微信里给 Galaxy 安排任务",
             "读取所选 App 的通知",
             "自主模式、操作节奏、步数上限与声音",
             "用别的 App 时，在屏幕上看任务进展",
-            "选择 Mika 和你说话的方式",
+            "选择 Galaxy 和你说话的方式",
             "什么时候弹出、去系统里改",
-            "把个人助手设为 Mika 首屏",
+            "把个人助手设为 Galaxy 首屏",
             "记忆、技能、操作路线与网站登录",
             "把全部数据导出成一个 ZIP 文件，或从 ZIP 恢复",
             "管理常用任务的名称和内容",
@@ -143,7 +143,7 @@ class SettingsScreenTest {
         home(opened = opened)
         // 首页:能力、远程、偏好、系统;定时任务、文件这些打开来做事的在侧栏
         // 技能在「能力」末尾(MCP 服务器后面),记忆在「偏好」里人格下面;连接电脑在「远程」里接在消息渠道后面;通知在权限页,首页没有这一行
-        for (t in listOf("模型", "手机操作", "读取通知", "MCP 服务器", "技能", "消息渠道", "连接电脑", "悬浮胶囊", "语言与外观", "记忆", "高级", "关于 Mika")) {
+        for (t in listOf("模型", "手机操作", "读取通知", "MCP 服务器", "技能", "消息渠道", "连接电脑", "悬浮胶囊", "语言与外观", "记忆", "高级", "关于 Galaxy")) {
             homeRow(t).performClick()
         }
         assertEquals(listOf("models", "phone", "proactive", "mcp", "skills", "messaging", "computer", "capsule", "language", "memory", "advanced", "about"), opened)
@@ -266,7 +266,7 @@ class SettingsScreenTest {
         // 关着时样式和行为设置都收起来,只留「不用胶囊也能叫出 Mika」
         compose.onNodeWithText("贴边自动隐藏").assertDoesNotExist()
         compose.onNodeWithTag("capsule-idle-opacity").assertDoesNotExist()
-        compose.onNodeWithText("不用胶囊也能叫出 Mika").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("不用胶囊也能叫出 Galaxy").performScrollTo().assertIsDisplayed()
     }
 
     /** 开发者选项:实验一组只有直接打开页面(有看图模型时加看图定位),已转正的提速和装入样板都不在了。 */

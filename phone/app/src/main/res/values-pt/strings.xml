@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="a11y_service_description">Esta permissão do sistema permite que o Mika leia e opere o que aparece em qualquer tela. O Mika a usa apenas na tela virtual dele para fazer as tarefas que você pedir, e só age na sua tela principal quando você entrega uma tarefa lá.</string>
+    <string name="a11y_service_description">Esta permissão do sistema permite que o Galaxy leia e opere o que aparece em qualquer tela. O Galaxy a usa apenas na tela virtual dele para fazer as tarefas que você pedir, e só age na sua tela principal quando você entrega uma tarefa lá.</string>
     <string name="channel_attention">Precisa de você</string>
     <string name="takeover_title">Precisa de você</string>
     <string name="takeover_title_reason">Precisa de você: %1$s</string>
@@ -12,15 +12,15 @@
     <string name="takeover_handed_over_hint">O app agora está na sua tela principal. Toque em “Concluir” quando terminar; se você já fez tudo sozinho, toque em “Já fiz sozinho”.</string>
     <string name="takeover_web_busy">Há um login de site aberto em Configurações. Toque em “Concluir” lá primeiro e depois em “Eu cuido”.</string>
     <string name="takeover_move_to_main_failed">Não foi possível mover o app para a tela principal. Toque em “Eu cuido” para tentar de novo.</string>
-    <string name="takeover_move_back_failed">Não foi possível devolver o app para a tela do Mika. Tente de novo.</string>
+    <string name="takeover_move_back_failed">Não foi possível devolver o app para a tela do Galaxy. Tente de novo.</string>
     <string name="action_take_over">Eu cuido</string>
     <string name="action_hand_back">Concluir</string>
     <string name="action_finished_myself">Já fiz sozinho</string>
     <string name="action_skip">Pular</string>
     <string name="action_cancel_task">Cancelar tarefa</string>
     <string name="input_title">Precisa da sua resposta</string>
-    <string name="no_answer_note">Se não houver resposta em %1$d min, o Mika continuará sem ela.</string>
-    <string name="input_too_late">Tarde demais: após %1$d min o Mika continuou sem resposta.</string>
+    <string name="no_answer_note">Se não houver resposta em %1$d min, o Galaxy continuará sem ela.</string>
+    <string name="input_too_late">Tarde demais: após %1$d min o Galaxy continuou sem resposta.</string>
     <string name="action_approve">Aprovar</string>
     <string name="action_decline">Recusar</string>
     <string name="confirmation_locked_hint">Desbloqueie para ver o destinatário e o conteúdo</string>
@@ -125,7 +125,7 @@
     <string name="terminal_close_body">Os programas ainda em execução também serão encerrados.</string>
     <string name="terminal_close_confirm">Fechar</string>
     <string name="terminal_retry">Abrir novamente</string>
-    <string name="terminal_task_running">Mika também está trabalhando neste espaço. Alterações dos dois lados podem interferir.</string>
+    <string name="terminal_task_running">Galaxy também está trabalhando neste espaço. Alterações dos dois lados podem interferir.</string>
     <string name="terminal_copy_all">Copiar tudo</string>
     <string name="terminal_copied">Copiado</string>
     <string name="terminal_keyboard">Mostrar teclado</string>
@@ -179,21 +179,21 @@
     <string name="desk_report_succeeded">Pronto: %1$s</string>
     <string name="desk_report_failed">Não deu certo: %1$s</string>
     <string name="desk_report_cancelled">Cancelada</string>
-    <string name="desk_task_not_started">A tarefa não chegou a começar. Abra o Mika e tente de novo.</string>
+    <string name="desk_task_not_started">A tarefa não chegou a começar. Abra o Galaxy e tente de novo.</string>
     <string name="sheet_no_matches">Nenhum resultado</string>
     <string name="drawer_project_new_short">Novo</string>
     <string name="drawer_project_new_desc">As conversas de um projeto compartilham os mesmos arquivos: o que uma conversa baixa ou cria, a próxima já pode usar. Bom para tarefas feitas em várias etapas.</string>
     <string name="drawer_project_name_example">Nome do projeto, por ex. \"Orçamento de casa\"</string>
-    <string name="star_title">Dê uma Star para o Mika</string>
+    <string name="star_title">Dê uma Star para o Galaxy</string>
     <string name="star_subtitle">Grátis e de código aberto: seus dados ficam no seu próprio celular. Obrigado pelo apoio.</string>
-    <string name="star_head">Diga e o Mika ajuda</string>
+    <string name="star_head">Diga e o Galaxy ajuda</string>
     <string name="star_feat_app">Operar App</string>
     <string name="star_feat_web">Navegar</string>
     <string name="star_feat_code">Executar código</string>
     <string name="star_feat_media">Imagens e vídeo</string>
     <string name="star_feat_call">Fazer ligações</string>
     <string name="star_feat_data">Dados do celular</string>
-    <string name="star_ask">Sua Star ajuda mais pessoas a encontrar o Mika e nos dá forças para continuar.</string>
+    <string name="star_ask">Sua Star ajuda mais pessoas a encontrar o Galaxy e nos dá forças para continuar.</string>
     <string name="star_go_github">Dar Star no GitHub</string>
     <string name="star_done">Já dei Star</string>
     <string name="star_later">Talvez depois</string>

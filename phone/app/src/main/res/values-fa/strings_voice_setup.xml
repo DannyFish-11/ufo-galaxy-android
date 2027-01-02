@@ -22,7 +22,7 @@
     <string name="voice_try_stt">یک جمله بگویید</string>
     <string name="voice_try_tts">شنیدن</string>
     <string name="voice_try_realtime">اتصال</string>
-    <string name="voice_try_sample">سلام، من Mika هستم. این یک آزمایش صداست.</string>
+    <string name="voice_try_sample">سلام، من Galaxy هستم. این یک آزمایش صداست.</string>
     <string name="voice_choices_label">انتخاب</string>
     <string name="voice_more_label">گزینه‌های بیشتر</string>
     <string name="voice_more_services">اتصال سرویس صوتی دیگر</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">پیش‌فرض</string>
     <string name="voice_tts_engine">موتور تبدیل متن به گفتار</string>
     <string name="voice_engine_default">پیش‌فرض سیستم</string>
-    <string name="realtime_lead">با Mika صحبت کنید و هر وقت خواستید حرفش را قطع کنید. تماس‌های تلفنی هوش مصنوعی همین انتخاب را به کار می‌برند مگر اینکه انتخاب خودشان را داشته باشند.</string>
+    <string name="realtime_lead">با Galaxy صحبت کنید و هر وقت خواستید حرفش را قطع کنید. تماس‌های تلفنی هوش مصنوعی همین انتخاب را به کار می‌برند مگر اینکه انتخاب خودشان را داشته باشند.</string>
     <string name="realtime_empty">هنوز مدل تماس صوتی وجود ندارد</string>
     <string name="realtime_empty_note">یکی را از پایین انتخاب کنید، یا یک سرویس صوتی که تماس را پشتیبانی می‌کند وصل کنید.</string>
     <string name="realtime_also_used">این انتخاب را هم به کار می‌برد</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">صدای تماس</string>
     <string name="calls_voice_shared_note">این صدا با تماس‌های صوتی در گفتگو مشترک است.</string>
     <string name="calls_audio_title">صدای تماس تلفنی</string>
-    <string name="calls_audio_lead">Mika در تماس تلفنی چگونه می‌شنود و صحبت می‌کند. گوشی‌ها متفاوت‌اند، پس روشی را انتخاب کنید که روی این گوشی کار می‌کند.</string>
-    <string name="calls_audio_direct_note">Mika صدای تماس را مستقیم پخش و ضبط می‌کند. روی بیشتر گوشی‌ها کار می‌کند.</string>
-    <string name="calls_audio_redirect_note">صدای تماس را از طریق بلندگو و میکروفون عبور می‌دهد. اگر طرف مقابل صدای Mika را نمی‌شنود این را امتحان کنید.</string>
+    <string name="calls_audio_lead">Galaxy در تماس تلفنی چگونه می‌شنود و صحبت می‌کند. گوشی‌ها متفاوت‌اند، پس روشی را انتخاب کنید که روی این گوشی کار می‌کند.</string>
+    <string name="calls_audio_direct_note">Galaxy صدای تماس را مستقیم پخش و ضبط می‌کند. روی بیشتر گوشی‌ها کار می‌کند.</string>
+    <string name="calls_audio_redirect_note">صدای تماس را از طریق بلندگو و میکروفون عبور می‌دهد. اگر طرف مقابل صدای Galaxy را نمی‌شنود این را امتحان کنید.</string>
     <string name="voice_audition">شنیدن %1$s</string>
-    <string name="voice_fallback_footer_stt">اگر ورودی صوتی محدود شود، سرویس شلوغ باشد یا به‌موقع پاسخ ندهد، Mika همان ضبط را به‌ترتیب به مدل بعدی می‌فرستد. فقط مدل‌هایی که پس از پایان صحبت شما متن را می‌نویسند می‌توانند پشتیبان باشند.</string>
-    <string name="voice_fallback_footer_tts">اگر بلندخوانی محدود شود، سرویس شلوغ باشد یا به‌موقع پاسخ ندهد، Mika پیش از شروع پخش مدل بعدی را به‌ترتیب امتحان می‌کند. مدل‌های پشتیبان از صدای پیش‌فرض خودشان استفاده می‌کنند.</string>
+    <string name="voice_fallback_footer_stt">اگر ورودی صوتی محدود شود، سرویس شلوغ باشد یا به‌موقع پاسخ ندهد، Galaxy همان ضبط را به‌ترتیب به مدل بعدی می‌فرستد. فقط مدل‌هایی که پس از پایان صحبت شما متن را می‌نویسند می‌توانند پشتیبان باشند.</string>
+    <string name="voice_fallback_footer_tts">اگر بلندخوانی محدود شود، سرویس شلوغ باشد یا به‌موقع پاسخ ندهد، Galaxy پیش از شروع پخش مدل بعدی را به‌ترتیب امتحان می‌کند. مدل‌های پشتیبان از صدای پیش‌فرض خودشان استفاده می‌کنند.</string>
     <string name="voice_fallback_pick_title">پشتیبان برای %1$s</string>
     <string name="voice_fallback_none">هنوز مدل دیگری نمی‌تواند پشتیبان باشد</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

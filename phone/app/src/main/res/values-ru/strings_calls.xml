@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">Для этого вызова расшифровка не сохранена.</string>
     <string name="calls_only_list">Только номера из списка</string>
     <string name="calls_original_transcript">Расшифровка вызова</string>
-    <string name="calls_setup_shell">Сначала подключите встроенный помощник Mika.</string>
+    <string name="calls_setup_shell">Сначала подключите встроенный помощник Galaxy.</string>
     <string name="calls_sim_preferred">Предпочитаемая SIM: %1$s</string>
     <string name="calls_sim_unavailable">Выбранная SIM недоступна. Выберите другую.</string>
     <string name="calls_system_active">Идёт системный вызов</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">ИИ подключён. Вы можете перехватить звонок в любой момент.</string>
     <string name="calls_only_types">Только выбранные типы звонков</string>
     <string name="calls_pick_types">Выберите хотя бы один тип звонков</string>
-    <string name="calls_type_note">Mika использует специальные возможности для сверки метки и номера в приложении телефона с входящим вызовом. Если их не удалось подтвердить, вы можете ответить сами.</string>
+    <string name="calls_type_note">Galaxy использует специальные возможности для сверки метки и номера в приложении телефона с входящим вызовом. Если их не удалось подтвердить, вы можете ответить сами.</string>
     <string name="calls_type_accessibility">Открыть специальные возможности</string>
     <string name="calls_type_takeout">Доставка еды</string>
     <string name="calls_type_parcel">Доставка посылок</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">Компании и поддержка клиентов</string>
     <string name="calls_type_transport">Такси и перевозки</string>
     <string name="calls_only_strangers">Только номера вне контактов</string>
-    <string name="calls_strangers_note">Разрешите Mika читать контакты. ИИ ответит, только если проверит номер и не найдёт его в контактах. На звонки со скрытых номеров и при сбое проверки вы отвечаете сами.</string>
+    <string name="calls_strangers_note">Разрешите Galaxy читать контакты. ИИ ответит, только если проверит номер и не найдёт его в контактах. На звонки со скрытых номеров и при сбое проверки вы отвечаете сами.</string>
     <string name="calls_show_dialpad">Показать клавиатуру набора</string>
     <string name="calls_hide_dialpad">Скрыть клавиатуру набора</string>
     <string name="calls_delete_digit">Удалить</string>
     <string name="calls_clear_draft">Очистить черновик</string>
     <string name="calls_reset_history_filters">Сбросить фильтры</string>
-    <string name="calls_default_greeting">Здравствуйте, я Mika, ИИ-помощник для звонков. Что-нибудь передать?</string>
-    <string name="calls_task_greeting">Здравствуйте, я Mika, ИИ-помощник для звонков. Вам сейчас удобно говорить?</string>
+    <string name="calls_default_greeting">Здравствуйте, я Galaxy, ИИ-помощник для звонков. Что-нибудь передать?</string>
+    <string name="calls_task_greeting">Здравствуйте, я Galaxy, ИИ-помощник для звонков. Вам сейчас удобно говорить?</string>
     <string name="calls_closing_line">Наше время подходит к концу, давайте на этом закончим. До свидания.</string>
     <string name="calls_audio_probe_ready">Аудиоканал готов</string>
     <string name="calls_audio_probe_unavailable">Встроенный помощник не смог определить аудио звонка</string>
-    <string name="calls_audio_needs_shell">Аудио звонков должно работать от shell, но помощник работает от root. Запустите Shizuku через беспроводную отладку, а не через root, или в Mika выберите «Подключение» → «Беспроводная отладка».</string>
+    <string name="calls_audio_needs_shell">Аудио звонков должно работать от shell, но помощник работает от root. Запустите Shizuku через беспроводную отладку, а не через root, или в Galaxy выберите «Подключение» → «Беспроводная отладка».</string>
     <string name="calls_history_summary_updated">Сводка обновлена</string>
     <string name="calls_voice_briefing_left_foreground">Приложение свернуто, звонок не выполнен</string>
     <string name="calls_voice_briefing_greeting">Расскажите, зачем нужен этот звонок, я слушаю.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">На телефонах Xiaomi, Redmi и POCO: в настройках приложения «Телефон» отключите автоматическую запись звонков и ИИ-помощника для звонков (звонки Xiao Ai).</string>
     <string name="calls_voice_openai_key">API-ключ OpenAI</string>
     <string name="calls_audio_check_title">Обе стороны слышали друг друга?</string>
-    <string name="calls_audio_check_text">В этом звонке ИИ Mika и собеседник слышали друг друга? Что было слышно, видно в записи звонка.</string>
+    <string name="calls_audio_check_text">В этом звонке ИИ Galaxy и собеседник слышали друг друга? Что было слышно, видно в записи звонка.</string>
     <string name="calls_audio_check_ok">Да</string>
     <string name="calls_audio_check_bad">Нет</string>
     <string name="calls_audio_check_off">Автоответ выключен. Попробуйте другой способ в «%1$s» и включите его снова.</string>
-    <string name="calls_audio_check_note">После первого звонка ИИ Mika один раз спросит, слышали ли стороны друг друга. Если нет, автоответ выключится.</string>
+    <string name="calls_audio_check_note">После первого звонка ИИ Galaxy один раз спросит, слышали ли стороны друг друга. Если нет, автоответ выключится.</string>
 </resources>

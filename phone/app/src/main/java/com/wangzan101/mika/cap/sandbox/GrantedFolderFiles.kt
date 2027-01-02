@@ -341,7 +341,7 @@ class GrantedFolderFiles(
         val parts = FolderFiles.parts(path)
         val root = "/folders/${parts.first()}"
         val permission = permissions().firstOrNull { rootPath(it.uri) == root }
-            ?: fail("folder_access_denied", "Folder access was removed. Ask the user to choose the folder again in Mika settings.")
+            ?: fail("folder_access_denied", "Folder access was removed. Ask the user to choose the folder again in Galaxy settings.")
         val uri = permission.uri
         val doc = metadata(document(uri, Docs.getTreeDocumentId(uri)), signal)
         return Tree(uri, parts.drop(1), doc, access(root, permission.isWritePermission, doc))

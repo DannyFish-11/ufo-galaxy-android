@@ -12,7 +12,7 @@
     <string name="backup_export_failed">Не удалось сохранить резервную копию.</string>
     <string name="backup_export_too_large">Резервная копия больше предела в %1$d МБ, поэтому не была сохранена. Удалите ставшие лишними чаты или мини-приложения и попробуйте снова.</string>
     <string name="backup_import_failed">Не удалось импортировать эту резервную копию.</string>
-    <string name="backup_from_newer_app">Эта резервная копия создана в более новой версии Mika. Сначала обновите Mika, затем импортируйте её.</string>
+    <string name="backup_from_newer_app">Эта резервная копия создана в более новой версии Galaxy. Сначала обновите Galaxy, затем импортируйте её.</string>
     <string name="backup_import_too_large">Эта резервная копия больше предела в %1$d МБ, поэтому её нельзя импортировать.</string>
     <string name="backup_import_confirm_title">Заменить текущие данные?</string>
     <string name="backup_import_confirm_body">При импорте текущие данные на этом устройстве будут заменены содержимым резервной копии.</string>
@@ -22,8 +22,8 @@
     <string name="backup_overwrite">Импортировать и перезаписать</string>
     <string name="backup_imported_title">Резервная копия восстановлена</string>
     <string name="backup_imported_body">Восстановлено файлов: %1$d.</string>
-    <string name="backup_after_import_body">Откройте Mika заново, снова выполните сопряжение отладки по Wi-Fi, включите спецвозможности и в конце удалите ZIP с копией.</string>
-    <string name="backup_close_app">Закрыть Mika</string>
+    <string name="backup_after_import_body">Откройте Galaxy заново, снова выполните сопряжение отладки по Wi-Fi, включите спецвозможности и в конце удалите ZIP с копией.</string>
+    <string name="backup_close_app">Закрыть Galaxy</string>
     <string name="backup_restart_note">Сначала экспортируйте, прежде чем что-либо удалять: ключи API и аккаунты каналов может расшифровать только эта установка.</string>
     <string name="storage_label">Хранилище</string>
     <string name="storage_measuring">Подсчёт…</string>
@@ -41,5 +41,5 @@
     <string name="storage_clear_screens_title">Удалить все скриншоты запусков?</string>
     <string name="storage_clear_screens_body">Экраны, сохранённые в записях запусков, будут удалены. События и сводки останутся.</string>
     <string name="storage_clear_web_title">Очистить веб-данные?</string>
-    <string name="storage_clear_web_body">Удаляет cookie, данные сайтов и кеш. Вы выйдете со всех сайтов, включая те, которыми Mika пользуется в задачах.</string>
+    <string name="storage_clear_web_body">Удаляет cookie, данные сайтов и кеш. Вы выйдете со всех сайтов, включая те, которыми Galaxy пользуется в задачах.</string>
 </resources>

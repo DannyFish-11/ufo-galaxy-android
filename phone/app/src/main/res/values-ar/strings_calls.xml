@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">لم يُحفظ نص لهذه المكالمة.</string>
     <string name="calls_only_list">الأرقام المدرجة في القائمة فقط</string>
     <string name="calls_original_transcript">نص المكالمة</string>
-    <string name="calls_setup_shell">اتصل بمساعد Mika المدمج أولًا.</string>
+    <string name="calls_setup_shell">اتصل بمساعد Galaxy المدمج أولًا.</string>
     <string name="calls_sim_preferred">بطاقة SIM المفضلة: %1$s</string>
     <string name="calls_sim_unavailable">بطاقة SIM المفضلة غير متاحة. اختر بطاقة أخرى.</string>
     <string name="calls_system_active">مكالمة جارية في تطبيق الهاتف</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">تم اتصال الذكاء الاصطناعي. يمكنك تولي المكالمة بنفسك في أي وقت.</string>
     <string name="calls_only_types">أنواع المكالمات المحددة فقط</string>
     <string name="calls_pick_types">اختر نوع مكالمة واحدًا على الأقل</string>
-    <string name="calls_type_note">يستخدم Mika تسهيلات الاستخدام لمطابقة التصنيف والرقم في تطبيق الهاتف مع المكالمة الواردة. إذا تعذرت المطابقة يمكنك الرد بنفسك.</string>
+    <string name="calls_type_note">يستخدم Galaxy تسهيلات الاستخدام لمطابقة التصنيف والرقم في تطبيق الهاتف مع المكالمة الواردة. إذا تعذرت المطابقة يمكنك الرد بنفسك.</string>
     <string name="calls_type_accessibility">فتح إعدادات تسهيلات الاستخدام</string>
     <string name="calls_type_takeout">توصيل الطعام</string>
     <string name="calls_type_parcel">توصيل الطرود</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">شركات وخدمة العملاء</string>
     <string name="calls_type_transport">سيارات الأجرة وخدمات النقل</string>
     <string name="calls_only_strangers">الأرقام غير المحفوظة فقط</string>
-    <string name="calls_strangers_note">اسمح لتطبيق Mika بقراءة جهات الاتصال. يرد الذكاء الاصطناعي فقط إذا تأكد أن الرقم غير محفوظ. تتولى أنت الرد إذا كان الرقم مخفيًا أو تعذر التحقق منه.</string>
+    <string name="calls_strangers_note">اسمح لتطبيق Galaxy بقراءة جهات الاتصال. يرد الذكاء الاصطناعي فقط إذا تأكد أن الرقم غير محفوظ. تتولى أنت الرد إذا كان الرقم مخفيًا أو تعذر التحقق منه.</string>
     <string name="calls_show_dialpad">إظهار لوحة الاتصال</string>
     <string name="calls_hide_dialpad">إخفاء لوحة الاتصال</string>
     <string name="calls_delete_digit">حذف</string>
     <string name="calls_clear_draft">مسح المسودة</string>
     <string name="calls_reset_history_filters">إعادة ضبط الفلاتر</string>
-    <string name="calls_default_greeting">مرحباً، أنا ميكا، مساعد المكالمات بالذكاء الاصطناعي. هل هناك أي شيء تود أن أنقله؟</string>
-    <string name="calls_task_greeting">مرحباً، أنا ميكا، مساعد المكالمات بالذكاء الاصطناعي. هل الوقت مناسب للتحدث الآن؟</string>
+    <string name="calls_default_greeting">مرحباً، أنا Galaxy، مساعد المكالمات بالذكاء الاصطناعي. هل هناك أي شيء تود أن أنقله؟</string>
+    <string name="calls_task_greeting">مرحباً، أنا Galaxy، مساعد المكالمات بالذكاء الاصطناعي. هل الوقت مناسب للتحدث الآن؟</string>
     <string name="calls_closing_line">لقد أوشك وقتنا على الانتهاء، لنختتم المكالمة هنا. مع السلامة.</string>
     <string name="calls_audio_probe_ready">مسار الصوت جاهز</string>
     <string name="calls_audio_probe_unavailable">تعذّر على المساعد المدمج اكتشاف صوت المكالمة</string>
-    <string name="calls_audio_needs_shell">يجب أن يعمل صوت المكالمات بصلاحية shell، لكن المساعد يعمل بصلاحية root. شغّل Shizuku عبر التصحيح اللاسلكي بدلًا من root، أو اضبط «طريقة الاتصال» في Mika على «التصحيح اللاسلكي».</string>
+    <string name="calls_audio_needs_shell">يجب أن يعمل صوت المكالمات بصلاحية shell، لكن المساعد يعمل بصلاحية root. شغّل Shizuku عبر التصحيح اللاسلكي بدلًا من root، أو اضبط «طريقة الاتصال» في Galaxy على «التصحيح اللاسلكي».</string>
     <string name="calls_history_summary_updated">تم تحديث الملخص</string>
     <string name="calls_voice_briefing_left_foreground">تمت مغادرة الواجهة، لم يتم إجراء المكالمة</string>
     <string name="calls_voice_briefing_greeting">من فضلك أخبرني بالغرض من هذه المكالمة، أنا أستمع.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">في هواتف Xiaomi وRedmi وPOCO: من إعدادات تطبيق الهاتف، أوقف التسجيل التلقائي للمكالمات ومساعد المكالمات بالذكاء الاصطناعي (مكالمات Xiao Ai).</string>
     <string name="calls_voice_openai_key">مفتاح API OpenAI</string>
     <string name="calls_audio_check_title">هل سمع الطرفان بعضهما؟</string>
-    <string name="calls_audio_check_text">في مكالمة الذكاء الاصطناعي تلك، هل سمع Mika والطرف الآخر بعضهما؟ يوضح سجل المكالمة ما سُمع.</string>
+    <string name="calls_audio_check_text">في مكالمة الذكاء الاصطناعي تلك، هل سمع Galaxy والطرف الآخر بعضهما؟ يوضح سجل المكالمة ما سُمع.</string>
     <string name="calls_audio_check_ok">نعم</string>
     <string name="calls_audio_check_bad">لا</string>
     <string name="calls_audio_check_off">تم إيقاف الرد التلقائي. جرّب طريقة أخرى في «%1$s» ثم أعد تشغيله.</string>
-    <string name="calls_audio_check_note">بعد أول مكالمة للذكاء الاصطناعي يسألك Mika مرة واحدة هل سمع الطرفان بعضهما؛ وإن لم يحدث يتوقف الرد التلقائي.</string>
+    <string name="calls_audio_check_note">بعد أول مكالمة للذكاء الاصطناعي يسألك Galaxy مرة واحدة هل سمع الطرفان بعضهما؛ وإن لم يحدث يتوقف الرد التلقائي.</string>
 </resources>

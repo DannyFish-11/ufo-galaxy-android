@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">زبان</string>
     <string name="language_prompt_title">زبان</string>
-    <string name="language_prompt_hint">زبانی را که Mika برای فکر کردن، توضیح مراحل و پاسخ‌ها استفاده می‌کند انتخاب کنید.</string>
+    <string name="language_prompt_hint">زبانی را که Galaxy برای فکر کردن، توضیح مراحل و پاسخ‌ها استفاده می‌کند انتخاب کنید.</string>
     <string name="language_search_hint">جستجوی زبان</string>
     <string name="language_prompt_confirm">تأیید</string>
     <string name="language_prompt_dismiss">فعلاً نه</string>
@@ -25,7 +25,7 @@
     <string name="settings_advanced">پیشرفته</string>
     <string name="settings_sandbox">محیط اجرا</string>
     <string name="settings_developer">گزینه‌های توسعه‌دهنده</string>
-    <string name="settings_about">دربارهٔ میکا</string>
+    <string name="settings_about">دربارهٔ گلکسی</string>
     <string name="pill_unsupported">پشتیبانی نمی‌شود</string>
     <string name="pill_available">آماده</string>
     <string name="pill_needs_attention">نیازمند توجه</string>
@@ -50,13 +50,13 @@
     <string name="settings_pace_follow_global">سرعت کلی</string>
     <string name="settings_pace_follow_global_now">سرعت کلی (%1$s)</string>
     <string name="capsule_settings_title">کپسول شناور</string>
-    <string name="capsule_settings_background">بعضی گوشی‌ها برنامه‌ها را در پس‌زمینه می‌بندند. اگر کپسول ناپدید شد، در تنظیمات سیستم اجازهٔ اجرا در پس‌زمینه و شروع خودکار را به میکا بدهید.</string>
+    <string name="capsule_settings_background">بعضی گوشی‌ها برنامه‌ها را در پس‌زمینه می‌بندند. اگر کپسول ناپدید شد، در تنظیمات سیستم اجازهٔ اجرا در پس‌زمینه و شروع خودکار را به گلکسی بدهید.</string>
     <string name="capsule_mode_off">خاموش</string>
     <string name="capsule_mode_tasks">هنگام انجام کار</string>
     <string name="capsule_mode_always">همیشه</string>
     <string name="capsule_mode_off_detail">فقط اعلان‌ها</string>
     <string name="capsule_mode_tasks_detail">هنگام اجرای کار یا انتظار برای شما ظاهر می‌شود و چند ثانیه پس از آن ناپدید می‌شود</string>
-    <string name="capsule_mode_always_detail">حتی بدون کار، نماد میکا را روی صفحه نگه می‌دارد</string>
+    <string name="capsule_mode_always_detail">حتی بدون کار، نماد گلکسی را روی صفحه نگه می‌دارد</string>
     <string name="capsule_idle_opacity">میزان وضوح در حالت غیرفعال</string>
     <string name="capsule_card_size">اندازهٔ کارت</string>
     <string name="capsule_card_size_small">کوچک</string>
@@ -66,11 +66,11 @@
     <string name="loading">در حال بارگذاری</string>
     <string name="clear">پاک کردن</string>
     <string name="net_proxy">پروکسی شبکه</string>
-    <string name="net_proxy_hint">برای درخواست‌های مدل میکا (گفتگو، فهرست مدل‌ها و ورود به حساب)، دانلود به‌روزرسانی، مرورگر داخلی و دستورهای محیط اجرا، هنگامی که دسترسی شبکهٔ آن روشن است، استفاده می‌شود. نشانی‌های همین گوشی یا شبکهٔ محلی شما (localhost، ‎192.168.x.x، ‎10.x.x.x و نام‌های پایان‌یافته به ‎.local) همیشه مستقیم متصل می‌شوند تا مدل‌های محلی کار کنند. می‌تواند شامل user:password@ باشد که به‌صورت رمزگذاری‌شده در این گوشی ذخیره می‌شود. برای اتصال مستقیم خالی بگذارید.</string>
+    <string name="net_proxy_hint">برای درخواست‌های مدل گلکسی (گفتگو، فهرست مدل‌ها و ورود به حساب)، دانلود به‌روزرسانی، مرورگر داخلی و دستورهای محیط اجرا، هنگامی که دسترسی شبکهٔ آن روشن است، استفاده می‌شود. نشانی‌های همین گوشی یا شبکهٔ محلی شما (localhost، ‎192.168.x.x، ‎10.x.x.x و نام‌های پایان‌یافته به ‎.local) همیشه مستقیم متصل می‌شوند تا مدل‌های محلی کار کنند. می‌تواند شامل user:password@ باشد که به‌صورت رمزگذاری‌شده در این گوشی ذخیره می‌شود. برای اتصال مستقیم خالی بگذارید.</string>
     <string name="net_proxy_summary">درخواست‌های مدل، به‌روزرسانی‌ها، مرورگر داخلی و دستورهای محیط فایل از این پروکسی می‌گذرند.</string>
     <string name="details">جزئیات</string>
     <string name="net_proxy_invalid">به شکل http://host:port وارد کنید (socks5، socks5h و https نیز پشتیبانی می‌شوند). در صورت نیاز می‌توانید user:password@ را پیش از نام میزبان قرار دهید.</string>
-    <string name="net_proxy_container_only">پروکسی‌های https:// فقط برای دستورهای محیط اجرا استفاده می‌شوند و اتصال‌های خود میکا مستقیم می‌مانند. برای پوشش همهٔ اتصال‌ها از http:// یا socks5:// استفاده کنید.</string>
+    <string name="net_proxy_container_only">پروکسی‌های https:// فقط برای دستورهای محیط اجرا استفاده می‌شوند و اتصال‌های خود گلکسی مستقیم می‌مانند. برای پوشش همهٔ اتصال‌ها از http:// یا socks5:// استفاده کنید.</string>
     <string name="net_proxy_browser_unsupported">WebView این گوشی نمی‌تواند از پروکسی جداگانه استفاده کند، بنابراین مرورگر داخلی مستقیم متصل می‌شود.</string>
     <string name="net_proxy_browser_socks_auth">مرورگر داخلی نمی‌تواند از پروکسی SOCKS نیازمند نام کاربری و گذرواژه استفاده کند، بنابراین مستقیم متصل می‌شود.</string>
     <string name="net_proxy_unreachable">اتصال به پروکسی شبکه ممکن نشد یا پروکسی درخواست را منتقل نکرد. بررسی کنید پروکسی فعال باشد و نشانی آن در تنظیمات › پیشرفته › پروکسی شبکه درست باشد.</string>
@@ -117,7 +117,7 @@
     <string name="skin_accent_follow">رنگ تأکیدی از تصویر</string>
     <string name="skin_accent_follow_sub">اگر تصویر رنگ غالبی داشته باشد، به جای رنگ تأکیدی بالا از آن استفاده می‌شود</string>
     <string name="mcp_servers_title">سرورهای MCP</string>
-    <string name="mcp_servers_empty_sub">یک سرور MCP خارجی اضافه کنید تا ابزارهای آن در اختیار میکا قرار گیرند.</string>
+    <string name="mcp_servers_empty_sub">یک سرور MCP خارجی اضافه کنید تا ابزارهای آن در اختیار گلکسی قرار گیرند.</string>
     <string name="mcp_servers_name">نام</string>
     <string name="mcp_servers_url">نشانی سرور</string>
     <string name="mcp_servers_token">توکن دسترسی (اختیاری)</string>
@@ -138,8 +138,8 @@
     <string name="mcp_servers_signing_in">در انتظار ورود در مرورگر…</string>
     <string name="mcp_servers_sign_in_ok">ورود انجام شد. برای بررسی ابزارها از «ذخیره و آزمون» استفاده کنید.</string>
     <string name="mcp_servers_sign_in_failed">ورود ناموفق بود: %1$s</string>
-    <string name="mcp_oauth_page_ok">ورود انجام شد. می‌توانید به میکا برگردید.</string>
-    <string name="mcp_oauth_page_failed">ورود ناموفق بود. به میکا برگردید و دوباره تلاش کنید.</string>
+    <string name="mcp_oauth_page_ok">ورود انجام شد. می‌توانید به گلکسی برگردید.</string>
+    <string name="mcp_oauth_page_failed">ورود ناموفق بود. به گلکسی برگردید و دوباره تلاش کنید.</string>
     <string name="mcp_servers_run_failed">سرورهای MCP در دسترس نیستند: %1$s</string>
     <string name="mcp_servers_status_ok">در دسترس · %1$d ابزار</string>
     <string name="mcp_servers_status_fail">اتصال ناموفق بود: %1$s</string>
@@ -175,7 +175,7 @@
     <string name="mcp_connect_view_tools">مشاهده ابزارها</string>
     <string name="mcp_connect_data_note">درخواست‌ها و داده‌های شما به این سرویس ارسال می‌شود.</string>
     <string name="mcp_connect_package_title">بارگیری لازم است</string>
-    <string name="mcp_connect_package_body">برای استفاده از این سرور، Mika این بسته را روی دستگاه بارگیری و ذخیره می‌کند:\n%1$s %2$s\nاز %3$s</string>
+    <string name="mcp_connect_package_body">برای استفاده از این سرور، Galaxy این بسته را روی دستگاه بارگیری و ذخیره می‌کند:\n%1$s %2$s\nاز %3$s</string>
     <string name="mcp_connect_package_confirm">بارگیری و اتصال</string>
     <string name="mcp_connect_help">دریافت کلید API</string>
     <string name="mcp_connect_official">مستندات رسمی</string>
@@ -189,7 +189,7 @@
     <string name="mcp_clear_token_title">توکن دسترسی ذخیره‌شده پاک شود؟</string>
     <string name="mcp_clear_token_body">توکن دسترسی ذخیره‌شده برای این سرور را از این گوشی حذف می‌کند. درخواست‌های بعدی بدون توکن متصل می‌شوند.</string>
     <string name="mcp_manage_edit">ویرایش جزئیات</string>
-    <string name="mcp_manage_delete_note">حذف، این سرور و اعتبارنامه‌های ذخیره‌شده را از Mika حذف می‌کند، اما دسترسی‌ای را که در سایت رسمی سرویس داده‌اید لغو نمی‌کند.</string>
+    <string name="mcp_manage_delete_note">حذف، این سرور و اعتبارنامه‌های ذخیره‌شده را از Galaxy حذف می‌کند، اما دسترسی‌ای را که در سایت رسمی سرویس داده‌اید لغو نمی‌کند.</string>
     <string name="mcp_custom_headers">سرآیندهای درخواست</string>
     <string name="mcp_custom_header_name">نام سرآیند</string>
     <string name="mcp_custom_header_value">مقدار سرآیند</string>
@@ -209,7 +209,7 @@
     <string name="settings_search_hint">جستجو در تنظیمات</string>
     <string name="settings_search_empty">تنظیمات مطابقی یافت نشد</string>
     <string name="settings_splash_skip">رد کردن تبلیغ شروع</string>
-    <string name="settings_splash_skip_sub">وقتی خودتان برنامه‌ای را باز می‌کنید، Mika «رد کردن» را می‌زند</string>
+    <string name="settings_splash_skip_sub">وقتی خودتان برنامه‌ای را باز می‌کنید، Galaxy «رد کردن» را می‌زند</string>
     <plurals name="settings_memory_count">
         <item quantity="one">%1$d مورد</item>
         <item quantity="other">%1$d مورد</item>
@@ -222,7 +222,7 @@
     <string name="mcp_servers_added">افزوده‌شده · %1$d</string>
     <string name="mcp_catalog_section">فهرست سرویس‌ها · %1$d</string>
     <string name="mcp_catalog_added">افزوده شد</string>
-    <string name="settings_sandbox_sub">جایی که Mika فایل‌ها را پردازش و اسکریپت اجرا می‌کند</string>
+    <string name="settings_sandbox_sub">جایی که Galaxy فایل‌ها را پردازش و اسکریپت اجرا می‌کند</string>
     <string name="settings_sandbox_aliases">سندباکس محیط محاسبه</string>
     <string name="provider_custom_headers">سرآیندهای سفارشی درخواست</string>
     <string name="provider_custom_headers_hint">برای درج کلید API هر درخواست، {{apiKey}} را در مقدار وارد کنید.</string>

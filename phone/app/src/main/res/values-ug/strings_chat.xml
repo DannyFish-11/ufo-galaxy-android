@@ -8,9 +8,6 @@
     <string name="chat_greeting_evening">كەچلىكىڭىز خەيرلىك بولسۇن</string>
     <string name="chat_greeting_night">كەچ بولۇپ كەتتى|تۈن خېلى بولۇپ قالدى|تېخى ئۇخلىمىدىڭىزمۇ؟</string>
     <string name="chat_empty_prompt">مۇكاغا نېمە قىلدۇرماقچىسىز؟</string>
-    <string name="chat_example_github_star">https://github.com/wangzan101/mika تور بېتىنى ئېچىپ، بۇ تۈرگە star بېسىڭ</string>
-    <string name="chat_example_follow">小红书 نى ئېچىپ، «王赞不赞» ناملىق بلوگگېرنى ئىزدەپ، ئەگىشىشنى چېكىڭ، ئاندىن گۇرۇپپا سۆھبىتىگە قوشۇلۇڭ</string>
-    <string name="chat_example_group_summary">ئۈندىدار گۇرۇپپا سۆھبىتىنى خۇلاسىلەپ بېرىڭ، «Mika内测体验群» دا بۈگۈن نېمىلەر دېيىلدى</string>
     <string name="chat_example_alarms">ئەتە ئەتىگەن 9:40، 9:50، 10:00 گە قوڭغۇراقلىق سائەت توغرىلاپ بېرىڭ</string>
     <string name="chat_example_replace_title">نۆۋەتتىكى دەسلەپكى نۇسخىنى ئالماشتۇرامسىز؟</string>
     <string name="chat_example_replace_body">كۆپ ئىشلىتىلىدىغان ۋەزىپە سىز كىرگۈزۈپ بولغان مەزمۇننىڭ ئورنىنى ئالىدۇ.</string>
@@ -273,13 +270,8 @@
         <item quantity="one">%1$d سۆھبەت ئارخىپلانمىدى</item>
         <item quantity="other">%1$d سۆھبەت ئارخىپلانمىدى</item>
     </plurals>
-    <string name="chat_example_github_star_title">GitHub تۈرىگە star بېسىش</string>
-    <string name="chat_example_follow_title">小红书 بلوگگېرىغا ئەگىشىش</string>
-    <string name="chat_example_group_summary_title">ئۈندىدار گۇرۇپپا سۆھبىتىنى خۇلاسىلەش</string>
     <string name="chat_example_alarms_title">بىر قانچە قوڭغۇراقلىق سائەت توغرىلاش</string>
-    <string name="chat_example_pdf_title">PDF قىسقىچە مەزمۇنىنى رەتلەش</string>
     <string name="chat_example_schedule_title">قەرەللىك ئەسكەرتىش تەڭشەش</string>
-    <string name="chat_example_pdf">ئەۋەتىلگەن PDF نى بىر ئابزاس قىسقىچە مەزمۇن قىلىپ رەتلەڭ</string>
     <string name="chat_example_schedule">ھەر كۈنى ئەتىگەن سائەت 8 دە بۈگۈنكى ھاۋارايىنى تەكشۈرۈشنى ئەسكەرتىڭ</string>
     <string name="saved_task_save">كۆپ ئىشلىتىلىدىغان ۋەزىپە قىلىپ ساقلاش</string>
     <string name="task_field_add">ھەر قېتىم تولدۇرۇلىدىغان بوش ئورۇن</string>
@@ -312,8 +304,6 @@
     <string name="chat_idea_email">ئەڭ يېڭى ئېلخەتتە نېمە دېيىلگەنلىكىنى كۆرۈڭ</string>
     <string name="chat_idea_screenshot">ئالبومدىكى يېقىنقى ئېكران كەسمىلىرىنى تېپىڭ</string>
     <string name="chat_idea_meeting">ئەتە چۈشتىن كېيىن سائەت ئۈچكە بىر يىغىن كۈنتەرتىپى قوشۇڭ</string>
-    <string name="chat_example_share_title">مۇكانى دوستلىرىڭىزغا ھەمبەھىرلەش</string>
-    <string name="chat_example_share">مۇكانىڭ تۈر ئۇلانمىسى https://github.com/wangzan101/mika نى بىر دوستىڭىزغا ھەمبەھىرلەپ، ئۇنىڭغا مۇكانىڭ كىشىلەرگە تېلېفون مەشغۇلات قىلىپ بېرەلەيدىغانلىقىنى ئېيتىڭ</string>
     <string name="chat_video">سىن</string>
     <string name="chat_video_play">قويۇش</string>
     <string name="chat_editing_message">ئۇچۇر تەھرىرلىنىۋاتىدۇ</string>

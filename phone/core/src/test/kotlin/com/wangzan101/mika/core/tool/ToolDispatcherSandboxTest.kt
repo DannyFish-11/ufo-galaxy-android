@@ -212,7 +212,7 @@ class ToolDispatcherSandboxTest {
         assertEquals(File(ws, "out/notes.txt").canonicalFile, sb.shared.single().first.canonicalFile)
         // 用户要存到手机时才存进「下载/Mika」
         val saved = d.execute(call("share_file", buildJsonObject { put("path", "out/notes.txt"); put("download", true) })).content
-        assertEquals("Download/Mika/notes.txt", saved.s("savedAs"))
+        assertEquals("Download/Galaxy/notes.txt", saved.s("savedAs"))
         assertEquals(listOf(false, true), sb.downloaded)
     }
 

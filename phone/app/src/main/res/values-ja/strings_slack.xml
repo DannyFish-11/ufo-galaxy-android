@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Socket Mode を使って Slack DM から Mika を操作</string>
+    <string name="slack_entry_subtitle">Socket Mode を使って Slack DM から Galaxy を操作</string>
     <string name="slack_entry_unbound">未接続</string>
     <string name="slack_entry_paused">一時停止</string>
     <string name="slack_entry_connected">接続済み</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">ボットの DM を開く</string>
     <string name="slack_waiting_pair">ペアリング DM を待機中…</string>
     <string name="slack_change_tokens">別のトークンを使う</string>
-    <string name="slack_pair_confirmed_reply">Mika とのペアリングが完了しました！この Slack DM からタスクや画像を送信できます。</string>
+    <string name="slack_pair_confirmed_reply">Galaxy とのペアリングが完了しました！この Slack DM からタスクや画像を送信できます。</string>
     <string name="slack_pair_success">Slack アプリをペアリングしました</string>
     <string name="slack_status_connected">接続済み</string>
     <string name="slack_status_connected_detail">%1$s でプライベート DM を待機しています。</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">操作</string>
     <string name="slack_send_test">テストメッセージを送信</string>
     <string name="slack_sending_test">送信中…</string>
-    <string name="slack_test_message">Mika からのテストです。Slack チャンネルの準備が整いました。</string>
+    <string name="slack_test_message">Galaxy からのテストです。Slack チャンネルの準備が整いました。</string>
     <string name="slack_test_sent">テストメッセージを送信しました</string>
     <string name="slack_test_failed">テストメッセージの送信に失敗しました</string>
     <string name="slack_unbind">Slack アプリの連携を解除</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">App・Bot トークン</string>
     <string name="slack_pair_step1_title">1. ペアリングコードをコピー</string>
     <string name="slack_pair_step2_title">2. Slack DM を開いて送信</string>
-    <string name="slack_pair_step2_sub">コードは自動コピーされます。Mika アプリの DM に貼り付けて送信。</string>
+    <string name="slack_pair_step2_sub">コードは自動コピーされます。Galaxy アプリの DM に貼り付けて送信。</string>
     <string name="slack_open_dm_short">DM を開く</string>
     <string name="slack_cap_text">テキストメッセージと返信</string>
     <string name="slack_cap_images">画像とファイル送信</string>
     <string name="slack_cap_long_replies">長文返信（自動分割）</string>
     <string name="slack_cap_phone">リモート端末タスク</string>
     <string name="slack_supported">対応済み</string>
-    <string name="slack_footer">個人 DM：ここで Mika と話せるのはペアリングしたあなたの Slack アカウントだけです。「サーバーとグループ」をオンにしない限り、ワークスペースのチャンネルや他の人は無視されます。トークンは端末内に安全に保存されます。</string>
+    <string name="slack_footer">個人 DM：ここで Galaxy と話せるのはペアリングしたあなたの Slack アカウントだけです。「サーバーとグループ」をオンにしない限り、ワークスペースのチャンネルや他の人は無視されます。トークンは端末内に安全に保存されます。</string>
     <string name="slack_group_step1_title">1. アプリがメンションを受け取れるようにする</string>
-    <string name="slack_group_step1_sub">Mika の設定で作ったアプリはそのままで大丈夫です。古いアプリは「詳細」を見てください。</string>
+    <string name="slack_group_step1_sub">Galaxy の設定で作ったアプリはそのままで大丈夫です。古いアプリは「詳細」を見てください。</string>
     <string name="slack_group_old_app">古いアプリで @ メンションを受け取るには：OAuth &amp; Permissions に app_mentions:read、Event Subscriptions に app_mention を追加し、Reinstall to Workspace をタップします。</string>
     <string name="slack_group_step2_title">2. アプリをチャンネルに招待</string>
-    <string name="slack_group_step2_sub">チャンネルで /invite @Mika（あなたのアプリ名）を送ります。</string>
+    <string name="slack_group_step2_sub">チャンネルで /invite @Galaxy（あなたのアプリ名）を送ります。</string>
     <string name="slack_group_step3_title">3. アプリをメンション</string>
-    <string name="slack_group_step3_sub">「@Mika ＋ 用件」を送ります。Mika はあなたのメッセージのスレッドで返信します。</string>
+    <string name="slack_group_step3_sub">「@Galaxy ＋ 用件」を送ります。Galaxy はあなたのメッセージのスレッドで返信します。</string>
 </resources>

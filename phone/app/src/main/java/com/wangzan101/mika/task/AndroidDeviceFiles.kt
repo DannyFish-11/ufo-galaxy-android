@@ -112,16 +112,16 @@ internal fun parseDownloadReply(reply: Bundle): List<DeviceFileEntry> =
 
 /** Actionable messages for helper failures; search responses keep the short status codes. */
 internal fun helperStatusMessage(status: String): String = when (status) {
-    "helper_unavailable" -> "Phone helper is unavailable. Reconnect the built-in helper and try again. If it still fails, update Mika."
-    "helper_incompatible" -> "The phone helper is incompatible with this version of Mika. Update Mika, reconnect the built-in helper, and try again."
-    "policy_unsynced" -> "Download access is not synced with the phone helper. Toggle “Read files in Download” off and on, reconnect the helper, or update Mika if the helper is outdated, then try again."
+    "helper_unavailable" -> "Phone helper is unavailable. Reconnect the built-in helper and try again. If it still fails, update Galaxy."
+    "helper_incompatible" -> "The phone helper is incompatible with this version of Galaxy. Update Galaxy, reconnect the built-in helper, and try again."
+    "policy_unsynced" -> "Download access is not synced with the phone helper. Toggle “Read files in Download” off and on, reconnect the helper, or update Galaxy if the helper is outdated, then try again."
     "policy_changed" -> "Download access changed while reading. Check the folder settings and try again."
-    "policy_disabled" -> "Reading Download is turned off. Enable “Read files in Download” in Mika settings first."
+    "policy_disabled" -> "Reading Download is turned off. Enable “Read files in Download” in Galaxy settings first."
     "denied" -> "The phone helper denied access. Check that Download access is on and the file is directly in Download."
     "not_found" -> "The file no longer exists in Download."
     "not_file" -> "Only regular files directly in Download can be opened."
     "not_directory" -> "Download is unavailable on this device."
-    "invalid" -> "The phone helper rejected the request. Update Mika and the built-in helper, then try again."
+    "invalid" -> "The phone helper rejected the request. Update Galaxy and the built-in helper, then try again."
     "io_error" -> "The phone helper could not read this file. Try again."
     "helper_error" -> "The phone helper returned an unexpected response. Reconnect the built-in helper and try again."
     else -> "Could not access the device file ($status)."

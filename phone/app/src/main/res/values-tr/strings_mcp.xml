@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mcp_title">Yapay zekâlar Mika’yı kullansın</string>
+    <string name="mcp_title">Yapay zekâlar Galaxy’yi kullansın</string>
     <string name="mcp_starting">Başlatılıyor…</string>
     <string name="mcp_failed">Başlatılamadı: %1$s</string>
     <string name="mcp_no_address">Şu an Wi-Fi\'da veya özel bir ağda değil</string>
@@ -8,7 +8,7 @@
     <string name="mcp_copy">Kopyala</string>
     <string name="mcp_copy_config">MCP yapılandırmasını kopyala</string>
     <string name="mcp_copied">Kopyalandı</string>
-    <string name="mcp_notif_title">Mika çalışıyor</string>
+    <string name="mcp_notif_title">Galaxy çalışıyor</string>
     <string name="mcp_usb_title">USB üzerinden bağlan</string>
     <string name="mcp_network_title">Wi-Fi üzerinden bağlan</string>
     <string name="mcp_port_title">Dinleme portu</string>
@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">Port</string>
     <string name="mcp_port_invalid">1024 ile 65535 arasında bir tam sayı girin.</string>
     <string name="mcp_port_apply">Uygula</string>
-    <string name="mcp_cli_install_prompt">Bu bilgisayarı telefonumdaki Mika’ya bağlamak için https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md adresindeki adımları izle: MCP sunucusu ekleyebiliyorsan MCP bölümüne göre Mika’yı MCP sunucusu olarak ekle; yoksa Skill destekliyorsan Skill’i, komut çalıştırabiliyorsan Mika CLI’yı kur. Telefon kabloyla bağlıysa yetkili ADB’yi, değilse Wi-Fi/özel VPN HTTP adresini ve özel bir belirteç dosyasını kullan. MCP araçlarını listeleyerek (ya da connect ile) doğrula. Sonrasında Mika’dan bir şey istediğimde sözlerimi olduğu gibi mika_send ile ilet ve Mika’nın yanıtlarını bana olduğu gibi göster. Bağlanırken Mika’ya hiçbir şey gönderme ve belirteçleri sohbete yazma.</string>
+    <string name="mcp_cli_install_prompt">Bu bilgisayarı telefonumdaki Galaxy’ye bağlamak için https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md adresindeki adımları izle: MCP sunucusu ekleyebiliyorsan MCP bölümüne göre Galaxy’yi MCP sunucusu olarak ekle; yoksa Skill destekliyorsan Skill’i, komut çalıştırabiliyorsan Galaxy CLI’yı kur. Telefon kabloyla bağlıysa yetkili ADB’yi, değilse Wi-Fi/özel VPN HTTP adresini ve özel bir belirteç dosyasını kullan. MCP araçlarını listeleyerek (ya da connect ile) doğrula. Sonrasında Galaxy’den bir şey istediğimde sözlerimi olduğu gibi mika_send ile ilet ve Galaxy’nin yanıtlarını bana olduğu gibi göster. Bağlanırken Galaxy’ye hiçbir şey gönderme ve belirteçleri sohbete yazma.</string>
     <string name="progress_calling_mcp">MCP üzerinden %1$s çağrılıyor…</string>
     <string name="progress_called_mcp">MCP üzerinden %1$s çağrıldı</string>
     <string name="mcp_change_port">Portu değiştir</string>
@@ -26,17 +26,17 @@
     <string name="mcp_wifi_foot">Wi-Fi bağlantısı şifrelenmez. Yalnızca ev ağı ya da kendi erişim noktanız gibi güvendiğiniz ağlarda açın.</string>
     <string name="mcp_relay_row">Uzaktan bağlantı</string>
     <string name="mcp_cli_remote_hint">Uzaktan bağlantı açık. Bu telefona USB kablosuyla değil, uzaktan bağlan: %1$s (MCP: %1$s/mcp), erişim belirteci %2$s. Belirteci özel bir belirteç dosyasına kaydet; gösterme ve sohbete geri yapıştırma.</string>
-    <string name="external_nothing_to_send">Mika\'ya gönderilecek bir şey yok.</string>
-    <string name="external_no_model">Mika için henüz bir model ayarlanmadı. Telefonda Mika\'yı açıp Ayarlar\'dan bir model seçin.</string>
+    <string name="external_nothing_to_send">Galaxy\'ye gönderilecek bir şey yok.</string>
+    <string name="external_no_model">Galaxy için henüz bir model ayarlanmadı. Telefonda Galaxy\'yi açıp Ayarlar\'dan bir model seçin.</string>
     <string name="external_conversation_gone">Bu konuşma telefonda silindi.</string>
     <string name="external_conversation_replaced">Önceki konuşma telefonda silindiği için bu yeni bir konuşma.</string>
-    <string name="external_save_failed">Mika yanıtı kaydedemedi. Yeniden denemeden önce telefon depolamasını ve görev durumunu kontrol edin.</string>
+    <string name="external_save_failed">Galaxy yanıtı kaydedemedi. Yeniden denemeden önce telefon depolamasını ve görev durumunu kontrol edin.</string>
     <string name="external_file_gone">O dosya artık telefonda değil.</string>
     <string name="external_no_files">Bu telefon dosya alamıyor.</string>
-    <string name="mcp_external_title">Mika ile sohbetler</string>
+    <string name="mcp_external_title">Galaxy ile sohbetler</string>
     <string name="mcp_external_count">%1$d</string>
-    <string name="mcp_external_empty">Henüz başka bir yapay zekâ Mika ile konuşmadı. “Yeni bir yapay zekâ bağla”dan ekle.</string>
-    <string name="mcp_external_foot">Başka bir yapay zekânın Mika ile konuştuğu sohbetler. Kenar çubuğundakilerle aynıdır; birini silmek iki yerden de kaldırır.</string>
+    <string name="mcp_external_empty">Henüz başka bir yapay zekâ Galaxy ile konuşmadı. “Yeni bir yapay zekâ bağla”dan ekle.</string>
+    <string name="mcp_external_foot">Başka bir yapay zekânın Galaxy ile konuştuğu sohbetler. Kenar çubuğundakilerle aynıdır; birini silmek iki yerden de kaldırır.</string>
     <string name="connect_ais">Bağlı yapay zekâlar</string>
     <string name="connect_ais_in_use">%1$d kullanımda</string>
     <string name="connect_add">Yeni bir yapay zekâ bağla</string>
@@ -46,8 +46,8 @@
     <string name="connect_down_body">Bağlı yapay zekâların yeniden yetki alması gerekmez; bağlantı dönünce devam ederler.</string>
     <string name="connect_local_title">Yalnızca yakından erişilebilir</string>
     <string name="connect_intro_title">Kullandığın yapay zekâyı bağla</string>
-    <string name="connect_intro_body">Claude Code, claude.ai, Manus ve Today gibi yapay zekâlar bu telefondaki Mika’ya iş verip ilerlemeyi izleyebilir ve sonuçları alabilir. Önce uzaktan bağlantıyı aç: kendi ücretsiz Tailscale hesabınla Mika’ya her yerden ulaşılabilir.</string>
-    <string name="connect_intro_body_gateway">Claude Code, claude.ai, Manus ve Today gibi yapay zekâlar bu telefondaki Mika’ya iş verip ilerlemeyi izleyebilir ve sonuçları alabilir. Önce kendi ağ geçidinle uzaktan bağlantıyı kur; Mika’ya her yerden ulaşılsın.</string>
+    <string name="connect_intro_body">Claude Code, claude.ai, Manus ve Today gibi yapay zekâlar bu telefondaki Galaxy’ye iş verip ilerlemeyi izleyebilir ve sonuçları alabilir. Önce uzaktan bağlantıyı aç: kendi ücretsiz Tailscale hesabınla Galaxy’ye her yerden ulaşılabilir.</string>
+    <string name="connect_intro_body_gateway">Claude Code, claude.ai, Manus ve Today gibi yapay zekâlar bu telefondaki Galaxy’ye iş verip ilerlemeyi izleyebilir ve sonuçları alabilir. Önce kendi ağ geçidinle uzaktan bağlantıyı kur; Galaxy’ye her yerden ulaşılsın.</string>
     <string name="connect_setup_remote">Uzaktan bağlantıyı kur</string>
     <string name="connect_ais_empty">Henüz yok. “Yeni bir yapay zekâ bağla” bölümünden ekle.</string>
     <string name="connect_way_config_field">MCP yapılandırması (JSON)</string>
@@ -84,7 +84,7 @@
     <string name="connect_local_hint">Her yerden bağlanmak için uzak bağlantıyı aç</string>
     <string name="connect_tag_remote">Uzak</string>
     <string name="connect_unnamed">Adsız yapay zekâ</string>
-    <string name="connect_ais_foot">Sohbetlerini görmek için birine dokun; artık Mika’yı kullanmasın istersen oradan kaldır.</string>
+    <string name="connect_ais_foot">Sohbetlerini görmek için birine dokun; artık Galaxy’yi kullanmasın istersen oradan kaldır.</string>
     <string name="connect_ai_gone">Bu yapay zekâ kaldırıldı.</string>
     <string name="connect_ai_via">Bağlantı</string>
     <string name="connect_ai_how">Kurulum</string>
@@ -101,11 +101,11 @@
     <string name="connect_ai_convs">Sohbetleri</string>
     <string name="connect_ai_no_convs">Henüz sohbet yok.</string>
     <string name="connect_ai_remove">%1$s kaldır</string>
-    <string name="connect_remove_foot">Kaldırılınca Mika’yı hemen kullanamaz. Sohbetleri kalır.</string>
+    <string name="connect_remove_foot">Kaldırılınca Galaxy’yi hemen kullanamaz. Sohbetleri kalır.</string>
     <string name="connect_usb_unplug">USB kablosuyla bağlı; kesmek için kabloyu çıkar.</string>
     <string name="connect_shared_body">%1$s ile aynı eski ortak belirteci kullanıyor, onlar da kesilecek. Kullanmaya devam etmek için yeniden bağla.</string>
     <string name="connect_just_now">az önce</string>
-    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy, Doubao ve diğer yapay zekâlar Mika’ya bağlanıp telefona iş verebilir. Seninkinin ne istediğine bak ve bu üç yoldan birini kullan.</string>
+    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy, Doubao ve diğer yapay zekâlar Galaxy’ye bağlanıp telefona iş verebilir. Seninkinin ne istediğine bak ve bu üç yoldan birini kullan.</string>
     <string name="connect_way_header">Adresi ve tokeni gir</string>
     <string name="connect_way_url">Sadece URL, sonra yetki sayfasında kod</string>
     <string name="connect_way_text">Kendi bağlanması için mesaj gönder</string>

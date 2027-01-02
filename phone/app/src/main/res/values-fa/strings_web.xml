@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">در مرورگر میکا وارد شوید، سپس روی «تمام شد» بزنید</string>
-    <string name="web_takeover_waiting">میکا منتظر شماست: %1$s</string>
+    <string name="web_takeover_login">در مرورگر گلکسی وارد شوید، سپس روی «تمام شد» بزنید</string>
+    <string name="web_takeover_waiting">گلکسی منتظر شماست: %1$s</string>
     <string name="web_reason_security">بررسی امنیتی</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">صفحهٔ وب در پس‌زمینه در حال اجراست</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">صفحه دچار خطا شد</string>
     <string name="kept_reason_user">شما آن را بستید</string>
     <string name="kept_reason_replaced">صفحهٔ دیگری نگه داشته شد</string>
-    <string name="kept_reason_app_exit">میکا بسته شد</string>
+    <string name="kept_reason_app_exit">گلکسی بسته شد</string>
     <string name="kept_chat_sub">یک صفحهٔ وب در پس‌زمینه در حال اجراست</string>
     <string name="kept_capsule">صفحهٔ پس‌زمینه در حال اجراست</string>
     <string name="kept_card_title">صفحهٔ پس‌زمینه</string>

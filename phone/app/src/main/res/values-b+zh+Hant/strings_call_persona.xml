@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">通話人設</string>
-    <string name="call_persona_none_sub">用 Mika 平常的說法</string>
+    <string name="call_persona_none_sub">用 Galaxy 平常的說法</string>
     <string name="call_persona_none">不用人設</string>
-    <string name="call_persona_intro">中文電話裡，Mika 可以按你選的人設說話，並用上你允許的個人資料。只用於中文電話，其他語言的電話不受影響。</string>
-    <string name="call_persona_honest">被認真問是不是機器人時，Mika 會如實說自己是 AI。</string>
+    <string name="call_persona_intro">中文電話裡，Galaxy 可以按你選的人設說話，並用上你允許的個人資料。只用於中文電話，其他語言的電話不受影響。</string>
+    <string name="call_persona_honest">被認真問是不是機器人時，Galaxy 會如實說自己是 AI。</string>
     <string name="call_persona_owner_name">怎麼稱呼你</string>
     <string name="call_persona_owner_name_empty">未填</string>
     <string name="call_persona_owner_name_note">電話裡提到你時怎麼說，例如姓加先生、女士。人設卡裡的 {owner} 會換成它。</string>

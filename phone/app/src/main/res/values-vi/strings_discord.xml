@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Điều khiển Mika qua tin nhắn riêng Discord bằng bot của bạn</string>
+    <string name="discord_entry_subtitle">Điều khiển Galaxy qua tin nhắn riêng Discord bằng bot của bạn</string>
     <string name="discord_entry_unbound">Chưa kết nối</string>
     <string name="discord_entry_paused">Đã tạm dừng</string>
     <string name="discord_entry_connected">Đã kết nối</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">Mở DM với Bot</string>
     <string name="discord_waiting_pair">Đang chờ tin nhắn ghép nối…</string>
     <string name="discord_change_token">Đổi token khác</string>
-    <string name="discord_pair_confirmed_reply">Đã ghép nối với Mika! Bạn có thể gửi tác vụ và hình ảnh tại đây.</string>
+    <string name="discord_pair_confirmed_reply">Đã ghép nối với Galaxy! Bạn có thể gửi tác vụ và hình ảnh tại đây.</string>
     <string name="discord_pair_success">Đã ghép nối bot Discord</string>
     <string name="discord_status_connected">Đã kết nối</string>
     <string name="discord_status_connected_detail">Đang lắng nghe DM riêng tư dưới tên %1$s.</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">Thao tác</string>
     <string name="discord_send_test">Gửi tin nhắn thử</string>
     <string name="discord_sending_test">Đang gửi…</string>
-    <string name="discord_test_message">Xin chào từ Mika! Kênh Discord của bạn đã kết nối và sẵn sàng.</string>
+    <string name="discord_test_message">Xin chào từ Galaxy! Kênh Discord của bạn đã kết nối và sẵn sàng.</string>
     <string name="discord_test_sent">Đã gửi tin nhắn thử</string>
     <string name="discord_test_failed">Gửi tin nhắn thử thất bại</string>
     <string name="discord_unbind">Hủy liên kết bot Discord</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">Phản hồi dài (tự động chia)</string>
     <string name="discord_cap_phone">Tác vụ điện thoại từ xa</string>
     <string name="discord_supported">Hỗ trợ</string>
-    <string name="discord_footer">DM riêng tư: ở đây chỉ tài khoản Discord đã ghép nối của bạn mới nói chuyện được với Mika. Kênh máy chủ và người khác bị bỏ qua, trừ khi bạn bật Máy chủ &amp; nhóm. Token của bot được lưu an toàn trên điện thoại.</string>
+    <string name="discord_footer">DM riêng tư: ở đây chỉ tài khoản Discord đã ghép nối của bạn mới nói chuyện được với Galaxy. Kênh máy chủ và người khác bị bỏ qua, trừ khi bạn bật Máy chủ &amp; nhóm. Token của bot được lưu an toàn trên điện thoại.</string>
     <string name="discord_group_step1_title">1. Thêm bot vào máy chủ</string>
     <string name="discord_group_step1_sub">Nếu bot chưa có ở đó, dùng lại liên kết Thêm bot lúc ghép nối và chọn máy chủ đó.</string>
     <string name="discord_group_step2_title">2. Cho bot đọc và gửi trong kênh</string>
     <string name="discord_group_step2_sub">Hầu hết máy chủ đã cho phép sẵn; nếu chưa, đổi trong cài đặt kênh → Quyền.</string>
     <string name="discord_group_step3_title">3. Nhắc tên bot</string>
-    <string name="discord_group_step3_sub">Trong kênh đó, viết @bot_của_bạn kèm việc cần làm. Mika trả lời ngay trong kênh.</string>
+    <string name="discord_group_step3_sub">Trong kênh đó, viết @bot_của_bạn kèm việc cần làm. Galaxy trả lời ngay trong kênh.</string>
 </resources>

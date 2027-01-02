@@ -25,7 +25,7 @@
     <string name="voice_mic_unavailable">마이크를 사용할 수 없어요. 다른 앱이 사용 중일 수 있어요</string>
     <string name="voice_hold_to_talk">길게 눌러 말하기</string>
     <string name="voice_mic_blocked_title">마이크를 아직 사용할 수 없어요</string>
-    <string name="voice_mic_blocked_body">녹음은 이미 허용되어 있지만 Mika가 아직 녹음하지 못해요. 빠른 설정의 마이크 접근 스위치가 켜져 있는지(Android 12 이상), 시스템 권한 관리자에서 Mika의 마이크가 꺼져 있지 않은지 확인하세요. 다른 앱이 마이크를 사용 중일 수도 있어요.</string>
+    <string name="voice_mic_blocked_body">녹음은 이미 허용되어 있지만 Galaxy가 아직 녹음하지 못해요. 빠른 설정의 마이크 접근 스위치가 켜져 있는지(Android 12 이상), 시스템 권한 관리자에서 Galaxy의 마이크가 꺼져 있지 않은지 확인하세요. 다른 앱이 마이크를 사용 중일 수도 있어요.</string>
     <string name="voice_provider_failed">텍스트로 바꾸지 못했어요: %1$s</string>
     <string name="voice_unavailable_title">음성 입력이 준비되지 않았어요</string>
     <string name="voice_unavailable_no_engine">이 휴대전화에는 내장 음성 인식이 없고 음성 텍스트 변환 모델도 선택되지 않았어요. 설정 › 모델 › 음성 입력에서 제공업체의 음성 모델을 선택하면 쓸 수 있어요.</string>
@@ -33,19 +33,19 @@
     <string name="voice_unavailable_system_silent">휴대전화 내장 음성 인식이 응답하지 않아 아무 말도 전달되지 않았어요. 설정 › 모델 › 음성 입력에서 제공업체의 음성 모델을 선택하면 쓸 수 있어요.</string>
     <string name="voice_unavailable_system_failed">휴대전화 내장 음성 인식을 시작하지 못했어요. 다시 시도하거나 설정 › 모델 › 음성 입력에서 다른 인식 방식을 선택하세요.</string>
     <string name="voice_service_permission_title">휴대전화의 음성 인식이 아직 녹음할 수 없어요</string>
-    <string name="voice_service_permission_body">“%1$s”은(는) 이 휴대전화에서 음성 인식을 맡는 앱인데, 아직 녹음이 허용되지 않아 목소리를 들을 수 없어요. Mika의 마이크 권한에는 문제가 없어요. 이 앱의 권한 페이지에서 마이크를 켠 다음 돌아와서 다시 길게 눌러 말하세요. 설정 › 모델 › 음성 입력에서 다른 인식 방식을 선택할 수도 있어요.</string>
+    <string name="voice_service_permission_body">“%1$s”은(는) 이 휴대전화에서 음성 인식을 맡는 앱인데, 아직 녹음이 허용되지 않아 목소리를 들을 수 없어요. Galaxy의 마이크 권한에는 문제가 없어요. 이 앱의 권한 페이지에서 마이크를 켠 다음 돌아와서 다시 길게 눌러 말하세요. 설정 › 모델 › 음성 입력에서 다른 인식 방식을 선택할 수도 있어요.</string>
     <string name="voice_service_settings_failed">“%1$s”의 설정 페이지를 열지 못했어요. 시스템의 앱 목록에서 찾아 마이크를 켜세요.</string>
     <string name="voice_unavailable_provider_gone">선택한 음성 모델의 제공업체가 삭제됐어요. 설정 › 모델 › 음성 입력에서 다른 것을 선택하세요.</string>
     <string name="voice_unavailable_off">음성 텍스트 변환이 꺼져 있어요. 설정 › 모델 › 음성 입력에서 선택하세요.</string>
     <string name="voice_unavailable_pack_missing">음성 팩을 다운로드해야 해요. 선택한 오프라인 음성 팩이 이 휴대전화에 없어요. 설정 › 모델 › 음성 입력에서 다운로드하면 다시 선택하지 않아도 바로 쓸 수 있어요.</string>
     <string name="voice_unavailable_on_device_unsupported">이 기기는 오프라인 인식을 지원하지 않아요. 설정 › 모델 › 음성 입력에서 다른 인식 방식을 선택하세요.</string>
     <string name="voice_go_pick">선택하기</string>
-    <string name="voice_permission_title">Mika에 마이크 권한이 필요해요</string>
-    <string name="voice_permission_body">길게 눌러 말하는 동안 목소리를 들으려면 Mika가 오디오를 녹음해야 해요. 전에 거부해서 휴대전화가 다시 묻지 않아요. 시스템 설정의 Mika 권한 페이지에서 마이크를 켜세요.</string>
+    <string name="voice_permission_title">Galaxy에 마이크 권한이 필요해요</string>
+    <string name="voice_permission_body">길게 눌러 말하는 동안 목소리를 들으려면 Galaxy가 오디오를 녹음해야 해요. 전에 거부해서 휴대전화가 다시 묻지 않아요. 시스템 설정의 Galaxy 권한 페이지에서 마이크를 켜세요.</string>
     <string name="voice_permission_open">설정 열기</string>
     <string name="capsule_voice_talk">말하기</string>
     <string name="capsule_voice_send">보내기</string>
-    <string name="capsule_voice_answer_title">Mika에게 답하는 중</string>
+    <string name="capsule_voice_answer_title">Galaxy에게 답하는 중</string>
     <string name="capsule_voice_continue_title">“%1$s” 이어가는 중</string>
     <string name="capsule_voice_cancel">취소</string>
     <string name="capsule_voice_edit">수정</string>
@@ -59,9 +59,9 @@
     <string name="capsule_voice_steered">작업에 전달함: %1$s</string>
     <string name="capsule_voice_answered">답변함: %1$s</string>
     <string name="capsule_voice_sent">보냄: %1$s</string>
-    <string name="capsule_voice_need_mic">눌러서 Mika의 마이크 허용</string>
+    <string name="capsule_voice_need_mic">눌러서 Galaxy의 마이크 허용</string>
     <string name="capsule_voice_not_ready">음성 입력이 준비되지 않았어요 · 누르기</string>
     <string name="capsule_voice_service_need_mic">음성 인식이 아직 녹음할 수 없어요 · 누르기</string>
-    <string name="capsule_voice_open">Mika 열기</string>
+    <string name="capsule_voice_open">Galaxy 열기</string>
     <string name="voice_tts_shut_down">%1$s 모델이 제공업체에서 종료되었습니다. 읽어 주기는 이제 시스템 음성을 사용합니다. 다른 모델을 원하면 아래에서 다시 선택하세요.</string>
 </resources>

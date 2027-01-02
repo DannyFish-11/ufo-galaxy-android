@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">هذا ليس مستودع GitHub ولا رابط SKILL.md أو zip.</string>
     <string name="skill_import_add_selected">إضافة المحدد (%1$d)</string>
     <string name="skill_import_add">إضافة وتجربة</string>
-    <string name="skill_import_rewrite">اطلب من Mika إعادة كتابتها</string>
+    <string name="skill_import_rewrite">اطلب من Galaxy إعادة كتابتها</string>
     <string name="skill_import_added">أُضيفت %1$d مهارة. إنها قيد التجربة الآن.</string>
     <string name="skill_import_source">المصدر</string>
     <string name="skill_import_license">الترخيص</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">تحديث</string>
     <string name="skill_update_overwrites">ستُستبدل تعديلاتك على هذا الهاتف.</string>
     <string name="skill_update_done">تم التحديث. «استعادة الإصدار السابق» يعيد القديم.</string>
-    <string name="skill_rewrite_prompt">أعد كتابة المهارة أدناه بصيغة مهارات Mika واحفظها كمهارة شخصية جديدة. احتفظ بخطواتها وفحوصها، ولا تغيّر المهارة الأصلية.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">أعد كتابة المهارة أدناه بصيغة مهارات Galaxy واحفظها كمهارة شخصية جديدة. احتفظ بخطواتها وفحوصها، ولا تغيّر المهارة الأصلية.\n\n%1$s</string>
     <string name="skill_fix_line_endings">توحيد نهايات الأسطر</string>
     <string name="skill_fix_skill_file_renamed">استُخدم الملف الرئيسي كـ SKILL.md</string>
     <string name="skill_fix_name_from_path">الاسم مأخوذ من المجلد</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">قُرئت معلومات العرض من Codex</string>
     <string name="skill_fix_name_deduplicated">أُعيدت تسميتها لتجنب التكرار</string>
     <string name="skill_warn_description_long">الوصف طويل؛ يُختصر في فهرس المهارات</string>
-    <string name="skill_warn_body_long">النص طويل؛ يقرؤه Mika على أجزاء</string>
+    <string name="skill_warn_body_long">النص طويل؛ يقرؤه Galaxy على أجزاء</string>
     <string name="skill_warn_sensitive">قد تحتوي على معلومات شخصية أو سرية. ألقِ نظرة قبل الإضافة.</string>
-    <string name="skill_warn_needs_mcp">تحتاج خوادم MCP قد لا تكون لدى Mika</string>
+    <string name="skill_warn_needs_mcp">تحتاج خوادم MCP قد لا تكون لدى Galaxy</string>
     <string name="skill_blocked_empty">المهارة فارغة</string>
     <string name="skill_blocked_too_large">كبيرة جدًا (أكثر من 10 ميغابايت)</string>
     <string name="skill_blocked_too_many_files">ملفات كثيرة جدًا (أكثر من 1000)</string>

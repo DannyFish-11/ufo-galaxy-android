@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Nhắc nhở của Mika</string>
+    <string name="trigger_reminder">Nhắc nhở của Galaxy</string>
     <string name="trigger_not_started_body">Một tác vụ theo lịch không thể bắt đầu. Hãy kiểm tra trên trang Tác vụ theo lịch và chạy lại.</string>
     <string name="trigger_start_failed">Không bắt đầu được</string>
     <string name="trigger_not_started">Tác vụ theo lịch chưa bắt đầu</string>
-    <string name="trigger_interrupted_body">Một tác vụ theo lịch bị gián đoạn và không thể xác nhận kết quả. Hãy kiểm tra trước xem thực tế đã xảy ra điều gì; Mika sẽ không tự động lặp lại.</string>
+    <string name="trigger_interrupted_body">Một tác vụ theo lịch bị gián đoạn và không thể xác nhận kết quả. Hãy kiểm tra trước xem thực tế đã xảy ra điều gì; Galaxy sẽ không tự động lặp lại.</string>
     <string name="trigger_unconfirmed">Kết quả tác vụ theo lịch cần kiểm tra</string>
     <string name="trigger_alarm_title">Tác vụ theo lịch cần quyền “Báo thức &amp; nhắc nhở”</string>
     <string name="trigger_alarm_body">Không có quyền này, tác vụ theo lịch có thể chạy muộn hoặc không chạy. Nhấn vào đây để bật.</string>
     <string name="op_failed">Đã xảy ra lỗi</string>
-    <string name="plans_empty">Chưa có tác vụ theo lịch nào\nNhấn + để tạo, hoặc nói với Mika trong cuộc trò chuyện khi nào cần nhắc bạn hoặc làm việc gì cho bạn.</string>
+    <string name="plans_empty">Chưa có tác vụ theo lịch nào\nNhấn + để tạo, hoặc nói với Galaxy trong cuộc trò chuyện khi nào cần nhắc bạn hoặc làm việc gì cho bạn.</string>
     <string name="plans_footer">Bạn cũng có thể nói trong trò chuyện "mỗi ngày lúc 8 giờ…" hoặc "báo tôi khi giá giảm".</string>
     <string name="plans_open_chat">Mở trò chuyện</string>
     <string name="plans_run_now">Chạy ngay</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">Tác vụ theo lịch mới</string>
     <string name="plans_task_mode">Chạy một tác vụ</string>
     <string name="plans_reminder_mode">Chỉ nhắc nhở</string>
-    <string name="plans_content_task">Mika nên làm gì?</string>
+    <string name="plans_content_task">Galaxy nên làm gì?</string>
     <string name="plans_content_reminder">Nội dung nhắc nhở</string>
     <string name="plans_repeat_interval">Khoảng lặp</string>
     <string name="plans_repeat_weekly">Hàng tuần</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">Khi có thay đổi</string>
     <string name="plans_notify_each">Mỗi lần</string>
     <string name="plans_cooldown_minutes">Số phút tối thiểu giữa các lần chạy (không bắt buộc)</string>
-    <string name="plans_when_idle">Chỉ chạy khi Mika đang rảnh</string>
+    <string name="plans_when_idle">Chỉ chạy khi Galaxy đang rảnh</string>
     <string name="plans_execution_window">Chỉ chạy trong khoảng</string>
     <string name="plans_window_anytime">Bất kỳ lúc nào</string>
     <string name="plans_window_off_peak">Ngoài giờ cao điểm</string>
@@ -114,8 +114,8 @@
         <item quantity="other">%1$d mục cần xử lý</item>
     </plurals>
     <string name="settings_permissions">Quyền</string>
-    <string name="perm_intro">Các quyền hệ thống Mika cần luôn bật. Khi trợ lý tích hợp đang kết nối, Mika tự bật những quyền có thể bật.</string>
-    <string name="perm_group_work">Mika cần để làm việc</string>
+    <string name="perm_intro">Các quyền hệ thống Galaxy cần luôn bật. Khi trợ lý tích hợp đang kết nối, Galaxy tự bật những quyền có thể bật.</string>
+    <string name="perm_group_work">Galaxy cần để làm việc</string>
     <string name="perm_group_features">Tính năng dùng đến</string>
     <string name="perm_a11y_sub">Xem màn hình và chạm để điều khiển điện thoại này</string>
     <string name="perm_notifications">Thông báo</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mcp_title">AI から Mika を使う</string>
+    <string name="mcp_title">AI から Galaxy を使う</string>
     <string name="mcp_starting">起動中…</string>
     <string name="mcp_failed">起動できませんでした: %1$s</string>
     <string name="mcp_no_address">今は Wi-Fi にもプライベートネットワークにも接続していません</string>
@@ -8,7 +8,7 @@
     <string name="mcp_copy">コピー</string>
     <string name="mcp_copy_config">MCP 設定をコピー</string>
     <string name="mcp_copied">コピーしました</string>
-    <string name="mcp_notif_title">Mika は動作中です</string>
+    <string name="mcp_notif_title">Galaxy は動作中です</string>
     <string name="mcp_usb_title">USB で接続</string>
     <string name="mcp_network_title">Wi-Fi で接続</string>
     <string name="mcp_port_title">リッスンポート</string>
@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">ポート</string>
     <string name="mcp_port_invalid">1024～65535 の整数を入力してください。</string>
     <string name="mcp_port_apply">適用</string>
-    <string name="mcp_cli_install_prompt">https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md に従って、このパソコンを私のスマホの Mika に接続してください。MCP サーバーを追加できるなら、MCP の節に従って Mika を MCP サーバーとして追加し、できなければ Skill に対応していれば Skill を、コマンドを実行できれば Mika CLI を入れてください。スマホがケーブルでつながっていれば許可済みの ADB を、つながっていなければ Wi-Fi/プライベート VPN の HTTP アドレスと非公開のトークンファイルを使ってください。MCP ツールの一覧表示（または connect）で確認してください。その後、私が Mika に何かを頼んだら、私の言葉をそのまま mika_send で渡し、Mika の返答をそのまま見せてください。接続中は Mika に何も送らず、トークンを会話に貼らないでください。</string>
+    <string name="mcp_cli_install_prompt">https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md に従って、このパソコンを私のスマホの Galaxy に接続してください。MCP サーバーを追加できるなら、MCP の節に従って Galaxy を MCP サーバーとして追加し、できなければ Skill に対応していれば Skill を、コマンドを実行できれば Galaxy CLI を入れてください。スマホがケーブルでつながっていれば許可済みの ADB を、つながっていなければ Wi-Fi/プライベート VPN の HTTP アドレスと非公開のトークンファイルを使ってください。MCP ツールの一覧表示（または connect）で確認してください。その後、私が Galaxy に何かを頼んだら、私の言葉をそのまま mika_send で渡し、Galaxy の返答をそのまま見せてください。接続中は Galaxy に何も送らず、トークンを会話に貼らないでください。</string>
     <string name="progress_calling_mcp">MCP で %1$s を呼び出し中…</string>
     <string name="progress_called_mcp">MCP で %1$s を呼び出しました</string>
     <string name="mcp_change_port">ポートを変更</string>
@@ -26,17 +26,17 @@
     <string name="mcp_wifi_foot">Wi-Fi 接続は暗号化されません。自宅や自分のテザリングなど、信頼できるネットワークでだけオンにしてください。</string>
     <string name="mcp_relay_row">リモート接続</string>
     <string name="mcp_cli_remote_hint">リモート接続がオンです。USB ケーブルではなくリモートでこのスマホに接続してください：%1$s（MCP は %1$s/mcp）、アクセストークンは %2$s。トークンは非公開のトークンファイルに保存し、表示したり会話に貼り戻したりしないでください。</string>
-    <string name="external_nothing_to_send">Mika に渡す内容がありません。</string>
-    <string name="external_no_model">Mika にまだモデルが設定されていません。スマホで Mika を開いて設定してください。</string>
+    <string name="external_nothing_to_send">Galaxy に渡す内容がありません。</string>
+    <string name="external_no_model">Galaxy にまだモデルが設定されていません。スマホで Galaxy を開いて設定してください。</string>
     <string name="external_conversation_gone">この会話はスマホで削除されました。</string>
     <string name="external_conversation_replaced">前の会話はスマホで削除されたため、新しい会話を始めました。</string>
-    <string name="external_save_failed">Mika は返信を保存できませんでした。再試行する前に、スマートフォンのストレージとタスクの状態を確認してください。</string>
+    <string name="external_save_failed">Galaxy は返信を保存できませんでした。再試行する前に、スマートフォンのストレージとタスクの状態を確認してください。</string>
     <string name="external_file_gone">そのファイルはもうスマホにありません。</string>
     <string name="external_no_files">このスマホはファイルを受け取れません。</string>
-    <string name="mcp_external_title">Mika との会話</string>
+    <string name="mcp_external_title">Galaxy との会話</string>
     <string name="mcp_external_count">%1$d 件</string>
-    <string name="mcp_external_empty">ほかの AI はまだ Mika と話していません。「新しい AI を接続」から追加します。</string>
-    <string name="mcp_external_foot">ほかの AI が Mika と話した会話です。サイドバーと同じ会話で、削除すると両方から消えます。</string>
+    <string name="mcp_external_empty">ほかの AI はまだ Galaxy と話していません。「新しい AI を接続」から追加します。</string>
+    <string name="mcp_external_foot">ほかの AI が Galaxy と話した会話です。サイドバーと同じ会話で、削除すると両方から消えます。</string>
     <string name="connect_ais">接続済みの AI</string>
     <string name="connect_ais_in_use">%1$d 個が使用中</string>
     <string name="connect_add">新しい AI を接続</string>
@@ -46,8 +46,8 @@
     <string name="connect_down_body">接続済みの AI は再認可不要です。復旧すればそのまま使えます。</string>
     <string name="connect_local_title">近くからのみ接続可</string>
     <string name="connect_intro_title">いつも使っている AI をつなぐ</string>
-    <string name="connect_intro_body">Claude Code、claude.ai、Manus、Today などの AI が、このスマホの Mika に用事を任せ、進み具合と結果を受け取れます。まずリモート接続をオンに。自分の無料 Tailscale アカウントで、どこからでも接続できます。</string>
-    <string name="connect_intro_body_gateway">Claude Code、claude.ai、Manus、Today などの AI が、このスマホの Mika に用事を任せ、進み具合と結果を受け取れます。まず自前のゲートウェイでリモート接続を設定すると、どこからでも接続できます。</string>
+    <string name="connect_intro_body">Claude Code、claude.ai、Manus、Today などの AI が、このスマホの Galaxy に用事を任せ、進み具合と結果を受け取れます。まずリモート接続をオンに。自分の無料 Tailscale アカウントで、どこからでも接続できます。</string>
+    <string name="connect_intro_body_gateway">Claude Code、claude.ai、Manus、Today などの AI が、このスマホの Galaxy に用事を任せ、進み具合と結果を受け取れます。まず自前のゲートウェイでリモート接続を設定すると、どこからでも接続できます。</string>
     <string name="connect_setup_remote">リモート接続を設定</string>
     <string name="connect_ais_empty">まだありません。「新しい AI を接続」から追加します。</string>
     <string name="connect_way_config_field">MCP 設定（JSON）</string>
@@ -101,11 +101,11 @@
     <string name="connect_ai_convs">この AI との会話</string>
     <string name="connect_ai_no_convs">まだ会話はありません。</string>
     <string name="connect_ai_remove">%1$s を削除</string>
-    <string name="connect_remove_foot">削除するとすぐに Mika を使えなくなります。会話は残ります。</string>
+    <string name="connect_remove_foot">削除するとすぐに Galaxy を使えなくなります。会話は残ります。</string>
     <string name="connect_usb_unplug">USB ケーブルで接続しています。抜けば切断されます。</string>
     <string name="connect_shared_body">%1$s と同じ以前の共用トークンを使っているので、一緒に切断されます。使い続けるには、もう一度接続してください。</string>
     <string name="connect_just_now">たった今</string>
-    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy、Doubao などの AI が Mika につながり、スマホに作業を任せられます。相手が何を入力させるかを見て、3 つのつなぎ方から 1 つを選んでください。</string>
+    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy、Doubao などの AI が Galaxy につながり、スマホに作業を任せられます。相手が何を入力させるかを見て、3 つのつなぎ方から 1 つを選んでください。</string>
     <string name="connect_way_header">アドレスとトークンを入力</string>
     <string name="connect_way_url">URL だけ入力し、認可ページでコードを入力</string>
     <string name="connect_way_text">メッセージを送って自分でつながせる</string>

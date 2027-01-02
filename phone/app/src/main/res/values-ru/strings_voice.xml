@@ -26,7 +26,7 @@
     <string name="voice_mic_unavailable">Микрофон недоступен. Возможно, его использует другое приложение</string>
     <string name="voice_hold_to_talk">Удерживайте, чтобы говорить</string>
     <string name="voice_mic_blocked_title">Микрофон по-прежнему недоступен</string>
-    <string name="voice_mic_blocked_body">Запись уже разрешена, но Mika всё равно не может записывать. Проверьте, что переключатель доступа к микрофону в быстрых настройках включён (Android 12 и новее) и что микрофон для Mika не отключён в системном менеджере разрешений. Также микрофон может использовать другое приложение.</string>
+    <string name="voice_mic_blocked_body">Запись уже разрешена, но Galaxy всё равно не может записывать. Проверьте, что переключатель доступа к микрофону в быстрых настройках включён (Android 12 и новее) и что микрофон для Galaxy не отключён в системном менеджере разрешений. Также микрофон может использовать другое приложение.</string>
     <string name="voice_provider_failed">Не удалось превратить в текст: %1$s</string>
     <string name="voice_unavailable_title">Голосовой ввод не готов</string>
     <string name="voice_unavailable_no_engine">На этом телефоне нет встроенного распознавания речи, и модель для преобразования речи в текст не выбрана. Выберите речевую модель провайдера в разделе «Настройки» › «Модель» › «Голосовой ввод», и всё заработает.</string>
@@ -34,20 +34,20 @@
     <string name="voice_unavailable_system_silent">Встроенное распознавание речи телефона не ответило, и слова не поступили. Выберите речевую модель провайдера в разделе «Настройки» › «Модель» › «Голосовой ввод», и всё заработает.</string>
     <string name="voice_unavailable_system_failed">Не удалось запустить встроенное распознавание речи телефона. Попробуйте ещё раз или выберите другой способ распознавания в разделе «Настройки» › «Модель» › «Голосовой ввод».</string>
     <string name="voice_service_permission_title">Распознавание речи телефона пока не может записывать</string>
-    <string name="voice_service_permission_body">«%1$s» — приложение, которое распознаёт речь на этом телефоне, и ему ещё не разрешена запись звука, поэтому оно вас не слышит. С разрешением на микрофон у самой Mika всё в порядке. Откройте страницу разрешений этого приложения и включите микрофон, затем вернитесь и снова удерживайте кнопку, чтобы говорить. Можно также выбрать другой способ распознавания в разделе «Настройки» › «Модель» › «Голосовой ввод».</string>
+    <string name="voice_service_permission_body">«%1$s» — приложение, которое распознаёт речь на этом телефоне, и ему ещё не разрешена запись звука, поэтому оно вас не слышит. С разрешением на микрофон у самой Galaxy всё в порядке. Откройте страницу разрешений этого приложения и включите микрофон, затем вернитесь и снова удерживайте кнопку, чтобы говорить. Можно также выбрать другой способ распознавания в разделе «Настройки» › «Модель» › «Голосовой ввод».</string>
     <string name="voice_service_settings_failed">Не удалось открыть страницу настроек «%1$s». Найдите приложение в списке приложений системы и включите микрофон.</string>
     <string name="voice_unavailable_provider_gone">Провайдер выбранной речевой модели удалён. Выберите другую в разделе «Настройки» › «Модель» › «Голосовой ввод».</string>
     <string name="voice_unavailable_off">Распознавание речи выключено. Выберите вариант в разделе «Настройки» › «Модель» › «Голосовой ввод».</string>
     <string name="voice_unavailable_pack_missing">Нужно скачать голосовой пакет. Выбранного офлайн-пакета нет на этом телефоне; скачайте его в разделе «Настройки» › «Модель» › «Голосовой ввод», и он сразу заработает — выбирать заново не нужно.</string>
     <string name="voice_unavailable_on_device_unsupported">Это устройство не поддерживает офлайн-распознавание. Выберите другой способ распознавания в разделе «Настройки» › «Модель» › «Голосовой ввод».</string>
     <string name="voice_go_pick">Выбрать</string>
-    <string name="voice_permission_title">Mika нужен микрофон</string>
-    <string name="voice_permission_body">Чтобы слышать вас, пока вы удерживаете кнопку, Mika должна записывать звук. Раньше доступ был отклонён, поэтому телефон больше не спросит. Включите микрофон на странице разрешений Mika в системных настройках.</string>
+    <string name="voice_permission_title">Galaxy нужен микрофон</string>
+    <string name="voice_permission_body">Чтобы слышать вас, пока вы удерживаете кнопку, Galaxy должна записывать звук. Раньше доступ был отклонён, поэтому телефон больше не спросит. Включите микрофон на странице разрешений Galaxy в системных настройках.</string>
     <string name="voice_permission_open">Открыть настройки</string>
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">Говорить</string>
     <string name="capsule_voice_send">Отправить</string>
-    <string name="capsule_voice_answer_title">Ответ Mika</string>
+    <string name="capsule_voice_answer_title">Ответ Galaxy</string>
     <string name="capsule_voice_continue_title">Продолжаем «%1$s»</string>
     <string name="capsule_voice_cancel">Отмена</string>
     <string name="capsule_voice_edit">Изменить</string>
@@ -61,9 +61,9 @@
     <string name="capsule_voice_steered">Сказано задаче: %1$s</string>
     <string name="capsule_voice_answered">Ответ: %1$s</string>
     <string name="capsule_voice_sent">Отправлено: %1$s</string>
-    <string name="capsule_voice_need_mic">Нажмите, чтобы разрешить микрофон для Mika</string>
+    <string name="capsule_voice_need_mic">Нажмите, чтобы разрешить микрофон для Galaxy</string>
     <string name="capsule_voice_not_ready">Голосовой ввод не готов · нажмите</string>
     <string name="capsule_voice_service_need_mic">Распознавание речи пока не может записывать · нажмите</string>
-    <string name="capsule_voice_open">Открыть Mika</string>
+    <string name="capsule_voice_open">Открыть Galaxy</string>
     <string name="voice_tts_shut_down">Поставщик отключил %1$s. Озвучивание теперь использует системный голос; при желании выберите другую модель ниже.</string>
 </resources>

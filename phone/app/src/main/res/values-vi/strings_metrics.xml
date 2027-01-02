@@ -6,8 +6,8 @@
     <string name="metrics_other">Khác (chờ, thử lại)</string>
     <string name="metrics_title">Thống kê lần chạy</string>
     <string name="metrics_sub">Thời gian, số lượt qua lại với mô hình và token của các lần chạy gần đây</string>
-    <string name="metrics_empty">Chưa có thống kê lần chạy nào. Hãy nhờ Mika làm gì đó và số liệu sẽ được ghi lại ở đây.</string>
-    <string name="metrics_note">Chỉ %1$d lần chạy gần nhất trên điện thoại này được tính. Thời gian bắt đầu khi Mika bắt đầu làm việc; phản hồi đầu tiên là lúc bạn lần đầu thấy Mika đang làm gì.</string>
+    <string name="metrics_empty">Chưa có thống kê lần chạy nào. Hãy nhờ Galaxy làm gì đó và số liệu sẽ được ghi lại ở đây.</string>
+    <string name="metrics_note">Chỉ %1$d lần chạy gần nhất trên điện thoại này được tính. Thời gian bắt đầu khi Galaxy bắt đầu làm việc; phản hồi đầu tiên là lúc bạn lần đầu thấy Galaxy đang làm gì.</string>
     <string name="metrics_copy">Sao chép JSON</string>
     <string name="metrics_share">Chia sẻ JSON</string>
     <string name="metrics_last_10">10 lần gần nhất</string>

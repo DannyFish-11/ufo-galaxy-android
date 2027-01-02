@@ -260,7 +260,7 @@ internal object ShareFile : SandboxTool {
         mapOf(
             "path" to str("Sandbox path of the file under /workspace."),
             "name" to str("Optional file name to save as (default: the file's own name)."),
-            "download" to bool("true only when the user asks to save the file to the phone's Download/Mika folder (default false: it goes into this conversation)."),
+            "download" to bool("true only when the user asks to save the file to the phone's Download/Galaxy folder (default false: it goes into this conversation)."),
             "folderPath" to str("Optional destination /folders path for a UTF-8 text file up to 1 MiB, instead of handing the file over."),
             "expectedSha256" to str("Required when folderPath already exists; use sha256 from its latest read_file result."),
         ), listOf("path"))

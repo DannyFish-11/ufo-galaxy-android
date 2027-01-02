@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">Reads every model this key can use</string>
     <string name="vendor_step_listing">Reading the model list…</string>
     <string name="vendor_step_listed">Models found: %1$d</string>
-    <string name="vendor_step_catalog">No model list here, using Mika’s built-in list (%1$d)</string>
+    <string name="vendor_step_catalog">No model list here, using Galaxy’s built-in list (%1$d)</string>
     <string name="vendor_step_trying">Trying whether %1$s can call tools</string>
     <string name="vendor_saved_title">Saved · models: %1$d</string>
-    <string name="vendor_saved_catalog">This provider has no model list, so Mika’s built-in list is used.</string>
+    <string name="vendor_saved_catalog">This provider has no model list, so Galaxy’s built-in list is used.</string>
     <string name="vendor_saved_main">Main model: %1$s</string>
     <string name="vendor_group_chat">Chat · %1$d</string>
     <string name="vendor_group_other">Other uses · %1$d</string>

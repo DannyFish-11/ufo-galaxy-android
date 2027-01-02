@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">モデルの呼び出しで異常が発生しました：%1$s</string>
     <string name="task_fail_guard_stop">安全のため停止しました（%1$s）：%2$s。</string>
     <string name="task_fail_guard_circling">同じいくつかの画面に何度も戻り、先に進めませんでした</string>
-    <string name="task_fail_guard_unresponsive">この画面のコントロールを読み取れず、タップやスワイプにも反応しません。このアプリは Mika の自動操作に応答しない可能性があります</string>
+    <string name="task_fail_guard_unresponsive">この画面のコントロールを読み取れず、タップやスワイプにも反応しません。このアプリは Galaxy の自動操作に応答しない可能性があります</string>
     <string name="task_fail_guard_no_progress">何度か操作しても画面が変わりません</string>
     <string name="task_fail_guard_read_loop">ページが変わらず、繰り返し読んでも目的の内容が見つかりません</string>
     <string name="task_fail_guard_failures">操作が連続して失敗しました</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">モデル「%1$s」はこのプロバイダーに存在しません。%2$s</string>
     <string name="task_fail_current_model">現在のモデル</string>
     <string name="task_fail_not_available">このアカウントではモデル「%1$s」が有効化されていないか、権限がありません。設定 › モデルで別のモデルにするか、プロバイダーの管理画面で有効化してください。</string>
-    <string name="task_fail_tools_unsupported">モデル「%1$s」はツール呼び出しに対応していません。Mika はツールで作業します。設定 › モデルでツールを呼び出せるモデルに変えてください。</string>
+    <string name="task_fail_tools_unsupported">モデル「%1$s」はツール呼び出しに対応していません。Galaxy はツールで作業します。設定 › モデルでツールを呼び出せるモデルに変えてください。</string>
     <string name="task_fail_context_too_long">会話がモデルのコンテキスト長を超えました。より長いコンテキストのモデルを使うか、タスクを小さく分けてください。</string>
     <string name="task_fail_content_refused">モデルがこの内容の処理を拒否しました。タスクの説明を調整するか、別のモデルを使ってください。</string>
     <string name="task_fail_effort_rejected">モデルが選択した思考の強さを受け付けません。サーバーの応答：%1$s。設定 › モデルで思考の強さをデフォルトかサーバーが対応する段階に変更してください。</string>

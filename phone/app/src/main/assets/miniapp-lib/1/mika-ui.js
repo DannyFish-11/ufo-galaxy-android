@@ -1,5 +1,5 @@
 /*
- * Mika 小应用组件库第 1 版（设计稿 §8.2、§8.3）。页面经 https://lib.mika.local/1/mika-ui.js 引用。
+ * Galaxy 小应用组件库第 1 版（设计稿 §8.2、§8.3）。页面经 https://lib.mika.local/1/mika-ui.js 引用。
  * 纯 JS 自定义元素，不联网、不引库、不用构建。行里的值一律当文字放进页面（textContent），从不当 HTML。
  *
  * ---- 桥的线上约定（原生一侧照此实现）----
@@ -131,10 +131,10 @@
     undo: 'Undo this',
     undone: 'Undone',
     empty: 'No data yet',
-    byMika: 'Added by Mika',
+    byMika: 'Added by Galaxy',
     auto: 'Added automatically',
     imported: 'Imported',
-    asked: 'Sent to Mika',
+    asked: 'Sent to Galaxy',
     loadFailed: "Couldn't load",
     failed: 'Failed',
     chooseFile: 'Choose file',
@@ -143,7 +143,7 @@
     nextMonth: 'Next month',
     done: 'Done',
     cannotRun: "This phone can't run scripts",
-    needsTap: 'Tap a button to hand this to Mika',
+    needsTap: 'Tap a button to hand this to Galaxy',
     busy: 'Still working on the last one, try again in a moment',
     aiTimeout: 'No answer in time, please try again',
   };
@@ -1126,7 +1126,7 @@
       var action = s.actions[name];
       var b = el('button', 'mk-ask');
       b.type = 'button';
-      b.appendChild(el('span', 'mk-ask-mark', 'Mika'));
+      b.appendChild(el('span', 'mk-ask-mark', 'Galaxy'));
       b.appendChild(el('span', 'mk-ask-title', (action && action.title) || name));
       b.addEventListener('click', function () {
         var params;

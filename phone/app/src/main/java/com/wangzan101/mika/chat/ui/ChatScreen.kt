@@ -156,7 +156,7 @@ fun ChatScreen(
     val appContext = LocalContext.current.applicationContext
     val recommendedTasksFlow = remember(recommendationStore) {
         recommendationStore?.also {
-            it.ensureLoaded(seed = { ChatCopy.recommendationSeeds() }, retired = { ChatCopy.retiredRecommendationSeeds(appContext) })
+            it.ensureLoaded { ChatCopy.recommendationSeeds() }
         }?.tasks
             ?: MutableStateFlow<List<RecommendedTask>>(emptyList())
     }

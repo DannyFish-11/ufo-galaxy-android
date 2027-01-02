@@ -186,7 +186,7 @@ private fun CapsuleController.statusRun(v: CapsuleView.Shown): CardRun? {
 internal fun CapsuleController.savedTasks(): List<RecommendedTask> {
     val app = context.applicationContext as MikaApp
     val store = app.recommendedTasks
-    store.ensureLoaded(seed = { ChatCopy.recommendationSeeds() }, retired = { ChatCopy.retiredRecommendationSeeds(app) })
+    store.ensureLoaded { ChatCopy.recommendationSeeds() }
     return store.tasks.value
 }
 

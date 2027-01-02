@@ -30,9 +30,9 @@
     <string name="export_failed">내보내기 실패: %1$s</string>
     <string name="export_no_messages">내보낼 메시지가 없습니다</string>
     <string name="export_warnings">%1$d개 항목을 포함하지 못했습니다.</string>
-    <string name="export_filename_fallback">Mika 대화</string>
+    <string name="export_filename_fallback">Galaxy 대화</string>
     <string name="export_label_user">사용자</string>
-    <string name="export_label_mika">Mika</string>
+    <string name="export_label_mika">Galaxy</string>
     <string name="export_label_steer">작업 중 메시지</string>
     <string name="export_label_answer">답변</string>
     <string name="export_label_tool_steps">도구 단계</string>

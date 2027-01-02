@@ -3,7 +3,7 @@
     <string name="viewer_no_open_app">Tidak ada aplikasi yang bisa membuka berkas ini</string>
     <string name="viewer_no_share_app">Tidak ada aplikasi yang bisa membagikan berkas ini</string>
     <string name="viewer_open_elsewhere">Buka dengan aplikasi lain</string>
-    <string name="viewer_unsupported">Berkas ini tidak bisa dilihat di Mika.</string>
+    <string name="viewer_unsupported">Berkas ini tidak bisa dilihat di Galaxy.</string>
     <string name="viewer_read_error">Terjadi kesalahan saat membaca berkas ini.</string>
     <string name="viewer_page">Halaman %1$d</string>
     <string name="viewer_truncated">Berkas ini besar; hanya bagian awal yang ditampilkan.</string>
@@ -18,6 +18,6 @@
     <string name="viewer_copied_part">Disalin (hanya bagian awal)</string>
     <string name="viewer_copy_failed">Terlalu besar untuk disalin</string>
     <string name="viewer_save_to_phone">Simpan ke ponsel</string>
-    <string name="viewer_saved_to_phone">Disimpan ke Download/Mika</string>
+    <string name="viewer_saved_to_phone">Disimpan ke Download/Galaxy</string>
     <string name="viewer_save_failed">Gagal menyimpan ke ponsel</string>
 </resources>

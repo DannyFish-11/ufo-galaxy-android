@@ -7,10 +7,7 @@
     <string name="chat_greeting_afternoon">مساء الخير</string>
     <string name="chat_greeting_evening">مساء الخير</string>
     <string name="chat_greeting_night">ما زلت مستيقظًا؟</string>
-    <string name="chat_empty_prompt">ما الذي تريد من Mika أن تفعله؟</string>
-    <string name="chat_example_github_star">افتح https://github.com/wangzan101/mika وأضف نجمة إلى المشروع.</string>
-    <string name="chat_example_follow">افتح X وابحث عن Wang Zan (@wangzan101)، ثم تابع الحساب.</string>
-    <string name="chat_example_group_summary">افتح WhatsApp ولخّص رسائل اليوم غير المقروءة، مع إبراز كل ما يحتاج إلى ردي.</string>
+    <string name="chat_empty_prompt">ما الذي تريد من Galaxy أن تفعله؟</string>
     <string name="chat_example_alarms">اضبط المنبهات للساعة 9:40 و9:50 و10:00 صباح الغد.</string>
     <string name="chat_example_replace_title">استبدال المسودة الحالية؟</string>
     <string name="chat_example_replace_body">ستستبدل هذه المهمة ما كتبته بالفعل.</string>
@@ -46,7 +43,7 @@
     <string name="chat_paused">متوقف مؤقتًا</string>
     <string name="chat_queued">في قائمة الانتظار</string>
     <string name="chat_placeholder_busy">أضف تفاصيل أو عدّلها…</string>
-    <string name="chat_placeholder_answer">أجب عن سؤال Mika</string>
+    <string name="chat_placeholder_answer">أجب عن سؤال Galaxy</string>
     <string name="chat_placeholder_more">أضف مزيدًا من التفاصيل…</string>
     <string name="chat_cannot_start">يتعذر بدء المهام الآن</string>
     <string name="chat_missing">مفقود: %1$s</string>
@@ -55,7 +52,7 @@
     <string name="personal_history_title">المساعد الشخصي</string>
     <string name="chat_new">محادثة جديدة</string>
     <string name="chat_view_process">عرض ما حدث</string>
-    <string name="chat_unlock_body">هاتفك مقفل. ستتابع Mika العمل بعد إلغاء قفله.</string>
+    <string name="chat_unlock_body">هاتفك مقفل. ستتابع Galaxy العمل بعد إلغاء قفله.</string>
     <string name="chat_refuse">رفض</string>
     <string name="chat_allow_once">السماح هذه المرة</string>
     <string name="chat_continue">متابعة</string>
@@ -217,12 +214,12 @@
     <string name="attach_album">الصور</string>
     <string name="attach_files">الملفات</string>
     <string name="attach_recent">الصور الأخيرة</string>
-    <string name="attach_recent_partial">الصور التي سمحت لـ Mika بالوصول إليها</string>
+    <string name="attach_recent_partial">الصور التي سمحت لـ Galaxy بالوصول إليها</string>
     <string name="attach_all">كل الصور</string>
     <string name="attach_more">المزيد</string>
     <string name="attach_change">تغيير إمكانية الوصول</string>
     <string name="attach_no_photos">لا توجد صور بعد</string>
-    <string name="attach_need_access">لاختيار الصور هنا، اسمح لـ Mika بالوصول إلى صورك</string>
+    <string name="attach_need_access">لاختيار الصور هنا، اسمح لـ Galaxy بالوصول إلى صورك</string>
     <string name="attach_grant">السماح بالوصول إلى الصور</string>
     <string name="attach_grant_hint">يمكنك أيضًا النقر على «الصور» أعلاه لاستخدام منتقي الصور في النظام</string>
     <string name="attach_full">يمكنك إرفاق %1$d مرفقًا كحد أقصى في المرة الواحدة</string>
@@ -248,10 +245,10 @@
     <string name="attach_file_and_more">%1$s و%2$d من الملفات الأخرى</string>
     <string name="screen_tag">ما يظهر على شاشتك الآن</string>
     <string name="screen_blocked">تعذّر الالتقاط: هذه الصفحة لا تسمح بلقطات الشاشة</string>
-    <string name="screen_camera">التقط صورة لهذه الشاشة لـ Mika</string>
+    <string name="screen_camera">التقط صورة لهذه الشاشة لـ Galaxy</string>
     <string name="screen_remove">إزالة لقطة الشاشة هذه</string>
-    <string name="screen_send">أرسل شاشتك الحالية إلى Mika</string>
-    <string name="pip_screen">الشاشة الافتراضية لـ Mika</string>
+    <string name="screen_send">أرسل شاشتك الحالية إلى Galaxy</string>
+    <string name="pip_screen">الشاشة الافتراضية لـ Galaxy</string>
     <string name="collapse">طيّ</string>
     <string name="no_app_for_link">لا يوجد تطبيق يمكنه فتح هذا الرابط</string>
     <string name="source_none">لم يُحفظ مصدر لهذه الإجابة</string>
@@ -285,7 +282,7 @@
     <string name="chat_quote_remove">إزالة الاقتباس</string>
     <string name="chat_quote_note_hint">أضف ملاحظة</string>
     <string name="chat_quote_select">اقتباس وتعليق</string>
-    <string name="chat_quoting_mika">اقتباس من Mika: %1$s</string>
+    <string name="chat_quoting_mika">اقتباس من Galaxy: %1$s</string>
     <string name="chat_quoting_you">اقتباس منك: %1$s</string>
     <string name="chat_edit_message">تعديل الرسالة</string>
     <string name="chat_withdraw_message">سحب الرسالة</string>
@@ -325,13 +322,8 @@
         <item quantity="many">%1$d غير مؤرشفة</item>
         <item quantity="other">%1$d غير مؤرشفة</item>
     </plurals>
-    <string name="chat_example_github_star_title">أضِف نجمة لمشروع على GitHub</string>
-    <string name="chat_example_follow_title">تابِع أحد صنّاع المحتوى</string>
-    <string name="chat_example_group_summary_title">لخّص دردشة مجموعة</string>
     <string name="chat_example_alarms_title">اضبط بعض المنبّهات</string>
-    <string name="chat_example_pdf_title">لخّص ملف PDF</string>
     <string name="chat_example_schedule_title">اضبط تذكيرًا يوميًا</string>
-    <string name="chat_example_pdf">لخّص ملف PDF الذي سأرسله في ملخص قصير</string>
     <string name="chat_example_schedule">كل صباح في الثامنة، ذكّرني بمراجعة الطقس</string>
     <string name="saved_task_save">حفظ كمهمة</string>
     <string name="task_field_add">فراغ تملؤه في كل مرة</string>
@@ -350,8 +342,8 @@
     <string name="chat_auto_read_off">إيقاف</string>
     <string name="chat_stop_reading">إيقاف القراءة</string>
     <string name="plus_clipboard">الحافظة</string>
-    <string name="plus_sub_teach">أظهرها مرة واحدة ليتعلّمها Mika</string>
-    <string name="plus_skills_empty">لا توجد مهارات شخصية بعد. المهارات التي يتعلّمها Mika من المهام المكتملة ستظهر هنا.</string>
+    <string name="plus_sub_teach">أظهرها مرة واحدة ليتعلّمها Galaxy</string>
+    <string name="plus_skills_empty">لا توجد مهارات شخصية بعد. المهارات التي يتعلّمها Galaxy من المهام المكتملة ستظهر هنا.</string>
     <string name="plus_clipboard_empty">لا يوجد نص للصقه من الحافظة</string>
     <string name="plus_skill_directive">استخدم مهارة «%1$s»: </string>
     <string name="drawer_calls">مكالمات الذكاء الاصطناعي</string>
@@ -366,8 +358,6 @@
     <string name="chat_idea_screenshot">اعثر على آخر لقطة شاشة</string>
     <string name="chat_idea_meeting">أضف اجتماعًا غدًا الساعة 3 مساءً</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">شارك Mika مع صديق</string>
-    <string name="chat_example_share">شارك رابط مشروع Mika https://github.com/wangzan101/mika مع صديق، وأخبره أنه يستطيع تشغيل الهاتف نيابةً عنه.</string>
     <string name="chat_video">فيديو</string>
     <string name="chat_video_play">تشغيل</string>
     <string name="chat_editing_message">جارٍ تعديل الرسالة</string>
@@ -384,7 +374,7 @@
     <string name="recommendations_edit_list">تعديل</string>
     <string name="drawer_nav_drag_hint">اضغط مطولاً لإعادة الترتيب</string>
     <string name="drawer_update">تحديث</string>
-    <string name="plus_no_attach">لا يمكن لهذا الهاتف إرسال الصور والملفات: بيئة التشغيل التي يستخدمها Mika للملفات تدعم هواتف ARM بمعمارية 64 بت فقط.</string>
+    <string name="plus_no_attach">لا يمكن لهذا الهاتف إرسال الصور والملفات: بيئة التشغيل التي يستخدمها Galaxy للملفات تدعم هواتف ARM بمعمارية 64 بت فقط.</string>
     <string name="chat_source_mcp">من الكمبيوتر</string>
     <string name="chat_source_via">عبر %1$s</string>
     <string name="chat_source_channel">من قناة مراسلة</string>

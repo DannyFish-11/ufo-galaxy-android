@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">مرحبًا، أنا Mika</string>
+    <string name="welcome_title">مرحبًا، أنا Galaxy</string>
     <string name="welcome_lead">مساعدك الشخصي على هاتفك.\nأخبرني بما تريد وسأنجزه في الخلفية.</string>
     <string name="welcome_note">يمكنك البدء فورًا. يمكن إعداد النموذج والحاسوب والتحكم بالهاتف الآن أو لاحقًا.</string>
     <string name="welcome_start">ابدأ</string>
@@ -16,7 +16,7 @@
     <string name="hide">إخفاء</string>
     <string name="show">إظهار</string>
     <string name="model_setup_title">إعداد نموذج</string>
-    <string name="model_setup_lead">يفكر Mika بخدمة النماذج الخاصة بك. ابدأ بتوصيل مزوّد، وبعد توصيله يُختار النموذج الرئيسي تلقائيًا.</string>
+    <string name="model_setup_lead">يفكر Galaxy بخدمة النماذج الخاصة بك. ابدأ بتوصيل مزوّد، وبعد توصيله يُختار النموذج الرئيسي تلقائيًا.</string>
     <string name="model_setup_optional">اختياري. يمكنك التخطي والإعداد لاحقًا من الإعدادات. لنتائج أفضل، وصّل مزوّد نماذج خاصًا بك، ويُختار النموذج الرئيسي تلقائيًا.</string>
     <string name="model_setup_onboarding_note">النموذج الرئيسي وحده مطلوب؛ يمكن تأجيل نموذج الرؤية.</string>
     <string name="model_kind">نوع واجهة API</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">مثال: deepseek-chat</string>
     <string name="model_example_grok">مثال: grok-4</string>
     <string name="model_probe_not_found">النموذج «%1$s» غير موجود. أدخل معرّف النموذج الكامل من وثائق المزوّد (%2$s).</string>
-    <string name="model_probe_no_tools_pick">لم يستدعِ %1$s الأداة. يحتاج Mika إلى نموذج قادر على استدعاء الأدوات لإنجاز المهام؛ اختر نموذجًا رئيسيًا آخر.</string>
+    <string name="model_probe_no_tools_pick">لم يستدعِ %1$s الأداة. يحتاج Galaxy إلى نموذج قادر على استدعاء الأدوات لإنجاز المهام؛ اختر نموذجًا رئيسيًا آخر.</string>
     <string name="model_preset_match">هذا هو العنوان الرسمي لـ %1$s. يملأ إعداده المسبق العنوان ونوع الواجهة نيابة عنك.</string>
     <string name="model_preset_kind_mismatch">نوع الواجهة غير مطابق أيضًا: يستخدم %1$s واجهة %2$s، لكن المحدد هو %3$s.</string>
     <string name="model_use_preset">استخدام الإعداد المسبق لـ %1$s</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">احتياطي #%1$d</string>
     <string name="model_fallback_add_first">إضافة نموذج احتياطي</string>
     <string name="model_fallback_add_another">إضافة نموذج احتياطي آخر (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">إذا وصل %1$s إلى حد المعدل أو الحصة، ينتقل Mika تلقائياً عبر السلسلة لإنهاء المهام دون انقطاع.</string>
+    <string name="model_fallback_footer_note">إذا وصل %1$s إلى حد المعدل أو الحصة، ينتقل Galaxy تلقائياً عبر السلسلة لإنهاء المهام دون انقطاع.</string>
     <string name="model_fallback_collapse_hint">سلسلة نشطة · انقر للطي</string>
     <string name="model_keys_title">مفاتيح API</string>
     <string name="model_keys_pool_one">مجموعة مفاتيح API · مفتاح واحد</string>

@@ -349,7 +349,7 @@ class MiniAppActivity : ComponentActivity() {
         val app = applicationContext as? MikaApp
         val saved = if (slots.none { it.entry == LaunchEntry.Saved }) emptyList()
         else app?.recommendedTasks?.run {
-            ensureLoaded(seed = { ChatCopy.recommendationSeeds() }, retired = { ChatCopy.retiredRecommendationSeeds(applicationContext) })
+            ensureLoaded { ChatCopy.recommendationSeeds() }
             tasks.value
         }.orEmpty()
         val names = if (slots.none { it.entry == LaunchEntry.MiniApp }) emptyMap()

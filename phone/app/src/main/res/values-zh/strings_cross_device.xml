@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">关闭</string>
     <string name="cross_device_from_computer">电脑发来的</string>
     <string name="cross_device_file_arrived">电脑发来了文件</string>
+    <string name="cross_device_file_wanted">电脑想要手机上的一个文件</string>
+    <string name="cross_device_file_wanted_hint">点这里选一个，选好就发到电脑。</string>
+    <string name="cross_device_file_sending">正在发到电脑</string>
     <string name="cross_device_answer">回答</string>
     <string name="cross_device_offline">连不上电脑，这台手机自己也还没配模型。</string>
     <string name="cross_device_files_failed">照片或文件没能交到电脑上，再发一次试试。</string>

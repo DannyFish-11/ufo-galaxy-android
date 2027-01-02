@@ -3,7 +3,7 @@
     <string name="dev_deep_links">目的のページを直接開く</string>
     <string name="dev_deep_links_sub">リンクで直接開く</string>
     <string name="dev_grounding">ビジョンの位置特定を検証済み</string>
-    <string name="dev_grounding_sub">ビジョンモデル %1$s で位置を正確に特定できると確認できたらオンにしてください。オフの間は、モデルが示した位置を Mika がタップする前に、別の根拠が必要です。</string>
+    <string name="dev_grounding_sub">ビジョンモデル %1$s で位置を正確に特定できると確認できたらオンにしてください。オフの間は、モデルが示した位置を Galaxy がタップする前に、別の根拠が必要です。</string>
     <string name="dev_experiments">実験的機能</string>
     <string name="dev_run_log">実行ログ</string>
     <string name="dev_tools">ツール</string>

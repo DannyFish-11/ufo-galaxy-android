@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">Dil</string>
     <string name="language_prompt_title">Dil</string>
-    <string name="language_prompt_hint">Mika\'nın düşünmek, adımları açıklamak ve yanıt vermek için kullanacağı dili seçin.</string>
+    <string name="language_prompt_hint">Galaxy\'nin düşünmek, adımları açıklamak ve yanıt vermek için kullanacağı dili seçin.</string>
     <string name="language_search_hint">Dil ara</string>
     <string name="language_prompt_confirm">Onayla</string>
     <string name="language_prompt_dismiss">Şimdi değil</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">Gelişmiş</string>
     <string name="settings_sandbox">Çalışma zamanı</string>
     <string name="settings_developer">Geliştirici seçenekleri</string>
-    <string name="settings_about">Mika hakkında</string>
+    <string name="settings_about">Galaxy hakkında</string>
     <string name="pill_unsupported">Desteklenmiyor</string>
     <string name="pill_available">Hazır</string>
     <string name="pill_needs_attention">Dikkat gerekiyor</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">Genel tempo</string>
     <string name="settings_pace_follow_global_now">Genel tempo (%1$s)</string>
     <string name="capsule_settings_title">Yüzen kapsül</string>
-    <string name="capsule_settings_background">Bazı telefonlar uygulamaları arka planda kapatır. Kapsül kaybolursa, telefonunuzun sistem ayarlarında Mika\'nın arka planda çalışmasına ve otomatik başlamasına izin verin.</string>
+    <string name="capsule_settings_background">Bazı telefonlar uygulamaları arka planda kapatır. Kapsül kaybolursa, telefonunuzun sistem ayarlarında Galaxy\'nin arka planda çalışmasına ve otomatik başlamasına izin verin.</string>
     <string name="capsule_mode_off">Kapalı</string>
     <string name="capsule_mode_tasks">Görevler sırasında</string>
     <string name="capsule_mode_always">Her zaman</string>
     <string name="capsule_mode_off_detail">Yalnızca bildirimler</string>
     <string name="capsule_mode_tasks_detail">Bir görev çalışırken veya sizi beklerken görünür ve birkaç saniye sonra kaybolur</string>
-    <string name="capsule_mode_always_detail">Görev olmasa bile ekranda bir Mika simgesi tutar</string>
+    <string name="capsule_mode_always_detail">Görev olmasa bile ekranda bir Galaxy simgesi tutar</string>
     <string name="capsule_idle_opacity">Boştayken saydamlık</string>
     <string name="capsule_card_size">Kart boyutu</string>
     <string name="capsule_card_size_small">Küçük</string>
@@ -55,11 +55,11 @@
     <string name="loading">Yükleniyor</string>
     <string name="clear">Temizle</string>
     <string name="net_proxy">Ağ proxy\'si</string>
-    <string name="net_proxy_hint">Mika\'nın model istekleri (sohbet, model listeleri, hesap oturumu), uygulama içi güncelleme indirmeleri, uygulama içi tarayıcı ve ağ erişimi açıkken Çalışma zamanındeki komutlar için kullanılır. Bu telefondaki veya yerel ağınızdaki adresler (localhost, 192.168.x.x, 10.x.x.x, .local ile biten adlar) her zaman doğrudan bağlanır, böylece yerel modeller çalışmaya devam eder. user:password@ içerebilir ve bu telefonda şifrelenmiş saklanır. Doğrudan bağlantı için boş bırakın.</string>
+    <string name="net_proxy_hint">Galaxy\'nin model istekleri (sohbet, model listeleri, hesap oturumu), uygulama içi güncelleme indirmeleri, uygulama içi tarayıcı ve ağ erişimi açıkken Çalışma zamanındeki komutlar için kullanılır. Bu telefondaki veya yerel ağınızdaki adresler (localhost, 192.168.x.x, 10.x.x.x, .local ile biten adlar) her zaman doğrudan bağlanır, böylece yerel modeller çalışmaya devam eder. user:password@ içerebilir ve bu telefonda şifrelenmiş saklanır. Doğrudan bağlantı için boş bırakın.</string>
     <string name="net_proxy_summary">Model istekleri, güncellemeler, uygulama içi tarayıcı ve dosya ortamı komutları bu proxy üzerinden geçer.</string>
     <string name="details">Ayrıntılar</string>
     <string name="net_proxy_invalid">http://host:port biçiminde yazın (socks5, socks5h ve https de çalışır), isteğe bağlı olarak host\'tan önce user:password@ ile.</string>
-    <string name="net_proxy_container_only">https:// proxy\'leri yalnızca Çalışma zamanındeki komutlar tarafından kullanılır; Mika\'nın kendi bağlantıları doğrudan kalır. Her şeyi kapsamak için http:// veya socks5:// kullanın.</string>
+    <string name="net_proxy_container_only">https:// proxy\'leri yalnızca Çalışma zamanındeki komutlar tarafından kullanılır; Galaxy\'nin kendi bağlantıları doğrudan kalır. Her şeyi kapsamak için http:// veya socks5:// kullanın.</string>
     <string name="net_proxy_browser_unsupported">Bu telefonun WebView\'i ayrı bir proxy kullanamaz, bu yüzden uygulama içi tarayıcı doğrudan bağlanır.</string>
     <string name="net_proxy_browser_socks_auth">Uygulama içi tarayıcı, kullanıcı adı ve parola gerektiren bir SOCKS proxy\'sini kullanamaz, bu yüzden doğrudan bağlanır.</string>
     <string name="net_proxy_unreachable">Ağ proxy\'sine ulaşılamadı veya isteği iletmedi. Proxy\'nin çalıştığını ve Ayarlar › Gelişmiş › Ağ proxy\'sindeki adresin doğru olduğunu kontrol edin.</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">Vurgu rengi görüntüden</string>
     <string name="skin_accent_follow_sub">Yukarıdaki vurgu rengi yerine, varsa görüntüdeki ana rengi kullanır</string>
     <string name="mcp_servers_title">MCP sunucuları</string>
-    <string name="mcp_servers_empty_sub">Araçlarını Mika\'ya sunmak için harici bir MCP sunucusu ekleyin.</string>
+    <string name="mcp_servers_empty_sub">Araçlarını Galaxy\'ye sunmak için harici bir MCP sunucusu ekleyin.</string>
     <string name="mcp_servers_name">Ad</string>
     <string name="mcp_servers_url">Sunucu URL\'si</string>
     <string name="mcp_servers_token">Erişim belirteci (isteğe bağlı)</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">Tarayıcı oturumu bekleniyor…</string>
     <string name="mcp_servers_sign_in_ok">Oturum açıldı. Araçları kontrol etmek için Kaydet ve test et\'i kullanın.</string>
     <string name="mcp_servers_sign_in_failed">Oturum açma başarısız: %1$s</string>
-    <string name="mcp_oauth_page_ok">Oturum açıldı. Mika\'ya dönebilirsiniz.</string>
-    <string name="mcp_oauth_page_failed">Oturum açma başarısız. Mika\'ya dönüp tekrar deneyin.</string>
+    <string name="mcp_oauth_page_ok">Oturum açıldı. Galaxy\'ye dönebilirsiniz.</string>
+    <string name="mcp_oauth_page_failed">Oturum açma başarısız. Galaxy\'ye dönüp tekrar deneyin.</string>
     <string name="mcp_servers_run_failed">MCP sunucuları kullanılamıyor: %1$s</string>
     <string name="mcp_servers_status_ok">Kullanılabilir · %1$d araç</string>
     <string name="mcp_servers_status_fail">Bağlantı başarısız: %1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">Araçları görüntüle</string>
     <string name="mcp_connect_data_note">İstekleriniz ve verileriniz bu hizmete gönderilir.</string>
     <string name="mcp_connect_package_title">İndirme gerekli</string>
-    <string name="mcp_connect_package_body">Bu sunucuyu kullanmak için Mika bu paketi cihaza indirip önbelleğe alır:\n%1$s %2$s\nkaynak: %3$s</string>
+    <string name="mcp_connect_package_body">Bu sunucuyu kullanmak için Galaxy bu paketi cihaza indirip önbelleğe alır:\n%1$s %2$s\nkaynak: %3$s</string>
     <string name="mcp_connect_package_confirm">İndir ve bağlan</string>
     <string name="mcp_connect_help">API anahtarı al</string>
     <string name="mcp_connect_official">Resmî belgeler</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">Kayıtlı erişim belirteci temizlensin mi?</string>
     <string name="mcp_clear_token_body">Bu sunucu için bu telefonda kayıtlı erişim belirtecini kaldırır. Sonraki istekler belirteç olmadan bağlanır.</string>
     <string name="mcp_manage_edit">Ayrıntıları düzenle</string>
-    <string name="mcp_manage_delete_note">Silme, bu sunucuyu ve kayıtlı kimlik bilgilerini Mika\'dan kaldırır. Hizmetin resmî sitesinde verdiğiniz erişimi iptal etmez.</string>
+    <string name="mcp_manage_delete_note">Silme, bu sunucuyu ve kayıtlı kimlik bilgilerini Galaxy\'den kaldırır. Hizmetin resmî sitesinde verdiğiniz erişimi iptal etmez.</string>
     <string name="mcp_custom_headers">İstek başlıkları</string>
     <string name="mcp_custom_header_name">Başlık adı</string>
     <string name="mcp_custom_header_value">Başlık değeri</string>
@@ -198,7 +198,7 @@
     <string name="settings_search_hint">Ayarlarda ara</string>
     <string name="settings_search_empty">Eşleşen ayar yok</string>
     <string name="settings_splash_skip">Açılış reklamlarını atla</string>
-    <string name="settings_splash_skip_sub">Bir uygulamayı kendiniz açtığınızda Mika «Geç»e dokunur</string>
+    <string name="settings_splash_skip_sub">Bir uygulamayı kendiniz açtığınızda Galaxy «Geç»e dokunur</string>
     <plurals name="settings_memory_count">
         <item quantity="one">%1$d öğe</item>
         <item quantity="other">%1$d öğe</item>
@@ -211,7 +211,7 @@
     <string name="mcp_servers_added">Eklenenler · %1$d</string>
     <string name="mcp_catalog_section">Hizmet dizini · %1$d</string>
     <string name="mcp_catalog_added">Eklendi</string>
-    <string name="settings_sandbox_sub">Mika\'nın dosyaları işleyip betik çalıştırdığı yer</string>
+    <string name="settings_sandbox_sub">Galaxy\'nin dosyaları işleyip betik çalıştırdığı yer</string>
     <string name="settings_sandbox_aliases">sandbox hesaplama ortamı</string>
     <string name="provider_custom_headers">Özel istek başlıkları</string>
     <string name="provider_custom_headers_hint">Her istekte kullanılan API anahtarını eklemek için değere {{apiKey}} yazın.</string>

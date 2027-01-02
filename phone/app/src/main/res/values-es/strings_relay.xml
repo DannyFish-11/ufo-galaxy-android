@@ -20,7 +20,7 @@
     <string name="relay_failed">No se pudo completar. Revisa la dirección de la pasarela, la conexión a internet y el código de vinculación. Si falló la desvinculación, el acceso está desactivado; reinténtalo o revoca el teléfono en la pasarela.</string>
     <string name="relay_pair_rejected">La pasarela rechazó este código de vinculación. Puede ser incorrecto, haber caducado o ya haberse usado. Crea un código nuevo en la pasarela y vuelve a intentarlo.</string>
     <string name="relay_pair_rate_limited">La pasarela está recibiendo demasiadas solicitudes de vinculación y rechazó esta. Espera un minuto y vuelve a intentarlo.</string>
-    <string name="relay_incompatible">Actualiza Mika y la pasarela a versiones que coincidan</string>
+    <string name="relay_incompatible">Actualiza Galaxy y la pasarela a versiones que coincidan</string>
     <string name="relay_intro">La pasarela reenvía a tu teléfono, para el acceso remoto, las solicitudes de CLI y MCP que normalmente van por Wi-Fi / red local. Despliégala en tu propio servidor público antes de vincular.</string>
     <string name="relay_web_new_code">Otro código</string>
     <string name="relay_web_approved">autorizada %1$s</string>

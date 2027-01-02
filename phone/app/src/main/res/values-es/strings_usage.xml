@@ -8,7 +8,7 @@
     <string name="usage_title">Uso de tokens</string>
     <string name="usage_none">Aún nada</string>
     <string name="usage_empty_title">Sin uso en este periodo</string>
-    <string name="usage_empty_body">Pídele algo a Mika y aquí se registrarán los tokens usados.</string>
+    <string name="usage_empty_body">Pídele algo a Galaxy y aquí se registrarán los tokens usados.</string>
     <string name="usage_note">Las cifras son las que informan tus proveedores y se quedan solo en este teléfono.</string>
     <string name="usage_total">Total</string>
     <string name="usage_trend">Tendencia</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="notif_channel_prepare">Thiết lập nền</string>
-    <string name="notif_preparing">Mika đang chuẩn bị</string>
-    <string name="notif_result_title">Kết quả tác vụ của Mika</string>
+    <string name="notif_preparing">Galaxy đang chuẩn bị</string>
+    <string name="notif_result_title">Kết quả tác vụ của Galaxy</string>
     <string name="parallel_needs_14">Thao tác điện thoại cho nhiều tác vụ cùng lúc cần Android 14 trở lên</string>
     <string name="parallel_low_ram">Điện thoại này có ít bộ nhớ, nên mỗi lần chỉ thao tác một ứng dụng</string>
     <string name="skill_suspended">Kỹ năng này gần đây không hoạt động tốt, nên đã bị tạm dừng: %1$s</string>
@@ -21,7 +21,7 @@
     <string name="gate_finish_unknown">Ứng dụng vừa mở cần bạn thao tác trên màn hình. Nhấn Tiếp tục khi xong</string>
     <string name="gate_moved_away">Bạn đã mở ứng dụng này. Nhấn Tiếp tục khi bạn xong</string>
     <string name="gate_moved_away_gave_up">Bạn đã mở ứng dụng này. Không ai nhấn Tiếp tục trong %1$d phút, nên tác vụ đã dừng.</string>
-    <string name="gate_move_back_failed">Không chuyển được ứng dụng trở lại màn hình của Mika. Nhấn Tiếp tục để thử lại</string>
+    <string name="gate_move_back_failed">Không chuyển được ứng dụng trở lại màn hình của Galaxy. Nhấn Tiếp tục để thử lại</string>
     <string name="gate_shell_down">Điều khiển điện thoại đã mất kết nối. Nhấn Tiếp tục khi nó kết nối lại (hoặc sửa trong Cài đặt)</string>
     <plurals name="queue_ahead">
         <item quantity="other">Đang xếp hàng: %1$d tác vụ ở phía trước</item>
@@ -32,18 +32,18 @@
     <string name="task_waiting_display">Đang xếp hàng: bắt đầu sau khi tác vụ khác hoàn thành</string>
     <string name="task_waiting_seat">Đang chờ “%1$s” dùng xong điện thoại</string>
     <string name="task_waiting_seat_other">Đang chờ một tác vụ khác dùng xong điện thoại</string>
-    <string name="task_no_phone_helper">Điều khiển điện thoại chưa sẵn sàng. Hoàn thành “Thiết lập điều khiển điện thoại” trong Mika. Các tác vụ web và tệp không bị ảnh hưởng.</string>
-    <string name="task_no_a11y">Dịch vụ hỗ trợ tiếp cận của Mika đang tắt. Bật Mika trong mục Hỗ trợ tiếp cận trong cài đặt hệ thống.</string>
-    <string name="task_a11y_not_running">Dịch vụ hỗ trợ tiếp cận của Mika đã được bật, nhưng Android chưa kết nối nó. Tắt rồi bật lại Mika trong mục Hỗ trợ tiếp cận trong cài đặt hệ thống. Nếu Android chặn nó, hãy cho phép cài đặt bị hạn chế trong thông tin ứng dụng của Mika trước.</string>
+    <string name="task_no_phone_helper">Điều khiển điện thoại chưa sẵn sàng. Hoàn thành “Thiết lập điều khiển điện thoại” trong Galaxy. Các tác vụ web và tệp không bị ảnh hưởng.</string>
+    <string name="task_no_a11y">Dịch vụ hỗ trợ tiếp cận của Galaxy đang tắt. Bật Galaxy trong mục Hỗ trợ tiếp cận trong cài đặt hệ thống.</string>
+    <string name="task_a11y_not_running">Dịch vụ hỗ trợ tiếp cận của Galaxy đã được bật, nhưng Android chưa kết nối nó. Tắt rồi bật lại Galaxy trong mục Hỗ trợ tiếp cận trong cài đặt hệ thống. Nếu Android chặn nó, hãy cho phép cài đặt bị hạn chế trong thông tin ứng dụng của Galaxy trước.</string>
     <string name="task_error">Lỗi tác vụ: %1$s</string>
-    <string name="task_app_blocked">“%1$s” đang bị tắt, nên Mika không thể đọc hoặc thao tác nó. Cho phép nó trong Cài đặt › Điều khiển điện thoại › Quyền truy cập ứng dụng và thử lại.</string>
+    <string name="task_app_blocked">“%1$s” đang bị tắt, nên Galaxy không thể đọc hoặc thao tác nó. Cho phép nó trong Cài đặt › Điều khiển điện thoại › Quyền truy cập ứng dụng và thử lại.</string>
     <string name="task_app_this_app">Ứng dụng này</string>
-    <string name="task_app_protected">Màn hình này cần bạn tự xử lý; Mika không thể tự động hóa nó.</string>
+    <string name="task_app_protected">Màn hình này cần bạn tự xử lý; Galaxy không thể tự động hóa nó.</string>
     <string name="task_app_unverified">Không xác nhận được ứng dụng nào ở phía trước, nên không làm gì thêm. Thử lại, hoặc mở ứng dụng đích trước.</string>
     <string name="task_condition_interrupted">Kiểm tra điều kiện đã bị gián đoạn</string>
     <string name="task_check_unfinished">Kiểm tra theo lịch chưa hoàn thành: %1$s</string>
     <string name="task_may_make_sound">Ứng dụng này có thể phát âm thanh</string>
-    <string name="task_notif_title">Mika: %1$s</string>
+    <string name="task_notif_title">Galaxy: %1$s</string>
     <plurals name="task_active">
         <item quantity="other">%1$d tác vụ đang chạy</item>
     </plurals>
@@ -57,7 +57,7 @@
     <string name="task_running">Đang chạy</string>
     <string name="chip_thinking">Đang suy nghĩ</string>
     <string name="chip_take_over">Tiếp quản</string>
-    <string name="channel_task_accepted">Mika đang suy nghĩ…</string>
+    <string name="channel_task_accepted">Galaxy đang suy nghĩ…</string>
     <string name="task_step_note">Bước %1$d: %2$s</string>
     <string name="task_wait_unlock">Đang chờ mở khóa</string>
     <string name="task_wait_unlock_body">Sẽ tiếp tục khi bạn mở khóa điện thoại</string>
@@ -66,17 +66,17 @@
     <string name="task_not_done">Tác vụ chưa hoàn thành</string>
     <string name="task_stopped">Tác vụ đã dừng</string>
     <string name="task_stopped_body">Bạn đã dừng tác vụ này</string>
-    <string name="gate_user_on_page">Bạn đang dùng trang này, nên Mika đã tạm dừng</string>
-    <string name="task_no_phone_helper_usb">Trợ thủ điện thoại đã dừng (thường sau khi điện thoại khởi động lại). Mở Mika và chạy lại lệnh khởi động qua USB; bạn có thể sao chép nó trong “Thiết lập điều khiển điện thoại”. Các tác vụ web và tệp không bị ảnh hưởng.</string>
+    <string name="gate_user_on_page">Bạn đang dùng trang này, nên Galaxy đã tạm dừng</string>
+    <string name="task_no_phone_helper_usb">Trợ thủ điện thoại đã dừng (thường sau khi điện thoại khởi động lại). Mở Galaxy và chạy lại lệnh khởi động qua USB; bạn có thể sao chép nó trong “Thiết lập điều khiển điện thoại”. Các tác vụ web và tệp không bị ảnh hưởng.</string>
     <string name="screens_preview">Hiện màn hình trực tiếp</string>
     <string name="screens_hide_preview">Ẩn màn hình trực tiếp</string>
     <string name="screens_waiting">Đang chờ</string>
     <string name="screens_needs_you">Cần bạn</string>
     <string name="trigger_failed_streak">Tác vụ theo lịch đã thất bại %1$d lần liên tiếp</string>
     <string name="trigger_failed_streak_hint">Bạn có thể tạm dừng hoặc thay đổi kế hoạch này trên trang Tác vụ theo lịch.</string>
-    <string name="task_no_phone_helper_shizuku">Điều khiển điện thoại chưa sẵn sàng. Khởi động Shizuku và cấp quyền cho Mika (hoặc kiểm tra Điều khiển điện thoại trong Cài đặt). Các tác vụ web và tệp không bị ảnh hưởng.</string>
+    <string name="task_no_phone_helper_shizuku">Điều khiển điện thoại chưa sẵn sàng. Khởi động Shizuku và cấp quyền cho Galaxy (hoặc kiểm tra Điều khiển điện thoại trong Cài đặt). Các tác vụ web và tệp không bị ảnh hưởng.</string>
     <string name="task_video_submitted">Đã gửi tác vụ video</string>
     <string name="task_video_queued">Tác vụ video đang chờ</string>
     <string name="task_video_running">Đang tạo video…</string>
-    <string name="skill_learned_trial">Mika đã học một kỹ năng, đang dùng thử: %1$s</string>
+    <string name="skill_learned_trial">Galaxy đã học một kỹ năng, đang dùng thử: %1$s</string>
 </resources>

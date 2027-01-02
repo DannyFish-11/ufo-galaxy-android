@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">Kişilik</string>
     <string name="persona_default">Varsayılan</string>
-    <string name="persona_default_sub">Mika\'nın her zamanki sesi</string>
+    <string name="persona_default_sub">Galaxy\'nin her zamanki sesi</string>
     <string name="persona_prompt">Talimatlar</string>
     <string name="persona_prompt_hint">Ton, uzunluk, ifade, biçimlendirme…</string>
     <string name="persona_counter">%1$d karakter</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">Çalışırken her adımın yanındaki satırın ne kadar söylediği.</string>
     <string name="persona_my_style">Benim tarzım</string>
     <string name="persona_adjusted">Ayarlandı</string>
-    <string name="persona_applies_note">Yalnızca Mika\'nın konuşma biçimini değiştirir; bir sonraki mesajdan itibaren geçerlidir.</string>
+    <string name="persona_applies_note">Yalnızca Galaxy\'nin konuşma biçimini değiştirir; bir sonraki mesajdan itibaren geçerlidir.</string>
     <string name="persona_nickname">Takma ad</string>
-    <string name="persona_nickname_about">Mika’nın kendinden söz ederken kullandığı ad. Boş bırakırsanız Mika olur. Uygulamanın adı değişmez.</string>
+    <string name="persona_nickname_about">Galaxy’nin kendinden söz ederken kullandığı ad. Boş bırakırsanız Galaxy olur. Uygulamanın adı değişmez.</string>
     <string name="persona_nickname_invalid">En fazla %1$d karakter: yalnızca harf, rakam ve boşluk.</string>
 </resources>

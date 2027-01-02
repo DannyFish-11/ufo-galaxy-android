@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">مدل تصمیم · Jev</string>
     <string name="jev_enabled">استفاده از مدل تصمیم</string>
-    <string name="jev_privacy">وقتی روشن باشد، درخواست و گفتگوی اخیر شما به این ارائه‌دهنده فرستاده می‌شود. اگر خطا بدهد، Mika به مدل قبلی برمی‌گردد.</string>
+    <string name="jev_privacy">وقتی روشن باشد، درخواست و گفتگوی اخیر شما به این ارائه‌دهنده فرستاده می‌شود. اگر خطا بدهد، Galaxy به مدل قبلی برمی‌گردد.</string>
     <string name="jev_provider">ارائه‌دهنده</string>
     <string name="jev_endpoint">نقطه اتصال</string>
     <string name="jev_model">شناسه مدل</string>

@@ -51,7 +51,7 @@ internal class MiniAppTools(
                 putJsonObject("params") { put("type", "object"); put("description", "With action: the action's filter parameters. With sql: {\"args\": [values for each ?]}.") }
             }, readOnly = true),
         RemoteTool(RUN, "Run one declared action of a mini app, e.g. add a ledger entry. Writes are recorded with source mcp " +
-            "and return an undo number (batch) the user can undo on the phone. Actions that hand a task to Mika are refused here; use mika_run_task.",
+            "and return an undo number (batch) the user can undo on the phone. Actions that hand a task to Galaxy are refused here; use mika_run_task.",
             schema(listOf("id", "action")) {
                 idProp()
                 putJsonObject("action") { put("type", "string"); put("maxLength", MAX_ACTION); put("description", "Name of a declared action, as listed in the app's card.") }

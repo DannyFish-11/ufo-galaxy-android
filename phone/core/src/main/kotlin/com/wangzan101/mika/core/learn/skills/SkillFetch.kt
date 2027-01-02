@@ -73,7 +73,7 @@ class SkillFetch(private val http: OkHttpClient) {
     private fun download(url: String, limit: Long): ByteArray = get(url, null, limit)
 
     private fun get(url: String, accept: String?, limit: Long): ByteArray {
-        val req = Request.Builder().url(url).header("User-Agent", "Mika").apply { accept?.let { header("Accept", it) } }.build()
+        val req = Request.Builder().url(url).header("User-Agent", "Galaxy").apply { accept?.let { header("Accept", it) } }.build()
         return http.newCall(req).execute().use { r ->
             if (!r.isSuccessful) throw IOException("HTTP ${r.code}")
             val src = r.body?.source() ?: throw IOException("empty response")

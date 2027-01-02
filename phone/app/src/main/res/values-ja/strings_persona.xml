@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">ペルソナ</string>
     <string name="persona_default">デフォルト</string>
-    <string name="persona_default_sub">Mika のいつもの話し方</string>
+    <string name="persona_default_sub">Galaxy のいつもの話し方</string>
     <string name="persona_prompt">指示</string>
     <string name="persona_prompt_hint">口調、長さ、言い回し、書式…</string>
     <string name="persona_counter">%1$d 文字</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">作業中、各ステップの横に出る一言の量。</string>
     <string name="persona_my_style">マイスタイル</string>
     <string name="persona_adjusted">調整済み</string>
-    <string name="persona_applies_note">Mika の話し方だけを変えます。次のメッセージから反映されます。</string>
+    <string name="persona_applies_note">Galaxy の話し方だけを変えます。次のメッセージから反映されます。</string>
     <string name="persona_nickname">呼び名</string>
-    <string name="persona_nickname_about">Mika が自分を指すときの名前です。空欄なら Mika のままです。アプリ名は変わりません。</string>
+    <string name="persona_nickname_about">Galaxy が自分を指すときの名前です。空欄なら Galaxy のままです。アプリ名は変わりません。</string>
     <string name="persona_nickname_invalid">%1$d 文字まで。文字・数字・スペースのみ使えます。</string>
 </resources>

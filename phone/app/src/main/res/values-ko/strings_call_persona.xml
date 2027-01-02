@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">통화 페르소나</string>
-    <string name="call_persona_none_sub">Mika의 평소 말투</string>
+    <string name="call_persona_none_sub">Galaxy의 평소 말투</string>
     <string name="call_persona_none">페르소나 사용 안 함</string>
-    <string name="call_persona_intro">중국어 통화에서 Mika가 고른 페르소나로 말하고 허용한 개인 정보를 쓸 수 있습니다. 중국어 통화에만 쓰이며 다른 언어 통화는 바뀌지 않습니다.</string>
-    <string name="call_persona_honest">로봇이냐고 진지하게 물으면 Mika는 AI라고 솔직하게 말합니다.</string>
+    <string name="call_persona_intro">중국어 통화에서 Galaxy가 고른 페르소나로 말하고 허용한 개인 정보를 쓸 수 있습니다. 중국어 통화에만 쓰이며 다른 언어 통화는 바뀌지 않습니다.</string>
+    <string name="call_persona_honest">로봇이냐고 진지하게 물으면 Galaxy는 AI라고 솔직하게 말합니다.</string>
     <string name="call_persona_owner_name">부를 호칭</string>
     <string name="call_persona_owner_name_empty">설정 안 함</string>
     <string name="call_persona_owner_name_note">통화 중 나를 부르는 호칭(예: 성 + 님). 페르소나 카드의 {owner}가 이것으로 바뀝니다.</string>

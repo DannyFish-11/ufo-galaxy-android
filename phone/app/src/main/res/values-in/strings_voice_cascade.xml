@@ -21,7 +21,7 @@
     <string name="call_mode_silence">Kapan selesai bicara</string>
     <string name="call_mode_silence_sub">Diam %1$s dtk berarti selesai</string>
     <string name="call_mode_barge">Berhenti saat dia bicara</string>
-    <string name="call_mode_barge_sub">Jika dia bicara saat Mika bicara, Mika berhenti dan mendengar</string>
+    <string name="call_mode_barge_sub">Jika dia bicara saat Galaxy bicara, Galaxy berhenti dan mendengar</string>
     <string name="call_mode_realtime_model">Model waktu nyata</string>
     <string name="call_mode_realtime_note">Dalam mode waktu nyata, model ini mendengar, berpikir, dan berbicara.</string>
     <string name="voice_vendors_lead">Masukkan kunci sekali per layanan, lalu semua model dengar, bicara, dan waktu nyatanya bisa dipilih.</string>
@@ -53,14 +53,14 @@
     <string name="calls_voice_own_settings_sub">Misalnya model pengenalan telepon 8 kHz atau suara lebih tenang</string>
     <string name="calls_voice_device_warn">Pengenalan bawaan tidak bisa mendengar lawan bicara. Pilih model pengenalan daring untuk panggilan.</string>
     <string name="calls_voice_for_calls">Khusus telepon</string>
-    <string name="voicecall_standard_title">Pilih cara Mika mendengar dan berbicara</string>
+    <string name="voicecall_standard_title">Pilih cara Galaxy mendengar dan berbicara</string>
     <string name="voicecall_standard_body">Panggilan suara: dengar → pikir → bicara. Model pengenalan layanan mendengarmu, model obrolan menjawab, dan model suara membacakannya.</string>
     <string name="call_mode_idle">Tutup otomatis</string>
     <string name="call_mode_idle_minutes">%1$d mnt</string>
     <string name="call_mode_idle_custom">Kustom</string>
     <string name="call_mode_idle_custom_sub">Setelah %1$d mnt sunyi</string>
     <string name="call_mode_idle_never">Tidak pernah</string>
-    <string name="call_mode_idle_note">Menutup panggilan jika tidak ada hal baru selama ini: tidak ada yang bicara atau mengetik dan tidak ada tugas yang berjalan. Mika akan bertanya apakah kamu masih di sana 30 detik sebelumnya.</string>
+    <string name="call_mode_idle_note">Menutup panggilan jika tidak ada hal baru selama ini: tidak ada yang bicara atau mengetik dan tidak ada tugas yang berjalan. Galaxy akan bertanya apakah kamu masih di sana 30 detik sebelumnya.</string>
     <string name="call_mode_idle_dialog_title">Tutup setelah</string>
     <string name="call_mode_idle_dialog_hint">1 sampai 120 menit</string>
     <string name="call_think_backups_badge">+%1$d cadangan</string>
@@ -81,7 +81,7 @@
     <string name="call_think_use_fallback">Gunakan rantai cadangan juga</string>
     <string name="call_think_use_fallback_count">%1$d model cadangan diatur</string>
     <string name="call_think_use_fallback_empty">Belum ada model cadangan</string>
-    <string name="call_think_use_fallback_note">Saat aktif, jika model pilihan gagal, Mika mencoba model cadangannya secara berurutan.</string>
+    <string name="call_think_use_fallback_note">Saat aktif, jika model pilihan gagal, Galaxy mencoba model cadangannya secara berurutan.</string>
     <string name="call_think_manage_models">Kelola di Model</string>
     <string name="call_think_test_section">Verifikasi</string>
     <string name="call_think_test">Uji model</string>

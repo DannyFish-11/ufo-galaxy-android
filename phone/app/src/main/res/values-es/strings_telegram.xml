@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Abrir en Telegram</string>
     <string name="telegram_copy_pair_link">Copiar enlace</string>
     <string name="telegram_pair_failed">Error o tiempo agotado al vincular. Inténtalo de nuevo.</string>
-    <string name="telegram_pair_welcome">¡Conectado con Mika! Ya puedes enviar tareas, preguntas o imágenes aquí.</string>
+    <string name="telegram_pair_welcome">¡Conectado con Galaxy! Ya puedes enviar tareas, preguntas o imágenes aquí.</string>
 
     <string name="telegram_connection">Conexión</string>
     <string name="telegram_receive">Recibir mensajes de Telegram</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Propietario vinculado</string>
     <string name="telegram_test_send">Enviar prueba</string>
     <string name="telegram_open_bot_chat">Abrir chat</string>
-    <string name="telegram_test_message">¡Hola desde Mika! El envío por Telegram funciona correctamente.</string>
+    <string name="telegram_test_message">¡Hola desde Galaxy! El envío por Telegram funciona correctamente.</string>
     <string name="telegram_test_ok">Mensaje de prueba enviado a Telegram</string>
     <string name="telegram_unbind">Desvincular bot</string>
     <string name="telegram_unbind_confirm">¿Eliminar el token guardado y desvincular tu cuenta de Telegram? Puedes volver a vincularla cuando quieras.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Enviar y recibir imágenes</string>
     <string name="telegram_cap_long_replies">Dividir respuestas largas (4096+ caracteres)</string>
     <string name="telegram_cap_phone">Tareas remotas del teléfono</string>
-    <string name="telegram_footer">Chats privados: aquí solo tu cuenta vinculada de Telegram puede hablar con Mika. Los grupos y otras personas se ignoran, salvo que actives Servidores y grupos.</string>
+    <string name="telegram_footer">Chats privados: aquí solo tu cuenta vinculada de Telegram puede hablar con Galaxy. Los grupos y otras personas se ignoran, salvo que actives Servidores y grupos.</string>
 
-    <string name="telegram_notif_title">Mika Telegram activo</string>
+    <string name="telegram_notif_title">Galaxy Telegram activo</string>
     <string name="telegram_notif_body">Escuchando comandos privados de tu cuenta vinculada de Telegram</string>
     <string name="telegram_turn_off">Desactivar</string>
     <string name="telegram_image_receive_failed">No se pudieron recibir las imágenes. No se inició la tarea; reenvía menos imágenes o más pequeñas.</string>

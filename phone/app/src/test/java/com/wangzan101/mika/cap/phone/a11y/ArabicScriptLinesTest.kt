@@ -19,7 +19,7 @@ class ArabicScriptLinesTest {
     @Test
     fun dropsNoiseLowConfidenceAndNonArabicLines() {
         assertEquals(emptyList<ArabicScriptLines.Raw>(), ArabicScriptLines.keep(listOf(
-            raw("5690"), raw("¥ ® ا"), raw("تا"), raw("Mika settings"), raw("سىزگە ياردەم", confidence = 20f),
+            raw("5690"), raw("¥ ® ا"), raw("تا"), raw("Galaxy settings"), raw("سىزگە ياردەم", confidence = 20f),
         )))
     }
 
@@ -28,7 +28,7 @@ class ArabicScriptLinesTest {
         val uyghur = VisibleTextLine("ئىنكاس يېزىپ", listOf(100, 100, 900, 140), 0.9f)
         val garbage = VisibleTextLine("lyl iS", listOf(120, 102, 600, 138))
         val chinese = VisibleTextLine("抖音", listOf(800, 100, 900, 140))
-        val elsewhere = VisibleTextLine("Mika", listOf(400, 20, 600, 60))
+        val elsewhere = VisibleTextLine("Galaxy", listOf(400, 20, 600, 60))
         assertEquals(
             listOf(chinese, elsewhere, uyghur),
             ArabicScriptLines.merge(listOf(garbage, chinese, elsewhere), listOf(uyghur)),

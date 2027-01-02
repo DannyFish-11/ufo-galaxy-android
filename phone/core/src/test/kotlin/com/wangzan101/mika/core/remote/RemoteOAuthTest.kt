@@ -54,7 +54,7 @@ class RemoteOAuthTest {
             "response_type" to "code", "code_challenge" to RemoteOAuth.s256(verifier), "code_challenge_method" to "S256"),
             headers = mapOf("accept-language" to "zh-CN,zh;q=0.9")))!!
         assertEquals(200, page.status)
-        assertTrue(page.body.toString(Charsets.UTF_8).contains("允许「Claude」使用你手机上的 Mika"))
+        assertTrue(page.body.toString(Charsets.UTF_8).contains("允许「Claude」使用你手机上的 Galaxy"))
         assertTrue(page.body.toString(Charsets.UTF_8).contains("<b>claude.ai</b>"))
 
         val shown = oauth.code.value
@@ -140,7 +140,7 @@ class RemoteOAuthTest {
             headers = mapOf("accept-language" to lang)))!!.body.toString(Charsets.UTF_8)
         // 授权码在「让 AI 用 Mika › 接一个新的 AI」里；「连接电脑」这一页 12-16 起不存在了
         val zh = page("zh-CN,zh;q=0.9")
-        assertTrue(zh.contains("设置 › 让 AI 用 Mika › 接一个新的 AI"))
+        assertTrue(zh.contains("设置 › 让 AI 用 Galaxy › 接一个新的 AI"))
         assertFalse(zh.contains("连接电脑"))
         val en = page("en-US,en;q=0.9")
         assertTrue(en.contains("Settings › Use from other AIs › Connect a new AI"))

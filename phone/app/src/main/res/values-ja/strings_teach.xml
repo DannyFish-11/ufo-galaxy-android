@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="teach_title">Mika に教える</string>
-    <string name="teach_menu">Mika に教える</string>
+    <string name="teach_title">Galaxy に教える</string>
+    <string name="teach_menu">Galaxy に教える</string>
     <string name="teach_goal_label">覚えてほしいこと</string>
     <string name="teach_goal_hint">例：毎朝、勤怠アプリで打刻する</string>
     <string name="teach_disclosure">「示範を開始」を押したあと、手順はこの端末だけに残します。モデルが設定されている場合、技能の下書きを作るときに目標と手順の要約（パスワード、確認コード、支払い内容は除く）をそのモデルへ送ります。モデルが無いときは端末上で整理するだけで、送信しません。受け入れるまで技能は使われず、試し実行は成功していません。</string>
@@ -20,21 +20,21 @@
     <string name="teach_draft_failed">下書きを作れませんでした。手順は残っています。</string>
     <string name="teach_no_steps">残った手順はありません。</string>
     <string name="teach_blocked_task">いま学習中のため、このタスクは開始しませんでした。</string>
-    <string name="teach_channel">Mika に教える</string>
+    <string name="teach_channel">Galaxy に教える</string>
     <string name="teach_sensitive_note">機密の入力は保存していません。</string>
-    <string name="teach_notification">Mika は端末を操作していません。</string>
+    <string name="teach_notification">Galaxy は端末を操作していません。</string>
     <string name="teach_no_visible">「学習中」バーを表示できなかったので、記録は始まっていません。通知の許可は不要です。ユーザー補助のオーバーレイが表示でき、一時停止と終了ができる必要があります。</string>
     <string name="teach_watch_lost">「学習中」バーが消えたので、示範を止めました。これ以上は記録しません。</string>
-    <string name="teach_shelf_expand">Mika に教えるを表示</string>
-    <string name="teach_shelf_collapse">Mika に教えるを隠す</string>
+    <string name="teach_shelf_expand">Galaxy に教えるを表示</string>
+    <string name="teach_shelf_collapse">Galaxy に教えるを隠す</string>
     <string name="teach_summarizing">スキルに整理しています…</string>
     <string name="teach_accept">このスキルを受け取る</string>
     <string name="teach_retry">もう一度整理する</string>
     <string name="teach_intro_title">一度教えれば覚えます</string>
-    <string name="teach_intro_body">一度やって見せれば、次から Mika に任せられます</string>
+    <string name="teach_intro_body">一度やって見せれば、次から Galaxy に任せられます</string>
     <string name="teach_disclosure_short">この端末上の操作だけを見ます。パスワード、確認コード、支払い内容は記録しません。</string>
     <string name="teach_summary_ready">まとまりました</string>
-    <string name="teach_summary_head">Mika 自身のやり方でまとめたもので、操作の再生ではありません。</string>
+    <string name="teach_summary_head">Galaxy 自身のやり方でまとめたもので、操作の再生ではありません。</string>
     <string name="teach_folded_n">手だけの手順を %1$d 個省きました</string>
     <string name="teach_basic_note">今回はモデル未接続のため、端末内のルールでまとめました。モデルを設定するとより細かく理解できます。</string>
     <string name="teach_accepted_title">覚えました</string>

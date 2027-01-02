@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">سجّل الدخول في متصفح Mika، ثم انقر على «تم»</string>
-    <string name="web_takeover_waiting">Mika بانتظارك: %1$s</string>
+    <string name="web_takeover_login">سجّل الدخول في متصفح Galaxy، ثم انقر على «تم»</string>
+    <string name="web_takeover_waiting">Galaxy بانتظارك: %1$s</string>
     <string name="web_reason_security">فحص أمني</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">صفحة ويب تعمل في الخلفية</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">تعطّلت الصفحة</string>
     <string name="kept_reason_user">أغلقتها أنت</string>
     <string name="kept_reason_replaced">تم الإبقاء على صفحة أخرى</string>
-    <string name="kept_reason_app_exit">أُغلق Mika</string>
+    <string name="kept_reason_app_exit">أُغلق Galaxy</string>
     <string name="kept_chat_sub">صفحة ويب واحدة تعمل في الخلفية</string>
     <string name="kept_capsule">صفحة تعمل في الخلفية</string>
     <string name="kept_card_title">صفحة في الخلفية</string>

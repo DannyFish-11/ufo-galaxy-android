@@ -13,7 +13,7 @@
     <string name="backup_export_failed">Could not save the backup.</string>
     <string name="backup_export_too_large">The backup is larger than the %1$d MB limit, so it was not saved. Delete conversations or mini apps you no longer need, then try again.</string>
     <string name="backup_import_failed">Could not import this backup.</string>
-    <string name="backup_from_newer_app">This backup comes from a newer version of Mika. Please update Mika before importing it.</string>
+    <string name="backup_from_newer_app">This backup comes from a newer version of Galaxy. Please update Galaxy before importing it.</string>
     <string name="backup_import_too_large">This backup is larger than the %1$d MB limit, so it cannot be imported.</string>
     <string name="backup_import_confirm_title">Replace current data?</string>
     <string name="backup_import_confirm_body">Importing will replace the current data on this device with the contents of the backup.</string>
@@ -23,8 +23,8 @@
     <string name="backup_overwrite">Import and overwrite</string>
     <string name="backup_imported_title">Backup restored</string>
     <string name="backup_imported_body">Restored %1$d files.</string>
-    <string name="backup_after_import_body">Reopen Mika, then re-pair wireless debugging, turn accessibility back on, and finally delete the backup ZIP.</string>
-    <string name="backup_close_app">Close Mika</string>
+    <string name="backup_after_import_body">Reopen Galaxy, then re-pair wireless debugging, turn accessibility back on, and finally delete the backup ZIP.</string>
+    <string name="backup_close_app">Close Galaxy</string>
     <string name="backup_restart_note">Export first, before you uninstall anything: your API keys and channel accounts can only be unlocked by this install.</string>
     <string name="storage_label">Storage</string>
     <string name="storage_measuring">Measuring…</string>
@@ -42,5 +42,5 @@
     <string name="storage_clear_screens_title">Delete all run screenshots?</string>
     <string name="storage_clear_screens_body">The screens saved in run records will be deleted. Events and summaries stay.</string>
     <string name="storage_clear_web_title">Clear web data?</string>
-    <string name="storage_clear_web_body">Clears cookies, site data and cache. This signs you out of every website, including the ones Mika uses for tasks.</string>
+    <string name="storage_clear_web_body">Clears cookies, site data and cache. This signs you out of every website, including the ones Galaxy uses for tasks.</string>
 </resources>

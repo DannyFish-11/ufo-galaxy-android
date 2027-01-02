@@ -84,7 +84,7 @@
     <string name="timeline_exported">사용 기록을 저장했어요</string>
     <string name="timeline_export_failed">사용 기록을 내보내지 못했어요. 기록이 남아 있는지, 저장 위치에 쓸 수 있는지 확인하세요.</string>
     <string name="timeline_export_run">이번 실행 기록 내보내기</string>
-    <string name="timeline_export_run_hint">이번 실행 단계(민감한 정보는 가림), Mika의 최근 경고와 비정상 종료 기록을 zip으로 묶어 공유합니다. 스크린샷은 포함되지 않습니다.</string>
+    <string name="timeline_export_run_hint">이번 실행 단계(민감한 정보는 가림), Galaxy의 최근 경고와 비정상 종료 기록을 zip으로 묶어 공유합니다. 스크린샷은 포함되지 않습니다.</string>
     <string name="timeline_export_run_failed">이번 실행 기록을 내보내지 못했습니다. 기록이 삭제되었을 수 있습니다.</string>
     <string name="timeline_running">실행 중</string>
     <string name="timeline_step_limit">단계</string>

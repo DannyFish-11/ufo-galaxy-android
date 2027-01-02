@@ -2144,7 +2144,7 @@ class ChatViewModelTest {
         val vm = ChatViewModel(backgroundScope, state, stage, actions, store, sharedFiles = files, shownTask = shown, activeConversations = active).also { runCurrent() }
         vm.send("导出表格", ok)
         emit(TaskState.Running(1, "整理"))
-        val f = com.wangzan101.mika.cap.sandbox.SharedFile("表.xlsx", 5000, "Download/Mika/表.xlsx", "content://media/1")
+        val f = com.wangzan101.mika.cap.sandbox.SharedFile("表.xlsx", 5000, "Download/Galaxy/表.xlsx", "content://media/1")
         files.value = listOf(f)
         runCurrent()
         assertEquals(listOf(f), vm.ui.value.exchanges.last().files)
@@ -2482,7 +2482,7 @@ class ChatViewModelTest {
 
     @Test fun suspendedSkillRestoreAndView() = runTest {
         val vm = vmWithHistory()
-        val learned = com.wangzan101.mika.core.learn.skills.SkillNote("Mika 学会了一项技能:发微信", draftId = "d1")
+        val learned = com.wangzan101.mika.core.learn.skills.SkillNote("Galaxy 学会了一项技能:发微信", draftId = "d1")
         val suspended = com.wangzan101.mika.core.learn.skills.SkillNote("这项技能最近不灵,先停用了", suspended = "wechat-msg")
         notesFlow.value = mapOf("r1" to com.wangzan101.mika.memory.RunNotes("c1", "r1", skillNotes = listOf(learned, suspended)))
         runCurrent()
@@ -2534,12 +2534,12 @@ class ChatViewModelTest {
         active.value = listOf("a", "b")
         vm.switchTo("a")
         show("a", TaskState.Running(1, "整理"))
-        val mine = com.wangzan101.mika.cap.sandbox.SharedFile("a.csv", 1, "Download/Mika/a.csv", "content://media/1")
+        val mine = com.wangzan101.mika.cap.sandbox.SharedFile("a.csv", 1, "Download/Galaxy/a.csv", "content://media/1")
         files.value = listOf(mine)
         runCurrent()
         assertEquals(listOf(mine), vm.ui.value.exchanges.last().files)
         show("b", TaskState.Running(1, "查快递"))
-        files.value = listOf(com.wangzan101.mika.cap.sandbox.SharedFile("b.csv", 1, "Download/Mika/b.csv", "content://media/2"))
+        files.value = listOf(com.wangzan101.mika.cap.sandbox.SharedFile("b.csv", 1, "Download/Galaxy/b.csv", "content://media/2"))
         runCurrent()
         assertEquals(listOf(mine), vm.ui.value.exchanges.last().files)
     }
@@ -2635,7 +2635,7 @@ class ChatViewModelTest {
     // 那一问一答的原话、步骤(包括切走期间的)、文件都要在,不能另起一条空原话的
     @Test fun switchingBackRestoresTheRunningExchange() = runTest {
         val runStates = mapOf("a" to MutableStateFlow<TaskState>(TaskState.Running(0, "")), "b" to MutableStateFlow<TaskState>(TaskState.Running(0, "")))
-        val fileA = com.wangzan101.mika.cap.sandbox.SharedFile("a.csv", 1, "Download/Mika/a.csv", "content://media/1")
+        val fileA = com.wangzan101.mika.cap.sandbox.SharedFile("a.csv", 1, "Download/Galaxy/a.csv", "content://media/1")
         val runFiles = mapOf("a" to listOf(fileA), "b" to emptyList())
         val goals = mapOf("a" to "第一个任务", "b" to "第二个任务")
         val files = MutableStateFlow<List<com.wangzan101.mika.cap.sandbox.SharedFile>>(emptyList())
@@ -3082,7 +3082,7 @@ class ChatViewModelTest {
 
     @Test fun quotingFromADifferentSourceReplacesThePendingList() = runTest {
         val vm = vm()
-        vm.quote(QuoteMessage.From.Mika, "Mika 的话")
+        vm.quote(QuoteMessage.From.Mika, "Galaxy 的话")
         vm.quote(QuoteMessage.From.You, "我自己说过的话")
         val q = vm.ui.value.quote!!
         assertEquals(QuoteMessage.From.You, q.from)
@@ -3551,7 +3551,7 @@ class ChatViewModelTest {
         val live = SharedFile("report.md", diskFile.length(), uri = "content://$authority/kept/$kept")
         val missing = SharedFile("lost.pdf", uri = "content://$authority/kept/deleted/3fb01ee9-222e-4e8d-a145-5eb6e6fce2eb/lost.pdf")
         val outside = missing.copy(name = "outside.pdf", uri = missing.uri.replace("lost.pdf", "outside.pdf"))
-        val public = SharedFile("public.txt", 5, "Download/Mika/public.txt", "content://media/external/downloads/42")
+        val public = SharedFile("public.txt", 5, "Download/Galaxy/public.txt", "content://media/external/downloads/42")
         val path = "/workspace/inbox/input.txt"
         val question = com.wangzan101.mika.core.agent.AttachmentLines.compose("二", listOf(path to "8 B"))
         store.append(source, Turn("一", "甲", "succeeded"), listOf(live, missing, public))

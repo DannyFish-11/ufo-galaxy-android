@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">Bahasa</string>
     <string name="language_prompt_title">Bahasa</string>
-    <string name="language_prompt_hint">Pilih bahasa yang digunakan Mika untuk berpikir, narasi langkah, dan menjawab.</string>
+    <string name="language_prompt_hint">Pilih bahasa yang digunakan Galaxy untuk berpikir, narasi langkah, dan menjawab.</string>
     <string name="language_search_hint">Cari bahasa</string>
     <string name="language_prompt_confirm">Konfirmasi</string>
     <string name="language_prompt_dismiss">Nanti saja</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">Lanjutan</string>
     <string name="settings_sandbox">Runtime</string>
     <string name="settings_developer">Opsi developer</string>
-    <string name="settings_about">Tentang Mika</string>
+    <string name="settings_about">Tentang Galaxy</string>
     <string name="pill_unsupported">Tidak didukung</string>
     <string name="pill_available">Siap</string>
     <string name="pill_needs_attention">Perlu perhatian</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">Ikuti tempo umum</string>
     <string name="settings_pace_follow_global_now">Ikuti tempo umum (%1$s)</string>
     <string name="capsule_settings_title">Kapsul mengambang</string>
-    <string name="capsule_settings_background">Beberapa ponsel menutup aplikasi di latar belakang. Jika kapsul menghilang, izinkan Mika berjalan di latar belakang dan mulai otomatis di setelan sistem ponsel Anda.</string>
+    <string name="capsule_settings_background">Beberapa ponsel menutup aplikasi di latar belakang. Jika kapsul menghilang, izinkan Galaxy berjalan di latar belakang dan mulai otomatis di setelan sistem ponsel Anda.</string>
     <string name="capsule_mode_off">Nonaktif</string>
     <string name="capsule_mode_tasks">Saat ada tugas</string>
     <string name="capsule_mode_always">Selalu</string>
     <string name="capsule_mode_off_detail">Hanya notifikasi</string>
     <string name="capsule_mode_tasks_detail">Muncul saat tugas berjalan atau menunggu Anda, dan hilang beberapa detik setelahnya</string>
-    <string name="capsule_mode_always_detail">Menampilkan ikon Mika di layar walau tidak ada tugas</string>
+    <string name="capsule_mode_always_detail">Menampilkan ikon Galaxy di layar walau tidak ada tugas</string>
     <string name="capsule_idle_opacity">Opasitas saat diam</string>
     <string name="capsule_card_size">Ukuran kartu</string>
     <string name="capsule_card_size_small">Kecil</string>
@@ -55,11 +55,11 @@
     <string name="loading">Memuat</string>
     <string name="clear">Hapus</string>
     <string name="net_proxy">Proksi jaringan</string>
-    <string name="net_proxy_hint">Dipakai untuk panggilan model Mika (obrolan, daftar model, masuk dengan akun), unduhan pembaruan di dalam aplikasi, browser bawaan, dan perintah di Runtime selama akses jaringan di sana aktif. Alamat di ponsel ini atau jaringan lokal (localhost, 192.168.x.x, 10.x.x.x, nama yang berakhiran .local) selalu tersambung langsung, jadi model lokal tetap bisa dipakai. Bisa menyertakan user:password@, yang disimpan terenkripsi di ponsel ini. Kosongkan untuk koneksi langsung.</string>
+    <string name="net_proxy_hint">Dipakai untuk panggilan model Galaxy (obrolan, daftar model, masuk dengan akun), unduhan pembaruan di dalam aplikasi, browser bawaan, dan perintah di Runtime selama akses jaringan di sana aktif. Alamat di ponsel ini atau jaringan lokal (localhost, 192.168.x.x, 10.x.x.x, nama yang berakhiran .local) selalu tersambung langsung, jadi model lokal tetap bisa dipakai. Bisa menyertakan user:password@, yang disimpan terenkripsi di ponsel ini. Kosongkan untuk koneksi langsung.</string>
     <string name="net_proxy_summary">Permintaan model, pembaruan, peramban bawaan, dan perintah lingkungan file memakai proxy ini.</string>
     <string name="details">Detail</string>
     <string name="net_proxy_invalid">Tulis sebagai http://host:port (socks5, socks5h, dan https juga bisa), opsional dengan user:password@ sebelum host.</string>
-    <string name="net_proxy_container_only">Proksi https:// hanya dipakai oleh perintah di Runtime; koneksi Mika sendiri tetap langsung. Pakai http:// atau socks5:// agar semuanya lewat proksi.</string>
+    <string name="net_proxy_container_only">Proksi https:// hanya dipakai oleh perintah di Runtime; koneksi Galaxy sendiri tetap langsung. Pakai http:// atau socks5:// agar semuanya lewat proksi.</string>
     <string name="net_proxy_browser_unsupported">WebView di ponsel ini tidak mendukung proksi khusus aplikasi, jadi browser bawaan tersambung langsung.</string>
     <string name="net_proxy_browser_socks_auth">Browser bawaan tidak bisa memakai proksi SOCKS yang memerlukan nama pengguna dan sandi, jadi tersambung langsung.</string>
     <string name="net_proxy_unreachable">Tidak bisa terhubung ke proksi jaringan, atau proksi tidak meneruskan permintaan. Pastikan proksi berjalan dan alamat di Pengaturan › Lanjutan › Proksi jaringan sudah benar.</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">Warna aksen dari gambar</string>
     <string name="skin_accent_follow_sub">Memakai warna utama gambar sebagai ganti warna aksen di atas, jika ada</string>
     <string name="mcp_servers_title">Server MCP</string>
-    <string name="mcp_servers_empty_sub">Tambahkan server MCP eksternal agar Mika dapat memakai alatnya.</string>
+    <string name="mcp_servers_empty_sub">Tambahkan server MCP eksternal agar Galaxy dapat memakai alatnya.</string>
     <string name="mcp_servers_name">Nama</string>
     <string name="mcp_servers_url">URL server</string>
     <string name="mcp_servers_token">Token akses (opsional)</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">Menunggu login di browser…</string>
     <string name="mcp_servers_sign_in_ok">Berhasil masuk. Gunakan Simpan &amp; uji untuk memeriksa alat.</string>
     <string name="mcp_servers_sign_in_failed">Gagal masuk: %1$s</string>
-    <string name="mcp_oauth_page_ok">Berhasil masuk. Anda bisa kembali ke Mika.</string>
-    <string name="mcp_oauth_page_failed">Gagal masuk. Kembali ke Mika dan coba lagi.</string>
+    <string name="mcp_oauth_page_ok">Berhasil masuk. Anda bisa kembali ke Galaxy.</string>
+    <string name="mcp_oauth_page_failed">Gagal masuk. Kembali ke Galaxy dan coba lagi.</string>
     <string name="mcp_servers_run_failed">Server MCP tidak tersedia: %1$s</string>
     <string name="mcp_servers_status_ok">Tersedia · %1$d alat</string>
     <string name="mcp_servers_status_fail">Gagal terhubung: %1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">Lihat alat</string>
     <string name="mcp_connect_data_note">Permintaan dan data Anda dikirim ke layanan ini.</string>
     <string name="mcp_connect_package_title">Perlu mengunduh</string>
-    <string name="mcp_connect_package_body">Untuk menggunakan server ini, Mika akan mengunduh dan menyimpan paket ini di perangkat:\n%1$s %2$s\ndari %3$s</string>
+    <string name="mcp_connect_package_body">Untuk menggunakan server ini, Galaxy akan mengunduh dan menyimpan paket ini di perangkat:\n%1$s %2$s\ndari %3$s</string>
     <string name="mcp_connect_package_confirm">Unduh dan hubungkan</string>
     <string name="mcp_connect_help">Dapatkan kunci API</string>
     <string name="mcp_connect_official">Dokumentasi resmi</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">Hapus token akses tersimpan?</string>
     <string name="mcp_clear_token_body">Menghapus token akses tersimpan untuk server ini dari ponsel ini. Permintaan berikutnya akan terhubung tanpa token.</string>
     <string name="mcp_manage_edit">Edit detail</string>
-    <string name="mcp_manage_delete_note">Menghapus akan menghapus server ini dan kredensial tersimpannya dari Mika. Ini tidak mencabut akses yang Anda berikan di situs resmi layanan.</string>
+    <string name="mcp_manage_delete_note">Menghapus akan menghapus server ini dan kredensial tersimpannya dari Galaxy. Ini tidak mencabut akses yang Anda berikan di situs resmi layanan.</string>
     <string name="mcp_custom_headers">Header permintaan</string>
     <string name="mcp_custom_header_name">Nama header</string>
     <string name="mcp_custom_header_value">Nilai header</string>
@@ -197,7 +197,7 @@
     <string name="settings_search_hint">Cari pengaturan</string>
     <string name="settings_search_empty">Tidak ada pengaturan yang cocok</string>
     <string name="settings_splash_skip">Lewati iklan pembuka</string>
-    <string name="settings_splash_skip_sub">Saat Anda membuka aplikasi, Mika mengetuk «Lewati»</string>
+    <string name="settings_splash_skip_sub">Saat Anda membuka aplikasi, Galaxy mengetuk «Lewati»</string>
     <plurals name="settings_memory_count">
         <item quantity="other">%1$d item</item>
     </plurals>
@@ -208,7 +208,7 @@
     <string name="mcp_servers_added">Ditambahkan · %1$d</string>
     <string name="mcp_catalog_section">Direktori layanan · %1$d</string>
     <string name="mcp_catalog_added">Ditambahkan</string>
-    <string name="settings_sandbox_sub">Tempat Mika memproses file dan menjalankan skrip</string>
+    <string name="settings_sandbox_sub">Tempat Galaxy memproses file dan menjalankan skrip</string>
     <string name="settings_sandbox_aliases">sandbox lingkungan komputasi</string>
     <string name="provider_custom_headers">Header permintaan khusus</string>
     <string name="provider_custom_headers_hint">Gunakan {{apiKey}} dalam nilai untuk menyisipkan kunci API setiap permintaan.</string>

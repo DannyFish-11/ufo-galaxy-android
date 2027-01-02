@@ -22,7 +22,7 @@
     <string name="voice_try_stt">한 문장 말해 보기</string>
     <string name="voice_try_tts">들어 보기</string>
     <string name="voice_try_realtime">연결 테스트</string>
-    <string name="voice_try_sample">안녕하세요, Mika입니다. 음성 테스트입니다.</string>
+    <string name="voice_try_sample">안녕하세요, Galaxy입니다. 음성 테스트입니다.</string>
     <string name="voice_choices_label">선택</string>
     <string name="voice_more_label">더 보기</string>
     <string name="voice_more_services">다른 음성 서비스 연결</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">기본값</string>
     <string name="voice_tts_engine">TTS 엔진</string>
     <string name="voice_engine_default">시스템 기본값</string>
-    <string name="realtime_lead">Mika와 대화하고 언제든 끼어들 수 있습니다. AI 전화도 따로 고르지 않으면 같은 선택을 사용합니다.</string>
+    <string name="realtime_lead">Galaxy와 대화하고 언제든 끼어들 수 있습니다. AI 전화도 따로 고르지 않으면 같은 선택을 사용합니다.</string>
     <string name="realtime_empty">아직 음성 통화 모델이 없습니다</string>
     <string name="realtime_empty_note">아래에서 고르거나 통화를 지원하는 음성 서비스를 연결하세요.</string>
     <string name="realtime_also_used">이 선택을 함께 사용하는 기능</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">통화 음성</string>
     <string name="calls_voice_shared_note">이 목소리는 채팅 음성 통화와 함께 사용됩니다.</string>
     <string name="calls_audio_title">전화 통화 오디오</string>
-    <string name="calls_audio_lead">통화 중 Mika가 어떻게 듣고 말하는지 정합니다. 휴대폰마다 다르니 이 휴대폰에서 되는 방식을 고르세요.</string>
-    <string name="calls_audio_direct_note">Mika가 통화 오디오를 직접 재생하고 녹음합니다. 대부분의 휴대폰에서 작동합니다.</string>
-    <string name="calls_audio_redirect_note">스피커와 마이크를 통해 통화 오디오를 전달합니다. 상대방이 Mika의 목소리를 못 들을 때 시도해 보세요.</string>
+    <string name="calls_audio_lead">통화 중 Galaxy가 어떻게 듣고 말하는지 정합니다. 휴대폰마다 다르니 이 휴대폰에서 되는 방식을 고르세요.</string>
+    <string name="calls_audio_direct_note">Galaxy가 통화 오디오를 직접 재생하고 녹음합니다. 대부분의 휴대폰에서 작동합니다.</string>
+    <string name="calls_audio_redirect_note">스피커와 마이크를 통해 통화 오디오를 전달합니다. 상대방이 Galaxy의 목소리를 못 들을 때 시도해 보세요.</string>
     <string name="voice_audition">%1$s 미리 듣기</string>
-    <string name="voice_fallback_footer_stt">음성 입력이 사용량 제한에 걸리거나 서비스가 과부하이거나 제때 응답하지 않으면 Mika가 같은 녹음을 순서대로 다음 모델에 보냅니다. 말을 마친 뒤 받아쓰는 모델만 백업이 될 수 있습니다.</string>
-    <string name="voice_fallback_footer_tts">소리 내어 읽기가 사용량 제한에 걸리거나 서비스가 과부하이거나 제때 응답하지 않으면 Mika가 재생을 시작하기 전에 순서대로 다음 모델을 시도합니다. 백업은 자체 기본 음성을 사용합니다.</string>
+    <string name="voice_fallback_footer_stt">음성 입력이 사용량 제한에 걸리거나 서비스가 과부하이거나 제때 응답하지 않으면 Galaxy가 같은 녹음을 순서대로 다음 모델에 보냅니다. 말을 마친 뒤 받아쓰는 모델만 백업이 될 수 있습니다.</string>
+    <string name="voice_fallback_footer_tts">소리 내어 읽기가 사용량 제한에 걸리거나 서비스가 과부하이거나 제때 응답하지 않으면 Galaxy가 재생을 시작하기 전에 순서대로 다음 모델을 시도합니다. 백업은 자체 기본 음성을 사용합니다.</string>
     <string name="voice_fallback_pick_title">%1$s 백업</string>
     <string name="voice_fallback_none">아직 백업이 될 수 있는 다른 모델이 없습니다</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

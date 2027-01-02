@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">The model call failed: %1$s</string>
     <string name="task_fail_guard_stop">Stopped safely (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">kept coming back to the same few screens without getting anywhere new</string>
-    <string name="task_fail_guard_unresponsive">the controls on this screen can’t be read and taps and swipes have no effect; this app may not respond to Mika’s automation</string>
+    <string name="task_fail_guard_unresponsive">the controls on this screen can’t be read and taps and swipes have no effect; this app may not respond to Galaxy’s automation</string>
     <string name="task_fail_guard_no_progress">the screen did not change after several actions</string>
     <string name="task_fail_guard_read_loop">the page did not change and repeated reading did not find what was needed</string>
     <string name="task_fail_guard_failures">actions kept failing</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">Model “%1$s” does not exist at this provider. %2$s</string>
     <string name="task_fail_current_model">the current model</string>
     <string name="task_fail_not_available">This account has not enabled or has no access to model “%1$s”. Choose another model in Settings › Model, or enable it in the provider’s console.</string>
-    <string name="task_fail_tools_unsupported">Model “%1$s” does not support tool calls, and Mika needs tools to work. Choose a model that can call tools in Settings › Model.</string>
+    <string name="task_fail_tools_unsupported">Model “%1$s” does not support tool calls, and Galaxy needs tools to work. Choose a model that can call tools in Settings › Model.</string>
     <string name="task_fail_context_too_long">The conversation is longer than the model’s context window. Use a model with a longer context, or split the task into smaller parts.</string>
     <string name="task_fail_content_refused">The model refused to process this content. Adjust the task description or try another model.</string>
     <string name="task_fail_effort_rejected">The model does not accept the selected reasoning effort. The server replied: %1$s. In Settings › Model, set reasoning effort to default or a level the server supports.</string>

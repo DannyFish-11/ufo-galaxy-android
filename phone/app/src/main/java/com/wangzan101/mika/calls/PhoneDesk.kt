@@ -173,8 +173,8 @@ class PhoneDesk(
 
     companion object {
         /** 提示的开头:告诉模型这不是对方说的话,也不要照念。 */
-        const val CUE_MARK = "[Mika 给你的提示，不是对方说的话，不要照念] "
-        const val CUE_MARK_EN = "[Mika hint for you, not spoken by the other party; do not read verbatim] "
+        const val CUE_MARK = "[Galaxy 给你的提示，不是对方说的话，不要照念] "
+        const val CUE_MARK_EN = "[Galaxy hint for you, not spoken by the other party; do not read verbatim] "
         const val OWNER_TASK_PREFIX = "这通电话所属的任务："
         const val OWNER_TASK_PREFIX_EN = "Call task status: "
         const val MAX_QUESTION_CHARS = 300
@@ -254,8 +254,8 @@ class PhoneDesk(
         fun canCue(standard: Boolean, protocol: CallVoiceProtocol): Boolean = standard || protocol == CallVoiceProtocol.OPENAI_REALTIME
 
         /** 能收提示的通话:回复会自己送到。 */
-        const val RELAY_BY_CUE = "主人的回复会以「[Mika 给你的提示…]」开头的提示送到你这里：用你自己的话转告对方，不要照念提示。"
-        const val RELAY_BY_CUE_EN = "The owner's reply will arrive as a hint starting with \"[Mika hint for you...]\"; relay it in your own words without reading the hint verbatim."
+        const val RELAY_BY_CUE = "主人的回复会以「[Galaxy 给你的提示…]」开头的提示送到你这里：用你自己的话转告对方，不要照念提示。"
+        const val RELAY_BY_CUE_EN = "The owner's reply will arrive as a hint starting with \"[Galaxy hint for you...]\"; relay it in your own words without reading the hint verbatim."
 
         /** 收不了提示的通话:回复不会自己到,要再请示一次去取。 */
         const val RELAY_BY_ASKING = "主人的回复不会自己送到你这里：请示之后，对方在等或过一会儿，再调用一次请示主人去取；" +

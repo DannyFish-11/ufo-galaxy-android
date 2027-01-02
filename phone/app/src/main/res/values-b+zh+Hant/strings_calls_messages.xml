@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">請先開啟 AI 電話</string>
     <string name="calls_msg_prepare_when_idle">請在沒有通話時準備 AI 電話</string>
     <string name="calls_msg_companion_unsupported">電話夥伴模式需要 Android 12 以上、主要使用者及電信業者通話功能</string>
-    <string name="calls_msg_allow_phone_permission">請允許 Mika 的電話權限</string>
+    <string name="calls_msg_allow_phone_permission">請允許 Galaxy 的電話權限</string>
     <string name="calls_msg_prepare_busy">Android 正在通話或無法確認空閒，請稍後再準備</string>
-    <string name="calls_msg_connect_helper_first">請先連線 Mika 內建助手</string>
+    <string name="calls_msg_connect_helper_first">請先連線 Galaxy 內建助手</string>
     <string name="calls_msg_turned_off">AI 電話已關閉</string>
     <string name="calls_msg_turned_off_handled_by_system">AI 電話已關閉，電話由系統處理</string>
     <string name="calls_msg_locked_turned_off">AI 電話已關閉，未執行鎖定畫面撥出</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">自動接聽已暫停</string>
     <string name="calls_msg_standby_start_on_calls_page">請在電話頁面啟動背景待命</string>
     <string name="calls_msg_standby_starting">背景待命正在啟動</string>
-    <string name="calls_msg_unobserved_call">Android 正在通話，但 Mika 尚未收到該通話的回呼</string>
+    <string name="calls_msg_unobserved_call">Android 正在通話，但 Galaxy 尚未收到該通話的回呼</string>
     <string name="calls_msg_auto_list_empty">自動接聽名單為空</string>
     <string name="calls_msg_device_audio_not_ready">裝置通話音訊尚未準備好</string>
     <string name="calls_msg_configuring">AI 電話正在設定</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">電話按鍵結果無法回傳，已交還系統</string>
     <string name="calls_msg_session_ended">即時語音工作階段已結束，電話由系統處理</string>
     <string name="calls_msg_connection_lost">即時語音連線已中斷，電話由系統處理</string>
-    <string name="calls_msg_allow_phone_permission_system">請在 Mika 的系統權限中允許電話權限</string>
+    <string name="calls_msg_allow_phone_permission_system">請在 Galaxy 的系統權限中允許電話權限</string>
     <string name="calls_msg_cannot_read_permission">無法讀回電話權限狀態</string>
     <string name="calls_msg_cannot_read_dialer">無法讀回系統預設撥號器</string>
     <string name="calls_msg_cannot_save_permission_restore">無法儲存電話權限還原資訊</string>
-    <string name="calls_msg_system_disallows_manage">此系統不允許 Mika 管理電信業者通話</string>
+    <string name="calls_msg_system_disallows_manage">此系統不允許 Galaxy 管理電信業者通話</string>
     <string name="calls_msg_cannot_save_companion_restore">無法儲存電話夥伴還原資訊</string>
     <string name="calls_msg_companion_rejected">此系統未接受電話夥伴註冊</string>
     <string name="calls_msg_dialer_changed">系統預設撥號器已變更，已停止設定</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android 未確認外撥背景電話服務已啟動，未撥號</string>
     <string name="calls_msg_outgoing_service_unavailable">外撥背景電話服務無法使用，AI 未執行後續操作</string>
     <string name="calls_msg_need_call_notifications">需要開啟 AI 電話通知，才能隨時取消或接手</string>
-    <string name="calls_msg_helper_not_connected">Mika 內建助手未連線</string>
+    <string name="calls_msg_helper_not_connected">Galaxy 內建助手未連線</string>
     <string name="calls_msg_voice_config_unavailable_model">即時語音設定無法使用，請檢查語音模型</string>
     <string name="calls_msg_voice_config_unavailable_reselect">即時語音設定無法使用，請重新選擇</string>
     <string name="calls_msg_voice_credentials_unavailable">即時語音憑證無法使用，請重新儲存</string>

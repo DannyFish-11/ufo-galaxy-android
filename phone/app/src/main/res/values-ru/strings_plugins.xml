@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">Удалить этот плагин и его навыки? Диалоги и память не затрагиваются.</string>
     <string name="plugins_install_failed">Не удалось установить: %1$s</string>
     <string name="plugins_unsupported_in_version">Эта версия поддерживает только плагины с навыками.</string>
-    <string name="plugins_error_too_new">Этому плагину нужна более новая версия Mika.</string>
+    <string name="plugins_error_too_new">Этому плагину нужна более новая версия Galaxy.</string>
     <string name="plugins_error_unsafe">В пакете есть небезопасный путь, установка отклонена.</string>
     <string name="plugins_error_too_large">Пакет слишком большой.</string>
     <string name="plugins_error_missing_manifest">В корне пакета нет manifest.json.</string>
@@ -49,7 +49,7 @@
     <string name="env_vars_overwrite_hint">Переменная с таким именем уже существует и будет заменена.</string>
     <string name="plugins_disclosure_title">Что умеет этот плагин</string>
     <string name="plugins_disclosure_prompt">Переписывает системную подсказку</string>
-    <string name="plugins_disclosure_reads">Его скрипты работают от имени Mika: они могут читать ваши разговоры, память и ключи моделей и менять данные и настройки Mika. Оставляйте его, только если доверяете.</string>
+    <string name="plugins_disclosure_reads">Его скрипты работают от имени Galaxy: они могут читать ваши разговоры, память и ключи моделей и менять данные и настройки Galaxy. Оставляйте его, только если доверяете.</string>
     <string name="plugins_rules">Правила подсказки</string>
     <string name="plugins_rules_view">Просмотр</string>
     <string name="plugins_rules_restore">Восстановить по умолчанию</string>

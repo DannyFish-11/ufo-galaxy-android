@@ -214,7 +214,7 @@ class TakeoverTest {
         // 用户在主屏上点该 App 两次:进一个条目,返回,再进一次
         repeat(2) { i ->
             val target = pollUntil(5_000) { DeviceSupport.userTappable(Display.DEFAULT_DISPLAY, SETTINGS) } ?: error("tap $i: nothing clickable in settings on the main screen; windows: " + mainWindows() + "; clickables: " + DeviceSupport.describeClickables(Display.DEFAULT_DISPLAY, SETTINGS))
-            assertTrue("tap landed on Mika's own window", DeviceSupport.tapAsUser(Display.DEFAULT_DISPLAY, target.centerX(), target.centerY()))
+            assertTrue("tap landed on Galaxy's own window", DeviceSupport.tapAsUser(Display.DEFAULT_DISPLAY, target.centerX(), target.centerY()))
             Thread.sleep(1_000)
             if (i == 0) {
                 sh("input -d ${Display.DEFAULT_DISPLAY} keyevent KEYCODE_BACK")

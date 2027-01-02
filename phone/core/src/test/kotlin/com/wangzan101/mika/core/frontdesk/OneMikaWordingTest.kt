@@ -31,7 +31,7 @@ class OneMikaWordingTest {
     @Test fun replyPromptsSpeakAsOneMika() {
         for (spoken in listOf(false, true)) {
             val prompt = DeskPrompt.user(spoken)
-            assertTrue(prompt.startsWith(if (spoken) LlmBrain.SPOKEN_STYLE else "You are Mika"))
+            assertTrue(prompt.startsWith(if (spoken) LlmBrain.SPOKEN_STYLE else "You are Galaxy"))
             assertNoInsideWords("回话提示词(spoken=$spoken)", withoutTheDontSayRule(prompt))
         }
     }

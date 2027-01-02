@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Telegram\'da Aç</string>
     <string name="telegram_copy_pair_link">Bağlantıyı kopyala</string>
     <string name="telegram_pair_failed">Eşleştirme başarısız oldu veya zaman aşımına uğradı. Tekrar deneyin.</string>
-    <string name="telegram_pair_welcome">Mika\'ya bağlandı! Buraya görev, soru veya görsel gönderebilirsiniz.</string>
+    <string name="telegram_pair_welcome">Galaxy\'ye bağlandı! Buraya görev, soru veya görsel gönderebilirsiniz.</string>
 
     <string name="telegram_connection">Bağlantı</string>
     <string name="telegram_receive">Telegram mesajlarını al</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Eşleştirilmiş sahip</string>
     <string name="telegram_test_send">Test gönder</string>
     <string name="telegram_open_bot_chat">Sohbeti aç</string>
-    <string name="telegram_test_message">Mika\'dan merhaba! Telegram iletimi çalışıyor.</string>
+    <string name="telegram_test_message">Galaxy\'den merhaba! Telegram iletimi çalışıyor.</string>
     <string name="telegram_test_ok">Test mesajı Telegram\'a gönderildi</string>
     <string name="telegram_unbind">Bot bağlantısını kes</string>
     <string name="telegram_unbind_confirm">Kayıtlı bot belirteci kaldırılsın ve Telegram hesabının eşleştirmesi çözülsün mü?</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Görsel gönderme ve alma</string>
     <string name="telegram_cap_long_replies">Uzun yanıtları otomatik bölme (4096+ karakter)</string>
     <string name="telegram_cap_phone">Uzaktan telefon görevleri</string>
-    <string name="telegram_footer">Özel sohbetler: burada Mika ile yalnızca eşleştirilmiş Telegram hesabınız konuşabilir. «Sunucular ve gruplar» açılmadıkça gruplar ve diğer kişiler yok sayılır.</string>
+    <string name="telegram_footer">Özel sohbetler: burada Galaxy ile yalnızca eşleştirilmiş Telegram hesabınız konuşabilir. «Sunucular ve gruplar» açılmadıkça gruplar ve diğer kişiler yok sayılır.</string>
 
-    <string name="telegram_notif_title">Mika Telegram etkin</string>
+    <string name="telegram_notif_title">Galaxy Telegram etkin</string>
     <string name="telegram_notif_body">Eşleştirilmiş Telegram hesabından gelen özel komutlar dinleniyor</string>
     <string name="telegram_turn_off">Kapat</string>
     <string name="telegram_image_receive_failed">Görseller alınamadı. Görev başlatılmadı; lütfen daha az veya daha küçük görsel gönderin.</string>

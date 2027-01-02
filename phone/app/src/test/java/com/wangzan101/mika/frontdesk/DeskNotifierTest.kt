@@ -136,9 +136,9 @@ class DeskNotifierTest {
     @Test fun reportRowCarriesTheTasksLatestFiles() = runBlocking {
         val store = ConversationStore(tmp.newFolder())
         store.append("p", Turn("导出账单和发票", "好的", "desk", deskTasks = listOf("c1", "c2")),
-            listOf(SharedFile("p.txt", 3, "Download/Mika/p.txt", "content://p")))
-        store.append("c1", Turn("导出账单", "导出好了", "succeeded"), listOf(SharedFile("a.xlsx", 1, "Download/Mika/a.xlsx", "content://x")))
-        store.append("c2", Turn("导出发票", "没网", "failed"), listOf(SharedFile("b.pdf", 2, "Download/Mika/b.pdf", "content://y")))
+            listOf(SharedFile("p.txt", 3, "Download/Galaxy/p.txt", "content://p")))
+        store.append("c1", Turn("导出账单", "导出好了", "succeeded"), listOf(SharedFile("a.xlsx", 1, "Download/Galaxy/a.xlsx", "content://x")))
+        store.append("c2", Turn("导出发票", "没网", "failed"), listOf(SharedFile("b.pdf", 2, "Download/Galaxy/b.pdf", "content://y")))
         val notifier = DeskNotifier(store) { }
 
         notifier.record("p", DeskReport(DeskEvent.Succeeded("c1", "导出好了"), "导出账单"))
@@ -152,7 +152,7 @@ class DeskNotifierTest {
     // 任务最近一轮没有导出文件时汇报行不带文件:更早一轮导出的不算。
     @Test fun reportRowHasNoFilesWhenTheLatestTurnExportedNone() = runBlocking {
         val store = ConversationStore(tmp.newFolder())
-        store.append("c1", Turn("导出账单", "导出好了", "succeeded"), listOf(SharedFile("a.xlsx", 1, "Download/Mika/a.xlsx", "content://x")))
+        store.append("c1", Turn("导出账单", "导出好了", "succeeded"), listOf(SharedFile("a.xlsx", 1, "Download/Galaxy/a.xlsx", "content://x")))
         store.append("c1", Turn("账单一共几笔?", "12 笔", "succeeded"))
         DeskNotifier(store) { }.record("p", DeskReport(DeskEvent.Succeeded("c1", "12 笔"), "数账单"))
         val (turn, files) = store.records("p").last()

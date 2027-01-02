@@ -9,7 +9,7 @@
     <string name="skydive_signin_note">No es una API oficial de OpenAI para terceros; puede dejar de funcionar en cualquier momento</string>
     <string name="skydive_signin_failed">No se completó el inicio de sesión</string>
     <string name="skydive_noplan_title">Esta cuenta no puede usar Skydive</string>
-    <string name="skydive_noplan_body">Puede que esta cuenta aún no tenga Skydive o que esta versión de Mika sea demasiado antigua. Actualiza Mika e inténtalo de nuevo, o usa otra cuenta. Con una cuenta Business, elige al iniciar sesión el espacio de trabajo donde tienes un puesto.</string>
+    <string name="skydive_noplan_body">Puede que esta cuenta aún no tenga Skydive o que esta versión de Galaxy sea demasiado antigua. Actualiza Galaxy e inténtalo de nuevo, o usa otra cuenta. Con una cuenta Business, elige al iniciar sesión el espacio de trabajo donde tienes un puesto.</string>
     <string name="skydive_switch_account">Usar otra cuenta</string>
     <string name="skydive_hint">Di o escribe algo. Skydive actúa directamente en esta pantalla.</string>
     <string name="skydive_input">Dile a Skydive qué hacer</string>
@@ -31,7 +31,7 @@
     <string name="skydive_working">Trabajando…</string>
     <string name="skydive_failed">Skydive se desconectó: %1$s</string>
     <string name="skydive_reconnect">Reconectar</string>
-    <string name="skydive_no_phone">El control del teléfono no está configurado, así que Mika no puede abrir su propia pantalla. Configúralo en Ajustes › Control del teléfono.</string>
+    <string name="skydive_no_phone">El control del teléfono no está configurado, así que Galaxy no puede abrir su propia pantalla. Configúralo en Ajustes › Control del teléfono.</string>
     <string name="skydive_unsupported">Este teléfono no puede ejecutar Skydive (necesita un teléfono ARM de 64 bits con codificador de vídeo H.264).</string>
     <string name="skydive_fast">El más rápido</string>
     <string name="skydive_fast_sub">Reacciona más rápido; usa mucha más cuota</string>
@@ -60,7 +60,7 @@
     <string name="skydive_signin_own">Usa tu propia cuenta de ChatGPT</string>
     <string name="skydive_signin_own_eg">Funciona con cuentas Pro, Plus y Business que tengan Skydive</string>
     <string name="skydive_signin_retry">Reintentar</string>
-    <string name="skydive_entry">Usar ChatGPT Skydive en Mika</string>
+    <string name="skydive_entry">Usar ChatGPT Skydive en Galaxy</string>
     <string name="skydive_entry_new">Nuevo</string>
     <string name="skydive_phone_setup">Configurar el control del teléfono</string>
 </resources>

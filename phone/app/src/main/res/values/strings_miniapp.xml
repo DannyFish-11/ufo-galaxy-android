@@ -21,10 +21,10 @@
     <string name="miniapp_ui_undo">Undo this</string>
     <string name="miniapp_ui_undone">Undone</string>
     <string name="miniapp_ui_empty">No data yet</string>
-    <string name="miniapp_ui_by_mika">Added by Mika</string>
+    <string name="miniapp_ui_by_mika">Added by Galaxy</string>
     <string name="miniapp_ui_auto">Added automatically</string>
     <string name="miniapp_ui_imported">Imported</string>
-    <string name="miniapp_ui_asked">Sent to Mika</string>
+    <string name="miniapp_ui_asked">Sent to Galaxy</string>
     <string name="miniapp_ui_load_failed">Couldn\'t load</string>
     <string name="miniapp_ui_failed">Failed</string>
     <string name="miniapp_ui_choose_file">Choose file</string>
@@ -33,19 +33,19 @@
     <string name="miniapp_ui_next_month">Next month</string>
     <string name="miniapp_ui_done">Done</string>
     <string name="miniapp_ui_cannot_run">This phone can\'t run scripts</string>
-    <string name="miniapp_ui_needs_tap">Tap a button to hand this to Mika</string>
+    <string name="miniapp_ui_needs_tap">Tap a button to hand this to Galaxy</string>
     <string name="miniapp_ui_busy">Still working on the last one, try again in a moment</string>
     <string name="miniapp_ui_ai_timeout">No answer in time, please try again</string>
-    <string name="miniapp_ask_mika">Ask Mika</string>
+    <string name="miniapp_ask_mika">Ask Galaxy</string>
     <string name="miniapp_edit">Edit</string>
     <string name="miniapp_ask_about">"About %1$s: "</string>
-    <string name="miniapp_suggestion">Mika suggests: %1$s</string>
+    <string name="miniapp_suggestion">Galaxy suggests: %1$s</string>
     <string name="miniapp_suggestion_yes">OK</string>
     <string name="miniapp_suggestion_no">No thanks</string>
     <string name="miniapp_unavailable">This mini app is no longer available</string>
     <!-- Mini apps: entry points (list page, chat cards, home-screen shortcut, capsule slot). -->
     <string name="miniapp_new">New</string>
-    <string name="miniapp_list_empty">No mini apps yet. Tell Mika what you need and it will build one for you.</string>
+    <string name="miniapp_list_empty">No mini apps yet. Tell Galaxy what you need and it will build one for you.</string>
     <string name="miniapp_new_draft">"Build me a mini app: "</string>
     <string name="miniapp_add_to_home">Add to home screen</string>
     <string name="miniapp_shortcut_failed">Your home screen doesn\'t support adding shortcuts</string>
@@ -96,7 +96,7 @@
     <string name="miniapp_log_empty">No changes recorded yet.</string>
     <string name="miniapp_log_note">The latest 100 changes; the log keeps 30 days.</string>
     <string name="miniapp_log_by_you">You</string>
-    <string name="miniapp_log_by_mika">Mika</string>
+    <string name="miniapp_log_by_mika">Galaxy</string>
     <string name="miniapp_log_by_computer">Computer</string>
     <string name="miniapp_log_by_feed">Data source</string>
     <string name="miniapp_log_by_script">Script</string>
@@ -126,12 +126,12 @@
     <string name="miniapp_import_section_uses">What it can do</string>
     <string name="miniapp_import_use_net">Go online</string>
     <string name="miniapp_import_use_ai">Use AI</string>
-    <string name="miniapp_import_use_task">Hand tasks to Mika</string>
+    <string name="miniapp_import_use_task">Hand tasks to Galaxy</string>
     <string name="miniapp_import_use_script">Run scripts</string>
     <string name="miniapp_import_use_notifications">Read notifications (needs notification access)</string>
     <string name="miniapp_import_uses_none">Only keeps its own data</string>
     <string name="miniapp_import_section_feeds">Data sources (all off until you turn them on)</string>
-    <string name="miniapp_import_section_goals">What it asks Mika to do</string>
+    <string name="miniapp_import_section_goals">What it asks Galaxy to do</string>
     <string name="miniapp_import_section_package">Package</string>
     <string name="miniapp_import_size">Size: %1$s</string>
     <string name="miniapp_import_data_rows">Includes %1$d records</string>
@@ -158,7 +158,7 @@
     <!-- Why a package or its data can't be imported (filled into miniapp_import_unreadable / _data_unusable / _done_data_failed). -->
     <string name="miniapp_import_why_invalid">it isn\'t a valid mini app package</string>
     <string name="miniapp_import_why_too_large">it\'s larger than 5 MB</string>
-    <string name="miniapp_import_why_newer">it was made with a newer version of Mika; update Mika to add it</string>
+    <string name="miniapp_import_why_newer">it was made with a newer version of Galaxy; update Galaxy to add it</string>
     <string name="miniapp_import_why_not_allowed">it can\'t be opened from here</string>
     <string name="miniapp_import_why_read_failed">the file couldn\'t be read</string>
     <string name="miniapp_import_data_why_unreadable">it isn\'t a readable database</string>

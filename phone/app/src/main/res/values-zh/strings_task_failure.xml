@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">模型调用异常：%1$s</string>
     <string name="task_fail_guard_stop">已安全停止（%1$s）：%2$s。</string>
     <string name="task_fail_guard_circling">反复回到同样几个界面，一直没有新进展</string>
-    <string name="task_fail_guard_unresponsive">读不到这个界面的控件，点击和滑动画面也没有反应，该应用可能不响应 Mika 的自动化操作</string>
+    <string name="task_fail_guard_unresponsive">读不到这个界面的控件，点击和滑动画面也没有反应，该应用可能不响应 Galaxy 的自动化操作</string>
     <string name="task_fail_guard_no_progress">操作多次后画面一直没有变化</string>
     <string name="task_fail_guard_read_loop">页面没有变化，反复读也读不出要找的内容</string>
     <string name="task_fail_guard_failures">操作连续失败</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">模型「%1$s」在这个服务商那里不存在。%2$s</string>
     <string name="task_fail_current_model">当前模型</string>
     <string name="task_fail_not_available">模型「%1$s」这个账号没开通或没权限用。去设置 › 模型换一个模型，或到服务商后台开通。</string>
-    <string name="task_fail_tools_unsupported">模型「%1$s」不支持调用工具，Mika 干活要靠工具。去设置 › 模型换一个会调用工具的模型。</string>
+    <string name="task_fail_tools_unsupported">模型「%1$s」不支持调用工具，Galaxy 干活要靠工具。去设置 › 模型换一个会调用工具的模型。</string>
     <string name="task_fail_context_too_long">对话内容超出了模型的上下文长度，请换用上下文更长的模型，或把任务拆小一些。</string>
     <string name="task_fail_content_refused">模型拒绝处理该内容，请调整任务描述或换一个模型。</string>
     <string name="task_fail_effort_rejected">模型不接受所选的思考强度。服务端回复：%1$s。请到设置 › 模型，把思考强度改为默认或服务端支持的档位。</string>

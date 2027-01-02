@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">语言</string>
     <string name="language_prompt_title">语言偏好</string>
-    <string name="language_prompt_hint">选择 Mika 进行思考、执行步骤旁白与回复的语言。</string>
+    <string name="language_prompt_hint">选择 Galaxy 进行思考、执行步骤旁白与回复的语言。</string>
     <string name="language_search_hint">搜索语言</string>
     <string name="language_prompt_confirm">确定</string>
     <string name="language_prompt_dismiss">暂不设置</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">高级</string>
     <string name="settings_sandbox">运行环境</string>
     <string name="settings_developer">开发者选项</string>
-    <string name="settings_about">关于 Mika</string>
+    <string name="settings_about">关于 Galaxy</string>
     <string name="pill_unsupported">不支持</string>
     <string name="pill_available">可用</string>
     <string name="pill_needs_attention">需要处理</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">跟随全局</string>
     <string name="settings_pace_follow_global_now">跟随全局（%1$s）</string>
     <string name="capsule_settings_title">悬浮胶囊</string>
-    <string name="capsule_settings_background">有的手机会关掉后台的 App；胶囊不见了的话，请在系统设置里允许 Mika 后台运行、自启动。</string>
+    <string name="capsule_settings_background">有的手机会关掉后台的 App；胶囊不见了的话，请在系统设置里允许 Galaxy 后台运行、自启动。</string>
     <string name="capsule_mode_off">关闭</string>
     <string name="capsule_mode_tasks">有任务时显示</string>
     <string name="capsule_mode_always">一直显示</string>
     <string name="capsule_mode_off_detail">只用通知</string>
     <string name="capsule_mode_tasks_detail">有任务在跑或等你时出现，做完几秒后消失</string>
-    <string name="capsule_mode_always_detail">没有任务时也留一颗 Mika 图标</string>
+    <string name="capsule_mode_always_detail">没有任务时也留一颗 Galaxy 图标</string>
     <string name="capsule_idle_opacity">静置不透明度</string>
     <string name="capsule_card_size">卡片大小</string>
     <string name="capsule_card_size_small">小</string>
@@ -55,11 +55,11 @@
     <string name="loading">正在读取</string>
     <string name="clear">清除</string>
     <string name="net_proxy">网络代理</string>
-    <string name="net_proxy_hint">Mika 调模型（对话、模型列表、账号登录）、在 App 里下载更新、内置浏览器，以及「运行环境」里的命令（那里允许联网时）都走这个代理。这台手机和局域网里的地址（localhost、192.168.x.x、10.x.x.x、以 .local 结尾的名字）始终直连，本地模型照常能用。可以带「用户:密码@」，加密保存在这台手机上。留空表示直连。</string>
+    <string name="net_proxy_hint">Galaxy 调模型（对话、模型列表、账号登录）、在 App 里下载更新、内置浏览器，以及「运行环境」里的命令（那里允许联网时）都走这个代理。这台手机和局域网里的地址（localhost、192.168.x.x、10.x.x.x、以 .local 结尾的名字）始终直连，本地模型照常能用。可以带「用户:密码@」，加密保存在这台手机上。留空表示直连。</string>
     <string name="net_proxy_summary">模型请求、更新、内置浏览器和文件环境的命令走这个代理</string>
     <string name="details">详情</string>
     <string name="net_proxy_invalid">写成 http://主机:端口 的样子（也可以是 socks5、socks5h、https），主机前面可以带「用户:密码@」。</string>
-    <string name="net_proxy_container_only">https:// 代理只给「运行环境」里的命令用，Mika 自己的连接照旧直连。想全部走代理，请用 http:// 或 socks5://。</string>
+    <string name="net_proxy_container_only">https:// 代理只给「运行环境」里的命令用，Galaxy 自己的连接照旧直连。想全部走代理，请用 http:// 或 socks5://。</string>
     <string name="net_proxy_browser_unsupported">这台手机的 WebView 不支持单独设代理，内置浏览器直连。</string>
     <string name="net_proxy_browser_socks_auth">内置浏览器用不了要账号密码的 SOCKS 代理，它直连。</string>
     <string name="net_proxy_unreachable">连不上网络代理，或代理没有转发这个请求。请检查代理是否开着、设置 › 高级 › 网络代理 里的地址是否正确。</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">强调色跟随图片</string>
     <string name="skin_accent_follow_sub">用图上的主色代替上面选的强调色；图上没有明显颜色时照旧</string>
     <string name="mcp_servers_title">MCP 服务器</string>
-    <string name="mcp_servers_empty_sub">添加外部 MCP 服务器，把它的工具交给 Mika。</string>
+    <string name="mcp_servers_empty_sub">添加外部 MCP 服务器，把它的工具交给 Galaxy。</string>
     <string name="mcp_servers_name">名称</string>
     <string name="mcp_servers_url">服务器地址</string>
     <string name="mcp_servers_token">访问令牌（可选）</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">等待浏览器登录…</string>
     <string name="mcp_servers_sign_in_ok">登录成功。用「保存并测试」检查工具。</string>
     <string name="mcp_servers_sign_in_failed">登录失败：%1$s</string>
-    <string name="mcp_oauth_page_ok">登录成功，可以回到 Mika 了。</string>
-    <string name="mcp_oauth_page_failed">登录失败，请回到 Mika 重试。</string>
+    <string name="mcp_oauth_page_ok">登录成功，可以回到 Galaxy 了。</string>
+    <string name="mcp_oauth_page_failed">登录失败，请回到 Galaxy 重试。</string>
     <string name="mcp_servers_run_failed">MCP 服务器连接失败：%1$s</string>
     <string name="mcp_servers_status_ok">可用 · %1$d 个工具</string>
     <string name="mcp_servers_status_fail">连接失败：%1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">查看工具</string>
     <string name="mcp_connect_data_note">你的请求和数据会发送到该服务。</string>
     <string name="mcp_connect_package_title">需要下载</string>
-    <string name="mcp_connect_package_body">要使用此服务器，Mika 会在设备上下载并缓存该包：\n%1$s %2$s\n来源：%3$s</string>
+    <string name="mcp_connect_package_body">要使用此服务器，Galaxy 会在设备上下载并缓存该包：\n%1$s %2$s\n来源：%3$s</string>
     <string name="mcp_connect_package_confirm">下载并连接</string>
     <string name="mcp_connect_help">获取 API 密钥</string>
     <string name="mcp_connect_official">官方文档</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">清空已保存的访问令牌？</string>
     <string name="mcp_clear_token_body">会从本机移除此服务器已保存的访问令牌。之后的请求将不带令牌连接。</string>
     <string name="mcp_manage_edit">编辑详情</string>
-    <string name="mcp_manage_delete_note">删除会从 Mika 移除该服务器及其保存的凭据，但不会撤销你在该服务官网上授予的访问权限。</string>
+    <string name="mcp_manage_delete_note">删除会从 Galaxy 移除该服务器及其保存的凭据，但不会撤销你在该服务官网上授予的访问权限。</string>
     <string name="mcp_custom_headers">请求头</string>
     <string name="mcp_custom_header_name">请求头名称</string>
     <string name="mcp_custom_header_value">请求头值</string>
@@ -208,7 +208,7 @@
     <string name="mcp_servers_added">已添加 · %1$d</string>
     <string name="mcp_catalog_section">服务目录 · %1$d</string>
     <string name="mcp_catalog_added">已添加</string>
-    <string name="settings_sandbox_sub">Mika 处理文件、跑脚本的地方</string>
+    <string name="settings_sandbox_sub">Galaxy 处理文件、跑脚本的地方</string>
     <string name="settings_sandbox_aliases">沙盒 计算环境 文件与计算环境</string>
     <string name="provider_custom_headers">自定义请求头</string>
     <string name="provider_custom_headers_hint">在值中填入 {{apiKey}}，发送时会替换成这次请求使用的 API Key。</string>

@@ -24,7 +24,7 @@
     <string name="about_follow">X でフォロー</string>
     <string name="about_repo">ソースコード</string>
     <string name="about_guide">使い方</string>
-    <string name="about_data_note">Mika は独自のサーバーを持たず、送った内容はあなたが設定したモデル提供元にだけ届きます</string>
+    <string name="about_data_note">Galaxy は独自のサーバーを持たず、送った内容はあなたが設定したモデル提供元にだけ届きます</string>
     <string name="about_license_link">Apache-2.0 ライセンス</string>
     <string name="about_author">制作: Wang Zan · © 2026</string>
     <string name="about_license_title">Apache-2.0 ライセンス</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">もう一度ダウンロード</string>
     <string name="about_update_cancel">ダウンロードを削除</string>
     <string name="about_update_working">処理中…</string>
-    <string name="about_update_install_hint">ダウンロードが終わったら「アップデートをインストール」をタップし、システムのインストール画面で確認してください。先に Mika に不明なアプリのインストールを許可する必要がある場合があります。</string>
+    <string name="about_update_install_hint">ダウンロードが終わったら「アップデートをインストール」をタップし、システムのインストール画面で確認してください。先に Galaxy に不明なアプリのインストールを許可する必要がある場合があります。</string>
     <string name="about_update_error">ダウンロードまたはインストールが完了しませんでした。しばらくしてからもう一度お試しください。</string>
     <string name="about_update_bad_file">ダウンロードしたパッケージが不完全か、リリースと一致しません。削除しましたので、もう一度ダウンロードしてください。</string>
-    <string name="about_update_not_newer">ダウンロードしたパッケージは、インストール済みの Mika より新しくありません。削除しました。</string>
-    <string name="about_update_bad_signer">このパッケージはインストール済みの Mika と署名が異なるため、上書きできません。削除しました。自分でビルドした Mika の場合は、先にアンインストールしてから公式版をインストールしてください。</string>
+    <string name="about_update_not_newer">ダウンロードしたパッケージは、インストール済みの Galaxy より新しくありません。削除しました。</string>
+    <string name="about_update_bad_signer">このパッケージはインストール済みの Galaxy と署名が異なるため、上書きできません。削除しました。自分でビルドした Galaxy の場合は、先にアンインストールしてから公式版をインストールしてください。</string>
     <string name="about_update_later">あとで</string>
     <string name="about_no_browser">リンクを開けるブラウザがありません</string>
     <string name="about_version">バージョン %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">自動更新</string>
     <string name="about_auto_update_detail">Wi-Fi 接続時にバックグラウンドでダウンロード。インストール前に確認します</string>
     <string name="about_auto_update_disable">自動更新をオフにする</string>
-    <string name="about_auto_update_ready">Mika %1$s ダウンロード済み</string>
-    <string name="about_auto_update_confirm_title">新版の Mika が利用できます</string>
+    <string name="about_auto_update_ready">Galaxy %1$s ダウンロード済み</string>
+    <string name="about_auto_update_confirm_title">新版の Galaxy が利用できます</string>
     <string name="about_auto_update_confirm_detail">今すぐ %1$s をインストールするか、自動更新をオフにして設定から手動で確認できます。</string>
     <string name="about_auto_update_now">今すぐ更新</string>
     <string name="about_mirror_download">ダウンロードにミラーを使う</string>

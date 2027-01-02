@@ -207,7 +207,7 @@ class CapsuleLauncherTest {
             assertEquals(kind.name, "展开看这件事", CapsuleLauncher.tapLabel(kind, noteOpensMika = false))
         }
         // 胶囊上闪着一句、点它打开 Mika 时照旧
-        assertEquals("打开 Mika", CapsuleLauncher.tapLabel(CapsuleKind.Idle, noteOpensMika = true))
+        assertEquals("打开 Galaxy", CapsuleLauncher.tapLabel(CapsuleKind.Idle, noteOpensMika = true))
     }
 
     @Test fun statusLabelReadsTheState() {

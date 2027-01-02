@@ -32,7 +32,7 @@ class ConversationCodecTest {
          "videos":[{"path":"/workspace/out/video/a.mp4","durationMs":3000,"width":30,"height":40,"prompt":"狗","atMs":7}],
          "miniapps":[{"id":"app","name":"记账","batch":2}],
          "skillNotes":[{"text":"学会了","draftId":"d"},{"text":"停用","suspended":"s"}],
-         "files":[{"name":"a.txt","size":3,"savedAs":"Mika/a.txt","uri":"content://a","sha256":"abc"}]},
+         "files":[{"name":"a.txt","size":3,"savedAs":"Galaxy/a.txt","uri":"content://a","sha256":"abc"}]},
         {"userText":"旧记录","status":"failed","files":[{"name":"b.txt"}]},
         {"outcome":"没有 userText 的坏一轮","status":"failed"},
         "不是对象"
@@ -52,7 +52,7 @@ class ConversationCodecTest {
         atMs = 1700000000000, verified = true, remoteTaskId = "rt", outcomeSystemType = "sys",
         deskTasks = listOf("d1"), callId = "c1", edited = true, editHistory = listOf("旧"),
     )
-    private val file = SharedFile("a.txt", 3, "Mika/a.txt", "content://a", "abc")
+    private val file = SharedFile("a.txt", 3, "Galaxy/a.txt", "content://a", "abc")
 
     @Test fun legacyFileReadsThroughTheStore() {
         val dir = tmp.newFolder()

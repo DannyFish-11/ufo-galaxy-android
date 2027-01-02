@@ -27,7 +27,7 @@ class OllamaAndDirectFetchTest {
         try { block(server) } finally { server.shutdown() }
     }
 
-    private val article = "<p>" + "Mika reads pages without opening the browser. ".repeat(10) + "</p>"
+    private val article = "<p>" + "Galaxy reads pages without opening the browser. ".repeat(10) + "</p>"
 
     // ---------- Ollama 搜索 ----------
 
@@ -92,7 +92,7 @@ class OllamaAndDirectFetchTest {
         val page = (result as WebFetchResult.Success).page
         assertEquals("Example", page.title)
         assertTrue(page.text.startsWith("# Heading"))
-        assertTrue(page.text.contains("Mika reads pages"))
+        assertTrue(page.text.contains("Galaxy reads pages"))
         assertTrue(page.text.contains("- First\n- Second"))
         assertFalse(page.text.contains("do not show"))
         assertFalse(page.text.contains("Home"))

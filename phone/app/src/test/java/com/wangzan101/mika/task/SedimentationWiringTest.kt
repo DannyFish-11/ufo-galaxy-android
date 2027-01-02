@@ -95,7 +95,7 @@ class SedimentationWiringTest {
         // 起草好直接收下进试用,结果卡片只说一声
         assertTrue(on.drafts.isEmpty())
         assertNotNull(on.get("send-wechat-message"))
-        assertEquals("Mika 学会了一项技能，先试用：给指定联系人发一条微信消息", notes.skillNotes.single().text)
+        assertEquals("Galaxy 学会了一项技能，先试用：给指定联系人发一条微信消息", notes.skillNotes.single().text)
         assertEquals("draft-1", notes.skillNotes.single().draftId)
     }
 

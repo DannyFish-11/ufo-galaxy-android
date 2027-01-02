@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Mở trong Telegram</string>
     <string name="telegram_copy_pair_link">Sao chép liên kết</string>
     <string name="telegram_pair_failed">Ghép nối thất bại hoặc hết thời gian. Vui lòng thử lại.</string>
-    <string name="telegram_pair_welcome">Đã kết nối với Mika! Hãy gửi tác vụ, câu hỏi hoặc hình ảnh tại đây.</string>
+    <string name="telegram_pair_welcome">Đã kết nối với Galaxy! Hãy gửi tác vụ, câu hỏi hoặc hình ảnh tại đây.</string>
 
     <string name="telegram_connection">Kết nối</string>
     <string name="telegram_receive">Nhận tin nhắn Telegram</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Chủ sở hữu đã ghép nối</string>
     <string name="telegram_test_send">Gửi thử</string>
     <string name="telegram_open_bot_chat">Mở trò chuyện</string>
-    <string name="telegram_test_message">Xin chào từ Mika! Gửi tin qua Telegram đang hoạt động tốt.</string>
+    <string name="telegram_test_message">Xin chào từ Galaxy! Gửi tin qua Telegram đang hoạt động tốt.</string>
     <string name="telegram_test_ok">Đã gửi tin nhắn thử tới Telegram</string>
     <string name="telegram_unbind">Hủy liên kết bot</string>
     <string name="telegram_unbind_confirm">Xóa mã bot đã lưu và hủy ghép nối tài khoản Telegram? Bạn có thể ghép nối lại bất cứ lúc nào.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Gửi &amp; nhận hình ảnh</string>
     <string name="telegram_cap_long_replies">Tự động chia nhỏ phản hồi dài (4096+ ký tự)</string>
     <string name="telegram_cap_phone">Tác vụ điện thoại từ xa</string>
-    <string name="telegram_footer">Trò chuyện riêng: ở đây chỉ tài khoản Telegram đã ghép nối của bạn mới nói chuyện được với Mika. Nhóm chat và người khác bị bỏ qua, trừ khi bạn bật Máy chủ &amp; nhóm.</string>
+    <string name="telegram_footer">Trò chuyện riêng: ở đây chỉ tài khoản Telegram đã ghép nối của bạn mới nói chuyện được với Galaxy. Nhóm chat và người khác bị bỏ qua, trừ khi bạn bật Máy chủ &amp; nhóm.</string>
 
-    <string name="telegram_notif_title">Mika Telegram đang hoạt động</string>
+    <string name="telegram_notif_title">Galaxy Telegram đang hoạt động</string>
     <string name="telegram_notif_body">Đang lắng nghe lệnh riêng từ tài khoản Telegram đã ghép nối</string>
     <string name="telegram_turn_off">Tắt</string>
     <string name="telegram_image_receive_failed">Không nhận được hình ảnh. Tác vụ chưa bắt đầu; vui lòng gửi lại ít ảnh hoặc ảnh nhỏ hơn.</string>

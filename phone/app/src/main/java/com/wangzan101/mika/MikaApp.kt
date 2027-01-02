@@ -280,7 +280,7 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
 
     /** 模型配置与 Key;建出的模型都套上计量,记到 [usage]。 */
     override val providers: ProviderStore by lazy {
-        ProviderStore.create(this, usage, "Mika/${BuildConfig.VERSION_NAME}",
+        ProviderStore.create(this, usage, "Galaxy/${BuildConfig.VERSION_NAME}",
             proactiveUsage = usage::proactiveTokensToday,
             proactiveCalls = usage::proactiveCallsToday,
             externalConfigReferences = {

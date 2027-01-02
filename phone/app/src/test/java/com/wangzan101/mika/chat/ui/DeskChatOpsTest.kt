@@ -1645,7 +1645,7 @@ class DeskChatOpsTest {
                 }
             }
             val specs = DeskTools.specs(DeskToolSet.User).map(LlmBrain::toolSpec)
-            val h = harness(null, brains = { LlmBrain(model, "You are Mika", specs) })
+            val h = harness(null, brains = { LlmBrain(model, "You are Galaxy", specs) })
             h.store.append("other", Turn("prior", "ok", DeskTurn.STATUS))
             h.vm.newConversation()
             val id = requireNotNull(h.vm.ui.value.conversationId)
@@ -1709,7 +1709,7 @@ class DeskChatOpsTest {
             }
         }
         val specs = DeskTools.specs(DeskToolSet.User).map(LlmBrain::toolSpec)
-        val h = harness(null, brains = { LlmBrain(model, "You are Mika", specs) })
+        val h = harness(null, brains = { LlmBrain(model, "You are Galaxy", specs) })
         h.store.append("other", Turn("prior", "ok", DeskTurn.STATUS))
         h.vm.newConversation()
         val id = requireNotNull(h.vm.ui.value.conversationId)
@@ -1936,7 +1936,7 @@ class DeskChatOpsTest {
             }
         }.metered(UsageSource("p1", "Provider", "desk-model", UsagePurpose.Main), UsageSink { _, _ -> })
         val specs = DeskTools.specs(DeskToolSet.User).map(LlmBrain::toolSpec)
-        val h = harness(null, brains = { LlmBrain(model, "You are Mika", specs) })
+        val h = harness(null, brains = { LlmBrain(model, "You are Galaxy", specs) })
         h.vm.pageShown(true)
         h.vm.openConversation("c")
         runCurrent()

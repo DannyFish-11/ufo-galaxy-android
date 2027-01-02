@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">Erro ao chamar o modelo: %1$s</string>
     <string name="task_fail_guard_stop">Parado por segurança (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">voltou repetidamente às mesmas telas sem avançar</string>
-    <string name="task_fail_guard_unresponsive">não é possível ler os controles desta tela e toques e deslizes não têm efeito; este app pode não responder à automação do Mika</string>
+    <string name="task_fail_guard_unresponsive">não é possível ler os controles desta tela e toques e deslizes não têm efeito; este app pode não responder à automação do Galaxy</string>
     <string name="task_fail_guard_no_progress">a tela não mudou após várias ações</string>
     <string name="task_fail_guard_read_loop">a página não mudou e ler de novo não encontrou o que era preciso</string>
     <string name="task_fail_guard_failures">as ações falharam várias vezes seguidas</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">O modelo “%1$s” não existe neste provedor. %2$s</string>
     <string name="task_fail_current_model">o modelo atual</string>
     <string name="task_fail_not_available">Esta conta não ativou ou não tem acesso ao modelo “%1$s”. Escolha outro modelo em Configurações › Modelo ou ative-o no console do provedor.</string>
-    <string name="task_fail_tools_unsupported">O modelo “%1$s” não suporta chamadas de ferramentas, e o Mika precisa de ferramentas para trabalhar. Escolha em Configurações › Modelo um modelo que possa usá-las.</string>
+    <string name="task_fail_tools_unsupported">O modelo “%1$s” não suporta chamadas de ferramentas, e o Galaxy precisa de ferramentas para trabalhar. Escolha em Configurações › Modelo um modelo que possa usá-las.</string>
     <string name="task_fail_context_too_long">A conversa excede a janela de contexto do modelo. Use um modelo com mais contexto ou divida a tarefa em partes menores.</string>
     <string name="task_fail_content_refused">O modelo se recusou a processar este conteúdo. Ajuste a descrição da tarefa ou tente outro modelo.</string>
     <string name="task_fail_effort_rejected">O modelo não aceita o nível de raciocínio escolhido. O servidor respondeu: %1$s. Em Configurações › Modelo, defina o raciocínio como padrão ou um nível suportado pelo servidor.</string>

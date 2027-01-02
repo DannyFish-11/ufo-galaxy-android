@@ -215,6 +215,7 @@ class CrossDeviceTest {
         computer.nextA2A(A2A.Kind.AGENT_INSTALLED)
         val handed = generateSequence { computer.nextA2A(A2A.Kind.CONTEXT_HANDOFF) }.map(computer::dialog).first { it.isNotEmpty() }
         assertEquals(listOf("said offline"), handed)
+        assertEquals(2, phone.connections)
     }
 
     @Test

@@ -105,7 +105,6 @@ internal fun EmptyState(
             ) {
                 ideas.forEach { idea ->
                     IdeaChip(idea) {
-                        idea.promoId?.let { PromoSeen.mark(context, it) }
                         onPick(idea.task)
                     }
                 }

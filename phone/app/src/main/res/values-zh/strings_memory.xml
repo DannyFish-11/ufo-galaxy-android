@@ -32,12 +32,12 @@
     <string name="skill_missing_description">要写一句描述（description）</string>
     <string name="skill_missing_section">要有入口、步骤、容易出错的地方、怎样算办成、什么时候停下交给用户五个小节</string>
     <string name="skill_too_long">技能太长了，最多 4000 字</string>
-    <string name="skill_unknown_tool">里面提到了 Mika 没有的工具</string>
+    <string name="skill_unknown_tool">里面提到了 Galaxy 没有的工具</string>
     <string name="memory_manual">你手写的</string>
     <string name="date_pattern_md">M 月 d 日</string>
     <string name="memory_said_via">你在 %1$s通过%2$s说：『%3$s』</string>
     <string name="memory_said">你在 %1$s说：『%2$s』</string>
-    <string name="memory_inferred">Mika 在 %1$s按你的要求归纳：『%2$s』</string>
+    <string name="memory_inferred">Galaxy 在 %1$s按你的要求归纳：『%2$s』</string>
     <string name="verify_returned">核查退回</string>
     <string name="skills_hide_full">收起全文</string>
     <string name="skills_view_full">看全文</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">导入的</string>
     <string name="skill_builtin_name">和内置技能重名了，改个名字再试。</string>
     <string name="skill_draft_pending">已经有一份同名草稿在等你确认，先处理那份。</string>
-    <string name="skills_teach_sub">你在手机上做一遍，Mika 看着学成技能</string>
+    <string name="skills_teach_sub">你在手机上做一遍，Galaxy 看着学成技能</string>
 </resources>

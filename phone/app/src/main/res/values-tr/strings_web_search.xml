@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">Web araması</string>
-    <string name="web_search_sub">Mika internette arama yapabilir</string>
+    <string name="web_search_sub">Galaxy internette arama yapabilir</string>
     <string name="web_search_sub_google">Gemini ana modelin yerleşik araması</string>
     <string name="web_search_sub_you">Anahtarsız günde 100 ücretsiz arama</string>
     <string name="web_search_sub_key">API anahtarı gerekir</string>

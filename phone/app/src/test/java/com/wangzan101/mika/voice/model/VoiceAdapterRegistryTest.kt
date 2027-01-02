@@ -117,7 +117,7 @@ class VoiceAdapterRegistryTest {
     private val existingAccount = ResolvedAccount.ExistingProvider(
         provider = provider,
         credentials = VoiceCredentials(apiKey = "provider-key"),
-        headers = mapOf("User-Agent" to "Mika/test", "X-Session" to "voice-session"),
+        headers = mapOf("User-Agent" to "Galaxy/test", "X-Session" to "voice-session"),
         keyRevision = 0L,
     )
     private val ownedAccount = ResolvedAccount.VoiceOwned("owned-secret", VoiceCredentials(apiKey = "owned-key"))
@@ -358,7 +358,7 @@ class VoiceAdapterRegistryTest {
             val request = server.takeRequest()
             assertEquals("/v1/audio/speech", request.path)
             assertEquals("Bearer provider-key", request.getHeader("Authorization"))
-            assertEquals("Mika/test", request.getHeader("User-Agent"))
+            assertEquals("Galaxy/test", request.getHeader("User-Agent"))
             assertEquals("voice-session", request.getHeader("X-Session"))
             assertTrue(request.body.readUtf8().contains("\"model\":\"voice-1\""))
         } finally {
@@ -388,7 +388,7 @@ class VoiceAdapterRegistryTest {
             val request = server.takeRequest()
             assertEquals("/v1beta/models/gemini-voice:generateContent", request.path)
             assertEquals("provider-key", request.getHeader("x-goog-api-key"))
-            assertEquals("Mika/test", request.getHeader("User-Agent"))
+            assertEquals("Galaxy/test", request.getHeader("User-Agent"))
             val body = request.body.readUtf8()
             assertTrue(body.contains("\"responseModalities\":[\"AUDIO\"]"))
             assertTrue(body.contains("\"voiceName\":\"Kore\""))

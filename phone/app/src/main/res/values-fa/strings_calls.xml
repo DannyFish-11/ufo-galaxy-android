@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">برای این تماس متن گفتگویی ذخیره نشد.</string>
     <string name="calls_only_list">فقط شماره‌های موجود در فهرست</string>
     <string name="calls_original_transcript">متن گفتگوی تماس</string>
-    <string name="calls_setup_shell">ابتدا دستیار داخلی Mika را متصل کنید.</string>
+    <string name="calls_setup_shell">ابتدا دستیار داخلی Galaxy را متصل کنید.</string>
     <string name="calls_sim_preferred">سیم‌کارت ترجیحی: %1$s</string>
     <string name="calls_sim_unavailable">سیم‌کارت ترجیحی در دسترس نیست. سیم‌کارت دیگری انتخاب کنید.</string>
     <string name="calls_system_active">تماس سیستمی در جریان است</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">هوش مصنوعی متصل شد. هر زمان می‌توانید خودتان تماس را بر عهده بگیرید.</string>
     <string name="calls_only_types">فقط انواع تماس انتخاب‌شده</string>
     <string name="calls_pick_types">دست‌کم یک نوع تماس انتخاب کنید</string>
-    <string name="calls_type_note">Mika از دسترس‌پذیری برای تطبیق برچسب و شمارهٔ برنامهٔ تلفن با تماس ورودی استفاده می‌کند. اگر تطبیق ممکن نباشد، خودتان می‌توانید پاسخ دهید.</string>
+    <string name="calls_type_note">Galaxy از دسترس‌پذیری برای تطبیق برچسب و شمارهٔ برنامهٔ تلفن با تماس ورودی استفاده می‌کند. اگر تطبیق ممکن نباشد، خودتان می‌توانید پاسخ دهید.</string>
     <string name="calls_type_accessibility">باز کردن تنظیمات دسترس‌پذیری</string>
     <string name="calls_type_takeout">ارسال غذا</string>
     <string name="calls_type_parcel">ارسال بسته</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">شرکت‌ها و خدمات مشتریان</string>
     <string name="calls_type_transport">تاکسی و خدمات سفر</string>
     <string name="calls_only_strangers">فقط شماره‌های ذخیره‌نشده</string>
-    <string name="calls_strangers_note">به Mika اجازهٔ خواندن مخاطبان را بدهید. هوش مصنوعی فقط وقتی پاسخ می‌دهد که مطمئن شود شماره ذخیره نشده است. اگر شماره پنهان باشد یا جستجو ناموفق باشد، پاسخ با شماست.</string>
+    <string name="calls_strangers_note">به Galaxy اجازهٔ خواندن مخاطبان را بدهید. هوش مصنوعی فقط وقتی پاسخ می‌دهد که مطمئن شود شماره ذخیره نشده است. اگر شماره پنهان باشد یا جستجو ناموفق باشد، پاسخ با شماست.</string>
     <string name="calls_show_dialpad">نمایش صفحهٔ شماره‌گیری</string>
     <string name="calls_hide_dialpad">پنهان کردن صفحهٔ شماره‌گیری</string>
     <string name="calls_delete_digit">حذف</string>
     <string name="calls_clear_draft">پاک کردن پیش‌نویس</string>
     <string name="calls_reset_history_filters">بازنشانی فیلترها</string>
-    <string name="calls_default_greeting">سلام، من میکا، دستیار تلفنی هوش مصنوعی هستم. پیامی هست که بخواهید برسانم؟</string>
-    <string name="calls_task_greeting">سلام، من میکا، دستیار تلفنی هوش مصنوعی هستم. الان وقت مناسبی برای صحبت است؟</string>
+    <string name="calls_default_greeting">سلام، من گلکسی، دستیار تلفنی هوش مصنوعی هستم. پیامی هست که بخواهید برسانم؟</string>
+    <string name="calls_task_greeting">سلام، من گلکسی، دستیار تلفنی هوش مصنوعی هستم. الان وقت مناسبی برای صحبت است؟</string>
     <string name="calls_closing_line">زمان ما تقریباً به پایان رسیده، همین‌جا تمام می‌کنیم. خداحافظ.</string>
     <string name="calls_audio_probe_ready">مسیر صدا آماده است</string>
     <string name="calls_audio_probe_unavailable">دستیار داخلی نتوانست صدای تماس را تشخیص دهد</string>
-    <string name="calls_audio_needs_shell">صدای تماس باید با دسترسی shell اجرا شود، اما برنامهٔ کمکی با دسترسی root اجرا می‌شود. Shizuku را به‌جای root با اشکال‌زدایی بی‌سیم راه‌اندازی کنید، یا در میکا «روش اتصال» را روی «اشکال‌زدایی بی‌سیم» بگذارید.</string>
+    <string name="calls_audio_needs_shell">صدای تماس باید با دسترسی shell اجرا شود، اما برنامهٔ کمکی با دسترسی root اجرا می‌شود. Shizuku را به‌جای root با اشکال‌زدایی بی‌سیم راه‌اندازی کنید، یا در گلکسی «روش اتصال» را روی «اشکال‌زدایی بی‌سیم» بگذارید.</string>
     <string name="calls_history_summary_updated">خلاصه به‌روزرسانی شد</string>
     <string name="calls_voice_briefing_left_foreground">برنامه از پیش‌زمینه خارج شد، تماس برقرار نشد</string>
     <string name="calls_voice_briefing_greeting">لطفاً بگویید این تماس برای چه کاری است، گوش می‌دهم.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">در گوشی‌های Xiaomi، Redmi و POCO: در تنظیمات برنامه تلفن، ضبط خودکار تماس و دستیار تماس هوش مصنوعی (تماس‌های Xiao Ai) را خاموش کنید.</string>
     <string name="calls_voice_openai_key">کلید API OpenAI</string>
     <string name="calls_audio_check_title">آیا دو طرف صدای هم را شنیدند؟</string>
-    <string name="calls_audio_check_text">در آن تماس هوش مصنوعی، Mika و طرف مقابل صدای هم را شنیدند؟ سابقهٔ تماس نشان می‌دهد چه شنیده شد.</string>
+    <string name="calls_audio_check_text">در آن تماس هوش مصنوعی، Galaxy و طرف مقابل صدای هم را شنیدند؟ سابقهٔ تماس نشان می‌دهد چه شنیده شد.</string>
     <string name="calls_audio_check_ok">بله</string>
     <string name="calls_audio_check_bad">نه</string>
     <string name="calls_audio_check_off">پاسخ خودکار خاموش شد. در «%1$s» روش دیگری را امتحان کنید و دوباره روشنش کنید.</string>
-    <string name="calls_audio_check_note">بعد از اولین تماس هوش مصنوعی، Mika یک بار می‌پرسد آیا دو طرف صدای هم را شنیدند؛ اگر نه، پاسخ خودکار خاموش می‌شود.</string>
+    <string name="calls_audio_check_note">بعد از اولین تماس هوش مصنوعی، Galaxy یک بار می‌پرسد آیا دو طرف صدای هم را شنیدند؛ اگر نه، پاسخ خودکار خاموش می‌شود.</string>
 </resources>

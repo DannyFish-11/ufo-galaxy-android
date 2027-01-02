@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Mika 알림</string>
+    <string name="trigger_reminder">Galaxy 알림</string>
     <string name="trigger_not_started_body">예약 작업을 시작하지 못했어요. 예약 작업 페이지에서 확인하고 다시 실행하세요.</string>
     <string name="trigger_start_failed">시작하지 못했어요</string>
     <string name="trigger_not_started">예약 작업이 시작되지 않았어요</string>
-    <string name="trigger_interrupted_body">예약 작업이 중단되어 결과를 확인할 수 없어요. 실제로 어떻게 됐는지 먼저 확인하세요. Mika는 자동으로 다시 실행하지 않아요.</string>
+    <string name="trigger_interrupted_body">예약 작업이 중단되어 결과를 확인할 수 없어요. 실제로 어떻게 됐는지 먼저 확인하세요. Galaxy는 자동으로 다시 실행하지 않아요.</string>
     <string name="trigger_unconfirmed">예약 작업 결과를 확인해야 해요</string>
     <string name="trigger_alarm_title">예약 작업에는 “알람 및 리마인더” 권한이 필요해요</string>
     <string name="trigger_alarm_body">권한이 없으면 예약 작업이 늦게 실행되거나 실행되지 않을 수 있어요. 여기를 눌러 켜세요.</string>
     <string name="op_failed">문제가 생겼어요</string>
-    <string name="plans_empty">아직 예약 작업이 없어요\n채팅에서 Mika에게 언제 알려 달라고, 또는 언제 무언가를 해 달라고 말해 보세요.</string>
+    <string name="plans_empty">아직 예약 작업이 없어요\n채팅에서 Galaxy에게 언제 알려 달라고, 또는 언제 무언가를 해 달라고 말해 보세요.</string>
     <string name="plans_footer">대화에서 "매일 8시에…", "가격이 내려가면 알려줘"라고 말해도 돼요.</string>
     <string name="plans_open_chat">채팅 열기</string>
     <string name="plans_run_now">지금 실행</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">새 예약 작업</string>
     <string name="plans_task_mode">작업 실행</string>
     <string name="plans_reminder_mode">알림만</string>
-    <string name="plans_content_task">Mika가 무엇을 해야 하나요?</string>
+    <string name="plans_content_task">Galaxy가 무엇을 해야 하나요?</string>
     <string name="plans_content_reminder">알림 내용</string>
     <string name="plans_repeat_interval">간격</string>
     <string name="plans_repeat_weekly">매주</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">조건이 바뀔 때</string>
     <string name="plans_notify_each">매번</string>
     <string name="plans_cooldown_minutes">실행 사이 최소 간격(분, 선택 사항)</string>
-    <string name="plans_when_idle">Mika가 비어 있을 때만 실행</string>
+    <string name="plans_when_idle">Galaxy가 비어 있을 때만 실행</string>
     <string name="plans_execution_window">이 시간대에만 실행</string>
     <string name="plans_window_anytime">언제든지</string>
     <string name="plans_window_off_peak">비혼잡 시간대</string>
@@ -114,8 +114,8 @@
         <item quantity="other">처리할 항목 %1$d개</item>
     </plurals>
     <string name="settings_permissions">권한</string>
-    <string name="perm_intro">Mika가 일하는 데 계속 켜 두어야 하는 시스템 권한입니다. 내장 도우미가 연결되어 있으면 켤 수 있는 것은 Mika가 직접 켭니다.</string>
-    <string name="perm_group_work">Mika 작동에 필요</string>
+    <string name="perm_intro">Galaxy가 일하는 데 계속 켜 두어야 하는 시스템 권한입니다. 내장 도우미가 연결되어 있으면 켤 수 있는 것은 Galaxy가 직접 켭니다.</string>
+    <string name="perm_group_work">Galaxy 작동에 필요</string>
     <string name="perm_group_features">기능에서 사용할 때</string>
     <string name="perm_a11y_sub">화면을 보고 탭해서 이 휴대폰 조작</string>
     <string name="perm_notifications">알림</string>

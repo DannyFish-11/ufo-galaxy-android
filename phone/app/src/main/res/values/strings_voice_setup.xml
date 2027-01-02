@@ -22,7 +22,7 @@
     <string name="voice_try_stt">Say a sentence</string>
     <string name="voice_try_tts">Listen</string>
     <string name="voice_try_realtime">Connect</string>
-    <string name="voice_try_sample">Hi, I\'m Mika. This is a voice test.</string>
+    <string name="voice_try_sample">Hi, I\'m Galaxy. This is a voice test.</string>
     <string name="voice_choices_label">Choose</string>
     <string name="voice_more_label">More options</string>
     <string name="voice_more_services">Connect another voice service</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">Default</string>
     <string name="voice_tts_engine">TTS engine</string>
     <string name="voice_engine_default">System default</string>
-    <string name="realtime_lead">Talk with Mika and interrupt it any time. AI phone calls use the same choice unless they pick their own.</string>
+    <string name="realtime_lead">Talk with Galaxy and interrupt it any time. AI phone calls use the same choice unless they pick their own.</string>
     <string name="realtime_empty">No voice call model yet</string>
     <string name="realtime_empty_note">Pick one below, or connect a voice service that offers calls.</string>
     <string name="realtime_also_used">Also uses this choice</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">Call voice</string>
     <string name="calls_voice_shared_note">This voice is shared with voice calls in chat.</string>
     <string name="calls_audio_title">Phone call audio</string>
-    <string name="calls_audio_lead">How Mika hears and speaks during a phone call. Phones differ, so pick the route that works on this one.</string>
-    <string name="calls_audio_direct_note">Mika plays and records the call audio directly. Works on most phones.</string>
-    <string name="calls_audio_redirect_note">Routes call audio through the speaker and microphone. Try this if the other side cannot hear Mika.</string>
+    <string name="calls_audio_lead">How Galaxy hears and speaks during a phone call. Phones differ, so pick the route that works on this one.</string>
+    <string name="calls_audio_direct_note">Galaxy plays and records the call audio directly. Works on most phones.</string>
+    <string name="calls_audio_redirect_note">Routes call audio through the speaker and microphone. Try this if the other side cannot hear Galaxy.</string>
     <string name="voice_audition">Listen to %1$s</string>
-    <string name="voice_fallback_footer_stt">If voice input is rate-limited, the service is overloaded or it doesn\'t answer in time, Mika sends the same recording to the next model in order. Only models that transcribe after you finish speaking can be backups.</string>
-    <string name="voice_fallback_footer_tts">If reading aloud is rate-limited, the service is overloaded or it doesn\'t answer in time, Mika tries the next model in order before playback starts. Backups use their own default voice.</string>
+    <string name="voice_fallback_footer_stt">If voice input is rate-limited, the service is overloaded or it doesn\'t answer in time, Galaxy sends the same recording to the next model in order. Only models that transcribe after you finish speaking can be backups.</string>
+    <string name="voice_fallback_footer_tts">If reading aloud is rate-limited, the service is overloaded or it doesn\'t answer in time, Galaxy tries the next model in order before playback starts. Backups use their own default voice.</string>
     <string name="voice_fallback_pick_title">Backup for %1$s</string>
     <string name="voice_fallback_none">No other model can be a backup yet</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

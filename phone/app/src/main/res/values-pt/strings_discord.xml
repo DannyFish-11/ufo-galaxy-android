@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Controle a Mika por DM privada com seu próprio bot</string>
+    <string name="discord_entry_subtitle">Controle o Galaxy por DM privada com seu próprio bot</string>
     <string name="discord_entry_unbound">Desconectado</string>
     <string name="discord_entry_paused">Pausado</string>
     <string name="discord_entry_connected">Conectado</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">Abrir DM do bot</string>
     <string name="discord_waiting_pair">Aguardando sua DM de pareamento…</string>
     <string name="discord_change_token">Usar outro token</string>
-    <string name="discord_pair_confirmed_reply">Pareado com a Mika! Agora você pode enviar tarefas e imagens nesta DM.</string>
+    <string name="discord_pair_confirmed_reply">Pareado com o Galaxy! Agora você pode enviar tarefas e imagens nesta DM.</string>
     <string name="discord_pair_success">Bot do Discord pareado</string>
     <string name="discord_status_connected">Conectado</string>
     <string name="discord_status_connected_detail">Aguardando suas DMs privadas como %1$s.</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">Ações</string>
     <string name="discord_send_test">Enviar mensagem de teste</string>
     <string name="discord_sending_test">Enviando teste…</string>
-    <string name="discord_test_message">Olá da Mika! Seu canal do Discord está conectado e pronto.</string>
+    <string name="discord_test_message">Olá do Galaxy! Seu canal do Discord está conectado e pronto.</string>
     <string name="discord_test_sent">Mensagem de teste enviada</string>
     <string name="discord_test_failed">Falha ao enviar mensagem de teste</string>
     <string name="discord_unbind">Desvincular bot do Discord</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">Respostas longas (divisão auto)</string>
     <string name="discord_cap_phone">Tarefas remotas no celular</string>
     <string name="discord_supported">Compatível</string>
-    <string name="discord_footer">DMs privadas: aqui só sua conta pareada do Discord pode falar com a Mika. Canais de servidor e outras pessoas são ignorados, a menos que você ligue Servidores e grupos. O token do bot fica salvo com segurança no celular.</string>
+    <string name="discord_footer">DMs privadas: aqui só sua conta pareada do Discord pode falar com o Galaxy. Canais de servidor e outras pessoas são ignorados, a menos que você ligue Servidores e grupos. O token do bot fica salvo com segurança no celular.</string>
     <string name="discord_group_step1_title">1. Adicione o bot ao servidor</string>
     <string name="discord_group_step1_sub">Se ele ainda não estiver lá, use o mesmo link Adicionar bot do pareamento e escolha esse servidor.</string>
     <string name="discord_group_step2_title">2. Deixe-o ler e escrever no canal</string>
     <string name="discord_group_step2_sub">A maioria dos servidores já permite; se não, altere em configurações do canal → Permissões.</string>
     <string name="discord_group_step3_title">3. Mencione o bot</string>
-    <string name="discord_group_step3_sub">Nesse canal, escreva @seu_bot e o que precisa. A Mika responde no canal.</string>
+    <string name="discord_group_step3_sub">Nesse canal, escreva @seu_bot e o que precisa. O Galaxy responde no canal.</string>
 </resources>

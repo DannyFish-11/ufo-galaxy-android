@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">こんにちは、Mika です</string>
+    <string name="welcome_title">こんにちは、Galaxy です</string>
     <string name="welcome_lead">スマホの中のあなた専用アシスタントです。\nやってほしいことを伝えてください。バックグラウンドで片付けます。</string>
     <string name="welcome_note">すぐに始められます。モデル、パソコン、スマホの操作は、今でも後でも設定できます。</string>
     <string name="welcome_start">はじめる</string>
@@ -16,7 +16,7 @@
     <string name="hide">非表示</string>
     <string name="show">表示</string>
     <string name="model_setup_title">モデルを設定</string>
-    <string name="model_setup_lead">Mika は、あなたが用意したモデルのサービスで考えます。まずプロバイダーを接続してください。接続するとメインモデルが自動で選ばれます。</string>
+    <string name="model_setup_lead">Galaxy は、あなたが用意したモデルのサービスで考えます。まずプロバイダーを接続してください。接続するとメインモデルが自動で選ばれます。</string>
     <string name="model_setup_optional">任意です。スキップして、後で設定から設定できます。より高い性能がほしいときは、自分のモデルプロバイダーを接続してください。接続するとメインモデルが自動で選ばれます。</string>
     <string name="model_setup_onboarding_note">必須なのはメインモデルだけです。ビジョンモデルはあとで大丈夫です。</string>
     <string name="model_kind">API の種類</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">例: deepseek-chat</string>
     <string name="model_example_grok">例: grok-4</string>
     <string name="model_probe_not_found">モデル「%1$s」は存在しません。プロバイダーのドキュメントにある完全なモデル ID を入力してください(%2$s)。</string>
-    <string name="model_probe_no_tools_pick">%1$s はツールを呼び出しませんでした。Mika がタスクをこなすには、ツールを呼び出せるモデルが必要です。別のメインモデルを選んでください。</string>
+    <string name="model_probe_no_tools_pick">%1$s はツールを呼び出しませんでした。Galaxy がタスクをこなすには、ツールを呼び出せるモデルが必要です。別のメインモデルを選んでください。</string>
     <string name="model_preset_match">これは %1$s の公式のアドレスです。プリセットを使うと、アドレスとインターフェースの種類が自動で入力されます。</string>
     <string name="model_preset_kind_mismatch">インターフェースの種類も合っていません: %1$s は %2$s インターフェースを使いますが、%3$s が選ばれています。</string>
     <string name="model_use_preset">%1$s のプリセットを使う</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">バックアップ #%1$d</string>
     <string name="model_fallback_add_first">バックアップモデルを追加</string>
     <string name="model_fallback_add_another">さらにバックアップモデルを追加 (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">%1$s がレート制限やクォータに達した場合、Mika は自動的に順次バックアップモデルへ切り替え、タスクを中断なく完了させます。</string>
+    <string name="model_fallback_footer_note">%1$s がレート制限やクォータに達した場合、Galaxy は自動的に順次バックアップモデルへ切り替え、タスクを中断なく完了させます。</string>
     <string name="model_fallback_collapse_hint">フェイルオーバーチェーン展開中 · タップして折りたたむ</string>
     <string name="model_keys_title">API キー</string>
     <string name="model_keys_pool_one">API キープール · 1 件</string>

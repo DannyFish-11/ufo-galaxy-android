@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">Persona</string>
     <string name="persona_default">Default</string>
-    <string name="persona_default_sub">Mika’s usual voice</string>
+    <string name="persona_default_sub">Galaxy’s usual voice</string>
     <string name="persona_prompt">Instructions</string>
     <string name="persona_prompt_hint">Tone, length, phrasing, formatting…</string>
     <string name="persona_counter">%1$d characters</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">How much the line next to each step says while it works.</string>
     <string name="persona_my_style">My style</string>
     <string name="persona_adjusted">Adjusted</string>
-    <string name="persona_applies_note">Only changes how Mika talks; applies from the next message.</string>
+    <string name="persona_applies_note">Only changes how Galaxy talks; applies from the next message.</string>
     <string name="persona_nickname">Nickname</string>
-    <string name="persona_nickname_about">The name Mika uses for itself. Leave empty for Mika. The app is still called Mika.</string>
+    <string name="persona_nickname_about">The name Galaxy uses for itself. Leave empty for Galaxy. The app is still called Galaxy.</string>
     <string name="persona_nickname_invalid">Up to %1$d characters: letters, digits and spaces only.</string>
 </resources>

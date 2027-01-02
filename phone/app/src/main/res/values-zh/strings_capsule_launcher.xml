@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">展开入口</string>
     <string name="capsule_arc_new_chat">新对话</string>
     <string name="capsule_arc_voice_call">语音通话</string>
-    <string name="capsule_arc_teach">教 Mika</string>
-    <string name="capsule_arc_open_mika">打开 Mika</string>
+    <string name="capsule_arc_teach">教 Galaxy</string>
+    <string name="capsule_arc_open_mika">打开 Galaxy</string>
     <string name="capsule_arc_progress">看进度 · %1$s</string>
     <string name="capsule_arc_result">看结果 · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">看进度</string>
@@ -20,14 +20,14 @@
     <string name="capsule_arc_saved_send">直接发</string>
     <string name="capsule_arc_saved_fill">先填再发</string>
     <string name="capsule_arc_saved_empty">还没有常用任务</string>
-    <string name="capsule_arc_saved_add">去 Mika 里添加</string>
+    <string name="capsule_arc_saved_add">去 Galaxy 里添加</string>
     <string name="capsule_arc_talk_foot">说完自动发出，点胶囊马上发出</string>
     <string name="capsule_entries_title">点开胶囊后的入口</string>
     <string name="capsule_entries_auto">自动出现</string>
     <string name="capsule_entries_status">看进度 / 看结果</string>
     <string name="capsule_entries_status_detail">有任务在进行或刚办完时，出现在最上面</string>
     <string name="capsule_entries_hide_detail">一直在最下面</string>
-    <string name="capsule_entries_auto_foot">这两个由 Mika 按情况摆上，不能换也不能删。</string>
+    <string name="capsule_entries_auto_foot">这两个由 Galaxy 按情况摆上，不能换也不能删。</string>
     <string name="capsule_entries_fixed">固定四个</string>
     <string name="capsule_entries_fixed_foot">点一行换成别的入口；按住把手上下拖动，调整顺序。</string>
     <string name="capsule_entries_swap">把「%1$s」换成</string>

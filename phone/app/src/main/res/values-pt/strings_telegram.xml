@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Abrir no Telegram</string>
     <string name="telegram_copy_pair_link">Copiar link</string>
     <string name="telegram_pair_failed">Falha ou tempo esgotado ao parear. Tente novamente.</string>
-    <string name="telegram_pair_welcome">Conectado à Mika! Envie qualquer tarefa, pergunta ou imagem aqui.</string>
+    <string name="telegram_pair_welcome">Conectado ao Galaxy! Envie qualquer tarefa, pergunta ou imagem aqui.</string>
 
     <string name="telegram_connection">Conexão</string>
     <string name="telegram_receive">Receber mensagens do Telegram</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Dono pareado</string>
     <string name="telegram_test_send">Enviar teste</string>
     <string name="telegram_open_bot_chat">Abrir chat</string>
-    <string name="telegram_test_message">Olá da Mika! O envio pelo Telegram está funcionando.</string>
+    <string name="telegram_test_message">Olá do Galaxy! O envio pelo Telegram está funcionando.</string>
     <string name="telegram_test_ok">Mensagem de teste enviada para o Telegram</string>
     <string name="telegram_unbind">Desvincular bot</string>
     <string name="telegram_unbind_confirm">Remover o token salvo e desvincular sua conta do Telegram? Você pode parear novamente quando quiser.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Enviar e receber imagens</string>
     <string name="telegram_cap_long_replies">Dividir respostas longas (4096+ caracteres)</string>
     <string name="telegram_cap_phone">Tarefas remotas no celular</string>
-    <string name="telegram_footer">Chats privados: aqui só sua conta pareada do Telegram pode falar com a Mika. Grupos e outras pessoas são ignorados, a menos que você ligue Servidores e grupos.</string>
+    <string name="telegram_footer">Chats privados: aqui só sua conta pareada do Telegram pode falar com o Galaxy. Grupos e outras pessoas são ignorados, a menos que você ligue Servidores e grupos.</string>
 
-    <string name="telegram_notif_title">Mika Telegram ativo</string>
+    <string name="telegram_notif_title">Galaxy Telegram ativo</string>
     <string name="telegram_notif_body">Ouvindo comandos privados da sua conta pareada do Telegram</string>
     <string name="telegram_turn_off">Desativar</string>
     <string name="telegram_image_receive_failed">Não foi possível receber as imagens. Nenhuma tarefa foi iniciada; reenvie menos imagens ou menores.</string>

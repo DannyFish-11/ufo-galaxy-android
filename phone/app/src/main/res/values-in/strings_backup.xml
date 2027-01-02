@@ -12,7 +12,7 @@
     <string name="backup_export_failed">Tidak dapat menyimpan cadangan.</string>
     <string name="backup_export_too_large">Cadangan melebihi batas %1$d MB sehingga tidak disimpan. Hapus percakapan atau aplikasi mini yang tidak lagi Anda perlukan, lalu coba lagi.</string>
     <string name="backup_import_failed">Tidak dapat mengimpor cadangan ini.</string>
-    <string name="backup_from_newer_app">Cadangan ini berasal dari versi Mika yang lebih baru. Perbarui Mika terlebih dahulu sebelum mengimpor.</string>
+    <string name="backup_from_newer_app">Cadangan ini berasal dari versi Galaxy yang lebih baru. Perbarui Galaxy terlebih dahulu sebelum mengimpor.</string>
     <string name="backup_import_too_large">Cadangan ini melebihi batas %1$d MB sehingga tidak dapat diimpor.</string>
     <string name="backup_import_confirm_title">Ganti data saat ini?</string>
     <string name="backup_import_confirm_body">Impor akan mengganti data saat ini di perangkat ini dengan isi cadangan.</string>
@@ -22,8 +22,8 @@
     <string name="backup_overwrite">Impor dan timpa</string>
     <string name="backup_imported_title">Cadangan dipulihkan</string>
     <string name="backup_imported_body">%1$d file dipulihkan.</string>
-    <string name="backup_after_import_body">Buka lagi Mika, lalu pasangkan ulang debugging nirkabel, nyalakan lagi aksesibilitas, dan terakhir hapus ZIP cadangan.</string>
-    <string name="backup_close_app">Tutup Mika</string>
+    <string name="backup_after_import_body">Buka lagi Galaxy, lalu pasangkan ulang debugging nirkabel, nyalakan lagi aksesibilitas, dan terakhir hapus ZIP cadangan.</string>
+    <string name="backup_close_app">Tutup Galaxy</string>
     <string name="backup_restart_note">Ekspor dulu sebelum menghapus apa pun: kunci API dan akun kanal hanya bisa dibuka oleh instalasi ini.</string>
     <string name="storage_label">Penyimpanan</string>
     <string name="storage_measuring">Menghitung…</string>
@@ -41,5 +41,5 @@
     <string name="storage_clear_screens_title">Hapus semua tangkapan layar eksekusi?</string>
     <string name="storage_clear_screens_body">Layar yang tersimpan di catatan eksekusi akan dihapus. Peristiwa dan ringkasan tetap ada.</string>
     <string name="storage_clear_web_title">Hapus data web?</string>
-    <string name="storage_clear_web_body">Menghapus cookie, data situs, dan cache. Anda akan keluar dari semua situs, termasuk yang dipakai Mika untuk tugas.</string>
+    <string name="storage_clear_web_body">Menghapus cookie, data situs, dan cache. Anda akan keluar dari semua situs, termasuk yang dipakai Galaxy untuk tugas.</string>
 </resources>

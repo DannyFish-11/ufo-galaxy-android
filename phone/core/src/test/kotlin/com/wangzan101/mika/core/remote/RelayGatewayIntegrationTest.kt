@@ -140,7 +140,7 @@ class RelayGatewayIntegrationTest {
                 "code_challenge" to RemoteOAuth.s256(verifier), "code_challenge_method" to "S256", "state" to "s1")
             val query = auth.joinToString("&") { (k, v) -> "$k=${java.net.URLEncoder.encode(v, Charsets.UTF_8)}" }
             val page = get("/oauth/authorize?$query", "zh-CN")
-            assertEquals(200, page.first); assertTrue(page.third, page.third.contains("允许「Claude」使用你手机上的 Mika"))
+            assertEquals(200, page.first); assertTrue(page.third, page.third.contains("允许「Claude」使用你手机上的 Galaxy"))
             assertTrue(page.second["Content-Security-Policy"]!!.contains("form-action 'self' https:"))
             val approve = FormBody.Builder().apply { auth.forEach { (k, v) -> add(k, v) } }.add("code", oauth.code.value).add("action", "allow").build()
             val location = noRedirect.newCall(Request.Builder().url("$base/oauth/authorize").header("Origin", base).post(approve).build()).execute()

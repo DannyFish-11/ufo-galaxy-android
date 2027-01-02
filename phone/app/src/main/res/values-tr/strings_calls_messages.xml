@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">Önce yapay zeka aramalarını açın</string>
     <string name="calls_msg_prepare_when_idle">Yapay zeka aramalarını, devam eden arama yokken hazırlayın</string>
     <string name="calls_msg_companion_unsupported">Telefon eşlikçisi modu Android 12 veya üstü, birincil kullanıcı ve operatör aramaları gerektirir</string>
-    <string name="calls_msg_allow_phone_permission">Mika\'nın telefon iznine izin verin</string>
+    <string name="calls_msg_allow_phone_permission">Galaxy\'nin telefon iznine izin verin</string>
     <string name="calls_msg_prepare_busy">Android bir aramada veya boşta olduğu doğrulanamıyor; daha sonra tekrar hazırlayın</string>
-    <string name="calls_msg_connect_helper_first">Önce Mika\'nın yerleşik yardımcısını bağlayın</string>
+    <string name="calls_msg_connect_helper_first">Önce Galaxy\'nin yerleşik yardımcısını bağlayın</string>
     <string name="calls_msg_turned_off">Yapay zeka aramaları kapalı</string>
     <string name="calls_msg_turned_off_handled_by_system">Yapay zeka aramaları kapatıldı; aramayı sistem yürütüyor</string>
     <string name="calls_msg_locked_turned_off">Yapay zeka aramaları kapatıldı; kilitli ekran araması yapılmadı</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">Otomatik yanıt duraklatıldı</string>
     <string name="calls_msg_standby_start_on_calls_page">Bekleme modunu Aramalar sayfasında başlatın</string>
     <string name="calls_msg_standby_starting">Bekleme modu başlatılıyor</string>
-    <string name="calls_msg_unobserved_call">Android bir aramada, ancak Mika henüz bu aramanın geri çağrısını almadı</string>
+    <string name="calls_msg_unobserved_call">Android bir aramada, ancak Galaxy henüz bu aramanın geri çağrısını almadı</string>
     <string name="calls_msg_auto_list_empty">Otomatik yanıt listesi boş</string>
     <string name="calls_msg_device_audio_not_ready">Cihazın arama sesi henüz hazır değil</string>
     <string name="calls_msg_configuring">Yapay zeka aramaları ayarlanıyor</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">Tuş takımı sonucu geri iletilemedi; sisteme geri verildi</string>
     <string name="calls_msg_session_ended">Gerçek zamanlı ses oturumu sona erdi; aramayı sistem yürütüyor</string>
     <string name="calls_msg_connection_lost">Gerçek zamanlı ses bağlantısı koptu; aramayı sistem yürütüyor</string>
-    <string name="calls_msg_allow_phone_permission_system">Telefon iznine Mika\'nın sistem izinlerinden izin verin</string>
+    <string name="calls_msg_allow_phone_permission_system">Telefon iznine Galaxy\'nin sistem izinlerinden izin verin</string>
     <string name="calls_msg_cannot_read_permission">Telefon izni durumu geri okunamadı</string>
     <string name="calls_msg_cannot_read_dialer">Sistem varsayılan çeviricisi geri okunamadı</string>
     <string name="calls_msg_cannot_save_permission_restore">Telefon izni geri yükleme bilgisi kaydedilemedi</string>
-    <string name="calls_msg_system_disallows_manage">Bu sistem Mika\'nın operatör aramalarını yönetmesine izin vermiyor</string>
+    <string name="calls_msg_system_disallows_manage">Bu sistem Galaxy\'nin operatör aramalarını yönetmesine izin vermiyor</string>
     <string name="calls_msg_cannot_save_companion_restore">Telefon eşlikçisi geri yükleme bilgisi kaydedilemedi</string>
     <string name="calls_msg_companion_rejected">Bu sistem telefon eşlikçisi kaydını kabul etmedi</string>
     <string name="calls_msg_dialer_changed">Sistem varsayılan çeviricisi değişti; kurulum durduruldu</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android giden arama hizmetinin başladığını doğrulamadı; aranmadı</string>
     <string name="calls_msg_outgoing_service_unavailable">Giden arama hizmeti kullanılamıyor; yapay zeka başka bir işlem yapmadı</string>
     <string name="calls_msg_need_call_notifications">İstediğiniz an iptal edebilmek veya devralabilmek için yapay zeka arama bildirimlerini açın</string>
-    <string name="calls_msg_helper_not_connected">Mika\'nın yerleşik yardımcısı bağlı değil</string>
+    <string name="calls_msg_helper_not_connected">Galaxy\'nin yerleşik yardımcısı bağlı değil</string>
     <string name="calls_msg_voice_config_unavailable_model">Gerçek zamanlı ses yapılandırması kullanılamıyor; ses modelini kontrol edin</string>
     <string name="calls_msg_voice_config_unavailable_reselect">Gerçek zamanlı ses yapılandırması kullanılamıyor; yeniden seçin</string>
     <string name="calls_msg_voice_credentials_unavailable">Gerçek zamanlı ses kimlik bilgileri kullanılamıyor; yeniden kaydedin</string>

@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">先に AI 通話をオンにしてください</string>
     <string name="calls_msg_prepare_when_idle">AI 通話の準備は、通話中でないときに行ってください</string>
     <string name="calls_msg_companion_unsupported">電話コンパニオンモードには、Android 12 以降、プライマリユーザー、通信事業者の通話機能が必要です</string>
-    <string name="calls_msg_allow_phone_permission">Mika の電話の権限を許可してください</string>
+    <string name="calls_msg_allow_phone_permission">Galaxy の電話の権限を許可してください</string>
     <string name="calls_msg_prepare_busy">Android が通話中、または空き状態を確認できません。しばらくしてからもう一度準備してください</string>
-    <string name="calls_msg_connect_helper_first">先に Mika の内蔵ヘルパーを接続してください</string>
+    <string name="calls_msg_connect_helper_first">先に Galaxy の内蔵ヘルパーを接続してください</string>
     <string name="calls_msg_turned_off">AI 通話はオフです</string>
     <string name="calls_msg_turned_off_handled_by_system">AI 通話をオフにしました。通話はシステムが処理しています</string>
     <string name="calls_msg_locked_turned_off">AI 通話をオフにしたため、ロック画面からの発信は行いませんでした</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">自動応答は一時停止中です</string>
     <string name="calls_msg_standby_start_on_calls_page">通話ページでバックグラウンド待機を開始してください</string>
     <string name="calls_msg_standby_starting">バックグラウンド待機を開始しています</string>
-    <string name="calls_msg_unobserved_call">Android は通話中ですが、Mika はまだその通話のコールバックを受け取っていません</string>
+    <string name="calls_msg_unobserved_call">Android は通話中ですが、Galaxy はまだその通話のコールバックを受け取っていません</string>
     <string name="calls_msg_auto_list_empty">自動応答リストが空です</string>
     <string name="calls_msg_device_audio_not_ready">端末の通話音声はまだ準備できていません</string>
     <string name="calls_msg_configuring">AI 通話を設定中です</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">キー送信の結果を返せず、システムに戻しました</string>
     <string name="calls_msg_session_ended">リアルタイム音声セッションが終了したため、通話はシステムが処理しています</string>
     <string name="calls_msg_connection_lost">リアルタイム音声の接続が切れたため、通話はシステムが処理しています</string>
-    <string name="calls_msg_allow_phone_permission_system">Mika のシステム権限で電話の権限を許可してください</string>
+    <string name="calls_msg_allow_phone_permission_system">Galaxy のシステム権限で電話の権限を許可してください</string>
     <string name="calls_msg_cannot_read_permission">電話の権限の状態を読み戻せませんでした</string>
     <string name="calls_msg_cannot_read_dialer">システム既定の電話アプリを読み戻せませんでした</string>
     <string name="calls_msg_cannot_save_permission_restore">電話の権限の復元情報を保存できませんでした</string>
-    <string name="calls_msg_system_disallows_manage">このシステムでは Mika による通信事業者の通話の管理は許可されていません</string>
+    <string name="calls_msg_system_disallows_manage">このシステムでは Galaxy による通信事業者の通話の管理は許可されていません</string>
     <string name="calls_msg_cannot_save_companion_restore">電話コンパニオンの復元情報を保存できませんでした</string>
     <string name="calls_msg_companion_rejected">このシステムは電話コンパニオンの登録を受け付けませんでした</string>
     <string name="calls_msg_dialer_changed">システム既定の電話アプリが変わったため、設定を中止しました</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android が発信用の通話サービスの起動を確認しなかったため、発信していません</string>
     <string name="calls_msg_outgoing_service_unavailable">発信用の通話サービスを利用できないため、AI はそれ以降の操作を行いませんでした</string>
     <string name="calls_msg_need_call_notifications">いつでも取り消し・引き継ぎができるよう、AI 通話の通知をオンにしてください</string>
-    <string name="calls_msg_helper_not_connected">Mika の内蔵ヘルパーが接続されていません</string>
+    <string name="calls_msg_helper_not_connected">Galaxy の内蔵ヘルパーが接続されていません</string>
     <string name="calls_msg_voice_config_unavailable_model">リアルタイム音声の設定を利用できません。音声モデルを確認してください</string>
     <string name="calls_msg_voice_config_unavailable_reselect">リアルタイム音声の設定を利用できません。選び直してください</string>
     <string name="calls_msg_voice_credentials_unavailable">リアルタイム音声の認証情報を利用できません。もう一度保存してください</string>

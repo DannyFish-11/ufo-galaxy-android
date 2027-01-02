@@ -22,7 +22,7 @@
     <string name="voice_try_stt">Скажите фразу</string>
     <string name="voice_try_tts">Прослушать</string>
     <string name="voice_try_realtime">Подключить</string>
-    <string name="voice_try_sample">Привет, я Mika. Это проверка голоса.</string>
+    <string name="voice_try_sample">Привет, я Galaxy. Это проверка голоса.</string>
     <string name="voice_choices_label">Выбор</string>
     <string name="voice_more_label">Другие варианты</string>
     <string name="voice_more_services">Подключить другой голосовой сервис</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">По умолчанию</string>
     <string name="voice_tts_engine">Движок TTS</string>
     <string name="voice_engine_default">По умолчанию в системе</string>
-    <string name="realtime_lead">Разговаривайте с Mika и перебивайте в любой момент. Телефонные звонки с ИИ используют тот же выбор, если не выбран свой.</string>
+    <string name="realtime_lead">Разговаривайте с Galaxy и перебивайте в любой момент. Телефонные звонки с ИИ используют тот же выбор, если не выбран свой.</string>
     <string name="realtime_empty">Модели для голосовых звонков пока нет</string>
     <string name="realtime_empty_note">Выберите модель ниже или подключите голосовой сервис с поддержкой звонков.</string>
     <string name="realtime_also_used">Этот выбор также использует</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">Голос звонка</string>
     <string name="calls_voice_shared_note">Этот голос общий с голосовыми звонками в чате.</string>
     <string name="calls_audio_title">Звук телефонного звонка</string>
-    <string name="calls_audio_lead">Как Mika слышит и говорит во время звонка. Телефоны отличаются, поэтому выберите способ, который работает на этом.</string>
-    <string name="calls_audio_direct_note">Mika напрямую воспроизводит и записывает звук звонка. Работает на большинстве телефонов.</string>
-    <string name="calls_audio_redirect_note">Звук звонка идёт через динамик и микрофон. Попробуйте, если собеседник не слышит Mika.</string>
+    <string name="calls_audio_lead">Как Galaxy слышит и говорит во время звонка. Телефоны отличаются, поэтому выберите способ, который работает на этом.</string>
+    <string name="calls_audio_direct_note">Galaxy напрямую воспроизводит и записывает звук звонка. Работает на большинстве телефонов.</string>
+    <string name="calls_audio_redirect_note">Звук звонка идёт через динамик и микрофон. Попробуйте, если собеседник не слышит Galaxy.</string>
     <string name="voice_audition">Прослушать %1$s</string>
-    <string name="voice_fallback_footer_stt">Если голосовой ввод упёрся в лимит, сервис перегружен или не отвечает вовремя, Mika по порядку отправляет ту же запись следующей модели. Резервными могут быть только модели, которые распознают речь после того, как вы закончили говорить.</string>
-    <string name="voice_fallback_footer_tts">Если чтение вслух упёрлось в лимит, сервис перегружен или не отвечает вовремя, Mika по порядку пробует следующую модель до начала воспроизведения. Резервные модели используют свой голос по умолчанию.</string>
+    <string name="voice_fallback_footer_stt">Если голосовой ввод упёрся в лимит, сервис перегружен или не отвечает вовремя, Galaxy по порядку отправляет ту же запись следующей модели. Резервными могут быть только модели, которые распознают речь после того, как вы закончили говорить.</string>
+    <string name="voice_fallback_footer_tts">Если чтение вслух упёрлось в лимит, сервис перегружен или не отвечает вовремя, Galaxy по порядку пробует следующую модель до начала воспроизведения. Резервные модели используют свой голос по умолчанию.</string>
     <string name="voice_fallback_pick_title">Резерв для: %1$s</string>
     <string name="voice_fallback_none">Пока нет другой модели, которая может быть резервной</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

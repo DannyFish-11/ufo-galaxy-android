@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Telegram で開く</string>
     <string name="telegram_copy_pair_link">リンクをコピー</string>
     <string name="telegram_pair_failed">ペアリングに失敗したかタイムアウトしました。もう一度お試しください。</string>
-    <string name="telegram_pair_welcome">Mika と接続しました！ここからタスク、質問、画像を送信できます。</string>
+    <string name="telegram_pair_welcome">Galaxy と接続しました！ここからタスク、質問、画像を送信できます。</string>
 
     <string name="telegram_connection">接続設定</string>
     <string name="telegram_receive">Telegram メッセージを受信</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">ペアリング済みオーナー</string>
     <string name="telegram_test_send">テスト送信</string>
     <string name="telegram_open_bot_chat">チャットを開く</string>
-    <string name="telegram_test_message">Mika からのテストメッセージです。Telegram 配信は正常に動作しています。</string>
+    <string name="telegram_test_message">Galaxy からのテストメッセージです。Telegram 配信は正常に動作しています。</string>
     <string name="telegram_test_ok">テストメッセージを Telegram に送信しました</string>
     <string name="telegram_unbind">Bot の連携を解除</string>
     <string name="telegram_unbind_confirm">保存された Bot トークンを削除し、Telegram アカウントの連携を解除しますか？いつでも再ペアリングできます。</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">画像の送受信</string>
     <string name="telegram_cap_long_replies">長文返信の自動分割（4096文字以上）</string>
     <string name="telegram_cap_phone">リモート端末タスク</string>
-    <string name="telegram_footer">個人チャット：ここで Mika と話せるのはペアリングしたあなたの Telegram アカウントだけです。「サーバーとグループ」をオンにしない限り、グループや他の人は無視されます。</string>
+    <string name="telegram_footer">個人チャット：ここで Galaxy と話せるのはペアリングしたあなたの Telegram アカウントだけです。「サーバーとグループ」をオンにしない限り、グループや他の人は無視されます。</string>
 
-    <string name="telegram_notif_title">Mika Telegram 稼働中</string>
+    <string name="telegram_notif_title">Galaxy Telegram 稼働中</string>
     <string name="telegram_notif_body">ペアリング済み Telegram アカウントからのコマンドを待機中</string>
     <string name="telegram_turn_off">オフにする</string>
     <string name="telegram_image_receive_failed">画像を受信できなかったためタスクを開始しませんでした。枚数やサイズを減らして再送してください。</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">WeChat connected</string>
-    <string name="wechat_notif_body">Private messages can start Mika tasks</string>
+    <string name="wechat_notif_body">Private messages can start Galaxy tasks</string>
     <string name="wechat_turn_off">Turn off</string>
     <string name="wechat_title">WeChat</string>
     <string name="wechat_status_disconnected">Not connected</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">Rebind needed</string>
     <string name="wechat_status_waiting">Waiting for scan</string>
     <string name="wechat_status_preparing">Preparing</string>
-    <string name="wechat_state_disconnected_detail">Connect to assign Mika tasks directly from WeChat</string>
+    <string name="wechat_state_disconnected_detail">Connect to assign Galaxy tasks directly from WeChat</string>
     <string name="wechat_state_connecting_detail">Connecting to WeChat…</string>
-    <string name="wechat_state_connected_detail">WeChat private chats can now assign tasks to Mika</string>
+    <string name="wechat_state_connected_detail">WeChat private chats can now assign tasks to Galaxy</string>
     <string name="wechat_state_paused_detail">Receiving new WeChat messages is paused</string>
-    <string name="wechat_state_failed_detail">Can’t receive new messages right now; Mika will retry automatically</string>
+    <string name="wechat_state_failed_detail">Can’t receive new messages right now; Galaxy will retry automatically</string>
     <string name="wechat_state_rebind_detail">This login is no longer valid. Scan a new QR code to reconnect</string>
     <string name="wechat_state_waiting_detail">Confirm authorization in WeChat</string>
     <string name="wechat_state_preparing_detail">Requesting a QR code…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">Link again</string>
     <string name="wechat_unbind">Unlink</string>
     <string name="wechat_unbind_title">Unlink WeChat?</string>
-    <string name="wechat_unbind_body">Mika will stop receiving new WeChat messages and remove the saved binding from this phone.</string>
+    <string name="wechat_unbind_body">Galaxy will stop receiving new WeChat messages and remove the saved binding from this phone.</string>
     <string name="wechat_capabilities">First version</string>
     <string name="wechat_capability_text">Private text, images and real tasks</string>
-    <string name="wechat_capability_replies">Mika questions, results &amp; notices</string>
+    <string name="wechat_capability_replies">Galaxy questions, results &amp; notices</string>
     <string name="wechat_capability_phone">Payment confirmations &amp; phone takeover</string>
     <string name="wechat_capability_later">Voice, files, groups &amp; multiple accounts</string>
     <string name="wechat_supported">Supported</string>
     <string name="wechat_phone_only">Phone</string>
     <string name="wechat_later">Later</string>
-    <string name="wechat_footer">Mika has no relay server, but an internet connection is required. Messages still pass through WeChat; cloud models use the existing network settings. Bot credentials are encrypted with Android Keystore and stored only on this phone.</string>
-    <string name="wechat_image_receive_failed">Mika could not receive the images, so this message was not passed to a task. Check the connection and resend up to 10 images, at most 10 MiB each.</string>
+    <string name="wechat_footer">Galaxy has no relay server, but an internet connection is required. Messages still pass through WeChat; cloud models use the existing network settings. Bot credentials are encrypted with Android Keystore and stored only on this phone.</string>
+    <string name="wechat_image_receive_failed">Galaxy could not receive the images, so this message was not passed to a task. Check the connection and resend up to 10 images, at most 10 MiB each.</string>
 </resources>

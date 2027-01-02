@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">Abrir atalhos</string>
     <string name="capsule_arc_new_chat">Nova conversa</string>
     <string name="capsule_arc_voice_call">Chamada de voz</string>
-    <string name="capsule_arc_teach">Ensinar o Mika</string>
-    <string name="capsule_arc_open_mika">Abrir o Mika</string>
+    <string name="capsule_arc_teach">Ensinar o Galaxy</string>
+    <string name="capsule_arc_open_mika">Abrir o Galaxy</string>
     <string name="capsule_arc_progress">Ver progresso · %1$s</string>
     <string name="capsule_arc_result">Ver resultado · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">Ver progresso</string>
@@ -22,14 +22,14 @@
     <string name="capsule_arc_saved_send">Enviar já</string>
     <string name="capsule_arc_saved_fill">Preencher e enviar</string>
     <string name="capsule_arc_saved_empty">Ainda não há tarefas salvas</string>
-    <string name="capsule_arc_saved_add">Adicionar no Mika</string>
+    <string name="capsule_arc_saved_add">Adicionar no Galaxy</string>
     <string name="capsule_arc_talk_foot">Envia quando você parar de falar · toque na cápsula para enviar já</string>
     <string name="capsule_entries_title">Atalhos da cápsula</string>
     <string name="capsule_entries_auto">Aparecem sozinhos</string>
     <string name="capsule_entries_status">Ver progresso / Ver resultado</string>
     <string name="capsule_entries_status_detail">No topo enquanto uma tarefa está em andamento ou acabou de terminar</string>
     <string name="capsule_entries_hide_detail">Sempre embaixo</string>
-    <string name="capsule_entries_auto_foot">O Mika coloca estes dois por conta própria. Não podem ser trocados nem removidos.</string>
+    <string name="capsule_entries_auto_foot">O Galaxy coloca estes dois por conta própria. Não podem ser trocados nem removidos.</string>
     <string name="capsule_entries_fixed">Seus quatro atalhos</string>
     <string name="capsule_entries_fixed_foot">Toque em uma linha para trocá-la por outro atalho. Arraste a alça para reordenar.</string>
     <string name="capsule_entries_swap">Trocar “%1$s” por</string>

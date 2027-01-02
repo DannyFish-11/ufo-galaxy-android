@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">GitHub リポジトリ、SKILL.md、zip のリンクではありません。</string>
     <string name="skill_import_add_selected">選んだものを追加（%1$d）</string>
     <string name="skill_import_add">追加して試す</string>
-    <string name="skill_import_rewrite">Mika に書き直してもらう</string>
+    <string name="skill_import_rewrite">Galaxy に書き直してもらう</string>
     <string name="skill_import_added">%1$d 件のスキルを追加しました。お試し中です。</string>
     <string name="skill_import_source">提供元</string>
     <string name="skill_import_license">ライセンス</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">更新</string>
     <string name="skill_update_overwrites">この端末での編集は置き換えられます。</string>
     <string name="skill_update_done">更新しました。「前のバージョンに戻す」で元に戻せます。</string>
-    <string name="skill_rewrite_prompt">下のスキルを Mika のスキル形式に書き直し、新しい個人スキルとして保存してください。手順と確認はそのまま残し、元のスキルは変更しないでください。\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">下のスキルを Galaxy のスキル形式に書き直し、新しい個人スキルとして保存してください。手順と確認はそのまま残し、元のスキルは変更しないでください。\n\n%1$s</string>
     <string name="skill_fix_line_endings">改行コードを統一</string>
     <string name="skill_fix_skill_file_renamed">メインファイルを SKILL.md として使用</string>
     <string name="skill_fix_name_from_path">名前をフォルダ名から取得</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">Codex の表示情報を読み取り</string>
     <string name="skill_fix_name_deduplicated">重複を避けるため名前を変更</string>
     <string name="skill_warn_description_long">説明が長いため、スキル一覧では短縮されます</string>
-    <string name="skill_warn_body_long">本文が長いため、Mika は分けて読みます</string>
+    <string name="skill_warn_body_long">本文が長いため、Galaxy は分けて読みます</string>
     <string name="skill_warn_sensitive">個人情報や秘密情報を含む可能性があります。追加する前に確認してください。</string>
-    <string name="skill_warn_needs_mcp">Mika にないかもしれない MCP サーバーが必要です</string>
+    <string name="skill_warn_needs_mcp">Galaxy にないかもしれない MCP サーバーが必要です</string>
     <string name="skill_blocked_empty">スキルが空です</string>
     <string name="skill_blocked_too_large">大きすぎます（10 MB 超）</string>
     <string name="skill_blocked_too_many_files">ファイルが多すぎます（1000 個超）</string>

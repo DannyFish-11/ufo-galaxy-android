@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_templates_title">قوالب المكالمات</string>
-    <string name="call_templates_intro">احفظ أنواع المكالمات التي تجريها كثيرًا. في صفحة الاتصال، اختر قالبًا لملء الهدف ثم عدّله لهذه المكالمة. يمكنك أيضًا أن تطلب من Mika الاتصال باستخدام قالب باسمه.</string>
+    <string name="call_templates_intro">احفظ أنواع المكالمات التي تجريها كثيرًا. في صفحة الاتصال، اختر قالبًا لملء الهدف ثم عدّله لهذه المكالمة. يمكنك أيضًا أن تطلب من Galaxy الاتصال باستخدام قالب باسمه.</string>
     <string name="call_templates_add">قالب جديد</string>
     <string name="call_templates_edit">تعديل القالب</string>
     <string name="call_templates_name">الاسم</string>
     <string name="call_templates_task">الغرض من المكالمة</string>
     <string name="call_templates_scene">نوع المكالمة</string>
-    <string name="call_templates_scene_note">تستعد Mika مسبقًا لما يسأل عنه الطرف الآخر عادةً في هذا النوع من المكالمات.</string>
+    <string name="call_templates_scene_note">تستعد Galaxy مسبقًا لما يسأل عنه الطرف الآخر عادةً في هذا النوع من المكالمات.</string>
     <string name="call_templates_number">رقم محفوظ (اختياري)</string>
     <string name="call_templates_delete">حذف القالب</string>
     <string name="call_templates_delete_confirm">هل تريد حذف «%1$s»؟</string>
@@ -35,5 +35,5 @@
     <string name="calls_task_template_use">استخدام</string>
     <string name="calls_pick_contact">اختيار من جهات الاتصال</string>
     <string name="calls_pick_contact_none">لا يتوفر في هذا الهاتف منتقي جهات اتصال. أدخل الرقم يدويًا.</string>
-    <string name="calls_pick_contact_unusable">لا تستطيع Mika الاتصال بـ %1$s. يمكن الاتصال بالأرقام العادية من 7 إلى 15 رقمًا فقط، وليس بأرقام الطوارئ أو الأرقام القصيرة.</string>
+    <string name="calls_pick_contact_unusable">لا تستطيع Galaxy الاتصال بـ %1$s. يمكن الاتصال بالأرقام العادية من 7 إلى 15 رقمًا فقط، وليس بأرقام الطوارئ أو الأرقام القصيرة.</string>
 </resources>

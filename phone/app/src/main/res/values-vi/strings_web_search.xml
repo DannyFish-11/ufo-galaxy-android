@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">Tìm kiếm web</string>
-    <string name="web_search_sub">Cho Mika tra cứu trên mạng</string>
+    <string name="web_search_sub">Cho Galaxy tra cứu trên mạng</string>
     <string name="web_search_sub_google">Tìm kiếm tích hợp của mô hình chính Gemini</string>
     <string name="web_search_sub_you">Miễn phí 100 lần/ngày không cần khóa</string>
     <string name="web_search_sub_key">Cần khóa API</string>

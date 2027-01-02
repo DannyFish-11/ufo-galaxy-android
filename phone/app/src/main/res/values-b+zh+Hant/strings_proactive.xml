@@ -28,7 +28,7 @@
     <string name="proactive_triage_no_verdict">沒有給出判定</string>
     <string name="proactive_triage_capped">今天這個 App 的提示已達上限</string>
     <string name="notice_hint_title">值得提醒</string>
-    <string name="notice_hint_capsule_desc">Mika，%1$d 則值得提醒</string>
+    <string name="notice_hint_capsule_desc">Galaxy，%1$d 則值得提醒</string>
     <string name="notice_hint_entry">值得提醒（%1$d）</string>
     <string name="notice_hint_feedback">看過 %1$d · 沒看就處理了 %2$d</string>
     <string name="notice_hint_reason">理由：%1$s</string>

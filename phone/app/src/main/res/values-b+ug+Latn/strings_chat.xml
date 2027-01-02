@@ -8,9 +8,6 @@
     <string name="chat_greeting_evening">Kechlikingiz xeyrlik bolsun</string>
     <string name="chat_greeting_night">Kech bolup ketti|Tün xëli bolup qaldi|Tëxi uxlimidingizmu?</string>
     <string name="chat_empty_prompt">Mukagha nëme qildurmaqchisiz?</string>
-    <string name="chat_example_github_star">https://github.com/wangzan101/mika tor bëtini ëchip, bu türge star bësing</string>
-    <string name="chat_example_follow">小红书 ni ëchip, «王赞不赞» namliq bloggërni izdep, egishishni chëking, andin guruppa söhbitige qoshulung</string>
-    <string name="chat_example_group_summary">Ündidar guruppa söhbitini xulasilep bëring, «Mika内测体验群» da bügün nëmiler dëyildi</string>
     <string name="chat_example_alarms">Ete etigen 9:40, 9:50, 10:00 ge qongghuraqliq sa\'et toghrilap bëring</string>
     <string name="chat_example_replace_title">Nöwettiki deslepki nusxini almashturamsiz?</string>
     <string name="chat_example_replace_body">Köp ishlitilidighan wezipe siz kirgüzüp bolghan mezmunning ornini alidu.</string>
@@ -273,13 +270,8 @@
         <item quantity="one">%1$d söhbet arxiplanmidi</item>
         <item quantity="other">%1$d söhbet arxiplanmidi</item>
     </plurals>
-    <string name="chat_example_github_star_title">GitHub türige star bësish</string>
-    <string name="chat_example_follow_title">小红书 bloggërigha egishish</string>
-    <string name="chat_example_group_summary_title">Ündidar guruppa söhbitini xulasilesh</string>
     <string name="chat_example_alarms_title">Bir qanche qongghuraqliq sa\'et toghrilash</string>
-    <string name="chat_example_pdf_title">PDF qisqiche mezmunini retlesh</string>
     <string name="chat_example_schedule_title">Qerellik eskertish tengshesh</string>
-    <string name="chat_example_pdf">Ewetilgen PDF ni bir abzas qisqiche mezmun qilip retleng</string>
     <string name="chat_example_schedule">Her küni etigen sa\'et 8 de bügünki hawarayini tekshürüshni eskerting</string>
     <string name="saved_task_save">Köp ishlitilidighan wezipe qilip saqlash</string>
     <string name="task_field_add">Her qëtim toldurulidighan bosh orun</string>
@@ -312,8 +304,6 @@
     <string name="chat_idea_email">Eng yëngi ëlxette nëme dëyilgenlikini körüng</string>
     <string name="chat_idea_screenshot">Albomdiki yëqinqi ëkran kesmilirini tëping</string>
     <string name="chat_idea_meeting">Ete chüshtin këyin sa\'et üchke bir yighin küntertipi qoshung</string>
-    <string name="chat_example_share_title">Mukani dostliringizgha hembehirlesh</string>
-    <string name="chat_example_share">Mukaning tür ulanmisi https://github.com/wangzan101/mika ni bir dostingizgha hembehirlep, uninggha Mukaning kishilerge tëlëfon meshghulat qilip bëreleydighanliqini ëyting</string>
     <string name="chat_video">Sin</string>
     <string name="chat_video_play">Qoyush</string>
     <string name="chat_editing_message">Uchur tehrirliniwatidu</string>

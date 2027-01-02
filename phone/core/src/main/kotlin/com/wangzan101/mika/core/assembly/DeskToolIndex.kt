@@ -33,9 +33,9 @@ object DeskToolIndex {
      * 能力 id 见各能力的常量(手机、网页、沙箱……),核心自己的工具没有能力 id(null)。
      */
     private val LABELS: Map<String?, String> = mapOf(
-        null to "General (task basics: questions, memory, knowledge, web search, scheduling, Mika itself)",
+        null to "General (task basics: questions, memory, knowledge, web search, scheduling, Galaxy itself)",
         "phone" to "Phone (apps on the phone's virtual display)",
-        "web" to "Web (Mika's built-in browser)",
+        "web" to "Web (Galaxy's built-in browser)",
         "sandbox" to "Linux sandbox (shell, files, scripts)",
         "audio" to "Audio (speech and sound files)",
         "transcribe" to "Transcription",

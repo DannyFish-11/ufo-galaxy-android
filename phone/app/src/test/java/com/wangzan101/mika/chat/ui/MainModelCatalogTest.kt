@@ -36,7 +36,7 @@ class MainModelCatalogTest {
     @get:Rule val tmp = TemporaryFolder()
     private val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
 
-    private fun store() = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "Mika/test") { cfg, _, _, _ ->
+    private fun store() = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "Galaxy/test") { cfg, _, _, _ ->
         FakeModel(cfg.model, cfg.capabilities)
     }
 

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Mika からのリマインダー</string>
+    <string name="trigger_reminder">Galaxy からのリマインダー</string>
     <string name="trigger_not_started_body">スケジュールされたタスクを開始できませんでした。「スケジュールされたタスク」のページで確認して、もう一度実行してください。</string>
     <string name="trigger_start_failed">開始に失敗しました</string>
     <string name="trigger_not_started">スケジュールされたタスクが開始されませんでした</string>
-    <string name="trigger_interrupted_body">スケジュールされたタスクが中断され、結果を確認できません。まず実際に何が起きたかを確認してください。Mika が自動でやり直すことはありません。</string>
+    <string name="trigger_interrupted_body">スケジュールされたタスクが中断され、結果を確認できません。まず実際に何が起きたかを確認してください。Galaxy が自動でやり直すことはありません。</string>
     <string name="trigger_unconfirmed">スケジュールされたタスクの結果を確認してください</string>
     <string name="trigger_alarm_title">スケジュールされたタスクには「アラームとリマインダー」の権限が必要です</string>
     <string name="trigger_alarm_body">権限がないと、スケジュールされたタスクが遅れたり、実行されなかったりすることがあります。ここをタップしてオンにしてください。</string>
     <string name="op_failed">問題が発生しました</string>
-    <string name="plans_empty">スケジュールされたタスクはまだありません\n+ をタップして作成するか、チャットで、いつリマインドするか、いつ代わりに何かをするかを Mika に伝えてください。</string>
+    <string name="plans_empty">スケジュールされたタスクはまだありません\n+ をタップして作成するか、チャットで、いつリマインドするか、いつ代わりに何かをするかを Galaxy に伝えてください。</string>
     <string name="plans_footer">チャットで「毎日 8 時に…」「値下がりしたら教えて」と言っても作れます。</string>
     <string name="plans_open_chat">チャットを開く</string>
     <string name="plans_run_now">今すぐ実行</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">新しいスケジュールされたタスク</string>
     <string name="plans_task_mode">タスクを実行</string>
     <string name="plans_reminder_mode">リマインダーのみ</string>
-    <string name="plans_content_task">Mika に何をしますか？</string>
+    <string name="plans_content_task">Galaxy に何をしますか？</string>
     <string name="plans_content_reminder">リマインダーの本文</string>
     <string name="plans_repeat_interval">間隔</string>
     <string name="plans_repeat_weekly">毎週</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">条件が変化した時</string>
     <string name="plans_notify_each">毎回</string>
     <string name="plans_cooldown_minutes">実行間隔の最小分数（任意）</string>
-    <string name="plans_when_idle">Mika が空いている時のみ実行</string>
+    <string name="plans_when_idle">Galaxy が空いている時のみ実行</string>
     <string name="plans_execution_window">この時間帯だけ実行</string>
     <string name="plans_window_anytime">いつでも</string>
     <string name="plans_window_off_peak">オフピーク</string>
@@ -114,8 +114,8 @@
         <item quantity="other">%1$d 件の対応が必要</item>
     </plurals>
     <string name="settings_permissions">権限</string>
-    <string name="perm_intro">Mika が動くためにオンにしておくシステム権限です。内蔵ヘルパーが接続中なら、オンにできるものは Mika が自分でオンにします。</string>
-    <string name="perm_group_work">Mika の動作に必要</string>
+    <string name="perm_intro">Galaxy が動くためにオンにしておくシステム権限です。内蔵ヘルパーが接続中なら、オンにできるものは Galaxy が自分でオンにします。</string>
+    <string name="perm_group_work">Galaxy の動作に必要</string>
     <string name="perm_group_features">機能で使うとき</string>
     <string name="perm_a11y_sub">画面を見てタップし、このスマホを操作</string>
     <string name="perm_notifications">通知</string>

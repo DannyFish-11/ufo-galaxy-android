@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">在 Mika 的浏览器里登录，登好后点「完成」</string>
-    <string name="web_takeover_waiting">Mika 在等你：%1$s</string>
+    <string name="web_takeover_login">在 Galaxy 的浏览器里登录，登好后点「完成」</string>
+    <string name="web_takeover_waiting">Galaxy 在等你：%1$s</string>
     <string name="web_reason_security">安全验证</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">后台网页在运行</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">网页出错了</string>
     <string name="kept_reason_user">你关掉了</string>
     <string name="kept_reason_replaced">留下了另一页</string>
-    <string name="kept_reason_app_exit">Mika 退出了</string>
+    <string name="kept_reason_app_exit">Galaxy 退出了</string>
     <string name="kept_chat_sub">后台保持着 1 个网页</string>
     <string name="kept_capsule">后台网页运行中</string>
     <string name="kept_card_title">后台网页</string>

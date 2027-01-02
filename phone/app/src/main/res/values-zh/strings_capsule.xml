@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="card_approve_once">只同意这一次</string>
-    <string name="card_see_process">回到 Mika 看完整过程</string>
-    <string name="card_back_to_mika">回到 Mika</string>
+    <string name="card_see_process">回到 Galaxy 看完整过程</string>
+    <string name="card_back_to_mika">回到 Galaxy</string>
     <string name="card_continue_last">接着上次聊</string>
     <string name="card_screen">后台画面，点一下放大</string>
     <string name="card_screen_label">后台</string>
     <string name="card_zoomed">放大的后台画面，点一下关闭</string>
-    <string name="card_zoom_hint">Mika 正在后台操作 · 点一下关闭</string>
+    <string name="card_zoom_hint">Galaxy 正在后台操作 · 点一下关闭</string>
     <string name="card_continuing">接着「%1$s」聊</string>
     <string name="card_queued_ahead">先处理完另一件的接管，再处理这件</string>
-    <string name="card_hint_answer">回答 Mika…</string>
+    <string name="card_hint_answer">回答 Galaxy…</string>
     <string name="card_hint_continue">接着说…</string>
     <plurals name="capsule_behind">
         <item quantity="other">处理好这件后，还有 %1$d 件等你</item>
@@ -25,8 +25,8 @@
     <string name="capsule_expand">展开看这件事</string>
     <string name="capsule_swap_side">移到屏幕另一边</string>
     <string name="capsule_desc_needs">%1$s，点开处理</string>
-    <string name="capsule_desc_running">Mika 在干活：%1$s，点开看详情</string>
-    <string name="capsule_desc_other">Mika %1$s，点开看详情</string>
+    <string name="capsule_desc_running">Galaxy 在干活：%1$s，点开看详情</string>
+    <string name="capsule_desc_other">Galaxy %1$s，点开看详情</string>
     <string name="capsule_then_tap_right">弄好后点右边</string>
     <string name="capsule_need_of_total">%1$d 件要你处理 · 共 %2$d 件</string>
     <string name="capsule_of_total">%1$s · 共 %2$d 件</string>
@@ -35,7 +35,7 @@
     <string name="capsule_needs_you">需要你：%1$s</string>
     <string name="capsule_handle_it">处理一下</string>
     <string name="capsule_needs_ok">要你同意：%1$s</string>
-    <string name="capsule_asks">Mika 问你：%1$s</string>
+    <string name="capsule_asks">Galaxy 问你：%1$s</string>
     <string name="capsule_hold_why">先等等：%1$s</string>
     <string name="capsule_you_handle">你来处理</string>
     <string name="capsule_thinking">在想下一步</string>
@@ -64,5 +64,5 @@
     <string name="region_capture_frozen">已冻结的屏幕</string>
     <string name="region_capture_rotated">屏幕转了，这次区域截图已取消</string>
     <string name="capsule_look_group">样子</string>
-    <string name="capsule_assistant_group">不用胶囊也能叫出 Mika</string>
+    <string name="capsule_assistant_group">不用胶囊也能叫出 Galaxy</string>
 </resources>

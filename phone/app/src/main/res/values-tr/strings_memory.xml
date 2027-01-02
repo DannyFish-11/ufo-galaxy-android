@@ -8,7 +8,7 @@
     <string name="memory_preferences">Tercihler</string>
     <string name="memory_procedures">Nasıl yapılırlar</string>
     <string name="search">Ara</string>
-    <string name="memory_unreadable">Önceki bellek okunamadı; bir kenara ayrıldı ve Mika baştan başlıyor.</string>
+    <string name="memory_unreadable">Önceki bellek okunamadı; bir kenara ayrıldı ve Galaxy baştan başlıyor.</string>
     <string name="memory_memory">Bellek</string>
     <string name="memory_skills">Beceriler</string>
     <string name="memory_empty">Henüz hatırlanan bir şey yok</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">Tek satırlık bir açıklama gerekir</string>
     <string name="skill_missing_section">Beş bölüm gerekir: giriş, adımlar, sık karşılaşılan tuzaklar, neyin tamam sayılacağı ve ne zaman durup devredileceği</string>
     <string name="skill_too_long">Beceri çok uzun; en fazla 4000 karakter</string>
-    <string name="skill_unknown_tool">Mika\'da olmayan araçlardan söz ediyor</string>
+    <string name="skill_unknown_tool">Galaxy\'de olmayan araçlardan söz ediyor</string>
     <string name="memory_manual">Sizin yazdığınız</string>
     <string name="date_pattern_md">d MMM</string>
     <string name="memory_said_via">%1$s tarihinde %2$s aracılığıyla söylediniz: \“%3$s\”</string>
     <string name="memory_said">%1$s tarihinde söylediniz: \“%2$s\”</string>
-    <string name="memory_inferred">Mika\'nın %1$s tarihinde, isteğiniz üzerine vardığı sonuç: \“%2$s\”</string>
+    <string name="memory_inferred">Galaxy\'nin %1$s tarihinde, isteğiniz üzerine vardığı sonuç: \“%2$s\”</string>
     <string name="verify_returned">Denetim tarafından geri gönderildi</string>
     <string name="skills_hide_full">Tam metni gizle</string>
     <string name="skills_view_full">Tam metni görüntüle</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">İçe aktarıldı</string>
     <string name="skill_builtin_name">Yerleşik bir beceri zaten bu ada sahip. Yeniden adlandırıp tekrar deneyin.</string>
     <string name="skill_draft_pending">Bu ada sahip bir taslak zaten incelemeyi bekliyor. Önce onu ele alın.</string>
-    <string name="skills_teach_sub">Telefonda bir kez yapın, Mika bunu beceri olarak öğrensin</string>
+    <string name="skills_teach_sub">Telefonda bir kez yapın, Galaxy bunu beceri olarak öğrensin</string>
 </resources>

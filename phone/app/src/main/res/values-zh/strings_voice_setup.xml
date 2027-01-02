@@ -22,7 +22,7 @@
     <string name="voice_try_stt">说一句试试</string>
     <string name="voice_try_tts">听一下</string>
     <string name="voice_try_realtime">连一下</string>
-    <string name="voice_try_sample">你好，我是 Mika。这是一段声音测试。</string>
+    <string name="voice_try_sample">你好，我是 Galaxy。这是一段声音测试。</string>
     <string name="voice_choices_label">选择</string>
     <string name="voice_more_label">更多选择</string>
     <string name="voice_more_services">接入其他语音服务</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">默认</string>
     <string name="voice_tts_engine">语音合成引擎</string>
     <string name="voice_engine_default">系统默认</string>
-    <string name="realtime_lead">和 Mika 直接对话，随时可以打断。AI 电话默认也用这个选择，也可以单独指定。</string>
+    <string name="realtime_lead">和 Galaxy 直接对话，随时可以打断。AI 电话默认也用这个选择，也可以单独指定。</string>
     <string name="realtime_empty">还没有语音通话模型</string>
     <string name="realtime_empty_note">在下面选一个，或接入支持通话的语音服务。</string>
     <string name="realtime_also_used">也在用这个选择</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">通话语音</string>
     <string name="calls_voice_shared_note">这个音色和聊天里的语音通话共用。</string>
     <string name="calls_audio_title">手机通话音频</string>
-    <string name="calls_audio_lead">打电话时 Mika 怎么听、怎么说。各手机不一样，选在这台手机上能用的方式。</string>
-    <string name="calls_audio_direct_note">Mika 直接播放和录制通话音频，大多数手机可用。</string>
-    <string name="calls_audio_redirect_note">通过扬声器和麦克风转接通话音频。对方听不到 Mika 时试试这个。</string>
+    <string name="calls_audio_lead">打电话时 Galaxy 怎么听、怎么说。各手机不一样，选在这台手机上能用的方式。</string>
+    <string name="calls_audio_direct_note">Galaxy 直接播放和录制通话音频，大多数手机可用。</string>
+    <string name="calls_audio_redirect_note">通过扬声器和麦克风转接通话音频。对方听不到 Galaxy 时试试这个。</string>
     <string name="voice_audition">试听 %1$s</string>
-    <string name="voice_fallback_footer_stt">语音输入被限流、服务过载或迟迟没有回应时，Mika 会把同一段录音按顺序交给下一个模型。只有说完再转写的模型能当备援。</string>
-    <string name="voice_fallback_footer_tts">朗读被限流、服务过载或迟迟没有回应时，Mika 会在开始播放前按顺序换下一个模型。备援用它自己的默认音色。</string>
+    <string name="voice_fallback_footer_stt">语音输入被限流、服务过载或迟迟没有回应时，Galaxy 会把同一段录音按顺序交给下一个模型。只有说完再转写的模型能当备援。</string>
+    <string name="voice_fallback_footer_tts">朗读被限流、服务过载或迟迟没有回应时，Galaxy 会在开始播放前按顺序换下一个模型。备援用它自己的默认音色。</string>
     <string name="voice_fallback_pick_title">%1$s的备援</string>
     <string name="voice_fallback_none">还没有别的模型能当备援</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

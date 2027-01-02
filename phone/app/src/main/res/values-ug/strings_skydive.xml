@@ -9,7 +9,7 @@
     <string name="skydive_signin_note">بۇ OpenAI نىڭ ئۈچىنچى تەرەپكە رەسمىي ئېچىپ بەرگەن API سى ئەمەس، ھەر ۋاقىت ئىشلىمەس بولۇپ قېلىشى مۇمكىن</string>
     <string name="skydive_signin_failed">كىرىش تاماملانمىدى</string>
     <string name="skydive_noplan_title">بۇ ھېسابات Skydive نى ئىشلىتەلمەيدۇ</string>
-    <string name="skydive_noplan_body">بۇ ھېساباتقا Skydive تېخى ئېچىلمىغان ياكى Mika نەشرى بەك كونا بولۇشى مۇمكىن. Mika نى يېڭىلاپ قايتا سىناڭ ياكى باشقا ھېسابات ئىشلىتىڭ. Business ھېساباتى بولسا، كىرگەندە ئورنىڭىز بار خىزمەت بوشلۇقىنى تاللاڭ.</string>
+    <string name="skydive_noplan_body">بۇ ھېساباتقا Skydive تېخى ئېچىلمىغان ياكى Galaxy نەشرى بەك كونا بولۇشى مۇمكىن. Galaxy نى يېڭىلاپ قايتا سىناڭ ياكى باشقا ھېسابات ئىشلىتىڭ. Business ھېساباتى بولسا، كىرگەندە ئورنىڭىز بار خىزمەت بوشلۇقىنى تاللاڭ.</string>
     <string name="skydive_switch_account">باشقا ھېسابات ئىشلىتىش</string>
     <string name="skydive_hint">سۆزلەڭ ياكى يېزىڭ. Skydive ئۇدۇل مۇشۇ ئېكراندا مەشغۇلات قىلىدۇ.</string>
     <string name="skydive_input">Skydive قا نېمە قىلىش كېرەكلىكىنى ئېيتىڭ</string>

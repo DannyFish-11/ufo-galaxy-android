@@ -26,7 +26,7 @@
     <string name="voice_mic_unavailable">میکروفون در دسترس نیست. ممکن است برنامهٔ دیگری از آن استفاده کند</string>
     <string name="voice_hold_to_talk">برای صحبت نگه دارید</string>
     <string name="voice_mic_blocked_title">میکروفون همچنان در دسترس نیست</string>
-    <string name="voice_mic_blocked_body">اجازهٔ ضبط داده شده است، اما میکا هنوز نمی‌تواند ضبط کند. بررسی کنید گزینهٔ دسترسی به میکروفون در تنظیمات سریع روشن باشد (اندروید ۱۲ و جدیدتر) و میکروفون میکا در مدیریت مجوزهای سیستم خاموش نشده باشد. ممکن است برنامهٔ دیگری نیز از میکروفون استفاده کند.</string>
+    <string name="voice_mic_blocked_body">اجازهٔ ضبط داده شده است، اما گلکسی هنوز نمی‌تواند ضبط کند. بررسی کنید گزینهٔ دسترسی به میکروفون در تنظیمات سریع روشن باشد (اندروید ۱۲ و جدیدتر) و میکروفون گلکسی در مدیریت مجوزهای سیستم خاموش نشده باشد. ممکن است برنامهٔ دیگری نیز از میکروفون استفاده کند.</string>
     <string name="voice_provider_failed">تبدیل به متن ممکن نشد: %1$s</string>
     <string name="voice_unavailable_title">ورودی صوتی آماده نیست</string>
     <string name="voice_unavailable_no_engine">این گوشی تشخیص گفتار داخلی ندارد و مدل گفتار به متنی نیز انتخاب نشده است. یک مدل گفتار از ارائه‌دهنده را در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
@@ -34,20 +34,20 @@
     <string name="voice_unavailable_system_silent">تشخیص گفتار داخلی گوشی پاسخ نداد و متنی دریافت نشد. یک مدل گفتار از ارائه‌دهنده را در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
     <string name="voice_unavailable_system_failed">تشخیص گفتار داخلی گوشی شروع نشد. دوباره تلاش کنید یا روش تشخیص دیگری را در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
     <string name="voice_service_permission_title">تشخیص گفتار گوشی هنوز نمی‌تواند ضبط کند</string>
-    <string name="voice_service_permission_body">«%1$s» برنامه‌ای است که تشخیص گفتار این گوشی را انجام می‌دهد و هنوز اجازهٔ ضبط صدا ندارد، برای همین صدای شما را نمی‌شنود. مجوز میکروفون خود میکا مشکلی ندارد. صفحهٔ مجوزهای آن برنامه را باز کنید و میکروفون را روشن کنید، سپس برگردید و دوباره برای صحبت نگه دارید. همچنین می‌توانید روش تشخیص دیگری را در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
+    <string name="voice_service_permission_body">«%1$s» برنامه‌ای است که تشخیص گفتار این گوشی را انجام می‌دهد و هنوز اجازهٔ ضبط صدا ندارد، برای همین صدای شما را نمی‌شنود. مجوز میکروفون خود گلکسی مشکلی ندارد. صفحهٔ مجوزهای آن برنامه را باز کنید و میکروفون را روشن کنید، سپس برگردید و دوباره برای صحبت نگه دارید. همچنین می‌توانید روش تشخیص دیگری را در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
     <string name="voice_service_settings_failed">صفحهٔ تنظیمات «%1$s» باز نشد. آن را در فهرست برنامه‌های سیستم پیدا کنید و میکروفون را روشن کنید.</string>
     <string name="voice_unavailable_provider_gone">ارائه‌دهندهٔ مدل گفتاری انتخاب‌شده حذف شده است. گزینهٔ دیگری در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
     <string name="voice_unavailable_off">گفتار به متن خاموش است. یک گزینه در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
     <string name="voice_unavailable_pack_missing">باید بستهٔ صوتی را دانلود کنید. بستهٔ صوتی آفلاینی که انتخاب کرده‌اید روی این گوشی نیست؛ آن را در تنظیمات › مدل › ورودی صوتی دانلود کنید تا بدون انتخاب دوباره فوراً کار کند.</string>
     <string name="voice_unavailable_on_device_unsupported">این دستگاه از تشخیص آفلاین پشتیبانی نمی‌کند. روش تشخیص دیگری را در تنظیمات › مدل › ورودی صوتی انتخاب کنید.</string>
     <string name="voice_go_pick">انتخاب</string>
-    <string name="voice_permission_title">میکا به میکروفون نیاز دارد</string>
-    <string name="voice_permission_body">برای شنیدن صدای شما هنگام نگه داشتن دکمهٔ صحبت، میکا باید صدا ضبط کند. این مجوز قبلاً رد شده و گوشی دیگر دوباره نمی‌پرسد. میکروفون را در صفحهٔ مجوزهای میکا در تنظیمات سیستم روشن کنید.</string>
+    <string name="voice_permission_title">گلکسی به میکروفون نیاز دارد</string>
+    <string name="voice_permission_body">برای شنیدن صدای شما هنگام نگه داشتن دکمهٔ صحبت، گلکسی باید صدا ضبط کند. این مجوز قبلاً رد شده و گوشی دیگر دوباره نمی‌پرسد. میکروفون را در صفحهٔ مجوزهای گلکسی در تنظیمات سیستم روشن کنید.</string>
     <string name="voice_permission_open">باز کردن تنظیمات</string>
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">صحبت</string>
     <string name="capsule_voice_send">ارسال</string>
-    <string name="capsule_voice_answer_title">پاسخ به میکا</string>
+    <string name="capsule_voice_answer_title">پاسخ به گلکسی</string>
     <string name="capsule_voice_continue_title">ادامهٔ «%1$s»</string>
     <string name="capsule_voice_cancel">انصراف</string>
     <string name="capsule_voice_edit">ویرایش</string>
@@ -61,9 +61,9 @@
     <string name="capsule_voice_steered">به کار گفته شد: %1$s</string>
     <string name="capsule_voice_answered">پاسخ داده شد: %1$s</string>
     <string name="capsule_voice_sent">ارسال شد: %1$s</string>
-    <string name="capsule_voice_need_mic">برای اجازه به میکروفون در میکا بزنید</string>
+    <string name="capsule_voice_need_mic">برای اجازه به میکروفون در گلکسی بزنید</string>
     <string name="capsule_voice_not_ready">ورودی صوتی آماده نیست · بزنید</string>
     <string name="capsule_voice_service_need_mic">تشخیص گفتار هنوز نمی‌تواند ضبط کند · بزنید</string>
-    <string name="capsule_voice_open">باز کردن میکا</string>
+    <string name="capsule_voice_open">باز کردن گلکسی</string>
     <string name="voice_tts_shut_down">ارائه‌دهنده %1$s را متوقف کرده است. خواندن با صدای بلند اکنون از صدای سیستم استفاده می‌کند؛ اگر بخواهید مدل دیگری را در پایین انتخاب کنید.</string>
 </resources>

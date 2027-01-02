@@ -20,7 +20,7 @@
     <string name="relay_failed">Couldn’t finish. Check the gateway address, internet connection and pairing code. If unpairing failed, access is off; retry or revoke the phone on the gateway.</string>
     <string name="relay_pair_rejected">The gateway rejected this pairing code. It may be wrong, expired or already used. Create a new code on the gateway and try again.</string>
     <string name="relay_pair_rate_limited">The gateway is getting too many pairing requests and refused this one. Wait a minute, then try again.</string>
-    <string name="relay_incompatible">Update Mika and the gateway to matching versions</string>
+    <string name="relay_incompatible">Update Galaxy and the gateway to matching versions</string>
     <string name="relay_intro">The gateway forwards the CLI and MCP requests normally sent over Wi-Fi / LAN to your phone for remote access. Deploy it on your own public server before pairing.</string>
     <string name="relay_web_new_code">New code</string>
     <string name="relay_web_approved">authorized %1$s</string>

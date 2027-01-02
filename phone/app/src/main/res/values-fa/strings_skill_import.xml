@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">این مخزن GitHub یا پیوند SKILL.md یا zip نیست.</string>
     <string name="skill_import_add_selected">افزودن انتخاب‌شده‌ها (%1$d)</string>
     <string name="skill_import_add">افزودن و امتحان</string>
-    <string name="skill_import_rewrite">بازنویسی با Mika</string>
+    <string name="skill_import_rewrite">بازنویسی با Galaxy</string>
     <string name="skill_import_added">%1$d مهارت اضافه شد. اکنون در حالت آزمایشی هستند.</string>
     <string name="skill_import_source">منبع</string>
     <string name="skill_import_license">مجوز</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">به‌روزرسانی</string>
     <string name="skill_update_overwrites">ویرایش‌های شما در این گوشی جایگزین می‌شوند.</string>
     <string name="skill_update_done">به‌روز شد. «بازگرداندن نسخهٔ قبلی» نسخهٔ قدیمی را برمی‌گرداند.</string>
-    <string name="skill_rewrite_prompt">مهارت زیر را در قالب مهارت‌های Mika بازنویسی کن و به‌صورت یک مهارت شخصی جدید ذخیره کن. مراحل و بررسی‌هایش را نگه دار و مهارت اصلی را تغییر نده.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">مهارت زیر را در قالب مهارت‌های Galaxy بازنویسی کن و به‌صورت یک مهارت شخصی جدید ذخیره کن. مراحل و بررسی‌هایش را نگه دار و مهارت اصلی را تغییر نده.\n\n%1$s</string>
     <string name="skill_fix_line_endings">پایان خطوط یکسان شد</string>
     <string name="skill_fix_skill_file_renamed">فایل اصلی به‌عنوان SKILL.md استفاده شد</string>
     <string name="skill_fix_name_from_path">نام از پوشه گرفته شد</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">اطلاعات نمایشی Codex خوانده شد</string>
     <string name="skill_fix_name_deduplicated">برای جلوگیری از تکرار تغییر نام داده شد</string>
     <string name="skill_warn_description_long">توضیح طولانی است؛ در فهرست مهارت‌ها کوتاه می‌شود</string>
-    <string name="skill_warn_body_long">متن طولانی است؛ Mika آن را بخش‌بخش می‌خواند</string>
+    <string name="skill_warn_body_long">متن طولانی است؛ Galaxy آن را بخش‌بخش می‌خواند</string>
     <string name="skill_warn_sensitive">ممکن است اطلاعات شخصی یا محرمانه داشته باشد. پیش از افزودن نگاهی بیندازید.</string>
-    <string name="skill_warn_needs_mcp">به سرورهای MCP نیاز دارد که شاید Mika نداشته باشد</string>
+    <string name="skill_warn_needs_mcp">به سرورهای MCP نیاز دارد که شاید Galaxy نداشته باشد</string>
     <string name="skill_blocked_empty">مهارت خالی است</string>
     <string name="skill_blocked_too_large">خیلی بزرگ است (بیش از ۱۰ مگابایت)</string>
     <string name="skill_blocked_too_many_files">فایل‌ها خیلی زیادند (بیش از ۱۰۰۰)</string>

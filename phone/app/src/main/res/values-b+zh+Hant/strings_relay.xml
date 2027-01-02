@@ -20,7 +20,7 @@
     <string name="relay_failed">未能完成，請檢查閘道位址、網路和配對碼。解除配對失敗時，遠端存取已關閉；請重試或在閘道撤銷這台手機。</string>
     <string name="relay_pair_rejected">閘道拒絕了這個配對碼：可能填錯、已過期或已被使用。請在閘道重新產生配對碼後再試。</string>
     <string name="relay_pair_rate_limited">閘道收到的配對請求太多，拒絕了這一次。請等一分鐘後再試。</string>
-    <string name="relay_incompatible">請將 Mika 與閘道更新到相符的版本</string>
+    <string name="relay_incompatible">請將 Galaxy 與閘道更新到相符的版本</string>
     <string name="relay_intro">閘道將原本透過 Wi-Fi / 區域網路傳送的 CLI 和 MCP 請求轉送到手機，實現遠端存取。使用前，需在自有公網伺服器上部署閘道。</string>
     <string name="relay_web_new_code">換一個</string>
     <string name="relay_web_approved">%1$s授權</string>

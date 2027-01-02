@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">通过自己的机器人私聊指挥 Mika</string>
+    <string name="discord_entry_subtitle">通过自己的机器人私聊指挥 Galaxy</string>
     <string name="discord_entry_unbound">未连接</string>
     <string name="discord_entry_paused">已暂停</string>
     <string name="discord_entry_connected">已连接</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">打开机器人私聊</string>
     <string name="discord_waiting_pair">正在等待你发送配对私聊…</string>
     <string name="discord_change_token">更换令牌</string>
-    <string name="discord_pair_confirmed_reply">已与 Mika 配对成功！现在可以直接在这条私聊里发任务和图片。</string>
+    <string name="discord_pair_confirmed_reply">已与 Galaxy 配对成功！现在可以直接在这条私聊里发任务和图片。</string>
     <string name="discord_pair_success">Discord 机器人已配对</string>
     <string name="discord_status_connected">已连接</string>
     <string name="discord_status_connected_detail">正在以 %1$s 身份接收你的私聊消息。</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">操作</string>
     <string name="discord_send_test">发送测试消息</string>
     <string name="discord_sending_test">正在发送…</string>
-    <string name="discord_test_message">来自 Mika 的测试消息：你的 Discord 渠道已连通。</string>
+    <string name="discord_test_message">来自 Galaxy 的测试消息：你的 Discord 渠道已连通。</string>
     <string name="discord_test_sent">测试消息已发送</string>
     <string name="discord_test_failed">测试消息发送失败</string>
     <string name="discord_unbind">解绑 Discord 机器人</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">长回复自动分段</string>
     <string name="discord_cap_phone">远程控制手机任务</string>
     <string name="discord_supported">已支持</string>
-    <string name="discord_footer">私聊：只有你配对的 Discord 账号能在这里和 Mika 对话。服务器频道和其他人都会被忽略，除非你打开了「服务器与群聊」。机器人令牌安全保存在本地。</string>
+    <string name="discord_footer">私聊：只有你配对的 Discord 账号能在这里和 Galaxy 对话。服务器频道和其他人都会被忽略，除非你打开了「服务器与群聊」。机器人令牌安全保存在本地。</string>
     <string name="discord_group_step1_title">1. 把机器人加进服务器</string>
     <string name="discord_group_step1_sub">如果还没加，用配对时的那个「添加机器人」链接，选这个服务器。</string>
     <string name="discord_group_step2_title">2. 让它能看、能发这个频道</string>
     <string name="discord_group_step2_sub">大多数服务器默认就可以；不行到 频道设置 → 权限 里改。</string>
     <string name="discord_group_step3_title">3. 在频道里 @机器人</string>
-    <string name="discord_group_step3_sub">在那个频道发送「@你的机器人 + 要办的事」。Mika 会回在频道里。</string>
+    <string name="discord_group_step3_sub">在那个频道发送「@你的机器人 + 要办的事」。Galaxy 会回在频道里。</string>
 </resources>

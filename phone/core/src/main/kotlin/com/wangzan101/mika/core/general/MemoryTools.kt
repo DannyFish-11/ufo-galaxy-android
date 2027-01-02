@@ -89,7 +89,7 @@ internal object MemorySearch : AgentTool {
             said.takeIf { it.isNotEmpty() }?.let { Observation(ObsKind.UserSaid, lines(it, "记忆检索「${o.argStr("query")}」:\n"), source = "memory") },
             // 归纳的那几条是工具查到的东西,不是用户给的事实:进账本,写明出处
             own.takeIf { it.isNotEmpty() }?.let {
-                Observation(ObsKind.Fact, lines(it, "记忆检索「${o.argStr("query")}」查到的、Mika 以前自己归纳的(不是用户说的):\n"), source = "memory")
+                Observation(ObsKind.Fact, lines(it, "记忆检索「${o.argStr("query")}」查到的、Galaxy 以前自己归纳的(不是用户说的):\n"), source = "memory")
             },
         )
     }

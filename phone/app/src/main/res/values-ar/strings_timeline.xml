@@ -106,7 +106,7 @@
     <string name="timeline_exported">حُفظت سجلات الاستخدام</string>
     <string name="timeline_export_failed">تعذّر تصدير سجلات الاستخدام. تحقق من توفر السجل وإمكانية الكتابة إلى الوجهة.</string>
     <string name="timeline_export_run">تصدير سجل هذا التشغيل</string>
-    <string name="timeline_export_run_hint">اجمع خطوات هذا التشغيل (مع إخفاء البيانات الحساسة) وتحذيرات Mika الأخيرة وسجلات الأعطال في ملف zip وشاركه. لا تُضمَّن لقطات الشاشة.</string>
+    <string name="timeline_export_run_hint">اجمع خطوات هذا التشغيل (مع إخفاء البيانات الحساسة) وتحذيرات Galaxy الأخيرة وسجلات الأعطال في ملف zip وشاركه. لا تُضمَّن لقطات الشاشة.</string>
     <string name="timeline_export_run_failed">تعذّر تصدير سجل هذا التشغيل. ربما تم حذف السجل.</string>
     <string name="timeline_running">قيد التشغيل</string>
 </resources>

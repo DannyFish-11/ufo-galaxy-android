@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">Nhân cách</string>
     <string name="persona_default">Mặc định</string>
-    <string name="persona_default_sub">Giọng nói thường lệ của Mika</string>
+    <string name="persona_default_sub">Giọng nói thường lệ của Galaxy</string>
     <string name="persona_prompt">Hướng dẫn</string>
     <string name="persona_prompt_hint">Giọng điệu, độ dài, cách diễn đạt, định dạng…</string>
     <string name="persona_counter">%1$d ký tự</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">Dòng bên cạnh mỗi bước nói bao nhiêu trong lúc nó làm việc.</string>
     <string name="persona_my_style">Phong cách của tôi</string>
     <string name="persona_adjusted">Đã điều chỉnh</string>
-    <string name="persona_applies_note">Chỉ đổi cách Mika nói; áp dụng từ tin nhắn tiếp theo.</string>
+    <string name="persona_applies_note">Chỉ đổi cách Galaxy nói; áp dụng từ tin nhắn tiếp theo.</string>
     <string name="persona_nickname">Biệt danh</string>
-    <string name="persona_nickname_about">Tên Mika dùng cho chính mình. Để trống cho Mika. Ứng dụng vẫn có tên là Mika.</string>
+    <string name="persona_nickname_about">Tên Galaxy dùng cho chính mình. Để trống cho Galaxy. Ứng dụng vẫn có tên là Galaxy.</string>
     <string name="persona_nickname_invalid">Tối đa %1$d ký tự: chỉ chữ cái, chữ số và khoảng trắng.</string>
 </resources>

@@ -42,7 +42,7 @@ class MemoryViewModelTest {
     @Test fun inferredMemoryShowsItWasMikasConclusion() = runTest {
         store.add(MemoryKind.fact, "用户常在张江路一带活动", emptyList(), said.copy(type = com.wangzan101.mika.core.learn.memory.MemoryContext.INFERRED, quote = "你自己总结几条写进记忆")).getOrThrow()
         val vm = vm()
-        assertEquals("Mika 在 10 月 23 日按你的要求归纳：『你自己总结几条写进记忆』", vm.ui.value.rows.first { it.content == "用户常在张江路一带活动" }.source)
+        assertEquals("Galaxy 在 10 月 23 日按你的要求归纳：『你自己总结几条写进记忆』", vm.ui.value.rows.first { it.content == "用户常在张江路一带活动" }.source)
     }
 
     @Test fun memoriesListAllKindsWithKind() = runTest {

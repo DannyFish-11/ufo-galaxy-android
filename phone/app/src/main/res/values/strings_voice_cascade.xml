@@ -21,7 +21,7 @@
     <string name="call_mode_silence">When they\'re done</string>
     <string name="call_mode_silence_sub">%1$s s of silence ends their turn</string>
     <string name="call_mode_barge">Stop when they talk</string>
-    <string name="call_mode_barge_sub">If they speak while Mika talks, Mika stops and listens</string>
+    <string name="call_mode_barge_sub">If they speak while Galaxy talks, Galaxy stops and listens</string>
     <string name="call_mode_realtime_model">Realtime model</string>
     <string name="call_mode_realtime_note">In realtime mode this one model listens, thinks and speaks.</string>
     <string name="voice_vendors_lead">Enter a key once per service, and all its listen, speak and realtime models become available.</string>
@@ -53,14 +53,14 @@
     <string name="calls_voice_own_settings_sub">For example an 8 kHz phone recognition model or a calmer voice</string>
     <string name="calls_voice_device_warn">Device recognition can\'t hear the other side of a call. Choose an online recognition model for calls.</string>
     <string name="calls_voice_for_calls">Just for phone calls</string>
-    <string name="voicecall_standard_title">Choose how Mika listens and speaks</string>
+    <string name="voicecall_standard_title">Choose how Galaxy listens and speaks</string>
     <string name="voicecall_standard_body">Voice calls listen → think → speak: a service\'s recognition model hears you, your chat model answers, and a speech model reads the answer aloud.</string>
     <string name="call_mode_idle">Auto hang-up</string>
     <string name="call_mode_idle_minutes">%1$d min</string>
     <string name="call_mode_idle_custom">Custom</string>
     <string name="call_mode_idle_custom_sub">After %1$d min of quiet</string>
     <string name="call_mode_idle_never">Never</string>
-    <string name="call_mode_idle_note">Hangs up when nothing new happens in the call for this long: no one speaks or types and no task moves on. Mika asks if you\'re still there 30 seconds before.</string>
+    <string name="call_mode_idle_note">Hangs up when nothing new happens in the call for this long: no one speaks or types and no task moves on. Galaxy asks if you\'re still there 30 seconds before.</string>
     <string name="call_mode_idle_dialog_title">Hang up after</string>
     <string name="call_mode_idle_dialog_hint">1 to 120 minutes</string>
     <string name="call_think_backups_badge">+%1$d backups</string>
@@ -81,7 +81,7 @@
     <string name="call_think_use_fallback">Use failover chain too</string>
     <string name="call_think_use_fallback_count">%1$d backup models configured</string>
     <string name="call_think_use_fallback_empty">No backup models configured yet</string>
-    <string name="call_think_use_fallback_note">When on, if the selected model fails, Mika tries its configured backup models in order.</string>
+    <string name="call_think_use_fallback_note">When on, if the selected model fails, Galaxy tries its configured backup models in order.</string>
     <string name="call_think_manage_models">Manage in Models</string>
     <string name="call_think_test_section">Verify</string>
     <string name="call_think_test">Test model</string>

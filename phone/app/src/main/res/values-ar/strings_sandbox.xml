@@ -6,7 +6,7 @@
     <string name="install_skills">جارٍ مزامنة نصوص المهارات</string>
     <string name="install_interrupted">توقف الإعداد؛ يمكنك إعادة المحاولة</string>
     <string name="install_checksum">عدم تطابق المجموع الاختباري للملف</string>
-    <string name="install_unpack_failed">تعذّر فك حزمة البيئة؛ يُرجى إعادة تثبيت Mika: %1$s</string>
+    <string name="install_unpack_failed">تعذّر فك حزمة البيئة؛ يُرجى إعادة تثبيت Galaxy: %1$s</string>
     <string name="install_unsupported">هذا الجهاز غير مدعوم (يتطلب arm64)</string>
     <string name="install_no_space">المساحة غير كافية: يلزم %1$d MB (المتاح %2$d MB)</string>
     <string name="install_cannot_start">لن تبدأ البيئة: %1$s</string>
@@ -18,9 +18,9 @@
     <string name="sandbox_not_finished">لم يكتمل الإعداد؛ يمكنك إعادة المحاولة</string>
     <string name="sandbox_network">السماح للنصوص البرمجية بالاتصال بالإنترنت</string>
     <string name="sandbox_network_sub">يمكنه البحث، ويمكنه أيضًا إرسال ملفات المحادثة</string>
-    <string name="sandbox_isolation_unavailable">لا يستطيع هذا الجهاز إبقاء النصوص البرمجية دون اتصال: لا يمكن لـ Mika العمل على الملفات وتشغيل النصوص البرمجية إلا عند تفعيل «السماح للنصوص البرمجية بالاتصال بالإنترنت»</string>
+    <string name="sandbox_isolation_unavailable">لا يستطيع هذا الجهاز إبقاء النصوص البرمجية دون اتصال: لا يمكن لـ Galaxy العمل على الملفات وتشغيل النصوص البرمجية إلا عند تفعيل «السماح للنصوص البرمجية بالاتصال بالإنترنت»</string>
     <string name="sandbox_reset_title">هل تريد إعادة ضبط البيئة؟</string>
-    <string name="sandbox_reset_body">يحذف البيئة التي يستخدمها Mika للملفات والنصوص البرمجية، بالإضافة إلى الملفات التي أُنشئت في كل محادثة (بما فيها الملفات التي أرفقتها)، ثم يُعدّها مجددًا تلقائيًا. لا تتأثر المحادثات والإعدادات.</string>
+    <string name="sandbox_reset_body">يحذف البيئة التي يستخدمها Galaxy للملفات والنصوص البرمجية، بالإضافة إلى الملفات التي أُنشئت في كل محادثة (بما فيها الملفات التي أرفقتها)، ثم يُعدّها مجددًا تلقائيًا. لا تتأثر المحادثات والإعدادات.</string>
     <string name="sandbox_broken">لم يكتمل الإعداد: %1$s</string>
     <string name="sandbox_reset_sub">استخدمه عند حدوث مشكلة: يحذف البيئة ويعدّها من جديد</string>
     <string name="sandbox_reset">إعادة ضبط البيئة</string>

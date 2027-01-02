@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">言語</string>
     <string name="language_prompt_title">言語設定</string>
-    <string name="language_prompt_hint">Mika が思考、手順の解説、回答に使用する言語を選択してください。</string>
+    <string name="language_prompt_hint">Galaxy が思考、手順の解説、回答に使用する言語を選択してください。</string>
     <string name="language_search_hint">言語を検索</string>
     <string name="language_prompt_confirm">設定</string>
     <string name="language_prompt_dismiss">後で</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">詳細設定</string>
     <string name="settings_sandbox">ランタイム</string>
     <string name="settings_developer">開発者向けオプション</string>
-    <string name="settings_about">Mika について</string>
+    <string name="settings_about">Galaxy について</string>
     <string name="pill_unsupported">非対応</string>
     <string name="pill_available">準備完了</string>
     <string name="pill_needs_attention">要確認</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">全体設定に従う</string>
     <string name="settings_pace_follow_global_now">全体設定に従う（%1$s）</string>
     <string name="capsule_settings_title">フローティングカプセル</string>
-    <string name="capsule_settings_background">スマホによっては、バックグラウンドのアプリが終了されます。カプセルが消える場合は、スマホのシステム設定で、Mika のバックグラウンド実行と自動起動を許可してください。</string>
+    <string name="capsule_settings_background">スマホによっては、バックグラウンドのアプリが終了されます。カプセルが消える場合は、スマホのシステム設定で、Galaxy のバックグラウンド実行と自動起動を許可してください。</string>
     <string name="capsule_mode_off">オフ</string>
     <string name="capsule_mode_tasks">タスク中</string>
     <string name="capsule_mode_always">常に表示</string>
     <string name="capsule_mode_off_detail">通知のみ</string>
     <string name="capsule_mode_tasks_detail">タスクの実行中や対応待ちの間だけ表示し、終わって数秒後に消えます</string>
-    <string name="capsule_mode_always_detail">タスクがないときも、Mika のアイコンを画面に表示し続けます</string>
+    <string name="capsule_mode_always_detail">タスクがないときも、Galaxy のアイコンを画面に表示し続けます</string>
     <string name="capsule_idle_opacity">待機時の不透明度</string>
     <string name="capsule_card_size">カードサイズ</string>
     <string name="capsule_card_size_small">小</string>
@@ -55,11 +55,11 @@
     <string name="loading">読み込み中</string>
     <string name="clear">消去</string>
     <string name="net_proxy">ネットワークプロキシ</string>
-    <string name="net_proxy_hint">Mika のモデル呼び出し(チャット、モデル一覧、アカウントでのサインイン)、アプリ内でのアップデートのダウンロード、内蔵ブラウザ、そして「ランタイム」のコマンド(そこでネットワーク接続がオンのとき)に使われます。このスマホやローカルネットワーク上のアドレス(localhost、192.168.x.x、10.x.x.x、.local で終わる名前)は常に直接接続するので、ローカルのモデルもそのまま使えます。user:password@ を含めることができ、このスマホに暗号化して保存されます。直接接続する場合は空欄にしてください。</string>
+    <string name="net_proxy_hint">Galaxy のモデル呼び出し(チャット、モデル一覧、アカウントでのサインイン)、アプリ内でのアップデートのダウンロード、内蔵ブラウザ、そして「ランタイム」のコマンド(そこでネットワーク接続がオンのとき)に使われます。このスマホやローカルネットワーク上のアドレス(localhost、192.168.x.x、10.x.x.x、.local で終わる名前)は常に直接接続するので、ローカルのモデルもそのまま使えます。user:password@ を含めることができ、このスマホに暗号化して保存されます。直接接続する場合は空欄にしてください。</string>
     <string name="net_proxy_summary">モデルのリクエスト、更新、内蔵ブラウザ、ファイル環境のコマンドはこのプロキシを通ります。</string>
     <string name="details">詳細</string>
     <string name="net_proxy_invalid">http://ホスト:ポート の形式で入力してください(socks5、socks5h、https も使えます)。ホストの前に user:password@ を付けることもできます。</string>
-    <string name="net_proxy_container_only">https:// のプロキシは「ランタイム」のコマンドだけに使われ、Mika 自身の接続は直接接続のままです。すべてに使うには http:// か socks5:// を指定してください。</string>
+    <string name="net_proxy_container_only">https:// のプロキシは「ランタイム」のコマンドだけに使われ、Galaxy 自身の接続は直接接続のままです。すべてに使うには http:// か socks5:// を指定してください。</string>
     <string name="net_proxy_browser_unsupported">このスマホの WebView はアプリ単位のプロキシに対応していないため、内蔵ブラウザは直接接続します。</string>
     <string name="net_proxy_browser_socks_auth">内蔵ブラウザはユーザー名とパスワードが必要な SOCKS プロキシを使えないため、直接接続します。</string>
     <string name="net_proxy_unreachable">ネットワークプロキシに接続できないか、プロキシがリクエストを転送しませんでした。プロキシが動いているか、設定 › 詳細設定 › ネットワークプロキシ のアドレスが正しいか確認してください。</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">アクセントカラーを画像から取る</string>
     <string name="skin_accent_follow_sub">画像の主な色を上で選んだアクセントカラーの代わりに使います（はっきりした色がない画像では従来どおり）</string>
     <string name="mcp_servers_title">MCP サーバー</string>
-    <string name="mcp_servers_empty_sub">外部 MCP サーバーを追加すると、そのツールを Mika から使えます。</string>
+    <string name="mcp_servers_empty_sub">外部 MCP サーバーを追加すると、そのツールを Galaxy から使えます。</string>
     <string name="mcp_servers_name">名前</string>
     <string name="mcp_servers_url">サーバー URL</string>
     <string name="mcp_servers_token">アクセストークン（任意）</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">ブラウザでのサインインを待っています…</string>
     <string name="mcp_servers_sign_in_ok">サインインしました。「保存してテスト」でツールを確認してください。</string>
     <string name="mcp_servers_sign_in_failed">サインインに失敗:%1$s</string>
-    <string name="mcp_oauth_page_ok">サインインが完了しました。Mika に戻れます。</string>
-    <string name="mcp_oauth_page_failed">サインインに失敗しました。Mika に戻ってもう一度お試しください。</string>
+    <string name="mcp_oauth_page_ok">サインインが完了しました。Galaxy に戻れます。</string>
+    <string name="mcp_oauth_page_failed">サインインに失敗しました。Galaxy に戻ってもう一度お試しください。</string>
     <string name="mcp_servers_run_failed">MCP サーバーに接続できません:%1$s</string>
     <string name="mcp_servers_status_ok">利用可能 · %1$d 個のツール</string>
     <string name="mcp_servers_status_fail">接続に失敗:%1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">ツールを見る</string>
     <string name="mcp_connect_data_note">リクエストとデータはこのサービスに送信されます。</string>
     <string name="mcp_connect_package_title">ダウンロードが必要</string>
-    <string name="mcp_connect_package_body">このサーバーを使用するには、Mika が端末にこのパッケージをダウンロードしてキャッシュします：\n%1$s %2$s\n提供元：%3$s</string>
+    <string name="mcp_connect_package_body">このサーバーを使用するには、Galaxy が端末にこのパッケージをダウンロードしてキャッシュします：\n%1$s %2$s\n提供元：%3$s</string>
     <string name="mcp_connect_package_confirm">ダウンロードして接続</string>
     <string name="mcp_connect_help">API キーを取得</string>
     <string name="mcp_connect_official">公式ドキュメント</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">保存済みのアクセストークンを消去しますか？</string>
     <string name="mcp_clear_token_body">このサーバー用にこの端末へ保存されているアクセストークンを削除します。今後のリクエストはトークンなしで接続します。</string>
     <string name="mcp_manage_edit">詳細を編集</string>
-    <string name="mcp_manage_delete_note">削除すると Mika からこのサーバーと保存された認証情報が削除されます。サービス公式サイトで許可したアクセスは取り消されません。</string>
+    <string name="mcp_manage_delete_note">削除すると Galaxy からこのサーバーと保存された認証情報が削除されます。サービス公式サイトで許可したアクセスは取り消されません。</string>
     <string name="mcp_custom_headers">リクエストヘッダー</string>
     <string name="mcp_custom_header_name">ヘッダー名</string>
     <string name="mcp_custom_header_value">ヘッダー値</string>
@@ -208,7 +208,7 @@
     <string name="mcp_servers_added">追加済み · %1$d</string>
     <string name="mcp_catalog_section">サービス一覧 · %1$d</string>
     <string name="mcp_catalog_added">追加済み</string>
-    <string name="settings_sandbox_sub">Mika がファイルを処理し、スクリプトを実行する場所</string>
+    <string name="settings_sandbox_sub">Galaxy がファイルを処理し、スクリプトを実行する場所</string>
     <string name="settings_sandbox_aliases">サンドボックス 計算環境</string>
     <string name="provider_custom_headers">カスタムリクエストヘッダー</string>
     <string name="provider_custom_headers_hint">値に {{apiKey}} と入力すると、リクエストごとに使用する API キーに置き換わります。</string>

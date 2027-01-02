@@ -34,10 +34,10 @@ object DeskTranscript {
         when {
             // 说了话又没回完的(后面一步出错):说过的话和原因都给,和界面上标成失败的一致
             turn.outcome.isNotBlank() -> {
-                add("Mika: ${mika(turn)}")
-                DeskTurn.failure(turn)?.let { add("Mika could not finish its reply: $it") }
+                add("Galaxy: ${mika(turn)}")
+                DeskTurn.failure(turn)?.let { add("Galaxy could not finish its reply: $it") }
             }
-            failure != null -> add("Mika could not reply: $failure")
+            failure != null -> add("Galaxy could not reply: $failure")
         }
         if (turn.status == DeskTurn.STATUS) turn.deskTasks.forEach { add("  started task_id $it") }
         row.items.forEach { add("  ${it.kind} ${it.id}: ${it.name}${it.size?.let { s -> " (${bytes(s)})" } ?: ""}") }

@@ -46,7 +46,7 @@ import kotlinx.serialization.json.put
 private fun JsonObjectBuilder.reminderWarning(saved: Scheduled) {
     if (!saved.reminderNotificationsBlocked) return
     put("localNotifications", false)
-    put("reminderWarning", "Tell the user Mika cannot post local reminder notifications. " +
+    put("reminderWarning", "Tell the user Galaxy cannot post local reminder notifications. " +
         "Without a connected messaging channel, the reminder will only appear in chat. Check notification settings.")
 }
 
@@ -235,10 +235,10 @@ internal object ScheduleTask : AgentTool {
             if (!saved.onTime) {
                 put("exactAlarm", false)
                 put("userNotified", saved.userNotified)
-                put("message", "Saved, but the phone has not granted Mika the alarms & reminders permission, so this task may run late or not start at all. " +
-                    (if (saved.userNotified) "Mika has just shown the user a notification that opens the setting. "
+                put("message", "Saved, but the phone has not granted Galaxy the alarms & reminders permission, so this task may run late or not start at all. " +
+                    (if (saved.userNotified) "Galaxy has just shown the user a notification that opens the setting. "
                     else "The user has not been shown a prompt for it this time. ") +
-                    "Tell the user plainly that scheduled tasks need this permission and that it can be turned on from Mika's scheduled tasks page.")
+                    "Tell the user plainly that scheduled tasks need this permission and that it can be turned on from Galaxy's scheduled tasks page.")
             }
         })
     }

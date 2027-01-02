@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Mika reminder</string>
+    <string name="trigger_reminder">Galaxy reminder</string>
     <string name="trigger_not_started_body">A scheduled task couldn’t start. Check it on the Scheduled tasks page and run it again.</string>
     <string name="trigger_start_failed">Failed to start</string>
     <string name="trigger_not_started">Scheduled task didn’t start</string>
-    <string name="trigger_interrupted_body">A scheduled task was interrupted and its result can’t be confirmed. Check what actually happened first; Mika won’t repeat it automatically.</string>
+    <string name="trigger_interrupted_body">A scheduled task was interrupted and its result can’t be confirmed. Check what actually happened first; Galaxy won’t repeat it automatically.</string>
     <string name="trigger_unconfirmed">Scheduled task result needs checking</string>
     <string name="trigger_alarm_title">Scheduled tasks need the “Alarms &amp; reminders” permission</string>
     <string name="trigger_alarm_body">Without it, scheduled tasks may run late or not at all. Tap here to turn it on.</string>
     <string name="op_failed">Something went wrong</string>
-    <string name="plans_empty">No scheduled tasks yet\nTap + to create one, or tell Mika in a chat when to remind you or do something for you.</string>
+    <string name="plans_empty">No scheduled tasks yet\nTap + to create one, or tell Galaxy in a chat when to remind you or do something for you.</string>
     <string name="plans_footer">You can also say “every day at 8…” or “tell me when the price drops” in a chat.</string>
     <string name="plans_open_chat">Open chat</string>
     <string name="plans_run_now">Run now</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">New scheduled task</string>
     <string name="plans_task_mode">Run a task</string>
     <string name="plans_reminder_mode">Reminder only</string>
-    <string name="plans_content_task">What should Mika do?</string>
+    <string name="plans_content_task">What should Galaxy do?</string>
     <string name="plans_content_reminder">Reminder text</string>
     <string name="plans_repeat_interval">Interval</string>
     <string name="plans_repeat_weekly">Weekly</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">On change</string>
     <string name="plans_notify_each">Every time</string>
     <string name="plans_cooldown_minutes">Minimum minutes between runs (optional)</string>
-    <string name="plans_when_idle">Wait until Mika is free</string>
+    <string name="plans_when_idle">Wait until Galaxy is free</string>
     <string name="plans_execution_window">Only run during</string>
     <string name="plans_window_anytime">Any time</string>
     <string name="plans_window_off_peak">Off-peak</string>
@@ -116,8 +116,8 @@
         <item quantity="other">%1$d items to fix</item>
     </plurals>
     <string name="settings_permissions">Permissions</string>
-    <string name="perm_intro">System permissions Mika keeps using. While the built-in helper is connected, Mika turns on what it can by itself.</string>
-    <string name="perm_group_work">Mika needs these to work</string>
+    <string name="perm_intro">System permissions Galaxy keeps using. While the built-in helper is connected, Galaxy turns on what it can by itself.</string>
+    <string name="perm_group_work">Galaxy needs these to work</string>
     <string name="perm_group_features">Used by features</string>
     <string name="perm_a11y_sub">See the screen and tap to operate this phone</string>
     <string name="perm_notifications">Notifications</string>

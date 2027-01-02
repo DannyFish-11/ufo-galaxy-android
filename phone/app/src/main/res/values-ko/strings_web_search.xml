@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">웹 검색</string>
-    <string name="web_search_sub">Mika가 인터넷에서 찾아볼 수 있게 합니다</string>
+    <string name="web_search_sub">Galaxy가 인터넷에서 찾아볼 수 있게 합니다</string>
     <string name="web_search_sub_google">Gemini 기본 모델의 내장 검색</string>
     <string name="web_search_sub_you">키 없이 하루 100회 무료</string>
     <string name="web_search_sub_key">API 키 필요</string>

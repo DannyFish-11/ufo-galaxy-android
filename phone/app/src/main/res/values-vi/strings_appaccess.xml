@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">Quyền truy cập ứng dụng</string>
-    <string name="appaccess_intro">Chọn những ứng dụng Mika được mở và thao tác.</string>
+    <string name="appaccess_intro">Chọn những ứng dụng Galaxy được mở và thao tác.</string>
     <string name="appaccess_unavailable">Không đọc được cài đặt quyền truy cập ứng dụng, nên tạm thời mọi ứng dụng đều được phép. Đặt lại để thiết lập lại.</string>
     <string name="appaccess_reset">Đặt lại quyền truy cập ứng dụng</string>
     <string name="appaccess_search">Tìm ứng dụng</string>

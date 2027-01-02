@@ -58,7 +58,7 @@ class ProviderHeadersTest {
         }
         assertNull(request.withHeaders(headers, null).header("Authorization"))
         val foreign = request.newBuilder().url("https://other.test/").build().withHeaders(headers, "key")
-        assertEquals("Mika", foreign.header("User-Agent"))
+        assertEquals("Galaxy", foreign.header("User-Agent"))
         assertFalse(headers.toString().contains("custom-session"))
     }
 

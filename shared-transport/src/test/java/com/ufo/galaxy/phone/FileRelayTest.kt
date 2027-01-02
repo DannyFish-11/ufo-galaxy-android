@@ -16,6 +16,7 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -162,8 +163,11 @@ class FileRelayTest {
     fun `an upload goes on from what the center already has`() = runBlocking {
         val bytes = Random.nextBytes(1000)
         center.got.write(bytes, 0, 400)
+        assertFalse(relay().holds("t9"))
         relay().keep("t9", "a.bin", ByteArrayInputStream(bytes))
+        assertTrue("人选过了,重连后不用再问", relay().holds("t9"))
         relay().sendAll()
+        assertFalse(relay().holds("t9"))
         assertEquals(listOf(400L), center.offsets)
         assertArrayEquals(bytes, center.got.readByteArray())
     }

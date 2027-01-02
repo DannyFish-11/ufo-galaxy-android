@@ -13,7 +13,7 @@
     <string name="backup_export_failed">Không thể lưu bản sao lưu.</string>
     <string name="backup_export_too_large">Bản sao lưu vượt quá giới hạn %1$d MB nên chưa được lưu. Hãy xóa các cuộc trò chuyện hoặc ứng dụng mini không còn cần rồi thử lại.</string>
     <string name="backup_import_failed">Không thể nhập bản sao lưu này.</string>
-    <string name="backup_from_newer_app">Bản sao lưu này đến từ phiên bản Mika mới hơn. Hãy cập nhật Mika trước khi nhập.</string>
+    <string name="backup_from_newer_app">Bản sao lưu này đến từ phiên bản Galaxy mới hơn. Hãy cập nhật Galaxy trước khi nhập.</string>
     <string name="backup_import_too_large">Bản sao lưu này vượt quá giới hạn %1$d MB nên không thể nhập.</string>
     <string name="backup_import_confirm_title">Thay thế dữ liệu hiện tại?</string>
     <string name="backup_import_confirm_body">Thao tác nhập sẽ thay thế dữ liệu hiện tại trên thiết bị này bằng nội dung bản sao lưu.</string>
@@ -23,8 +23,8 @@
     <string name="backup_overwrite">Nhập và ghi đè</string>
     <string name="backup_imported_title">Đã khôi phục bản sao lưu</string>
     <string name="backup_imported_body">Đã khôi phục %1$d tệp.</string>
-    <string name="backup_after_import_body">Mở lại Mika, ghép nối lại gỡ lỗi không dây, bật lại hỗ trợ tiếp cận, cuối cùng xóa file ZIP sao lưu.</string>
-    <string name="backup_close_app">Đóng Mika</string>
+    <string name="backup_after_import_body">Mở lại Galaxy, ghép nối lại gỡ lỗi không dây, bật lại hỗ trợ tiếp cận, cuối cùng xóa file ZIP sao lưu.</string>
+    <string name="backup_close_app">Đóng Galaxy</string>
     <string name="backup_restart_note">Hãy xuất trước khi gỡ cài đặt: khóa API và tài khoản kênh chỉ bản cài này mới mở được.</string>
     <string name="storage_label">Bộ nhớ</string>
     <string name="storage_measuring">Đang tính…</string>
@@ -42,5 +42,5 @@
     <string name="storage_clear_screens_title">Xóa mọi ảnh chụp màn hình của lần chạy?</string>
     <string name="storage_clear_screens_body">Các màn hình lưu trong bản ghi lần chạy sẽ bị xóa. Sự kiện và tóm tắt vẫn giữ lại.</string>
     <string name="storage_clear_web_title">Xóa dữ liệu web?</string>
-    <string name="storage_clear_web_body">Xóa cookie, dữ liệu trang web và bộ nhớ đệm. Bạn sẽ bị đăng xuất khỏi mọi trang web, kể cả những trang Mika dùng cho tác vụ.</string>
+    <string name="storage_clear_web_body">Xóa cookie, dữ liệu trang web và bộ nhớ đệm. Bạn sẽ bị đăng xuất khỏi mọi trang web, kể cả những trang Galaxy dùng cho tác vụ.</string>
 </resources>

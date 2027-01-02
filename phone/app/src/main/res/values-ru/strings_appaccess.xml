@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">Доступ к приложениям</string>
-    <string name="appaccess_intro">Выберите, какие приложения Mika может открывать и использовать.</string>
+    <string name="appaccess_intro">Выберите, какие приложения Galaxy может открывать и использовать.</string>
     <string name="appaccess_unavailable">Не удаётся прочитать настройки доступа к приложениям, поэтому пока разрешены все приложения. Сбросьте их, чтобы настроить заново.</string>
     <string name="appaccess_reset">Сбросить доступ к приложениям</string>
     <string name="appaccess_search">Поиск приложений</string>

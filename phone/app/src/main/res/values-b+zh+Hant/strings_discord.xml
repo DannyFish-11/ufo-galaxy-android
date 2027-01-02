@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">透過自己的機器人私訊指揮 Mika</string>
+    <string name="discord_entry_subtitle">透過自己的機器人私訊指揮 Galaxy</string>
     <string name="discord_entry_unbound">未連線</string>
     <string name="discord_entry_paused">已暫停</string>
     <string name="discord_entry_connected">已連線</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">開啟機器人私訊</string>
     <string name="discord_waiting_pair">正在等待你傳送配對私訊…</string>
     <string name="discord_change_token">更換權杖</string>
-    <string name="discord_pair_confirmed_reply">已成功與 Mika 配對！現在可以直接在此私訊傳送任務和圖片。</string>
+    <string name="discord_pair_confirmed_reply">已成功與 Galaxy 配對！現在可以直接在此私訊傳送任務和圖片。</string>
     <string name="discord_pair_success">Discord 機器人已配對</string>
     <string name="discord_status_connected">已連線</string>
     <string name="discord_status_connected_detail">正以 %1$s 身分接收你的私訊。</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">操作</string>
     <string name="discord_send_test">傳送測試訊息</string>
     <string name="discord_sending_test">傳送中…</string>
-    <string name="discord_test_message">來自 Mika 的測試訊息：你的 Discord 管道已就緒。</string>
+    <string name="discord_test_message">來自 Galaxy 的測試訊息：你的 Discord 管道已就緒。</string>
     <string name="discord_test_sent">測試訊息已傳送</string>
     <string name="discord_test_failed">測試訊息傳送失敗</string>
     <string name="discord_unbind">解除綁定 Discord 機器人</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">長回覆自動分段</string>
     <string name="discord_cap_phone">遠端控制手機任務</string>
     <string name="discord_supported">已支援</string>
-    <string name="discord_footer">私訊：只有你配對的 Discord 帳號能在這裡與 Mika 對話。伺服器頻道與其他人都會被忽略，除非你開啟了「伺服器與群組」。權杖安全儲存在本機。</string>
+    <string name="discord_footer">私訊：只有你配對的 Discord 帳號能在這裡與 Galaxy 對話。伺服器頻道與其他人都會被忽略，除非你開啟了「伺服器與群組」。權杖安全儲存在本機。</string>
     <string name="discord_group_step1_title">1. 把機器人加進伺服器</string>
     <string name="discord_group_step1_sub">如果還沒加，用配對時的那個「新增機器人」連結，選這個伺服器。</string>
     <string name="discord_group_step2_title">2. 讓它能看、能發這個頻道</string>
     <string name="discord_group_step2_sub">大多數伺服器預設就可以；不行就到 頻道設定 → 權限 裡改。</string>
     <string name="discord_group_step3_title">3. 在頻道裡 @機器人</string>
-    <string name="discord_group_step3_sub">在那個頻道傳送「@你的機器人 + 要辦的事」。Mika 會回在頻道裡。</string>
+    <string name="discord_group_step3_sub">在那個頻道傳送「@你的機器人 + 要辦的事」。Galaxy 會回在頻道裡。</string>
 </resources>

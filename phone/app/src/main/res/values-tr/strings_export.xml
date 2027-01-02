@@ -31,10 +31,10 @@
     <string name="export_failed">Dışa aktarma başarısız: %1$s</string>
     <string name="export_no_messages">Dışa aktarılacak bir şey yok</string>
     <string name="export_warnings">%1$d öğe dahil edilemedi.</string>
-    <string name="export_filename_fallback">Mika konuşması</string>
+    <string name="export_filename_fallback">Galaxy konuşması</string>
 
     <string name="export_label_user">Kullanıcı</string>
-    <string name="export_label_mika">Mika</string>
+    <string name="export_label_mika">Galaxy</string>
     <string name="export_label_steer">Görev sırasındaki mesaj</string>
     <string name="export_label_answer">Yanıt</string>
     <string name="export_label_tool_steps">Araç adımları</string>

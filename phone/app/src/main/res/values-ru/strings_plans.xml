@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Напоминание от Mika</string>
+    <string name="trigger_reminder">Напоминание от Galaxy</string>
     <string name="trigger_not_started_body">Не удалось запустить задачу по расписанию. Проверьте её на странице «Задачи по расписанию» и запустите снова.</string>
     <string name="trigger_start_failed">Не удалось запустить</string>
     <string name="trigger_not_started">Задача по расписанию не запустилась</string>
-    <string name="trigger_interrupted_body">Задача по расписанию была прервана, и её результат подтвердить нельзя. Сначала проверьте, что произошло на самом деле; Mika не будет повторять её автоматически.</string>
+    <string name="trigger_interrupted_body">Задача по расписанию была прервана, и её результат подтвердить нельзя. Сначала проверьте, что произошло на самом деле; Galaxy не будет повторять её автоматически.</string>
     <string name="trigger_unconfirmed">Нужно проверить результат задачи по расписанию</string>
     <string name="trigger_alarm_title">Для задач по расписанию нужно разрешение «Будильники и напоминания»</string>
     <string name="trigger_alarm_body">Без него задачи по расписанию могут запускаться с опозданием или не запускаться вовсе. Нажмите здесь, чтобы включить его.</string>
     <string name="op_failed">Что-то пошло не так</string>
-    <string name="plans_empty">Задач по расписанию пока нет\nНажмите +, чтобы создать задачу, или скажите Mika в чате, когда вам напомнить или что-то для вас сделать.</string>
+    <string name="plans_empty">Задач по расписанию пока нет\nНажмите +, чтобы создать задачу, или скажите Galaxy в чате, когда вам напомнить или что-то для вас сделать.</string>
     <string name="plans_footer">Можно и просто сказать в чате: «каждый день в 8…» или «скажи, когда цена упадёт».</string>
     <string name="plans_open_chat">Открыть чат</string>
     <string name="plans_run_now">Запустить сейчас</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">Новая задача по расписанию</string>
     <string name="plans_task_mode">Выполнить задачу</string>
     <string name="plans_reminder_mode">Только напоминание</string>
-    <string name="plans_content_task">Что должна сделать Mika?</string>
+    <string name="plans_content_task">Что должна сделать Galaxy?</string>
     <string name="plans_content_reminder">Текст напоминания</string>
     <string name="plans_repeat_interval">Интервал</string>
     <string name="plans_repeat_weekly">Еженедельно</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">При изменении</string>
     <string name="plans_notify_each">Каждый раз</string>
     <string name="plans_cooldown_minutes">Минимум минут между запусками (необязательно)</string>
-    <string name="plans_when_idle">Ждать, пока Mika освободится</string>
+    <string name="plans_when_idle">Ждать, пока Galaxy освободится</string>
     <string name="plans_execution_window">Запускать только в</string>
     <string name="plans_window_anytime">В любое время</string>
     <string name="plans_window_off_peak">Вне пиковых часов</string>
@@ -120,8 +120,8 @@
         <item quantity="other">Нужно исправить: %1$d</item>
     </plurals>
     <string name="settings_permissions">Разрешения</string>
-    <string name="perm_intro">Системные разрешения, которые Mika нужны постоянно. Когда встроенный помощник подключён, Mika сама включает то, что может.</string>
-    <string name="perm_group_work">Нужны Mika для работы</string>
+    <string name="perm_intro">Системные разрешения, которые Galaxy нужны постоянно. Когда встроенный помощник подключён, Galaxy сама включает то, что может.</string>
+    <string name="perm_group_work">Нужны Galaxy для работы</string>
     <string name="perm_group_features">Нужны функциям</string>
     <string name="perm_a11y_sub">Видеть экран и нажимать, чтобы управлять телефоном</string>
     <string name="perm_notifications">Уведомления</string>

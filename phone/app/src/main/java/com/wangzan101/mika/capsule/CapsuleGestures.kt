@@ -90,7 +90,7 @@ internal fun CapsuleController.open() {
 /** 回到 Mika 的那个对话(和点通知同一个入口)。 */
 internal fun CapsuleController.open(conversationId: String?) {
     runCatching { context.startActivity(TaskService.openAppIntent(context, conversationId)) }
-        .onFailure { MikaLog.w(TAG, "could not open Mika from capsule", it) }
+        .onFailure { MikaLog.w(TAG, "could not open Galaxy from capsule", it) }
 }
 
 /** 打开 Mika 的「教 Mika」;[hint] 是带过去的目标(卡片输入框里没发出的字),没有时不带。 */

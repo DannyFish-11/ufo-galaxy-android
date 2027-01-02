@@ -179,7 +179,7 @@ class PersonaStoreTest {
         assertEquals("Kaguya", s.active()?.nickname)
         // 清空就是默认的 Mika;这一套别的也都是默认,就什么都不改了
         val cleared = s.editActive("x") { it.copy(nickname = "") }.getOrThrow()
-        assertEquals("Mika", cleared.assistant)
+        assertEquals("Galaxy", cleared.assistant)
         assertTrue(cleared.changesNothing)
     }
 
@@ -187,10 +187,10 @@ class PersonaStoreTest {
     @Test fun defaultNicknameChangesNothing() {
         val dir = tmp.newFolder("p")
         val s = store(dir)
-        s.editActive("我的风格") { it.copy(nickname = " Mika ") }.getOrThrow()
+        s.editActive("我的风格") { it.copy(nickname = " Galaxy ") }.getOrThrow()
         assertTrue(s.personas.value.isEmpty())
         File(dir, "personas.json").writeText("""{"version":1,"personas":[{"id":"a","name":"A","prompt":"x"}]}""")
-        assertEquals("Mika", store(dir).get("a")?.assistant)
+        assertEquals("Galaxy", store(dir).get("a")?.assistant)
     }
 
     /** 新建的一套直接在用;改名只动名称;复制的名称由界面给、不是在用的。 */

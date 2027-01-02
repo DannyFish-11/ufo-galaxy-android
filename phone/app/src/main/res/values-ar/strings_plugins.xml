@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">إزالة هذا المكوّن الإضافي ومهاراته؟ لا تتأثر المحادثات والذكريات.</string>
     <string name="plugins_install_failed">فشل التثبيت: %1$s</string>
     <string name="plugins_unsupported_in_version">هذا الإصدار يدعم فقط المكوّنات الإضافية التي تحتوي على مهارات.</string>
-    <string name="plugins_error_too_new">يحتاج هذا المكوّن الإضافي إلى إصدار أحدث من Mika.</string>
+    <string name="plugins_error_too_new">يحتاج هذا المكوّن الإضافي إلى إصدار أحدث من Galaxy.</string>
     <string name="plugins_error_unsafe">تحتوي الحزمة على مسار غير آمن وتم رفضها.</string>
     <string name="plugins_error_too_large">الحزمة كبيرة جدًا.</string>
     <string name="plugins_error_missing_manifest">لا تحتوي الحزمة على manifest.json في جذرها.</string>
@@ -53,7 +53,7 @@
     <string name="env_vars_overwrite_hint">يوجد متغير بهذا الاسم بالفعل وسيتم استبداله.</string>
     <string name="plugins_disclosure_title">ما يمكن أن يفعله هذا الملحق</string>
     <string name="plugins_disclosure_prompt">يعيد كتابة توجيه النظام</string>
-    <string name="plugins_disclosure_reads">تعمل نصوصها البرمجية باسم Mika: يمكنها قراءة محادثاتك وذاكرتك ومفاتيح النماذج وتغيير بيانات Mika وإعداداته. احتفظ بها فقط إذا كنت تثق بها.</string>
+    <string name="plugins_disclosure_reads">تعمل نصوصها البرمجية باسم Galaxy: يمكنها قراءة محادثاتك وذاكرتك ومفاتيح النماذج وتغيير بيانات Galaxy وإعداداته. احتفظ بها فقط إذا كنت تثق بها.</string>
     <string name="plugins_rules">قواعد التوجيه</string>
     <string name="plugins_rules_view">عرض</string>
     <string name="plugins_rules_restore">استعادة الافتراضي</string>

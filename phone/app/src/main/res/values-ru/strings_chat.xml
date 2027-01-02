@@ -7,10 +7,7 @@
     <string name="chat_greeting_afternoon">Добрый день</string>
     <string name="chat_greeting_evening">Добрый вечер</string>
     <string name="chat_greeting_night">Не спится?</string>
-    <string name="chat_empty_prompt">Что поручить Mika?</string>
-    <string name="chat_example_github_star">Открой https://github.com/wangzan101/mika и поставь звезду этому проекту.</string>
-    <string name="chat_example_follow">Открой X, найди Wang Zan (@wangzan101) и подпишись на этот аккаунт.</string>
-    <string name="chat_example_group_summary">Открой WhatsApp и кратко перескажи сегодняшние непрочитанные сообщения, отметив те, на которые нужно ответить.</string>
+    <string name="chat_empty_prompt">Что поручить Galaxy?</string>
     <string name="chat_example_alarms">Поставь будильники на завтра на 9:40, 9:50 и 10:00 утра.</string>
     <string name="chat_example_replace_title">Заменить текущий черновик?</string>
     <string name="chat_example_replace_body">Эта задача заменит уже введённый текст.</string>
@@ -46,7 +43,7 @@
     <string name="chat_paused">На паузе</string>
     <string name="chat_queued">В очереди</string>
     <string name="chat_placeholder_busy">Дополните или измените детали…</string>
-    <string name="chat_placeholder_answer">Ответьте на вопрос Mika</string>
+    <string name="chat_placeholder_answer">Ответьте на вопрос Galaxy</string>
     <string name="chat_placeholder_more">Добавьте что-нибудь…</string>
     <string name="chat_cannot_start">Пока нельзя запускать задачи</string>
     <string name="chat_missing">Не хватает: %1$s</string>
@@ -55,7 +52,7 @@
     <string name="personal_history_title">Личный помощник</string>
     <string name="chat_new">Новый чат</string>
     <string name="chat_view_process">Посмотреть, как всё прошло</string>
-    <string name="chat_unlock_body">Телефон заблокирован. Mika продолжит, как только вы его разблокируете.</string>
+    <string name="chat_unlock_body">Телефон заблокирован. Galaxy продолжит, как только вы его разблокируете.</string>
     <string name="chat_refuse">Отказать</string>
     <string name="chat_allow_once">Разрешить один раз</string>
     <string name="chat_continue">Продолжить</string>
@@ -197,12 +194,12 @@
     <string name="attach_album">Фото</string>
     <string name="attach_files">Файлы</string>
     <string name="attach_recent">Недавние фото</string>
-    <string name="attach_recent_partial">Фото, к которым вы дали доступ Mika</string>
+    <string name="attach_recent_partial">Фото, к которым вы дали доступ Galaxy</string>
     <string name="attach_all">Все фото</string>
     <string name="attach_more">Ещё</string>
     <string name="attach_change">Изменить доступ</string>
     <string name="attach_no_photos">Фото пока нет</string>
-    <string name="attach_need_access">Чтобы выбирать фото здесь, разрешите Mika доступ к вашим фото</string>
+    <string name="attach_need_access">Чтобы выбирать фото здесь, разрешите Galaxy доступ к вашим фото</string>
     <string name="attach_grant">Разрешить доступ к фото</string>
     <string name="attach_grant_hint">Можно также нажать «Фото» выше и выбрать снимок в системном окне выбора</string>
     <string name="attach_full">Не более %1$d вложений за раз</string>
@@ -226,10 +223,10 @@
     <string name="attach_file_and_more">%1$s и ещё файлов: %2$d</string>
     <string name="screen_tag">Ваш экран сейчас</string>
     <string name="screen_blocked">Не удалось снять экран: эта страница запрещает снимки экрана</string>
-    <string name="screen_camera">Снять этот экран для Mika</string>
+    <string name="screen_camera">Снять этот экран для Galaxy</string>
     <string name="screen_remove">Убрать этот снимок экрана</string>
-    <string name="screen_send">Отправить Mika ваш текущий экран</string>
-    <string name="pip_screen">Виртуальный экран Mika</string>
+    <string name="screen_send">Отправить Galaxy ваш текущий экран</string>
+    <string name="pip_screen">Виртуальный экран Galaxy</string>
     <string name="collapse">Свернуть</string>
     <string name="no_app_for_link">Нет приложения, которое может открыть эту ссылку</string>
     <string name="source_none">Для этого ответа источник не сохранён</string>
@@ -259,7 +256,7 @@
     <string name="chat_quote_remove">Убрать цитату</string>
     <string name="chat_quote_note_hint">Добавьте примечание</string>
     <string name="chat_quote_select">Цитировать и отметить</string>
-    <string name="chat_quoting_mika">Цитата Mika: %1$s</string>
+    <string name="chat_quoting_mika">Цитата Galaxy: %1$s</string>
     <string name="chat_quoting_you">Ваша цитата: %1$s</string>
     <string name="chat_edit_message">Изменить сообщение</string>
     <string name="chat_withdraw_message">Отозвать сообщение</string>
@@ -299,13 +296,8 @@
         <item quantity="many">%1$d не архивировано</item>
         <item quantity="other">%1$d не архивированы</item>
     </plurals>
-    <string name="chat_example_github_star_title">Поставьте звезду проекту GitHub</string>
-    <string name="chat_example_follow_title">Подпишитесь на автора</string>
-    <string name="chat_example_group_summary_title">Суммируйте групповой чат</string>
     <string name="chat_example_alarms_title">Установите будильники</string>
-    <string name="chat_example_pdf_title">Суммируйте PDF</string>
     <string name="chat_example_schedule_title">Установите ежедневное напоминание</string>
-    <string name="chat_example_pdf">Суммируй PDF, который я пришлю, в короткую выжимку.</string>
     <string name="chat_example_schedule">Каждое утро в 8 напоминай мне проверить погоду.</string>
     <string name="saved_task_save">Сохранить как задачу</string>
     <string name="task_field_add">Пропуск, который заполняется каждый раз</string>
@@ -324,8 +316,8 @@
     <string name="chat_auto_read_off">Выключить</string>
     <string name="chat_stop_reading">Остановить чтение</string>
     <string name="plus_clipboard">Буфер обмена</string>
-    <string name="plus_sub_teach">Покажите один раз — Mika запомнит</string>
-    <string name="plus_skills_empty">Личных навыков пока нет. Навыки, которым Mika научится на выполненных задачах, появятся здесь.</string>
+    <string name="plus_sub_teach">Покажите один раз — Galaxy запомнит</string>
+    <string name="plus_skills_empty">Личных навыков пока нет. Навыки, которым Galaxy научится на выполненных задачах, появятся здесь.</string>
     <string name="plus_clipboard_empty">В буфере обмена нет текста для вставки</string>
     <string name="plus_skill_directive">Использовать навык «%1$s»: </string>
     <string name="drawer_calls">ИИ-звонки</string>
@@ -340,8 +332,6 @@
     <string name="chat_idea_screenshot">Найди мой последний скриншот</string>
     <string name="chat_idea_meeting">Добавь встречу завтра в 15:00</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">Поделиться Mika с другом</string>
-    <string name="chat_example_share">Поделись ссылкой на проект Mika https://github.com/wangzan101/mika с другом и расскажи, что он умеет управлять телефоном.</string>
     <string name="chat_video">Видео</string>
     <string name="chat_video_play">Воспроизвести</string>
     <string name="chat_editing_message">Редактирование сообщения</string>
@@ -358,7 +348,7 @@
     <string name="recommendations_edit_list">Изменить</string>
     <string name="drawer_nav_drag_hint">Удерживайте, чтобы переставить</string>
     <string name="drawer_update">Обновить</string>
-    <string name="plus_no_attach">На этом телефоне нельзя отправлять фото и файлы: среда выполнения Mika для файлов работает только на 64-битных ARM-телефонах.</string>
+    <string name="plus_no_attach">На этом телефоне нельзя отправлять фото и файлы: среда выполнения Galaxy для файлов работает только на 64-битных ARM-телефонах.</string>
     <string name="chat_source_mcp">С компьютера</string>
     <string name="chat_source_via">через %1$s</string>
     <string name="chat_source_channel">Из канала</string>

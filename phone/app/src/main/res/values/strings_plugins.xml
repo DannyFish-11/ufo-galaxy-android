@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">Remove this plugin and its skills? Conversations and memories are not affected.</string>
     <string name="plugins_install_failed">Installation failed: %1$s</string>
     <string name="plugins_unsupported_in_version">This version only supports plugins that contain skills.</string>
-    <string name="plugins_error_too_new">This plugin needs a newer version of Mika.</string>
+    <string name="plugins_error_too_new">This plugin needs a newer version of Galaxy.</string>
     <string name="plugins_error_unsafe">The package contains an unsafe path and was rejected.</string>
     <string name="plugins_error_too_large">The package is too large.</string>
     <string name="plugins_error_missing_manifest">The package has no manifest.json at its root.</string>
@@ -45,7 +45,7 @@
     <string name="env_vars_overwrite_hint">A variable with this name already exists and will be replaced.</string>
     <string name="plugins_disclosure_title">What this plugin can do</string>
     <string name="plugins_disclosure_prompt">Rewrites the system prompt</string>
-    <string name="plugins_disclosure_reads">Its scripts run as Mika: they can read your conversations, memory and model keys, and change Mika\'s data and settings. Only keep it if you trust it.</string>
+    <string name="plugins_disclosure_reads">Its scripts run as Galaxy: they can read your conversations, memory and model keys, and change Galaxy\'s data and settings. Only keep it if you trust it.</string>
     <string name="plugins_rules">Prompt rules</string>
     <string name="plugins_rules_view">View</string>
     <string name="plugins_rules_restore">Restore default</string>

@@ -60,7 +60,7 @@ class PhoneDataDeviceTest {
 
         val rows = result["apps"]?.jsonArray.orEmpty().map { it.jsonObject }
         assertTrue("expected installed package storage rows", rows.isNotEmpty())
-        assertTrue("expected Mika in the current-user package scan", rows.any {
+        assertTrue("expected Galaxy in the current-user package scan", rows.any {
             it["package"]?.jsonPrimitive?.content == app.packageName
         })
         assertTrue("results must be ranked by total bytes", rows.zipWithNext().all { (a, b) ->
@@ -92,7 +92,7 @@ class PhoneDataDeviceTest {
             Log.i(TAG, "$kind after revoke -> ${r.toString().take(600)}")
             assertTrue(r.toString(), r.ok())
             val others = r["apps"]?.jsonArray.orEmpty().count { it.jsonObject["package"]?.jsonPrimitive?.content != pkg }
-            assertTrue("$kind must list apps other than Mika: $r", others > 0)
+            assertTrue("$kind must list apps other than Galaxy: $r", others > 0)
         }
         if (vendor) assertTrue("vendor app-list permission granted again", app.checkSelfPermission(GET_INSTALLED_APPS) == android.content.pm.PackageManager.PERMISSION_GRANTED)
     }

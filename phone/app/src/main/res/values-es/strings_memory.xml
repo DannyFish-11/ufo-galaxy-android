@@ -8,7 +8,7 @@
     <string name="memory_preferences">Preferencias</string>
     <string name="memory_procedures">Cómo hacerlo</string>
     <string name="search">Buscar</string>
-    <string name="memory_unreadable">No se pudo leer la memoria anterior; se apartó y Mika empieza de cero.</string>
+    <string name="memory_unreadable">No se pudo leer la memoria anterior; se apartó y Galaxy empieza de cero.</string>
     <string name="memory_memory">Memoria</string>
     <string name="memory_skills">Habilidades</string>
     <string name="memory_empty">Aún no se recuerda nada</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">Necesita una descripción de una línea</string>
     <string name="skill_missing_section">Necesita cinco secciones: entrada, pasos, errores frecuentes, qué cuenta como terminado y cuándo parar y pasarte el control</string>
     <string name="skill_too_long">La habilidad es demasiado larga; máximo 4000 caracteres</string>
-    <string name="skill_unknown_tool">Menciona herramientas que Mika no tiene</string>
+    <string name="skill_unknown_tool">Menciona herramientas que Galaxy no tiene</string>
     <string name="memory_manual">Escrito por ti</string>
     <string name="date_pattern_md">d MMM</string>
     <string name="memory_said_via">Dijiste el %1$s por %2$s: “%3$s”</string>
     <string name="memory_said">Dijiste el %1$s: “%2$s”</string>
-    <string name="memory_inferred">Conclusión de Mika del %1$s, a petición tuya: «%2$s»</string>
+    <string name="memory_inferred">Conclusión de Galaxy del %1$s, a petición tuya: «%2$s»</string>
     <string name="verify_returned">Devuelto por la verificación</string>
     <string name="skills_hide_full">Ocultar texto completo</string>
     <string name="skills_view_full">Ver texto completo</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">Importada</string>
     <string name="skill_builtin_name">Ya hay una habilidad integrada con este nombre. Cámbialo y vuelve a intentarlo.</string>
     <string name="skill_draft_pending">Ya hay un borrador con este nombre esperando revisión. Resuelve ese primero.</string>
-    <string name="skills_teach_sub">Hazlo una vez en el teléfono y Mika lo aprende como habilidad</string>
+    <string name="skills_teach_sub">Hazlo una vez en el teléfono y Galaxy lo aprende como habilidad</string>
 </resources>

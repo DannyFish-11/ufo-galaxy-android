@@ -191,7 +191,7 @@ class RemoteOAuth(
             "code_challenge" to auth.challenge, "code_challenge_method" to "S256") + (auth.state?.let { listOf("state" to it) } ?: emptyList())
         val locked = synchronized(this) { lockedUntil > clock() }
         val body = buildString {
-            append("<div class=\"brand\">Mika</div>")
+            append("<div class=\"brand\">Galaxy</div>")
             append("<h1>").append(esc(t.title(auth.client.name))).append("</h1>")
             append("<p class=\"who\">").append(t.returnsTo(esc(host))).append("</p>")
             if (error == null) {
@@ -325,12 +325,12 @@ class RemoteOAuth(
     private fun texts(req: HttpRequest): Texts {
         val zh = req.header("accept-language").orEmpty().split(',').firstOrNull()?.trim()?.lowercase()?.startsWith("zh") == true
         return if (zh) Texts(
-            abilities = listOf("把事情交给 Mika 在手机上办，回答它的追问，拿回结果", "查看它自己交给 Mika 的任务；看不到你在手机上的对话",
+            abilities = listOf("把事情交给 Galaxy 在手机上办，回答它的追问，拿回结果", "查看它自己交给 Galaxy 的任务；看不到你在手机上的对话",
                 "付款和需要你确认的步骤仍只能在手机上处理"),
-            codeLabel = "授权码", codeHelp = "在手机 Mika 的 设置 › 让 AI 用 Mika › 接一个新的 AI 里。",
+            codeLabel = "授权码", codeHelp = "在手机 Galaxy 的 设置 › 让 AI 用 Galaxy › 接一个新的 AI 里。",
             wrongCode = "授权码不对。看一下手机上现在显示的那组数字。", locked = "错的次数太多，等一分钟再试。",
             allow = "允许", deny = "拒绝", lang = "zh",
-            titleWith = { n -> if (n == null) "没法授权" else "允许「$n」使用你手机上的 Mika？" },
+            titleWith = { n -> if (n == null) "没法授权" else "允许「$n」使用你手机上的 Galaxy？" },
             returns = { h -> "授权后会回到 $h。不认识这个网站就点拒绝。" },
             problems = { c -> when (c) {
                 "unknown_client" -> "这个 AI 的登记已失效。回到 AI 里重新连接。"
@@ -338,13 +338,13 @@ class RemoteOAuth(
                 else -> "授权请求不完整。回到 AI 里重新连接。"
             } },
         ) else Texts(
-            abilities = listOf("Hand tasks to Mika on your phone, answer its questions and get the results",
-                "See the tasks it gave Mika; it can’t see your conversations on the phone",
+            abilities = listOf("Hand tasks to Galaxy on your phone, answer its questions and get the results",
+                "See the tasks it gave Galaxy; it can’t see your conversations on the phone",
                 "Payments and steps that need your confirmation still happen only on the phone"),
-            codeLabel = "Authorization code", codeHelp = "Find it in Mika on your phone: Settings › Use from other AIs › Connect a new AI.",
+            codeLabel = "Authorization code", codeHelp = "Find it in Galaxy on your phone: Settings › Use from other AIs › Connect a new AI.",
             wrongCode = "That code is wrong. Check the digits currently shown on your phone.", locked = "Too many wrong codes. Wait a minute and try again.",
             allow = "Allow", deny = "Deny", lang = "en",
-            titleWith = { n -> if (n == null) "Can’t authorize" else "Allow “$n” to use Mika on your phone?" },
+            titleWith = { n -> if (n == null) "Can’t authorize" else "Allow “$n” to use Galaxy on your phone?" },
             returns = { h -> "You’ll return to $h afterwards. If you don’t recognize this site, choose Deny." },
             problems = { c -> when (c) {
                 "unknown_client" -> "This AI’s registration has expired. Go back to the AI and connect again."

@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">Kısayolları aç</string>
     <string name="capsule_arc_new_chat">Yeni sohbet</string>
     <string name="capsule_arc_voice_call">Sesli arama</string>
-    <string name="capsule_arc_teach">Mika\'ya öğret</string>
-    <string name="capsule_arc_open_mika">Mika\'yı aç</string>
+    <string name="capsule_arc_teach">Galaxy\'ye öğret</string>
+    <string name="capsule_arc_open_mika">Galaxy\'yi aç</string>
     <string name="capsule_arc_progress">İlerlemeyi gör · %1$s</string>
     <string name="capsule_arc_result">Sonucu gör · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">İlerlemeyi gör</string>
@@ -21,14 +21,14 @@
     <string name="capsule_arc_saved_send">Hemen gönder</string>
     <string name="capsule_arc_saved_fill">Doldurup gönder</string>
     <string name="capsule_arc_saved_empty">Henüz kayıtlı görev yok</string>
-    <string name="capsule_arc_saved_add">Mika\'da ekle</string>
+    <string name="capsule_arc_saved_add">Galaxy\'de ekle</string>
     <string name="capsule_arc_talk_foot">Konuşmayı bitirince gönderilir · hemen göndermek için kapsüle dokunun</string>
     <string name="capsule_entries_title">Kapsül kısayolları</string>
     <string name="capsule_entries_auto">Kendiliğinden görünür</string>
     <string name="capsule_entries_status">İlerlemeyi gör / Sonucu gör</string>
     <string name="capsule_entries_status_detail">Bir görev sürerken veya yeni bittiğinde en üstte</string>
     <string name="capsule_entries_hide_detail">Her zaman en altta</string>
-    <string name="capsule_entries_auto_foot">Bu ikisini Mika kendisi yerleştirir. Değiştirilemez veya kaldırılamaz.</string>
+    <string name="capsule_entries_auto_foot">Bu ikisini Galaxy kendisi yerleştirir. Değiştirilemez veya kaldırılamaz.</string>
     <string name="capsule_entries_fixed">Dört kısayolunuz</string>
     <string name="capsule_entries_fixed_foot">Başka bir kısayolla değiştirmek için bir satıra dokunun. Sıralamak için tutamacı sürükleyin.</string>
     <string name="capsule_entries_swap">“%1$s” yerine</string>

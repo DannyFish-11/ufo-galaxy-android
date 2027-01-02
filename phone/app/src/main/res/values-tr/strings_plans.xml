@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Mika hatırlatması</string>
+    <string name="trigger_reminder">Galaxy hatırlatması</string>
     <string name="trigger_not_started_body">Bir zamanlanmış görev başlayamadı. Zamanlanmış görevler sayfasından kontrol edin ve tekrar çalıştırın.</string>
     <string name="trigger_start_failed">Başlatılamadı</string>
     <string name="trigger_not_started">Zamanlanmış görev başlamadı</string>
-    <string name="trigger_interrupted_body">Bir zamanlanmış görev kesildi ve sonucu doğrulanamıyor. Önce gerçekte ne olduğunu kontrol edin; Mika onu otomatik tekrarlamaz.</string>
+    <string name="trigger_interrupted_body">Bir zamanlanmış görev kesildi ve sonucu doğrulanamıyor. Önce gerçekte ne olduğunu kontrol edin; Galaxy onu otomatik tekrarlamaz.</string>
     <string name="trigger_unconfirmed">Zamanlanmış görev sonucunun kontrol edilmesi gerekiyor</string>
     <string name="trigger_alarm_title">Zamanlanmış görevler \“Alarmlar ve hatırlatıcılar\” iznine ihtiyaç duyar</string>
     <string name="trigger_alarm_body">Bu izin olmadan zamanlanmış görevler geç ya da hiç çalışmayabilir. Açmak için buraya dokunun.</string>
     <string name="op_failed">Bir şeyler ters gitti</string>
-    <string name="plans_empty">Henüz zamanlanmış görev yok\nBir tane oluşturmak için +\'ya dokunun ya da bir sohbette Mika\'ya ne zaman hatırlatacağını veya sizin için ne yapacağını söyleyin.</string>
+    <string name="plans_empty">Henüz zamanlanmış görev yok\nBir tane oluşturmak için +\'ya dokunun ya da bir sohbette Galaxy\'ye ne zaman hatırlatacağını veya sizin için ne yapacağını söyleyin.</string>
     <string name="plans_footer">Sohbette "her gün 8’de…" ya da "fiyat düşünce haber ver" de diyebilirsiniz.</string>
     <string name="plans_open_chat">Sohbeti aç</string>
     <string name="plans_run_now">Şimdi çalıştır</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">Yeni zamanlanmış görev</string>
     <string name="plans_task_mode">Bir görev çalıştır</string>
     <string name="plans_reminder_mode">Yalnızca hatırlatma</string>
-    <string name="plans_content_task">Mika ne yapsın?</string>
+    <string name="plans_content_task">Galaxy ne yapsın?</string>
     <string name="plans_content_reminder">Hatırlatma metni</string>
     <string name="plans_repeat_interval">Aralık</string>
     <string name="plans_repeat_weekly">Haftalık</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">Değişince</string>
     <string name="plans_notify_each">Her seferinde</string>
     <string name="plans_cooldown_minutes">Çalıştırmalar arası minimum dakika (isteğe bağlı)</string>
-    <string name="plans_when_idle">Mika boşta olana kadar bekle</string>
+    <string name="plans_when_idle">Galaxy boşta olana kadar bekle</string>
     <string name="plans_execution_window">Yalnızca şu aralıkta çalıştır</string>
     <string name="plans_window_anytime">Her zaman</string>
     <string name="plans_window_off_peak">Yoğun olmayan saatler</string>
@@ -116,8 +116,8 @@
         <item quantity="other">%1$d şey düzeltilmeli</item>
     </plurals>
     <string name="settings_permissions">İzinler</string>
-    <string name="perm_intro">Mika\'nın sürekli açık olması gereken sistem izinleri. Yerleşik yardımcı bağlıyken Mika açabildiklerini kendisi açar.</string>
-    <string name="perm_group_work">Mika çalışmak için bunlara ihtiyaç duyar</string>
+    <string name="perm_intro">Galaxy\'nin sürekli açık olması gereken sistem izinleri. Yerleşik yardımcı bağlıyken Galaxy açabildiklerini kendisi açar.</string>
+    <string name="perm_group_work">Galaxy çalışmak için bunlara ihtiyaç duyar</string>
     <string name="perm_group_features">Özellikler kullanır</string>
     <string name="perm_a11y_sub">Ekranı görüp dokunarak bu telefonu kullanmak</string>
     <string name="perm_notifications">Bildirimler</string>

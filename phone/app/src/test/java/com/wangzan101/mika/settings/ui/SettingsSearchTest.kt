@@ -49,7 +49,7 @@ class SettingsSearchTest {
 
     @Test
     fun latinAccentsAreOptionalButOtherScriptsAreKept() {
-        val vi = listOf(item("lang", "Ngôn ngữ và giao diện"), item("about", "Giới thiệu Mika"))
+        val vi = listOf(item("lang", "Ngôn ngữ và giao diện"), item("about", "Giới thiệu Galaxy"))
         assertEquals(listOf("lang"), ids("ngon ngu", vi))
         assertEquals(listOf("lang"), ids("Ngôn", vi))
         assertEquals(listOf("d"), ids("duong", listOf(item("d", "Đường dẫn"))))

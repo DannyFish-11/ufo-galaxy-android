@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Turn off</string>
     <string name="cross_device_from_computer">From your computer</string>
     <string name="cross_device_file_arrived">File from your computer</string>
+    <string name="cross_device_file_wanted">Your computer needs a file</string>
+    <string name="cross_device_file_wanted_hint">Tap to choose one. It goes straight to your computer.</string>
+    <string name="cross_device_file_sending">Sending to your computer</string>
     <string name="cross_device_answer">Answer</string>
     <string name="cross_device_offline">The computer is out of reach, and this phone has no model of its own set up.</string>
     <string name="cross_device_files_failed">Your photos or files did not reach the computer. Please send them again.</string>

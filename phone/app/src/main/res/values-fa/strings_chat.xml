@@ -7,9 +7,7 @@
     <string name="chat_greeting_afternoon">بعدازظهر بخیر</string>
     <string name="chat_greeting_evening">عصر بخیر</string>
     <string name="chat_greeting_night">هنوز بیدارید؟</string>
-    <string name="chat_empty_prompt">میکا چه کاری انجام دهد؟</string>
-    <string name="chat_example_follow">ایکس را باز کن، وانگ زان (@wangzan101) را جست‌وجو کن و حساب او را دنبال کن.</string>
-    <string name="chat_example_group_summary">واتساپ را باز کن و پیام‌های خوانده‌نشدهٔ امروز را خلاصه کن؛ مواردی را که به پاسخ من نیاز دارند مشخص کن.</string>
+    <string name="chat_empty_prompt">گلکسی چه کاری انجام دهد؟</string>
     <string name="chat_example_alarms">برای فردا صبح در ساعت‌های ۹:۴۰، ۹:۵۰ و ۱۰:۰۰ زنگ هشدار تنظیم کن.</string>
     <string name="chat_example_replace_title">پیش‌نویس فعلی جایگزین شود؟</string>
     <string name="chat_example_replace_body">این کار جایگزین متنی می‌شود که تاکنون نوشته‌اید.</string>
@@ -22,7 +20,7 @@
     <string name="chat_paused">متوقف موقت</string>
     <string name="chat_queued">در صف</string>
     <string name="chat_placeholder_busy">جزئیات را اضافه یا تغییر دهید…</string>
-    <string name="chat_placeholder_answer">به پرسش میکا پاسخ دهید</string>
+    <string name="chat_placeholder_answer">به پرسش گلکسی پاسخ دهید</string>
     <string name="chat_placeholder_more">چیز دیگری بنویسید…</string>
     <string name="chat_cannot_start">هنوز نمی‌توان کارها را شروع کرد</string>
     <string name="chat_missing">موارد لازم: %1$s</string>
@@ -31,7 +29,7 @@
     <string name="personal_history_title">دستیار شخصی</string>
     <string name="chat_new">گفتگوی جدید</string>
     <string name="chat_view_process">مشاهدهٔ روند کار</string>
-    <string name="chat_unlock_body">گوشی شما قفل است. پس از باز کردن قفل، میکا ادامه می‌دهد.</string>
+    <string name="chat_unlock_body">گوشی شما قفل است. پس از باز کردن قفل، گلکسی ادامه می‌دهد.</string>
     <string name="chat_refuse">رد کردن</string>
     <string name="chat_allow_once">فقط این بار اجازه بده</string>
     <string name="chat_continue">ادامه</string>
@@ -146,12 +144,12 @@
     <string name="attach_album">عکس‌ها</string>
     <string name="attach_files">فایل‌ها</string>
     <string name="attach_recent">عکس‌های اخیر</string>
-    <string name="attach_recent_partial">عکس‌هایی که اجازهٔ دسترسی به آن‌ها را به میکا داده‌اید</string>
+    <string name="attach_recent_partial">عکس‌هایی که اجازهٔ دسترسی به آن‌ها را به گلکسی داده‌اید</string>
     <string name="attach_all">همهٔ عکس‌ها</string>
     <string name="attach_more">بیشتر</string>
     <string name="attach_change">تغییر دسترسی</string>
     <string name="attach_no_photos">هنوز عکسی وجود ندارد</string>
-    <string name="attach_need_access">برای انتخاب عکس در اینجا، به میکا اجازهٔ دسترسی به عکس‌ها را بدهید</string>
+    <string name="attach_need_access">برای انتخاب عکس در اینجا، به گلکسی اجازهٔ دسترسی به عکس‌ها را بدهید</string>
     <string name="attach_grant">اجازهٔ دسترسی به عکس‌ها</string>
     <string name="attach_grant_hint">همچنین می‌توانید برای استفاده از انتخاب‌گر عکس سیستم، در بالا روی «عکس‌ها» بزنید</string>
     <string name="attach_full">هر بار حداکثر %1$d پیوست</string>
@@ -173,10 +171,10 @@
     <string name="attach_file_and_more">%1$s و %2$d فایل دیگر</string>
     <string name="screen_tag">صفحهٔ فعلی شما</string>
     <string name="screen_blocked">گرفتن عکس ممکن نشد: این صفحه اجازهٔ عکس‌برداری نمی‌دهد</string>
-    <string name="screen_camera">گرفتن عکس از این صفحه برای میکا</string>
+    <string name="screen_camera">گرفتن عکس از این صفحه برای گلکسی</string>
     <string name="screen_remove">حذف این عکس صفحه</string>
-    <string name="screen_send">ارسال صفحهٔ فعلی شما به میکا</string>
-    <string name="pip_screen">صفحهٔ مجازی میکا</string>
+    <string name="screen_send">ارسال صفحهٔ فعلی شما به گلکسی</string>
+    <string name="pip_screen">صفحهٔ مجازی گلکسی</string>
     <string name="collapse">جمع کردن</string>
     <string name="no_app_for_link">برنامه‌ای برای باز کردن این پیوند وجود ندارد</string>
     <string name="source_none">منبعی برای این پاسخ ذخیره نشده است</string>
@@ -199,7 +197,7 @@
     <string name="chat_quote_remove">حذف نقل‌قول</string>
     <string name="chat_quote_note_hint">یادداشت بنویسید</string>
     <string name="chat_quote_select">نقل‌قول و یادداشت</string>
-    <string name="chat_quoting_mika">نقل‌قول از میکا: %1$s</string>
+    <string name="chat_quoting_mika">نقل‌قول از گلکسی: %1$s</string>
     <string name="chat_quoting_you">نقل‌قول از شما: %1$s</string>
     <string name="chat_edit_message">ویرایش پیام</string>
     <string name="chat_withdraw_message">پس گرفتن پیام</string>
@@ -225,7 +223,6 @@
     <string name="follow_up_already_started">این مورد قبلاً شروع شده است؛ در صورت نیاز مستقیماً آن را متوقف کنید</string>
     <string name="chat_placeholder_queue">کار بعدی را بنویسید…</string>
     <string name="steer_received_paused">متوجه شدم؛ هنگام ادامهٔ کار اعمال می‌شود</string>
-    <string name="chat_example_github_star">نشانی https://github.com/wangzan101/mika را باز کن و به پروژه ستاره بده.</string>
     <string name="drawer_search_clear">پاک کردن جست‌وجو</string>
     <string name="drawer_search_empty">هیچ گفتگویی با «%1$s» مطابقت ندارد</string>
     <string name="drawer_search_empty_hint">در عنوان‌ها و متن گفتگوها جست‌وجو می‌کند</string>
@@ -273,13 +270,8 @@
     </plurals>
     <string name="chat_task_cost_estimate">تقریباً %1$s</string>
     <string name="chat_task_cost_partial">%1$s (ناقص)</string>
-    <string name="chat_example_github_star_title">به پروژه گیت‌هاب ستاره بده</string>
-    <string name="chat_example_follow_title">دنبال یک تولیدکننده محتوا</string>
-    <string name="chat_example_group_summary_title">خلاصه‌کردن گفتگوی گروهی</string>
     <string name="chat_example_alarms_title">تنظیم چند زنگ هشدار</string>
-    <string name="chat_example_pdf_title">خلاصه‌کردن PDF</string>
     <string name="chat_example_schedule_title">تنظیم یادآور روزانه</string>
-    <string name="chat_example_pdf">PDFای که میفرستم را در یک خلاصه کوتاه جمعبندی کن</string>
     <string name="chat_example_schedule">هر روز صبح ساعت ۸ یادم بینداز هوا را چک کنم</string>
     <string name="saved_task_save">ذخیره به‌عنوان کار</string>
     <string name="task_field_add">جای خالی برای پر کردن هر بار</string>
@@ -298,8 +290,8 @@
     <string name="chat_auto_read_off">خاموش</string>
     <string name="chat_stop_reading">توقف خواندن</string>
     <string name="plus_clipboard">تخته‌شمار</string>
-    <string name="plus_sub_teach">یک بار نشان بده تا Mika یاد بگیرد</string>
-    <string name="plus_skills_empty">هنوز مهارت شخصی نداری. مهارت‌هایی که Mika از کارهای انجام‌شده یاد می‌گیرد اینجا نمایش داده می‌شوند.</string>
+    <string name="plus_sub_teach">یک بار نشان بده تا Galaxy یاد بگیرد</string>
+    <string name="plus_skills_empty">هنوز مهارت شخصی نداری. مهارت‌هایی که Galaxy از کارهای انجام‌شده یاد می‌گیرد اینجا نمایش داده می‌شوند.</string>
     <string name="plus_clipboard_empty">متنی برای چسباندن از تخته‌شمار نیست</string>
     <string name="plus_skill_directive">از مهارت «%1$s» استفاده کن: </string>
     <string name="drawer_calls">تماس هوش مصنوعی</string>
@@ -314,8 +306,6 @@
     <string name="chat_idea_screenshot">آخرین اسکرین‌شاتم را پیدا کن</string>
     <string name="chat_idea_meeting">فردا ساعت ۳ بعدازظهر یک جلسه اضافه کن</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">Mika را با یک دوست به اشتراک بگذار</string>
-    <string name="chat_example_share">لینک پروژه Mika https://github.com/wangzan101/mika را با یک دوست به اشتراک بگذار و بگو که می‌تواند گوشی را برایش کار کند.</string>
     <string name="chat_video">ویدیو</string>
     <string name="chat_video_play">پخش</string>
     <string name="chat_editing_message">در حال ویرایش پیام</string>
@@ -332,7 +322,7 @@
     <string name="recommendations_edit_list">ویرایش</string>
     <string name="drawer_nav_drag_hint">برای مرتب‌سازی نگه دارید</string>
     <string name="drawer_update">به‌روزرسانی</string>
-    <string name="plus_no_attach">این گوشی نمی‌تواند عکس و فایل بفرستد: محیط اجرایی که Mika برای فایل‌ها به کار می‌برد فقط گوشی‌های ARM ۶۴ بیتی را پشتیبانی می‌کند.</string>
+    <string name="plus_no_attach">این گوشی نمی‌تواند عکس و فایل بفرستد: محیط اجرایی که Galaxy برای فایل‌ها به کار می‌برد فقط گوشی‌های ARM ۶۴ بیتی را پشتیبانی می‌کند.</string>
     <string name="chat_source_mcp">از رایانه</string>
     <string name="chat_source_via">از طریق %1$s</string>
     <string name="chat_source_channel">از کانال پیام‌رسان</string>

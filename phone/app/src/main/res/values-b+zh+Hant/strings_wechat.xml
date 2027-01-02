@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">微信已連線</string>
-    <string name="wechat_notif_body">私聊訊息可以交給 Mika 執行任務</string>
+    <string name="wechat_notif_body">私聊訊息可以交給 Galaxy 執行任務</string>
     <string name="wechat_turn_off">關閉</string>
     <string name="wechat_title">微信</string>
     <string name="wechat_status_disconnected">未連線</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">需要重新綁定</string>
     <string name="wechat_status_waiting">等待掃碼</string>
     <string name="wechat_status_preparing">正在準備</string>
-    <string name="wechat_state_disconnected_detail">綁定後，可以在微信裡直接給 Mika 安排任務</string>
+    <string name="wechat_state_disconnected_detail">綁定後，可以在微信裡直接給 Galaxy 安排任務</string>
     <string name="wechat_state_connecting_detail">正在連線微信…</string>
-    <string name="wechat_state_connected_detail">微信私聊已接入 Mika，可以在微信裡安排任務</string>
+    <string name="wechat_state_connected_detail">微信私聊已接入 Galaxy，可以在微信裡安排任務</string>
     <string name="wechat_state_paused_detail">已暫停接收微信新訊息</string>
-    <string name="wechat_state_failed_detail">暫時無法接收新訊息，Mika 會自動重試</string>
+    <string name="wechat_state_failed_detail">暫時無法接收新訊息，Galaxy 會自動重試</string>
     <string name="wechat_state_rebind_detail">這次登入已失效，請重新掃碼綁定</string>
     <string name="wechat_state_waiting_detail">請在微信中完成授權確認</string>
     <string name="wechat_state_preparing_detail">正在取得 QR Code…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">重新綁定</string>
     <string name="wechat_unbind">解除綁定</string>
     <string name="wechat_unbind_title">解除微信綁定？</string>
-    <string name="wechat_unbind_body">Mika 將停止接收微信新訊息，並刪除儲存在本機的綁定資訊。</string>
+    <string name="wechat_unbind_body">Galaxy 將停止接收微信新訊息，並刪除儲存在本機的綁定資訊。</string>
     <string name="wechat_capabilities">首版能力</string>
     <string name="wechat_capability_text">私聊文字、圖片與實際任務</string>
-    <string name="wechat_capability_replies">Mika 追問、任務結果與通知</string>
+    <string name="wechat_capability_replies">Galaxy 追問、任務結果與通知</string>
     <string name="wechat_capability_phone">付款確認與手機接管</string>
     <string name="wechat_capability_later">語音、檔案、群聊、多帳號</string>
     <string name="wechat_supported">支援</string>
     <string name="wechat_phone_only">手機</string>
     <string name="wechat_later">後續</string>
-    <string name="wechat_footer">Mika 不架設中繼伺服器，但需要連網；訊息仍經過微信後端，雲端模型按現有設定連網。Bot 憑證使用 Android 金鑰庫加密，只儲存在本機。</string>
-    <string name="wechat_image_receive_failed">Mika 未能接收圖片，這則訊息未交給任務處理。請檢查網路後重新傳送，每則訊息最多 10 張圖片，每張不超過 10 MiB。</string>
+    <string name="wechat_footer">Galaxy 不架設中繼伺服器，但需要連網；訊息仍經過微信後端，雲端模型按現有設定連網。Bot 憑證使用 Android 金鑰庫加密，只儲存在本機。</string>
+    <string name="wechat_image_receive_failed">Galaxy 未能接收圖片，這則訊息未交給任務處理。請檢查網路後重新傳送，每則訊息最多 10 張圖片，每張不超過 10 MiB。</string>
 </resources>

@@ -82,7 +82,7 @@
     <string name="slack_group_step1_sub">مۇكا بەرگەن سەپلىمە بىلەن يېڭى قۇرۇلغان ئەپنى ئۆزگەرتىش كېرەك ئەمەس؛ كونا ئەپنى ئۆزگەرتىش ئۇسۇلى تەپسىلاتتا.</string>
     <string name="slack_group_old_app">كونا ئەپ @ نى تاپشۇرۇۋېلىشى ئۈچۈن: OAuth &amp; Permissions غا app_mentions:read نى، Event Subscriptions غا app_mention نى قوشۇپ، ئاندىن Reinstall to Workspace نى چېكىڭ.</string>
     <string name="slack_group_step2_title">2. ئەپنى قانالغا تەكلىپ قىلىش</string>
-    <string name="slack_group_step2_sub">قانالدا /invite @Mika نى ئەۋەتىڭ (ئۆزىڭىزنىڭ ئەپ نامىغا ئالماشتۇرۇڭ).</string>
+    <string name="slack_group_step2_sub">قانالدا /invite @Galaxy نى ئەۋەتىڭ (ئۆزىڭىزنىڭ ئەپ نامىغا ئالماشتۇرۇڭ).</string>
     <string name="slack_group_step3_title">3. ئەپنى @ قىلىش</string>
-    <string name="slack_group_step3_sub">«@Mika + قىلىدىغان ئىش» نى ئەۋەتىڭ. مۇكا شۇ ئۇچۇرىڭىزنىڭ ئاستىدىكى ئۇچۇر تىزمىسىدا جاۋاب بېرىدۇ.</string>
+    <string name="slack_group_step3_sub">«@Galaxy + قىلىدىغان ئىش» نى ئەۋەتىڭ. مۇكا شۇ ئۇچۇرىڭىزنىڭ ئاستىدىكى ئۇچۇر تىزمىسىدا جاۋاب بېرىدۇ.</string>
 </resources>

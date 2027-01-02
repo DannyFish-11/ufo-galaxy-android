@@ -18,6 +18,6 @@
     <string name="viewer_copied_part">كۆچۈرۈلدى، پەقەت ئالدىنقى بىر قىسمىنىلا ئۆز ئىچىگە ئالىدۇ</string>
     <string name="viewer_copy_failed">مەزمۇن بەك چوڭ، كۆچۈرگىلى بولمايدۇ</string>
     <string name="viewer_save_to_phone">تېلېفونغا ساقلاش</string>
-    <string name="viewer_saved_to_phone">Download/Mika قىسقۇچىغا ساقلاندى</string>
+    <string name="viewer_saved_to_phone">Download/Galaxy قىسقۇچىغا ساقلاندى</string>
     <string name="viewer_save_failed">تېلېفونغا ساقلىغىلى بولمىدى</string>
 </resources>

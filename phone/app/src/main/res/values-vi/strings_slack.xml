@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Điều khiển Mika qua DM Slack riêng tư bằng Socket Mode</string>
+    <string name="slack_entry_subtitle">Điều khiển Galaxy qua DM Slack riêng tư bằng Socket Mode</string>
     <string name="slack_entry_unbound">Chưa kết nối</string>
     <string name="slack_entry_paused">Đã tạm dừng</string>
     <string name="slack_entry_connected">Đã kết nối</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">Mở DM với Bot</string>
     <string name="slack_waiting_pair">Đang chờ tin nhắn ghép nối…</string>
     <string name="slack_change_tokens">Đổi token khác</string>
-    <string name="slack_pair_confirmed_reply">Đã ghép nối với Mika! Bạn có thể gửi tác vụ và hình ảnh trong DM Slack này.</string>
+    <string name="slack_pair_confirmed_reply">Đã ghép nối với Galaxy! Bạn có thể gửi tác vụ và hình ảnh trong DM Slack này.</string>
     <string name="slack_pair_success">Đã ghép nối ứng dụng Slack</string>
     <string name="slack_status_connected">Đã kết nối</string>
     <string name="slack_status_connected_detail">Đang lắng nghe DM riêng tư trong %1$s.</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">Thao tác</string>
     <string name="slack_send_test">Gửi tin nhắn thử</string>
     <string name="slack_sending_test">Đang gửi…</string>
-    <string name="slack_test_message">Xin chào từ Mika! Kênh Slack của bạn đã kết nối và sẵn sàng.</string>
+    <string name="slack_test_message">Xin chào từ Galaxy! Kênh Slack của bạn đã kết nối và sẵn sàng.</string>
     <string name="slack_test_sent">Đã gửi tin nhắn thử</string>
     <string name="slack_test_failed">Gửi tin nhắn thử thất bại</string>
     <string name="slack_unbind">Hủy liên kết ứng dụng Slack</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">Token App &amp; Bot</string>
     <string name="slack_pair_step1_title">1. Sao chép mã ghép nối</string>
     <string name="slack_pair_step2_title">2. Mở DM Slack &amp; gửi</string>
-    <string name="slack_pair_step2_sub">Tự động sao chép mã. Dán và gửi trong DM ứng dụng Mika.</string>
+    <string name="slack_pair_step2_sub">Tự động sao chép mã. Dán và gửi trong DM ứng dụng Galaxy.</string>
     <string name="slack_open_dm_short">Mở DM</string>
     <string name="slack_cap_text">Tin nhắn văn bản &amp; trả lời tiếp</string>
     <string name="slack_cap_images">Hình ảnh &amp; tệp đính kèm</string>
     <string name="slack_cap_long_replies">Phản hồi dài (tự động chia)</string>
     <string name="slack_cap_phone">Tác vụ điện thoại từ xa</string>
     <string name="slack_supported">Hỗ trợ</string>
-    <string name="slack_footer">DM riêng tư: ở đây chỉ tài khoản Slack đã ghép nối của bạn mới nói chuyện được với Mika. Kênh trong không gian làm việc và người khác bị bỏ qua, trừ khi bạn bật Máy chủ &amp; nhóm. Token được lưu an toàn trên điện thoại.</string>
+    <string name="slack_footer">DM riêng tư: ở đây chỉ tài khoản Slack đã ghép nối của bạn mới nói chuyện được với Galaxy. Kênh trong không gian làm việc và người khác bị bỏ qua, trừ khi bạn bật Máy chủ &amp; nhóm. Token được lưu an toàn trên điện thoại.</string>
     <string name="slack_group_step1_title">1. Cho ứng dụng nhận lượt nhắc tên</string>
-    <string name="slack_group_step1_sub">Ứng dụng tạo từ cấu hình của Mika không cần sửa; ứng dụng cũ xem phần Chi tiết.</string>
+    <string name="slack_group_step1_sub">Ứng dụng tạo từ cấu hình của Galaxy không cần sửa; ứng dụng cũ xem phần Chi tiết.</string>
     <string name="slack_group_old_app">Để ứng dụng cũ nhận được lượt @: thêm app_mentions:read trong OAuth &amp; Permissions và app_mention trong Event Subscriptions, rồi nhấn Reinstall to Workspace.</string>
     <string name="slack_group_step2_title">2. Mời ứng dụng vào kênh</string>
-    <string name="slack_group_step2_sub">Trong kênh, gửi /invite @Mika (tên ứng dụng của bạn).</string>
+    <string name="slack_group_step2_sub">Trong kênh, gửi /invite @Galaxy (tên ứng dụng của bạn).</string>
     <string name="slack_group_step3_title">3. Nhắc tên ứng dụng</string>
-    <string name="slack_group_step3_sub">Viết @Mika kèm việc cần làm. Mika trả lời trong chuỗi tin nhắn bên dưới tin của bạn.</string>
+    <string name="slack_group_step3_sub">Viết @Galaxy kèm việc cần làm. Galaxy trả lời trong chuỗi tin nhắn bên dưới tin của bạn.</string>
 </resources>

@@ -24,7 +24,7 @@
     <string name="about_follow">Подписаться в X</string>
     <string name="about_repo">Исходный код</string>
     <string name="about_guide">Руководство</string>
-    <string name="about_data_note">У Mika нет своих серверов; всё, что вы отправляете, уходит только выбранному вами поставщику модели</string>
+    <string name="about_data_note">У Galaxy нет своих серверов; всё, что вы отправляете, уходит только выбранному вами поставщику модели</string>
     <string name="about_license_link">Лицензия Apache-2.0</string>
     <string name="about_author">Автор: Wang Zan · © 2026</string>
     <string name="about_license_title">Лицензия Apache-2.0</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Скачать заново</string>
     <string name="about_update_cancel">Удалить загрузку</string>
     <string name="about_update_working">Подождите…</string>
-    <string name="about_update_install_hint">Когда загрузка завершится, нажмите «Установить обновление» и подтвердите в системном установщике. Возможно, сначала придётся разрешить Mika установку неизвестных приложений.</string>
+    <string name="about_update_install_hint">Когда загрузка завершится, нажмите «Установить обновление» и подтвердите в системном установщике. Возможно, сначала придётся разрешить Galaxy установку неизвестных приложений.</string>
     <string name="about_update_error">Загрузка или установка не завершена. Попробуйте позже.</string>
     <string name="about_update_bad_file">Скачанный пакет неполный или не совпадает с релизом. Он удалён, скачайте его заново.</string>
-    <string name="about_update_not_newer">Скачанный пакет не новее установленной Mika. Он удалён.</string>
-    <string name="about_update_bad_signer">Подпись этого пакета отличается от подписи установленной Mika, поэтому обновить её им нельзя. Пакет удалён. Если вы собирали Mika сами, сначала удалите её, а затем установите официальную версию.</string>
+    <string name="about_update_not_newer">Скачанный пакет не новее установленной Galaxy. Он удалён.</string>
+    <string name="about_update_bad_signer">Подпись этого пакета отличается от подписи установленной Galaxy, поэтому обновить её им нельзя. Пакет удалён. Если вы собирали Galaxy сами, сначала удалите её, а затем установите официальную версию.</string>
     <string name="about_update_later">Позже</string>
     <string name="about_no_browser">Нет браузера, чтобы открыть ссылку</string>
     <string name="about_version">Версия %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Автообновление</string>
     <string name="about_auto_update_detail">Скачивает в фоне по Wi-Fi; спрашивает перед установкой</string>
     <string name="about_auto_update_disable">Выключить автообновление</string>
-    <string name="about_auto_update_ready">Mika %1$s загружен</string>
-    <string name="about_auto_update_confirm_title">Новая версия Mika готова</string>
+    <string name="about_auto_update_ready">Galaxy %1$s загружен</string>
+    <string name="about_auto_update_confirm_title">Новая версия Galaxy готова</string>
     <string name="about_auto_update_confirm_detail">Установите %1$s сейчас или отключите автообновление и проверяйте обновления в настройках.</string>
     <string name="about_auto_update_now">Обновить сейчас</string>
     <string name="about_mirror_download">Использовать зеркала для загрузок</string>

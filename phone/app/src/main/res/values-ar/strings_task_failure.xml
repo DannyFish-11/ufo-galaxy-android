@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">تعذّر استدعاء النموذج: %1$s</string>
     <string name="task_fail_guard_stop">تم الإيقاف بأمان (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">ظل يعود إلى الشاشات نفسها دون أي تقدم</string>
-    <string name="task_fail_guard_unresponsive">تعذّرت قراءة عناصر هذه الشاشة ولا تستجيب للنقر والسحب؛ قد لا يستجيب هذا التطبيق لأتمتة Mika</string>
+    <string name="task_fail_guard_unresponsive">تعذّرت قراءة عناصر هذه الشاشة ولا تستجيب للنقر والسحب؛ قد لا يستجيب هذا التطبيق لأتمتة Galaxy</string>
     <string name="task_fail_guard_no_progress">لم تتغير الشاشة بعد عدة إجراءات</string>
     <string name="task_fail_guard_read_loop">لم تتغير الصفحة ولم تكشف القراءة المتكررة عن المطلوب</string>
     <string name="task_fail_guard_failures">فشلت الإجراءات عدة مرات متتالية</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">النموذج «%1$s» غير موجود لدى هذا المزوّد. %2$s</string>
     <string name="task_fail_current_model">النموذج الحالي</string>
     <string name="task_fail_not_available">هذا الحساب لم يفعّل النموذج «%1$s» أو لا يملك صلاحية استخدامه. اختر نموذجًا آخر في الإعدادات › النموذج، أو فعّله من لوحة تحكم المزوّد.</string>
-    <string name="task_fail_tools_unsupported">النموذج «%1$s» لا يدعم استدعاء الأدوات، وMika يحتاج إلى الأدوات ليعمل. اختر في الإعدادات › النموذج نموذجًا يستطيع استدعاء الأدوات.</string>
+    <string name="task_fail_tools_unsupported">النموذج «%1$s» لا يدعم استدعاء الأدوات، وGalaxy يحتاج إلى الأدوات ليعمل. اختر في الإعدادات › النموذج نموذجًا يستطيع استدعاء الأدوات.</string>
     <string name="task_fail_context_too_long">تجاوزت المحادثة طول سياق النموذج. استخدم نموذجًا بسياق أطول أو قسّم المهمة إلى أجزاء أصغر.</string>
     <string name="task_fail_content_refused">رفض النموذج معالجة هذا المحتوى. عدّل وصف المهمة أو جرّب نموذجًا آخر.</string>
     <string name="task_fail_effort_rejected">لا يقبل النموذج مستوى التفكير المحدد. ردّ الخادم: %1$s. في الإعدادات › النموذج، اجعل مستوى التفكير افتراضيًا أو مستوى يدعمه الخادم.</string>

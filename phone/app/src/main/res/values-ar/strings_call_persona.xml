@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">شخصية المكالمات</string>
-    <string name="call_persona_none_sub">تتحدث Mika بأسلوبها المعتاد</string>
+    <string name="call_persona_none_sub">تتحدث Galaxy بأسلوبها المعتاد</string>
     <string name="call_persona_none">بلا شخصية</string>
-    <string name="call_persona_intro">في المكالمات باللغة الصينية، يمكن أن يتحدث Mika بالشخصية التي تختارها ويستخدم البيانات الشخصية التي تسمح بها. تُستخدم في المكالمات الصينية فقط، ولا تتغير المكالمات بلغات أخرى.</string>
-    <string name="call_persona_honest">إذا سُئل بجدية هل هو روبوت، يقول Mika بصدق إنه ذكاء اصطناعي.</string>
+    <string name="call_persona_intro">في المكالمات باللغة الصينية، يمكن أن يتحدث Galaxy بالشخصية التي تختارها ويستخدم البيانات الشخصية التي تسمح بها. تُستخدم في المكالمات الصينية فقط، ولا تتغير المكالمات بلغات أخرى.</string>
+    <string name="call_persona_honest">إذا سُئل بجدية هل هو روبوت، يقول Galaxy بصدق إنه ذكاء اصطناعي.</string>
     <string name="call_persona_owner_name">كيف نناديك</string>
     <string name="call_persona_owner_name_empty">غير محدد</string>
-    <string name="call_persona_owner_name_note">كيف يشير إليك Mika في المكالمات، مثل اسم العائلة مع لقب. يُستبدل {owner} في بطاقات الشخصية بهذا.</string>
+    <string name="call_persona_owner_name_note">كيف يشير إليك Galaxy في المكالمات، مثل اسم العائلة مع لقب. يُستبدل {owner} في بطاقات الشخصية بهذا.</string>
     <string name="call_persona_cards">بطاقات الشخصية</string>
     <string name="call_persona_card_add">بطاقة شخصية جديدة</string>
     <string name="call_persona_card_edit">تعديل بطاقة الشخصية</string>

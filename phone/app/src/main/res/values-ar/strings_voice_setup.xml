@@ -22,7 +22,7 @@
     <string name="voice_try_stt">قل جملة</string>
     <string name="voice_try_tts">استماع</string>
     <string name="voice_try_realtime">اتصال</string>
-    <string name="voice_try_sample">مرحبًا، أنا Mika. هذا اختبار للصوت.</string>
+    <string name="voice_try_sample">مرحبًا، أنا Galaxy. هذا اختبار للصوت.</string>
     <string name="voice_choices_label">اختيار</string>
     <string name="voice_more_label">خيارات أخرى</string>
     <string name="voice_more_services">ربط خدمة صوت أخرى</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">افتراضي</string>
     <string name="voice_tts_engine">محرك تحويل النص إلى كلام</string>
     <string name="voice_engine_default">افتراضي النظام</string>
-    <string name="realtime_lead">تحدث مع Mika وقاطعها في أي وقت. تستخدم المكالمات الهاتفية بالذكاء الاصطناعي الاختيار نفسه ما لم تختر واحدًا خاصًا بها.</string>
+    <string name="realtime_lead">تحدث مع Galaxy وقاطعها في أي وقت. تستخدم المكالمات الهاتفية بالذكاء الاصطناعي الاختيار نفسه ما لم تختر واحدًا خاصًا بها.</string>
     <string name="realtime_empty">لا يوجد نموذج للمكالمات الصوتية بعد</string>
     <string name="realtime_empty_note">اختر واحدًا أدناه، أو اربط خدمة صوت تدعم المكالمات.</string>
     <string name="realtime_also_used">يستخدم هذا الاختيار أيضًا</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">صوت المكالمة</string>
     <string name="calls_voice_shared_note">هذا الصوت مشترك مع المكالمات الصوتية في الدردشة.</string>
     <string name="calls_audio_title">صوت المكالمة الهاتفية</string>
-    <string name="calls_audio_lead">كيف تسمع Mika وتتحدث أثناء المكالمة. تختلف الهواتف، فاختر الطريقة التي تعمل على هذا الهاتف.</string>
-    <string name="calls_audio_direct_note">تشغّل Mika صوت المكالمة وتسجله مباشرة. يعمل على معظم الهواتف.</string>
-    <string name="calls_audio_redirect_note">يمرّر صوت المكالمة عبر مكبر الصوت والميكروفون. جرّبه إذا لم يسمع الطرف الآخر Mika.</string>
+    <string name="calls_audio_lead">كيف تسمع Galaxy وتتحدث أثناء المكالمة. تختلف الهواتف، فاختر الطريقة التي تعمل على هذا الهاتف.</string>
+    <string name="calls_audio_direct_note">تشغّل Galaxy صوت المكالمة وتسجله مباشرة. يعمل على معظم الهواتف.</string>
+    <string name="calls_audio_redirect_note">يمرّر صوت المكالمة عبر مكبر الصوت والميكروفون. جرّبه إذا لم يسمع الطرف الآخر Galaxy.</string>
     <string name="voice_audition">استمع إلى %1$s</string>
-    <string name="voice_fallback_footer_stt">إذا تم تقييد الإدخال الصوتي أو كانت الخدمة مثقلة أو لم ترد في الوقت المناسب، يرسل Mika التسجيل نفسه إلى النموذج التالي بالترتيب. لا يمكن أن تكون احتياطية إلا النماذج التي تنسخ بعد انتهائك من الكلام.</string>
-    <string name="voice_fallback_footer_tts">إذا تم تقييد القراءة بصوت عالٍ أو كانت الخدمة مثقلة أو لم ترد في الوقت المناسب، يجرّب Mika النموذج التالي بالترتيب قبل بدء التشغيل. تستخدم النماذج الاحتياطية صوتها الافتراضي.</string>
+    <string name="voice_fallback_footer_stt">إذا تم تقييد الإدخال الصوتي أو كانت الخدمة مثقلة أو لم ترد في الوقت المناسب، يرسل Galaxy التسجيل نفسه إلى النموذج التالي بالترتيب. لا يمكن أن تكون احتياطية إلا النماذج التي تنسخ بعد انتهائك من الكلام.</string>
+    <string name="voice_fallback_footer_tts">إذا تم تقييد القراءة بصوت عالٍ أو كانت الخدمة مثقلة أو لم ترد في الوقت المناسب، يجرّب Galaxy النموذج التالي بالترتيب قبل بدء التشغيل. تستخدم النماذج الاحتياطية صوتها الافتراضي.</string>
     <string name="voice_fallback_pick_title">احتياطي لـ %1$s</string>
     <string name="voice_fallback_none">لا يوجد نموذج آخر يمكن أن يكون احتياطيًا بعد</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

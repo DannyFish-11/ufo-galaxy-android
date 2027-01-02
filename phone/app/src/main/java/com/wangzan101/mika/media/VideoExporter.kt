@@ -76,6 +76,6 @@ class VideoExporter(private val context: Context) {
     }
 
     private companion object {
-        const val DIRECTORY = "Movies/Mika"
+        const val DIRECTORY = "Movies/Galaxy"
     }
 }

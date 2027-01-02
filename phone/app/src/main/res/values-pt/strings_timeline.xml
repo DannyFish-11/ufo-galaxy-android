@@ -92,7 +92,7 @@
     <string name="timeline_exported">Registros de uso salvos</string>
     <string name="timeline_export_failed">Não foi possível exportar os registros de uso. Verifique se o registro está disponível e se o destino permite gravação.</string>
     <string name="timeline_export_run">Exportar este registro de execução</string>
-    <string name="timeline_export_run_hint">Empacota as etapas desta execução (com dados sensíveis ocultos), os avisos recentes do Mika e os registros de falhas em um zip para compartilhar. Capturas de tela não são incluídas.</string>
+    <string name="timeline_export_run_hint">Empacota as etapas desta execução (com dados sensíveis ocultos), os avisos recentes do Galaxy e os registros de falhas em um zip para compartilhar. Capturas de tela não são incluídas.</string>
     <string name="timeline_export_run_failed">Não foi possível exportar este registro de execução. Ele pode ter sido apagado.</string>
     <string name="timeline_running">Em execução</string>
     <string name="timeline_step_limit">Passos</string>

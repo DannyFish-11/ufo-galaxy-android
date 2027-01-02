@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">Model çağrısı başarısız oldu: %1$s</string>
     <string name="task_fail_guard_stop">Güvenli şekilde durduruldu (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">ilerleme olmadan aynı birkaç ekrana dönüp durdu</string>
-    <string name="task_fail_guard_unresponsive">bu ekranın denetimleri okunamıyor ve dokunma ile kaydırma etkisiz; bu uygulama Mika’nın otomasyonuna yanıt vermiyor olabilir</string>
+    <string name="task_fail_guard_unresponsive">bu ekranın denetimleri okunamıyor ve dokunma ile kaydırma etkisiz; bu uygulama Galaxy’nin otomasyonuna yanıt vermiyor olabilir</string>
     <string name="task_fail_guard_no_progress">birkaç işlemden sonra ekran değişmedi</string>
     <string name="task_fail_guard_read_loop">sayfa değişmedi ve tekrar okumak aranan içeriği bulamadı</string>
     <string name="task_fail_guard_failures">işlemler art arda başarısız oldu</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">“%1$s” modeli bu sağlayıcıda yok. %2$s</string>
     <string name="task_fail_current_model">geçerli model</string>
     <string name="task_fail_not_available">Bu hesap “%1$s” modelini etkinleştirmemiş veya erişim izni yok. Ayarlar › Model’de başka bir model seçin ya da sağlayıcının konsolundan etkinleştirin.</string>
-    <string name="task_fail_tools_unsupported">“%1$s” modeli araç çağrısını desteklemiyor ve Mika çalışmak için araçlara ihtiyaç duyar. Ayarlar › Model’de araç çağırabilen bir model seçin.</string>
+    <string name="task_fail_tools_unsupported">“%1$s” modeli araç çağrısını desteklemiyor ve Galaxy çalışmak için araçlara ihtiyaç duyar. Ayarlar › Model’de araç çağırabilen bir model seçin.</string>
     <string name="task_fail_context_too_long">Konuşma modelin bağlam uzunluğunu aşıyor. Daha uzun bağlamlı bir model kullanın veya görevi küçük parçalara bölün.</string>
     <string name="task_fail_content_refused">Model bu içeriği işlemeyi reddetti. Görev açıklamasını değiştirin veya başka bir model deneyin.</string>
     <string name="task_fail_effort_rejected">Model seçilen akıl yürütme düzeyini kabul etmiyor. Sunucu şunu yanıtladı: %1$s. Ayarlar › Model’de akıl yürütme düzeyini varsayılana veya sunucunun desteklediği bir düzeye getirin.</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">نموذج القرار · Jev</string>
     <string name="jev_enabled">استخدام نموذج القرار</string>
-    <string name="jev_privacy">عند التشغيل، يُرسَل طلبك ومحادثتك الأخيرة إلى هذا المزوّد. إذا فشل، يعود Mika إلى النموذج الحالي.</string>
+    <string name="jev_privacy">عند التشغيل، يُرسَل طلبك ومحادثتك الأخيرة إلى هذا المزوّد. إذا فشل، يعود Galaxy إلى النموذج الحالي.</string>
     <string name="jev_provider">مزود الخدمة</string>
     <string name="jev_endpoint">عنوان الواجهة</string>
     <string name="jev_model">معرّف النموذج</string>

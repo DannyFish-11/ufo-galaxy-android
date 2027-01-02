@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">Acesso a apps</string>
-    <string name="appaccess_intro">Escolha quais apps o Mika pode abrir e operar.</string>
+    <string name="appaccess_intro">Escolha quais apps o Galaxy pode abrir e operar.</string>
     <string name="appaccess_unavailable">Não foi possível ler as configurações de acesso a apps, então todos os apps estão permitidos por enquanto. Redefina para configurar de novo.</string>
     <string name="appaccess_reset">Redefinir acesso a apps</string>
     <string name="appaccess_search">Buscar apps</string>

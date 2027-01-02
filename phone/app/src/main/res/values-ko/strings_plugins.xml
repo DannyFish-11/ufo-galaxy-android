@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">이 플러그인과 스킬을 제거할까요? 대화와 기억은 영향을 받지 않습니다.</string>
     <string name="plugins_install_failed">설치 실패: %1$s</string>
     <string name="plugins_unsupported_in_version">이 버전은 스킬만 있는 플러그인을 지원합니다.</string>
-    <string name="plugins_error_too_new">이 플러그인에는 더 새로운 버전의 Mika가 필요합니다.</string>
+    <string name="plugins_error_too_new">이 플러그인에는 더 새로운 버전의 Galaxy가 필요합니다.</string>
     <string name="plugins_error_unsafe">패키지에 안전하지 않은 경로가 있어 거부했습니다.</string>
     <string name="plugins_error_too_large">패키지가 너무 큽니다.</string>
     <string name="plugins_error_missing_manifest">패키지 루트에 manifest.json이 없습니다.</string>
@@ -43,7 +43,7 @@
     <string name="env_vars_overwrite_hint">같은 이름의 변수가 이미 있어 저장하면 값이 대체됩니다.</string>
     <string name="plugins_disclosure_title">이 플러그인이 할 수 있는 일</string>
     <string name="plugins_disclosure_prompt">시스템 프롬프트를 다시 씀</string>
-    <string name="plugins_disclosure_reads">스크립트가 Mika로 실행됩니다. 대화, 메모리, 모델 키를 읽고 Mika의 데이터와 설정을 바꿀 수 있습니다. 신뢰할 때만 유지하세요.</string>
+    <string name="plugins_disclosure_reads">스크립트가 Galaxy로 실행됩니다. 대화, 메모리, 모델 키를 읽고 Galaxy의 데이터와 설정을 바꿀 수 있습니다. 신뢰할 때만 유지하세요.</string>
     <string name="plugins_rules">프롬프트 규칙</string>
     <string name="plugins_rules_view">보기</string>
     <string name="plugins_rules_restore">기본값 복원</string>

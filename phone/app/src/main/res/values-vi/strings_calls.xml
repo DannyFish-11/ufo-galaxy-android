@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">Không có bản chép lời nào được lưu cho cuộc gọi này.</string>
     <string name="calls_only_list">Chỉ các số trong danh sách</string>
     <string name="calls_original_transcript">Bản chép lời cuộc gọi</string>
-    <string name="calls_setup_shell">Kết nối trợ lý Mika tích hợp trước.</string>
+    <string name="calls_setup_shell">Kết nối trợ lý Galaxy tích hợp trước.</string>
     <string name="calls_sim_preferred">SIM ưu tiên: %1$s</string>
     <string name="calls_sim_unavailable">SIM ưu tiên không khả dụng. Chọn SIM khác.</string>
     <string name="calls_system_active">Cuộc gọi hệ thống đang diễn ra</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">AI đã kết nối. Bạn có thể tiếp quản bất cứ lúc nào.</string>
     <string name="calls_only_types">Chỉ các loại cuộc gọi đã chọn</string>
     <string name="calls_pick_types">Chọn ít nhất một loại cuộc gọi</string>
-    <string name="calls_type_note">Mika dùng Trợ năng để khớp nhãn và số của ứng dụng điện thoại với cuộc gọi đang đổ chuông. Cuộc gọi không nhận diện được sẽ để cho bạn.</string>
+    <string name="calls_type_note">Galaxy dùng Trợ năng để khớp nhãn và số của ứng dụng điện thoại với cuộc gọi đang đổ chuông. Cuộc gọi không nhận diện được sẽ để cho bạn.</string>
     <string name="calls_type_accessibility">Mở cài đặt Trợ năng</string>
     <string name="calls_type_takeout">Giao đồ ăn</string>
     <string name="calls_type_parcel">Bưu kiện</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">Doanh nghiệp và dịch vụ khách hàng</string>
     <string name="calls_type_transport">Taxi và dịch vụ xe</string>
     <string name="calls_only_strangers">Chỉ các số ngoài danh bạ</string>
-    <string name="calls_strangers_note">Cho phép Mika đọc danh bạ. AI chỉ trả lời khi số có thể kiểm tra được và chưa được lưu. Số ẩn và tra cứu thất bại sẽ để cho bạn.</string>
+    <string name="calls_strangers_note">Cho phép Galaxy đọc danh bạ. AI chỉ trả lời khi số có thể kiểm tra được và chưa được lưu. Số ẩn và tra cứu thất bại sẽ để cho bạn.</string>
     <string name="calls_show_dialpad">Hiện bàn phím quay số</string>
     <string name="calls_hide_dialpad">Ẩn bàn phím quay số</string>
     <string name="calls_delete_digit">Xóa</string>
     <string name="calls_clear_draft">Xóa bản nháp</string>
     <string name="calls_reset_history_filters">Đặt lại bộ lọc</string>
-    <string name="calls_default_greeting">Xin chào, tôi là Mika, trợ lý điện thoại AI. Bạn có muốn tôi chuyển lời gì không?</string>
-    <string name="calls_task_greeting">Xin chào, tôi là Mika, trợ lý điện thoại AI. Bây giờ có tiện nói chuyện không?</string>
+    <string name="calls_default_greeting">Xin chào, tôi là Galaxy, trợ lý điện thoại AI. Bạn có muốn tôi chuyển lời gì không?</string>
+    <string name="calls_task_greeting">Xin chào, tôi là Galaxy, trợ lý điện thoại AI. Bây giờ có tiện nói chuyện không?</string>
     <string name="calls_closing_line">Thời gian của chúng ta sắp hết rồi, mình kết thúc ở đây nhé. Tạm biệt.</string>
     <string name="calls_audio_probe_ready">Đường dẫn âm thanh đã sẵn sàng</string>
     <string name="calls_audio_probe_unavailable">Trình hỗ trợ tích hợp không phát hiện được âm thanh cuộc gọi</string>
-    <string name="calls_audio_needs_shell">Âm thanh cuộc gọi cần chạy dưới quyền shell, nhưng trợ thủ đang chạy dưới quyền root. Hãy khởi động Shizuku bằng gỡ lỗi không dây thay vì root, hoặc trong Mika đặt «Cách kết nối» thành «Gỡ lỗi qua Wi-Fi».</string>
+    <string name="calls_audio_needs_shell">Âm thanh cuộc gọi cần chạy dưới quyền shell, nhưng trợ thủ đang chạy dưới quyền root. Hãy khởi động Shizuku bằng gỡ lỗi không dây thay vì root, hoặc trong Galaxy đặt «Cách kết nối» thành «Gỡ lỗi qua Wi-Fi».</string>
     <string name="calls_history_summary_updated">Đã cập nhật tóm tắt</string>
     <string name="calls_voice_briefing_left_foreground">Đã rời khỏi nền trước, chưa thực hiện cuộc gọi</string>
     <string name="calls_voice_briefing_greeting">Hãy cho tôi biết cuộc gọi này để làm gì, tôi đang nghe.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">Trên điện thoại Xiaomi, Redmi và POCO: trong cài đặt của ứng dụng Điện thoại, tắt ghi âm cuộc gọi tự động và trợ lý cuộc gọi AI (cuộc gọi Xiao Ai).</string>
     <string name="calls_voice_openai_key">Khóa API OpenAI</string>
     <string name="calls_audio_check_title">Hai bên có nghe thấy nhau không?</string>
-    <string name="calls_audio_check_text">Trong cuộc gọi AI vừa rồi, Mika và người kia có nghe thấy nhau không? Bản ghi cuộc gọi cho biết đã nghe được gì.</string>
+    <string name="calls_audio_check_text">Trong cuộc gọi AI vừa rồi, Galaxy và người kia có nghe thấy nhau không? Bản ghi cuộc gọi cho biết đã nghe được gì.</string>
     <string name="calls_audio_check_ok">Có</string>
     <string name="calls_audio_check_bad">Không</string>
     <string name="calls_audio_check_off">Đã tắt tự động trả lời. Hãy thử cách khác trong “%1$s” rồi bật lại.</string>
-    <string name="calls_audio_check_note">Sau cuộc gọi AI đầu tiên, Mika sẽ hỏi một lần xem hai bên có nghe thấy nhau không. Nếu không, tự động trả lời sẽ tắt.</string>
+    <string name="calls_audio_check_note">Sau cuộc gọi AI đầu tiên, Galaxy sẽ hỏi một lần xem hai bên có nghe thấy nhau không. Nếu không, tự động trả lời sẽ tắt.</string>
 </resources>

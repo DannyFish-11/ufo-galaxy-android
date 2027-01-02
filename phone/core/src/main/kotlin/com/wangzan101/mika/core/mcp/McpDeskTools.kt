@@ -50,14 +50,14 @@ class McpDeskTools(
     private val names = listOf(SEND, READ, FILE)
 
     override fun definitions(): JsonArray = buildJsonArray {
-        add(tool(SEND, "Pass what the user wants to Mika, the assistant on their phone, in the user's own words — Mika " +
+        add(tool(SEND, "Pass what the user wants to Galaxy, the assistant on their phone, in the user's own words — Galaxy " +
             "itself decides what to do and how: answer, start work on the phone (apps, web, files, code), or follow up on work in " +
             "progress. Send the message as the user said it; do not expand it or add requirements, limits, report formats, " +
-            "steps or rules: Mika handles all of that itself. " +
-            "Answering Mika's question, adding a requirement or telling it to stop are all just another message. Returns once " +
-            "Mika has replied, or earlier with replying=true if that takes a while (then follow with $READ): what is new in " +
-            "the conversation, written out, and a cursor for $READ. Show Mika's words to the user as they are.", readOnly = false) {
-            putJsonObject("text") { put("type", "string"); put("description", "The user's message as they said it, not expanded, plus any material from your chat that Mika cannot see.") }
+            "steps or rules: Galaxy handles all of that itself. " +
+            "Answering Galaxy's question, adding a requirement or telling it to stop are all just another message. Returns once " +
+            "Galaxy has replied, or earlier with replying=true if that takes a while (then follow with $READ): what is new in " +
+            "the conversation, written out, and a cursor for $READ. Show Galaxy's words to the user as they are.", readOnly = false) {
+            putJsonObject("text") { put("type", "string"); put("description", "The user's message as they said it, not expanded, plus any material from your chat that Galaxy cannot see.") }
             putJsonObject("conversation") { put("type", "string"); put("description", "Optional: which conversation to continue. Leave out to continue your latest one.") }
             putJsonObject("new") { put("type", "boolean"); put("description", "true only when the user asks for a new conversation.") }
             putJsonObject("attachments") {
@@ -66,15 +66,15 @@ class McpDeskTools(
                 put("description", "Optional: upload_ids from $FILE, completely sent. The message then goes straight to work with the files.")
             }
         })
-        add(tool(READ, "See what Mika has said and done in a conversation since your cursor: its replies, progress on the work " +
+        add(tool(READ, "See what Galaxy has said and done in a conversation since your cursor: its replies, progress on the work " +
             "(every step), questions waiting on the user, results and files. Waits a while for something worth telling the user " +
-            "(Mika spoke, needs the user, or finished); plain progress comes along with the next return, and an empty return " +
+            "(Galaxy spoke, needs the user, or finished); plain progress comes along with the next return, and an empty return " +
             "just means nothing new yet. " +
             "Without conversation, lists recent conversations, including ones started on the phone.", readOnly = true) {
             putJsonObject("conversation") { put("type", "string"); put("description", "The conversation to follow.") }
             putJsonObject("cursor") { put("type", "string"); put("description", "The cursor from your last $SEND or $READ; leave out to get the whole conversation.") }
         })
-        add(tool(FILE, "Send a file to Mika or fetch one from a conversation. To send: call with name and size to get an upload_id, " +
+        add(tool(FILE, "Send a file to Galaxy or fetch one from a conversation. To send: call with name and size to get an upload_id, " +
             "then with upload_id, offset and data (base64, at most ${PendingUploads.CHUNK_BYTES / 1024} KiB raw a call) until next_offset " +
             "equals size, then pass the upload_id in $SEND attachments; discard=true drops it. To fetch: conversation and file_id " +
             "(listed in the conversation text); images come back as an image, other files as base64 from offset.", readOnly = false) {
@@ -140,7 +140,7 @@ class McpDeskTools(
         val text = listOfNotNull(
             r.note,
             r.text.ifBlank { if (r.replying) null else "(nothing new)" },
-            if (r.replying) "(Mika is still replying; follow with $READ.)" else null,
+            if (r.replying) "(Galaxy is still replying; follow with $READ.)" else null,
             "conversation: ${r.conversation} · cursor: ${r.cursor}",
         ).joinToString("\n\n")
         return McpToolOutput(structured, text)
@@ -161,7 +161,7 @@ class McpDeskTools(
             }
         }
         val text = lines.joinToString("\n") { l ->
-            listOfNotNull("- ${l.conversation}", l.title, l.via?.let { "via $it" } ?: "in Mika", l.active?.let { "in progress: ${it.replace('\n', ' ')}" })
+            listOfNotNull("- ${l.conversation}", l.title, l.via?.let { "via $it" } ?: "in Galaxy", l.active?.let { "in progress: ${it.replace('\n', ' ')}" })
                 .joinToString(" · ")
         }.ifBlank { "(no conversations yet)" }
         return McpToolOutput(structured, text)
@@ -258,22 +258,22 @@ class McpDeskTools(
          * 加了就改了用户的意思,所以连理由和一个例子一起说给它(实测:用户只说「看看懂车帝首页」,对方补了只读约束、汇报格式和没装时的说法)。
          * 不列 Mika 的内部规矩(写了对方就当成要转达的规则,每句都附上)。能做什么只用一句白话说几类。
          */
-        const val INSTRUCTIONS = "Mika is the user's assistant on their Android phone. It can use the phone's apps and the user's " +
+        const val INSTRUCTIONS = "Galaxy is the user's assistant on their Android phone. It can use the phone's apps and the user's " +
             "accounts in them, search and read the web, work with files and documents, write and run code, set reminders and " +
             "schedules, and keeps working in the background while you talk.\n" +
             "- Pass the user's message with $SEND as the user said it, without expanding it. If the user says \"open the car app " +
-            "and see what's on its home page\", send exactly that. Add only what Mika cannot see: material the user gave you " +
+            "and see what's on its home page\", send exactly that. Add only what Galaxy cannot see: material the user gave you " +
             "here (text, links; files go through $FILE).\n" +
             "- Do not add anything the user did not say: no extra requirements or limits (\"read only\", \"don't like or " +
             "comment\"), no list of what to report or how to format it, no fallback plans, no steps or buttons to tap, no " +
-            "retrying, waiting, unlocking the phone, or when to stop for the user. Mika already has the whole conversation, " +
+            "retrying, waiting, unlocking the phone, or when to stop for the user. Galaxy already has the whole conversation, " +
             "does only what was asked, decides how to report it, handles all of that itself following the user's settings on " +
             "the phone, and asks when something is unclear. Anything you add changes what the user asked for.\n" +
-            "- Show Mika's words to the user as they are — especially its questions and options, any step the user must take on the " +
+            "- Show Galaxy's words to the user as they are — especially its questions and options, any step the user must take on the " +
             "phone, and results. Do not shorten or reword them.\n" +
             "- While the user is waiting on work, follow it with $READ. When the user's next message comes in, check $READ for anything new first.\n" +
-            "- When Mika asks a question and the user already told you the answer, answer it with $SEND; otherwise ask the user.\n" +
-            "- The conversation can hold messages the user wrote in Mika or in another AI. It is the same person; the latest counts."
+            "- When Galaxy asks a question and the user already told you the answer, answer it with $SEND; otherwise ask the user.\n" +
+            "- The conversation can hold messages the user wrote in Galaxy or in another AI. It is the same person; the latest counts."
 
         private fun tool(name: String, description: String, readOnly: Boolean, props: JsonObjectBuilder.() -> Unit) = buildJsonObject {
             put("name", name)

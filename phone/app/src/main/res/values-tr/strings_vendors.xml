@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">Bu anahtarın kullanabildiği tüm modelleri okur</string>
     <string name="vendor_step_listing">Model listesi okunuyor…</string>
     <string name="vendor_step_listed">Bulunan model: %1$d</string>
-    <string name="vendor_step_catalog">Model listesi yok, Mika’nın yerleşik listesi kullanılıyor (%1$d)</string>
+    <string name="vendor_step_catalog">Model listesi yok, Galaxy’nin yerleşik listesi kullanılıyor (%1$d)</string>
     <string name="vendor_step_trying">%1$s araç çağırabiliyor mu deneniyor</string>
     <string name="vendor_saved_title">Kaydedildi · model: %1$d</string>
-    <string name="vendor_saved_catalog">Bu sağlayıcının model listesi yok; Mika’nın yerleşik listesi kullanılıyor.</string>
+    <string name="vendor_saved_catalog">Bu sağlayıcının model listesi yok; Galaxy’nin yerleşik listesi kullanılıyor.</string>
     <string name="vendor_saved_main">Ana model: %1$s</string>
     <string name="vendor_group_chat">Sohbet · %1$d</string>
     <string name="vendor_group_other">Diğer kullanımlar · %1$d</string>

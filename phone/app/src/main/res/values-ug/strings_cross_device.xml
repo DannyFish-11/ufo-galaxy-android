@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">تاقاش</string>
     <string name="cross_device_from_computer">كومپيۇتېرىڭىزدىن</string>
     <string name="cross_device_file_arrived">كومپيۇتېرىڭىزدىن كەلگەن ھۆججەت</string>
+    <string name="cross_device_file_wanted">كومپيۇتېرىڭىزغا بىر ھۆججەت كېرەك</string>
+    <string name="cross_device_file_wanted_hint">چېكىپ تاللاڭ، تاللىغان ھۆججەت كومپيۇتېرغا ئەۋەتىلىدۇ.</string>
+    <string name="cross_device_file_sending">كومپيۇتېرغا ئەۋەتىلىۋاتىدۇ</string>
     <string name="cross_device_answer">جاۋاب بېرىش</string>
     <string name="cross_device_offline">كومپيۇتېرغا ئۇلىنالمىدى، بۇ تېلېفوندا ئۆزىنىڭ مودېلىمۇ تەڭشەلمىگەن.</string>
     <string name="cross_device_files_failed">رەسىم ياكى ھۆججەتلەر كومپيۇتېرغا يەتمىدى، قايتا ئەۋەتىپ بېقىڭ.</string>

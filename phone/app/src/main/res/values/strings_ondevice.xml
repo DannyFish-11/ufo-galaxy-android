@@ -6,7 +6,7 @@
     <string name="ondevice_no_space">Not enough space: needs about %1$s</string>
     <string name="ondevice_failed">Download failed</string>
     <string name="ondevice_delete_title">Delete the on-device model?</string>
-    <string name="ondevice_delete_body">Frees about %1$s. Without internet, Mika won’t be able to chat or operate the phone.</string>
+    <string name="ondevice_delete_body">Frees about %1$s. Without internet, Galaxy won’t be able to chat or operate the phone.</string>
     <string name="ondevice_metered_body">About %1$s. You’re on a metered network (such as mobile data or a hotspot).</string>
     <string name="ondevice_cannot_start">The on-device model couldn’t start. This phone may be low on memory: close a few apps and try again.</string>
 </resources>

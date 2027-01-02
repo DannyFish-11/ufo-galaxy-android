@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_templates_title">Plantillas de llamada</string>
-    <string name="call_templates_intro">Guarda los tipos de llamada que haces a menudo. En la página de llamada, elige una para rellenar el objetivo y ajústalo a esta llamada. También puedes pedirle a Mika que llame con una plantilla por su nombre.</string>
+    <string name="call_templates_intro">Guarda los tipos de llamada que haces a menudo. En la página de llamada, elige una para rellenar el objetivo y ajústalo a esta llamada. También puedes pedirle a Galaxy que llame con una plantilla por su nombre.</string>
     <string name="call_templates_add">Nueva plantilla</string>
     <string name="call_templates_edit">Editar plantilla</string>
     <string name="call_templates_name">Nombre</string>
     <string name="call_templates_task">Para qué es la llamada</string>
     <string name="call_templates_scene">Tipo de llamada</string>
-    <string name="call_templates_scene_note">Mika se prepara para lo que la otra persona suele preguntar en este tipo de llamada.</string>
+    <string name="call_templates_scene_note">Galaxy se prepara para lo que la otra persona suele preguntar en este tipo de llamada.</string>
     <string name="call_templates_number">Número guardado (opcional)</string>
     <string name="call_templates_delete">Eliminar plantilla</string>
     <string name="call_templates_delete_confirm">¿Eliminar «%1$s»?</string>
@@ -35,5 +35,5 @@
     <string name="calls_task_template_use">Usar</string>
     <string name="calls_pick_contact">Elegir de contactos</string>
     <string name="calls_pick_contact_none">Este teléfono no tiene selector de contactos. Escribe el número.</string>
-    <string name="calls_pick_contact_unusable">Mika no puede llamar a %1$s. Solo se marcan números normales de 7 a 15 dígitos, no números de emergencia ni cortos.</string>
+    <string name="calls_pick_contact_unusable">Galaxy no puede llamar a %1$s. Solo se marcan números normales de 7 a 15 dígitos, no números de emergencia ni cortos.</string>
 </resources>

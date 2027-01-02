@@ -46,7 +46,7 @@ class TaskWideApprovalTest {
         override suspend fun store(image: GeneratedImage, nameHint: String?, prompt: String): StoredImage = error("unused")
         override suspend fun saveToGallery(path: String, name: String?): SavedImage {
             saved += path
-            return SavedImage("Pictures/Mika/x.png", "content://x", 4)
+            return SavedImage("Pictures/Galaxy/x.png", "content://x", 4)
         }
     }
 

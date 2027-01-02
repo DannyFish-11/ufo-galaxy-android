@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">你好，我是 Mika</string>
+    <string name="welcome_title">你好，我是 Galaxy</string>
     <string name="welcome_lead">你手机上的私人助理。\n说要做什么，我在后台替你办完。</string>
     <string name="welcome_note">可以直接开始。模型、电脑、手机操作，现在配或以后配都行</string>
     <string name="welcome_start">开始设置</string>
@@ -16,7 +16,7 @@
     <string name="hide">隐藏</string>
     <string name="show">显示</string>
     <string name="model_setup_title">配置模型</string>
-    <string name="model_setup_lead">Mika 用你自己的模型服务来思考。先连一家服务商，连好后会自动选好主模型。</string>
+    <string name="model_setup_lead">Galaxy 用你自己的模型服务来思考。先连一家服务商，连好后会自动选好主模型。</string>
     <string name="model_setup_optional">选填。可以先不填，以后在设置里再配。想让它更能干，就连一家你自己的模型服务商，连好后会自动选好主模型。</string>
     <string name="model_setup_onboarding_note">只有主模型必须选，看图模型可以以后再说。</string>
     <string name="model_kind">接口</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">例如 deepseek-chat</string>
     <string name="model_example_grok">例如 grok-4</string>
     <string name="model_probe_not_found">模型「%1$s」不存在。要填服务商文档里完整的模型 ID（%2$s）。</string>
-    <string name="model_probe_no_tools_pick">%1$s 没有调用工具，Mika 干活需要会调用工具的模型，换一个当主模型。</string>
+    <string name="model_probe_no_tools_pick">%1$s 没有调用工具，Galaxy 干活需要会调用工具的模型，换一个当主模型。</string>
     <string name="model_preset_match">这是「%1$s」的官方地址，用它的预设更省事：地址和接口类型都已填好。</string>
     <string name="model_preset_kind_mismatch">接口类型也对不上：「%1$s」用的是 %2$s 接口，这里选的是 %3$s。</string>
     <string name="model_use_preset">改用「%1$s」预设</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">备用 #%1$d</string>
     <string name="model_fallback_add_first">添加备用模型</string>
     <string name="model_fallback_add_another">继续添加备用模型（%1$d/%2$d）</string>
-    <string name="model_fallback_footer_note">当 %1$s 遇到速率或配额超限时，Mika 会按顺序自动尝试链中的备用模型，保障后台任务顺利完成。</string>
+    <string name="model_fallback_footer_note">当 %1$s 遇到速率或配额超限时，Galaxy 会按顺序自动尝试链中的备用模型，保障后台任务顺利完成。</string>
     <string name="model_fallback_collapse_hint">已展开故障转移链 · 点击收起</string>
     <string name="model_keys_title">API Key</string>
     <string name="model_keys_pool_one">API Key 池 · 1 个 Key</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">WeChat conectado</string>
-    <string name="wechat_notif_body">Mensagens privadas podem iniciar tarefas do Mika</string>
+    <string name="wechat_notif_body">Mensagens privadas podem iniciar tarefas do Galaxy</string>
     <string name="wechat_turn_off">Desativar</string>
     <string name="wechat_title">WeChat</string>
     <string name="wechat_status_disconnected">Não conectado</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">Vincule novamente</string>
     <string name="wechat_status_waiting">Aguardando leitura</string>
     <string name="wechat_status_preparing">Preparando</string>
-    <string name="wechat_state_disconnected_detail">Vincule para atribuir tarefas ao Mika diretamente pelo WeChat</string>
+    <string name="wechat_state_disconnected_detail">Vincule para atribuir tarefas ao Galaxy diretamente pelo WeChat</string>
     <string name="wechat_state_connecting_detail">Conectando ao WeChat…</string>
-    <string name="wechat_state_connected_detail">Conversas privadas do WeChat já podem atribuir tarefas ao Mika</string>
+    <string name="wechat_state_connected_detail">Conversas privadas do WeChat já podem atribuir tarefas ao Galaxy</string>
     <string name="wechat_state_paused_detail">O recebimento de novas mensagens do WeChat está pausado</string>
-    <string name="wechat_state_failed_detail">Não é possível receber novas mensagens; o Mika tentará novamente automaticamente</string>
+    <string name="wechat_state_failed_detail">Não é possível receber novas mensagens; o Galaxy tentará novamente automaticamente</string>
     <string name="wechat_state_rebind_detail">Este login não é mais válido. Leia um novo código QR para reconectar</string>
     <string name="wechat_state_waiting_detail">Confirme a autorização no WeChat</string>
     <string name="wechat_state_preparing_detail">Solicitando um código QR…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">Vincular novamente</string>
     <string name="wechat_unbind">Desvincular</string>
     <string name="wechat_unbind_title">Desvincular o WeChat?</string>
-    <string name="wechat_unbind_body">O Mika para de receber novas mensagens do WeChat e remove a vinculação salva neste telefone.</string>
+    <string name="wechat_unbind_body">O Galaxy para de receber novas mensagens do WeChat e remove a vinculação salva neste telefone.</string>
     <string name="wechat_capabilities">Primeira versão</string>
     <string name="wechat_capability_text">Texto e imagens privados e tarefas reais</string>
-    <string name="wechat_capability_replies">Perguntas, resultados e avisos do Mika</string>
+    <string name="wechat_capability_replies">Perguntas, resultados e avisos do Galaxy</string>
     <string name="wechat_capability_phone">Confirmações de pagamento e controle do telefone</string>
     <string name="wechat_capability_later">Voz, arquivos, grupos e várias contas</string>
     <string name="wechat_supported">Compatível</string>
     <string name="wechat_phone_only">Telefone</string>
     <string name="wechat_later">Depois</string>
-    <string name="wechat_footer">O Mika não tem servidor de retransmissão, mas precisa de internet. As mensagens ainda passam pelo WeChat; os modelos na nuvem usam as configurações de rede atuais. As credenciais do bot são criptografadas com o Android Keystore e ficam somente neste telefone.</string>
-    <string name="wechat_image_receive_failed">O Mika não conseguiu receber as imagens, então esta mensagem não foi enviada a uma tarefa. Verifique a conexão e reenvie até 10 imagens, com no máximo 10 MiB cada.</string>
+    <string name="wechat_footer">O Galaxy não tem servidor de retransmissão, mas precisa de internet. As mensagens ainda passam pelo WeChat; os modelos na nuvem usam as configurações de rede atuais. As credenciais do bot são criptografadas com o Android Keystore e ficam somente neste telefone.</string>
+    <string name="wechat_image_receive_failed">O Galaxy não conseguiu receber as imagens, então esta mensagem não foi enviada a uma tarefa. Verifique a conexão e reenvie até 10 imagens, com no máximo 10 MiB cada.</string>
 </resources>

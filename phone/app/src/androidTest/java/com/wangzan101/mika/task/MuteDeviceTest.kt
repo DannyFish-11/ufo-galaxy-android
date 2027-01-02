@@ -75,7 +75,7 @@ class MuteDeviceTest {
     fun mutedAppMovedToMainGetsSoundBackWhileTaskIsPaused() {
         val display = startAndOpenClock()
         assertTrue("agent display $display", display > 0)
-        assertNotNull("clock not muted on Mika's display", pollUntil(5_000) { true.takeIf { muted() } })
+        assertNotNull("clock not muted on Galaxy's display", pollUntil(5_000) { true.takeIf { muted() } })
         val task = shell.topTaskId(display)
         assertTrue(shell.moveTask(task, Display.DEFAULT_DISPLAY))
         assertNotNull("clock still muted on the main screen: ${mode()}", pollUntil(5_000) { true.takeIf { !muted() } })

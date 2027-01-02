@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">自分のボットとのDMでMikaを操作</string>
+    <string name="discord_entry_subtitle">自分のボットとのDMでGalaxyを操作</string>
     <string name="discord_entry_unbound">未接続</string>
     <string name="discord_entry_paused">一時停止</string>
     <string name="discord_entry_connected">接続済み</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">ボットのDMを開く</string>
     <string name="discord_waiting_pair">ペアリングDMを待機中…</string>
     <string name="discord_change_token">別のトークンを使う</string>
-    <string name="discord_pair_confirmed_reply">Mikaとのペアリングが完了しました！このDMからタスクや画像を送信できます。</string>
+    <string name="discord_pair_confirmed_reply">Galaxyとのペアリングが完了しました！このDMからタスクや画像を送信できます。</string>
     <string name="discord_pair_success">Discordボットをペアリングしました</string>
     <string name="discord_status_connected">接続済み</string>
     <string name="discord_status_connected_detail">%1$s としてプライベートDMを待機しています。</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">操作</string>
     <string name="discord_send_test">テストメッセージを送信</string>
     <string name="discord_sending_test">送信中…</string>
-    <string name="discord_test_message">Mikaからのテストです。Discordチャンネルの接続準備が整いました。</string>
+    <string name="discord_test_message">Galaxyからのテストです。Discordチャンネルの接続準備が整いました。</string>
     <string name="discord_test_sent">テストメッセージを送信しました</string>
     <string name="discord_test_failed">テストメッセージの送信に失敗しました</string>
     <string name="discord_unbind">Discordボットの連携を解除</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">長文返信（自動分割）</string>
     <string name="discord_cap_phone">リモート端末タスク</string>
     <string name="discord_supported">対応済み</string>
-    <string name="discord_footer">個人 DM：ここで Mika と話せるのはペアリングしたあなたの Discord アカウントだけです。「サーバーとグループ」をオンにしない限り、サーバーのチャンネルや他の人は無視されます。トークンは端末内に安全に保存されます。</string>
+    <string name="discord_footer">個人 DM：ここで Galaxy と話せるのはペアリングしたあなたの Discord アカウントだけです。「サーバーとグループ」をオンにしない限り、サーバーのチャンネルや他の人は無視されます。トークンは端末内に安全に保存されます。</string>
     <string name="discord_group_step1_title">1. ボットをサーバーに追加</string>
     <string name="discord_group_step1_sub">まだなら、ペアリング時と同じ「ボットを追加」リンクでそのサーバーを選びます。</string>
     <string name="discord_group_step2_title">2. チャンネルの閲覧・投稿を許可</string>
     <string name="discord_group_step2_sub">ほとんどのサーバーは最初から大丈夫です。だめならチャンネル設定 → 権限で変更します。</string>
     <string name="discord_group_step3_title">3. チャンネルでボットをメンション</string>
-    <string name="discord_group_step3_sub">そのチャンネルで「@ボット名 ＋ 用件」を送ります。Mika はチャンネル内で返信します。</string>
+    <string name="discord_group_step3_sub">そのチャンネルで「@ボット名 ＋ 用件」を送ります。Galaxy はチャンネル内で返信します。</string>
 </resources>

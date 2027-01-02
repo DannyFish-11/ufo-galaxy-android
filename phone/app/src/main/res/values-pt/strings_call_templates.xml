@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_templates_title">Modelos de chamada</string>
-    <string name="call_templates_intro">Guarde os tipos de chamada que você faz com frequência. Na página de chamada, escolha um para preencher o objetivo e ajuste para esta chamada. Você também pode pedir à Mika que ligue usando um modelo pelo nome.</string>
+    <string name="call_templates_intro">Guarde os tipos de chamada que você faz com frequência. Na página de chamada, escolha um para preencher o objetivo e ajuste para esta chamada. Você também pode pedir ao Galaxy que ligue usando um modelo pelo nome.</string>
     <string name="call_templates_add">Novo modelo</string>
     <string name="call_templates_edit">Editar modelo</string>
     <string name="call_templates_name">Nome</string>
     <string name="call_templates_task">Para que é a chamada</string>
     <string name="call_templates_scene">Tipo de chamada</string>
-    <string name="call_templates_scene_note">A Mika se prepara para o que a outra pessoa costuma perguntar neste tipo de chamada.</string>
+    <string name="call_templates_scene_note">O Galaxy se prepara para o que a outra pessoa costuma perguntar neste tipo de chamada.</string>
     <string name="call_templates_number">Número salvo (opcional)</string>
     <string name="call_templates_delete">Excluir modelo</string>
     <string name="call_templates_delete_confirm">Excluir “%1$s”?</string>
@@ -35,5 +35,5 @@
     <string name="calls_task_template_use">Usar</string>
     <string name="calls_pick_contact">Escolher dos contatos</string>
     <string name="calls_pick_contact_none">Este telefone não tem seletor de contatos. Digite o número.</string>
-    <string name="calls_pick_contact_unusable">A Mika não pode ligar para %1$s. Só números comuns de 7 a 15 dígitos podem ser discados, não números de emergência ou curtos.</string>
+    <string name="calls_pick_contact_unusable">O Galaxy não pode ligar para %1$s. Só números comuns de 7 a 15 dígitos podem ser discados, não números de emergência ou curtos.</string>
 </resources>

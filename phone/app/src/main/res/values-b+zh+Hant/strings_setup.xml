@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">你好，我是 Mika</string>
+    <string name="welcome_title">你好，我是 Galaxy</string>
     <string name="welcome_lead">你手機上的私人助理。\n說要做什麼，我在背景替你辦完。</string>
     <string name="welcome_note">可以直接開始。模型、電腦、手機操作，現在配或以後配都行</string>
     <string name="welcome_start">開始設定</string>
@@ -16,7 +16,7 @@
     <string name="hide">隱藏</string>
     <string name="show">顯示</string>
     <string name="model_setup_title">設定模型</string>
-    <string name="model_setup_lead">Mika 用你自己的模型服務來思考。先連一家服務商，連好後會自動選好主模型。</string>
+    <string name="model_setup_lead">Galaxy 用你自己的模型服務來思考。先連一家服務商，連好後會自動選好主模型。</string>
     <string name="model_setup_optional">選填。可以先不填，以後在設定裡再配。想讓它更能幹，就連一家你自己的模型服務商，連好後會自動選好主模型。</string>
     <string name="model_setup_onboarding_note">只有主模型必須選，看圖模型可以以後再說。</string>
     <string name="model_kind">介面</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">例如 deepseek-chat</string>
     <string name="model_example_grok">例如 grok-4</string>
     <string name="model_probe_not_found">模型「%1$s」不存在。要填服務商的說明文件裡完整的模型 ID（%2$s）。</string>
-    <string name="model_probe_no_tools_pick">%1$s 沒有呼叫工具，Mika 做事需要會呼叫工具的模型，換一個當主模型。</string>
+    <string name="model_probe_no_tools_pick">%1$s 沒有呼叫工具，Galaxy 做事需要會呼叫工具的模型，換一個當主模型。</string>
     <string name="model_preset_match">這是「%1$s」的官方網址，用它的預設更省事：網址和介面型別都已填好。</string>
     <string name="model_preset_kind_mismatch">介面型別也對不上：「%1$s」用的是 %2$s 介面，這裡選的是 %3$s。</string>
     <string name="model_use_preset">改用「%1$s」預設</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">備用 #%1$d</string>
     <string name="model_fallback_add_first">添加備用模型</string>
     <string name="model_fallback_add_another">繼續添加備用模型（%1$d/%2$d）</string>
-    <string name="model_fallback_footer_note">當 %1$s 遇到速率或配額超限時，Mika 會按順序自動嘗試鏈中的備用模型，保障後台任務順利完成。</string>
+    <string name="model_fallback_footer_note">當 %1$s 遇到速率或配額超限時，Galaxy 會按順序自動嘗試鏈中的備用模型，保障後台任務順利完成。</string>
     <string name="model_fallback_collapse_hint">已展開故障轉移鏈 · 點擊收起</string>
     <string name="model_keys_title">API Key</string>
     <string name="model_keys_pool_one">API Key 池 · 1 個 Key</string>

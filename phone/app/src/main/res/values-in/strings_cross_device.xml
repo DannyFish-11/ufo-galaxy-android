@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Matikan</string>
     <string name="cross_device_from_computer">Dari komputer Anda</string>
     <string name="cross_device_file_arrived">File dari komputer Anda</string>
+    <string name="cross_device_file_wanted">Komputer Anda membutuhkan file</string>
+    <string name="cross_device_file_wanted_hint">Ketuk untuk memilih. File langsung dikirim ke komputer.</string>
+    <string name="cross_device_file_sending">Mengirim ke komputer</string>
     <string name="cross_device_answer">Jawab</string>
     <string name="cross_device_offline">Komputer tidak terjangkau dan ponsel ini belum punya model sendiri.</string>
     <string name="cross_device_files_failed">Foto atau file tidak sampai ke komputer. Kirim lagi.</string>

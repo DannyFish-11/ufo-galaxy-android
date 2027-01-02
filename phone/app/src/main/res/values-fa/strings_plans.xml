@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">یادآوری میکا</string>
+    <string name="trigger_reminder">یادآوری گلکسی</string>
     <string name="trigger_not_started_body">یک کار زمان‌بندی‌شده شروع نشد. آن را در صفحهٔ کارهای زمان‌بندی‌شده بررسی و دوباره اجرا کنید.</string>
     <string name="trigger_start_failed">شروع ناموفق بود</string>
     <string name="trigger_not_started">کار زمان‌بندی‌شده شروع نشد</string>
-    <string name="trigger_interrupted_body">یک کار زمان‌بندی‌شده قطع شد و تأیید نتیجهٔ آن ممکن نیست. ابتدا بررسی کنید چه اتفاقی افتاده است؛ میکا آن را خودکار تکرار نمی‌کند.</string>
+    <string name="trigger_interrupted_body">یک کار زمان‌بندی‌شده قطع شد و تأیید نتیجهٔ آن ممکن نیست. ابتدا بررسی کنید چه اتفاقی افتاده است؛ گلکسی آن را خودکار تکرار نمی‌کند.</string>
     <string name="trigger_unconfirmed">نتیجهٔ کار زمان‌بندی‌شده به بررسی نیاز دارد</string>
     <string name="trigger_alarm_title">کارهای زمان‌بندی‌شده به مجوز «زنگ‌ها و یادآوری‌ها» نیاز دارند</string>
     <string name="trigger_alarm_body">بدون این مجوز، کارهای زمان‌بندی‌شده ممکن است دیر اجرا شوند یا اصلاً اجرا نشوند. برای روشن کردن آن اینجا بزنید.</string>
     <string name="op_failed">مشکلی پیش آمد</string>
-    <string name="plans_empty">هنوز کار زمان‌بندی‌شده‌ای وجود ندارد.\nبرای ساختن یک کار روی + بزنید، یا در گفتگو به میکا بگویید چه زمانی چیزی را یادآوری کند یا کاری انجام دهد.</string>
+    <string name="plans_empty">هنوز کار زمان‌بندی‌شده‌ای وجود ندارد.\nبرای ساختن یک کار روی + بزنید، یا در گفتگو به گلکسی بگویید چه زمانی چیزی را یادآوری کند یا کاری انجام دهد.</string>
     <string name="plans_footer">می‌توانید در گفتگو هم بگویید «هر روز ساعت ۸…» یا «وقتی قیمت پایین آمد خبرم کن».</string>
     <string name="plans_open_chat">باز کردن گفتگو</string>
     <string name="plans_run_now">اجرای فوری</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">کار زمان‌بندی‌شدهٔ جدید</string>
     <string name="plans_task_mode">اجرای کار</string>
     <string name="plans_reminder_mode">فقط یادآوری</string>
-    <string name="plans_content_task">میکا چه کاری انجام دهد؟</string>
+    <string name="plans_content_task">گلکسی چه کاری انجام دهد؟</string>
     <string name="plans_content_reminder">متن یادآوری</string>
     <string name="plans_repeat_interval">فاصلهٔ زمانی</string>
     <string name="plans_repeat_weekly">هفتگی</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">هنگام تغییر</string>
     <string name="plans_notify_each">هر بار</string>
     <string name="plans_cooldown_minutes">حداقل فاصلهٔ بین اجراها به دقیقه (اختیاری)</string>
-    <string name="plans_when_idle">صبر کن تا Mika آزاد شود</string>
+    <string name="plans_when_idle">صبر کن تا Galaxy آزاد شود</string>
     <string name="plans_execution_window">فقط در این بازه اجرا شود</string>
     <string name="plans_window_anytime">در هر زمان</string>
     <string name="plans_window_off_peak">ساعات غیر اوج</string>
@@ -116,8 +116,8 @@
         <item quantity="other">%1$d مورد باید رسیدگی شود</item>
     </plurals>
     <string name="settings_permissions">مجوزها</string>
-    <string name="perm_intro">مجوزهای سیستمی که Mika باید همیشه روشن داشته باشد. وقتی دستیار داخلی وصل است، Mika هرچه بتواند را خودش روشن می‌کند.</string>
-    <string name="perm_group_work">Mika برای کار لازم دارد</string>
+    <string name="perm_intro">مجوزهای سیستمی که Galaxy باید همیشه روشن داشته باشد. وقتی دستیار داخلی وصل است، Galaxy هرچه بتواند را خودش روشن می‌کند.</string>
+    <string name="perm_group_work">Galaxy برای کار لازم دارد</string>
     <string name="perm_group_features">ویژگی‌ها استفاده می‌کنند</string>
     <string name="perm_a11y_sub">دیدن صفحه و ضربه زدن برای کار با این گوشی</string>
     <string name="perm_notifications">اعلان‌ها</string>

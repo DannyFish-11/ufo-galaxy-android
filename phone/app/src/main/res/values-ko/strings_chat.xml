@@ -7,10 +7,7 @@
     <string name="chat_greeting_afternoon">좋은 오후예요</string>
     <string name="chat_greeting_evening">좋은 저녁이에요</string>
     <string name="chat_greeting_night">늦은 시간이네요</string>
-    <string name="chat_empty_prompt">Mika가 무엇을 할까요?</string>
-    <string name="chat_example_github_star">https://github.com/wangzan101/mika 를 열고 이 프로젝트에 별을 달아 줘</string>
-    <string name="chat_example_follow">X를 열어 Wang Zan(@wangzan101)을 검색하고 계정을 팔로우해 줘</string>
-    <string name="chat_example_group_summary">WhatsApp에서 오늘 읽지 않은 메시지를 요약하고 답장이 필요한 내용을 표시해 줘</string>
+    <string name="chat_empty_prompt">Galaxy가 무엇을 할까요?</string>
     <string name="chat_example_alarms">내일 아침 9시 40분, 9시 50분, 10시에 알람을 맞춰 줘</string>
     <string name="chat_example_replace_title">현재 초안을 바꿀까요?</string>
     <string name="chat_example_replace_body">이 작업이 이미 입력한 내용을 대체합니다.</string>
@@ -46,7 +43,7 @@
     <string name="chat_paused">일시 중지됨</string>
     <string name="chat_queued">대기 중</string>
     <string name="chat_placeholder_busy">내용 추가 또는 변경…</string>
-    <string name="chat_placeholder_answer">Mika의 질문에 답하기</string>
+    <string name="chat_placeholder_answer">Galaxy의 질문에 답하기</string>
     <string name="chat_placeholder_more">더 말하기…</string>
     <string name="chat_cannot_start">아직 작업을 시작할 수 없어요</string>
     <string name="chat_missing">부족한 것: %1$s</string>
@@ -55,7 +52,7 @@
     <string name="personal_history_title">개인 비서</string>
     <string name="chat_new">새 채팅</string>
     <string name="chat_view_process">진행 과정 보기</string>
-    <string name="chat_unlock_body">휴대전화가 잠겨 있어요. 잠금을 해제하면 Mika가 이어서 진행해요.</string>
+    <string name="chat_unlock_body">휴대전화가 잠겨 있어요. 잠금을 해제하면 Galaxy가 이어서 진행해요.</string>
     <string name="chat_refuse">거부</string>
     <string name="chat_allow_once">이번만 허용</string>
     <string name="chat_continue">계속</string>
@@ -167,12 +164,12 @@
     <string name="attach_album">사진</string>
     <string name="attach_files">파일</string>
     <string name="attach_recent">최근 사진</string>
-    <string name="attach_recent_partial">Mika에게 허용한 사진</string>
+    <string name="attach_recent_partial">Galaxy에게 허용한 사진</string>
     <string name="attach_all">모든 사진</string>
     <string name="attach_more">더보기</string>
     <string name="attach_change">접근 변경</string>
     <string name="attach_no_photos">아직 사진이 없어요</string>
-    <string name="attach_need_access">여기서 사진을 고르려면 Mika가 사진에 접근하도록 허용하세요</string>
+    <string name="attach_need_access">여기서 사진을 고르려면 Galaxy가 사진에 접근하도록 허용하세요</string>
     <string name="attach_grant">사진 접근 허용</string>
     <string name="attach_grant_hint">위의 “사진”을 눌러 시스템 사진 선택기를 쓸 수도 있어요</string>
     <string name="attach_full">한 번에 첨부는 최대 %1$d개예요</string>
@@ -193,10 +190,10 @@
     <string name="attach_file_and_more">%1$s 외 파일 %2$d개</string>
     <string name="screen_tag">지금 내 화면</string>
     <string name="screen_blocked">캡처하지 못했어요. 이 페이지는 스크린샷을 허용하지 않아요</string>
-    <string name="screen_camera">Mika를 위해 이 화면 캡처</string>
+    <string name="screen_camera">Galaxy를 위해 이 화면 캡처</string>
     <string name="screen_remove">이 스크린샷 삭제</string>
-    <string name="screen_send">지금 화면을 Mika에게 보내기</string>
-    <string name="pip_screen">Mika의 가상 화면</string>
+    <string name="screen_send">지금 화면을 Galaxy에게 보내기</string>
+    <string name="pip_screen">Galaxy의 가상 화면</string>
     <string name="collapse">접기</string>
     <string name="no_app_for_link">이 링크를 열 수 있는 앱이 없어요</string>
     <string name="source_none">이 답변에는 저장된 출처가 없어요</string>
@@ -226,7 +223,7 @@
     <string name="chat_quote_remove">인용 삭제</string>
     <string name="chat_quote_note_hint">메모 쓰기</string>
     <string name="chat_quote_select">인용 및 메모</string>
-    <string name="chat_quoting_mika">Mika 인용: %1$s</string>
+    <string name="chat_quoting_mika">Galaxy 인용: %1$s</string>
     <string name="chat_quoting_you">내 말 인용: %1$s</string>
     <string name="chat_edit_message">메시지 수정</string>
     <string name="chat_withdraw_message">메시지 회수</string>
@@ -260,13 +257,8 @@
     <plurals name="drawer_archive_many_skipped">
         <item quantity="other">%1$d개는 보관하지 않음</item>
     </plurals>
-    <string name="chat_example_github_star_title">GitHub 프로젝트에 스타 주기</string>
-    <string name="chat_example_follow_title">크리에이터 팔로우</string>
-    <string name="chat_example_group_summary_title">단체 채팅 요약</string>
     <string name="chat_example_alarms_title">알람 몇 개 설정</string>
-    <string name="chat_example_pdf_title">PDF 요약</string>
     <string name="chat_example_schedule_title">매일 알림 설정</string>
-    <string name="chat_example_pdf">보내드린 PDF를 짧은 요약으로 정리해 줘</string>
     <string name="chat_example_schedule">매일 아침 8시에 오늘 날씨 확인하라고 알림해 줘</string>
     <string name="saved_task_save">작업으로 저장</string>
     <string name="task_field_add">매번 채울 빈칸</string>
@@ -285,8 +277,8 @@
     <string name="chat_auto_read_off">끄기</string>
     <string name="chat_stop_reading">읽기 중지</string>
     <string name="plus_clipboard">클립보드</string>
-    <string name="plus_sub_teach">한 번 보여 주면 Mika가 배웁니다</string>
-    <string name="plus_skills_empty">아직 개인 스킬이 없습니다. 완료한 작업에서 Mika가 배운 스킬이 여기에 표시됩니다.</string>
+    <string name="plus_sub_teach">한 번 보여 주면 Galaxy가 배웁니다</string>
+    <string name="plus_skills_empty">아직 개인 스킬이 없습니다. 완료한 작업에서 Galaxy가 배운 스킬이 여기에 표시됩니다.</string>
     <string name="plus_clipboard_empty">클립보드에 붙여넣을 텍스트가 없습니다</string>
     <string name="plus_skill_directive">"%1$s" 스킬 사용:</string>
     <string name="drawer_calls">AI 전화</string>
@@ -301,8 +293,6 @@
     <string name="chat_idea_screenshot">가장 최근 스크린샷 찾아 줘</string>
     <string name="chat_idea_meeting">내일 오후 3시에 회의 일정 추가해 줘</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">친구에게 Mika 공유</string>
-    <string name="chat_example_share">Mika 프로젝트 링크 https://github.com/wangzan101/mika를 친구에게 공유하고, 휴대폰을 대신 조작해 준다고 알려 줘</string>
     <string name="chat_video">동영상</string>
     <string name="chat_video_play">재생</string>
     <string name="chat_editing_message">메시지 수정 중</string>
@@ -319,7 +309,7 @@
     <string name="recommendations_edit_list">편집</string>
     <string name="drawer_nav_drag_hint">길게 눌러 순서 변경</string>
     <string name="drawer_update">업데이트</string>
-    <string name="plus_no_attach">이 휴대폰에서는 사진과 파일을 보낼 수 없습니다(Mika가 파일을 처리하는 런타임은 64비트 ARM 휴대폰만 지원).</string>
+    <string name="plus_no_attach">이 휴대폰에서는 사진과 파일을 보낼 수 없습니다(Galaxy가 파일을 처리하는 런타임은 64비트 ARM 휴대폰만 지원).</string>
     <string name="chat_source_mcp">컴퓨터에서</string>
     <string name="chat_source_via">%1$s 경유</string>
     <string name="chat_source_channel">채널에서</string>

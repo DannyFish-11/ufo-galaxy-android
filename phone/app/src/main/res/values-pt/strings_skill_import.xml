@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">Não é um repositório do GitHub nem um link para SKILL.md ou zip.</string>
     <string name="skill_import_add_selected">Adicionar selecionadas (%1$d)</string>
     <string name="skill_import_add">Adicionar e testar</string>
-    <string name="skill_import_rewrite">Pedir ao Mika para reescrever</string>
+    <string name="skill_import_rewrite">Pedir ao Galaxy para reescrever</string>
     <string name="skill_import_added">%1$d habilidade(s) adicionada(s). Estão em teste.</string>
     <string name="skill_import_source">Origem</string>
     <string name="skill_import_license">Licença</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">Atualizar</string>
     <string name="skill_update_overwrites">Suas edições neste telefone serão substituídas.</string>
     <string name="skill_update_done">Atualizada. “Restaurar versão anterior” traz a antiga de volta.</string>
-    <string name="skill_rewrite_prompt">Reescreva a habilidade abaixo no formato de habilidades do Mika e salve como uma nova habilidade pessoal. Mantenha os passos e as verificações; não altere a habilidade original.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">Reescreva a habilidade abaixo no formato de habilidades do Galaxy e salve como uma nova habilidade pessoal. Mantenha os passos e as verificações; não altere a habilidade original.\n\n%1$s</string>
     <string name="skill_fix_line_endings">Quebras de linha unificadas</string>
     <string name="skill_fix_skill_file_renamed">Arquivo principal usado como SKILL.md</string>
     <string name="skill_fix_name_from_path">Nome tirado da pasta</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">Informações de exibição do Codex lidas</string>
     <string name="skill_fix_name_deduplicated">Renomeada para evitar duplicata</string>
     <string name="skill_warn_description_long">Descrição longa; encurtada no índice de habilidades</string>
-    <string name="skill_warn_body_long">Texto longo; o Mika lê em partes</string>
+    <string name="skill_warn_body_long">Texto longo; o Galaxy lê em partes</string>
     <string name="skill_warn_sensitive">Pode conter informações pessoais ou secretas. Dê uma olhada antes de adicionar.</string>
-    <string name="skill_warn_needs_mcp">Precisa de servidores MCP que o Mika talvez não tenha</string>
+    <string name="skill_warn_needs_mcp">Precisa de servidores MCP que o Galaxy talvez não tenha</string>
     <string name="skill_blocked_empty">A habilidade está vazia</string>
     <string name="skill_blocked_too_large">Grande demais (mais de 10 MB)</string>
     <string name="skill_blocked_too_many_files">Arquivos demais (mais de 1000)</string>

@@ -23,7 +23,7 @@ class VideoToolsTest {
         override suspend fun saveToMovies(path: String, name: String?): SavedVideo {
             savedPath = path
             savedName = name
-            return SavedVideo("Movies/Mika/clip.mp4", "content://mika/video", 1_000_000)
+            return SavedVideo("Movies/Galaxy/clip.mp4", "content://mika/video", 1_000_000)
         }
     }
 
@@ -61,7 +61,7 @@ class VideoToolsTest {
         assertTrue(risk?.ask == null)
         val r = d.execute(Part.ToolCall("c", "video_save", """{"path":"/workspace/out/video/clip.mp4","name":"clip.mp4"}"""), ActionPass()).content
         assertEquals("true", r.s("ok"))
-        assertEquals("Movies/Mika/clip.mp4", r.s("savedAs"))
+        assertEquals("Movies/Galaxy/clip.mp4", r.s("savedAs"))
         assertEquals("/workspace/out/video/clip.mp4", port.savedPath)
         assertEquals("clip.mp4", port.savedName)
     }

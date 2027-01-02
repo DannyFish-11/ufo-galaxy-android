@@ -88,7 +88,7 @@
     <string name="timeline_exported">سوابق مصرف ذخیره شد</string>
     <string name="timeline_export_failed">دریافت خروجی سوابق مصرف ممکن نشد. بررسی کنید سابقه در دسترس باشد و بتوان در مقصد نوشت.</string>
     <string name="timeline_export_run">صدور گزارش این اجرا</string>
-    <string name="timeline_export_run_hint">مراحل این اجرا (با پنهان‌سازی داده‌های حساس)، هشدارهای اخیر Mika و گزارش‌های خرابی را در یک فایل zip بسته‌بندی و هم‌رسانی کنید. نماگرفت‌ها شامل نمی‌شوند.</string>
+    <string name="timeline_export_run_hint">مراحل این اجرا (با پنهان‌سازی داده‌های حساس)، هشدارهای اخیر Galaxy و گزارش‌های خرابی را در یک فایل zip بسته‌بندی و هم‌رسانی کنید. نماگرفت‌ها شامل نمی‌شوند.</string>
     <string name="timeline_export_run_failed">صدور گزارش این اجرا ممکن نشد. شاید گزارش پاک شده باشد.</string>
     <string name="timeline_running">در حال اجرا</string>
     <string name="timeline_step_limit">مراحل</string>

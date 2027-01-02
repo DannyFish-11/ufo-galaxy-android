@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="a11y_service_description">این مجوز سیستم به میکا اجازه می‌دهد محتوای هر صفحه را بخواند و با آن کار کند. میکا از این مجوز فقط در صفحهٔ مجازی خودش برای انجام کارهایی که به آن می‌سپارید استفاده می‌کند و تنها وقتی کاری را در صفحهٔ اصلی به آن بسپارید، روی آن صفحه عمل می‌کند.</string>
+    <string name="a11y_service_description">این مجوز سیستم به گلکسی اجازه می‌دهد محتوای هر صفحه را بخواند و با آن کار کند. گلکسی از این مجوز فقط در صفحهٔ مجازی خودش برای انجام کارهایی که به آن می‌سپارید استفاده می‌کند و تنها وقتی کاری را در صفحهٔ اصلی به آن بسپارید، روی آن صفحه عمل می‌کند.</string>
     <string name="channel_attention">به توجه شما نیاز دارد</string>
     <string name="takeover_title">به توجه شما نیاز دارد</string>
     <string name="takeover_title_reason">به توجه شما نیاز دارد: %1$s</string>
@@ -13,15 +13,15 @@
     <string name="takeover_handed_over_hint">برنامه اکنون در صفحهٔ اصلی شما باز است. پس از پایان کار روی «تمام شد» بزنید؛ اگر خودتان همهٔ کار را انجام داده‌اید، «خودم انجام دادم» را انتخاب کنید.</string>
     <string name="takeover_web_busy">ورود به یک وب‌سایت در تنظیمات باز است. ابتدا در آنجا روی «تمام شد» و سپس روی «خودم انجام می‌دهم» بزنید.</string>
     <string name="takeover_move_to_main_failed">انتقال برنامه به صفحهٔ اصلی ممکن نشد. برای تلاش دوباره روی «خودم انجام می‌دهم» بزنید.</string>
-    <string name="takeover_move_back_failed">بازگرداندن برنامه به صفحهٔ میکا ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="takeover_move_back_failed">بازگرداندن برنامه به صفحهٔ گلکسی ممکن نشد. دوباره تلاش کنید.</string>
     <string name="action_take_over">خودم انجام می‌دهم</string>
     <string name="action_hand_back">تمام شد</string>
     <string name="action_finished_myself">خودم انجام دادم</string>
     <string name="action_skip">رد کردن</string>
     <string name="action_cancel_task">لغو کار</string>
     <string name="input_title">به پاسخ شما نیاز دارد</string>
-    <string name="no_answer_note">اگر تا %1$d دقیقه پاسخی ندهید، میکا بدون پاسخ ادامه می‌دهد.</string>
-    <string name="input_too_late">دیر شد: پس از %1$d دقیقه میکا بدون پاسخ ادامه داد.</string>
+    <string name="no_answer_note">اگر تا %1$d دقیقه پاسخی ندهید، گلکسی بدون پاسخ ادامه می‌دهد.</string>
+    <string name="input_too_late">دیر شد: پس از %1$d دقیقه گلکسی بدون پاسخ ادامه داد.</string>
     <string name="action_approve">تأیید</string>
     <string name="action_decline">رد کردن</string>
     <string name="confirmation_locked_hint">برای دیدن گیرنده و محتوا، قفل را باز کنید</string>
@@ -126,7 +126,7 @@
     <string name="terminal_close_body">برنامه‌هایی که هنوز در حال اجرا هستند نیز متوقف می‌شوند.</string>
     <string name="terminal_close_confirm">بستن</string>
     <string name="terminal_retry">باز کردن دوباره</string>
-    <string name="terminal_task_running">میکا در همین فضای کاری در حال کار است؛ تغییرات هر دو طرف ممکن است تداخل ایجاد کند.</string>
+    <string name="terminal_task_running">گلکسی در همین فضای کاری در حال کار است؛ تغییرات هر دو طرف ممکن است تداخل ایجاد کند.</string>
     <string name="terminal_copy_all">کپی همه</string>
     <string name="terminal_copied">کپی شد</string>
     <string name="terminal_keyboard">نمایش صفحه‌کلید</string>
@@ -180,21 +180,21 @@
     <string name="desk_report_succeeded">انجام شد: %1$s</string>
     <string name="desk_report_failed">انجام نشد: %1$s</string>
     <string name="desk_report_cancelled">لغو شد</string>
-    <string name="desk_task_not_started">کار شروع نشد. Mika را باز کنید و دوباره امتحان کنید.</string>
+    <string name="desk_task_not_started">کار شروع نشد. Galaxy را باز کنید و دوباره امتحان کنید.</string>
     <string name="sheet_no_matches">موردی پیدا نشد</string>
     <string name="drawer_project_new_short">جدید</string>
     <string name="drawer_project_new_desc">گفتگوهای یک پروژه فایل‌ها را با هم شریک‌اند: فایلی که یک گفتگو دانلود یا درست می‌کند، گفتگوی بعدی فوراً می‌تواند از آن استفاده کند. برای کارهایی که در چند نوبت انجام می‌شوند مناسب است.</string>
     <string name="drawer_project_name_example">نام پروژه، مثلاً «حساب‌وکتاب خانه»</string>
-    <string name="star_title">به میکا یک Star بدهید</string>
+    <string name="star_title">به گلکسی یک Star بدهید</string>
     <string name="star_subtitle">رایگان و متن‌باز — داده‌های شما روی گوشی خودتان می‌ماند. از حمایت شما سپاسگزاریم.</string>
-    <string name="star_head">بگوییدش، میکا کمکتان می‌کند</string>
+    <string name="star_head">بگوییدش، گلکسی کمکتان می‌کند</string>
     <string name="star_feat_app">کنترل App</string>
     <string name="star_feat_web">وب‌گردی</string>
     <string name="star_feat_code">اجرای کد</string>
     <string name="star_feat_media">تصویر و ویدئو</string>
     <string name="star_feat_call">برقراری تماس</string>
     <string name="star_feat_data">داده‌های گوشی</string>
-    <string name="star_ask">Star شما کمک می‌کند افراد بیشتری میکا را پیدا کنند و به ما انگیزه می‌دهد ادامه دهیم.</string>
+    <string name="star_ask">Star شما کمک می‌کند افراد بیشتری گلکسی را پیدا کنند و به ما انگیزه می‌دهد ادامه دهیم.</string>
     <string name="star_go_github">ثبت Star در GitHub</string>
     <string name="star_done">قبلاً Star داده‌ام</string>
     <string name="star_later">شاید بعداً</string>

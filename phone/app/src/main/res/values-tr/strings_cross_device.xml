@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Kapat</string>
     <string name="cross_device_from_computer">Bilgisayarından</string>
     <string name="cross_device_file_arrived">Bilgisayarından dosya</string>
+    <string name="cross_device_file_wanted">Bilgisayarın bir dosya istiyor</string>
+    <string name="cross_device_file_wanted_hint">Seçmek için dokun. Doğrudan bilgisayarına gönderilir.</string>
+    <string name="cross_device_file_sending">Bilgisayara gönderiliyor</string>
     <string name="cross_device_answer">Yanıtla</string>
     <string name="cross_device_offline">Bilgisayara ulaşılamıyor ve bu telefonda kendi modeli ayarlanmamış.</string>
     <string name="cross_device_files_failed">Fotoğraflar veya dosyalar bilgisayara ulaşmadı. Yeniden gönder.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">WeChat подключён</string>
-    <string name="wechat_notif_body">Личные сообщения могут запускать задачи Mika</string>
+    <string name="wechat_notif_body">Личные сообщения могут запускать задачи Galaxy</string>
     <string name="wechat_turn_off">Выключить</string>
     <string name="wechat_title">WeChat</string>
     <string name="wechat_status_disconnected">Не подключено</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">Нужно привязать снова</string>
     <string name="wechat_status_waiting">Ожидание сканирования</string>
     <string name="wechat_status_preparing">Подготовка</string>
-    <string name="wechat_state_disconnected_detail">Привяжите аккаунт, чтобы давать задачи Mika прямо из WeChat</string>
+    <string name="wechat_state_disconnected_detail">Привяжите аккаунт, чтобы давать задачи Galaxy прямо из WeChat</string>
     <string name="wechat_state_connecting_detail">Подключение к WeChat…</string>
-    <string name="wechat_state_connected_detail">Теперь можно давать задачи Mika в личных чатах WeChat</string>
+    <string name="wechat_state_connected_detail">Теперь можно давать задачи Galaxy в личных чатах WeChat</string>
     <string name="wechat_state_paused_detail">Получение новых сообщений WeChat приостановлено</string>
-    <string name="wechat_state_failed_detail">Сейчас новые сообщения не поступают; Mika повторит попытку автоматически</string>
+    <string name="wechat_state_failed_detail">Сейчас новые сообщения не поступают; Galaxy повторит попытку автоматически</string>
     <string name="wechat_state_rebind_detail">Этот вход больше не действителен. Отсканируйте новый QR-код для повторного подключения</string>
     <string name="wechat_state_waiting_detail">Подтвердите авторизацию в WeChat</string>
     <string name="wechat_state_preparing_detail">Запрос QR-кода…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">Привязать снова</string>
     <string name="wechat_unbind">Отвязать</string>
     <string name="wechat_unbind_title">Отвязать WeChat?</string>
-    <string name="wechat_unbind_body">Mika перестанет получать новые сообщения WeChat и удалит данные привязки с этого телефона.</string>
+    <string name="wechat_unbind_body">Galaxy перестанет получать новые сообщения WeChat и удалит данные привязки с этого телефона.</string>
     <string name="wechat_capabilities">Первая версия</string>
     <string name="wechat_capability_text">Личные тексты, изображения и настоящие задачи</string>
-    <string name="wechat_capability_replies">Вопросы, результаты и уведомления Mika</string>
+    <string name="wechat_capability_replies">Вопросы, результаты и уведомления Galaxy</string>
     <string name="wechat_capability_phone">Подтверждение платежей и управление телефоном</string>
     <string name="wechat_capability_later">Голос, файлы, группы и несколько аккаунтов</string>
     <string name="wechat_supported">Поддерживается</string>
     <string name="wechat_phone_only">Телефон</string>
     <string name="wechat_later">Позже</string>
-    <string name="wechat_footer">У Mika нет промежуточного сервера, но нужен интернет. Сообщения проходят через WeChat; облачные модели используют текущие сетевые настройки. Учётные данные бота зашифрованы Android Keystore и хранятся только на этом телефоне.</string>
-    <string name="wechat_image_receive_failed">Mika не удалось получить изображения, поэтому сообщение не было передано задаче. Проверьте соединение и отправьте повторно не более 10 изображений размером до 10 МиБ каждое.</string>
+    <string name="wechat_footer">У Galaxy нет промежуточного сервера, но нужен интернет. Сообщения проходят через WeChat; облачные модели используют текущие сетевые настройки. Учётные данные бота зашифрованы Android Keystore и хранятся только на этом телефоне.</string>
+    <string name="wechat_image_receive_failed">Galaxy не удалось получить изображения, поэтому сообщение не было передано задаче. Проверьте соединение и отправьте повторно не более 10 изображений размером до 10 МиБ каждое.</string>
 </resources>

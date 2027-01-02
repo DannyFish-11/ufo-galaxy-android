@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">ابتدا تماس‌های هوش مصنوعی را روشن کنید</string>
     <string name="calls_msg_prepare_when_idle">تماس‌های هوش مصنوعی را زمانی آماده کنید که تماسی در جریان نیست</string>
     <string name="calls_msg_companion_unsupported">حالت همراه تلفن به Android 12 یا بالاتر، کاربر اصلی و تماس اپراتوری نیاز دارد</string>
-    <string name="calls_msg_allow_phone_permission">مجوز تلفن را برای Mika مجاز کنید</string>
+    <string name="calls_msg_allow_phone_permission">مجوز تلفن را برای Galaxy مجاز کنید</string>
     <string name="calls_msg_prepare_busy">Android در تماس است یا آزاد بودن آن تأیید نشد؛ بعداً دوباره آماده کنید</string>
-    <string name="calls_msg_connect_helper_first">ابتدا دستیار داخلی Mika را متصل کنید</string>
+    <string name="calls_msg_connect_helper_first">ابتدا دستیار داخلی Galaxy را متصل کنید</string>
     <string name="calls_msg_turned_off">تماس‌های هوش مصنوعی خاموش است</string>
     <string name="calls_msg_turned_off_handled_by_system">تماس‌های هوش مصنوعی خاموش شد؛ سیستم تماس را اداره می‌کند</string>
     <string name="calls_msg_locked_turned_off">تماس‌های هوش مصنوعی خاموش شد؛ تماس صفحه قفل انجام نشد</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">پاسخ خودکار متوقف شده است</string>
     <string name="calls_msg_standby_start_on_calls_page">آماده‌به‌کار پس‌زمینه را در صفحهٔ تماس‌ها شروع کنید</string>
     <string name="calls_msg_standby_starting">آماده‌به‌کار پس‌زمینه در حال شروع است</string>
-    <string name="calls_msg_unobserved_call">Android در تماس است، اما Mika هنوز بازخورد آن تماس را دریافت نکرده است</string>
+    <string name="calls_msg_unobserved_call">Android در تماس است، اما Galaxy هنوز بازخورد آن تماس را دریافت نکرده است</string>
     <string name="calls_msg_auto_list_empty">فهرست پاسخ خودکار خالی است</string>
     <string name="calls_msg_device_audio_not_ready">صدای تماس دستگاه هنوز آماده نیست</string>
     <string name="calls_msg_configuring">تماس‌های هوش مصنوعی در حال پیکربندی است</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">نتیجهٔ صفحه‌کلید بازگردانده نشد؛ به سیستم بازگردانده شد</string>
     <string name="calls_msg_session_ended">نشست صدای زنده پایان یافت؛ سیستم تماس را اداره می‌کند</string>
     <string name="calls_msg_connection_lost">اتصال صدای زنده قطع شد؛ سیستم تماس را اداره می‌کند</string>
-    <string name="calls_msg_allow_phone_permission_system">مجوز تلفن را در مجوزهای سیستمی Mika مجاز کنید</string>
+    <string name="calls_msg_allow_phone_permission_system">مجوز تلفن را در مجوزهای سیستمی Galaxy مجاز کنید</string>
     <string name="calls_msg_cannot_read_permission">وضعیت مجوز تلفن دوباره خوانده نشد</string>
     <string name="calls_msg_cannot_read_dialer">شماره‌گیر پیش‌فرض سیستم دوباره خوانده نشد</string>
     <string name="calls_msg_cannot_save_permission_restore">اطلاعات بازگردانی مجوز تلفن ذخیره نشد</string>
-    <string name="calls_msg_system_disallows_manage">این سیستم به Mika اجازهٔ مدیریت تماس‌های اپراتور را نمی‌دهد</string>
+    <string name="calls_msg_system_disallows_manage">این سیستم به Galaxy اجازهٔ مدیریت تماس‌های اپراتور را نمی‌دهد</string>
     <string name="calls_msg_cannot_save_companion_restore">اطلاعات بازگردانی همراه تلفن ذخیره نشد</string>
     <string name="calls_msg_companion_rejected">این سیستم ثبت همراه تلفن را نپذیرفت</string>
     <string name="calls_msg_dialer_changed">شماره‌گیر پیش‌فرض سیستم تغییر کرد؛ پیکربندی متوقف شد</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android راه‌اندازی سرویس تماس خروجی را تأیید نکرد؛ شماره‌گیری نشد</string>
     <string name="calls_msg_outgoing_service_unavailable">سرویس تماس خروجی در دسترس نیست؛ هوش مصنوعی اقدام دیگری نکرد</string>
     <string name="calls_msg_need_call_notifications">اعلان‌های تماس هوش مصنوعی را روشن کنید تا هر زمان بتوانید لغو کنید یا تماس را تحویل بگیرید</string>
-    <string name="calls_msg_helper_not_connected">دستیار داخلی Mika متصل نیست</string>
+    <string name="calls_msg_helper_not_connected">دستیار داخلی Galaxy متصل نیست</string>
     <string name="calls_msg_voice_config_unavailable_model">پیکربندی صدای زنده در دسترس نیست؛ مدل صدا را بررسی کنید</string>
     <string name="calls_msg_voice_config_unavailable_reselect">پیکربندی صدای زنده در دسترس نیست؛ دوباره انتخاب کنید</string>
     <string name="calls_msg_voice_credentials_unavailable">اطلاعات اعتبارسنجی صدای زنده در دسترس نیست؛ دوباره ذخیره کنید</string>

@@ -9,5 +9,5 @@
     <string name="dev_tools">Qorallar</string>
     <string name="dev_device_files">Tëlëfon höjjetlirini ekirish</string>
     <string name="dev_autonomy">Özlükidin ishlesh haliti</string>
-    <string name="dev_autonomy_sub">Ochuq bolsa, Mika pul tölesh, tëlëfon qilish, epni öchürüsh yaki eslige qayturushtin burunmu sorimaydu</string>
+    <string name="dev_autonomy_sub">Ochuq bolsa, Galaxy pul tölesh, tëlëfon qilish, epni öchürüsh yaki eslige qayturushtin burunmu sorimaydu</string>
 </resources>

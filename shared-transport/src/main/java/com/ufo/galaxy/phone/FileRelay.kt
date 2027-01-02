@@ -112,6 +112,9 @@ class FileRelay(
         if (!tmp.renameTo(box)) throw IOException("存不下这个文件")
     }
 
+    /** 这一单的文件已经在手里、还没交完:中心重发这一单时不用再问人。 */
+    fun holds(id: String) = File(outgoing, safe(id)).exists()
+
     private val oneAtATime = Mutex()
 
     /** 把还没发完的都发掉,一份一份来。 */

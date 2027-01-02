@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_templates_title">Шаблоны звонков</string>
-    <string name="call_templates_intro">Сохраните типы звонков, которые вы делаете часто. На странице звонка выберите шаблон, чтобы заполнить цель, и поправьте её под этот звонок. Можно также попросить Mika позвонить по шаблону, назвав его.</string>
+    <string name="call_templates_intro">Сохраните типы звонков, которые вы делаете часто. На странице звонка выберите шаблон, чтобы заполнить цель, и поправьте её под этот звонок. Можно также попросить Galaxy позвонить по шаблону, назвав его.</string>
     <string name="call_templates_add">Новый шаблон</string>
     <string name="call_templates_edit">Изменить шаблон</string>
     <string name="call_templates_name">Название</string>
     <string name="call_templates_task">Зачем звонок</string>
     <string name="call_templates_scene">Тип звонка</string>
-    <string name="call_templates_scene_note">Mika заранее готовится к тому, о чём обычно спрашивают в таком звонке.</string>
+    <string name="call_templates_scene_note">Galaxy заранее готовится к тому, о чём обычно спрашивают в таком звонке.</string>
     <string name="call_templates_number">Сохранённый номер (необязательно)</string>
     <string name="call_templates_delete">Удалить шаблон</string>
     <string name="call_templates_delete_confirm">Удалить «%1$s»?</string>
@@ -35,5 +35,5 @@
     <string name="calls_task_template_use">Использовать</string>
     <string name="calls_pick_contact">Выбрать из контактов</string>
     <string name="calls_pick_contact_none">На этом телефоне нет выбора контактов. Введите номер вручную.</string>
-    <string name="calls_pick_contact_unusable">Mika не может позвонить на %1$s. Набираются только обычные номера из 7–15 цифр, без экстренных и коротких номеров.</string>
+    <string name="calls_pick_contact_unusable">Galaxy не может позвонить на %1$s. Набираются только обычные номера из 7–15 цифр, без экстренных и коротких номеров.</string>
 </resources>

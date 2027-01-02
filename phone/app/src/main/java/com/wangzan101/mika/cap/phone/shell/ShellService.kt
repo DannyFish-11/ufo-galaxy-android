@@ -680,7 +680,7 @@ class ShellService(
         // 只连 Mika 自己进程的调试套接字:别的 App 的网页不经这里
         val uid = runCatching { DevtoolsSocket.procUid(File("/proc/$pid/status").readText()) }.getOrNull()
         if (uid != allowedUid) {
-            MikaLog.w(TAG, "devtools socket refused: pid $pid is not Mika's (uid $uid)")
+            MikaLog.w(TAG, "devtools socket refused: pid $pid is not Galaxy's (uid $uid)")
             return null
         }
         val socket = LocalSocket()
@@ -756,7 +756,7 @@ class ShellService(
         const val CLIP_SET = 0
         const val CLIP_UNREADABLE = 1
         const val CLIP_FAILED = 2
-        internal const val CLIP_LABEL = "Mika"
+        internal const val CLIP_LABEL = "Galaxy"
         // AppOpsManager 里这个名字是隐藏的
         internal const val OPSTR_READ_CLIPBOARD = "android:read_clipboard"
         internal const val READ_CLIPBOARD_IN_BACKGROUND = "android.permission.READ_CLIPBOARD_IN_BACKGROUND"

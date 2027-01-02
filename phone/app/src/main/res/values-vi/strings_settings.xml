@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">Ngôn ngữ</string>
     <string name="language_prompt_title">Ngôn ngữ</string>
-    <string name="language_prompt_hint">Chọn ngôn ngữ Mika dùng để suy nghĩ, tường thuật bước và trả lời.</string>
+    <string name="language_prompt_hint">Chọn ngôn ngữ Galaxy dùng để suy nghĩ, tường thuật bước và trả lời.</string>
     <string name="language_search_hint">Tìm kiếm ngôn ngữ</string>
     <string name="language_prompt_confirm">Xác nhận</string>
     <string name="language_prompt_dismiss">Để sau</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">Nâng cao</string>
     <string name="settings_sandbox">Môi trường chạy</string>
     <string name="settings_developer">Tùy chọn nhà phát triển</string>
-    <string name="settings_about">Giới thiệu về Mika</string>
+    <string name="settings_about">Giới thiệu về Galaxy</string>
     <string name="pill_unsupported">Không được hỗ trợ</string>
     <string name="pill_available">Sẵn sàng</string>
     <string name="pill_needs_attention">Cần chú ý</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">Theo nhịp chung</string>
     <string name="settings_pace_follow_global_now">Theo nhịp chung (%1$s)</string>
     <string name="capsule_settings_title">Viên nang nổi</string>
-    <string name="capsule_settings_background">Một số điện thoại đóng ứng dụng chạy nền. Nếu viên nang biến mất, hãy cho phép Mika chạy nền và tự khởi động trong cài đặt hệ thống của điện thoại.</string>
+    <string name="capsule_settings_background">Một số điện thoại đóng ứng dụng chạy nền. Nếu viên nang biến mất, hãy cho phép Galaxy chạy nền và tự khởi động trong cài đặt hệ thống của điện thoại.</string>
     <string name="capsule_mode_off">Tắt</string>
     <string name="capsule_mode_tasks">Trong lúc tác vụ</string>
     <string name="capsule_mode_always">Luôn luôn</string>
     <string name="capsule_mode_off_detail">Chỉ thông báo</string>
     <string name="capsule_mode_tasks_detail">Hiện trong khi tác vụ chạy hoặc chờ bạn, và biến mất vài giây sau đó</string>
-    <string name="capsule_mode_always_detail">Giữ biểu tượng Mika trên màn hình ngay cả khi không có tác vụ</string>
+    <string name="capsule_mode_always_detail">Giữ biểu tượng Galaxy trên màn hình ngay cả khi không có tác vụ</string>
     <string name="capsule_idle_opacity">Độ mờ khi idle</string>
     <string name="capsule_card_size">Kích thước thẻ</string>
     <string name="capsule_card_size_small">Nhỏ</string>
@@ -55,11 +55,11 @@
     <string name="loading">Đang tải</string>
     <string name="clear">Xóa</string>
     <string name="net_proxy">Proxy mạng</string>
-    <string name="net_proxy_hint">Dùng cho các yêu cầu mô hình của Mika (trò chuyện, danh sách mô hình, đăng nhập tài khoản), tải xuống cập nhật trong ứng dụng, trình duyệt trong ứng dụng, và các lệnh trong Môi trường chạy khi quyền truy cập mạng được bật ở đó. Địa chỉ trên điện thoại này hoặc mạng cục bộ của bạn (localhost, 192.168.x.x, 10.x.x.x, tên kết thúc bằng .local) luôn kết nối trực tiếp, nên mô hình cục bộ vẫn hoạt động. Nó có thể bao gồm user:password@, được lưu mã hóa trên điện thoại này. Để trống để kết nối trực tiếp.</string>
+    <string name="net_proxy_hint">Dùng cho các yêu cầu mô hình của Galaxy (trò chuyện, danh sách mô hình, đăng nhập tài khoản), tải xuống cập nhật trong ứng dụng, trình duyệt trong ứng dụng, và các lệnh trong Môi trường chạy khi quyền truy cập mạng được bật ở đó. Địa chỉ trên điện thoại này hoặc mạng cục bộ của bạn (localhost, 192.168.x.x, 10.x.x.x, tên kết thúc bằng .local) luôn kết nối trực tiếp, nên mô hình cục bộ vẫn hoạt động. Nó có thể bao gồm user:password@, được lưu mã hóa trên điện thoại này. Để trống để kết nối trực tiếp.</string>
     <string name="net_proxy_summary">Yêu cầu mô hình, cập nhật, trình duyệt trong ứng dụng và lệnh môi trường tệp đi qua proxy này.</string>
     <string name="details">Chi tiết</string>
     <string name="net_proxy_invalid">Viết dưới dạng http://host:port (socks5, socks5h và https cũng hoạt động), tùy chọn với user:password@ trước host.</string>
-    <string name="net_proxy_container_only">Proxy https:// chỉ được các lệnh trong Môi trường chạy dùng; kết nối riêng của Mika vẫn trực tiếp. Dùng http:// hoặc socks5:// để bao phủ mọi thứ.</string>
+    <string name="net_proxy_container_only">Proxy https:// chỉ được các lệnh trong Môi trường chạy dùng; kết nối riêng của Galaxy vẫn trực tiếp. Dùng http:// hoặc socks5:// để bao phủ mọi thứ.</string>
     <string name="net_proxy_browser_unsupported">WebView của điện thoại này không thể dùng proxy riêng, nên trình duyệt trong ứng dụng kết nối trực tiếp.</string>
     <string name="net_proxy_browser_socks_auth">Trình duyệt trong ứng dụng không thể dùng proxy SOCKS cần tên người dùng và mật khẩu, nên nó kết nối trực tiếp.</string>
     <string name="net_proxy_unreachable">Không thể tới proxy mạng, hoặc nó không chuyển tiếp yêu cầu. Kiểm tra proxy đang chạy và địa chỉ trong Cài đặt › Nâng cao › Proxy mạng là đúng.</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">Màu nhấn từ hình ảnh</string>
     <string name="skin_accent_follow_sub">Dùng màu chính trong hình ảnh thay cho màu nhấn ở trên, khi hình ảnh có màu đó</string>
     <string name="mcp_servers_title">Máy chủ MCP</string>
-    <string name="mcp_servers_empty_sub">Thêm máy chủ MCP bên ngoài để cung cấp công cụ của nó cho Mika.</string>
+    <string name="mcp_servers_empty_sub">Thêm máy chủ MCP bên ngoài để cung cấp công cụ của nó cho Galaxy.</string>
     <string name="mcp_servers_name">Tên</string>
     <string name="mcp_servers_url">URL máy chủ</string>
     <string name="mcp_servers_token">Token truy cập (tùy chọn)</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">Đang chờ đăng nhập bằng trình duyệt…</string>
     <string name="mcp_servers_sign_in_ok">Đã đăng nhập. Dùng Lưu &amp; kiểm tra để kiểm tra công cụ.</string>
     <string name="mcp_servers_sign_in_failed">Đăng nhập thất bại: %1$s</string>
-    <string name="mcp_oauth_page_ok">Đã đăng nhập xong. Bạn có thể quay lại Mika.</string>
-    <string name="mcp_oauth_page_failed">Đăng nhập thất bại. Hãy quay lại Mika và thử lại.</string>
+    <string name="mcp_oauth_page_ok">Đã đăng nhập xong. Bạn có thể quay lại Galaxy.</string>
+    <string name="mcp_oauth_page_failed">Đăng nhập thất bại. Hãy quay lại Galaxy và thử lại.</string>
     <string name="mcp_servers_run_failed">Máy chủ MCP không khả dụng: %1$s</string>
     <string name="mcp_servers_status_ok">Khả dụng · %1$d công cụ</string>
     <string name="mcp_servers_status_fail">Kết nối thất bại: %1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">Xem công cụ</string>
     <string name="mcp_connect_data_note">Yêu cầu và dữ liệu của bạn được gửi tới dịch vụ này.</string>
     <string name="mcp_connect_package_title">Cần tải xuống</string>
-    <string name="mcp_connect_package_body">Để dùng máy chủ này, Mika sẽ tải xuống và lưu gói này vào bộ nhớ đệm trên thiết bị:\n%1$s %2$s\ntừ %3$s</string>
+    <string name="mcp_connect_package_body">Để dùng máy chủ này, Galaxy sẽ tải xuống và lưu gói này vào bộ nhớ đệm trên thiết bị:\n%1$s %2$s\ntừ %3$s</string>
     <string name="mcp_connect_package_confirm">Tải xuống và kết nối</string>
     <string name="mcp_connect_help">Lấy khóa API</string>
     <string name="mcp_connect_official">Tài liệu chính thức</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">Xóa token truy cập đã lưu?</string>
     <string name="mcp_clear_token_body">Xóa token truy cập đã lưu cho máy chủ này khỏi điện thoại này. Các yêu cầu tiếp theo sẽ kết nối không có token.</string>
     <string name="mcp_manage_edit">Sửa chi tiết</string>
-    <string name="mcp_manage_delete_note">Xóa sẽ loại bỏ máy chủ này và thông tin xác thực đã lưu của nó khỏi Mika. Nó không thu hồi quyền truy cập bạn đã cấp trên trang web riêng của dịch vụ.</string>
+    <string name="mcp_manage_delete_note">Xóa sẽ loại bỏ máy chủ này và thông tin xác thực đã lưu của nó khỏi Galaxy. Nó không thu hồi quyền truy cập bạn đã cấp trên trang web riêng của dịch vụ.</string>
     <string name="mcp_custom_headers">Tiêu đề yêu cầu</string>
     <string name="mcp_custom_header_name">Tên tiêu đề</string>
     <string name="mcp_custom_header_value">Giá trị tiêu đề</string>
@@ -196,7 +196,7 @@
     <string name="settings_search_hint">Tìm trong cài đặt</string>
     <string name="settings_search_empty">Không có cài đặt nào khớp</string>
     <string name="settings_splash_skip">Bỏ qua quảng cáo khởi động</string>
-    <string name="settings_splash_skip_sub">Khi bạn tự mở ứng dụng, Mika bấm «Bỏ qua»</string>
+    <string name="settings_splash_skip_sub">Khi bạn tự mở ứng dụng, Galaxy bấm «Bỏ qua»</string>
     <plurals name="settings_memory_count">
         <item quantity="other">%1$d mục</item>
     </plurals>
@@ -207,7 +207,7 @@
     <string name="mcp_servers_added">Đã thêm · %1$d</string>
     <string name="mcp_catalog_section">Danh mục dịch vụ · %1$d</string>
     <string name="mcp_catalog_added">Đã thêm</string>
-    <string name="settings_sandbox_sub">Nơi Mika xử lý tệp và chạy script</string>
+    <string name="settings_sandbox_sub">Nơi Galaxy xử lý tệp và chạy script</string>
     <string name="settings_sandbox_aliases">sandbox môi trường tính toán</string>
     <string name="provider_custom_headers">Tiêu đề yêu cầu tùy chỉnh</string>
     <string name="provider_custom_headers_hint">Dùng {{apiKey}} trong giá trị để chèn khóa API của từng yêu cầu.</string>

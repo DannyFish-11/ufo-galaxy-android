@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">الشخصية</string>
     <string name="persona_default">الافتراضية</string>
-    <string name="persona_default_sub">نبرة Mika المعتادة</string>
+    <string name="persona_default_sub">نبرة Galaxy المعتادة</string>
     <string name="persona_prompt">التعليمات</string>
     <string name="persona_prompt_hint">النبرة، الطول، الصياغة، التنسيق…</string>
     <string name="persona_counter">%1$d حرفًا</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">مقدار ما يقوله السطر المجاور لكل خطوة أثناء العمل.</string>
     <string name="persona_my_style">أسلوبي</string>
     <string name="persona_adjusted">معدّلة</string>
-    <string name="persona_applies_note">يغيّر طريقة كلام Mika فقط، ويسري من الرسالة التالية.</string>
+    <string name="persona_applies_note">يغيّر طريقة كلام Galaxy فقط، ويسري من الرسالة التالية.</string>
     <string name="persona_nickname">اللقب</string>
-    <string name="persona_nickname_about">الاسم الذي يستخدمه Mika للإشارة إلى نفسه. اتركه فارغًا ليبقى Mika. اسم التطبيق لا يتغير.</string>
+    <string name="persona_nickname_about">الاسم الذي يستخدمه Galaxy للإشارة إلى نفسه. اتركه فارغًا ليبقى Galaxy. اسم التطبيق لا يتغير.</string>
     <string name="persona_nickname_invalid">حتى %1$d حرفًا: حروف وأرقام ومسافات فقط.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Hai, saya Mika</string>
+    <string name="welcome_title">Hai, saya Galaxy</string>
     <string name="welcome_lead">Asisten pribadi di ponsel Anda.\nBilang saja apa yang harus dikerjakan, dan saya selesaikan di latar belakang.</string>
     <string name="welcome_note">Anda bisa langsung mulai. Model, komputer, dan kontrol ponsel bisa diatur sekarang atau nanti.</string>
     <string name="welcome_start">Mulai</string>
@@ -16,7 +16,7 @@
     <string name="hide">Sembunyikan</string>
     <string name="show">Tampilkan</string>
     <string name="model_setup_title">Atur model</string>
-    <string name="model_setup_lead">Mika berpikir dengan layanan model Anda sendiri. Hubungkan penyedia dulu; setelah terhubung, model utama dipilih otomatis.</string>
+    <string name="model_setup_lead">Galaxy berpikir dengan layanan model Anda sendiri. Hubungkan penyedia dulu; setelah terhubung, model utama dipilih otomatis.</string>
     <string name="model_setup_optional">Opsional. Anda bisa melewatinya dan mengaturnya nanti di Setelan. Untuk hasil lebih baik, hubungkan penyedia model Anda sendiri; model utama dipilih otomatis.</string>
     <string name="model_setup_onboarding_note">Hanya model utama yang wajib; model visual bisa menyusul.</string>
     <string name="model_kind">Jenis API</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">mis. deepseek-chat</string>
     <string name="model_example_grok">mis. grok-4</string>
     <string name="model_probe_not_found">Model “%1$s” tidak ada. Masukkan ID model lengkap dari dokumentasi penyedia (%2$s).</string>
-    <string name="model_probe_no_tools_pick">%1$s tidak memanggil alat. Mika memerlukan model yang bisa memanggil alat untuk menyelesaikan tugas; pilih model utama lain.</string>
+    <string name="model_probe_no_tools_pick">%1$s tidak memanggil alat. Galaxy memerlukan model yang bisa memanggil alat untuk menyelesaikan tugas; pilih model utama lain.</string>
     <string name="model_preset_match">Ini alamat resmi %1$s. Prasetnya mengisi alamat dan jenis antarmuka untuk Anda.</string>
     <string name="model_preset_kind_mismatch">Jenis antarmuka juga tidak cocok: %1$s memakai antarmuka %2$s, tetapi yang dipilih %3$s.</string>
     <string name="model_use_preset">Pakai preset %1$s</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">Cadangan #%1$d</string>
     <string name="model_fallback_add_first">Tambah Model Cadangan</string>
     <string name="model_fallback_add_another">Tambah Model Cadangan Lain (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">Jika %1$s mencapai batas kecepatan atau kuota, Mika otomatis beralih ke rantai model cadangan agar tugas selesai tanpa henti.</string>
+    <string name="model_fallback_footer_note">Jika %1$s mencapai batas kecepatan atau kuota, Galaxy otomatis beralih ke rantai model cadangan agar tugas selesai tanpa henti.</string>
     <string name="model_fallback_collapse_hint">Rantai aktif · Ketuk untuk menciutkan</string>
     <string name="model_keys_title">Kunci API</string>
     <string name="model_keys_pool_one">Kumpulan kunci API · 1 kunci</string>

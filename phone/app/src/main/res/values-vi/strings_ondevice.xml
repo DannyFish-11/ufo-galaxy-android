@@ -6,7 +6,7 @@
     <string name="ondevice_no_space">Không đủ dung lượng: cần khoảng %1$s</string>
     <string name="ondevice_failed">Không tải được</string>
     <string name="ondevice_delete_title">Xóa mô hình trên máy?</string>
-    <string name="ondevice_delete_body">Giải phóng khoảng %1$s. Khi không có mạng, Mika sẽ không trò chuyện hay thao tác điện thoại được.</string>
+    <string name="ondevice_delete_body">Giải phóng khoảng %1$s. Khi không có mạng, Galaxy sẽ không trò chuyện hay thao tác điện thoại được.</string>
     <string name="ondevice_metered_body">Khoảng %1$s. Bạn đang dùng mạng tính phí theo dung lượng (như dữ liệu di động hoặc điểm phát sóng).</string>
     <string name="ondevice_cannot_start">Không khởi động được mô hình trên máy. Có thể máy thiếu bộ nhớ: hãy đóng vài ứng dụng rồi thử lại.</string>
 </resources>

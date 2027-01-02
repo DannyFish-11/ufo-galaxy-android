@@ -90,6 +90,8 @@ interface CenterHost {
     fun returned(conversation: String?, lines: List<Pair<String, String>>)
     /** 电脑上的智能体要人点头或回答([frame] 是 `decision_request` 或 `decision_withdraw` 原帧)。 */
     fun question(frame: String)
+    /** 连上了:断着的时候没发完的文件接着发。 */
+    fun connected() = Unit
 }
 
 /** 交给电脑的一句话:[words] 是用户自己说的字,[files] 是跟着交过去的几份的单号。 */
@@ -403,6 +405,7 @@ class CrossDevice(
                 lastGoodPath = socket.path.kind
                 connectedUrl = socket.url
                 connected()
+                host.connected()
                 mutableState.value = CrossDeviceState.Connected(socket.path.kind)
                 bridge.resendUnacked()
                 socket.send(frames.capabilities(self))

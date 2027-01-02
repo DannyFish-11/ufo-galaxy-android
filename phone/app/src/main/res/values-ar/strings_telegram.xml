@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">فتح في Telegram</string>
     <string name="telegram_copy_pair_link">نسخ الرابط</string>
     <string name="telegram_pair_failed">فشل الربط أو انتهت مهلتة. يرجى المحاولة مرة أخرى.</string>
-    <string name="telegram_pair_welcome">تم الاتصال بـ Mika! أرسل أي مهمة أو سؤال أو صورة هنا.</string>
+    <string name="telegram_pair_welcome">تم الاتصال بـ Galaxy! أرسل أي مهمة أو سؤال أو صورة هنا.</string>
 
     <string name="telegram_connection">الاتصال</string>
     <string name="telegram_receive">استقبال رسائل Telegram</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">المالك المربوط</string>
     <string name="telegram_test_send">إرسال اختبار</string>
     <string name="telegram_open_bot_chat">فتح المحادثة</string>
-    <string name="telegram_test_message">مرحبًا من Mika! الإرسال عبر Telegram يعمل بنجاح.</string>
+    <string name="telegram_test_message">مرحبًا من Galaxy! الإرسال عبر Telegram يعمل بنجاح.</string>
     <string name="telegram_test_ok">تم إرسال رسالة الاختبار إلى Telegram</string>
     <string name="telegram_unbind">إلغاء ربط البوت</string>
     <string name="telegram_unbind_confirm">هل تريد إزالة رمز البوت المحفوظ وإلغاء ربط حساب Telegram؟ يمكنك إعادة الربط في أي وقت.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">إرسال واستقبال الصور</string>
     <string name="telegram_cap_long_replies">تقسيم الردود الطويلة تلقائيًا (أكثر من 4096 حرفًا)</string>
     <string name="telegram_cap_phone">مهام الهاتف عن بُعد</string>
-    <string name="telegram_footer">الدردشات الخاصة: هنا يستطيع حسابك المقترن في Telegram فقط التحدث مع Mika. تُتجاهل المجموعات والآخرون ما لم تشغّل «الخوادم والمجموعات».</string>
+    <string name="telegram_footer">الدردشات الخاصة: هنا يستطيع حسابك المقترن في Telegram فقط التحدث مع Galaxy. تُتجاهل المجموعات والآخرون ما لم تشغّل «الخوادم والمجموعات».</string>
 
-    <string name="telegram_notif_title">Mika Telegram نشط</string>
+    <string name="telegram_notif_title">Galaxy Telegram نشط</string>
     <string name="telegram_notif_body">جارٍ الاستماع للأوامر الخاصة من حساب Telegram المربوط</string>
     <string name="telegram_turn_off">إيقاف</string>
     <string name="telegram_image_receive_failed">تعذر استلام الصور ولم تبدأ أي مهمة. يرجى إعادة إرسال صور أقل أو أصغر.</string>

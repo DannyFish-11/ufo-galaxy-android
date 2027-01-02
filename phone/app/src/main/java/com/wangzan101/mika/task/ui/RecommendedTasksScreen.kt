@@ -71,7 +71,7 @@ import com.wangzan101.mika.chat.ui.ChatCopy
 fun RecommendedTasksScreen(store: RecommendedTaskStore, onBack: () -> Unit, onUse: (String) -> Unit = {}) {
     val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
     remember(store) {
-        store.apply { ensureLoaded(seed = { ChatCopy.recommendationSeeds() }, retired = { ChatCopy.retiredRecommendationSeeds(appContext) }) }
+        store.apply { ensureLoaded { ChatCopy.recommendationSeeds() } }
     }
     val tasks by store.tasks.collectAsState()
     val unreadable by store.unreadable.collectAsState()

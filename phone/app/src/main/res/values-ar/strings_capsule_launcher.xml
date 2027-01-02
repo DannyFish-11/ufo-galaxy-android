@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">فتح الاختصارات</string>
     <string name="capsule_arc_new_chat">محادثة جديدة</string>
     <string name="capsule_arc_voice_call">مكالمة صوتية</string>
-    <string name="capsule_arc_teach">علّم Mika</string>
-    <string name="capsule_arc_open_mika">افتح Mika</string>
+    <string name="capsule_arc_teach">علّم Galaxy</string>
+    <string name="capsule_arc_open_mika">افتح Galaxy</string>
     <string name="capsule_arc_progress">عرض التقدم · %1$s</string>
     <string name="capsule_arc_result">عرض النتيجة · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">عرض التقدم</string>
@@ -25,14 +25,14 @@
     <string name="capsule_arc_saved_send">أرسل الآن</string>
     <string name="capsule_arc_saved_fill">املأ ثم أرسل</string>
     <string name="capsule_arc_saved_empty">لا توجد مهام محفوظة بعد</string>
-    <string name="capsule_arc_saved_add">أضف في Mika</string>
+    <string name="capsule_arc_saved_add">أضف في Galaxy</string>
     <string name="capsule_arc_talk_foot">يُرسل عند انتهائك من الكلام · انقر على الكبسولة للإرسال الآن</string>
     <string name="capsule_entries_title">اختصارات الكبسولة</string>
     <string name="capsule_entries_auto">تظهر تلقائيًا</string>
     <string name="capsule_entries_status">عرض التقدّم / عرض النتيجة</string>
     <string name="capsule_entries_status_detail">في الأعلى أثناء تنفيذ مهمة أو بعد انتهائها مباشرة</string>
     <string name="capsule_entries_hide_detail">دائمًا في الأسفل</string>
-    <string name="capsule_entries_auto_foot">يضع Mika هذين العنصرين بنفسه، ولا يمكن تبديلهما أو إزالتهما.</string>
+    <string name="capsule_entries_auto_foot">يضع Galaxy هذين العنصرين بنفسه، ولا يمكن تبديلهما أو إزالتهما.</string>
     <string name="capsule_entries_fixed">اختصاراتك الأربعة</string>
     <string name="capsule_entries_fixed_foot">اضغط على صف لتبديله باختصار آخر. اسحب المقبض لإعادة الترتيب.</string>
     <string name="capsule_entries_swap">استبدال «%1$s» بـ</string>

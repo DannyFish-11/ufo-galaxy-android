@@ -95,9 +95,7 @@ object Attachments {
         limits: AttachmentLimits = AttachmentLimits.DEFAULT,
     ): ImportResult = tree.shared { withContext(Dispatchers.IO) { // 写进 files/sandbox/:和重置互斥
         val sources = uris.asSequence().map { uri ->
-            val display = displayName(context, uri) ?: uri.lastPathSegment ?: "attachment"
-            val base = withExtension(safeName(display), typeExtension(context, uri))
-            base to {
+            nameOf(context, uri) to {
                 context.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open attachment")
             }
         }
@@ -222,6 +220,10 @@ object Attachments {
     private fun GatedFile.entry() = "${SandboxPaths.WORKSPACE}/$INBOX/$name" to currentSize()
 
     private const val INBOX = "inbox"
+
+    /** 存下来、发出去时用的名字:来源没报扩展名的按类型补上。 */
+    fun nameOf(context: Context, uri: Uri): String =
+        withExtension(safeName(displayName(context, uri) ?: uri.lastPathSegment ?: "attachment"), typeExtension(context, uri))
 
     private fun displayName(context: Context, uri: Uri): String? =
         runCatching {

@@ -26,7 +26,7 @@
     <string name="voice_mic_unavailable">The microphone isn’t available. Another app may be using it</string>
     <string name="voice_hold_to_talk">Hold to talk</string>
     <string name="voice_mic_blocked_title">The microphone still isn’t available</string>
-    <string name="voice_mic_blocked_body">Recording is already allowed, but Mika still can’t record. Check that the microphone access switch in Quick Settings is on (Android 12 and later), and that Mika’s microphone isn’t turned off in the system’s permission manager. Another app may also be using the microphone.</string>
+    <string name="voice_mic_blocked_body">Recording is already allowed, but Galaxy still can’t record. Check that the microphone access switch in Quick Settings is on (Android 12 and later), and that Galaxy’s microphone isn’t turned off in the system’s permission manager. Another app may also be using the microphone.</string>
     <string name="voice_provider_failed">Couldn’t turn it into text: %1$s</string>
     <string name="voice_unavailable_title">Voice input isn’t ready</string>
     <string name="voice_unavailable_no_engine">This phone has no built-in speech recognition, and no speech-to-text model has been picked. Pick a provider’s speech model in Settings › Model › Voice input and it will work.</string>
@@ -34,20 +34,20 @@
     <string name="voice_unavailable_system_silent">The phone’s built-in speech recognition didn’t respond, so no words came through. Pick a provider’s speech model in Settings › Model › Voice input and it will work.</string>
     <string name="voice_unavailable_system_failed">The phone’s built-in speech recognition couldn’t start. Try again, or choose another recognition method in Settings › Model › Voice input.</string>
     <string name="voice_service_permission_title">The phone’s speech recognition can’t record yet</string>
-    <string name="voice_service_permission_body">“%1$s” is the app that does speech recognition on this phone, and it hasn’t been allowed to record audio, so it can’t hear you. Mika’s own microphone permission is fine. Open its permission page and turn on the microphone, then come back and hold to talk again. You can also choose another recognition method in Settings › Model › Voice input.</string>
+    <string name="voice_service_permission_body">“%1$s” is the app that does speech recognition on this phone, and it hasn’t been allowed to record audio, so it can’t hear you. Galaxy’s own microphone permission is fine. Open its permission page and turn on the microphone, then come back and hold to talk again. You can also choose another recognition method in Settings › Model › Voice input.</string>
     <string name="voice_service_settings_failed">Couldn’t open the settings page for “%1$s”. Find it in the system’s app list and turn on the microphone.</string>
     <string name="voice_unavailable_provider_gone">The provider of the chosen speech model has been removed. Pick another one in Settings › Model › Voice input.</string>
     <string name="voice_unavailable_off">Speech to text is turned off. Pick one in Settings › Model › Voice input.</string>
     <string name="voice_unavailable_pack_missing">Voice pack needs downloading. The offline voice pack you picked isn’t on this phone; download it in Settings › Model › Voice input and it works right away, no need to pick it again.</string>
     <string name="voice_unavailable_on_device_unsupported">This device doesn’t support offline recognition. Pick another recognition method in Settings › Model › Voice input.</string>
     <string name="voice_go_pick">Pick one</string>
-    <string name="voice_permission_title">Mika needs the microphone</string>
-    <string name="voice_permission_body">To hear you while you hold to talk, Mika needs to record audio. It was denied before, so the phone won’t ask again. Turn on the microphone on Mika’s permission page in system settings.</string>
+    <string name="voice_permission_title">Galaxy needs the microphone</string>
+    <string name="voice_permission_body">To hear you while you hold to talk, Galaxy needs to record audio. It was denied before, so the phone won’t ask again. Turn on the microphone on Galaxy’s permission page in system settings.</string>
     <string name="voice_permission_open">Open settings</string>
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">Talk</string>
     <string name="capsule_voice_send">Send</string>
-    <string name="capsule_voice_answer_title">Answering Mika</string>
+    <string name="capsule_voice_answer_title">Answering Galaxy</string>
     <string name="capsule_voice_continue_title">Continuing “%1$s”</string>
     <string name="capsule_voice_cancel">Cancel</string>
     <string name="capsule_voice_edit">Edit</string>
@@ -61,9 +61,9 @@
     <string name="capsule_voice_steered">Told the task: %1$s</string>
     <string name="capsule_voice_answered">Answered: %1$s</string>
     <string name="capsule_voice_sent">Sent: %1$s</string>
-    <string name="capsule_voice_need_mic">Tap to allow the mic in Mika</string>
+    <string name="capsule_voice_need_mic">Tap to allow the mic in Galaxy</string>
     <string name="capsule_voice_not_ready">Voice input isn’t ready · tap</string>
     <string name="capsule_voice_service_need_mic">Speech recognition can’t record yet · tap</string>
-    <string name="capsule_voice_open">Open Mika</string>
+    <string name="capsule_voice_open">Open Galaxy</string>
     <string name="voice_tts_shut_down">%1$s has been shut down by the provider. Read-aloud now uses the system voice; pick another model below if you prefer.</string>
 </resources>

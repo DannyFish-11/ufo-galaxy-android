@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">شخصیت</string>
     <string name="persona_default">پیش‌فرض</string>
-    <string name="persona_default_sub">شیوهٔ همیشگی صحبت کردن میکا</string>
+    <string name="persona_default_sub">شیوهٔ همیشگی صحبت کردن گلکسی</string>
     <string name="persona_prompt">دستورها</string>
     <string name="persona_prompt_hint">لحن، طول پاسخ، واژه‌گزینی، قالب‌بندی…</string>
     <string name="persona_counter">%1$d نویسه</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">اینکه جملهٔ کنار هر مرحله هنگام کار چقدر توضیح بدهد.</string>
     <string name="persona_my_style">سبک من</string>
     <string name="persona_adjusted">تنظیم‌شده</string>
-    <string name="persona_applies_note">فقط شیوهٔ حرف‌زدن میکا را تغییر می‌دهد و از پیام بعدی اعمال می‌شود.</string>
+    <string name="persona_applies_note">فقط شیوهٔ حرف‌زدن گلکسی را تغییر می‌دهد و از پیام بعدی اعمال می‌شود.</string>
     <string name="persona_nickname">لقب</string>
-    <string name="persona_nickname_about">نامی که میکا برای اشاره به خودش به کار می‌برد. اگر خالی بماند همان میکا است. نام برنامه تغییر نمی‌کند.</string>
+    <string name="persona_nickname_about">نامی که گلکسی برای اشاره به خودش به کار می‌برد. اگر خالی بماند همان گلکسی است. نام برنامه تغییر نمی‌کند.</string>
     <string name="persona_nickname_invalid">حداکثر %1$d نویسه: فقط حرف، رقم و فاصله.</string>
 </resources>

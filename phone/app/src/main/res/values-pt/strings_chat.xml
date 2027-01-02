@@ -7,10 +7,7 @@
     <string name="chat_greeting_afternoon">Boa tarde</string>
     <string name="chat_greeting_evening">Boa noite</string>
     <string name="chat_greeting_night">Já é madrugada</string>
-    <string name="chat_empty_prompt">O que o Mika deve fazer?</string>
-    <string name="chat_example_github_star">Abra https://github.com/wangzan101/mika e dê uma estrela ao projeto.</string>
-    <string name="chat_example_follow">Abra o X, pesquise Wang Zan (@wangzan101) e siga a conta.</string>
-    <string name="chat_example_group_summary">Abra o WhatsApp e resuma as mensagens não lidas de hoje, destacando tudo o que precisa da minha resposta.</string>
+    <string name="chat_empty_prompt">O que o Galaxy deve fazer?</string>
     <string name="chat_example_alarms">Defina alarmes para amanhã às 9:40, 9:50 e 10:00.</string>
     <string name="chat_example_replace_title">Substituir o rascunho atual?</string>
     <string name="chat_example_replace_body">Esta tarefa substituirá o que você já digitou.</string>
@@ -46,7 +43,7 @@
     <string name="chat_paused">Pausado</string>
     <string name="chat_queued">Na fila</string>
     <string name="chat_placeholder_busy">Adicione ou altere detalhes…</string>
-    <string name="chat_placeholder_answer">Responda à pergunta do Mika</string>
+    <string name="chat_placeholder_answer">Responda à pergunta do Galaxy</string>
     <string name="chat_placeholder_more">Diga mais alguma coisa…</string>
     <string name="chat_cannot_start">Ainda não é possível iniciar tarefas</string>
     <string name="chat_missing">Falta: %1$s</string>
@@ -55,7 +52,7 @@
     <string name="personal_history_title">Assistente pessoal</string>
     <string name="chat_new">Nova conversa</string>
     <string name="chat_view_process">Ver como foi</string>
-    <string name="chat_unlock_body">Seu celular está bloqueado. O Mika continuará quando você o desbloquear.</string>
+    <string name="chat_unlock_body">Seu celular está bloqueado. O Galaxy continuará quando você o desbloquear.</string>
     <string name="chat_refuse">Recusar</string>
     <string name="chat_allow_once">Permitir só desta vez</string>
     <string name="chat_continue">Continuar</string>
@@ -187,12 +184,12 @@
     <string name="attach_album">Fotos</string>
     <string name="attach_files">Arquivos</string>
     <string name="attach_recent">Fotos recentes</string>
-    <string name="attach_recent_partial">Fotos que você permitiu o Mika acessar</string>
+    <string name="attach_recent_partial">Fotos que você permitiu o Galaxy acessar</string>
     <string name="attach_all">Todas as fotos</string>
     <string name="attach_more">Mais</string>
     <string name="attach_change">Alterar acesso</string>
     <string name="attach_no_photos">Ainda não há fotos</string>
-    <string name="attach_need_access">Para escolher fotos aqui, permita que o Mika acesse suas fotos</string>
+    <string name="attach_need_access">Para escolher fotos aqui, permita que o Galaxy acesse suas fotos</string>
     <string name="attach_grant">Permitir acesso às fotos</string>
     <string name="attach_grant_hint">Você também pode tocar em “Fotos” acima para usar o seletor de fotos do sistema</string>
     <string name="attach_full">No máximo %1$d anexos por vez</string>
@@ -215,10 +212,10 @@
     <string name="attach_file_and_more">%1$s e mais %2$d arquivos</string>
     <string name="screen_tag">Sua tela agora</string>
     <string name="screen_blocked">Não foi possível capturar: esta página não permite capturas de tela</string>
-    <string name="screen_camera">Capturar esta tela para o Mika</string>
+    <string name="screen_camera">Capturar esta tela para o Galaxy</string>
     <string name="screen_remove">Remover esta captura de tela</string>
-    <string name="screen_send">Enviar sua tela atual para o Mika</string>
-    <string name="pip_screen">Tela virtual do Mika</string>
+    <string name="screen_send">Enviar sua tela atual para o Galaxy</string>
+    <string name="pip_screen">Tela virtual do Galaxy</string>
     <string name="collapse">Recolher</string>
     <string name="no_app_for_link">Nenhum app consegue abrir este link</string>
     <string name="source_none">Nenhuma origem foi salva para esta resposta</string>
@@ -248,7 +245,7 @@
     <string name="chat_quote_remove">Remover citação</string>
     <string name="chat_quote_note_hint">Adicione uma nota</string>
     <string name="chat_quote_select">Citar e anotar</string>
-    <string name="chat_quoting_mika">Citando o Mika: %1$s</string>
+    <string name="chat_quoting_mika">Citando o Galaxy: %1$s</string>
     <string name="chat_quoting_you">Citando você: %1$s</string>
     <string name="chat_edit_message">Editar mensagem</string>
     <string name="chat_withdraw_message">Retirar mensagem</string>
@@ -286,13 +283,8 @@
         <item quantity="many">%1$d não arquivadas</item>
         <item quantity="other">%1$d não arquivadas</item>
     </plurals>
-    <string name="chat_example_github_star_title">Dê estrela a um projeto do GitHub</string>
-    <string name="chat_example_follow_title">Siga um criador</string>
-    <string name="chat_example_group_summary_title">Resuma um chat em grupo</string>
     <string name="chat_example_alarms_title">Defina alguns alarmes</string>
-    <string name="chat_example_pdf_title">Resuma um PDF</string>
     <string name="chat_example_schedule_title">Defina um lembrete diário</string>
-    <string name="chat_example_pdf">Resuma o PDF que eu enviar em um resumo curto.</string>
     <string name="chat_example_schedule">Toda manhã às 8h, lembre-me de ver o tempo.</string>
     <string name="saved_task_save">Salvar como tarefa</string>
     <string name="task_field_add">Espaço para preencher a cada vez</string>
@@ -311,8 +303,8 @@
     <string name="chat_auto_read_off">Desativada</string>
     <string name="chat_stop_reading">Parar leitura</string>
     <string name="plus_clipboard">Área de transferência</string>
-    <string name="plus_sub_teach">Mostre uma vez e o Mika aprende</string>
-    <string name="plus_skills_empty">Ainda não há habilidades pessoais. As que o Mika aprender com tarefas concluídas aparecerão aqui.</string>
+    <string name="plus_sub_teach">Mostre uma vez e o Galaxy aprende</string>
+    <string name="plus_skills_empty">Ainda não há habilidades pessoais. As que o Galaxy aprender com tarefas concluídas aparecerão aqui.</string>
     <string name="plus_clipboard_empty">Nada para colar da área de transferência</string>
     <string name="plus_skill_directive">Usar a habilidade “%1$s”: </string>
     <string name="drawer_calls">Chamadas IA</string>
@@ -327,8 +319,6 @@
     <string name="chat_idea_screenshot">Encontre minha captura de tela mais recente</string>
     <string name="chat_idea_meeting">Adicione uma reunião amanhã às 15h</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">Compartilhe o Mika com um amigo</string>
-    <string name="chat_example_share">Compartilhe o link do projeto Mika https://github.com/wangzan101/mika com um amigo e diga que ele opera o celular por você.</string>
     <string name="chat_video">Vídeo</string>
     <string name="chat_video_play">Reproduzir</string>
     <string name="chat_editing_message">Editando mensagem</string>
@@ -345,7 +335,7 @@
     <string name="recommendations_edit_list">Editar</string>
     <string name="drawer_nav_drag_hint">Toque longo para reordenar</string>
     <string name="drawer_update">Atualizar</string>
-    <string name="plus_no_attach">Este celular não pode enviar fotos nem arquivos: o ambiente de execução que o Mika usa para arquivos só funciona em celulares ARM de 64 bits.</string>
+    <string name="plus_no_attach">Este celular não pode enviar fotos nem arquivos: o ambiente de execução que o Galaxy usa para arquivos só funciona em celulares ARM de 64 bits.</string>
     <string name="chat_source_mcp">De um computador</string>
     <string name="chat_source_via">via %1$s</string>
     <string name="chat_source_channel">De um canal</string>

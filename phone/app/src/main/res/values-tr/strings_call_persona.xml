@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">Arama kişiliği</string>
-    <string name="call_persona_none_sub">Mika her zamanki gibi konuşur</string>
+    <string name="call_persona_none_sub">Galaxy her zamanki gibi konuşur</string>
     <string name="call_persona_none">Persona yok</string>
-    <string name="call_persona_intro">Çince aramalarda Mika seçtiğiniz kişilikle konuşabilir ve izin verdiğiniz kişisel bilgileri kullanabilir. Yalnızca Çince aramalarda kullanılır; diğer dillerdeki aramalar değişmez.</string>
-    <string name="call_persona_honest">Ciddi olarak robot olup olmadığı sorulursa Mika dürüstçe bir yapay zekâ olduğunu söyler.</string>
+    <string name="call_persona_intro">Çince aramalarda Galaxy seçtiğiniz kişilikle konuşabilir ve izin verdiğiniz kişisel bilgileri kullanabilir. Yalnızca Çince aramalarda kullanılır; diğer dillerdeki aramalar değişmez.</string>
+    <string name="call_persona_honest">Ciddi olarak robot olup olmadığı sorulursa Galaxy dürüstçe bir yapay zekâ olduğunu söyler.</string>
     <string name="call_persona_owner_name">Size nasıl hitap edilsin</string>
     <string name="call_persona_owner_name_empty">Ayarlanmadı</string>
-    <string name="call_persona_owner_name_note">Mika\'nın aramalarda sizden nasıl söz edeceği, örneğin soyadınız ve bir hitap. Kişilik kartlarındaki {owner} bununla değiştirilir.</string>
+    <string name="call_persona_owner_name_note">Galaxy\'nin aramalarda sizden nasıl söz edeceği, örneğin soyadınız ve bir hitap. Kişilik kartlarındaki {owner} bununla değiştirilir.</string>
     <string name="call_persona_cards">Kişilik kartları</string>
     <string name="call_persona_card_add">Yeni kişilik kartı</string>
     <string name="call_persona_card_edit">Kişilik kartını düzenle</string>

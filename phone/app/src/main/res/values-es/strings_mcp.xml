@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mcp_title">Usar Mika desde otras IA</string>
+    <string name="mcp_title">Usar Galaxy desde otras IA</string>
     <string name="mcp_starting">Iniciando…</string>
     <string name="mcp_failed">No se pudo iniciar: %1$s</string>
     <string name="mcp_no_address">Ahora mismo no hay Wi-Fi ni red privada</string>
@@ -8,7 +8,7 @@
     <string name="mcp_copy">Copiar</string>
     <string name="mcp_copy_config">Copiar configuración MCP</string>
     <string name="mcp_copied">Copiado</string>
-    <string name="mcp_notif_title">Mika en funcionamiento</string>
+    <string name="mcp_notif_title">Galaxy en funcionamiento</string>
     <string name="mcp_usb_title">Conectar por USB</string>
     <string name="mcp_network_title">Conectar por Wi-Fi</string>
     <string name="mcp_port_title">Puerto de escucha</string>
@@ -17,7 +17,7 @@
     <string name="mcp_port_custom">Puerto</string>
     <string name="mcp_port_invalid">Introduce un número entero entre 1024 y 65535.</string>
     <string name="mcp_port_apply">Aplicar</string>
-    <string name="mcp_cli_install_prompt">Sigue https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md para conectar este ordenador a Mika en mi teléfono: si puedes añadir servidores MCP, añade Mika como servidor MCP según su sección MCP; si no, instala la Skill si admites Skills, o Mika CLI si puedes ejecutar comandos. Si el teléfono está conectado por cable, usa ADB autorizado; si no, la dirección HTTP de Wi-Fi/VPN privada y un archivo de token privado. Verifica listando las herramientas MCP (o con connect). Después, cuando te pida algo para Mika, pásale mis propias palabras con mika_send y muéstrame las respuestas de Mika tal cual. No envíes nada a Mika mientras conectas ni muestres tokens en la conversación.</string>
+    <string name="mcp_cli_install_prompt">Sigue https://github.com/wangzan101/Mika/blob/main/docs/agent-quickstart.en.md para conectar este ordenador a Galaxy en mi teléfono: si puedes añadir servidores MCP, añade Galaxy como servidor MCP según su sección MCP; si no, instala la Skill si admites Skills, o Galaxy CLI si puedes ejecutar comandos. Si el teléfono está conectado por cable, usa ADB autorizado; si no, la dirección HTTP de Wi-Fi/VPN privada y un archivo de token privado. Verifica listando las herramientas MCP (o con connect). Después, cuando te pida algo para Galaxy, pásale mis propias palabras con mika_send y muéstrame las respuestas de Galaxy tal cual. No envíes nada a Galaxy mientras conectas ni muestres tokens en la conversación.</string>
     <string name="progress_calling_mcp">Llamando a %1$s mediante MCP…</string>
     <string name="progress_called_mcp">%1$s llamado mediante MCP</string>
     <string name="mcp_change_port">Cambiar puerto</string>
@@ -26,17 +26,17 @@
     <string name="mcp_wifi_foot">La conexión por Wi-Fi no está cifrada. Actívala solo en redes de confianza, como la de casa o tu propio punto de acceso.</string>
     <string name="mcp_relay_row">Conexión remota</string>
     <string name="mcp_cli_remote_hint">La conexión remota está activada. Conéctate a este teléfono en remoto, no por cable USB: %1$s (MCP: %1$s/mcp), token de acceso %2$s. Guarda el token en un archivo de token privado; no lo muestres ni lo pegues de vuelta en el chat.</string>
-    <string name="external_nothing_to_send">No hay nada que enviar a Mika.</string>
-    <string name="external_no_model">Mika aún no tiene un modelo configurado. Abre Mika en el teléfono y elige uno en Ajustes.</string>
+    <string name="external_nothing_to_send">No hay nada que enviar a Galaxy.</string>
+    <string name="external_no_model">Galaxy aún no tiene un modelo configurado. Abre Galaxy en el teléfono y elige uno en Ajustes.</string>
     <string name="external_conversation_gone">Esta conversación se eliminó en el teléfono.</string>
     <string name="external_conversation_replaced">La conversación anterior se eliminó en el teléfono, así que esta es una conversación nueva.</string>
-    <string name="external_save_failed">Mika no pudo guardar la respuesta. Comprueba el almacenamiento del teléfono y el estado de la tarea antes de volver a intentarlo.</string>
+    <string name="external_save_failed">Galaxy no pudo guardar la respuesta. Comprueba el almacenamiento del teléfono y el estado de la tarea antes de volver a intentarlo.</string>
     <string name="external_file_gone">Ese archivo ya no está en el teléfono.</string>
     <string name="external_no_files">Este teléfono no puede recibir archivos.</string>
-    <string name="mcp_external_title">Conversaciones con Mika</string>
+    <string name="mcp_external_title">Conversaciones con Galaxy</string>
     <string name="mcp_external_count">%1$d</string>
-    <string name="mcp_external_empty">Ninguna otra IA ha hablado aún con Mika. Añade una en «Conectar una IA nueva».</string>
-    <string name="mcp_external_foot">Conversaciones en las que otra IA habló con Mika. Son las mismas que en la barra lateral; si borras una, desaparece de ambos sitios.</string>
+    <string name="mcp_external_empty">Ninguna otra IA ha hablado aún con Galaxy. Añade una en «Conectar una IA nueva».</string>
+    <string name="mcp_external_foot">Conversaciones en las que otra IA habló con Galaxy. Son las mismas que en la barra lateral; si borras una, desaparece de ambos sitios.</string>
     <string name="connect_ais">IA conectadas</string>
     <string name="connect_ais_in_use">%1$d en uso</string>
     <string name="connect_add">Conectar una IA nueva</string>
@@ -46,8 +46,8 @@
     <string name="connect_down_body">Las IA ya conectadas no necesitan otra autorización; seguirán cuando vuelva.</string>
     <string name="connect_local_title">Solo accesible de cerca</string>
     <string name="connect_intro_title">Conecta la IA que ya usas</string>
-    <string name="connect_intro_body">IA como Claude Code, claude.ai, Manus y Today pueden encargar tareas a Mika en este teléfono, seguir el progreso y recibir los resultados. Primero activa la conexión remota: con tu propia cuenta gratuita de Tailscale, podrán llegar a Mika desde cualquier lugar.</string>
-    <string name="connect_intro_body_gateway">IA como Claude Code, claude.ai, Manus y Today pueden encargar tareas a Mika en este teléfono, seguir el progreso y recibir los resultados. Primero configura la conexión remota con tu propia pasarela para que lleguen a Mika desde cualquier lugar.</string>
+    <string name="connect_intro_body">IA como Claude Code, claude.ai, Manus y Today pueden encargar tareas a Galaxy en este teléfono, seguir el progreso y recibir los resultados. Primero activa la conexión remota: con tu propia cuenta gratuita de Tailscale, podrán llegar a Galaxy desde cualquier lugar.</string>
+    <string name="connect_intro_body_gateway">IA como Claude Code, claude.ai, Manus y Today pueden encargar tareas a Galaxy en este teléfono, seguir el progreso y recibir los resultados. Primero configura la conexión remota con tu propia pasarela para que lleguen a Galaxy desde cualquier lugar.</string>
     <string name="connect_setup_remote">Configurar la conexión remota</string>
     <string name="connect_ais_empty">Aún no hay. Añade una en «Conectar una IA nueva».</string>
     <string name="connect_way_config_field">Configuración MCP (JSON)</string>
@@ -84,7 +84,7 @@
     <string name="connect_local_hint">Activa la conexión remota para conectar desde cualquier sitio</string>
     <string name="connect_tag_remote">Remoto</string>
     <string name="connect_unnamed">IA sin nombre</string>
-    <string name="connect_ais_foot">Toca una para ver sus conversaciones o quitarla si ya no debe usar Mika.</string>
+    <string name="connect_ais_foot">Toca una para ver sus conversaciones o quitarla si ya no debe usar Galaxy.</string>
     <string name="connect_ai_gone">Esta IA se ha quitado.</string>
     <string name="connect_ai_via">Conexión</string>
     <string name="connect_ai_how">Configurada con</string>
@@ -101,11 +101,11 @@
     <string name="connect_ai_convs">Sus conversaciones</string>
     <string name="connect_ai_no_convs">Aún no hay conversaciones.</string>
     <string name="connect_ai_remove">Quitar %1$s</string>
-    <string name="connect_remove_foot">Al quitarla deja de poder usar Mika al instante. Sus conversaciones se conservan.</string>
+    <string name="connect_remove_foot">Al quitarla deja de poder usar Galaxy al instante. Sus conversaciones se conservan.</string>
     <string name="connect_usb_unplug">Está conectada por cable USB; desconecta el cable para cortarla.</string>
     <string name="connect_shared_body">Usa el mismo token compartido antiguo que %1$s, así que también se desconectarán. Para seguir usándolas, vuelve a conectarlas.</string>
     <string name="connect_just_now">hace un momento</string>
-    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy, Doubao y otras IA pueden conectarse a Mika y encargarle tareas al teléfono. Mira qué te pide la tuya y usa una de estas tres formas.</string>
+    <string name="connect_add_intro">claude.ai, Claude Desktop, Today, Manus, Claude Code, Codex, WorkBuddy, Doubao y otras IA pueden conectarse a Galaxy y encargarle tareas al teléfono. Mira qué te pide la tuya y usa una de estas tres formas.</string>
     <string name="connect_way_header">Escribe la dirección y el token</string>
     <string name="connect_way_url">Solo la URL y un código en su página de autorización</string>
     <string name="connect_way_text">Envíale un mensaje para que se conecte sola</string>

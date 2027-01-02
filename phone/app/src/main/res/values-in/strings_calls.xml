@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">Tidak ada transkrip yang disimpan untuk panggilan ini.</string>
     <string name="calls_only_list">Hanya nomor dalam daftar</string>
     <string name="calls_original_transcript">Transkrip panggilan</string>
-    <string name="calls_setup_shell">Hubungkan asisten bawaan Mika terlebih dahulu.</string>
+    <string name="calls_setup_shell">Hubungkan asisten bawaan Galaxy terlebih dahulu.</string>
     <string name="calls_sim_preferred">SIM pilihan: %1$s</string>
     <string name="calls_sim_unavailable">SIM pilihan tidak tersedia. Pilih SIM lain.</string>
     <string name="calls_system_active">Panggilan sistem sedang berlangsung</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">AI terhubung. Anda dapat berbicara sendiri kapan saja.</string>
     <string name="calls_only_types">Hanya jenis panggilan yang dipilih</string>
     <string name="calls_pick_types">Pilih minimal satu jenis panggilan</string>
-    <string name="calls_type_note">Mika menggunakan Aksesibilitas untuk mencocokkan label dan nomor di aplikasi telepon dengan panggilan masuk. Jika tidak dapat dipastikan, Anda bisa menjawabnya sendiri.</string>
+    <string name="calls_type_note">Galaxy menggunakan Aksesibilitas untuk mencocokkan label dan nomor di aplikasi telepon dengan panggilan masuk. Jika tidak dapat dipastikan, Anda bisa menjawabnya sendiri.</string>
     <string name="calls_type_accessibility">Buka setelan aksesibilitas</string>
     <string name="calls_type_takeout">Pesan antar makanan</string>
     <string name="calls_type_parcel">Pengiriman paket</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">Perusahaan dan layanan pelanggan</string>
     <string name="calls_type_transport">Taksi dan transportasi daring</string>
     <string name="calls_only_strangers">Hanya nomor di luar kontak</string>
-    <string name="calls_strangers_note">Izinkan Mika membaca kontak. AI hanya menjawab jika nomor dipastikan belum tersimpan. Nomor tersembunyi atau yang gagal diperiksa dapat Anda jawab sendiri.</string>
+    <string name="calls_strangers_note">Izinkan Galaxy membaca kontak. AI hanya menjawab jika nomor dipastikan belum tersimpan. Nomor tersembunyi atau yang gagal diperiksa dapat Anda jawab sendiri.</string>
     <string name="calls_show_dialpad">Tampilkan papan nomor</string>
     <string name="calls_hide_dialpad">Sembunyikan papan nomor</string>
     <string name="calls_delete_digit">Hapus</string>
     <string name="calls_clear_draft">Kosongkan draf</string>
     <string name="calls_reset_history_filters">Setel ulang filter</string>
-    <string name="calls_default_greeting">Halo, saya Mika, asisten telepon AI. Ada pesan yang ingin saya sampaikan?</string>
-    <string name="calls_task_greeting">Halo, saya Mika, asisten telepon AI. Apakah sekarang waktu yang tepat untuk berbicara?</string>
+    <string name="calls_default_greeting">Halo, saya Galaxy, asisten telepon AI. Ada pesan yang ingin saya sampaikan?</string>
+    <string name="calls_task_greeting">Halo, saya Galaxy, asisten telepon AI. Apakah sekarang waktu yang tepat untuk berbicara?</string>
     <string name="calls_closing_line">Waktu kita hampir habis, mari kita akhiri di sini. Sampai jumpa.</string>
     <string name="calls_audio_probe_ready">Jalur audio siap</string>
     <string name="calls_audio_probe_unavailable">Asisten bawaan tidak dapat mendeteksi audio panggilan</string>
-    <string name="calls_audio_needs_shell">Audio panggilan harus berjalan sebagai shell, tetapi pembantu berjalan sebagai root. Mulai Shizuku lewat debugging nirkabel, bukan root; atau di Mika setel Koneksi ke Wireless debugging.</string>
+    <string name="calls_audio_needs_shell">Audio panggilan harus berjalan sebagai shell, tetapi pembantu berjalan sebagai root. Mulai Shizuku lewat debugging nirkabel, bukan root; atau di Galaxy setel Koneksi ke Wireless debugging.</string>
     <string name="calls_history_summary_updated">Ringkasan diperbarui</string>
     <string name="calls_voice_briefing_left_foreground">Meninggalkan layar depan, panggilan tidak dilakukan</string>
     <string name="calls_voice_briefing_greeting">Silakan sampaikan apa keperluan panggilan ini, saya mendengarkan.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">Di ponsel Xiaomi, Redmi, dan POCO: di setelan aplikasi Telepon, matikan perekaman panggilan otomatis dan asisten panggilan AI (panggilan Xiao Ai).</string>
     <string name="calls_voice_openai_key">Kunci API OpenAI</string>
     <string name="calls_audio_check_title">Apakah kedua pihak saling mendengar?</string>
-    <string name="calls_audio_check_text">Di panggilan AI tadi, apakah Mika dan lawan bicara saling mendengar? Catatan panggilan menunjukkan apa yang terdengar.</string>
+    <string name="calls_audio_check_text">Di panggilan AI tadi, apakah Galaxy dan lawan bicara saling mendengar? Catatan panggilan menunjukkan apa yang terdengar.</string>
     <string name="calls_audio_check_ok">Ya</string>
     <string name="calls_audio_check_bad">Tidak</string>
     <string name="calls_audio_check_off">Jawab otomatis dimatikan. Coba jalur lain di “%1$s”, lalu nyalakan lagi.</string>
-    <string name="calls_audio_check_note">Setelah panggilan AI pertama, Mika bertanya sekali apakah kedua pihak saling mendengar. Jika tidak, jawab otomatis dimatikan.</string>
+    <string name="calls_audio_check_note">Setelah panggilan AI pertama, Galaxy bertanya sekali apakah kedua pihak saling mendengar. Jika tidak, jawab otomatis dimatikan.</string>
 </resources>

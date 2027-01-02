@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">Войдите в браузере Mika и нажмите «Готово»</string>
-    <string name="web_takeover_waiting">Mika ждёт вас: %1$s</string>
+    <string name="web_takeover_login">Войдите в браузере Galaxy и нажмите «Готово»</string>
+    <string name="web_takeover_waiting">Galaxy ждёт вас: %1$s</string>
     <string name="web_reason_security">Проверка безопасности</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">Веб-страница работает в фоне</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">страница аварийно завершилась</string>
     <string name="kept_reason_user">вы закрыли её</string>
     <string name="kept_reason_replaced">оставлена другая страница</string>
-    <string name="kept_reason_app_exit">Mika закрыта</string>
+    <string name="kept_reason_app_exit">Galaxy закрыта</string>
     <string name="kept_chat_sub">1 веб-страница работает в фоне</string>
     <string name="kept_capsule">Работает фоновая страница</string>
     <string name="kept_card_title">Фоновая страница</string>

@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">Đọc mọi mô hình mà khóa này dùng được</string>
     <string name="vendor_step_listing">Đang đọc danh sách mô hình…</string>
     <string name="vendor_step_listed">Tìm thấy %1$d mô hình</string>
-    <string name="vendor_step_catalog">Không có danh sách mô hình, dùng danh sách có sẵn của Mika (%1$d)</string>
+    <string name="vendor_step_catalog">Không có danh sách mô hình, dùng danh sách có sẵn của Galaxy (%1$d)</string>
     <string name="vendor_step_trying">Đang thử %1$s có gọi được công cụ không</string>
     <string name="vendor_saved_title">Đã lưu · %1$d mô hình</string>
-    <string name="vendor_saved_catalog">Nhà cung cấp này không có danh sách mô hình, dùng danh sách có sẵn của Mika.</string>
+    <string name="vendor_saved_catalog">Nhà cung cấp này không có danh sách mô hình, dùng danh sách có sẵn của Galaxy.</string>
     <string name="vendor_saved_main">Mô hình chính: %1$s</string>
     <string name="vendor_group_chat">Trò chuyện · %1$d</string>
     <string name="vendor_group_other">Mục đích khác · %1$d</string>

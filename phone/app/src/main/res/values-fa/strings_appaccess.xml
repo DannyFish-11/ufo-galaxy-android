@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">دسترسی به برنامه‌ها</string>
-    <string name="appaccess_intro">برنامه‌هایی را که Mika می‌تواند باز کند و با آن‌ها کار کند انتخاب کنید.</string>
+    <string name="appaccess_intro">برنامه‌هایی را که Galaxy می‌تواند باز کند و با آن‌ها کار کند انتخاب کنید.</string>
     <string name="appaccess_unavailable">تنظیمات دسترسی به برنامه‌ها خوانده نمی‌شود، پس فعلاً همه برنامه‌ها مجازند. برای تنظیم دوباره، بازنشانی کنید.</string>
     <string name="appaccess_reset">بازنشانی دسترسی به برنامه‌ها</string>
     <string name="appaccess_search">جستجوی برنامه‌ها</string>

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Socket Mode ile özel Slack DM üzerinden Mika’yı yönetin</string>
+    <string name="slack_entry_subtitle">Socket Mode ile özel Slack DM üzerinden Galaxy’yi yönetin</string>
     <string name="slack_entry_unbound">Bağlı değil</string>
     <string name="slack_entry_paused">Duraklatıldı</string>
     <string name="slack_entry_connected">Bağlı</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">Bot DM’ini aç</string>
     <string name="slack_waiting_pair">Eşleştirme DM’iniz bekleniyor…</string>
     <string name="slack_change_tokens">Farklı token kullan</string>
-    <string name="slack_pair_confirmed_reply">Mika ile eşleştirildi! Artık bu Slack DM’den görev ve görsel gönderebilirsiniz.</string>
+    <string name="slack_pair_confirmed_reply">Galaxy ile eşleştirildi! Artık bu Slack DM’den görev ve görsel gönderebilirsiniz.</string>
     <string name="slack_pair_success">Slack uygulaması eşleştirildi</string>
     <string name="slack_status_connected">Bağlı</string>
     <string name="slack_status_connected_detail">%1$s içinde özel DM’leriniz dinleniyor.</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">İşlemler</string>
     <string name="slack_send_test">Test mesajı gönder</string>
     <string name="slack_sending_test">Gönderiliyor…</string>
-    <string name="slack_test_message">Mika’dan merhaba! Slack kanalınız bağlı ve hazır.</string>
+    <string name="slack_test_message">Galaxy’den merhaba! Slack kanalınız bağlı ve hazır.</string>
     <string name="slack_test_sent">Test mesajı gönderildi</string>
     <string name="slack_test_failed">Test mesajı gönderilemedi</string>
     <string name="slack_unbind">Slack uygulamasının bağlantısını kes</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">App ve Bot Token’ları</string>
     <string name="slack_pair_step1_title">1. Eşleştirme kodunu kopyalayın</string>
     <string name="slack_pair_step2_title">2. Slack DM’ini açıp gönderin</string>
-    <string name="slack_pair_step2_sub">Kodu otomatik kopyalar. Mika uygulaması DM’ine yapıştırıp gönderin.</string>
+    <string name="slack_pair_step2_sub">Kodu otomatik kopyalar. Galaxy uygulaması DM’ine yapıştırıp gönderin.</string>
     <string name="slack_open_dm_short">DM Aç</string>
     <string name="slack_cap_text">Metin mesajları ve yanıtlar</string>
     <string name="slack_cap_images">Görseller ve dosyalar</string>
     <string name="slack_cap_long_replies">Uzun yanıtlar (otomatik bölme)</string>
     <string name="slack_cap_phone">Uzaktan telefon görevleri</string>
     <string name="slack_supported">Destekleniyor</string>
-    <string name="slack_footer">Özel DM’ler: burada Mika ile yalnızca eşleştirilmiş Slack hesabınız konuşabilir. «Sunucular ve gruplar» açılmadıkça çalışma alanı kanalları ve diğer kişiler yok sayılır. Token’larınız telefonunuzda güvenle saklanır.</string>
+    <string name="slack_footer">Özel DM’ler: burada Galaxy ile yalnızca eşleştirilmiş Slack hesabınız konuşabilir. «Sunucular ve gruplar» açılmadıkça çalışma alanı kanalları ve diğer kişiler yok sayılır. Token’larınız telefonunuzda güvenle saklanır.</string>
     <string name="slack_group_step1_title">1. Uygulamanın etiketleri almasını sağlayın</string>
-    <string name="slack_group_step1_sub">Mika yapılandırmasıyla oluşturulan uygulamalarda değişiklik gerekmez; eski uygulama için Ayrıntılar\'a bakın.</string>
+    <string name="slack_group_step1_sub">Galaxy yapılandırmasıyla oluşturulan uygulamalarda değişiklik gerekmez; eski uygulama için Ayrıntılar\'a bakın.</string>
     <string name="slack_group_old_app">Eski bir uygulamanın @bahsetmeleri alması için: OAuth &amp; Permissions\'a app_mentions:read, Event Subscriptions\'a app_mention ekleyin, ardından Reinstall to Workspace\'e dokunun.</string>
     <string name="slack_group_step2_title">2. Uygulamayı kanala davet edin</string>
-    <string name="slack_group_step2_sub">Kanalda /invite @Mika gönderin (uygulamanızın adıyla).</string>
+    <string name="slack_group_step2_sub">Kanalda /invite @Galaxy gönderin (uygulamanızın adıyla).</string>
     <string name="slack_group_step3_title">3. Uygulamayı etiketleyin</string>
-    <string name="slack_group_step3_sub">Mika’yı @ ile etiketleyip ne istediğinizi yazın. Mika mesajınızın altındaki yazışmada yanıt verir.</string>
+    <string name="slack_group_step3_sub">Galaxy’yi @ ile etiketleyip ne istediğinizi yazın. Galaxy mesajınızın altındaki yazışmada yanıt verir.</string>
 </resources>

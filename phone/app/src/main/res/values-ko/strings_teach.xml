@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="teach_title">Mika에게 가르치기</string>
-    <string name="teach_menu">Mika에게 가르치기</string>
+    <string name="teach_title">Galaxy에게 가르치기</string>
+    <string name="teach_menu">Galaxy에게 가르치기</string>
     <string name="teach_goal_label">배울 일</string>
     <string name="teach_goal_hint">예: 매일 아침 근태 앱에서 출근 체크하기</string>
     <string name="teach_disclosure">시범 시작을 누른 뒤에야 단계가 이 기기에만 저장됩니다. 모델이 설정되어 있으면 기술 초안을 만들 때 목표와 단계의 요약이 그 모델로 전송됩니다. 비밀번호, 인증 코드, 결제 내용은 빠집니다. 모델이 없으면 기기에서만 정리하고 업로드하지 않습니다. 수락하기 전에는 쓰이지 않으며 시험 실행에 성공한 것이 아닙니다.</string>
@@ -22,19 +22,19 @@
     <string name="teach_blocked_task">학습 중이라 이 작업은 시작하지 않았습니다.</string>
     <string name="teach_channel">가르치기</string>
     <string name="teach_sensitive_note">민감한 입력은 저장하지 않았습니다.</string>
-    <string name="teach_notification">Mika가 기기를 조작하고 있지 않습니다.</string>
+    <string name="teach_notification">Galaxy가 기기를 조작하고 있지 않습니다.</string>
     <string name="teach_no_visible">학습 중 막대를 띄울 수 없어 기록을 시작하지 않았습니다. 알림 권한은 필요 없습니다. 접근성 오버레이가 보여야 하고, 거기에서 일시 중지하거나 끝낼 수 있어야 합니다.</string>
     <string name="teach_watch_lost">학습 중 막대가 사라져 시범을 멈췄습니다. 더 이상 기록하지 않습니다.</string>
-    <string name="teach_shelf_expand">Mika에게 가르치기 펼치기</string>
-    <string name="teach_shelf_collapse">Mika에게 가르치기 접기</string>
+    <string name="teach_shelf_expand">Galaxy에게 가르치기 펼치기</string>
+    <string name="teach_shelf_collapse">Galaxy에게 가르치기 접기</string>
     <string name="teach_summarizing">스킬로 정리하는 중…</string>
     <string name="teach_accept">이 스킬 받기</string>
     <string name="teach_retry">다시 정리하기</string>
     <string name="teach_intro_title">한 번만 가르쳐 주면 배워요</string>
-    <string name="teach_intro_body">한 번 해 보이면 Mika가 보고 배워서 다음엔 맡길 수 있어요</string>
+    <string name="teach_intro_body">한 번 해 보이면 Galaxy가 보고 배워서 다음엔 맡길 수 있어요</string>
     <string name="teach_disclosure_short">이 휴대폰에서 일어나는 동작만 봅니다. 비밀번호, 인증번호, 결제 내용은 기록하지 않습니다.</string>
     <string name="teach_summary_ready">정리했어요</string>
-    <string name="teach_summary_head">Mika가 직접 하는 방식으로 정리한 것이며, 조작을 그대로 재생한 것이 아닙니다.</string>
+    <string name="teach_summary_head">Galaxy가 직접 하는 방식으로 정리한 것이며, 조작을 그대로 재생한 것이 아닙니다.</string>
     <string name="teach_folded_n">손으로만 하던 단계 %1$d개를 줄였어요</string>
     <string name="teach_basic_note">이번에는 모델이 연결되지 않아 기기 규칙으로 정리했어요. 모델을 설정하면 더 자세히 이해할 수 있습니다.</string>
     <string name="teach_accepted_title">배웠어요</string>

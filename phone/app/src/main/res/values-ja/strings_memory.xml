@@ -8,7 +8,7 @@
     <string name="memory_preferences">好み</string>
     <string name="memory_procedures">やり方</string>
     <string name="search">検索</string>
-    <string name="memory_unreadable">以前のメモリを読み取れなかったため、脇に置いて、Mika は新しく始めます。</string>
+    <string name="memory_unreadable">以前のメモリを読み取れなかったため、脇に置いて、Galaxy は新しく始めます。</string>
     <string name="memory_memory">メモリ</string>
     <string name="memory_skills">スキル</string>
     <string name="memory_empty">まだ何も覚えていません</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">1 行の説明が必要です</string>
     <string name="skill_missing_section">5 つの項目が必要です: 入口、手順、よくある落とし穴、完了の基準、止めて引き継ぐタイミング</string>
     <string name="skill_too_long">スキルが長すぎます。4000 文字までです</string>
-    <string name="skill_unknown_tool">Mika にないツールが含まれています</string>
+    <string name="skill_unknown_tool">Galaxy にないツールが含まれています</string>
     <string name="memory_manual">あなたが作成</string>
     <string name="date_pattern_md">M月d日</string>
     <string name="memory_said_via">%1$s に %2$s で言ったこと: 「%3$s」</string>
     <string name="memory_said">%1$s に言ったこと: 「%2$s」</string>
-    <string name="memory_inferred">%1$s、あなたの依頼で Mika がまとめたもの:「%2$s」</string>
+    <string name="memory_inferred">%1$s、あなたの依頼で Galaxy がまとめたもの:「%2$s」</string>
     <string name="verify_returned">確認で差し戻されました</string>
     <string name="skills_hide_full">全文を隠す</string>
     <string name="skills_view_full">全文を見る</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">インポート済み</string>
     <string name="skill_builtin_name">同じ名前の組み込みスキルがあります。名前を変えてもう一度試してください。</string>
     <string name="skill_draft_pending">同じ名前の下書きが確認待ちです。先にそちらを処理してください。</string>
-    <string name="skills_teach_sub">スマホで一度やって見せると、Mika がスキルとして覚えます</string>
+    <string name="skills_teach_sub">スマホで一度やって見せると、Galaxy がスキルとして覚えます</string>
 </resources>

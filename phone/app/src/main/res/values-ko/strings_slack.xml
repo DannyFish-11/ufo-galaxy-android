@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Socket Mode로 비공개 Slack DM에서 Mika 제어</string>
+    <string name="slack_entry_subtitle">Socket Mode로 비공개 Slack DM에서 Galaxy 제어</string>
     <string name="slack_entry_unbound">연결 안 됨</string>
     <string name="slack_entry_paused">일시 중지됨</string>
     <string name="slack_entry_connected">연결됨</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">봇 DM 열기</string>
     <string name="slack_waiting_pair">페어링 DM을 기다리는 중…</string>
     <string name="slack_change_tokens">다른 토큰 사용</string>
-    <string name="slack_pair_confirmed_reply">Mika와 페어링되었습니다! 이제 이 Slack DM으로 작업과 이미지를 보낼 수 있습니다.</string>
+    <string name="slack_pair_confirmed_reply">Galaxy와 페어링되었습니다! 이제 이 Slack DM으로 작업과 이미지를 보낼 수 있습니다.</string>
     <string name="slack_pair_success">Slack 앱 페어링 완료</string>
     <string name="slack_status_connected">연결됨</string>
     <string name="slack_status_connected_detail">%1$s에서 비공개 DM을 수신 중입니다.</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">작업</string>
     <string name="slack_send_test">테스트 메시지 보내기</string>
     <string name="slack_sending_test">전송 중…</string>
-    <string name="slack_test_message">Mika 테스트 메시지입니다. Slack 채널이 연결되어 준비되었습니다.</string>
+    <string name="slack_test_message">Galaxy 테스트 메시지입니다. Slack 채널이 연결되어 준비되었습니다.</string>
     <string name="slack_test_sent">테스트 메시지를 보냈습니다</string>
     <string name="slack_test_failed">테스트 메시지 전송 실패</string>
     <string name="slack_unbind">Slack 앱 연결 해제</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">App 및 Bot 토큰</string>
     <string name="slack_pair_step1_title">1. 페어링 코드 복사</string>
     <string name="slack_pair_step2_title">2. Slack DM 열기 및 전송</string>
-    <string name="slack_pair_step2_sub">코드가 자동 복사됩니다. Mika 앱 DM에 붙여넣고 전송하세요.</string>
+    <string name="slack_pair_step2_sub">코드가 자동 복사됩니다. Galaxy 앱 DM에 붙여넣고 전송하세요.</string>
     <string name="slack_open_dm_short">DM 열기</string>
     <string name="slack_cap_text">텍스트 메시지 및 후속 답장</string>
     <string name="slack_cap_images">이미지 및 파일 업로드</string>
     <string name="slack_cap_long_replies">긴 답장 (자동 분할)</string>
     <string name="slack_cap_phone">원격 휴대폰 작업</string>
     <string name="slack_supported">지원됨</string>
-    <string name="slack_footer">비공개 DM: 여기서는 페어링된 내 Slack 계정만 Mika와 대화할 수 있습니다. 「서버 및 그룹」을 켜지 않으면 워크스페이스 채널과 다른 사람은 무시됩니다. 토큰은 휴대폰에 안전하게 저장됩니다.</string>
+    <string name="slack_footer">비공개 DM: 여기서는 페어링된 내 Slack 계정만 Galaxy와 대화할 수 있습니다. 「서버 및 그룹」을 켜지 않으면 워크스페이스 채널과 다른 사람은 무시됩니다. 토큰은 휴대폰에 안전하게 저장됩니다.</string>
     <string name="slack_group_step1_title">1. 앱이 멘션을 받을 수 있게 하기</string>
-    <string name="slack_group_step1_sub">Mika 설정으로 만든 앱은 바꿀 필요가 없어요. 예전 앱은 자세히를 보세요.</string>
+    <string name="slack_group_step1_sub">Galaxy 설정으로 만든 앱은 바꿀 필요가 없어요. 예전 앱은 자세히를 보세요.</string>
     <string name="slack_group_old_app">예전 앱이 @멘션을 받으려면: OAuth &amp; Permissions에 app_mentions:read, Event Subscriptions에 app_mention을 추가하고 Reinstall to Workspace를 누르세요.</string>
     <string name="slack_group_step2_title">2. 앱을 채널에 초대</string>
-    <string name="slack_group_step2_sub">채널에서 /invite @Mika(내 앱 이름)를 보냅니다.</string>
+    <string name="slack_group_step2_sub">채널에서 /invite @Galaxy(내 앱 이름)를 보냅니다.</string>
     <string name="slack_group_step3_title">3. 앱 멘션</string>
-    <string name="slack_group_step3_sub">「@Mika + 할 일」을 보냅니다. Mika는 내 메시지의 스레드에서 답합니다.</string>
+    <string name="slack_group_step3_sub">「@Galaxy + 할 일」을 보냅니다. Galaxy는 내 메시지의 스레드에서 답합니다.</string>
 </resources>

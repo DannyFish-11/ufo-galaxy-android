@@ -18,7 +18,7 @@
     <string name="calls_summary_done">Done</string>
     <string name="calls_summary_unknown">Unknown</string>
     <string name="app_name" translatable="false">Galaxy</string>
-    <string name="a11y_service_description">This system permission lets Mika read and operate what\'s on any screen. Mika uses it only on its own virtual screen to do the tasks you give it, and acts on your main screen only when you hand it a task there.</string>
+    <string name="a11y_service_description">This system permission lets Galaxy read and operate what\'s on any screen. Galaxy uses it only on its own virtual screen to do the tasks you give it, and acts on your main screen only when you hand it a task there.</string>
     <string name="channel_attention">Needs you</string>
     <string name="takeover_title">Needs you</string>
     <string name="takeover_title_reason">Needs you: %1$s</string>
@@ -30,15 +30,15 @@
     <string name="takeover_handed_over_hint">The app is now on your main screen. Tap “Done” when you\'re finished; if you\'ve already done the whole thing yourself, tap “I did it myself”.</string>
     <string name="takeover_web_busy">A website sign-in is open in Settings. Tap “Done” there first, then tap “I’ll handle it”.</string>
     <string name="takeover_move_to_main_failed">Couldn’t move the app to the main screen. Tap “I’ll handle it” to try again.</string>
-    <string name="takeover_move_back_failed">Couldn’t move the app back to Mika’s screen. Try again.</string>
+    <string name="takeover_move_back_failed">Couldn’t move the app back to Galaxy’s screen. Try again.</string>
     <string name="action_take_over">I’ll handle it</string>
     <string name="action_hand_back">Done</string>
     <string name="action_finished_myself">I did it myself</string>
     <string name="action_skip">Skip</string>
     <string name="action_cancel_task">Cancel task</string>
     <string name="input_title">Needs your answer</string>
-    <string name="no_answer_note">If there’s no answer within %1$d min, Mika will go on without one.</string>
-    <string name="input_too_late">Too late: after %1$d min Mika went on without an answer.</string>
+    <string name="no_answer_note">If there’s no answer within %1$d min, Galaxy will go on without one.</string>
+    <string name="input_too_late">Too late: after %1$d min Galaxy went on without an answer.</string>
     <string name="action_approve">Approve</string>
     <string name="action_decline">Decline</string>
     <string name="confirmation_locked_hint">Unlock to see the recipient and content</string>
@@ -143,7 +143,7 @@
     <string name="terminal_close_body">Programs still running will be stopped too.</string>
     <string name="terminal_close_confirm">Close</string>
     <string name="terminal_retry">Open again</string>
-    <string name="terminal_task_running">Mika is working in this workspace too; changes from both sides may interfere.</string>
+    <string name="terminal_task_running">Galaxy is working in this workspace too; changes from both sides may interfere.</string>
     <string name="terminal_copy_all">Copy all</string>
     <string name="terminal_copied">Copied</string>
     <string name="terminal_keyboard">Show keyboard</string>
@@ -197,22 +197,22 @@
     <string name="desk_report_succeeded">Done: %1$s</string>
     <string name="desk_report_failed">Didn\'t work out: %1$s</string>
     <string name="desk_report_cancelled">Cancelled</string>
-    <string name="desk_task_not_started">The task never started. Open Mika and try again.</string>
+    <string name="desk_task_not_started">The task never started. Open Galaxy and try again.</string>
     <string name="sheet_no_matches">No matches</string>
     <string name="drawer_project_new_short">New</string>
     <string name="drawer_project_new_desc">Chats in a project share one set of files: what one chat downloads or creates, the next can pick up right away. Good for things you finish over several sittings.</string>
     <string name="drawer_project_name_example">Project name, e.g. \"Home budget\"</string>
     <!-- Star prompt -->
-    <string name="star_title">Give Mika a star</string>
+    <string name="star_title">Give Galaxy a star</string>
     <string name="star_subtitle">Free and open source — your data stays on your own phone. Thank you for your support.</string>
-    <string name="star_head">Say it, and Mika helps</string>
+    <string name="star_head">Say it, and Galaxy helps</string>
     <string name="star_feat_app">Operate apps</string>
     <string name="star_feat_web">Browse</string>
     <string name="star_feat_code">Run code</string>
     <string name="star_feat_media">Images and video</string>
     <string name="star_feat_call">Make calls</string>
     <string name="star_feat_data">Phone data</string>
-    <string name="star_ask">Your star helps more people find Mika — and keeps us going.</string>
+    <string name="star_ask">Your star helps more people find Galaxy — and keeps us going.</string>
     <string name="star_go_github">Star on GitHub</string>
     <string name="star_done">I already starred it</string>
     <string name="star_later">Maybe later</string>

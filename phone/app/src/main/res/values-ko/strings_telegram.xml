@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Telegram에서 열기</string>
     <string name="telegram_copy_pair_link">링크 복사</string>
     <string name="telegram_pair_failed">페어링에 실패했거나 시간이 초과되었습니다. 다시 시도하세요.</string>
-    <string name="telegram_pair_welcome">Mika와 연결되었습니다! 이제 작업, 질문 또는 이미지를 보낼 수 있습니다.</string>
+    <string name="telegram_pair_welcome">Galaxy와 연결되었습니다! 이제 작업, 질문 또는 이미지를 보낼 수 있습니다.</string>
 
     <string name="telegram_connection">연결</string>
     <string name="telegram_receive">Telegram 메시지 수신</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">페어링된 소유자</string>
     <string name="telegram_test_send">테스트 보내기</string>
     <string name="telegram_open_bot_chat">채팅 열기</string>
-    <string name="telegram_test_message">Mika 테스트 메시지입니다. Telegram 전송이 정상 작동 중입니다.</string>
+    <string name="telegram_test_message">Galaxy 테스트 메시지입니다. Telegram 전송이 정상 작동 중입니다.</string>
     <string name="telegram_test_ok">Telegram으로 테스트 메시지를 보냈습니다</string>
     <string name="telegram_unbind">봇 연결 해제</string>
     <string name="telegram_unbind_confirm">저장된 봇 토큰을 삭제하고 Telegram 계정 연결을 해제할까요? 언제든 다시 페어링할 수 있습니다.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">이미지 보내기 및 받기</string>
     <string name="telegram_cap_long_replies">긴 응답 자동 분할 (4096자 이상)</string>
     <string name="telegram_cap_phone">원격 휴대폰 작업</string>
-    <string name="telegram_footer">개인 채팅: 여기서는 페어링된 내 Telegram 계정만 Mika와 대화할 수 있습니다. 「서버 및 그룹」을 켜지 않으면 그룹 채팅과 다른 사람은 무시됩니다.</string>
+    <string name="telegram_footer">개인 채팅: 여기서는 페어링된 내 Telegram 계정만 Galaxy와 대화할 수 있습니다. 「서버 및 그룹」을 켜지 않으면 그룹 채팅과 다른 사람은 무시됩니다.</string>
 
-    <string name="telegram_notif_title">Mika Telegram 활성</string>
+    <string name="telegram_notif_title">Galaxy Telegram 활성</string>
     <string name="telegram_notif_body">페어링된 Telegram 계정의 비공개 명령 대기 중</string>
     <string name="telegram_turn_off">끄기</string>
     <string name="telegram_image_receive_failed">이미지를 받지 못해 작업을 시작하지 않았습니다. 이미지 수나 크기를 줄여 다시 보내주세요.</string>

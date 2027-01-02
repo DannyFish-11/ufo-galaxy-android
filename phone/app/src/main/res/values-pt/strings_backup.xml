@@ -12,7 +12,7 @@
     <string name="backup_export_failed">Não foi possível salvar o backup.</string>
     <string name="backup_export_too_large">O backup ultrapassa o limite de %1$d MB e não foi salvo. Exclua as conversas ou os miniapps de que você não precisa mais e tente novamente.</string>
     <string name="backup_import_failed">Não foi possível importar este backup.</string>
-    <string name="backup_from_newer_app">Este backup vem de uma versão mais recente do Mika. Atualize o Mika antes de importá-lo.</string>
+    <string name="backup_from_newer_app">Este backup vem de uma versão mais recente do Galaxy. Atualize o Galaxy antes de importá-lo.</string>
     <string name="backup_import_too_large">Este backup ultrapassa o limite de %1$d MB e não pode ser importado.</string>
     <string name="backup_import_confirm_title">Substituir os dados atuais?</string>
     <string name="backup_import_confirm_body">A importação substituirá os dados atuais deste dispositivo pelo conteúdo do backup.</string>
@@ -22,8 +22,8 @@
     <string name="backup_overwrite">Importar e sobrescrever</string>
     <string name="backup_imported_title">Backup restaurado</string>
     <string name="backup_imported_body">%1$d arquivos restaurados.</string>
-    <string name="backup_after_import_body">Reabra o Mika, pareie de novo a depuração sem fio, ative a acessibilidade e, por fim, apague o ZIP de backup.</string>
-    <string name="backup_close_app">Fechar Mika</string>
+    <string name="backup_after_import_body">Reabra o Galaxy, pareie de novo a depuração sem fio, ative a acessibilidade e, por fim, apague o ZIP de backup.</string>
+    <string name="backup_close_app">Fechar Galaxy</string>
     <string name="backup_restart_note">Exporte primeiro, antes de desinstalar: suas chaves de API e contas de canal só podem ser abertas por esta instalação.</string>
     <string name="storage_label">Armazenamento</string>
     <string name="storage_measuring">Calculando…</string>
@@ -41,5 +41,5 @@
     <string name="storage_clear_screens_title">Excluir todas as capturas de execução?</string>
     <string name="storage_clear_screens_body">As telas salvas nos registros de execução serão excluídas. Eventos e resumos continuam.</string>
     <string name="storage_clear_web_title">Limpar dados da web?</string>
-    <string name="storage_clear_web_body">Limpa cookies, dados de sites e cache. Você sai de todos os sites, inclusive os que a Mika usa nas tarefas.</string>
+    <string name="storage_clear_web_body">Limpa cookies, dados de sites e cache. Você sai de todos os sites, inclusive os que o Galaxy usa nas tarefas.</string>
 </resources>

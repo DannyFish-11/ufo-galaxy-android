@@ -245,6 +245,6 @@ class CapsuleCardModelTest {
         assertFalse(plain, "磁贴" in plain)
         val tile = CardCopy.hiddenHint(tile = true)
         assertTrue(tile, "设置 › 悬浮胶囊" in tile)
-        assertTrue(tile, "「Mika 胶囊」磁贴" in tile)
+        assertTrue(tile, "「Galaxy 胶囊」磁贴" in tile)
     }
 }

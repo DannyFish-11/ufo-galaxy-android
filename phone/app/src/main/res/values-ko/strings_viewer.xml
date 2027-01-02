@@ -3,7 +3,7 @@
     <string name="viewer_no_open_app">이 파일을 열 수 있는 앱이 없어요</string>
     <string name="viewer_no_share_app">이 파일을 공유할 수 있는 앱이 없어요</string>
     <string name="viewer_open_elsewhere">다른 앱으로 열기</string>
-    <string name="viewer_unsupported">Mika에서는 이 파일을 볼 수 없어요.</string>
+    <string name="viewer_unsupported">Galaxy에서는 이 파일을 볼 수 없어요.</string>
     <string name="viewer_read_error">이 파일을 읽는 중 문제가 생겼어요.</string>
     <string name="viewer_page">%1$d페이지</string>
     <string name="viewer_truncated">파일이 커서 앞부분만 표시해요.</string>
@@ -18,6 +18,6 @@
     <string name="viewer_copied_part">복사했어요(앞부분만)</string>
     <string name="viewer_copy_failed">너무 커서 복사할 수 없어요</string>
     <string name="viewer_save_to_phone">휴대폰에 저장</string>
-    <string name="viewer_saved_to_phone">Download/Mika에 저장했어요</string>
+    <string name="viewer_saved_to_phone">Download/Galaxy에 저장했어요</string>
     <string name="viewer_save_failed">휴대폰에 저장하지 못했어요</string>
 </resources>

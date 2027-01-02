@@ -58,7 +58,7 @@
       },
     };
 
-    // 每张表的行；_source 有用户、Mika、数据来源三种；有一条备注里是 HTML，必须原样当文字显示
+    // 每张表的行；_source 有用户、Galaxy、数据来源三种；有一条备注里是 HTML，必须原样当文字显示
     var DB = {
       entries: [
         { _id: 1, _created: now - 9 * DAY, _updated: now - 9 * DAY, _source: 'user', amount: 3200, category: 'Food', note: 'Lunch', at: now - 9 * DAY },
@@ -268,8 +268,8 @@
       document.documentElement.lang = 'zh';
       window.mikaStrings = {
         submit: '提交', saved: '已记下', delete: '删除', confirmDelete: '删除？', deleted: '已删除',
-        undo: '撤销这条', undone: '已撤销', empty: '暂无数据', byMika: 'Mika 记的', auto: '自动记的',
-        imported: '导入的', asked: '已派给 Mika', loadFailed: '读不出来', failed: '没成功', chooseFile: '选文件',
+        undo: '撤销这条', undone: '已撤销', empty: '暂无数据', byMika: 'Galaxy 记的', auto: '自动记的',
+        imported: '导入的', asked: '已派给 Galaxy', loadFailed: '读不出来', failed: '没成功', chooseFile: '选文件',
         other: '其他', prevMonth: '上个月', nextMonth: '下个月', done: '完成了', cannotRun: '这台手机不能跑脚本动作',
       };
       var dark = matchMedia('(prefers-color-scheme: dark)').matches;
@@ -413,13 +413,13 @@
         check($('mika-stat[label="Open to-dos"] .mk-stat-value').textContent === '3', 'open to-dos stat refreshed');
       });
     }).then(function () {
-      // 列表里 Mika 记的那行：点标记 → 撤销这条（按行撤销）
+      // 列表里 Galaxy 记的那行：点标记 → 撤销这条（按行撤销）
       var badge = Array.prototype.filter.call(document.querySelectorAll('#list mika-source-badge'), function (b) { return b.getAttribute('source') === 'mika:r42'; })[0];
       check(badge.getAttribute('table') === 'entries' && badge.getAttribute('row') === '3', 'badge knows table and row');
       badge.querySelector('.mk-badge').click();
       badge.querySelector('.mk-link').click();
       return wait(300).then(function () {
-        check(rows() === 5, 'undo removed the Mika row, got ' + rows());
+        check(rows() === 5, 'undo removed the Galaxy row, got ' + rows());
         check(document.getElementById('list').textContent.indexOf('Headphones') < 0, 'Headphones row gone');
       });
     }).then(function () {

@@ -3,7 +3,7 @@
     <string name="dev_deep_links">목표 페이지 바로 열기</string>
     <string name="dev_deep_links_sub">링크로 바로 이동</string>
     <string name="dev_grounding">비전 위치 인식 검증됨</string>
-    <string name="dev_grounding_sub">비전 모델 %1$s이(가) 위치를 정확히 찾는지 테스트했다면 켜세요. 끄면 모델이 표시한 위치를 누르기 전에 Mika가 다른 근거를 더 확인해요.</string>
+    <string name="dev_grounding_sub">비전 모델 %1$s이(가) 위치를 정확히 찾는지 테스트했다면 켜세요. 끄면 모델이 표시한 위치를 누르기 전에 Galaxy가 다른 근거를 더 확인해요.</string>
     <string name="dev_experiments">실험</string>
     <string name="dev_run_log">실행 기록</string>
     <string name="dev_tools">도구</string>

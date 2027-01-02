@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Pengingat Mika</string>
+    <string name="trigger_reminder">Pengingat Galaxy</string>
     <string name="trigger_not_started_body">Tugas terjadwal gagal dimulai. Periksa di halaman Tugas terjadwal dan jalankan lagi.</string>
     <string name="trigger_start_failed">Gagal dimulai</string>
     <string name="trigger_not_started">Tugas terjadwal tidak dimulai</string>
-    <string name="trigger_interrupted_body">Tugas terjadwal terhenti dan hasilnya tidak bisa dipastikan. Periksa dulu apa yang sebenarnya terjadi; Mika tidak akan mengulanginya otomatis.</string>
+    <string name="trigger_interrupted_body">Tugas terjadwal terhenti dan hasilnya tidak bisa dipastikan. Periksa dulu apa yang sebenarnya terjadi; Galaxy tidak akan mengulanginya otomatis.</string>
     <string name="trigger_unconfirmed">Hasil tugas terjadwal perlu diperiksa</string>
     <string name="trigger_alarm_title">Tugas terjadwal memerlukan izin “Alarm &amp; pengingat”</string>
     <string name="trigger_alarm_body">Tanpanya, tugas terjadwal bisa terlambat atau tidak berjalan sama sekali. Ketuk di sini untuk mengaktifkannya.</string>
     <string name="op_failed">Terjadi kesalahan</string>
-    <string name="plans_empty">Belum ada tugas terjadwal\nKetuk + untuk membuatnya, atau bilang ke Mika di obrolan kapan harus mengingatkan Anda atau mengerjakan sesuatu untuk Anda.</string>
+    <string name="plans_empty">Belum ada tugas terjadwal\nKetuk + untuk membuatnya, atau bilang ke Galaxy di obrolan kapan harus mengingatkan Anda atau mengerjakan sesuatu untuk Anda.</string>
     <string name="plans_footer">Kamu juga bisa bilang di chat "setiap hari jam 8…" atau "kabari kalau harganya turun".</string>
     <string name="plans_open_chat">Buka obrolan</string>
     <string name="plans_run_now">Jalankan sekarang</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">Tugas terjadwal baru</string>
     <string name="plans_task_mode">Jalankan tugas</string>
     <string name="plans_reminder_mode">Hanya pengingat</string>
-    <string name="plans_content_task">Apa yang harus dilakukan Mika?</string>
+    <string name="plans_content_task">Apa yang harus dilakukan Galaxy?</string>
     <string name="plans_content_reminder">Teks pengingat</string>
     <string name="plans_repeat_interval">Interval</string>
     <string name="plans_repeat_weekly">Mingguan</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">Saat berubah</string>
     <string name="plans_notify_each">Setiap kali</string>
     <string name="plans_cooldown_minutes">Menit minimum antar-eksekusi (opsional)</string>
-    <string name="plans_when_idle">Tunggu hingga Mika luang</string>
+    <string name="plans_when_idle">Tunggu hingga Galaxy luang</string>
     <string name="plans_execution_window">Hanya jalan pada</string>
     <string name="plans_window_anytime">Kapan saja</string>
     <string name="plans_window_off_peak">Di luar jam sibuk</string>
@@ -114,8 +114,8 @@
         <item quantity="other">%1$d hal perlu diurus</item>
     </plurals>
     <string name="settings_permissions">Izin</string>
-    <string name="perm_intro">Izin sistem yang perlu selalu aktif untuk Mika. Saat asisten bawaan terhubung, Mika mengaktifkan sendiri yang bisa.</string>
-    <string name="perm_group_work">Dibutuhkan Mika untuk bekerja</string>
+    <string name="perm_intro">Izin sistem yang perlu selalu aktif untuk Galaxy. Saat asisten bawaan terhubung, Galaxy mengaktifkan sendiri yang bisa.</string>
+    <string name="perm_group_work">Dibutuhkan Galaxy untuk bekerja</string>
     <string name="perm_group_features">Dipakai fitur</string>
     <string name="perm_a11y_sub">Melihat layar dan mengetuk untuk mengoperasikan ponsel ini</string>
     <string name="perm_notifications">Notifikasi</string>

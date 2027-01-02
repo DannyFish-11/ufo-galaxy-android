@@ -8,7 +8,7 @@
     <string name="memory_preferences">ترجیحات</string>
     <string name="memory_procedures">روش انجام کارها</string>
     <string name="search">جست‌وجو</string>
-    <string name="memory_unreadable">خواندن حافظهٔ قبلی ممکن نشد؛ کنار گذاشته شد و میکا از نو شروع می‌کند.</string>
+    <string name="memory_unreadable">خواندن حافظهٔ قبلی ممکن نشد؛ کنار گذاشته شد و گلکسی از نو شروع می‌کند.</string>
     <string name="memory_memory">حافظه</string>
     <string name="memory_skills">مهارت‌ها</string>
     <string name="memory_empty">هنوز چیزی به خاطر سپرده نشده است</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">به توضیحی یک‌خطی نیاز دارد</string>
     <string name="skill_missing_section">به پنج بخش نیاز دارد: ورود، مراحل، خطاهای رایج، معیار پایان و زمان توقف و واگذاری کار</string>
     <string name="skill_too_long">مهارت بیش از حد طولانی است؛ حداکثر ۴۰۰۰ نویسه</string>
-    <string name="skill_unknown_tool">به ابزارهایی اشاره می‌کند که میکا ندارد</string>
+    <string name="skill_unknown_tool">به ابزارهایی اشاره می‌کند که گلکسی ندارد</string>
     <string name="memory_manual">نوشتهٔ شما</string>
     <string name="date_pattern_md">MMM d</string>
     <string name="memory_said_via">شما در %1$s از طریق %2$s گفتید: «%3$s»</string>
     <string name="memory_said">شما در %1$s گفتید: «%2$s»</string>
-    <string name="memory_inferred">برداشت Mika در %1$s به درخواست شما: «%2$s»</string>
+    <string name="memory_inferred">برداشت Galaxy در %1$s به درخواست شما: «%2$s»</string>
     <string name="verify_returned">بازگردانده‌شده توسط بررسی</string>
     <string name="skills_hide_full">پنهان کردن متن کامل</string>
     <string name="skills_view_full">مشاهدهٔ متن کامل</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">وارد شد</string>
     <string name="skill_builtin_name">یک مهارت داخلی از قبل این نام را دارد. نام را تغییر دهید و دوباره تلاش کنید.</string>
     <string name="skill_draft_pending">پیش‌نویسی با این نام از قبل در انتظار بررسی است. ابتدا به آن رسیدگی کنید.</string>
-    <string name="skills_teach_sub">یک بار روی گوشی انجامش دهید تا Mika آن را به‌عنوان مهارت یاد بگیرد</string>
+    <string name="skills_teach_sub">یک بار روی گوشی انجامش دهید تا Galaxy آن را به‌عنوان مهارت یاد بگیرد</string>
 </resources>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">Образ в звонках</string>
-    <string name="call_persona_none_sub">Mika говорит как обычно</string>
+    <string name="call_persona_none_sub">Galaxy говорит как обычно</string>
     <string name="call_persona_none">Без образа</string>
-    <string name="call_persona_intro">В звонках на китайском Mika может говорить в выбранном вами образе и использовать разрешённые вами личные данные. Работает только в звонках на китайском; звонки на других языках не меняются.</string>
-    <string name="call_persona_honest">Если всерьёз спросят, не робот ли это, Mika честно скажет, что это ИИ.</string>
+    <string name="call_persona_intro">В звонках на китайском Galaxy может говорить в выбранном вами образе и использовать разрешённые вами личные данные. Работает только в звонках на китайском; звонки на других языках не меняются.</string>
+    <string name="call_persona_honest">Если всерьёз спросят, не робот ли это, Galaxy честно скажет, что это ИИ.</string>
     <string name="call_persona_owner_name">Как к вам обращаться</string>
     <string name="call_persona_owner_name_empty">Не задано</string>
-    <string name="call_persona_owner_name_note">Как Mika называет вас в звонках, например фамилия с обращением. {owner} в карточках заменяется этим.</string>
+    <string name="call_persona_owner_name_note">Как Galaxy называет вас в звонках, например фамилия с обращением. {owner} в карточках заменяется этим.</string>
     <string name="call_persona_cards">Карточки образов</string>
     <string name="call_persona_card_add">Новая карточка</string>
     <string name="call_persona_card_edit">Изменить карточку</string>

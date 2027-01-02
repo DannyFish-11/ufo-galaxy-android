@@ -7,10 +7,7 @@
     <string name="chat_greeting_afternoon">下午好</string>
     <string name="chat_greeting_evening">晚上好</string>
     <string name="chat_greeting_night">夜深了</string>
-    <string name="chat_empty_prompt">想让 Mika 做什么？</string>
-    <string name="chat_example_github_star">打开网页 https://github.com/wangzan101/mika，给这个项目点 star</string>
-    <string name="chat_example_follow">打开小红书，搜索博主“王赞不赞”，点击关注，然后加入群聊</string>
-    <string name="chat_example_group_summary">帮我总结微信群聊，Mika内测体验群今天都聊了些啥</string>
+    <string name="chat_empty_prompt">想让 Galaxy 做什么？</string>
     <string name="chat_example_alarms">帮我订明天早上9:40、9:50、10:00 的闹钟</string>
     <string name="chat_example_replace_title">替换当前草稿？</string>
     <string name="chat_example_replace_body">常用任务会替换你已经输入的内容。</string>
@@ -46,7 +43,7 @@
     <string name="chat_paused">已暂停</string>
     <string name="chat_queued">排队中</string>
     <string name="chat_placeholder_busy">补充或改要求…</string>
-    <string name="chat_placeholder_answer">回答 Mika 的问题</string>
+    <string name="chat_placeholder_answer">回答 Galaxy 的问题</string>
     <string name="chat_placeholder_more">继续说点什么…</string>
     <string name="chat_cannot_start">还不能开始任务</string>
     <string name="chat_missing">还缺：%1$s</string>
@@ -167,12 +164,12 @@
     <string name="attach_album">相册</string>
     <string name="attach_files">文件</string>
     <string name="attach_recent">最近的照片</string>
-    <string name="attach_recent_partial">你允许 Mika 访问的照片</string>
+    <string name="attach_recent_partial">你允许 Galaxy 访问的照片</string>
     <string name="attach_all">全部照片</string>
     <string name="attach_more">更多</string>
     <string name="attach_change">更改范围</string>
     <string name="attach_no_photos">还没有照片</string>
-    <string name="attach_need_access">在这里直接选照片，需要允许 Mika 访问照片</string>
+    <string name="attach_need_access">在这里直接选照片，需要允许 Galaxy 访问照片</string>
     <string name="attach_grant">允许访问照片</string>
     <string name="attach_grant_hint">不允许也可以点上面的「相册」，用系统的照片选择器</string>
     <string name="attach_full">一次最多 %1$d 个附件</string>
@@ -193,10 +190,10 @@
     <string name="attach_file_and_more">%1$s 等 %2$d 个文件</string>
     <string name="screen_tag">你此刻的屏幕</string>
     <string name="screen_blocked">没截到：这个页面不允许截图</string>
-    <string name="screen_camera">截当前屏幕发给 Mika</string>
+    <string name="screen_camera">截当前屏幕发给 Galaxy</string>
     <string name="screen_remove">不要这张截图</string>
-    <string name="screen_send">把此刻的屏幕发给 Mika</string>
-    <string name="pip_screen">Mika 的虚拟屏</string>
+    <string name="screen_send">把此刻的屏幕发给 Galaxy</string>
+    <string name="pip_screen">Galaxy 的虚拟屏</string>
     <string name="collapse">收起</string>
     <string name="no_app_for_link">没有能打开这个链接的 App</string>
     <string name="source_none">没有保存这次答复的来源</string>
@@ -226,7 +223,7 @@
     <string name="chat_quote_remove">去掉引用</string>
     <string name="chat_quote_note_hint">写句批注</string>
     <string name="chat_quote_select">引用并批注</string>
-    <string name="chat_quoting_mika">引用 Mika:%1$s</string>
+    <string name="chat_quoting_mika">引用 Galaxy:%1$s</string>
     <string name="chat_quoting_you">引用你的话：%1$s</string>
     <string name="chat_edit_message">编辑消息</string>
     <string name="chat_withdraw_message">撤回消息</string>
@@ -260,13 +257,8 @@
     <plurals name="drawer_archive_many_skipped">
         <item quantity="other">%1$d 个未归档</item>
     </plurals>
-    <string name="chat_example_github_star_title">给 GitHub 项目点 star</string>
-    <string name="chat_example_follow_title">关注小红书博主</string>
-    <string name="chat_example_group_summary_title">总结微信群聊</string>
     <string name="chat_example_alarms_title">订几个闹钟</string>
-    <string name="chat_example_pdf_title">整理 PDF 摘要</string>
     <string name="chat_example_schedule_title">设置定时提醒</string>
-    <string name="chat_example_pdf">把发来的 PDF 整理成一段摘要</string>
     <string name="chat_example_schedule">每天早上 8 点提醒我查今天的天气</string>
     <string name="saved_task_save">存为常用任务</string>
     <string name="task_field_add">每次要填的空</string>
@@ -286,7 +278,7 @@
     <string name="chat_stop_reading">停止朗读</string>
     <string name="plus_clipboard">剪贴板</string>
     <string name="plus_sub_teach">做一遍，让它学会</string>
-    <string name="plus_skills_empty">还没有个人技能。Mika 从做成的任务里学会的技能会出现在这里。</string>
+    <string name="plus_skills_empty">还没有个人技能。Galaxy 从做成的任务里学会的技能会出现在这里。</string>
     <string name="plus_clipboard_empty">剪贴板里没有可粘贴的文字</string>
     <string name="plus_skill_directive">用「%1$s」技能：</string>
     <string name="drawer_calls">AI 电话</string>
@@ -301,8 +293,6 @@
     <string name="chat_idea_screenshot">找出相册里最近的截图</string>
     <string name="chat_idea_meeting">明天下午三点加个会议日程</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">把 Mika 分享给朋友</string>
-    <string name="chat_example_share">把 Mika 的项目链接 https://github.com/wangzan101/mika 分享给一个朋友，告诉他 Mika 能帮人操作手机</string>
     <string name="chat_video">视频</string>
     <string name="chat_video_play">播放</string>
     <string name="chat_editing_message">正在编辑消息</string>
@@ -319,7 +309,7 @@
     <string name="recommendations_edit_list">编辑</string>
     <string name="drawer_nav_drag_hint">长按拖动排序</string>
     <string name="drawer_update">更新</string>
-    <string name="plus_no_attach">这台手机不能发图片和文件（Mika 处理文件的运行环境只支持 64 位 ARM 手机）。</string>
+    <string name="plus_no_attach">这台手机不能发图片和文件（Galaxy 处理文件的运行环境只支持 64 位 ARM 手机）。</string>
     <string name="chat_source_mcp">电脑交来</string>
     <string name="chat_source_via">经 %1$s</string>
     <string name="chat_source_channel">渠道发来</string>

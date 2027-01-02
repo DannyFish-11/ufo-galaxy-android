@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">Modelo de decisión · Jev</string>
     <string name="jev_enabled">Usar el modelo de decisión</string>
-    <string name="jev_privacy">Al activarlo, tu solicitud y la conversación reciente se envían a este proveedor. Si falla, Mika vuelve al modelo actual.</string>
+    <string name="jev_privacy">Al activarlo, tu solicitud y la conversación reciente se envían a este proveedor. Si falla, Galaxy vuelve al modelo actual.</string>
     <string name="jev_provider">Proveedor</string>
     <string name="jev_endpoint">Endpoint</string>
     <string name="jev_model">ID del modelo</string>

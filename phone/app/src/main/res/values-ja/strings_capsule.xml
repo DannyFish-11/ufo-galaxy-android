@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="card_approve_once">今回だけ許可</string>
-    <string name="card_see_process">Mika に戻って全体の流れを見る</string>
-    <string name="card_back_to_mika">Mika に戻る</string>
+    <string name="card_see_process">Galaxy に戻って全体の流れを見る</string>
+    <string name="card_back_to_mika">Galaxy に戻る</string>
     <string name="card_continue_last">前回のチャットを続ける</string>
     <string name="card_screen">バックグラウンドの画面。タップで拡大</string>
     <string name="card_screen_label">バックグラウンド</string>
     <string name="card_zoomed">拡大したバックグラウンドの画面。タップで閉じる</string>
-    <string name="card_zoom_hint">Mika はバックグラウンドで作業中 · タップで閉じる</string>
+    <string name="card_zoom_hint">Galaxy はバックグラウンドで作業中 · タップで閉じる</string>
     <string name="card_continuing">「%1$s」を続ける</string>
     <string name="card_queued_ahead">先に別の引き継ぎを済ませてから、こちらをお願いします</string>
-    <string name="card_hint_answer">Mika に答える…</string>
+    <string name="card_hint_answer">Galaxy に答える…</string>
     <string name="card_hint_continue">会話を続ける…</string>
     <plurals name="capsule_behind">
         <item quantity="other">このあと、あと %1$d 件が待っています</item>
@@ -25,8 +25,8 @@
     <string name="capsule_expand">このタスクを開く</string>
     <string name="capsule_swap_side">反対側に移動</string>
     <string name="capsule_desc_needs">%1$s、タップして対応</string>
-    <string name="capsule_desc_running">Mika が作業中: %1$s、タップで詳細</string>
-    <string name="capsule_desc_other">Mika: %1$s、タップで詳細</string>
+    <string name="capsule_desc_running">Galaxy が作業中: %1$s、タップで詳細</string>
+    <string name="capsule_desc_other">Galaxy: %1$s、タップで詳細</string>
     <string name="capsule_then_tap_right">終わったら右側をタップ</string>
     <string name="capsule_need_of_total">%1$d 件が対応待ち · 全部で %2$d 件</string>
     <string name="capsule_of_total">%1$s · 全部で %2$d 件</string>
@@ -35,7 +35,7 @@
     <string name="capsule_needs_you">対応が必要: %1$s</string>
     <string name="capsule_handle_it">確認する</string>
     <string name="capsule_needs_ok">許可が必要: %1$s</string>
-    <string name="capsule_asks">Mika からの質問: %1$s</string>
+    <string name="capsule_asks">Galaxy からの質問: %1$s</string>
     <string name="capsule_hold_why">保留中: %1$s</string>
     <string name="capsule_you_handle">あなたの番です</string>
     <string name="capsule_thinking">次の一手を考え中</string>
@@ -64,5 +64,5 @@
     <string name="region_capture_frozen">画面を固定しました</string>
     <string name="region_capture_rotated">画面が回転したため、範囲の切り取りを取り消しました</string>
     <string name="capsule_look_group">見た目</string>
-    <string name="capsule_assistant_group">カプセルなしで Mika を呼び出す</string>
+    <string name="capsule_assistant_group">カプセルなしで Galaxy を呼び出す</string>
 </resources>

@@ -17,7 +17,7 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 用户只说了一句(「帮我做个记账的」)时,用 `ask_user` 问清最影响做法的一两点,用户已经说清的不再问:
 
 1. **记什么、看什么**:每条记录有哪些字段(金额、分类、日期、备注…),想看什么汇总或图。
-2. **数据从哪来**:用户自己在界面上记、在对话里让 Mika 记,还是自动记(定时去网页或 App 看、某个 App 的通知到了就记)。自动记的才写数据来源。
+2. **数据从哪来**:用户自己在界面上记、在对话里让 Galaxy 记,还是自动记(定时去网页或 App 看、某个 App 的通知到了就记)。自动记的才写数据来源。
 
 问清就做,不要把整份清单念给用户确认。
 
@@ -27,10 +27,10 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 
 - schema:写 1。
 - name:给人看的短名字。description:一句话给人看。
-- forMika:给 Mika 看的一两句「什么时候用、用哪个动作」,会进开局索引,只显示前 60 字,要紧的写前面;有金额时写明是哪种货币(如「金额单位是元」)。
+- forMika:给 Galaxy 看的一两句「什么时候用、用哪个动作」,会进开局索引,只显示前 60 字,要紧的写前面;有金额时写明是哪种货币(如「金额单位是元」)。
 - tables:表名 → `{"columns": {列名 → 列声明}}`。表名、列名以小写字母开头,只用小写字母、数字、下划线,最长 40。每张表自动有 _id、_created、_updated(毫秒)和 _source(谁写的),不要自己声明。
 - 列声明:type 必填;required(必填,默认否);default(缺省值,time 可写 "now",date 可写 "today");values(enum 的可选值,必填);ref(ref 列指向本应用的哪张表)。
-- actions:动作名 → 动作声明(动作名同样的名字规则)。写数据只经动作:界面、Mika、数据来源、脚本都一样。
+- actions:动作名 → 动作声明(动作名同样的名字规则)。写数据只经动作:界面、Galaxy、数据来源、脚本都一样。
 - feeds:数据来源(没有就不写)。
 - uses:用到的额外能力(没有就不写)。
 - ui:界面入口,默认 ui/index.html。lib:组件库版本,默认 1,不用写。
@@ -61,21 +61,21 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 | delete | 按 _id 删一行 | table |
 | query | 按条件取行 | table、filters、orderBy、limit(1 到 1000) |
 | aggregate | 分组汇总 | table、groupBy、count: true、sum / avg / min / max(列名列表)、filters;输出列叫 count、sum_<列>、avg_<列>… |
-| ask_mika | 把 goal 派给 Mika 当一个用户在场的任务 | goal、params;uses 要有 task |
+| ask_mika | 把 goal 派给 Galaxy 当一个用户在场的任务 | goal、params;uses 要有 task |
 | ai | 调一次轻量模型 | prompt、params;then 可选:模型回的 JSON 当参数交给这个写动作;uses 要有 ai |
 | script | 在沙箱里跑包里的一个 Python 脚本 | file、inputs、writes;uses 要有 script |
 
 - filters:参数名 → "<列> <比较符>",比较符是 = != < <= > >= like,如 `"from": "at >="`;调用时给了哪个参数就加哪个条件。时间列的界只给日期时比较符照字面、按那一整天算:< 是那天之前,<= 到那天结束,> 是那天之后,>= 从那天 0 点起;所以「到某天」要含那天就写 <=(`"to": "at <="`)。orderBy 写 "<列>" 或 "<列> desc"。
 - goal、prompt 里用 {{参数名}} 填这次调用的参数。**每个 {{名字}} 都必须写进这个动作的 params**,否则存不进去。模板只填值,不能拼 SQL。
-- ask_mika 是给界面上的按钮(mika-ask)用的:Mika 自己调它会被拒,该办的事直接办。goal 里写清去哪看、看完用 `miniapp_run` 调哪个写动作、参数怎么填。
+- ask_mika 是给界面上的按钮(mika-ask)用的:Galaxy 自己调它会被拒,该办的事直接办。goal 里写清去哪看、看完用 `miniapp_run` 调哪个写动作、参数怎么填。
 - ai 有 then 时,prompt 要求模型只回一个 JSON 对象,键就是那个写动作的参数。
 - script:file 是包里 scripts/ 下的 Python 文件,随 files 一起存。inputs 是名字 → 只读 SQL,先跑好连同调用参数写成一个 JSON 文件,路径是脚本的第一个参数,内容是 {"params": …, "inputs": {名字: {"columns": […], "rows": […]}}}。脚本不碰数据库,只在标准输出最后一行打 {"writes": [{"action": 写动作, "params": {…}}], "message": "一句说明"};writes 里只能出现动作声明的 writes 里列出的写动作,整次是一批,限时 60 秒。inputs 里的 money 是分,写回去的参数要换回主单位。界面上的按钮用 <mika-run>:没有沙箱的手机跑不了脚本,它会自动置灰并写明原因,自己写的按钮做不到。
 
 ### 数据来源(feeds)
 
-每条:id(名字规则)、title、on(下面三种恰好写一种)、then(经哪个写动作写入)、fill(固定填的参数,可选;键要是 then 动作收的列,不写 _created 这类内部列;通知类的值还要转换得成:类别得在 enum 的 values 里,金额得是数字,改、删的 _id 得是整数行号。不能被正则或模型覆盖的坏值在保存时报错,其余在实际写入时检查)。装上时都是关着的,**只有用户能打开**:打开小应用,菜单里点「数据来源」,逐条打开;通知类还要在那里给 Mika 通知使用权(那一页有按钮),也可以选记哪些应用的通知。你打不开,用什么工具、去系统设置、点屏幕都不行,别去试;用户要开时,告诉他去哪点。
+每条:id(名字规则)、title、on(下面三种恰好写一种)、then(经哪个写动作写入)、fill(固定填的参数,可选;键要是 then 动作收的列,不写 _created 这类内部列;通知类的值还要转换得成:类别得在 enum 的 values 里,金额得是数字,改、删的 _id 得是整数行号。不能被正则或模型覆盖的坏值在保存时报错,其余在实际写入时检查)。装上时都是关着的,**只有用户能打开**:打开小应用,菜单里点「数据来源」,逐条打开;通知类还要在那里给 Galaxy 通知使用权(那一页有按钮),也可以选记哪些应用的通知。你打不开,用什么工具、去系统设置、点屏幕都不行,别去试;用户要开时,告诉他去哪点。
 
-1. **定时**:`"on": {"schedule": {"dailyAt": ["09:00", "21:00"]}}`(可加 weekdays,1 到 7 是周一到周日)或 `{"schedule": {"everyMinutes": 60}}`(至少 15)。goal 必填:无人在场的 Mika 去办的事(打开哪个网页或 App 看什么),取到后它经 then 写入。
+1. **定时**:`"on": {"schedule": {"dailyAt": ["09:00", "21:00"]}}`(可加 weekdays,1 到 7 是周一到周日)或 `{"schedule": {"everyMinutes": 60}}`(至少 15)。goal 必填:无人在场的 Galaxy 去办的事(打开哪个网页或 App 看什么),取到后它经 then 写入。
 2. **网页条件**:`"on": {"webCheck": {"condition": "打开某网页看是否有货", "everyMinutes": 60}}`(至少 15)。condition 是只读检查,满足时才去办 goal;goal 必填。
 3. **通知**:`"on": {"notification": {"apps": [], "match": "正则"}}`。正则的命名组 (?<列名>…) 直接当写动作的参数(金额取到的是主单位);apps 留空,用户装好后自己选。写 "ai": true 时,正则没取到的列(必填、选填都算,有缺省值的不算)由轻量模型从通知原文补,uses 要有 ai;必填的齐了、模型没补上的照样写,那几列空着。通知正文是外来文字,只当参数值。then 动作的每个必填参数(insert 必填又没缺省值的列,update、delete 的 _id)都要有来处:fill 写了、正则命名组取得到,或写了 "ai": true(后两种只对动作收的列),否则保存时报错。通知只能改、删 fill 里固定的那一行;要每条通知记一笔,接 insert。
 
@@ -84,7 +84,7 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 - ai:ai 动作、通知的 ai 补取。
 - task:ask_mika 动作。
 - script:script 动作。
-- net:页面自己发 https 请求。外面的数据优先写数据来源,由 Mika 去取;只有页面本身确实要调某个 https 接口时才声明。
+- net:页面自己发 https 请求。外面的数据优先写数据来源,由 Galaxy 去取;只有页面本身确实要调某个 https 接口时才声明。
 
 导入别人的小应用时,用户会逐项看到这些能力,用不到的别写。
 
@@ -108,8 +108,8 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 </html>
 ```
 
-- **页面默认不能联网**:只加载得到两个地址,包里自己的文件(https://app.mika.local/)和组件库(https://lib.mika.local/1/ 下的 mika-ui.js、mika-ui.css);别的地址的请求(fetch、CDN、网络图片和字体)一律被拦。页面里的链接点了会交给系统浏览器打开。外面的数据优先写数据来源,让 Mika 去取;页面本身确实要调某个 https 接口时才在 uses 里声明 net,声明后页面能发 https 请求,导入时用户会看到这一项。
-- 颜色、字体、圆角、深浅色跟随 Mika 的主题,不要自己写配色;要排版时少量 CSS 写在页面里,颜色用 var(--mika-fg)、var(--mika-accent) 这类变量。组件里的固定文字由 Mika 按用户的语言给;页面上自己写的标题、标签用用户的语言。
+- **页面默认不能联网**:只加载得到两个地址,包里自己的文件(https://app.mika.local/)和组件库(https://lib.mika.local/1/ 下的 mika-ui.js、mika-ui.css);别的地址的请求(fetch、CDN、网络图片和字体)一律被拦。页面里的链接点了会交给系统浏览器打开。外面的数据优先写数据来源,让 Galaxy 去取;页面本身确实要调某个 https 接口时才在 uses 里声明 net,声明后页面能发 https 请求,导入时用户会看到这一项。
+- 颜色、字体、圆角、深浅色跟随 Galaxy 的主题,不要自己写配色;要排版时少量 CSS 写在页面里,颜色用 var(--mika-fg)、var(--mika-accent) 这类变量。组件里的固定文字由 Galaxy 按用户的语言给;页面上自己写的标题、标签用用户的语言。
 - 组件的 query 是原始只读 SQL,看到的是库里存的值:**money 列是分**,要显示主单位就在 SQL 里写 amount / 100.0;time 是毫秒。用 action 取的声明动作给的已经是主单位。**组件自己从不换算金额**:mika-list、mika-stat、mika-chart、mika-calendar 显示的就是查询给的数;mika-form 里填的金额是主单位,原样交给写动作。
 - 列表的 query 带上 _id 和 _source:删除和来源标记靠它们。来源标记的「撤销这条」要知道行在哪张表:按 action、delete 动作的表,都没有时按 SQL 最外层 FROM 的表。
 - 组件在数据变了以后自己刷新,不用写刷新代码。组件够用就不写脚本;实在要写,只用下面的 mika 接口,写短。
@@ -125,9 +125,9 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 | <mika-checklist> | table="表";done="bool 列";label="列";update="更新动作" | 打勾清单,列出整张表,没做完的在前;勾选经 update 动作改 done 列(update 的 params 要有 done 列) |
 | <mika-calendar> | query="SQL";date="列";label="列" | 按日期列显示的月历,date 列可以是 date 或 time |
 | <mika-empty> | text="文字" | 一句空状态提示 |
-| <mika-ask> | action="ask_mika 动作";params='JSON 对象' | 「派 Mika 去办」按钮,带 Mika 标记,文字是动作的 title;没有参数写 params="{}" |
+| <mika-ask> | action="ask_mika 动作";params='JSON 对象' | 「派 Galaxy 去办」按钮,带 Galaxy 标记,文字是动作的 title;没有参数写 params="{}" |
 | <mika-run> | action="script 动作";params='JSON 对象' | 跑这个脚本动作的按钮,文字是动作的 title,跑完提示脚本给的 message;这台手机没有沙箱时置灰并写明原因;只认 script 动作,别的种类会报错 |
-| <mika-source-badge> | source="…";batch="撤销编号",或 table="表" row="_id" | 行的来源标记(「Mika 记的」「自动记的」)和「撤销这条」(撤销插入这一行的那一批);source 是 user 时不显示;列表、清单已自带 |
+| <mika-source-badge> | source="…";batch="撤销编号",或 table="表" row="_id" | 行的来源标记(「Galaxy 记的」「自动记的」)和「撤销这条」(撤销插入这一行的那一批);source 是 user 时不显示;列表、清单已自带 |
 
 ### 桥:页面里的 mika
 
@@ -146,7 +146,7 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 
 `miniapp_save` 不带 id:manifest 给整份,files 里每个文件给 content(至少界面入口),note 写一句这次做了什么。files 里不放 app.json,清单只经 manifest 给。存之前运行时会检查清单、在看不见的页面里试跑界面;有问题逐条返回、什么都不存,照原文改了再存。
 
-结果 ok 才算做好,回答下面会出现小应用卡片。告诉用户叫什么、怎么用;有数据来源的,照结果里的 feedsOff 告诉用户去哪打开(打开小应用 → 菜单 →「数据来源」;通知类还要给 Mika 通知使用权),别自己去开。这个对话会成为它的修改对话。
+结果 ok 才算做好,回答下面会出现小应用卡片。告诉用户叫什么、怎么用;有数据来源的,照结果里的 feedsOff 告诉用户去哪打开(打开小应用 → 菜单 →「数据来源」;通知类还要给 Galaxy 通知使用权),别自己去开。这个对话会成为它的修改对话。
 
 ## 改的时候
 
@@ -173,7 +173,7 @@ terms: ["小应用", "小工具", "账本", "清单", "追踪", "打卡", "记�
 每份都是一次新建用的 `miniapp_save` 完整参数(manifest + files + note),用 `skill_read` 带 file_path 读。做之前先读和要做的最像的那份,照着写。
 
 - examples/ledger.json:账本。一张表、记一笔 / 删除 / 汇总三个动作、银行扣款通知自动记账;界面是本月花销数字、记账表单、分类饼图、明细列表。
-- examples/price-watch.json:价格盯梢。两张表用 ref 关联、查询和汇总动作、每天定时派 Mika 去看现价、「现在去看」按钮(ask_mika);界面有带现价的商品列表、折线和柱状图。
+- examples/price-watch.json:价格盯梢。两张表用 ref 关联、查询和汇总动作、每天定时派 Galaxy 去看现价、「现在去看」按钮(ask_mika);界面有带现价的商品列表、折线和柱状图。
 - examples/parcel-codes.json:取件码面板。快递通知自动记取件码(正则取码,ai 补取件地点)、只许改 picked 的「取了」动作;界面是待取数、打勾清单和手动补记的表单。
 
 ## 容易出错的地方

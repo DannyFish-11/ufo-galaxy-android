@@ -96,7 +96,7 @@
     <string name="timeline_exported">Записи расхода сохранены</string>
     <string name="timeline_export_failed">Не удалось экспортировать записи расхода. Проверьте, что запись доступна, а в место назначения можно записывать.</string>
     <string name="timeline_export_run">Экспортировать запись запуска</string>
-    <string name="timeline_export_run_hint">Упаковать шаги этого запуска (конфиденциальные данные скрыты), недавние предупреждения Mika и записи о сбоях в zip и поделиться. Снимки экрана не включаются.</string>
+    <string name="timeline_export_run_hint">Упаковать шаги этого запуска (конфиденциальные данные скрыты), недавние предупреждения Galaxy и записи о сбоях в zip и поделиться. Снимки экрана не включаются.</string>
     <string name="timeline_export_run_failed">Не удалось экспортировать запись запуска. Возможно, она уже удалена.</string>
     <string name="timeline_running">Выполняется</string>
     <string name="timeline_step_limit">Шаги</string>

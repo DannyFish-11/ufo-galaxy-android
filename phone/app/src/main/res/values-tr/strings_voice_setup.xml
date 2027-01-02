@@ -22,7 +22,7 @@
     <string name="voice_try_stt">Bir cümle söyleyin</string>
     <string name="voice_try_tts">Dinle</string>
     <string name="voice_try_realtime">Bağlan</string>
-    <string name="voice_try_sample">Merhaba, ben Mika. Bu bir ses testidir.</string>
+    <string name="voice_try_sample">Merhaba, ben Galaxy. Bu bir ses testidir.</string>
     <string name="voice_choices_label">Seç</string>
     <string name="voice_more_label">Diğer seçenekler</string>
     <string name="voice_more_services">Başka bir ses hizmeti bağla</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">Varsayılan</string>
     <string name="voice_tts_engine">TTS motoru</string>
     <string name="voice_engine_default">Sistem varsayılanı</string>
-    <string name="realtime_lead">Mika ile konuşun ve istediğiniz an sözünü kesin. Yapay zekâ telefon aramaları kendi seçimini yapmadıkça aynı seçimi kullanır.</string>
+    <string name="realtime_lead">Galaxy ile konuşun ve istediğiniz an sözünü kesin. Yapay zekâ telefon aramaları kendi seçimini yapmadıkça aynı seçimi kullanır.</string>
     <string name="realtime_empty">Henüz sesli arama modeli yok</string>
     <string name="realtime_empty_note">Aşağıdan birini seçin veya arama destekleyen bir ses hizmeti bağlayın.</string>
     <string name="realtime_also_used">Bu seçimi kullananlar</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">Arama sesi</string>
     <string name="calls_voice_shared_note">Bu ses tonu sohbetteki sesli aramalarla ortaktır.</string>
     <string name="calls_audio_title">Telefon araması sesi</string>
-    <string name="calls_audio_lead">Mika\'nın telefon görüşmesinde nasıl duyup konuştuğu. Telefonlar farklıdır, bu telefonda çalışan yolu seçin.</string>
-    <string name="calls_audio_direct_note">Mika arama sesini doğrudan çalar ve kaydeder. Çoğu telefonda çalışır.</string>
-    <string name="calls_audio_redirect_note">Arama sesini hoparlör ve mikrofon üzerinden aktarır. Karşı taraf Mika\'yı duyamıyorsa bunu deneyin.</string>
+    <string name="calls_audio_lead">Galaxy\'nin telefon görüşmesinde nasıl duyup konuştuğu. Telefonlar farklıdır, bu telefonda çalışan yolu seçin.</string>
+    <string name="calls_audio_direct_note">Galaxy arama sesini doğrudan çalar ve kaydeder. Çoğu telefonda çalışır.</string>
+    <string name="calls_audio_redirect_note">Arama sesini hoparlör ve mikrofon üzerinden aktarır. Karşı taraf Galaxy\'yi duyamıyorsa bunu deneyin.</string>
     <string name="voice_audition">%1$s sesini dinle</string>
-    <string name="voice_fallback_footer_stt">Sesle giriş hız sınırına takılırsa, hizmet aşırı yüklüyse ya da zamanında yanıt vermezse Mika aynı kaydı sırayla bir sonraki modele gönderir. Yalnızca konuşmanız bittikten sonra yazıya döken modeller yedek olabilir.</string>
-    <string name="voice_fallback_footer_tts">Sesli okuma hız sınırına takılırsa, hizmet aşırı yüklüyse ya da zamanında yanıt vermezse Mika oynatma başlamadan önce sırayla bir sonraki modeli dener. Yedekler kendi varsayılan seslerini kullanır.</string>
+    <string name="voice_fallback_footer_stt">Sesle giriş hız sınırına takılırsa, hizmet aşırı yüklüyse ya da zamanında yanıt vermezse Galaxy aynı kaydı sırayla bir sonraki modele gönderir. Yalnızca konuşmanız bittikten sonra yazıya döken modeller yedek olabilir.</string>
+    <string name="voice_fallback_footer_tts">Sesli okuma hız sınırına takılırsa, hizmet aşırı yüklüyse ya da zamanında yanıt vermezse Galaxy oynatma başlamadan önce sırayla bir sonraki modeli dener. Yedekler kendi varsayılan seslerini kullanır.</string>
     <string name="voice_fallback_pick_title">%1$s için yedek</string>
     <string name="voice_fallback_none">Henüz yedek olabilecek başka bir model yok</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

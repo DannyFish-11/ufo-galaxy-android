@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Lembrete do Mika</string>
+    <string name="trigger_reminder">Lembrete do Galaxy</string>
     <string name="trigger_not_started_body">Uma tarefa agendada não pôde ser iniciada. Verifique na página de Tarefas agendadas e execute de novo.</string>
     <string name="trigger_start_failed">Falha ao iniciar</string>
     <string name="trigger_not_started">A tarefa agendada não foi iniciada</string>
-    <string name="trigger_interrupted_body">Uma tarefa agendada foi interrompida e não é possível confirmar o resultado. Verifique primeiro o que realmente aconteceu; o Mika não vai repeti-la automaticamente.</string>
+    <string name="trigger_interrupted_body">Uma tarefa agendada foi interrompida e não é possível confirmar o resultado. Verifique primeiro o que realmente aconteceu; o Galaxy não vai repeti-la automaticamente.</string>
     <string name="trigger_unconfirmed">O resultado da tarefa agendada precisa ser verificado</string>
     <string name="trigger_alarm_title">As tarefas agendadas precisam da permissão “Alarmes e lembretes”</string>
     <string name="trigger_alarm_body">Sem ela, as tarefas agendadas podem atrasar ou não rodar. Toque aqui para ativá-la.</string>
     <string name="op_failed">Algo deu errado</string>
-    <string name="plans_empty">Nenhuma tarefa agendada ainda\nToque em + para criar uma, ou diga ao Mika em uma conversa quando lembrar você ou fazer algo por você.</string>
+    <string name="plans_empty">Nenhuma tarefa agendada ainda\nToque em + para criar uma, ou diga ao Galaxy em uma conversa quando lembrar você ou fazer algo por você.</string>
     <string name="plans_footer">Você também pode dizer num chat “todo dia às 8…” ou “me avise quando o preço cair”.</string>
     <string name="plans_open_chat">Abrir conversa</string>
     <string name="plans_run_now">Executar agora</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">Nova tarefa agendada</string>
     <string name="plans_task_mode">Executar tarefa</string>
     <string name="plans_reminder_mode">Só lembrete</string>
-    <string name="plans_content_task">O que o Mika deve fazer?</string>
+    <string name="plans_content_task">O que o Galaxy deve fazer?</string>
     <string name="plans_content_reminder">Texto do lembrete</string>
     <string name="plans_repeat_interval">Intervalo</string>
     <string name="plans_repeat_weekly">Semanal</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">Ao mudar</string>
     <string name="plans_notify_each">Sempre</string>
     <string name="plans_cooldown_minutes">Minutos mínimos entre execuções (opcional)</string>
-    <string name="plans_when_idle">Aguardar Mika ficar livre</string>
+    <string name="plans_when_idle">Aguardar Galaxy ficar livre</string>
     <string name="plans_execution_window">Rodar só durante</string>
     <string name="plans_window_anytime">A qualquer momento</string>
     <string name="plans_window_off_peak">Fora do horário de pico</string>
@@ -118,8 +118,8 @@
         <item quantity="other">%1$d itens para resolver</item>
     </plurals>
     <string name="settings_permissions">Permissões</string>
-    <string name="perm_intro">Permissões do sistema que o Mika precisa manter ativas. Com o assistente integrado conectado, o Mika ativa sozinho as que puder.</string>
-    <string name="perm_group_work">O Mika precisa delas para trabalhar</string>
+    <string name="perm_intro">Permissões do sistema que o Galaxy precisa manter ativas. Com o assistente integrado conectado, o Galaxy ativa sozinho as que puder.</string>
+    <string name="perm_group_work">O Galaxy precisa delas para trabalhar</string>
     <string name="perm_group_features">Usadas por recursos</string>
     <string name="perm_a11y_sub">Ver a tela e tocar para operar este telefone</string>
     <string name="perm_notifications">Notificações</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">Mika 브라우저에서 로그인한 다음 “완료”를 누르세요</string>
-    <string name="web_takeover_waiting">Mika가 기다리고 있어요: %1$s</string>
+    <string name="web_takeover_login">Galaxy 브라우저에서 로그인한 다음 “완료”를 누르세요</string>
+    <string name="web_takeover_waiting">Galaxy가 기다리고 있어요: %1$s</string>
     <string name="web_reason_security">보안 확인</string>
     <string name="kept_notif_title">웹페이지가 백그라운드에서 실행 중</string>
     <string name="kept_row_detail">%1$s · %2$s 후 닫힘</string>
@@ -16,7 +16,7 @@
     <string name="kept_reason_crashed">페이지가 비정상 종료됐어요</string>
     <string name="kept_reason_user">직접 닫았어요</string>
     <string name="kept_reason_replaced">다른 페이지가 유지됐어요</string>
-    <string name="kept_reason_app_exit">Mika가 종료됐어요</string>
+    <string name="kept_reason_app_exit">Galaxy가 종료됐어요</string>
     <string name="kept_chat_sub">웹페이지 1개가 백그라운드에서 실행 중</string>
     <string name="kept_capsule">백그라운드 페이지 실행 중</string>
     <string name="kept_card_title">백그라운드 페이지</string>

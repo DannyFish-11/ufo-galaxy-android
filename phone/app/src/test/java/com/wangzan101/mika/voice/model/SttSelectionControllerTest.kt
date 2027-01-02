@@ -52,7 +52,7 @@ internal class FakeVoiceProviderAccountSource(
     override fun activeApiKey(id: String): String? = "provider-test-key"
     override fun hasKey(id: String): Boolean = true
     override fun keyRevision(id: String): Long = 0L
-    override fun headers(provider: Provider): Map<String, String> = mapOf("User-Agent" to "Mika/test")
+    override fun headers(provider: Provider): Map<String, String> = mapOf("User-Agent" to "Galaxy/test")
 }
 
 internal class FakeVoiceOwnedAccountSource : VoiceOwnedAccountSource {

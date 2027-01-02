@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">Поиск в интернете</string>
-    <string name="web_search_sub">Mika сможет искать в интернете</string>
+    <string name="web_search_sub">Galaxy сможет искать в интернете</string>
     <string name="web_search_sub_google">Встроенный поиск основной модели Gemini</string>
     <string name="web_search_sub_you">100 бесплатных запросов в день без ключа</string>
     <string name="web_search_sub_key">Нужен ключ API</string>

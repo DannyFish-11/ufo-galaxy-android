@@ -24,7 +24,7 @@
     <string name="about_follow">Ikuti di X</string>
     <string name="about_repo">Kode sumber</string>
     <string name="about_guide">Panduan</string>
-    <string name="about_data_note">Mika tidak punya server sendiri; yang Anda kirim hanya ke penyedia model yang Anda atur</string>
+    <string name="about_data_note">Galaxy tidak punya server sendiri; yang Anda kirim hanya ke penyedia model yang Anda atur</string>
     <string name="about_license_link">Lisensi Apache-2.0</string>
     <string name="about_author">Dibuat oleh Wang Zan · © 2026</string>
     <string name="about_license_title">Lisensi Apache-2.0</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Unduh lagi</string>
     <string name="about_update_cancel">Hapus unduhan</string>
     <string name="about_update_working">Memproses…</string>
-    <string name="about_update_install_hint">Setelah selesai diunduh, ketuk “Instal pembaruan” dan konfirmasi di penginstal sistem. Anda mungkin perlu mengizinkan Mika menginstal aplikasi tidak dikenal terlebih dahulu.</string>
+    <string name="about_update_install_hint">Setelah selesai diunduh, ketuk “Instal pembaruan” dan konfirmasi di penginstal sistem. Anda mungkin perlu mengizinkan Galaxy menginstal aplikasi tidak dikenal terlebih dahulu.</string>
     <string name="about_update_error">Pengunduhan atau penginstalan belum selesai. Silakan coba lagi nanti.</string>
     <string name="about_update_bad_file">Paket yang diunduh tidak lengkap atau tidak cocok dengan rilisnya. Paket sudah dihapus; silakan unduh ulang.</string>
-    <string name="about_update_not_newer">Paket yang diunduh tidak lebih baru dari Mika yang terpasang. Paket sudah dihapus.</string>
-    <string name="about_update_bad_signer">Paket ini ditandatangani berbeda dari Mika yang terpasang, jadi tidak bisa memperbaruinya. Paket sudah dihapus. Jika Anda membangun Mika sendiri, copot dulu, lalu instal versi resmi.</string>
+    <string name="about_update_not_newer">Paket yang diunduh tidak lebih baru dari Galaxy yang terpasang. Paket sudah dihapus.</string>
+    <string name="about_update_bad_signer">Paket ini ditandatangani berbeda dari Galaxy yang terpasang, jadi tidak bisa memperbaruinya. Paket sudah dihapus. Jika Anda membangun Galaxy sendiri, copot dulu, lalu instal versi resmi.</string>
     <string name="about_update_later">Nanti</string>
     <string name="about_no_browser">Tidak ada browser untuk membuka tautan</string>
     <string name="about_version">Versi %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Pembaruan otomatis</string>
     <string name="about_auto_update_detail">Mengunduh di latar belakang saat Wi-Fi; bertanya sebelum memasang</string>
     <string name="about_auto_update_disable">Matikan pembaruan otomatis</string>
-    <string name="about_auto_update_ready">Mika %1$s telah diunduh</string>
-    <string name="about_auto_update_confirm_title">Versi baru Mika siap</string>
+    <string name="about_auto_update_ready">Galaxy %1$s telah diunduh</string>
+    <string name="about_auto_update_confirm_title">Versi baru Galaxy siap</string>
     <string name="about_auto_update_confirm_detail">Pasang %1$s sekarang atau matikan pembaruan otomatis dan periksa secara manual di Pengaturan.</string>
     <string name="about_auto_update_now">Perbarui sekarang</string>
     <string name="about_mirror_download">Gunakan mirror untuk unduhan</string>

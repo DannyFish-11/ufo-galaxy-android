@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">このキーで使えるすべてのモデルを読み込みます</string>
     <string name="vendor_step_listing">モデル一覧を読み込み中…</string>
     <string name="vendor_step_listed">%1$d 個のモデルを取得</string>
-    <string name="vendor_step_catalog">モデル一覧がないため、Mika 内蔵の %1$d 個を使用</string>
+    <string name="vendor_step_catalog">モデル一覧がないため、Galaxy 内蔵の %1$d 個を使用</string>
     <string name="vendor_step_trying">%1$s がツールを呼び出せるか試しています</string>
     <string name="vendor_saved_title">保存しました · モデル %1$d 個</string>
-    <string name="vendor_saved_catalog">このサービスにはモデル一覧がないため、Mika 内蔵の一覧を使っています。</string>
+    <string name="vendor_saved_catalog">このサービスにはモデル一覧がないため、Galaxy 内蔵の一覧を使っています。</string>
     <string name="vendor_saved_main">メインモデル：%1$s</string>
     <string name="vendor_group_chat">チャット · %1$d</string>
     <string name="vendor_group_other">その他の用途 · %1$d</string>

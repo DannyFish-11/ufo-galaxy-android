@@ -6,8 +6,8 @@
     <string name="metrics_other">سایر موارد (انتظار و تلاش دوباره)</string>
     <string name="metrics_title">آمار اجرا</string>
     <string name="metrics_sub">زمان، تعداد رفت‌وبرگشت به مدل و توکن‌های اجراهای اخیر</string>
-    <string name="metrics_empty">هنوز آماری ثبت نشده است. از میکا بخواهید کاری انجام دهد تا اینجا ثبت شود.</string>
-    <string name="metrics_note">فقط %1$d اجرای آخر در این گوشی محاسبه می‌شود. زمان از آغاز کار میکا شروع می‌شود؛ اولین بازخورد زمانی است که نخستین نشانهٔ کار را می‌بینید.</string>
+    <string name="metrics_empty">هنوز آماری ثبت نشده است. از گلکسی بخواهید کاری انجام دهد تا اینجا ثبت شود.</string>
+    <string name="metrics_note">فقط %1$d اجرای آخر در این گوشی محاسبه می‌شود. زمان از آغاز کار گلکسی شروع می‌شود؛ اولین بازخورد زمانی است که نخستین نشانهٔ کار را می‌بینید.</string>
     <string name="metrics_copy">کپی JSON</string>
     <string name="metrics_share">اشتراک‌گذاری JSON</string>
     <string name="metrics_last_10">۱۰ مورد آخر</string>

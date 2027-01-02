@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Выключить</string>
     <string name="cross_device_from_computer">С вашего компьютера</string>
     <string name="cross_device_file_arrived">Файл с вашего компьютера</string>
+    <string name="cross_device_file_wanted">Компьютеру нужен файл</string>
+    <string name="cross_device_file_wanted_hint">Нажмите, чтобы выбрать. Файл сразу уйдёт на компьютер.</string>
+    <string name="cross_device_file_sending">Отправляется на компьютер</string>
     <string name="cross_device_answer">Ответить</string>
     <string name="cross_device_offline">Компьютер недоступен, а на этом телефоне не настроена своя модель.</string>
     <string name="cross_device_files_failed">Фото или файлы не дошли до компьютера. Отправьте ещё раз.</string>

@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Desactivar</string>
     <string name="cross_device_from_computer">Desde tu ordenador</string>
     <string name="cross_device_file_arrived">Archivo desde tu ordenador</string>
+    <string name="cross_device_file_wanted">Tu ordenador necesita un archivo</string>
+    <string name="cross_device_file_wanted_hint">Toca para elegir uno. Se envía directamente al ordenador.</string>
+    <string name="cross_device_file_sending">Enviando al ordenador</string>
     <string name="cross_device_answer">Responder</string>
     <string name="cross_device_offline">No se alcanza el ordenador y este teléfono no tiene un modelo propio configurado.</string>
     <string name="cross_device_files_failed">Las fotos o los archivos no llegaron al ordenador. Envíalos otra vez.</string>

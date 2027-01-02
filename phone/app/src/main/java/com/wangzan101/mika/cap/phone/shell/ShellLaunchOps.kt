@@ -361,7 +361,7 @@ internal fun ShellService.launchSystemAction(displayId: Int, intent: Intent, asM
         asMika.send(context, 0, null, null, null, null, options.toBundle())
         START_OK
     } catch (t: Throwable) {
-        MikaLog.w(TAG, "sending ${intent.action} as Mika failed", t)
+        MikaLog.w(TAG, "sending ${intent.action} as Galaxy failed", t)
         START_ERROR
     }
 }

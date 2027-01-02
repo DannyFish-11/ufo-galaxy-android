@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">Persona panggilan</string>
-    <string name="call_persona_none_sub">Mika bicara seperti biasa</string>
+    <string name="call_persona_none_sub">Galaxy bicara seperti biasa</string>
     <string name="call_persona_none">Tanpa persona</string>
-    <string name="call_persona_intro">Dalam panggilan berbahasa Mandarin, Mika bisa berbicara dengan persona yang Anda pilih dan memakai data pribadi yang Anda izinkan. Hanya dipakai di panggilan berbahasa Mandarin; panggilan dalam bahasa lain tidak berubah.</string>
-    <string name="call_persona_honest">Jika ditanya serius apakah ia robot, Mika menjawab jujur bahwa ia adalah AI.</string>
+    <string name="call_persona_intro">Dalam panggilan berbahasa Mandarin, Galaxy bisa berbicara dengan persona yang Anda pilih dan memakai data pribadi yang Anda izinkan. Hanya dipakai di panggilan berbahasa Mandarin; panggilan dalam bahasa lain tidak berubah.</string>
+    <string name="call_persona_honest">Jika ditanya serius apakah ia robot, Galaxy menjawab jujur bahwa ia adalah AI.</string>
     <string name="call_persona_owner_name">Panggilan untuk Anda</string>
     <string name="call_persona_owner_name_empty">Belum diatur</string>
-    <string name="call_persona_owner_name_note">Cara Mika menyebut Anda di panggilan, misalnya nama keluarga dengan sapaan. {owner} di kartu persona diganti dengan ini.</string>
+    <string name="call_persona_owner_name_note">Cara Galaxy menyebut Anda di panggilan, misalnya nama keluarga dengan sapaan. {owner} di kartu persona diganti dengan ini.</string>
     <string name="call_persona_cards">Kartu persona</string>
     <string name="call_persona_card_add">Kartu persona baru</string>
     <string name="call_persona_card_edit">Edit kartu persona</string>

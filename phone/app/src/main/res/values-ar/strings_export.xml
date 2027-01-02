@@ -30,9 +30,9 @@
     <string name="export_failed">فشل التصدير: %1$s</string>
     <string name="export_no_messages">لا توجد رسائل للتصدير</string>
     <string name="export_warnings">تعذّر تضمين %1$d عناصر.</string>
-    <string name="export_filename_fallback">محادثة Mika</string>
+    <string name="export_filename_fallback">محادثة Galaxy</string>
     <string name="export_label_user">المستخدم</string>
-    <string name="export_label_mika">Mika</string>
+    <string name="export_label_mika">Galaxy</string>
     <string name="export_label_steer">رسالة أثناء المهمة</string>
     <string name="export_label_answer">الإجابة</string>
     <string name="export_label_tool_steps">خطوات الأدوات</string>

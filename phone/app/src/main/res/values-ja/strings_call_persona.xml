@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">通話のペルソナ</string>
-    <string name="call_persona_none_sub">Mika のふだんの話し方</string>
+    <string name="call_persona_none_sub">Galaxy のふだんの話し方</string>
     <string name="call_persona_none">ペルソナなし</string>
-    <string name="call_persona_intro">中国語の通話で、Mika が選んだペルソナで話し、許可した個人情報を使えるようにします。中国語の通話だけで使われ、ほかの言語の通話は変わりません。</string>
-    <string name="call_persona_honest">ロボットかと本気で聞かれたら、Mika は AI だと正直に答えます。</string>
+    <string name="call_persona_intro">中国語の通話で、Galaxy が選んだペルソナで話し、許可した個人情報を使えるようにします。中国語の通話だけで使われ、ほかの言語の通話は変わりません。</string>
+    <string name="call_persona_honest">ロボットかと本気で聞かれたら、Galaxy は AI だと正直に答えます。</string>
     <string name="call_persona_owner_name">あなたの呼び方</string>
     <string name="call_persona_owner_name_empty">未設定</string>
     <string name="call_persona_owner_name_note">通話中にあなたをどう呼ぶか（例：名字＋様）。ペルソナカードの {owner} がこれに置き換わります。</string>

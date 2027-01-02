@@ -20,7 +20,7 @@
     <string name="relay_failed">완료하지 못했어요. 게이트웨이 주소, 인터넷 연결, 페어링 코드를 확인하세요. 페어링 해제에 실패했다면 접속은 꺼진 상태예요. 다시 시도하거나 게이트웨이에서 이 휴대전화를 취소하세요.</string>
     <string name="relay_pair_rejected">게이트웨이가 이 페어링 코드를 거부했어요. 잘못 입력했거나 만료되었거나 이미 사용된 코드일 수 있어요. 게이트웨이에서 새 코드를 만든 뒤 다시 시도하세요.</string>
     <string name="relay_pair_rate_limited">게이트웨이로 가는 페어링 요청이 너무 많아 이번 요청은 거부되었어요. 1분 기다린 뒤 다시 시도하세요.</string>
-    <string name="relay_incompatible">Mika와 게이트웨이를 서로 맞는 버전으로 업데이트하세요</string>
+    <string name="relay_incompatible">Galaxy와 게이트웨이를 서로 맞는 버전으로 업데이트하세요</string>
     <string name="relay_intro">게이트웨이는 보통 Wi-Fi / LAN으로 보내는 CLI와 MCP 요청을 원격으로 휴대전화에 전달해요. 페어링하기 전에 직접 운영하는 공개 서버에 배포하세요.</string>
     <string name="relay_web_new_code">새 코드</string>
     <string name="relay_web_approved">%1$s 인증</string>

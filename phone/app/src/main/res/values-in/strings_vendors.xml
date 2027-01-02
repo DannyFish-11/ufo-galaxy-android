@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">Membaca semua model yang bisa dipakai kunci ini</string>
     <string name="vendor_step_listing">Membaca daftar model…</string>
     <string name="vendor_step_listed">Model ditemukan: %1$d</string>
-    <string name="vendor_step_catalog">Tidak ada daftar model, memakai daftar bawaan Mika (%1$d)</string>
+    <string name="vendor_step_catalog">Tidak ada daftar model, memakai daftar bawaan Galaxy (%1$d)</string>
     <string name="vendor_step_trying">Mencoba apakah %1$s bisa memanggil alat</string>
     <string name="vendor_saved_title">Tersimpan · model: %1$d</string>
-    <string name="vendor_saved_catalog">Penyedia ini tidak punya daftar model, jadi memakai daftar bawaan Mika.</string>
+    <string name="vendor_saved_catalog">Penyedia ini tidak punya daftar model, jadi memakai daftar bawaan Galaxy.</string>
     <string name="vendor_saved_main">Model utama: %1$s</string>
     <string name="vendor_group_chat">Obrolan · %1$d</string>
     <string name="vendor_group_other">Kegunaan lain · %1$d</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">Язык</string>
     <string name="language_prompt_title">Язык</string>
-    <string name="language_prompt_hint">Выберите язык, который Mika будет использовать для размышлений, пояснений и ответов.</string>
+    <string name="language_prompt_hint">Выберите язык, который Galaxy будет использовать для размышлений, пояснений и ответов.</string>
     <string name="language_search_hint">Поиск языка</string>
     <string name="language_prompt_confirm">Подтвердить</string>
     <string name="language_prompt_dismiss">Не сейчас</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">Дополнительно</string>
     <string name="settings_sandbox">Среда выполнения</string>
     <string name="settings_developer">Для разработчиков</string>
-    <string name="settings_about">О Mika</string>
+    <string name="settings_about">О Galaxy</string>
     <string name="pill_unsupported">Не поддерживается</string>
     <string name="pill_available">Готово</string>
     <string name="pill_needs_attention">Нужно внимание</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">Общий темп</string>
     <string name="settings_pace_follow_global_now">Общий темп (%1$s)</string>
     <string name="capsule_settings_title">Плавающая капсула</string>
-    <string name="capsule_settings_background">Некоторые телефоны закрывают приложения в фоне. Если капсула пропадает, разрешите Mika работать в фоне и запускаться автоматически в системных настройках телефона.</string>
+    <string name="capsule_settings_background">Некоторые телефоны закрывают приложения в фоне. Если капсула пропадает, разрешите Galaxy работать в фоне и запускаться автоматически в системных настройках телефона.</string>
     <string name="capsule_mode_off">Выключена</string>
     <string name="capsule_mode_tasks">Во время задач</string>
     <string name="capsule_mode_always">Всегда</string>
     <string name="capsule_mode_off_detail">Только уведомления</string>
     <string name="capsule_mode_tasks_detail">Появляется, пока выполняется задача или ждёт вас, и исчезает через несколько секунд после</string>
-    <string name="capsule_mode_always_detail">Значок Mika остаётся на экране, даже когда задач нет</string>
+    <string name="capsule_mode_always_detail">Значок Galaxy остаётся на экране, даже когда задач нет</string>
     <string name="capsule_idle_opacity">Непрозрачность в покое</string>
     <string name="capsule_card_size">Размер карточки</string>
     <string name="capsule_card_size_small">Маленький</string>
@@ -55,11 +55,11 @@
     <string name="loading">Загрузка</string>
     <string name="clear">Очистить</string>
     <string name="net_proxy">Сетевой прокси</string>
-    <string name="net_proxy_hint">Используется для обращений Mika к моделям (чат, списки моделей, вход через аккаунт), загрузки обновлений в приложении, встроенного браузера и команд в разделе «Среда выполнения», пока там включён доступ к сети. Адреса этого телефона и локальной сети (localhost, 192.168.x.x, 10.x.x.x, имена на .local) всегда подключаются напрямую, так что локальные модели продолжают работать. Может содержать user:password@ — хранится на этом телефоне в зашифрованном виде. Оставьте пустым для прямого подключения.</string>
+    <string name="net_proxy_hint">Используется для обращений Galaxy к моделям (чат, списки моделей, вход через аккаунт), загрузки обновлений в приложении, встроенного браузера и команд в разделе «Среда выполнения», пока там включён доступ к сети. Адреса этого телефона и локальной сети (localhost, 192.168.x.x, 10.x.x.x, имена на .local) всегда подключаются напрямую, так что локальные модели продолжают работать. Может содержать user:password@ — хранится на этом телефоне в зашифрованном виде. Оставьте пустым для прямого подключения.</string>
     <string name="net_proxy_summary">Запросы модели, обновления, встроенный браузер и команды файлового окружения идут через этот прокси.</string>
     <string name="details">Подробнее</string>
     <string name="net_proxy_invalid">Укажите в виде http://host:port (подойдут также socks5, socks5h и https), при необходимости с user:password@ перед хостом.</string>
-    <string name="net_proxy_container_only">Прокси https:// используются только командами в разделе «Среда выполнения»; собственные подключения Mika остаются прямыми. Чтобы охватить всё, используйте http:// или socks5://.</string>
+    <string name="net_proxy_container_only">Прокси https:// используются только командами в разделе «Среда выполнения»; собственные подключения Galaxy остаются прямыми. Чтобы охватить всё, используйте http:// или socks5://.</string>
     <string name="net_proxy_browser_unsupported">WebView на этом телефоне не поддерживает отдельный прокси для приложения, поэтому встроенный браузер подключается напрямую.</string>
     <string name="net_proxy_browser_socks_auth">Встроенный браузер не может использовать SOCKS-прокси с именем пользователя и паролем, поэтому подключается напрямую.</string>
     <string name="net_proxy_unreachable">Не удалось подключиться к сетевому прокси, или он не передал запрос дальше. Проверьте, что прокси запущен и адрес в «Настройки › Дополнительно › Сетевой прокси» указан верно.</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">Цвет акцента из изображения</string>
     <string name="skin_accent_follow_sub">Берёт основной цвет изображения вместо цвета акцента выше, если он есть</string>
     <string name="mcp_servers_title">MCP-серверы</string>
-    <string name="mcp_servers_empty_sub">Добавьте внешний MCP-сервер, чтобы Mika могла использовать его инструменты.</string>
+    <string name="mcp_servers_empty_sub">Добавьте внешний MCP-сервер, чтобы Galaxy могла использовать его инструменты.</string>
     <string name="mcp_servers_name">Имя</string>
     <string name="mcp_servers_url">URL сервера</string>
     <string name="mcp_servers_token">Токен доступа (необязательно)</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">Ожидание входа в браузере…</string>
     <string name="mcp_servers_sign_in_ok">Вход выполнен. Нажмите «Сохранить и проверить», чтобы проверить инструменты.</string>
     <string name="mcp_servers_sign_in_failed">Не удалось войти: %1$s</string>
-    <string name="mcp_oauth_page_ok">Вход выполнен. Можно вернуться в Mika.</string>
-    <string name="mcp_oauth_page_failed">Не удалось войти. Вернитесь в Mika и повторите попытку.</string>
+    <string name="mcp_oauth_page_ok">Вход выполнен. Можно вернуться в Galaxy.</string>
+    <string name="mcp_oauth_page_failed">Не удалось войти. Вернитесь в Galaxy и повторите попытку.</string>
     <string name="mcp_servers_run_failed">Серверы MCP недоступны: %1$s</string>
     <string name="mcp_servers_status_ok">Доступно · инструментов: %1$d</string>
     <string name="mcp_servers_status_fail">Ошибка подключения: %1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">Посмотреть инструменты</string>
     <string name="mcp_connect_data_note">Ваши запросы и данные отправляются в этот сервис.</string>
     <string name="mcp_connect_package_title">Требуется загрузка</string>
-    <string name="mcp_connect_package_body">Для работы с этим сервером Mika загрузит и сохранит этот пакет на устройстве:\n%1$s %2$s\nиз %3$s</string>
+    <string name="mcp_connect_package_body">Для работы с этим сервером Galaxy загрузит и сохранит этот пакет на устройстве:\n%1$s %2$s\nиз %3$s</string>
     <string name="mcp_connect_package_confirm">Загрузить и подключить</string>
     <string name="mcp_connect_help">Получить ключ API</string>
     <string name="mcp_connect_official">Официальная документация</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">Очистить сохранённый токен доступа?</string>
     <string name="mcp_clear_token_body">Удаляет сохранённый токен доступа для этого сервера с этого телефона. Следующие запросы будут выполняться без токена.</string>
     <string name="mcp_manage_edit">Изменить данные</string>
-    <string name="mcp_manage_delete_note">Удаление убирает этот сервер и сохранённые учётные данные из Mika. Оно не отзывает доступ, выданный на официальном сайте сервиса.</string>
+    <string name="mcp_manage_delete_note">Удаление убирает этот сервер и сохранённые учётные данные из Galaxy. Оно не отзывает доступ, выданный на официальном сайте сервиса.</string>
     <string name="mcp_custom_headers">Заголовки запроса</string>
     <string name="mcp_custom_header_name">Имя заголовка</string>
     <string name="mcp_custom_header_value">Значение заголовка</string>
@@ -200,7 +200,7 @@
     <string name="settings_search_hint">Поиск в настройках</string>
     <string name="settings_search_empty">Подходящие настройки не найдены</string>
     <string name="settings_splash_skip">Пропускать рекламу при запуске</string>
-    <string name="settings_splash_skip_sub">Когда вы сами открываете приложение, Mika нажимает «Пропустить»</string>
+    <string name="settings_splash_skip_sub">Когда вы сами открываете приложение, Galaxy нажимает «Пропустить»</string>
     <plurals name="settings_memory_count">
         <item quantity="one">%1$d запись</item>
         <item quantity="few">%1$d записи</item>
@@ -217,7 +217,7 @@
     <string name="mcp_servers_added">Добавлено · %1$d</string>
     <string name="mcp_catalog_section">Каталог сервисов · %1$d</string>
     <string name="mcp_catalog_added">Добавлен</string>
-    <string name="settings_sandbox_sub">Где Mika обрабатывает файлы и запускает скрипты</string>
+    <string name="settings_sandbox_sub">Где Galaxy обрабатывает файлы и запускает скрипты</string>
     <string name="settings_sandbox_aliases">песочница вычислительная среда</string>
     <string name="provider_custom_headers">Свои заголовки запросов</string>
     <string name="provider_custom_headers_hint">Вставьте {{apiKey}} в значение, чтобы подставить ключ API для каждого запроса.</string>

@@ -103,7 +103,6 @@ class StringResourcesTest {
         val cjk = Regex("[\\u4e00-\\u9fff]")
         // 维吾尔语面向国内用户:要照着屏幕找的中文名字(小红书、群名、小爱通话)保留原文
         val uyghurLiterals = setOf(
-            "chat_example_follow", "chat_example_follow_title", "chat_example_follow_blurb", "chat_example_group_summary",
             "calls_audio_conflict_hint_xiaomi",
         )
         for (o in others.filter { it.folder != "values-ja" }) {

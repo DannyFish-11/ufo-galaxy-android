@@ -12,7 +12,7 @@
     <string name="backup_export_failed">无法保存备份。</string>
     <string name="backup_export_too_large">备份超过 %1$d MB 的大小上限，无法导出。删除不再需要的对话或小应用后再试。</string>
     <string name="backup_import_failed">无法导入这份备份。</string>
-    <string name="backup_from_newer_app">这份备份来自更新的 Mika，请先升级再导入。</string>
+    <string name="backup_from_newer_app">这份备份来自更新的 Galaxy，请先升级再导入。</string>
     <string name="backup_import_too_large">这个备份超过 %1$d MB 的大小上限，无法导入。</string>
     <string name="backup_import_confirm_title">替换当前数据？</string>
     <string name="backup_import_confirm_body">导入会用备份中的内容替换这台设备上的现有数据。</string>
@@ -22,8 +22,8 @@
     <string name="backup_overwrite">导入并覆盖</string>
     <string name="backup_imported_title">备份已恢复</string>
     <string name="backup_imported_body">已恢复 %1$d 个文件。</string>
-    <string name="backup_after_import_body">重新打开 Mika，再重新配对无线调试、打开无障碍，最后删掉备份 ZIP。</string>
-    <string name="backup_close_app">关闭 Mika</string>
+    <string name="backup_after_import_body">重新打开 Galaxy，再重新配对无线调试、打开无障碍，最后删掉备份 ZIP。</string>
+    <string name="backup_close_app">关闭 Galaxy</string>
     <string name="backup_restart_note">卸载前请先导出：API 密钥和渠道账号只有这份安装能解开。</string>
     <string name="storage_label">存储占用</string>
     <string name="storage_measuring">正在计算…</string>
@@ -41,5 +41,5 @@
     <string name="storage_clear_screens_title">删除所有运行截图？</string>
     <string name="storage_clear_screens_body">运行记录里保存的屏幕画面都会删掉，事件和小结留着。</string>
     <string name="storage_clear_web_title">清除网页数据？</string>
-    <string name="storage_clear_web_body">清掉 Cookie、网站数据和缓存。会退出所有网站，包括 Mika 办事时用的。</string>
+    <string name="storage_clear_web_body">清掉 Cookie、网站数据和缓存。会退出所有网站，包括 Galaxy 办事时用的。</string>
 </resources>

@@ -24,15 +24,6 @@ class ChatCopyTest {
         assertEquals(ChatCopy.examples.map { it.title to it.prompt }, ChatCopy.recommendationSeeds())
     }
 
-    /** 空对话的推广:三条,第一条是 GitHub star,每条都有标题和提示词。 */
-    @Test fun promosStartWithGithubStar() {
-        val promos = ChatCopy.promos
-        assertEquals(3, promos.size)
-        assertEquals(ChatCopy.ExampleKind.Web, promos.first().kind)
-        assertTrue(promos.first().prompt.contains("https://github.com/wangzan101/mika"))
-        promos.forEach { assertTrue(it.title.isNotBlank() && it.prompt.isNotBlank()) }
-    }
-
     @Test fun taskCostShowsTwoDecimalPlaces() {
         assertEquals("约 ¥1.20", ChatTokensCopy.cost(TaskCost("1.2", "1.2")))
         assertEquals("约 ¥0.00", ChatTokensCopy.cost(TaskCost("0.001", "0.004")))
@@ -292,7 +283,7 @@ class ChatCopyTest {
     @Test fun placeholderFollowsTheComposer() {
         assertEquals(ChatCopy.EMPTY_PROMPT, ChatCopy.placeholder(ComposerMode.Idle, hasHistory = false))
         assertEquals("继续说点什么…", ChatCopy.placeholder(ComposerMode.Idle, hasHistory = true))
-        assertEquals("回答 Mika 的问题", ChatCopy.placeholder(ComposerMode.Answer, hasHistory = true))
+        assertEquals("回答 Galaxy 的问题", ChatCopy.placeholder(ComposerMode.Answer, hasHistory = true))
         assertEquals("补充或改要求…", ChatCopy.placeholder(ComposerMode.Busy, hasHistory = true))
     }
 
@@ -324,12 +315,12 @@ class ChatCopyTest {
 
     @Test fun sandboxCopyMarksProjectWorkspacesDistinctly() {
         val projectWs = com.wangzan101.mika.cap.sandbox.WorkspaceUsage(
-            dirName = "p-proj1", conversationId = null, title = "Mika 开发", bytes = 1024L, busy = false, projectId = "proj1",
+            dirName = "p-proj1", conversationId = null, title = "Galaxy 开发", bytes = 1024L, busy = false, projectId = "proj1",
         )
         val chatWs = com.wangzan101.mika.cap.sandbox.WorkspaceUsage(
             dirName = "c-chat1", conversationId = "chat1", title = "闲聊", bytes = 512L, busy = false, projectId = null,
         )
-        assertEquals("项目 · Mika 开发", SandboxCopy.workspaceTitle(projectWs))
+        assertEquals("项目 · Galaxy 开发", SandboxCopy.workspaceTitle(projectWs))
         assertEquals("闲聊", SandboxCopy.workspaceTitle(chatWs))
     }
 }

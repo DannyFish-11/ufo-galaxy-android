@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">خطا در فراخوانی مدل: %1$s</string>
     <string name="task_fail_guard_stop">به‌طور ایمن متوقف شد (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">مدام به همان چند صفحه برمی‌گشت و پیشرفتی نکرد</string>
-    <string name="task_fail_guard_unresponsive">کنترل‌های این صفحه خوانده نمی‌شوند و لمس و کشیدن هم اثری ندارد؛ شاید این برنامه به خودکارسازی Mika پاسخ ندهد</string>
+    <string name="task_fail_guard_unresponsive">کنترل‌های این صفحه خوانده نمی‌شوند و لمس و کشیدن هم اثری ندارد؛ شاید این برنامه به خودکارسازی Galaxy پاسخ ندهد</string>
     <string name="task_fail_guard_no_progress">پس از چند کار، صفحه تغییری نکرد</string>
     <string name="task_fail_guard_read_loop">صفحه تغییری نکرد و خواندن دوباره هم چیز موردنظر را پیدا نکرد</string>
     <string name="task_fail_guard_failures">کارها پشت سر هم ناموفق بودند</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">مدل «%1$s» نزد این ارائه‌دهنده وجود ندارد. %2$s</string>
     <string name="task_fail_current_model">مدل فعلی</string>
     <string name="task_fail_not_available">این حساب مدل «%1$s» را فعال نکرده یا اجازه استفاده از آن را ندارد. در تنظیمات › مدل مدل دیگری انتخاب کنید یا آن را در کنسول ارائه‌دهنده فعال کنید.</string>
-    <string name="task_fail_tools_unsupported">مدل «%1$s» از فراخوانی ابزار پشتیبانی نمی‌کند و Mika برای کار به ابزار نیاز دارد. در تنظیمات › مدل مدلی انتخاب کنید که بتواند ابزار فراخوانی کند.</string>
+    <string name="task_fail_tools_unsupported">مدل «%1$s» از فراخوانی ابزار پشتیبانی نمی‌کند و Galaxy برای کار به ابزار نیاز دارد. در تنظیمات › مدل مدلی انتخاب کنید که بتواند ابزار فراخوانی کند.</string>
     <string name="task_fail_context_too_long">گفتگو از طول بافت مدل بیشتر شده است. از مدلی با بافت طولانی‌تر استفاده کنید یا کار را به بخش‌های کوچک‌تر تقسیم کنید.</string>
     <string name="task_fail_content_refused">مدل از پردازش این محتوا خودداری کرد. شرح کار را تغییر دهید یا مدل دیگری را امتحان کنید.</string>
     <string name="task_fail_effort_rejected">مدل سطح استدلال انتخاب‌شده را نمی‌پذیرد. سرور پاسخ داد: %1$s. در تنظیمات › مدل سطح استدلال را پیش‌فرض یا سطحی که سرور پشتیبانی می‌کند بگذارید.</string>

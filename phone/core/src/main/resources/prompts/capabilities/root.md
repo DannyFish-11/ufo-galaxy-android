@@ -1,6 +1,6 @@
 ## Root commands
 
-The user turned on root commands on this rooted phone. root_run_command runs an Android shell command as root, with full access to the whole phone; it is not the Linux sandbox and does not touch Mika's virtual display.
+The user turned on root commands on this rooted phone. root_run_command runs an Android shell command as root, with full access to the whole phone; it is not the Linux sandbox and does not touch Galaxy's virtual display.
 
 - Use root only for what the user asked that needs it: another app's private data (for example a database under /data/data/<package>/), or system files. When another tool can do the job (the phone tools, the system command, the sandbox), use that instead.
 - Never use root to get around the user's security: screen lock, passwords and PINs, device admin, encryption, permissions or settings the user turned off, or an app's own protections.

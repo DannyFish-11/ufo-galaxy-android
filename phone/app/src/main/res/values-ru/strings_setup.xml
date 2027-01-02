@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Привет, я Mika</string>
+    <string name="welcome_title">Привет, я Galaxy</string>
     <string name="welcome_lead">Ваш личный помощник в телефоне.\nСкажите, что нужно сделать, и я выполню это в фоне.</string>
     <string name="welcome_note">Можно начать сразу. Модель, компьютер и управление телефоном настраиваются сейчас или позже.</string>
     <string name="welcome_start">Начать</string>
@@ -16,7 +16,7 @@
     <string name="hide">Скрыть</string>
     <string name="show">Показать</string>
     <string name="model_setup_title">Настройка модели</string>
-    <string name="model_setup_lead">Mika думает с помощью вашего собственного сервиса моделей. Сначала подключите провайдера — основная модель выберется автоматически.</string>
+    <string name="model_setup_lead">Galaxy думает с помощью вашего собственного сервиса моделей. Сначала подключите провайдера — основная модель выберется автоматически.</string>
     <string name="model_setup_optional">Необязательно. Можно пропустить и настроить позже в настройках. Для лучших результатов подключите своего провайдера моделей — основная модель выберется автоматически.</string>
     <string name="model_setup_onboarding_note">Обязательна только основная модель; зрительную можно настроить позже.</string>
     <string name="model_kind">Тип API</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">например, deepseek-chat</string>
     <string name="model_example_grok">например, grok-4</string>
     <string name="model_probe_not_found">Модели «%1$s» не существует. Введите полный идентификатор модели из документации провайдера (%2$s).</string>
-    <string name="model_probe_no_tools_pick">%1$s не вызвала инструмент. Чтобы выполнять задачи, Mika нужна модель, умеющая вызывать инструменты; выберите другую основную модель.</string>
+    <string name="model_probe_no_tools_pick">%1$s не вызвала инструмент. Чтобы выполнять задачи, Galaxy нужна модель, умеющая вызывать инструменты; выберите другую основную модель.</string>
     <string name="model_preset_match">Это официальный адрес %1$s. Готовая настройка сама заполнит адрес и тип интерфейса.</string>
     <string name="model_preset_kind_mismatch">Тип интерфейса тоже не совпадает: %1$s использует интерфейс %2$s, а выбран %3$s.</string>
     <string name="model_use_preset">Использовать готовую настройку %1$s</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">Резерв №%1$d</string>
     <string name="model_fallback_add_first">Добавить резервную модель</string>
     <string name="model_fallback_add_another">Добавить еще резервную модель (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">Если %1$s превысит лимит запросов или квоту, Mika автоматически переключится на резервные модели по цепочке, чтобы завершить задачу без сбоев.</string>
+    <string name="model_fallback_footer_note">Если %1$s превысит лимит запросов или квоту, Galaxy автоматически переключится на резервные модели по цепочке, чтобы завершить задачу без сбоев.</string>
     <string name="model_fallback_collapse_hint">Цепочка развернута · Нажмите, чтобы свернуть</string>
     <string name="model_keys_title">Ключи API</string>
     <string name="model_keys_pool_one">Пул ключей API · 1 ключ</string>

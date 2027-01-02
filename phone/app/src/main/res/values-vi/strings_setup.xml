@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Xin chào, tôi là Mika</string>
+    <string name="welcome_title">Xin chào, tôi là Galaxy</string>
     <string name="welcome_lead">Trợ lý cá nhân trên điện thoại của bạn.\nCứ nói việc cần làm, tôi sẽ xử lý ở chế độ nền.</string>
     <string name="welcome_note">Bạn có thể bắt đầu ngay. Mô hình, máy tính và điều khiển điện thoại có thể thiết lập bây giờ hoặc sau này.</string>
     <string name="welcome_start">Bắt đầu</string>
@@ -16,7 +16,7 @@
     <string name="hide">Ẩn</string>
     <string name="show">Hiện</string>
     <string name="model_setup_title">Thiết lập mô hình</string>
-    <string name="model_setup_lead">Mika suy nghĩ bằng dịch vụ mô hình của chính bạn. Kết nối một nhà cung cấp trước; khi đã kết nối, mô hình chính sẽ được chọn tự động.</string>
+    <string name="model_setup_lead">Galaxy suy nghĩ bằng dịch vụ mô hình của chính bạn. Kết nối một nhà cung cấp trước; khi đã kết nối, mô hình chính sẽ được chọn tự động.</string>
     <string name="model_setup_optional">Không bắt buộc. Bạn có thể bỏ qua và thiết lập sau trong Cài đặt. Để có kết quả tốt hơn, hãy kết nối nhà cung cấp mô hình của riêng bạn; mô hình chính sẽ được chọn tự động.</string>
     <string name="model_setup_onboarding_note">Chỉ mô hình chính là bắt buộc; mô hình thị giác có thể để sau.</string>
     <string name="model_kind">Loại API</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">vd: deepseek-chat</string>
     <string name="model_example_grok">vd: grok-4</string>
     <string name="model_probe_not_found">Mô hình “%1$s” không tồn tại. Nhập ID mô hình đầy đủ từ tài liệu của nhà cung cấp (%2$s).</string>
-    <string name="model_probe_no_tools_pick">%1$s đã không gọi công cụ. Mika cần một mô hình gọi được công cụ để hoàn thành công việc; hãy chọn một mô hình chính khác.</string>
+    <string name="model_probe_no_tools_pick">%1$s đã không gọi công cụ. Galaxy cần một mô hình gọi được công cụ để hoàn thành công việc; hãy chọn một mô hình chính khác.</string>
     <string name="model_preset_match">Đây là địa chỉ chính thức của %1$s. Cài đặt sẵn của nó sẽ điền địa chỉ và loại giao diện cho bạn.</string>
     <string name="model_preset_kind_mismatch">Loại giao diện cũng không khớp: %1$s dùng giao diện %2$s, nhưng đang chọn %3$s.</string>
     <string name="model_use_preset">Dùng cài đặt sẵn của %1$s</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">Dự phòng #%1$d</string>
     <string name="model_fallback_add_first">Thêm mô hình dự phòng</string>
     <string name="model_fallback_add_another">Thêm mô hình dự phòng khác (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">Nếu %1$s chạm giới hạn tốc độ hoặc hết hạn mức, Mika sẽ tự động chuyển xuống theo thứ tự trong chuỗi để các tác vụ hoàn thành mà không bị gián đoạn.</string>
+    <string name="model_fallback_footer_note">Nếu %1$s chạm giới hạn tốc độ hoặc hết hạn mức, Galaxy sẽ tự động chuyển xuống theo thứ tự trong chuỗi để các tác vụ hoàn thành mà không bị gián đoạn.</string>
     <string name="model_fallback_collapse_hint">Chuỗi đang hoạt động · Nhấn để thu gọn</string>
     <string name="model_keys_title">Khóa API</string>
     <string name="model_keys_pool_one">Nhóm khóa API · 1 khóa</string>

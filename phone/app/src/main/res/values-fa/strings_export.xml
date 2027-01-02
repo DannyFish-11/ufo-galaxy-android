@@ -31,9 +31,9 @@
     <string name="export_failed">خروجی‌گیری ناموفق بود: %1$s</string>
     <string name="export_no_messages">چیزی برای خروجی‌گیری نیست</string>
     <string name="export_warnings">%1$d مورد قابل گنجاندن نبود.</string>
-    <string name="export_filename_fallback">گفتگوی Mika</string>
+    <string name="export_filename_fallback">گفتگوی Galaxy</string>
     <string name="export_label_user">کاربر</string>
-    <string name="export_label_mika">Mika</string>
+    <string name="export_label_mika">Galaxy</string>
     <string name="export_label_steer">پیام در حین کار</string>
     <string name="export_label_answer">پاسخ</string>
     <string name="export_label_tool_steps">مراحل ابزار</string>

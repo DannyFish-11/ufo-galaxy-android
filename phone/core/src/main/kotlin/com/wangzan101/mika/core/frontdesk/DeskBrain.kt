@@ -466,7 +466,7 @@ class LlmBrain(
         const val FOLDED_HEADER = "Earlier turns of this conversation, shortened (for reference only; the turns before this are complete):"
         private const val FOLDED_SOURCE = "earlier turns of this conversation"
         private const val SAID = "The user said: "
-        private const val REPLIED = "Mika replied: "
+        private const val REPLIED = "Galaxy replied: "
 
         /** How a spoken reply should read, prepended to every call's own instructions. */
         const val SPOKEN_STYLE = "You are talking by voice: every word you write is read aloud by speech synthesis. " +

@@ -30,10 +30,10 @@
     <string name="export_failed">导出失败：%1$s</string>
     <string name="export_no_messages">没有可导出的消息</string>
     <string name="export_warnings">有 %1$d 项没能带上。</string>
-    <string name="export_filename_fallback">Mika 对话</string>
+    <string name="export_filename_fallback">Galaxy 对话</string>
 
     <string name="export_label_user">用户</string>
-    <string name="export_label_mika">Mika</string>
+    <string name="export_label_mika">Galaxy</string>
     <string name="export_label_steer">任务中途的话</string>
     <string name="export_label_answer">回答</string>
     <string name="export_label_tool_steps">工具步骤</string>

@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">Aktifkan panggilan AI terlebih dahulu</string>
     <string name="calls_msg_prepare_when_idle">Siapkan panggilan AI saat tidak ada panggilan berlangsung</string>
     <string name="calls_msg_companion_unsupported">Mode pendamping telepon memerlukan Android 12 atau lebih baru, pengguna utama, dan panggilan operator</string>
-    <string name="calls_msg_allow_phone_permission">Izinkan izin telepon untuk Mika</string>
+    <string name="calls_msg_allow_phone_permission">Izinkan izin telepon untuk Galaxy</string>
     <string name="calls_msg_prepare_busy">Android sedang dalam panggilan atau tidak dapat dipastikan kosong; siapkan lagi nanti</string>
-    <string name="calls_msg_connect_helper_first">Hubungkan dulu asisten bawaan Mika</string>
+    <string name="calls_msg_connect_helper_first">Hubungkan dulu asisten bawaan Galaxy</string>
     <string name="calls_msg_turned_off">Panggilan AI nonaktif</string>
     <string name="calls_msg_turned_off_handled_by_system">Panggilan AI dinonaktifkan; sistem menangani panggilan</string>
     <string name="calls_msg_locked_turned_off">Panggilan AI dinonaktifkan; panggilan layar kunci tidak dilakukan</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">Jawab otomatis dijeda</string>
     <string name="calls_msg_standby_start_on_calls_page">Mulai siaga latar belakang di halaman Panggilan</string>
     <string name="calls_msg_standby_starting">Siaga latar belakang sedang dimulai</string>
-    <string name="calls_msg_unobserved_call">Android sedang dalam panggilan, tetapi Mika belum menerima callback-nya</string>
+    <string name="calls_msg_unobserved_call">Android sedang dalam panggilan, tetapi Galaxy belum menerima callback-nya</string>
     <string name="calls_msg_auto_list_empty">Daftar jawab otomatis kosong</string>
     <string name="calls_msg_device_audio_not_ready">Audio panggilan perangkat belum siap</string>
     <string name="calls_msg_configuring">Panggilan AI sedang disiapkan</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">Hasil keypad tidak dapat dikembalikan; dikembalikan ke sistem</string>
     <string name="calls_msg_session_ended">Sesi suara real-time berakhir; sistem menangani panggilan</string>
     <string name="calls_msg_connection_lost">Koneksi suara real-time terputus; sistem menangani panggilan</string>
-    <string name="calls_msg_allow_phone_permission_system">Izinkan izin telepon di izin sistem Mika</string>
+    <string name="calls_msg_allow_phone_permission_system">Izinkan izin telepon di izin sistem Galaxy</string>
     <string name="calls_msg_cannot_read_permission">Tidak dapat membaca ulang status izin telepon</string>
     <string name="calls_msg_cannot_read_dialer">Tidak dapat membaca ulang aplikasi telepon bawaan sistem</string>
     <string name="calls_msg_cannot_save_permission_restore">Tidak dapat menyimpan info pemulihan izin telepon</string>
-    <string name="calls_msg_system_disallows_manage">Sistem ini tidak mengizinkan Mika mengelola panggilan operator</string>
+    <string name="calls_msg_system_disallows_manage">Sistem ini tidak mengizinkan Galaxy mengelola panggilan operator</string>
     <string name="calls_msg_cannot_save_companion_restore">Tidak dapat menyimpan info pemulihan pendamping telepon</string>
     <string name="calls_msg_companion_rejected">Sistem ini tidak menerima pendaftaran pendamping telepon</string>
     <string name="calls_msg_dialer_changed">Aplikasi telepon bawaan sistem berubah; penyiapan dihentikan</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android tidak mengonfirmasi layanan panggilan keluar berjalan; tidak dipanggil</string>
     <string name="calls_msg_outgoing_service_unavailable">Layanan panggilan keluar tidak tersedia; AI tidak mengambil tindakan lanjutan</string>
     <string name="calls_msg_need_call_notifications">Aktifkan notifikasi panggilan AI agar Anda dapat membatalkan atau mengambil alih kapan saja</string>
-    <string name="calls_msg_helper_not_connected">Asisten bawaan Mika tidak terhubung</string>
+    <string name="calls_msg_helper_not_connected">Asisten bawaan Galaxy tidak terhubung</string>
     <string name="calls_msg_voice_config_unavailable_model">Konfigurasi suara real-time tidak tersedia; periksa model suara</string>
     <string name="calls_msg_voice_config_unavailable_reselect">Konfigurasi suara real-time tidak tersedia; pilih lagi</string>
     <string name="calls_msg_voice_credentials_unavailable">Kredensial suara real-time tidak tersedia; simpan ulang</string>

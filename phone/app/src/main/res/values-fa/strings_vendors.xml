@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">همهٔ مدل‌هایی که این کلید می‌تواند استفاده کند خوانده می‌شود</string>
     <string name="vendor_step_listing">در حال خواندن فهرست مدل‌ها…</string>
     <string name="vendor_step_listed">تعداد مدل‌ها: %1$d</string>
-    <string name="vendor_step_catalog">فهرست مدل ندارد؛ فهرست داخلی Mika استفاده می‌شود (%1$d)</string>
+    <string name="vendor_step_catalog">فهرست مدل ندارد؛ فهرست داخلی Galaxy استفاده می‌شود (%1$d)</string>
     <string name="vendor_step_trying">بررسی اینکه %1$s می‌تواند ابزار صدا بزند</string>
     <string name="vendor_saved_title">ذخیره شد · مدل‌ها: %1$d</string>
-    <string name="vendor_saved_catalog">این ارائه‌دهنده فهرست مدل ندارد، فهرست داخلی Mika استفاده می‌شود.</string>
+    <string name="vendor_saved_catalog">این ارائه‌دهنده فهرست مدل ندارد، فهرست داخلی Galaxy استفاده می‌شود.</string>
     <string name="vendor_saved_main">مدل اصلی: %1$s</string>
     <string name="vendor_group_chat">گفتگو · %1$d</string>
     <string name="vendor_group_other">کاربردهای دیگر · %1$d</string>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">Tính cách khi gọi</string>
-    <string name="call_persona_none_sub">Mika nói như bình thường</string>
+    <string name="call_persona_none_sub">Galaxy nói như bình thường</string>
     <string name="call_persona_none">Không dùng nhân vật</string>
-    <string name="call_persona_intro">Trong cuộc gọi tiếng Trung, Mika có thể nói theo tính cách bạn chọn và dùng các thông tin cá nhân bạn cho phép. Chỉ dùng cho cuộc gọi tiếng Trung; cuộc gọi bằng ngôn ngữ khác không thay đổi.</string>
-    <string name="call_persona_honest">Khi bị hỏi nghiêm túc có phải robot không, Mika sẽ thành thật nói mình là AI.</string>
+    <string name="call_persona_intro">Trong cuộc gọi tiếng Trung, Galaxy có thể nói theo tính cách bạn chọn và dùng các thông tin cá nhân bạn cho phép. Chỉ dùng cho cuộc gọi tiếng Trung; cuộc gọi bằng ngôn ngữ khác không thay đổi.</string>
+    <string name="call_persona_honest">Khi bị hỏi nghiêm túc có phải robot không, Galaxy sẽ thành thật nói mình là AI.</string>
     <string name="call_persona_owner_name">Cách gọi bạn</string>
     <string name="call_persona_owner_name_empty">Chưa đặt</string>
-    <string name="call_persona_owner_name_note">Cách Mika nhắc đến bạn trong cuộc gọi, ví dụ họ kèm danh xưng. {owner} trên thẻ tính cách sẽ được thay bằng cách này.</string>
+    <string name="call_persona_owner_name_note">Cách Galaxy nhắc đến bạn trong cuộc gọi, ví dụ họ kèm danh xưng. {owner} trên thẻ tính cách sẽ được thay bằng cách này.</string>
     <string name="call_persona_cards">Thẻ tính cách</string>
     <string name="call_persona_card_add">Thẻ tính cách mới</string>
     <string name="call_persona_card_edit">Sửa thẻ tính cách</string>

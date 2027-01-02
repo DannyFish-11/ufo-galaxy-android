@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">Đăng nhập trong trình duyệt của Mika, rồi nhấn “Xong”</string>
-    <string name="web_takeover_waiting">Mika đang đợi bạn: %1$s</string>
+    <string name="web_takeover_login">Đăng nhập trong trình duyệt của Galaxy, rồi nhấn “Xong”</string>
+    <string name="web_takeover_waiting">Galaxy đang đợi bạn: %1$s</string>
     <string name="web_reason_security">Kiểm tra bảo mật</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">Trang web đang chạy nền</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">trang bị lỗi và đóng</string>
     <string name="kept_reason_user">bạn đã đóng</string>
     <string name="kept_reason_replaced">một trang khác được giữ lại</string>
-    <string name="kept_reason_app_exit">Mika đã thoát</string>
+    <string name="kept_reason_app_exit">Galaxy đã thoát</string>
     <string name="kept_chat_sub">1 trang web đang chạy nền</string>
     <string name="kept_capsule">Trang nền đang chạy</string>
     <string name="kept_card_title">Trang nền</string>

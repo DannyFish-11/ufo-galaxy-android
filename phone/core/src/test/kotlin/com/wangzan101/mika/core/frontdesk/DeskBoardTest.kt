@@ -35,7 +35,7 @@ class DeskBoardTest {
     // 要用户做的事(问题、接手、前提)原文照列,带选项时连选项
     @Test
     fun whatTheTaskIsWaitingOnIsListedInFull() {
-        val question = "小应用已经建好了（t27e-取件码，版本 1）。通知来源只能你自己开：打开小应用，菜单里点「数据来源」，把「取件码通知」打开，再点「去开通知使用权」给 Mika 通知使用权。要现在去开吗？"
+        val question = "小应用已经建好了（t27e-取件码，版本 1）。通知来源只能你自己开：打开小应用，菜单里点「数据来源」，把「取件码通知」打开，再点「去开通知使用权」给 Galaxy 通知使用权。要现在去开吗？"
         val asking = DeskTaskView("t1", "取件码", DeskTaskPhase.NeedsYou, deskLine(question), null, steps = steps(*listOfNotNull(deskLine(question)).toTypedArray()),
             need = DeskNeed(question, listOf("现在去开", "先不开")))
         val board = DeskBoard.render(listOf(asking))!!

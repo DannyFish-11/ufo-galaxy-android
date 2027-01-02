@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">Hãy bật cuộc gọi AI trước</string>
     <string name="calls_msg_prepare_when_idle">Hãy thiết lập cuộc gọi AI khi không có cuộc gọi nào đang diễn ra</string>
     <string name="calls_msg_companion_unsupported">Chế độ trợ lý điện thoại cần Android 12 trở lên, người dùng chính và cuộc gọi nhà mạng</string>
-    <string name="calls_msg_allow_phone_permission">Hãy cho phép quyền điện thoại cho Mika</string>
+    <string name="calls_msg_allow_phone_permission">Hãy cho phép quyền điện thoại cho Galaxy</string>
     <string name="calls_msg_prepare_busy">Android đang trong cuộc gọi hoặc không xác nhận được là rảnh; hãy thiết lập lại sau</string>
-    <string name="calls_msg_connect_helper_first">Hãy kết nối trình hỗ trợ tích hợp của Mika trước</string>
+    <string name="calls_msg_connect_helper_first">Hãy kết nối trình hỗ trợ tích hợp của Galaxy trước</string>
     <string name="calls_msg_turned_off">Cuộc gọi AI đã tắt</string>
     <string name="calls_msg_turned_off_handled_by_system">Đã tắt cuộc gọi AI; hệ thống đang xử lý cuộc gọi</string>
     <string name="calls_msg_locked_turned_off">Đã tắt cuộc gọi AI; không thực hiện cuộc gọi khi màn hình khóa</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">Trả lời tự động đang tạm dừng</string>
     <string name="calls_msg_standby_start_on_calls_page">Hãy bật chế độ chờ trên trang Cuộc gọi</string>
     <string name="calls_msg_standby_starting">Chế độ chờ đang khởi động</string>
-    <string name="calls_msg_unobserved_call">Android đang trong cuộc gọi, nhưng Mika chưa nhận được callback của cuộc gọi đó</string>
+    <string name="calls_msg_unobserved_call">Android đang trong cuộc gọi, nhưng Galaxy chưa nhận được callback của cuộc gọi đó</string>
     <string name="calls_msg_auto_list_empty">Danh sách trả lời tự động đang trống</string>
     <string name="calls_msg_device_audio_not_ready">Âm thanh cuộc gọi của thiết bị chưa sẵn sàng</string>
     <string name="calls_msg_configuring">Đang thiết lập cuộc gọi AI</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">Không trả lại được kết quả bàn phím số; đã trả lại cho hệ thống</string>
     <string name="calls_msg_session_ended">Phiên giọng nói thời gian thực đã kết thúc; hệ thống đang xử lý cuộc gọi</string>
     <string name="calls_msg_connection_lost">Kết nối giọng nói thời gian thực bị ngắt; hệ thống đang xử lý cuộc gọi</string>
-    <string name="calls_msg_allow_phone_permission_system">Hãy cho phép quyền điện thoại trong quyền hệ thống của Mika</string>
+    <string name="calls_msg_allow_phone_permission_system">Hãy cho phép quyền điện thoại trong quyền hệ thống của Galaxy</string>
     <string name="calls_msg_cannot_read_permission">Không đọc lại được trạng thái quyền điện thoại</string>
     <string name="calls_msg_cannot_read_dialer">Không đọc lại được trình quay số mặc định của hệ thống</string>
     <string name="calls_msg_cannot_save_permission_restore">Không lưu được thông tin khôi phục quyền điện thoại</string>
-    <string name="calls_msg_system_disallows_manage">Hệ thống này không cho phép Mika quản lý cuộc gọi nhà mạng</string>
+    <string name="calls_msg_system_disallows_manage">Hệ thống này không cho phép Galaxy quản lý cuộc gọi nhà mạng</string>
     <string name="calls_msg_cannot_save_companion_restore">Không lưu được thông tin khôi phục trợ lý điện thoại</string>
     <string name="calls_msg_companion_rejected">Hệ thống này không chấp nhận việc đăng ký trợ lý điện thoại</string>
     <string name="calls_msg_dialer_changed">Trình quay số mặc định của hệ thống đã thay đổi; đã dừng thiết lập</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android không xác nhận dịch vụ cuộc gọi đi đã khởi động; chưa quay số</string>
     <string name="calls_msg_outgoing_service_unavailable">Dịch vụ cuộc gọi đi không khả dụng; AI không thực hiện thao tác nào thêm</string>
     <string name="calls_msg_need_call_notifications">Hãy bật thông báo cuộc gọi AI để bạn có thể hủy hoặc tiếp quản bất cứ lúc nào</string>
-    <string name="calls_msg_helper_not_connected">Trình hỗ trợ tích hợp của Mika chưa được kết nối</string>
+    <string name="calls_msg_helper_not_connected">Trình hỗ trợ tích hợp của Galaxy chưa được kết nối</string>
     <string name="calls_msg_voice_config_unavailable_model">Cấu hình giọng nói thời gian thực không khả dụng; hãy kiểm tra mô hình giọng nói</string>
     <string name="calls_msg_voice_config_unavailable_reselect">Cấu hình giọng nói thời gian thực không khả dụng; hãy chọn lại</string>
     <string name="calls_msg_voice_credentials_unavailable">Thông tin xác thực giọng nói thời gian thực không khả dụng; hãy lưu lại</string>

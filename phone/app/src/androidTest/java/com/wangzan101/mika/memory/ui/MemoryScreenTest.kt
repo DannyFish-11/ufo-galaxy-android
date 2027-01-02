@@ -159,7 +159,7 @@ class MemoryScreenTest {
     /** 记忆页只有三类记忆和手写一条:没有开关、全部清除、办过的任务、通知入口、网站登录;手写一条不填检索词。 */
     @Test fun memoryPageHasOnlyMemoriesAndAdd() {
         show()
-        listOf("使用记忆", "自动记住我说过的事", "让 Mika 自己归纳着记", "记住办过的任务", "清除记忆", "办过的任务", "从通知里认识的", "网站登录").forEach {
+        listOf("使用记忆", "自动记住我说过的事", "让 Galaxy 自己归纳着记", "记住办过的任务", "清除记忆", "办过的任务", "从通知里认识的", "网站登录").forEach {
             compose.onAllNodesWithText(it).assertCountEquals(0)
         }
         compose.onNodeWithText("手写一条").performClick()

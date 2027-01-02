@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">Сначала включите ИИ-звонки</string>
     <string name="calls_msg_prepare_when_idle">Настраивайте ИИ-звонки, когда нет активного звонка</string>
     <string name="calls_msg_companion_unsupported">Режим телефонного компаньона требует Android 12 или новее, основного пользователя и звонков через оператора</string>
-    <string name="calls_msg_allow_phone_permission">Разрешите Mika доступ к телефону</string>
+    <string name="calls_msg_allow_phone_permission">Разрешите Galaxy доступ к телефону</string>
     <string name="calls_msg_prepare_busy">Android в звонке или не удалось подтвердить, что он свободен; повторите настройку позже</string>
-    <string name="calls_msg_connect_helper_first">Сначала подключите встроенный помощник Mika</string>
+    <string name="calls_msg_connect_helper_first">Сначала подключите встроенный помощник Galaxy</string>
     <string name="calls_msg_turned_off">ИИ-звонки выключены</string>
     <string name="calls_msg_turned_off_handled_by_system">ИИ-звонки выключены; звонок ведёт система</string>
     <string name="calls_msg_locked_turned_off">ИИ-звонки выключены; звонок при заблокированном экране не выполнен</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">Автоответ приостановлен</string>
     <string name="calls_msg_standby_start_on_calls_page">Запустите фоновое ожидание на странице «Звонки»</string>
     <string name="calls_msg_standby_starting">Фоновое ожидание запускается</string>
-    <string name="calls_msg_unobserved_call">Android в звонке, но Mika ещё не получила обратный вызов по нему</string>
+    <string name="calls_msg_unobserved_call">Android в звонке, но Galaxy ещё не получила обратный вызов по нему</string>
     <string name="calls_msg_auto_list_empty">Список автоответа пуст</string>
     <string name="calls_msg_device_audio_not_ready">Звук звонка на устройстве ещё не готов</string>
     <string name="calls_msg_configuring">ИИ-звонки настраиваются</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">Не удалось вернуть результат нажатия клавиш; управление возвращено системе</string>
     <string name="calls_msg_session_ended">Сеанс голоса в реальном времени завершён; звонок ведёт система</string>
     <string name="calls_msg_connection_lost">Соединение с голосом в реальном времени разорвано; звонок ведёт система</string>
-    <string name="calls_msg_allow_phone_permission_system">Разрешите доступ к телефону в системных разрешениях Mika</string>
+    <string name="calls_msg_allow_phone_permission_system">Разрешите доступ к телефону в системных разрешениях Galaxy</string>
     <string name="calls_msg_cannot_read_permission">Не удалось прочитать состояние разрешения на телефон</string>
     <string name="calls_msg_cannot_read_dialer">Не удалось прочитать системное приложение для звонков по умолчанию</string>
     <string name="calls_msg_cannot_save_permission_restore">Не удалось сохранить данные для восстановления разрешения на телефон</string>
-    <string name="calls_msg_system_disallows_manage">Эта система не позволяет Mika управлять звонками оператора</string>
+    <string name="calls_msg_system_disallows_manage">Эта система не позволяет Galaxy управлять звонками оператора</string>
     <string name="calls_msg_cannot_save_companion_restore">Не удалось сохранить данные для восстановления телефонного компаньона</string>
     <string name="calls_msg_companion_rejected">Эта система не приняла регистрацию телефонного компаньона</string>
     <string name="calls_msg_dialer_changed">Системное приложение для звонков по умолчанию изменилось; настройка остановлена</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">Android не подтвердил запуск службы исходящих звонков; номер не набран</string>
     <string name="calls_msg_outgoing_service_unavailable">Служба исходящих звонков недоступна; ИИ больше ничего не делал</string>
     <string name="calls_msg_need_call_notifications">Включите уведомления ИИ-звонков, чтобы в любой момент можно было отменить или взять звонок на себя</string>
-    <string name="calls_msg_helper_not_connected">Встроенный помощник Mika не подключён</string>
+    <string name="calls_msg_helper_not_connected">Встроенный помощник Galaxy не подключён</string>
     <string name="calls_msg_voice_config_unavailable_model">Настройка голоса в реальном времени недоступна; проверьте голосовую модель</string>
     <string name="calls_msg_voice_config_unavailable_reselect">Настройка голоса в реальном времени недоступна; выберите заново</string>
     <string name="calls_msg_voice_credentials_unavailable">Учётные данные голоса в реальном времени недоступны; сохраните их заново</string>

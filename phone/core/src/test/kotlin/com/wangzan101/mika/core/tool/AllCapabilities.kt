@@ -53,7 +53,7 @@ internal fun allCapabilitiesDispatcher() = toolDispatcher(FakeScreen(), web = Fa
 private object NoVideoPort : com.wangzan101.mika.core.cap.video.VideoPort {
         override suspend fun info(path: String) = com.wangzan101.mika.core.cap.video.VideoInfo(path, null, 0, 0, "video/mp4", 0, false)
         override suspend fun frames(path: String, count: Int) = emptyList<com.wangzan101.mika.core.cap.video.VideoFrame>()
-        override suspend fun saveToMovies(path: String, name: String?) = com.wangzan101.mika.core.cap.video.SavedVideo("Movies/Mika/x.mp4", "content://x", 0)
+        override suspend fun saveToMovies(path: String, name: String?) = com.wangzan101.mika.core.cap.video.SavedVideo("Movies/Galaxy/x.mp4", "content://x", 0)
     }
 
 private object NoVideoGeneration : com.wangzan101.mika.core.cap.video.VideoGenerationPort {
@@ -75,7 +75,7 @@ private object NoAudioPort : AudioPort {
         override val capabilities = TtsCapabilities(maxChars = 100, formats = setOf("wav"))
         override suspend fun synthesize(request: TtsRequest) = TtsResponse(ByteArray(0), "audio/wav")
         override suspend fun store(response: TtsResponse, nameHint: String?, text: String) = StoredAudio("/workspace/out/audio/x.wav", 0, "audio/wav")
-        override suspend fun saveToMusic(path: String, name: String?) = SavedAudio("Music/Mika/x.wav", "content://x", 0)
+        override suspend fun saveToMusic(path: String, name: String?) = SavedAudio("Music/Galaxy/x.wav", "content://x", 0)
         override suspend fun speak(request: TtsRequest) {}
     }
 
@@ -100,5 +100,5 @@ private object NoImagePort : ImagePort {
         override suspend fun generate(request: ImageRequest) = ImageResponse(emptyList())
         override suspend fun readReference(path: String) = ImageReference(ByteArray(0), "image/png")
         override suspend fun store(image: GeneratedImage, nameHint: String?, prompt: String) = StoredImage("/workspace/out/images/x.png", 0, 0, 0)
-        override suspend fun saveToGallery(path: String, name: String?) = SavedImage("Pictures/Mika/x.png", "content://x", 0)
+        override suspend fun saveToGallery(path: String, name: String?) = SavedImage("Pictures/Galaxy/x.png", "content://x", 0)
     }

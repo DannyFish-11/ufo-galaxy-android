@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">Akses aplikasi</string>
-    <string name="appaccess_intro">Pilih aplikasi yang boleh dibuka dan dioperasikan Mika.</string>
+    <string name="appaccess_intro">Pilih aplikasi yang boleh dibuka dan dioperasikan Galaxy.</string>
     <string name="appaccess_unavailable">Pengaturan akses aplikasi tidak bisa dibaca, jadi semua aplikasi diizinkan untuk sementara. Reset untuk mengaturnya lagi.</string>
     <string name="appaccess_reset">Reset akses aplikasi</string>
     <string name="appaccess_search">Cari aplikasi</string>

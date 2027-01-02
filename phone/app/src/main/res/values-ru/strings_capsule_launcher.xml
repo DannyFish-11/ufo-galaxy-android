@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">Открыть ярлыки</string>
     <string name="capsule_arc_new_chat">Новый чат</string>
     <string name="capsule_arc_voice_call">Голосовой звонок</string>
-    <string name="capsule_arc_teach">Научить Mika</string>
-    <string name="capsule_arc_open_mika">Открыть Mika</string>
+    <string name="capsule_arc_teach">Научить Galaxy</string>
+    <string name="capsule_arc_open_mika">Открыть Galaxy</string>
     <string name="capsule_arc_progress">Ход работы · %1$s</string>
     <string name="capsule_arc_result">Результат · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">Ход работы</string>
@@ -23,14 +23,14 @@
     <string name="capsule_arc_saved_send">Отправить сразу</string>
     <string name="capsule_arc_saved_fill">Заполнить и отправить</string>
     <string name="capsule_arc_saved_empty">Сохранённых задач пока нет</string>
-    <string name="capsule_arc_saved_add">Добавить в Mika</string>
+    <string name="capsule_arc_saved_add">Добавить в Galaxy</string>
     <string name="capsule_arc_talk_foot">Отправится, когда вы замолчите · нажмите на капсулу, чтобы отправить сразу</string>
     <string name="capsule_entries_title">Ярлыки капсулы</string>
     <string name="capsule_entries_auto">Появляются сами</string>
     <string name="capsule_entries_status">Смотреть ход / Смотреть результат</string>
     <string name="capsule_entries_status_detail">Вверху, пока задача выполняется или только что завершилась</string>
     <string name="capsule_entries_hide_detail">Всегда внизу</string>
-    <string name="capsule_entries_auto_foot">Эти два пункта Mika расставляет сам. Их нельзя заменить или удалить.</string>
+    <string name="capsule_entries_auto_foot">Эти два пункта Galaxy расставляет сам. Их нельзя заменить или удалить.</string>
     <string name="capsule_entries_fixed">Четыре ваших ярлыка</string>
     <string name="capsule_entries_fixed_foot">Нажмите на строку, чтобы заменить ярлык. Перетащите маркер, чтобы изменить порядок.</string>
     <string name="capsule_entries_swap">Заменить «%1$s» на</string>

@@ -30,7 +30,7 @@ class PhoneTasksTest {
     @Test fun `only unfinished tasks are told, with step, progress and open question`() {
         assertEquals("""[{"task_id":"r1","status":"running","goal":"call a taxi","step":3,"progress":"choosing the pickup point"},""" +
             """{"task_id":"r2","status":"waiting_for_answer","goal":"book a table","question":"Which day?",""" +
-            """"note":"Mika is asking a question. Answer this question remotely or on the phone."}]""", tasks.running().toString())
+            """"note":"Galaxy is asking a question. Answer this question remotely or on the phone."}]""", tasks.running().toString())
         assertEquals("""{"tasks":${tasks.running()}}""", tasks.command("running_tasks", buildJsonObject { }).toString())
     }
 

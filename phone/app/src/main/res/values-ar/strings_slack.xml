@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">تحكم في Mika عبر رسائل Slack الخاصة باستخدام Socket Mode</string>
+    <string name="slack_entry_subtitle">تحكم في Galaxy عبر رسائل Slack الخاصة باستخدام Socket Mode</string>
     <string name="slack_entry_unbound">غير متصل</string>
     <string name="slack_entry_paused">متوقف مؤقتًا</string>
     <string name="slack_entry_connected">متصل</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">فتح محادثة البوت</string>
     <string name="slack_waiting_pair">بانتظار رسالة الربط الخاصة…</string>
     <string name="slack_change_tokens">استخدام رموز أخرى</string>
-    <string name="slack_pair_confirmed_reply">تم الربط مع Mika! يمكنك الآن إرسال المهام والصور في رسالة Slack هذه.</string>
+    <string name="slack_pair_confirmed_reply">تم الربط مع Galaxy! يمكنك الآن إرسال المهام والصور في رسالة Slack هذه.</string>
     <string name="slack_pair_success">تم ربط تطبيق Slack</string>
     <string name="slack_status_connected">متصل</string>
     <string name="slack_status_connected_detail">يستقبل رسائلك الخاصة في %1$s.</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">إجراءات</string>
     <string name="slack_send_test">إرسال رسالة تجريبية</string>
     <string name="slack_sending_test">جارٍ الإرسال…</string>
-    <string name="slack_test_message">مرحبًا من Mika! قناة Slack متصلة وجاهزة.</string>
+    <string name="slack_test_message">مرحبًا من Galaxy! قناة Slack متصلة وجاهزة.</string>
     <string name="slack_test_sent">تم إرسال الرسالة التجريبية</string>
     <string name="slack_test_failed">فشل إرسال الرسالة التجريبية</string>
     <string name="slack_unbind">إلغاء ربط تطبيق Slack</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">رموز App و Bot</string>
     <string name="slack_pair_step1_title">1. انسخ رمز الاقتران</string>
     <string name="slack_pair_step2_title">2. افتح DM في Slack وأرسل</string>
-    <string name="slack_pair_step2_sub">يتم نسخ الرمز تلقائياً. الصق وأرسل في DM تطبيق Mika.</string>
+    <string name="slack_pair_step2_sub">يتم نسخ الرمز تلقائياً. الصق وأرسل في DM تطبيق Galaxy.</string>
     <string name="slack_open_dm_short">فتح DM</string>
     <string name="slack_cap_text">الرسائل النصية والردود</string>
     <string name="slack_cap_images">الصور والملفات</string>
     <string name="slack_cap_long_replies">الردود الطويلة (تقسيم تلقائي)</string>
     <string name="slack_cap_phone">مهام الهاتف عن بُعد</string>
     <string name="slack_supported">مدعوم</string>
-    <string name="slack_footer">رسائل خاصة: هنا يستطيع حسابك المقترن في Slack فقط التحدث مع Mika. تُتجاهل قنوات مساحة العمل والآخرون ما لم تشغّل «الخوادم والمجموعات». رموزك محفوظة بأمان على هاتفك.</string>
+    <string name="slack_footer">رسائل خاصة: هنا يستطيع حسابك المقترن في Slack فقط التحدث مع Galaxy. تُتجاهل قنوات مساحة العمل والآخرون ما لم تشغّل «الخوادم والمجموعات». رموزك محفوظة بأمان على هاتفك.</string>
     <string name="slack_group_step1_title">1. اسمح للتطبيق باستلام الإشارات</string>
-    <string name="slack_group_step1_sub">التطبيقات المنشأة من إعداد Mika لا تحتاج تغييرًا؛ للتطبيق القديم انظر «التفاصيل».</string>
+    <string name="slack_group_step1_sub">التطبيقات المنشأة من إعداد Galaxy لا تحتاج تغييرًا؛ للتطبيق القديم انظر «التفاصيل».</string>
     <string name="slack_group_old_app">لكي يستقبل تطبيق قديم الإشارات ‎@: أضف app_mentions:read ضمن OAuth &amp; Permissions و app_mention ضمن Event Subscriptions، ثم اضغط Reinstall to Workspace.</string>
     <string name="slack_group_step2_title">2. ادعُ التطبيق إلى القناة</string>
-    <string name="slack_group_step2_sub">في القناة، أرسل /invite @Mika (باسم تطبيقك).</string>
+    <string name="slack_group_step2_sub">في القناة، أرسل /invite @Galaxy (باسم تطبيقك).</string>
     <string name="slack_group_step3_title">3. اذكر التطبيق</string>
-    <string name="slack_group_step3_sub">اكتب @Mika وما تحتاجه. يرد Mika في سلسلة تحت رسالتك.</string>
+    <string name="slack_group_step3_sub">اكتب @Galaxy وما تحتاجه. يرد Galaxy في سلسلة تحت رسالتك.</string>
 </resources>

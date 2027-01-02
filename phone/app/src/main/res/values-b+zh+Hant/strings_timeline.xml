@@ -84,7 +84,7 @@
     <string name="timeline_exported">已儲存用量記錄</string>
     <string name="timeline_export_failed">無法匯出用量記錄，請檢查記錄是否仍在、所選位置能否寫入。</string>
     <string name="timeline_export_run">匯出本次記錄</string>
-    <string name="timeline_export_run_hint">把這次執行的步驟（已隱去敏感資訊）、Mika 最近的警告和當機記錄打包成 zip 分享出去，不含截圖。</string>
+    <string name="timeline_export_run_hint">把這次執行的步驟（已隱去敏感資訊）、Galaxy 最近的警告和當機記錄打包成 zip 分享出去，不含截圖。</string>
     <string name="timeline_export_run_failed">無法匯出本次記錄，記錄可能已被清除。</string>
     <string name="timeline_running">進行中</string>
     <string name="timeline_step_limit">步數</string>

@@ -39,7 +39,7 @@ class ConversationModelChoiceTest {
     private val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
     private val setups = mutableMapOf<String, ClientSetup>()
 
-    private fun store(conversations: ConversationStore? = null) = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "Mika/test",
+    private fun store(conversations: ConversationStore? = null) = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "Galaxy/test",
         externalConfigReferences = { conversations?.referencedModelConfigIds().orEmpty() }) { cfg, _, _, setup ->
         setups[cfg.model] = setup
         FakeModel(cfg.model, cfg.capabilities)

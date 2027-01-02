@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">Xóa plugin này và các kỹ năng của nó? Cuộc trò chuyện và bộ nhớ không bị ảnh hưởng.</string>
     <string name="plugins_install_failed">Cài đặt thất bại: %1$s</string>
     <string name="plugins_unsupported_in_version">Phiên bản này chỉ hỗ trợ các plugin chứa kỹ năng.</string>
-    <string name="plugins_error_too_new">Plugin này cần phiên bản Mika mới hơn.</string>
+    <string name="plugins_error_too_new">Plugin này cần phiên bản Galaxy mới hơn.</string>
     <string name="plugins_error_unsafe">Gói chứa đường dẫn không an toàn và đã bị từ chối.</string>
     <string name="plugins_error_too_large">Gói quá lớn.</string>
     <string name="plugins_error_missing_manifest">Gói không có manifest.json ở thư mục gốc.</string>
@@ -43,7 +43,7 @@
     <string name="env_vars_overwrite_hint">Đã có biến trùng tên và giá trị sẽ được thay thế khi lưu.</string>
     <string name="plugins_disclosure_title">Plugin này có thể làm gì</string>
     <string name="plugins_disclosure_prompt">Viết lại prompt hệ thống</string>
-    <string name="plugins_disclosure_reads">Script của nó chạy dưới danh nghĩa Mika: có thể đọc cuộc trò chuyện, bộ nhớ và khóa mô hình của bạn, đồng thời thay đổi dữ liệu và cài đặt của Mika. Chỉ giữ lại nếu bạn tin tưởng.</string>
+    <string name="plugins_disclosure_reads">Script của nó chạy dưới danh nghĩa Galaxy: có thể đọc cuộc trò chuyện, bộ nhớ và khóa mô hình của bạn, đồng thời thay đổi dữ liệu và cài đặt của Galaxy. Chỉ giữ lại nếu bạn tin tưởng.</string>
     <string name="plugins_rules">Quy tắc prompt</string>
     <string name="plugins_rules_view">Xem</string>
     <string name="plugins_rules_restore">Khôi phục mặc định</string>

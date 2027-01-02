@@ -82,7 +82,7 @@ object Releases {
             notes = "",
             date = null,
             pageUrl = "$base/tag/$tag",
-            apkUrl = apk?.url ?: if (assets == null) "$base/download/$tag/Mika-$tag.apk" else null,
+            apkUrl = apk?.url ?: if (assets == null) "$base/download/$tag/Galaxy-$tag.apk" else null,
             apkSize = apk?.size,
             apkDigest = apk?.digest,
             apkListKnown = assets != null,

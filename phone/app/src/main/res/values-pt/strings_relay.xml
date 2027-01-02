@@ -20,7 +20,7 @@
     <string name="relay_failed">Não foi possível concluir. Verifique o endereço do gateway, a conexão com a internet e o código de pareamento. Se o despareamento falhou, o acesso está desativado; tente de novo ou revogue o celular no gateway.</string>
     <string name="relay_pair_rejected">O gateway rejeitou este código de pareamento. Ele pode estar errado, ter expirado ou já ter sido usado. Crie um novo código no gateway e tente novamente.</string>
     <string name="relay_pair_rate_limited">O gateway está recebendo pedidos de pareamento demais e recusou este. Espere um minuto e tente novamente.</string>
-    <string name="relay_incompatible">Atualize o Mika e o gateway para versões compatíveis</string>
+    <string name="relay_incompatible">Atualize o Galaxy e o gateway para versões compatíveis</string>
     <string name="relay_intro">O gateway encaminha para o seu celular, para acesso remoto, as solicitações da CLI e do MCP que normalmente passam por Wi-Fi / rede local. Instale-o no seu próprio servidor público antes de parear.</string>
     <string name="relay_web_new_code">Outro código</string>
     <string name="relay_web_approved">autorizada %1$s</string>

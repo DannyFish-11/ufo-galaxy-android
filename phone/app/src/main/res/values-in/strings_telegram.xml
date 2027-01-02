@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Buka di Telegram</string>
     <string name="telegram_copy_pair_link">Salin tautan</string>
     <string name="telegram_pair_failed">Penautan gagal atau habis waktu. Coba lagi.</string>
-    <string name="telegram_pair_welcome">Terhubung ke Mika! Kirim tugas, pertanyaan, atau gambar di sini.</string>
+    <string name="telegram_pair_welcome">Terhubung ke Galaxy! Kirim tugas, pertanyaan, atau gambar di sini.</string>
 
     <string name="telegram_connection">Koneksi</string>
     <string name="telegram_receive">Terima pesan Telegram</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Pemilik tertaut</string>
     <string name="telegram_test_send">Kirim tes</string>
     <string name="telegram_open_bot_chat">Buka chat</string>
-    <string name="telegram_test_message">Halo dari Mika! Pengiriman Telegram berfungsi normal.</string>
+    <string name="telegram_test_message">Halo dari Galaxy! Pengiriman Telegram berfungsi normal.</string>
     <string name="telegram_test_ok">Pesan tes dikirim ke Telegram</string>
     <string name="telegram_unbind">Putuskan tautan bot</string>
     <string name="telegram_unbind_confirm">Hapus token tersimpan dan putuskan tautan akun Telegram? Kamu bisa menautkan ulang kapan saja.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Kirim &amp; terima gambar</string>
     <string name="telegram_cap_long_replies">Pisahkan balasan panjang otomatis (4096+ karakter)</string>
     <string name="telegram_cap_phone">Tugas ponsel jarak jauh</string>
-    <string name="telegram_footer">Obrolan pribadi: di sini hanya akun Telegram Anda yang terpasang yang bisa berbicara dengan Mika. Grup dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup.</string>
+    <string name="telegram_footer">Obrolan pribadi: di sini hanya akun Telegram Anda yang terpasang yang bisa berbicara dengan Galaxy. Grup dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup.</string>
 
-    <string name="telegram_notif_title">Mika Telegram aktif</string>
+    <string name="telegram_notif_title">Galaxy Telegram aktif</string>
     <string name="telegram_notif_body">Mendengarkan perintah pribadi dari akun Telegram tertaut</string>
     <string name="telegram_turn_off">Matikan</string>
     <string name="telegram_image_receive_failed">Gambar gagal diterima. Tidak ada tugas dimulai; kirim ulang gambar lebih sedikit atau lebih kecil.</string>

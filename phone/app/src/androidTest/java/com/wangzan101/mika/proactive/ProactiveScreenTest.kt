@@ -26,7 +26,7 @@ class ProactiveScreenTest {
         compose.onNodeWithTag("proactive-apps").assertIsDisplayed()
         compose.onNodeWithText("通知文字会发给你选的模型", substring = true).assertExists()
         compose.onAllNodesWithTag("proactive-details").assertCountEquals(0)
-        for (gone in listOf("Mika 知道了什么", "详细说明", "用法", "任务里可以问通知", "自动把今天的消息带进任务", "敏感类推断", "主动能力每日 Token 上限", "诊断", "由 Mika 助手授权")) {
+        for (gone in listOf("Galaxy 知道了什么", "详细说明", "用法", "任务里可以问通知", "自动把今天的消息带进任务", "敏感类推断", "主动能力每日 Token 上限", "诊断", "由 Galaxy 助手授权")) {
             compose.onAllNodesWithText(gone).assertCountEquals(0)
         }
     }

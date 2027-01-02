@@ -20,7 +20,7 @@
     <string name="relay_failed">Không thể hoàn tất. Kiểm tra địa chỉ cổng, kết nối internet và mã ghép nối. Nếu hủy ghép nối thất bại, quyền truy cập đã tắt; thử lại hoặc thu hồi điện thoại trên cổng.</string>
     <string name="relay_pair_rejected">Cổng đã từ chối mã ghép nối này. Mã có thể sai, đã hết hạn hoặc đã được dùng. Hãy tạo mã mới trên cổng rồi thử lại.</string>
     <string name="relay_pair_rate_limited">Cổng đang nhận quá nhiều yêu cầu ghép nối nên đã từ chối yêu cầu này. Hãy chờ một phút rồi thử lại.</string>
-    <string name="relay_incompatible">Cập nhật Mika và cổng lên phiên bản khớp nhau</string>
+    <string name="relay_incompatible">Cập nhật Galaxy và cổng lên phiên bản khớp nhau</string>
     <string name="relay_intro">Cổng chuyển tiếp các yêu cầu CLI và MCP thường gửi qua Wi-Fi / LAN tới điện thoại của bạn để truy cập từ xa. Hãy triển khai nó trên máy chủ công cộng của riêng bạn trước khi ghép nối.</string>
     <string name="relay_web_new_code">Mã khác</string>
     <string name="relay_web_approved">ủy quyền %1$s</string>

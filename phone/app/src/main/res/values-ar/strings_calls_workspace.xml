@@ -9,7 +9,7 @@
     <string name="calls_sim_ask_each_time">بلا بطاقة SIM مفضلة</string>
     <string name="calls_task_back_to_edit">العودة إلى التحرير</string>
     <string name="calls_task_confirm_dial">تأكيد والاتصال</string>
-    <string name="calls_task_confirm_note">يستخدم Mika هذه المهمة لهذه المكالمة. يتم الاتصال ببطاقة SIM المختارة وقد تُطبق رسوم شركة الاتصالات والصوت الفوري.</string>
+    <string name="calls_task_confirm_note">يستخدم Galaxy هذه المهمة لهذه المكالمة. يتم الاتصال ببطاقة SIM المختارة وقد تُطبق رسوم شركة الاتصالات والصوت الفوري.</string>
     <string name="calls_task_constraints">ما لا يجوز الوعد به</string>
     <string name="calls_task_context">سياق إضافي</string>
     <string name="calls_task_goal">ما الهدف المطلوب من هذه المكالمة؟ (إلزامي)</string>
@@ -30,7 +30,7 @@
     <string name="calls_contacts_tab">جهات الاتصال</string>
     <string name="calls_manual_tab">إدخال يدوي</string>
     <string name="calls_contacts_search">البحث بالاسم أو الرقم</string>
-    <string name="calls_contacts_permission">اسمح لـ Mika بقراءة جهات الاتصال لتحديد أرقامها. يمكنك أيضًا إدخال الأرقام يدويًا.</string>
+    <string name="calls_contacts_permission">اسمح لـ Galaxy بقراءة جهات الاتصال لتحديد أرقامها. يمكنك أيضًا إدخال الأرقام يدويًا.</string>
     <string name="calls_contacts_empty">لا توجد جهات اتصال برقم هاتف صالح للاختيار.</string>
     <string name="calls_contacts_failed">تعذرت قراءة جهات الاتصال.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">Mô hình quyết định</string>
     <string name="jev_enabled">Dùng mô hình quyết định</string>
-    <string name="jev_privacy">Khi bật, yêu cầu và cuộc trò chuyện gần đây của bạn được gửi tới nhà cung cấp này. Nếu lỗi, Mika quay về mô hình cũ.</string>
+    <string name="jev_privacy">Khi bật, yêu cầu và cuộc trò chuyện gần đây của bạn được gửi tới nhà cung cấp này. Nếu lỗi, Galaxy quay về mô hình cũ.</string>
     <string name="jev_provider">Nhà cung cấp</string>
     <string name="jev_endpoint">Endpoint</string>
     <string name="jev_model">ID mô hình</string>

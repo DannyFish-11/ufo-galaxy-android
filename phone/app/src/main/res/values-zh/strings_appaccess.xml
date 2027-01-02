@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">应用访问</string>
-    <string name="appaccess_intro">选择 Mika 能打开和操作的 App。</string>
+    <string name="appaccess_intro">选择 Galaxy 能打开和操作的 App。</string>
     <string name="appaccess_unavailable">应用访问设置无法读取，目前先全部允许。重置后可以重新设置。</string>
     <string name="appaccess_reset">重置应用访问</string>
     <string name="appaccess_search">搜索 App</string>

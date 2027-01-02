@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">WeChat bağlandı</string>
-    <string name="wechat_notif_body">Özel mesajlar Mika görevlerini başlatabilir</string>
+    <string name="wechat_notif_body">Özel mesajlar Galaxy görevlerini başlatabilir</string>
     <string name="wechat_turn_off">Kapat</string>
     <string name="wechat_title">WeChat</string>
     <string name="wechat_status_disconnected">Bağlı değil</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">Yeniden bağlama gerekir</string>
     <string name="wechat_status_waiting">Tarama bekleniyor</string>
     <string name="wechat_status_preparing">Hazırlanıyor</string>
-    <string name="wechat_state_disconnected_detail">Mika\'ya doğrudan WeChat\'ten görev vermek için bağlanın</string>
+    <string name="wechat_state_disconnected_detail">Galaxy\'ye doğrudan WeChat\'ten görev vermek için bağlanın</string>
     <string name="wechat_state_connecting_detail">WeChat\'e bağlanılıyor…</string>
-    <string name="wechat_state_connected_detail">WeChat özel sohbetleri artık Mika\'ya görev verebilir</string>
+    <string name="wechat_state_connected_detail">WeChat özel sohbetleri artık Galaxy\'ye görev verebilir</string>
     <string name="wechat_state_paused_detail">Yeni WeChat mesajları alma duraklatıldı</string>
-    <string name="wechat_state_failed_detail">Şu an yeni mesaj alınamıyor; Mika otomatik yeniden deneyecek</string>
+    <string name="wechat_state_failed_detail">Şu an yeni mesaj alınamıyor; Galaxy otomatik yeniden deneyecek</string>
     <string name="wechat_state_rebind_detail">Bu oturum artık geçerli değil. Yeniden bağlanmak için yeni bir QR kodu tarayın</string>
     <string name="wechat_state_waiting_detail">WeChat\'te yetkilendirmeyi onaylayın</string>
     <string name="wechat_state_preparing_detail">QR kodu isteniyor…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">Tekrar bağla</string>
     <string name="wechat_unbind">Bağlantıyı kes</string>
     <string name="wechat_unbind_title">WeChat bağlantısı kesilsin mi?</string>
-    <string name="wechat_unbind_body">Mika yeni WeChat mesajları almayı bırakır ve kayıtlı bağlamayı bu telefondan kaldırır.</string>
+    <string name="wechat_unbind_body">Galaxy yeni WeChat mesajları almayı bırakır ve kayıtlı bağlamayı bu telefondan kaldırır.</string>
     <string name="wechat_capabilities">İlk sürüm</string>
     <string name="wechat_capability_text">Özel metin, görüntü ve gerçek görevler</string>
-    <string name="wechat_capability_replies">Mika soruları, sonuçları ve bildirimleri</string>
+    <string name="wechat_capability_replies">Galaxy soruları, sonuçları ve bildirimleri</string>
     <string name="wechat_capability_phone">Ödeme onayları ve telefon devri</string>
     <string name="wechat_capability_later">Ses, dosyalar, gruplar ve birden çok hesap</string>
     <string name="wechat_supported">Destekleniyor</string>
     <string name="wechat_phone_only">Telefon</string>
     <string name="wechat_later">Daha sonra</string>
-    <string name="wechat_footer">Mika\'nın aktarma sunucusu yok, ancak internet bağlantısı gerekir. Mesajlar yine de WeChat üzerinden geçer; bulut modelleri mevcut ağ ayarlarını kullanır. Bot kimlik bilgileri Android Keystore ile şifrelenir ve yalnızca bu telefonda saklanır.</string>
-    <string name="wechat_image_receive_failed">Mika görüntüleri alamadı, bu yüzden bu mesaj bir göreve iletilmedi. Bağlantıyı kontrol edin ve her biri en fazla 10 MiB olmak üzere en fazla 10 görüntüyü yeniden gönderin.</string>
+    <string name="wechat_footer">Galaxy\'nin aktarma sunucusu yok, ancak internet bağlantısı gerekir. Mesajlar yine de WeChat üzerinden geçer; bulut modelleri mevcut ağ ayarlarını kullanır. Bot kimlik bilgileri Android Keystore ile şifrelenir ve yalnızca bu telefonda saklanır.</string>
+    <string name="wechat_image_receive_failed">Galaxy görüntüleri alamadı, bu yüzden bu mesaj bir göreve iletilmedi. Bağlantıyı kontrol edin ve her biri en fazla 10 MiB olmak üzere en fazla 10 görüntüyü yeniden gönderin.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="persona_title">Персона</string>
     <string name="persona_default">По умолчанию</string>
-    <string name="persona_default_sub">Обычный голос Mika</string>
+    <string name="persona_default_sub">Обычный голос Galaxy</string>
     <string name="persona_prompt">Инструкции</string>
     <string name="persona_prompt_hint">Тон, длина, формулировки, оформление…</string>
     <string name="persona_counter">%1$d символов</string>
@@ -29,8 +29,8 @@
     <string name="persona_opt_progress_about">Сколько говорится в строке рядом с каждым шагом во время работы.</string>
     <string name="persona_my_style">Мой стиль</string>
     <string name="persona_adjusted">Настроено</string>
-    <string name="persona_applies_note">Меняет только то, как говорит Mika; действует со следующего сообщения.</string>
+    <string name="persona_applies_note">Меняет только то, как говорит Galaxy; действует со следующего сообщения.</string>
     <string name="persona_nickname">Прозвище</string>
-    <string name="persona_nickname_about">Имя, которым Mika называет себя. Оставьте пустым — будет Mika. Приложение по-прежнему называется Mika.</string>
+    <string name="persona_nickname_about">Имя, которым Galaxy называет себя. Оставьте пустым — будет Galaxy. Приложение по-прежнему называется Galaxy.</string>
     <string name="persona_nickname_invalid">До %1$d символов: только буквы, цифры и пробелы.</string>
 </resources>

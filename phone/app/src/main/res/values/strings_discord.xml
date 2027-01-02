@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Control Mika via private Discord DMs with your own bot</string>
+    <string name="discord_entry_subtitle">Control Galaxy via private Discord DMs with your own bot</string>
     <string name="discord_entry_unbound">Not connected</string>
     <string name="discord_entry_paused">Paused</string>
     <string name="discord_entry_connected">Connected</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">Open Bot DM</string>
     <string name="discord_waiting_pair">Waiting for your pairing DM…</string>
     <string name="discord_change_token">Use a different token</string>
-    <string name="discord_pair_confirmed_reply">Paired with Mika! You can now send tasks and images to this DM.</string>
+    <string name="discord_pair_confirmed_reply">Paired with Galaxy! You can now send tasks and images to this DM.</string>
     <string name="discord_pair_success">Discord bot paired</string>
     <string name="discord_status_connected">Connected</string>
     <string name="discord_status_connected_detail">Listening for your private DMs as %1$s.</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">Actions</string>
     <string name="discord_send_test">Send test message</string>
     <string name="discord_sending_test">Sending test…</string>
-    <string name="discord_test_message">Hello from Mika! Your Discord channel is connected and ready.</string>
+    <string name="discord_test_message">Hello from Galaxy! Your Discord channel is connected and ready.</string>
     <string name="discord_test_sent">Test message sent</string>
     <string name="discord_test_failed">Failed to send test message</string>
     <string name="discord_unbind">Unbind Discord bot</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">Long replies (auto-split)</string>
     <string name="discord_cap_phone">Remote phone tasks</string>
     <string name="discord_supported">Supported</string>
-    <string name="discord_footer">Private DMs: only your paired Discord account can talk to Mika here. Server channels and other people are ignored unless you turn on Servers &amp; groups. Your bot token is saved safely on your phone.</string>
+    <string name="discord_footer">Private DMs: only your paired Discord account can talk to Galaxy here. Server channels and other people are ignored unless you turn on Servers &amp; groups. Your bot token is saved safely on your phone.</string>
     <string name="discord_group_step1_title">1. Add the bot to your server</string>
     <string name="discord_group_step1_sub">If it isn’t in the server yet, use the same Add bot link as when pairing and pick that server.</string>
     <string name="discord_group_step2_title">2. Let it read and post in the channel</string>
     <string name="discord_group_step2_sub">Most servers allow this already; if not, change it in channel settings → Permissions.</string>
     <string name="discord_group_step3_title">3. @mention the bot</string>
-    <string name="discord_group_step3_sub">In that channel, write @your_bot and what you need. Mika replies in the channel.</string>
+    <string name="discord_group_step3_sub">In that channel, write @your_bot and what you need. Galaxy replies in the channel.</string>
 </resources>

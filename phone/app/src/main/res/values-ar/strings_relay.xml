@@ -20,7 +20,7 @@
     <string name="relay_failed">تعذّر الإكمال. تحقق من عنوان البوابة واتصال الإنترنت ورمز الإقران. إذا تعذّر إلغاء الإقران، فالوصول متوقف؛ أعد المحاولة أو ألغِ تفويض الهاتف من البوابة.</string>
     <string name="relay_pair_rejected">رفضت البوابة رمز الإقران هذا. قد يكون خاطئًا أو منتهي الصلاحية أو مستخدمًا من قبل. أنشئ رمزًا جديدًا في البوابة ثم أعد المحاولة.</string>
     <string name="relay_pair_rate_limited">البوابة تستقبل طلبات إقران كثيرة جدًا ورفضت هذا الطلب. انتظر دقيقة ثم أعد المحاولة.</string>
-    <string name="relay_incompatible">حدّث Mika والبوابة إلى إصدارين متوافقين</string>
+    <string name="relay_incompatible">حدّث Galaxy والبوابة إلى إصدارين متوافقين</string>
     <string name="relay_intro">تحوّل البوابة إلى هاتفك طلبات CLI وMCP التي تُرسل عادةً عبر Wi-Fi / LAN لتمكين الوصول عن بُعد. انشرها على خادم عام تملكه قبل الإقران.</string>
     <string name="relay_web_new_code">رمز جديد</string>
     <string name="relay_web_approved">فُوِّض %1$s</string>

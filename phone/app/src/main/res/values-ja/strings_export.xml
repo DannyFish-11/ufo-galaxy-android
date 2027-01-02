@@ -30,9 +30,9 @@
     <string name="export_failed">エクスポートに失敗しました：%1$s</string>
     <string name="export_no_messages">エクスポートするメッセージがありません</string>
     <string name="export_warnings">%1$d 件を含められませんでした。</string>
-    <string name="export_filename_fallback">Mika の会話</string>
+    <string name="export_filename_fallback">Galaxy の会話</string>
     <string name="export_label_user">ユーザー</string>
-    <string name="export_label_mika">Mika</string>
+    <string name="export_label_mika">Galaxy</string>
     <string name="export_label_steer">タスク中のメッセージ</string>
     <string name="export_label_answer">回答</string>
     <string name="export_label_tool_steps">ツール手順</string>

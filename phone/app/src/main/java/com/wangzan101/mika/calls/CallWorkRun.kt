@@ -345,7 +345,7 @@ internal suspend fun CallRuntime.runWork(w: Work) {
 /** Only a pending AI attempt or active call can hold a timed partial wake lock. */
 internal fun CallRuntime.acquireCallWakeLock(w: Work, timeoutMs: Long = CallStandbyPolicy.activeWakeBudgetMs(w.config.maxCallSeconds)) {
     releaseCallWakeLock(w)
-    runCatching { w.wakeLock = app.timedPartialWakeLock("Mika:ActiveCall", timeoutMs) }
+    runCatching { w.wakeLock = app.timedPartialWakeLock("Galaxy:ActiveCall", timeoutMs) }
         .onFailure { debugMediaException(w, it) }
 }
 

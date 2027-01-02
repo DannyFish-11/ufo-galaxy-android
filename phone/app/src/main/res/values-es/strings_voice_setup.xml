@@ -22,7 +22,7 @@
     <string name="voice_try_stt">Di una frase</string>
     <string name="voice_try_tts">Escuchar</string>
     <string name="voice_try_realtime">Conectar</string>
-    <string name="voice_try_sample">Hola, soy Mika. Esto es una prueba de voz.</string>
+    <string name="voice_try_sample">Hola, soy Galaxy. Esto es una prueba de voz.</string>
     <string name="voice_choices_label">Elegir</string>
     <string name="voice_more_label">Más opciones</string>
     <string name="voice_more_services">Conectar otro servicio de voz</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">Predeterminada</string>
     <string name="voice_tts_engine">Motor TTS</string>
     <string name="voice_engine_default">Predeterminado del sistema</string>
-    <string name="realtime_lead">Habla con Mika e interrúmpela cuando quieras. Las llamadas telefónicas con IA usan la misma opción salvo que elijan la suya.</string>
+    <string name="realtime_lead">Habla con Galaxy e interrúmpela cuando quieras. Las llamadas telefónicas con IA usan la misma opción salvo que elijan la suya.</string>
     <string name="realtime_empty">Aún no hay modelo de llamada de voz</string>
     <string name="realtime_empty_note">Elige uno abajo o conecta un servicio de voz que ofrezca llamadas.</string>
     <string name="realtime_also_used">También usa esta opción</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">Voz de la llamada</string>
     <string name="calls_voice_shared_note">Esta voz se comparte con las llamadas de voz del chat.</string>
     <string name="calls_audio_title">Audio de las llamadas</string>
-    <string name="calls_audio_lead">Cómo oye y habla Mika durante una llamada. Cada teléfono es distinto, así que elige la vía que funcione en este.</string>
-    <string name="calls_audio_direct_note">Mika reproduce y graba el audio de la llamada directamente. Funciona en la mayoría de teléfonos.</string>
-    <string name="calls_audio_redirect_note">Pasa el audio de la llamada por el altavoz y el micrófono. Pruébalo si la otra persona no oye a Mika.</string>
+    <string name="calls_audio_lead">Cómo oye y habla Galaxy durante una llamada. Cada teléfono es distinto, así que elige la vía que funcione en este.</string>
+    <string name="calls_audio_direct_note">Galaxy reproduce y graba el audio de la llamada directamente. Funciona en la mayoría de teléfonos.</string>
+    <string name="calls_audio_redirect_note">Pasa el audio de la llamada por el altavoz y el micrófono. Pruébalo si la otra persona no oye a Galaxy.</string>
     <string name="voice_audition">Escuchar %1$s</string>
-    <string name="voice_fallback_footer_stt">Si la entrada de voz tiene límite de uso, el servicio está saturado o no responde a tiempo, Mika envía la misma grabación al siguiente modelo en orden. Solo los modelos que transcriben cuando terminas de hablar pueden ser de respaldo.</string>
-    <string name="voice_fallback_footer_tts">Si la lectura en voz alta tiene límite de uso, el servicio está saturado o no responde a tiempo, Mika prueba el siguiente modelo en orden antes de empezar a reproducir. Los respaldos usan su propia voz predeterminada.</string>
+    <string name="voice_fallback_footer_stt">Si la entrada de voz tiene límite de uso, el servicio está saturado o no responde a tiempo, Galaxy envía la misma grabación al siguiente modelo en orden. Solo los modelos que transcriben cuando terminas de hablar pueden ser de respaldo.</string>
+    <string name="voice_fallback_footer_tts">Si la lectura en voz alta tiene límite de uso, el servicio está saturado o no responde a tiempo, Galaxy prueba el siguiente modelo en orden antes de empezar a reproducir. Los respaldos usan su propia voz predeterminada.</string>
     <string name="voice_fallback_pick_title">Respaldo de %1$s</string>
     <string name="voice_fallback_none">Todavía no hay otro modelo que pueda ser de respaldo</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

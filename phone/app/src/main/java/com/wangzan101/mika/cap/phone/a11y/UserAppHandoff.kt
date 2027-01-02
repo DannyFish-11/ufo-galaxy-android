@@ -31,7 +31,7 @@ internal class UserAppHandoff(private val screen: AndroidScreen) {
         val pkg = if (task >= 0) runCatching { shell.packageOfTask(task) }.getOrNull() else null
         if (pkg == null || pkg == screen.a11y.packageName || pkg in launchers() || pkg == SystemPackages.SYSTEM_UI) {
             return@withContext ActionResult.Failed(NO_USER_APP,
-                "The user's screen shows no app right now (home screen, Mika itself, or nothing readable). Ask which app they mean, then open it with phone_launch_app.")
+                "The user's screen shows no app right now (home screen, Galaxy itself, or nothing readable). Ask which app they mean, then open it with phone_launch_app.")
         }
         if (screen.checkOtherTasks && !screen.reserve(pkg)) return@withContext AndroidScreen.IN_USE_BY_OTHER
         screen.ensureDisplay()
@@ -41,7 +41,7 @@ internal class UserAppHandoff(private val screen: AndroidScreen) {
         if (!moved) {
             // 挪不动(系统不让、任务刚没了):退回今天的做法,在 Mika 的屏上打开同一个 App
             return@withContext when (val r = screen.openApp(pkg, false)) {
-                is ActionResult.Ok -> r.copy(hint = "Could not take over the user's own window, so $pkg was opened fresh on Mika's screen; it may not be on the page the user was on.")
+                is ActionResult.Ok -> r.copy(hint = "Could not take over the user's own window, so $pkg was opened fresh on Galaxy's screen; it may not be on the page the user was on.")
                 else -> r
             }
         }
@@ -58,14 +58,14 @@ internal class UserAppHandoff(private val screen: AndroidScreen) {
     suspend fun present(): ActionResult = withContext(Dispatchers.IO) {
         val target = screen._target.value
         val task = target?.taskId?.takeIf { it >= 0 } ?: adopted.takeIf { it >= 0 }
-            ?: return@withContext ActionResult.Failed(NOTHING_TO_PRESENT, "No app is open on Mika's screen to hand over.")
+            ?: return@withContext ActionResult.Failed(NOTHING_TO_PRESENT, "No app is open on Galaxy's screen to hand over.")
         // 先放下目标,免得「目标被挪走」的看守把它又拉回来
         screen._target.value = null
         screen.targetPackage = null
         if (!runCatching { screen.shell.moveTask(task, Display.DEFAULT_DISPLAY) }.getOrDefault(false)) {
             screen._target.value = target
             screen.targetPackage = target?.packageName
-            return@withContext ActionResult.Failed(PRESENT_FAILED, "Android did not move the app to the user's screen. It stays on Mika's screen; tell the user to open it from recent apps.")
+            return@withContext ActionResult.Failed(PRESENT_FAILED, "Android did not move the app to the user's screen. It stays on Galaxy's screen; tell the user to open it from recent apps.")
         }
         adopted = -1
         ActionResult.Ok(changed = true, hint = "${target?.packageName ?: "The app"} is now in front on the user's screen. Further screen actions need phone_launch_app or phone_take_user_app again.")

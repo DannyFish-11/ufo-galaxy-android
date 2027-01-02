@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">Mika\'nın tarayıcısında oturum açın, sonra \“Tamam\”a dokunun</string>
-    <string name="web_takeover_waiting">Mika sizi bekliyor: %1$s</string>
+    <string name="web_takeover_login">Galaxy\'nin tarayıcısında oturum açın, sonra \“Tamam\”a dokunun</string>
+    <string name="web_takeover_waiting">Galaxy sizi bekliyor: %1$s</string>
     <string name="web_reason_security">Güvenlik kontrolü</string>
     <!-- 任务结束后留在后台运行的那一页 -->
     <string name="kept_notif_title">Web sayfası arka planda çalışıyor</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">sayfa çöktü</string>
     <string name="kept_reason_user">siz kapattınız</string>
     <string name="kept_reason_replaced">başka bir sayfa tutuldu</string>
-    <string name="kept_reason_app_exit">Mika kapandı</string>
+    <string name="kept_reason_app_exit">Galaxy kapandı</string>
     <string name="kept_chat_sub">Arka planda 1 web sayfası çalışıyor</string>
     <string name="kept_capsule">Arka plan sayfası çalışıyor</string>
     <string name="kept_card_title">Arka plan sayfası</string>

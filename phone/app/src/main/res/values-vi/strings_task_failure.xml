@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">Lỗi khi gọi mô hình: %1$s</string>
     <string name="task_fail_guard_stop">Đã dừng an toàn (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">cứ quay lại cùng vài màn hình mà không tiến triển</string>
-    <string name="task_fail_guard_unresponsive">không đọc được các điều khiển trên màn hình này và chạm, vuốt đều không có tác dụng; ứng dụng này có thể không phản hồi tự động hóa của Mika</string>
+    <string name="task_fail_guard_unresponsive">không đọc được các điều khiển trên màn hình này và chạm, vuốt đều không có tác dụng; ứng dụng này có thể không phản hồi tự động hóa của Galaxy</string>
     <string name="task_fail_guard_no_progress">màn hình không thay đổi sau nhiều thao tác</string>
     <string name="task_fail_guard_read_loop">trang không thay đổi và đọc lại nhiều lần vẫn không thấy nội dung cần tìm</string>
     <string name="task_fail_guard_failures">các thao tác thất bại liên tiếp</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">Mô hình “%1$s” không có ở nhà cung cấp này. %2$s</string>
     <string name="task_fail_current_model">mô hình hiện tại</string>
     <string name="task_fail_not_available">Tài khoản này chưa bật hoặc không có quyền dùng mô hình “%1$s”. Hãy chọn mô hình khác trong Cài đặt › Mô hình hoặc bật nó trong bảng điều khiển của nhà cung cấp.</string>
-    <string name="task_fail_tools_unsupported">Mô hình “%1$s” không hỗ trợ gọi công cụ, trong khi Mika cần công cụ để làm việc. Hãy chọn trong Cài đặt › Mô hình một mô hình gọi được công cụ.</string>
+    <string name="task_fail_tools_unsupported">Mô hình “%1$s” không hỗ trợ gọi công cụ, trong khi Galaxy cần công cụ để làm việc. Hãy chọn trong Cài đặt › Mô hình một mô hình gọi được công cụ.</string>
     <string name="task_fail_context_too_long">Cuộc trò chuyện vượt quá độ dài ngữ cảnh của mô hình. Hãy dùng mô hình có ngữ cảnh dài hơn hoặc chia nhỏ tác vụ.</string>
     <string name="task_fail_content_refused">Mô hình từ chối xử lý nội dung này. Hãy điều chỉnh mô tả tác vụ hoặc thử mô hình khác.</string>
     <string name="task_fail_effort_rejected">Mô hình không chấp nhận mức suy luận đã chọn. Máy chủ trả lời: %1$s. Trong Cài đặt › Mô hình, hãy đặt mức suy luận về mặc định hoặc mức máy chủ hỗ trợ.</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="language_title">Idioma</string>
     <string name="language_prompt_title">Idioma</string>
-    <string name="language_prompt_hint">Escolha o idioma que o Mika usará para pensar, narrar etapas e responder.</string>
+    <string name="language_prompt_hint">Escolha o idioma que o Galaxy usará para pensar, narrar etapas e responder.</string>
     <string name="language_search_hint">Pesquisar idioma</string>
     <string name="language_prompt_confirm">Confirmar</string>
     <string name="language_prompt_dismiss">Agora não</string>
@@ -14,7 +14,7 @@
     <string name="settings_advanced">Avançado</string>
     <string name="settings_sandbox">Ambiente de execução</string>
     <string name="settings_developer">Opções do desenvolvedor</string>
-    <string name="settings_about">Sobre o Mika</string>
+    <string name="settings_about">Sobre o Galaxy</string>
     <string name="pill_unsupported">Não compatível</string>
     <string name="pill_available">Pronto</string>
     <string name="pill_needs_attention">Precisa de atenção</string>
@@ -39,13 +39,13 @@
     <string name="settings_pace_follow_global">Ritmo geral</string>
     <string name="settings_pace_follow_global_now">Ritmo geral (%1$s)</string>
     <string name="capsule_settings_title">Cápsula flutuante</string>
-    <string name="capsule_settings_background">Alguns celulares fecham apps em segundo plano. Se a cápsula sumir, permita que o Mika rode em segundo plano e inicie automaticamente nas configurações do sistema do seu celular.</string>
+    <string name="capsule_settings_background">Alguns celulares fecham apps em segundo plano. Se a cápsula sumir, permita que o Galaxy rode em segundo plano e inicie automaticamente nas configurações do sistema do seu celular.</string>
     <string name="capsule_mode_off">Desativada</string>
     <string name="capsule_mode_tasks">Durante tarefas</string>
     <string name="capsule_mode_always">Sempre</string>
     <string name="capsule_mode_off_detail">Somente notificações</string>
     <string name="capsule_mode_tasks_detail">Aparece enquanto uma tarefa roda ou espera por você e some alguns segundos depois</string>
-    <string name="capsule_mode_always_detail">Mantém um ícone do Mika na tela mesmo sem tarefas</string>
+    <string name="capsule_mode_always_detail">Mantém um ícone do Galaxy na tela mesmo sem tarefas</string>
     <string name="capsule_idle_opacity">Opacidade em repouso</string>
     <string name="capsule_card_size">Tamanho do cartão</string>
     <string name="capsule_card_size_small">Pequeno</string>
@@ -55,11 +55,11 @@
     <string name="loading">Carregando</string>
     <string name="clear">Limpar</string>
     <string name="net_proxy">Proxy de rede</string>
-    <string name="net_proxy_hint">Usado nas chamadas de modelo do Mika (chat, listas de modelos, login com conta), nos downloads de atualização dentro do app, no navegador integrado e nos comandos do Ambiente de execução enquanto o acesso à rede estiver ativado lá. Endereços deste celular ou da sua rede local (localhost, 192.168.x.x, 10.x.x.x, nomes terminados em .local) sempre se conectam direto, então modelos locais continuam funcionando. Pode incluir usuário:senha@, que fica criptografado neste celular. Deixe vazio para conexão direta.</string>
+    <string name="net_proxy_hint">Usado nas chamadas de modelo do Galaxy (chat, listas de modelos, login com conta), nos downloads de atualização dentro do app, no navegador integrado e nos comandos do Ambiente de execução enquanto o acesso à rede estiver ativado lá. Endereços deste celular ou da sua rede local (localhost, 192.168.x.x, 10.x.x.x, nomes terminados em .local) sempre se conectam direto, então modelos locais continuam funcionando. Pode incluir usuário:senha@, que fica criptografado neste celular. Deixe vazio para conexão direta.</string>
     <string name="net_proxy_summary">As solicitações do modelo, as atualizações, o navegador integrado e os comandos do ambiente de arquivos passam por este proxy.</string>
     <string name="details">Detalhes</string>
     <string name="net_proxy_invalid">Escreva no formato http://host:porta (socks5, socks5h e https também funcionam), opcionalmente com usuário:senha@ antes do host.</string>
-    <string name="net_proxy_container_only">Proxies https:// só são usados pelos comandos do Ambiente de execução; as conexões do próprio Mika continuam diretas. Use http:// ou socks5:// para cobrir tudo.</string>
+    <string name="net_proxy_container_only">Proxies https:// só são usados pelos comandos do Ambiente de execução; as conexões do próprio Galaxy continuam diretas. Use http:// ou socks5:// para cobrir tudo.</string>
     <string name="net_proxy_browser_unsupported">O WebView deste celular não aceita um proxy próprio do app, então o navegador integrado se conecta direto.</string>
     <string name="net_proxy_browser_socks_auth">O navegador integrado não consegue usar um proxy SOCKS que exige usuário e senha, então se conecta direto.</string>
     <string name="net_proxy_unreachable">Não foi possível conectar ao proxy de rede, ou ele não repassou a solicitação. Verifique se o proxy está ativo e se o endereço em Configurações › Avançado › Proxy de rede está certo.</string>
@@ -106,7 +106,7 @@
     <string name="skin_accent_follow">Cor de destaque da imagem</string>
     <string name="skin_accent_follow_sub">Usa a cor principal da imagem em vez da cor de destaque acima, quando houver</string>
     <string name="mcp_servers_title">Servidores MCP</string>
-    <string name="mcp_servers_empty_sub">Adicione um servidor MCP externo para que o Mika use as ferramentas dele.</string>
+    <string name="mcp_servers_empty_sub">Adicione um servidor MCP externo para que o Galaxy use as ferramentas dele.</string>
     <string name="mcp_servers_name">Nome</string>
     <string name="mcp_servers_url">URL do servidor</string>
     <string name="mcp_servers_token">Token de acesso (opcional)</string>
@@ -127,8 +127,8 @@
     <string name="mcp_servers_signing_in">Aguardando login no navegador…</string>
     <string name="mcp_servers_sign_in_ok">Login concluído. Use Salvar e testar para verificar as ferramentas.</string>
     <string name="mcp_servers_sign_in_failed">Falha no login: %1$s</string>
-    <string name="mcp_oauth_page_ok">Login concluído. Você já pode voltar ao Mika.</string>
-    <string name="mcp_oauth_page_failed">Falha no login. Volte ao Mika e tente novamente.</string>
+    <string name="mcp_oauth_page_ok">Login concluído. Você já pode voltar ao Galaxy.</string>
+    <string name="mcp_oauth_page_failed">Falha no login. Volte ao Galaxy e tente novamente.</string>
     <string name="mcp_servers_run_failed">Servidores MCP indisponíveis: %1$s</string>
     <string name="mcp_servers_status_ok">Disponível · %1$d ferramentas</string>
     <string name="mcp_servers_status_fail">Falha na conexão: %1$s</string>
@@ -164,7 +164,7 @@
     <string name="mcp_connect_view_tools">Ver ferramentas</string>
     <string name="mcp_connect_data_note">Suas solicitações e dados são enviados a este serviço.</string>
     <string name="mcp_connect_package_title">Download necessário</string>
-    <string name="mcp_connect_package_body">Para usar este servidor, o Mika baixará e armazenará este pacote no dispositivo:\n%1$s %2$s\nde %3$s</string>
+    <string name="mcp_connect_package_body">Para usar este servidor, o Galaxy baixará e armazenará este pacote no dispositivo:\n%1$s %2$s\nde %3$s</string>
     <string name="mcp_connect_package_confirm">Baixar e conectar</string>
     <string name="mcp_connect_help">Obter uma chave de API</string>
     <string name="mcp_connect_official">Documentação oficial</string>
@@ -178,7 +178,7 @@
     <string name="mcp_clear_token_title">Limpar o token de acesso salvo?</string>
     <string name="mcp_clear_token_body">Remove deste telefone o token de acesso salvo para este servidor. As próximas solicitações serão conectadas sem token.</string>
     <string name="mcp_manage_edit">Editar detalhes</string>
-    <string name="mcp_manage_delete_note">Excluir remove este servidor e suas credenciais salvas do Mika. Não revoga o acesso concedido no site oficial do serviço.</string>
+    <string name="mcp_manage_delete_note">Excluir remove este servidor e suas credenciais salvas do Galaxy. Não revoga o acesso concedido no site oficial do serviço.</string>
     <string name="mcp_custom_headers">Cabeçalhos de solicitação</string>
     <string name="mcp_custom_header_name">Nome do cabeçalho</string>
     <string name="mcp_custom_header_value">Valor do cabeçalho</string>
@@ -199,7 +199,7 @@
     <string name="settings_search_hint">Pesquisar configurações</string>
     <string name="settings_search_empty">Nenhuma configuração encontrada</string>
     <string name="settings_splash_skip">Pular anúncios de abertura</string>
-    <string name="settings_splash_skip_sub">Quando você abre um app, o Mika toca em «Pular»</string>
+    <string name="settings_splash_skip_sub">Quando você abre um app, o Galaxy toca em «Pular»</string>
     <plurals name="settings_memory_count">
         <item quantity="one">%1$d item</item>
         <item quantity="many">%1$d itens</item>
@@ -214,7 +214,7 @@
     <string name="mcp_servers_added">Adicionados · %1$d</string>
     <string name="mcp_catalog_section">Diretório de serviços · %1$d</string>
     <string name="mcp_catalog_added">Adicionado</string>
-    <string name="settings_sandbox_sub">Onde o Mika processa arquivos e executa scripts</string>
+    <string name="settings_sandbox_sub">Onde o Galaxy processa arquivos e executa scripts</string>
     <string name="settings_sandbox_aliases">sandbox ambiente de computação</string>
     <string name="provider_custom_headers">Cabeçalhos personalizados</string>
     <string name="provider_custom_headers_hint">Use {{apiKey}} no valor para inserir a chave de API de cada solicitação.</string>

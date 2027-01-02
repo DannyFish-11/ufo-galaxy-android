@@ -6,7 +6,7 @@
     <string name="install_skills">Beceri betikleri eşitleniyor</string>
     <string name="install_interrupted">Kurulum kesildi; yeniden deneyebilirsiniz</string>
     <string name="install_checksum">Dosya sağlama toplamı uyuşmazlığı</string>
-    <string name="install_unpack_failed">Ortam açılamadı; lütfen Mika\'yı yeniden kurun: %1$s</string>
+    <string name="install_unpack_failed">Ortam açılamadı; lütfen Galaxy\'yi yeniden kurun: %1$s</string>
     <string name="install_unsupported">Bu cihazda desteklenmiyor (arm64 gerekir)</string>
     <string name="install_no_space">Yeterli alan yok: %1$d MB gerekir (%2$d MB boş)</string>
     <string name="install_cannot_start">Ortam başlamıyor: %1$s</string>
@@ -18,9 +18,9 @@
     <string name="sandbox_not_finished">Kurulum bitmedi; yeniden deneyebilirsiniz</string>
     <string name="sandbox_network">Betiklerin çevrimiçi olmasına izin ver</string>
     <string name="sandbox_network_sub">Bilgi arayabilir, sohbet dosyalarını da dışarı gönderebilir</string>
-    <string name="sandbox_isolation_unavailable">Bu cihaz betikleri çevrimdışı tutamıyor: Mika dosyalarla yalnızca \“Betiklerin çevrimiçi olmasına izin ver\” açıkken çalışabilir ve betik çalıştırabilir</string>
+    <string name="sandbox_isolation_unavailable">Bu cihaz betikleri çevrimdışı tutamıyor: Galaxy dosyalarla yalnızca \“Betiklerin çevrimiçi olmasına izin ver\” açıkken çalışabilir ve betik çalıştırabilir</string>
     <string name="sandbox_reset_title">Ortam sıfırlansın mı?</string>
-    <string name="sandbox_reset_body">Mika\'nın dosyalar ve betikler için kullandığı ortamı, ayrıca her sohbette oluşturulan dosyaları (ekledikleriniz dahil) siler, sonra otomatik yeniden kurar. Sohbetler ve ayarlar etkilenmez.</string>
+    <string name="sandbox_reset_body">Galaxy\'nin dosyalar ve betikler için kullandığı ortamı, ayrıca her sohbette oluşturulan dosyaları (ekledikleriniz dahil) siler, sonra otomatik yeniden kurar. Sohbetler ve ayarlar etkilenmez.</string>
     <string name="sandbox_broken">Kurulum bitmedi: %1$s</string>
     <string name="sandbox_reset_sub">Bir şeyler ters gittiğinde: siler ve yeniden kurar</string>
     <string name="sandbox_reset">Ortamı sıfırla</string>

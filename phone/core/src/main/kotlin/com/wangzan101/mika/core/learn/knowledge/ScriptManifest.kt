@@ -20,7 +20,7 @@ data class ScriptEntry(
  * run_bundled_script 与 knowledge_read、skill_read 都以它为准。
  */
 object ScriptManifest {
-    const val NEEDS_NETWORK = "needs network access: the user can turn on \"Allow scripts to go online\" (允许脚本联网) in Mika's settings"
+    const val NEEDS_NETWORK = "needs network access: the user can turn on \"Allow scripts to go online\" (允许脚本联网) in Galaxy's settings"
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
 
     fun encode(entries: List<ScriptEntry>): String = json.encodeToString(kotlinx.serialization.builtins.ListSerializer(ScriptEntry.serializer()), entries)

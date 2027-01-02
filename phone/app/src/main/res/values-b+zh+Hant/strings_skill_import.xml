@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">認不出這個來源：不是 GitHub 儲存庫、SKILL.md 或 zip 連結。</string>
     <string name="skill_import_add_selected">加入所選（%1$d）</string>
     <string name="skill_import_add">加入試用</string>
-    <string name="skill_import_rewrite">讓 Mika 改寫</string>
+    <string name="skill_import_rewrite">讓 Galaxy 改寫</string>
     <string name="skill_import_added">已加入 %1$d 份技能，正在試用。</string>
     <string name="skill_import_source">來源</string>
     <string name="skill_import_license">授權</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">更新</string>
     <string name="skill_update_overwrites">本機改過的地方會被換掉。</string>
     <string name="skill_update_done">已更新。「恢復上一版」可以換回舊的。</string>
-    <string name="skill_rewrite_prompt">把下面這份技能改寫成 Mika 的技能格式，另存成一份新的個人技能。保留它的步驟和檢查，原來那份技能不動。\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">把下面這份技能改寫成 Galaxy 的技能格式，另存成一份新的個人技能。保留它的步驟和檢查，原來那份技能不動。\n\n%1$s</string>
     <string name="skill_fix_line_endings">統一了換行符</string>
     <string name="skill_fix_skill_file_renamed">主檔案當作 SKILL.md</string>
     <string name="skill_fix_name_from_path">名字取自資料夾名</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">讀取了 Codex 的顯示資訊</string>
     <string name="skill_fix_name_deduplicated">改名避開重複</string>
     <string name="skill_warn_description_long">描述較長，進技能索引時會截短</string>
-    <string name="skill_warn_body_long">正文很長，Mika 會分段讀</string>
+    <string name="skill_warn_body_long">正文很長，Galaxy 會分段讀</string>
     <string name="skill_warn_sensitive">可能含個人資訊或金鑰，加入前看一眼。</string>
-    <string name="skill_warn_needs_mcp">需要 MCP 伺服器，Mika 不一定有</string>
+    <string name="skill_warn_needs_mcp">需要 MCP 伺服器，Galaxy 不一定有</string>
     <string name="skill_blocked_empty">技能是空的</string>
     <string name="skill_blocked_too_large">太大（超過 10 MB）</string>
     <string name="skill_blocked_too_many_files">檔案太多（超過 1000 個）</string>

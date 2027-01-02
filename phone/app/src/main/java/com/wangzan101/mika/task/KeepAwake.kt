@@ -134,7 +134,7 @@ class SharedWakeLock(private val lock: WakeLockPort) {
  */
 class ScreenWakeLock(context: Context) : WakeLockPort {
     private val lock = context.getSystemService(PowerManager::class.java)
-        .newWakeLock(LEVEL, "Mika:task")
+        .newWakeLock(LEVEL, "Galaxy:task")
         .apply { setReferenceCounted(false) }
 
     override fun acquire() = lock.acquire(MAX_HOLD_MS)
@@ -179,7 +179,7 @@ internal object TriggerHandoffWake {
 
     @Synchronized fun hold(context: Context) {
         val l = lock ?: context.applicationContext.getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mika:trigger-handoff")
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Galaxy:trigger-handoff")
             .apply { setReferenceCounted(false) }.also { lock = it }
         l.acquire(HANDOFF_MS)
     }

@@ -3,7 +3,7 @@
     <string name="viewer_no_open_app">Ninguna app puede abrir este archivo</string>
     <string name="viewer_no_share_app">Ninguna app puede compartir este archivo</string>
     <string name="viewer_open_elsewhere">Abrir con otra app</string>
-    <string name="viewer_unsupported">Este archivo no se puede ver en Mika.</string>
+    <string name="viewer_unsupported">Este archivo no se puede ver en Galaxy.</string>
     <string name="viewer_read_error">Algo salió mal al leer este archivo.</string>
     <string name="viewer_page">Página %1$d</string>
     <string name="viewer_truncated">Este archivo es grande; solo se muestra el principio.</string>
@@ -18,6 +18,6 @@
     <string name="viewer_copied_part">Copiado (solo el principio)</string>
     <string name="viewer_copy_failed">Demasiado grande para copiar</string>
     <string name="viewer_save_to_phone">Guardar en el teléfono</string>
-    <string name="viewer_saved_to_phone">Guardado en Download/Mika</string>
+    <string name="viewer_saved_to_phone">Guardado en Download/Galaxy</string>
     <string name="viewer_save_failed">No se pudo guardar en el teléfono</string>
 </resources>

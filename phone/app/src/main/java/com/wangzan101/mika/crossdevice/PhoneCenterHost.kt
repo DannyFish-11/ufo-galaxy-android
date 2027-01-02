@@ -1,5 +1,6 @@
 package com.wangzan101.mika.crossdevice
 
+import android.app.Notification
 import android.app.NotificationManager
 import android.media.AudioManager
 import android.net.Uri
@@ -14,6 +15,7 @@ import com.ufo.galaxy.shared.protocol.DeviceSelfDescription.Params
 import com.ufo.galaxy.shared.protocol.DeviceState
 import com.wangzan101.mika.MikaApp
 import com.wangzan101.mika.R
+import com.wangzan101.mika.cap.sandbox.Attachments
 import com.wangzan101.mika.cap.sandbox.ShareExporter
 import com.wangzan101.mika.channel.AndroidChannelOwnerPort
 import com.wangzan101.mika.chat.ui.AttachFiles
@@ -31,6 +33,7 @@ import com.wangzan101.mika.frontdesk.DeskNotice
 import com.wangzan101.mika.frontdesk.DeskNotifier
 import com.wangzan101.mika.frontdesk.TaskRunDesk
 import com.wangzan101.mika.i18n.tr
+import com.wangzan101.mika.task.TaskService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -63,6 +66,7 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             token = { app.crossDevice.token() },
             deviceId = app.crossDevice::deviceId,
             publish = { file, name -> runBlocking { ShareExporter(app).exportUri(Uri.fromFile(file), name) }.savedAs.also { tell(tr(R.string.cross_device_file_arrived), it) } },
+            sent = { name, why -> if (why != null) tell(name, tr(R.string.cross_device_files_failed)) },
         )
     }
 
@@ -94,7 +98,9 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
         val own = listOfNotNull(
             Action(NOTIFY, "Show a notification on the phone. Does not wait for a reply.", Effect.NOTIFY,
                 Params.obj("text" to Params.string("What to tell the user", 1_000), "title" to Params.string("Title", 80), required = listOf("text"))).takeIf { canNotify },
-            Action(SAVE_FILE, "Save a file from the computer to the phone's Download/Mika folder.", Effect.ACT,
+            Action(SEND_FILE, "Get a file (photo, document…) from the phone. The user picks it on the phone, then it is sent to the computer.", Effect.READ,
+                Params.obj("what" to Params.string("Which file is wanted, in the user's language; shown on the phone", 200))).takeIf { canNotify },
+            Action(SAVE_FILE, "Save a file from the computer to the phone's Download/Galaxy folder.", Effect.ACT,
                 Params.obj("path" to Params.string("Full path on the computer"), required = listOf("path"))),
             ownerChat.action(),
             Action(GET_CLIPBOARD, "Read the text on the phone's clipboard.", Effect.READ),
@@ -145,6 +151,13 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             scope.launch { files.save(order) }
             buildJsonObject { put("receiving", true) }
         }
+        SEND_FILE -> {
+            val id = params.str("transfer_id")
+            require(id.isNotBlank()) { "send_file needs transfer_id" }
+            // 重连后中心会把没收齐的单子再发一遍:人选过的接着发,没选过的才再问
+            if (files.holds(id)) connected() else askForFile(id, params.str("what"))
+            buildJsonObject { put("waiting_for_person", true); put("note", "Asked on the phone. The file comes once the user has picked it.") }
+        }
         OwnerChat.NAME -> ownerChat.send(params)
         GET_CLIPBOARD -> app.phoneData.read("clipboard", JsonObject(emptyMap())).also {
             check(it.str("text").isNotEmpty()) { it.str("note").ifBlank { "the clipboard is empty" } }
@@ -154,6 +167,35 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
             if ("error" in it) it else buildJsonObject { put("copied", true) }
         }
         else -> doing.command(name, params) ?: phone().call(name, params)
+    }
+
+    /** 同一单重发一遍时换掉原来那条通知,不叠一条。 */
+    private fun askForFile(transfer: String, what: String) {
+        TaskService.ensureChannels(app)
+        val hint = tr(R.string.cross_device_file_wanted_hint)
+        val words = if (what.isBlank()) hint else "$what\n$hint"
+        app.getSystemService(NotificationManager::class.java)?.notify(SEND_FILE, transfer.hashCode(),
+            Notification.Builder(app, TaskService.CHANNEL_ATTENTION)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(tr(R.string.cross_device_file_wanted))
+                .setContentText(words)
+                .setStyle(Notification.BigTextStyle().bigText(words))
+                .setContentIntent(SendFileActivity.open(app, transfer))
+                .setAutoCancel(true)
+                .build())
+    }
+
+    /** 人选好的那份:先留一份在手里(选的时候给的读权限过一会儿就没了),留好才返回;发在后台,断了连上接着发。 */
+    suspend fun sendPicked(transfer: String, uri: Uri) {
+        withContext(Dispatchers.IO) {
+            val input = app.contentResolver.openInputStream(uri) ?: throw IOException("cannot open the file")
+            files.keep(transfer, Attachments.nameOf(app, uri), input)
+        }
+        connected()
+    }
+
+    override fun connected() {
+        scope.launch { files.sendAll() }
     }
 
     override suspend fun carry(conversation: String, text: String): Carried {
@@ -283,6 +325,7 @@ class PhoneCenterHost(private val app: MikaApp, private val scope: CoroutineScop
         const val OWNER = "cross-device"
         private const val NOTIFY = "notify"
         private const val SAVE_FILE = "save_file"
+        private const val SEND_FILE = "send_file"
         private const val GET_CLIPBOARD = "get_clipboard"
         private const val SET_CLIPBOARD = "set_clipboard"
         /** 做了就到了别人那里、收不回来的。 */

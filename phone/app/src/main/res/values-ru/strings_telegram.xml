@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Открыть в Telegram</string>
     <string name="telegram_copy_pair_link">Копировать ссылку</string>
     <string name="telegram_pair_failed">Не удалось привязать или истекло время ожидания. Попробуйте снова.</string>
-    <string name="telegram_pair_welcome">Подключено к Mika! Отправляйте сюда задачи, вопросы или изображения.</string>
+    <string name="telegram_pair_welcome">Подключено к Galaxy! Отправляйте сюда задачи, вопросы или изображения.</string>
 
     <string name="telegram_connection">Подключение</string>
     <string name="telegram_receive">Принимать сообщения Telegram</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Владелец</string>
     <string name="telegram_test_send">Отправить тест</string>
     <string name="telegram_open_bot_chat">Открыть чат</string>
-    <string name="telegram_test_message">Привет от Mika! Доставка через Telegram работает.</string>
+    <string name="telegram_test_message">Привет от Galaxy! Доставка через Telegram работает.</string>
     <string name="telegram_test_ok">Тестовое сообщение отправлено в Telegram</string>
     <string name="telegram_unbind">Отвязать бота</string>
     <string name="telegram_unbind_confirm">Удалить сохранённый токен бота и отвязать аккаунт Telegram? Вы сможете привязать его снова в любое время.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Отправка и получение изображений</string>
     <string name="telegram_cap_long_replies">Авторазбиение длинных ответов (4096+ симв.)</string>
     <string name="telegram_cap_phone">Удалённые задачи на телефоне</string>
-    <string name="telegram_footer">Личные чаты: здесь с Mika может говорить только ваш привязанный аккаунт Telegram. Группы и другие люди игнорируются, если не включить «Серверы и группы».</string>
+    <string name="telegram_footer">Личные чаты: здесь с Galaxy может говорить только ваш привязанный аккаунт Telegram. Группы и другие люди игнорируются, если не включить «Серверы и группы».</string>
 
-    <string name="telegram_notif_title">Mika Telegram активен</string>
+    <string name="telegram_notif_title">Galaxy Telegram активен</string>
     <string name="telegram_notif_body">Ожидание личных команд от привязанного аккаунта Telegram</string>
     <string name="telegram_turn_off">Отключить</string>
     <string name="telegram_image_receive_failed">Не удалось получить изображения. Задача не запущена; отправьте меньше изображений или меньшего размера.</string>

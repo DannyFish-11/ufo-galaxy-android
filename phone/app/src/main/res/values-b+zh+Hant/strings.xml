@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="a11y_service_description">這項系統權限能讓 Mika 讀取和操作螢幕上的任何內容。Mika 只會在自己的虛擬螢幕上使用這項權限來完成你交給它的任務；只有你把主螢幕上的任務交給它時，它才會在主螢幕上操作。</string>
+    <string name="a11y_service_description">這項系統權限能讓 Galaxy 讀取和操作螢幕上的任何內容。Galaxy 只會在自己的虛擬螢幕上使用這項權限來完成你交給它的任務；只有你把主螢幕上的任務交給它時，它才會在主螢幕上操作。</string>
     <string name="channel_attention">請你處理</string>
     <string name="takeover_title">請你處理</string>
     <string name="takeover_title_reason">請你處理：%1$s</string>
@@ -12,15 +12,15 @@
     <string name="takeover_handed_over_hint">這個 App 已移至主螢幕。處理完畢後，點選「處理好了」；如果你已自行完成，點選「我自己做完了」。</string>
     <string name="takeover_web_busy">設定中有網站登入畫面。請先在該畫面點選「完成」，再點選「我來處理」。</string>
     <string name="takeover_move_to_main_failed">無法將 App 移至主螢幕。請再次點選「我來處理」重試。</string>
-    <string name="takeover_move_back_failed">無法將 App 移回 Mika 的螢幕。請重試。</string>
+    <string name="takeover_move_back_failed">無法將 App 移回 Galaxy 的螢幕。請重試。</string>
     <string name="action_take_over">我來處理</string>
     <string name="action_hand_back">處理好了</string>
     <string name="action_finished_myself">我自己做完了</string>
     <string name="action_skip">跳過</string>
     <string name="action_cancel_task">取消任務</string>
     <string name="input_title">請你回答</string>
-    <string name="no_answer_note">如果 %1$d 分鐘內沒有收到回答，Mika 將繼續執行。</string>
-    <string name="input_too_late">回答已逾時：已過 %1$d 分鐘，Mika 已在沒有收到回答的情況下繼續執行。</string>
+    <string name="no_answer_note">如果 %1$d 分鐘內沒有收到回答，Galaxy 將繼續執行。</string>
+    <string name="input_too_late">回答已逾時：已過 %1$d 分鐘，Galaxy 已在沒有收到回答的情況下繼續執行。</string>
     <string name="action_approve">同意</string>
     <string name="action_decline">不同意</string>
     <string name="confirmation_locked_hint">解鎖後查看收件人和內容</string>
@@ -125,7 +125,7 @@
     <string name="terminal_close_body">還在執行的程式會一起結束。</string>
     <string name="terminal_close_confirm">關閉</string>
     <string name="terminal_retry">重新開啟</string>
-    <string name="terminal_task_running">Mika 也在這個工作區裡工作，兩邊同時改可能互相影響。</string>
+    <string name="terminal_task_running">Galaxy 也在這個工作區裡工作，兩邊同時改可能互相影響。</string>
     <string name="terminal_copy_all">複製全部</string>
     <string name="terminal_copied">已複製</string>
     <string name="terminal_keyboard">叫出鍵盤</string>
@@ -179,15 +179,15 @@
     <string name="desk_report_succeeded">辦好了：%1$s</string>
     <string name="desk_report_failed">沒辦成：%1$s</string>
     <string name="desk_report_cancelled">已取消</string>
-    <string name="desk_task_not_started">任務沒能開始，打開 Mika 再試一次</string>
+    <string name="desk_task_not_started">任務沒能開始，打開 Galaxy 再試一次</string>
     <string name="sheet_no_matches">沒有符合的項目</string>
     <string name="drawer_project_new_short">新增</string>
     <string name="drawer_project_new_desc">專案裡的對話共用一份檔案：前一個對話下載、產生的檔案，後一個對話接著就能用。適合要分幾次做完的事。</string>
     <string name="drawer_project_name_example">專案名稱，例如「家裡的帳本」</string>
     <!-- 求 Star 彈窗 -->
-    <string name="star_title">給 Mika 點個 Star</string>
+    <string name="star_title">給 Galaxy 點個 Star</string>
     <string name="star_subtitle">免費、開源，資料都留在你自己的手機上——謝謝你一路的支持。</string>
-    <string name="star_head">說一句，Mika 幫你</string>
+    <string name="star_head">說一句，Galaxy 幫你</string>
     <string name="star_feat_app">操作 App</string>
     <string name="star_feat_web">上網</string>
     <string name="star_feat_code">跑程式碼</string>

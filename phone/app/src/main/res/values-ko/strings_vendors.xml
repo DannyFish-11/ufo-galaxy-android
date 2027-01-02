@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">이 키로 쓸 수 있는 모든 모델을 불러옵니다</string>
     <string name="vendor_step_listing">모델 목록을 읽는 중…</string>
     <string name="vendor_step_listed">모델 %1$d개를 찾았습니다</string>
-    <string name="vendor_step_catalog">모델 목록이 없어 Mika 내장 목록 %1$d개를 사용</string>
+    <string name="vendor_step_catalog">모델 목록이 없어 Galaxy 내장 목록 %1$d개를 사용</string>
     <string name="vendor_step_trying">%1$s 의 도구 호출을 시험하는 중</string>
     <string name="vendor_saved_title">저장됨 · 모델 %1$d개</string>
-    <string name="vendor_saved_catalog">이 서비스는 모델 목록이 없어 Mika 내장 목록을 사용합니다.</string>
+    <string name="vendor_saved_catalog">이 서비스는 모델 목록이 없어 Galaxy 내장 목록을 사용합니다.</string>
     <string name="vendor_saved_main">기본 모델: %1$s</string>
     <string name="vendor_group_chat">채팅 · %1$d</string>
     <string name="vendor_group_other">기타 용도 · %1$d</string>

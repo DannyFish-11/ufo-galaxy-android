@@ -82,7 +82,7 @@ class ConnectAiScreenTest {
 
     @Test fun firstVisitHasOnlySignIn() {
         show(off)
-        compose.onNodeWithText("让 AI 用 Mika").assertIsDisplayed()
+        compose.onNodeWithText("让 AI 用 Galaxy").assertIsDisplayed()
         compose.onNodeWithText("接上你在用的 AI").assertIsDisplayed()
         tag("ts-start").performClick()
         assertEquals(1, started)

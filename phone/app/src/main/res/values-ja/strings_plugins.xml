@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">このプラグインとスキルを削除しますか？会話とメモリには影響しません。</string>
     <string name="plugins_install_failed">インストールに失敗しました：%1$s</string>
     <string name="plugins_unsupported_in_version">このバージョンはスキルのみのプラグインに対応しています。</string>
-    <string name="plugins_error_too_new">このプラグインには新しいバージョンの Mika が必要です。</string>
+    <string name="plugins_error_too_new">このプラグインには新しいバージョンの Galaxy が必要です。</string>
     <string name="plugins_error_unsafe">安全でないパスが含まれているため、インストールを拒否しました。</string>
     <string name="plugins_error_too_large">パッケージが大きすぎます。</string>
     <string name="plugins_error_missing_manifest">パッケージのルートに manifest.json がありません。</string>
@@ -43,7 +43,7 @@
     <string name="env_vars_overwrite_hint">同じ名前の変数がすでに存在するため、保存すると上書きされます。</string>
     <string name="plugins_disclosure_title">このプラグインができること</string>
     <string name="plugins_disclosure_prompt">システムプロンプトを書き換える</string>
-    <string name="plugins_disclosure_reads">このスクリプトは Mika として実行されます。会話・メモリ・モデルキーを読み取れ、Mika のデータや設定も変更できます。信頼できる場合だけ残してください。</string>
+    <string name="plugins_disclosure_reads">このスクリプトは Galaxy として実行されます。会話・メモリ・モデルキーを読み取れ、Galaxy のデータや設定も変更できます。信頼できる場合だけ残してください。</string>
     <string name="plugins_rules">プロンプト規則</string>
     <string name="plugins_rules_view">表示</string>
     <string name="plugins_rules_restore">既定に戻す</string>

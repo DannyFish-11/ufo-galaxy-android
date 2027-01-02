@@ -45,7 +45,7 @@ suspend fun CallRuntime.queueLockedDial(number: String, simId: String? = null, t
     // A short one-shot lock keeps the confirmation window ticking as the screen turns off.
     // There is no indefinite standby wake lock and no attempt to wake or unlock the display.
     pending.wakeLock = runCatching {
-        app.timedPartialWakeLock("Mika:LockedDial", (ticket.expiresAtMs - SystemClock.elapsedRealtime() + 1_000L).coerceIn(1L, 46_000L))
+        app.timedPartialWakeLock("Galaxy:LockedDial", (ticket.expiresAtMs - SystemClock.elapsedRealtime() + 1_000L).coerceIn(1L, 46_000L))
     }.getOrNull()
     if (pending.wakeLock == null) {
         finishLockedDial(pending, CallMsg.LOCKED_WINDOW_FAILED())

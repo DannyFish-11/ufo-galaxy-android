@@ -122,7 +122,7 @@ class StdioMcpEndpoint private constructor(
             workspace: String,
             environment: Map<String, String> = emptyMap(),
             timeoutSec: Int = 60,
-            clientName: String = "Mika",
+            clientName: String = "Galaxy",
             clientVersion: String = "1",
             protocolVersion: String = MCP_PROTOCOL_VERSION,
         ): Result<StdioMcpEndpoint> {

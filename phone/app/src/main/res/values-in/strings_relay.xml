@@ -20,7 +20,7 @@
     <string name="relay_failed">Gagal menyelesaikan. Periksa alamat gateway, koneksi internet, dan kode pemasangan. Jika pelepasan gagal, akses nonaktif; coba lagi atau cabut ponsel di gateway.</string>
     <string name="relay_pair_rejected">Gateway menolak kode pemasangan ini. Kode mungkin salah, kedaluwarsa, atau sudah dipakai. Buat kode baru di gateway lalu coba lagi.</string>
     <string name="relay_pair_rate_limited">Gateway menerima terlalu banyak permintaan pemasangan dan menolak yang ini. Tunggu satu menit, lalu coba lagi.</string>
-    <string name="relay_incompatible">Perbarui Mika dan gateway ke versi yang cocok</string>
+    <string name="relay_incompatible">Perbarui Galaxy dan gateway ke versi yang cocok</string>
     <string name="relay_intro">Gateway meneruskan permintaan CLI dan MCP yang biasanya lewat Wi-Fi / LAN ke ponsel Anda untuk akses jarak jauh. Pasang di server publik Anda sendiri sebelum memasangkan.</string>
     <string name="relay_web_new_code">Kode baru</string>
     <string name="relay_web_approved">diotorisasi %1$s</string>

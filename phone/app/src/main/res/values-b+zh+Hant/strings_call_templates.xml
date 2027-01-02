@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_templates_title">通話範本</string>
-    <string name="call_templates_intro">常打的那類電話各存一份。外撥頁選一個就把任務填進目標，再按這次的情況改；也可以直接讓 Mika 用某個範本打電話。</string>
+    <string name="call_templates_intro">常打的那類電話各存一份。外撥頁選一個就把任務填進目標，再按這次的情況改；也可以直接讓 Galaxy 用某個範本打電話。</string>
     <string name="call_templates_add">新增範本</string>
     <string name="call_templates_edit">編輯範本</string>
     <string name="call_templates_name">名稱</string>
     <string name="call_templates_task">這通電話要辦的事</string>
     <string name="call_templates_scene">電話類別</string>
-    <string name="call_templates_scene_note">Mika 會提前想好這類電話對方常問的事。</string>
+    <string name="call_templates_scene_note">Galaxy 會提前想好這類電話對方常問的事。</string>
     <string name="call_templates_number">預存號碼（選填）</string>
     <string name="call_templates_delete">刪除範本</string>
     <string name="call_templates_delete_confirm">刪除「%1$s」？</string>
@@ -35,5 +35,5 @@
     <string name="calls_task_template_use">換</string>
     <string name="calls_pick_contact">從通訊錄選</string>
     <string name="calls_pick_contact_none">這支手機沒有聯絡人選擇器，請手動輸入號碼。</string>
-    <string name="calls_pick_contact_unusable">Mika 撥不了 %1$s：只撥 7–15 位的一般號碼，不撥緊急號碼和短碼。</string>
+    <string name="calls_pick_contact_unusable">Galaxy 撥不了 %1$s：只撥 7–15 位的一般號碼，不撥緊急號碼和短碼。</string>
 </resources>

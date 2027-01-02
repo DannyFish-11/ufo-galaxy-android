@@ -7,10 +7,7 @@
     <string name="chat_greeting_afternoon">Selamat sore</string>
     <string name="chat_greeting_evening">Selamat malam</string>
     <string name="chat_greeting_night">Belum tidur?</string>
-    <string name="chat_empty_prompt">Apa yang harus dikerjakan Mika?</string>
-    <string name="chat_example_github_star">Buka https://github.com/wangzan101/mika dan beri bintang pada proyek ini.</string>
-    <string name="chat_example_follow">Buka X, cari Wang Zan (@wangzan101), lalu ikuti akun tersebut.</string>
-    <string name="chat_example_group_summary">Buka WhatsApp dan rangkum pesan yang belum dibaca hari ini, dengan menandai semua yang perlu saya balas.</string>
+    <string name="chat_empty_prompt">Apa yang harus dikerjakan Galaxy?</string>
     <string name="chat_example_alarms">Pasang alarm pukul 9.40, 9.50, dan 10.00 besok pagi.</string>
     <string name="chat_example_replace_title">Ganti draf saat ini?</string>
     <string name="chat_example_replace_body">Tugas ini akan mengganti teks yang sudah Anda ketik.</string>
@@ -46,7 +43,7 @@
     <string name="chat_paused">Dijeda</string>
     <string name="chat_queued">Dalam antrean</string>
     <string name="chat_placeholder_busy">Tambah atau ubah detail…</string>
-    <string name="chat_placeholder_answer">Jawab pertanyaan Mika</string>
+    <string name="chat_placeholder_answer">Jawab pertanyaan Galaxy</string>
     <string name="chat_placeholder_more">Tambahkan sesuatu…</string>
     <string name="chat_cannot_start">Belum bisa memulai tugas</string>
     <string name="chat_missing">Kurang: %1$s</string>
@@ -55,7 +52,7 @@
     <string name="personal_history_title">Asisten pribadi</string>
     <string name="chat_new">Obrolan baru</string>
     <string name="chat_view_process">Lihat prosesnya</string>
-    <string name="chat_unlock_body">Ponsel Anda terkunci. Mika akan melanjutkan setelah Anda membukanya.</string>
+    <string name="chat_unlock_body">Ponsel Anda terkunci. Galaxy akan melanjutkan setelah Anda membukanya.</string>
     <string name="chat_refuse">Tolak</string>
     <string name="chat_allow_once">Izinkan kali ini saja</string>
     <string name="chat_continue">Lanjutkan</string>
@@ -167,12 +164,12 @@
     <string name="attach_album">Foto</string>
     <string name="attach_files">Berkas</string>
     <string name="attach_recent">Foto terbaru</string>
-    <string name="attach_recent_partial">Foto yang Anda izinkan diakses Mika</string>
+    <string name="attach_recent_partial">Foto yang Anda izinkan diakses Galaxy</string>
     <string name="attach_all">Semua foto</string>
     <string name="attach_more">Lainnya</string>
     <string name="attach_change">Ubah akses</string>
     <string name="attach_no_photos">Belum ada foto</string>
-    <string name="attach_need_access">Untuk memilih foto di sini, izinkan Mika mengakses foto Anda</string>
+    <string name="attach_need_access">Untuk memilih foto di sini, izinkan Galaxy mengakses foto Anda</string>
     <string name="attach_grant">Izinkan akses foto</string>
     <string name="attach_grant_hint">Anda juga bisa mengetuk “Foto” di atas untuk memakai pemilih foto sistem</string>
     <string name="attach_full">Maksimal %1$d lampiran sekaligus</string>
@@ -193,10 +190,10 @@
     <string name="attach_file_and_more">%1$s dan %2$d berkas lainnya</string>
     <string name="screen_tag">Layar Anda saat ini</string>
     <string name="screen_blocked">Gagal menangkap: halaman ini tidak mengizinkan tangkapan layar</string>
-    <string name="screen_camera">Tangkap layar ini untuk Mika</string>
+    <string name="screen_camera">Tangkap layar ini untuk Galaxy</string>
     <string name="screen_remove">Hapus tangkapan layar ini</string>
-    <string name="screen_send">Kirim layar Anda saat ini ke Mika</string>
-    <string name="pip_screen">Layar virtual Mika</string>
+    <string name="screen_send">Kirim layar Anda saat ini ke Galaxy</string>
+    <string name="pip_screen">Layar virtual Galaxy</string>
     <string name="collapse">Ciutkan</string>
     <string name="no_app_for_link">Tidak ada aplikasi yang bisa membuka tautan ini</string>
     <string name="source_none">Tidak ada sumber yang disimpan untuk jawaban ini</string>
@@ -226,7 +223,7 @@
     <string name="chat_quote_remove">Hapus kutipan</string>
     <string name="chat_quote_note_hint">Tambahkan catatan</string>
     <string name="chat_quote_select">Kutip dan catat</string>
-    <string name="chat_quoting_mika">Mengutip Mika: %1$s</string>
+    <string name="chat_quoting_mika">Mengutip Galaxy: %1$s</string>
     <string name="chat_quoting_you">Mengutip Anda: %1$s</string>
     <string name="chat_edit_message">Ubah pesan</string>
     <string name="chat_withdraw_message">Tarik pesan</string>
@@ -260,13 +257,8 @@
     <plurals name="drawer_archive_many_skipped">
         <item quantity="other">%1$d tidak diarsipkan</item>
     </plurals>
-    <string name="chat_example_github_star_title">Beri bintang pada proyek GitHub</string>
-    <string name="chat_example_follow_title">Ikuti seorang kreator</string>
-    <string name="chat_example_group_summary_title">Ringkas obrolan grup</string>
     <string name="chat_example_alarms_title">Atur beberapa alarm</string>
-    <string name="chat_example_pdf_title">Ringkas PDF</string>
     <string name="chat_example_schedule_title">Atur pengingat harian</string>
-    <string name="chat_example_pdf">Ringkas PDF yang saya kirim menjadi intisari singkat.</string>
     <string name="chat_example_schedule">Setiap pagi jam 8, ingatkan saya untuk memeriksa cuaca.</string>
     <string name="saved_task_save">Simpan sebagai tugas</string>
     <string name="task_field_add">Isian yang diisi tiap kali</string>
@@ -285,8 +277,8 @@
     <string name="chat_auto_read_off">Nonaktif</string>
     <string name="chat_stop_reading">Hentikan pembacaan</string>
     <string name="plus_clipboard">Papan klip</string>
-    <string name="plus_sub_teach">Tunjukkan sekali, Mika akan belajar</string>
-    <string name="plus_skills_empty">Belum ada skill pribadi. Skill yang dipelajari Mika dari tugas yang selesai akan muncul di sini.</string>
+    <string name="plus_sub_teach">Tunjukkan sekali, Galaxy akan belajar</string>
+    <string name="plus_skills_empty">Belum ada skill pribadi. Skill yang dipelajari Galaxy dari tugas yang selesai akan muncul di sini.</string>
     <string name="plus_clipboard_empty">Tidak ada teks untuk ditempel dari papan klip</string>
     <string name="plus_skill_directive">Gunakan skill “%1$s”: </string>
     <string name="drawer_calls">Panggilan AI</string>
@@ -301,8 +293,6 @@
     <string name="chat_idea_screenshot">Temukan tangkapan layar terbaru saya</string>
     <string name="chat_idea_meeting">Tambahkan rapat besok pukul 15.00</string>
     <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
-    <string name="chat_example_share_title">Bagikan Mika ke teman</string>
-    <string name="chat_example_share">Bagikan tautan proyek Mika https://github.com/wangzan101/mika ke seorang teman, dan bilang Mika bisa mengoperasikan ponsel untuknya.</string>
     <string name="chat_video">Video</string>
     <string name="chat_video_play">Putar</string>
     <string name="chat_editing_message">Mengedit pesan</string>
@@ -319,7 +309,7 @@
     <string name="recommendations_edit_list">Edit</string>
     <string name="drawer_nav_drag_hint">Tekan lama untuk mengurutkan</string>
     <string name="drawer_update">Perbarui</string>
-    <string name="plus_no_attach">Ponsel ini tidak bisa mengirim foto dan file: runtime yang dipakai Mika untuk file hanya mendukung ponsel ARM 64-bit.</string>
+    <string name="plus_no_attach">Ponsel ini tidak bisa mengirim foto dan file: runtime yang dipakai Galaxy untuk file hanya mendukung ponsel ARM 64-bit.</string>
     <string name="chat_source_mcp">Dari komputer</string>
     <string name="chat_source_via">lewat %1$s</string>
     <string name="chat_source_channel">Dari kanal</string>

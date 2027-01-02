@@ -75,8 +75,8 @@
     <string name="tool_tap">لمس</string>
     <string name="tool_type">وارد کردن متن</string>
     <string name="tool_clear">پاک کردن کادر</string>
-    <string name="tool_mika_status">مشاهدهٔ وضعیت میکا</string>
-    <string name="tool_mika_open_screen">باز کردن یک صفحهٔ میکا</string>
+    <string name="tool_mika_status">مشاهدهٔ وضعیت گلکسی</string>
+    <string name="tool_mika_open_screen">باز کردن یک صفحهٔ گلکسی</string>
     <string name="tool_mika_open_file">باز کردن یک فایل</string>
     <string name="tool_mika_notify">ارسال اعلان</string>
     <string name="tool_mika_copy">کپی کردن متن</string>

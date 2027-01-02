@@ -34,7 +34,7 @@ class VideoGenerationTest {
     private class FakePort : VideoPort {
         override suspend fun info(path: String) = VideoInfo(path, 5_000, 1280, 720, "video/mp4", 1_000_000, true)
         override suspend fun frames(path: String, count: Int) = emptyList<VideoFrame>()
-        override suspend fun saveToMovies(path: String, name: String?) = SavedVideo("Movies/Mika/x.mp4", "content://x", 1_000_000)
+        override suspend fun saveToMovies(path: String, name: String?) = SavedVideo("Movies/Galaxy/x.mp4", "content://x", 1_000_000)
     }
 
     private class FakeGeneration(

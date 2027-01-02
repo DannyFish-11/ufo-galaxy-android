@@ -10,7 +10,7 @@
     <string name="skill_import_unsupported">This is not a GitHub repository, a SKILL.md link or a zip link.</string>
     <string name="skill_import_add_selected">Add selected (%1$d)</string>
     <string name="skill_import_add">Add and try</string>
-    <string name="skill_import_rewrite">Let Mika rewrite it</string>
+    <string name="skill_import_rewrite">Let Galaxy rewrite it</string>
     <string name="skill_import_added">Added %1$d skill(s). They are on trial now.</string>
     <string name="skill_import_source">Source</string>
     <string name="skill_import_license">License</string>
@@ -31,7 +31,7 @@
     <string name="skill_update_apply">Update</string>
     <string name="skill_update_overwrites">Your edits on this phone will be replaced.</string>
     <string name="skill_update_done">Updated. “Restore previous version” brings back the old one.</string>
-    <string name="skill_rewrite_prompt">Rewrite the skill below into Mika’s skill format and save it as a new personal skill. Keep its steps and checks; leave the original skill as it is.\n\n%1$s</string>
+    <string name="skill_rewrite_prompt">Rewrite the skill below into Galaxy’s skill format and save it as a new personal skill. Keep its steps and checks; leave the original skill as it is.\n\n%1$s</string>
     <string name="skill_fix_line_endings">Line endings normalized</string>
     <string name="skill_fix_skill_file_renamed">Main file used as SKILL.md</string>
     <string name="skill_fix_name_from_path">Name taken from the folder</string>
@@ -49,9 +49,9 @@
     <string name="skill_fix_codex_metadata">Codex display info read</string>
     <string name="skill_fix_name_deduplicated">Renamed to avoid a duplicate</string>
     <string name="skill_warn_description_long">Long description; shortened in the skill index</string>
-    <string name="skill_warn_body_long">Long text; Mika reads it in parts</string>
+    <string name="skill_warn_body_long">Long text; Galaxy reads it in parts</string>
     <string name="skill_warn_sensitive">May contain personal or secret information. Take a look before adding.</string>
-    <string name="skill_warn_needs_mcp">Needs MCP servers Mika may not have</string>
+    <string name="skill_warn_needs_mcp">Needs MCP servers Galaxy may not have</string>
     <string name="skill_blocked_empty">The skill is empty</string>
     <string name="skill_blocked_too_large">Too large (over 10 MB)</string>
     <string name="skill_blocked_too_many_files">Too many files (over 1000)</string>

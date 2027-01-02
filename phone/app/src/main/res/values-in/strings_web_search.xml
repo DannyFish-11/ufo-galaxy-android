@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">Pencarian web</string>
-    <string name="web_search_sub">Mika bisa mencari di internet</string>
+    <string name="web_search_sub">Galaxy bisa mencari di internet</string>
     <string name="web_search_sub_google">Pencarian bawaan model utama Gemini</string>
     <string name="web_search_sub_you">Gratis 100 kali sehari tanpa kunci</string>
     <string name="web_search_sub_key">Perlu kunci API</string>

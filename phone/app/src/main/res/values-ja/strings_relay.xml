@@ -20,7 +20,7 @@
     <string name="relay_failed">完了できませんでした。ゲートウェイのアドレス、インターネット接続、ペア設定コードを確認してください。ペア設定の解除に失敗した場合、アクセスはオフになっています。もう一度試すか、ゲートウェイでこのスマホを取り消してください。</string>
     <string name="relay_pair_rejected">ゲートウェイがこのペア設定コードを拒否しました。間違っているか、期限切れか、既に使用されています。ゲートウェイで新しいコードを作成して、もう一度お試しください。</string>
     <string name="relay_pair_rate_limited">ゲートウェイへのペア設定のリクエストが多すぎるため、今回は拒否されました。1 分待ってからもう一度お試しください。</string>
-    <string name="relay_incompatible">Mika とゲートウェイを、対応するバージョンにアップデートしてください</string>
+    <string name="relay_incompatible">Galaxy とゲートウェイを、対応するバージョンにアップデートしてください</string>
     <string name="relay_intro">ゲートウェイは、通常 Wi-Fi / LAN で送られる CLI と MCP のリクエストを、リモートアクセス用にスマホへ転送します。ペア設定の前に、ご自身の公開サーバーに設置してください。</string>
     <string name="relay_web_new_code">別のコード</string>
     <string name="relay_web_approved">%1$s に認可</string>

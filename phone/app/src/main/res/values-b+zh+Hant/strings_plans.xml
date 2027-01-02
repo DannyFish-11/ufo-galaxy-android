@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">Mika 提醒</string>
+    <string name="trigger_reminder">Galaxy 提醒</string>
     <string name="trigger_not_started_body">定時任務未能啟動。請在定時任務頁檢視並重新執行。</string>
     <string name="trigger_start_failed">啟動失敗</string>
     <string name="trigger_not_started">定時任務未啟動</string>
-    <string name="trigger_interrupted_body">定時任務執行中斷，結果還不能確認。請先檢視實際情況；Mika 不會自動重複操作。</string>
+    <string name="trigger_interrupted_body">定時任務執行中斷，結果還不能確認。請先檢視實際情況；Galaxy 不會自動重複操作。</string>
     <string name="trigger_unconfirmed">定時任務結果待確認</string>
     <string name="trigger_alarm_title">定時任務需要「鬧鐘和提醒」權限</string>
     <string name="trigger_alarm_body">沒有這個權限，定時任務到點可能不準時，甚至不會啟動。點這裡去開啟。</string>
     <string name="op_failed">操作失敗</string>
-    <string name="plans_empty">還沒有定時任務\n點右上角 + 新建，或在對話裡告訴 Mika 什麼時候提醒你、什麼時候幫你做事。</string>
+    <string name="plans_empty">還沒有定時任務\n點右上角 + 新建，或在對話裡告訴 Galaxy 什麼時候提醒你、什麼時候幫你做事。</string>
     <string name="plans_footer">也可以在對話裡說「每天 8 點……」「降價了告訴我」。</string>
     <string name="plans_open_chat">看對話</string>
     <string name="plans_run_now">立即執行</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">新建定時任務</string>
     <string name="plans_task_mode">執行任務</string>
     <string name="plans_reminder_mode">僅提醒</string>
-    <string name="plans_content_task">要讓 Mika 做什麼？</string>
+    <string name="plans_content_task">要讓 Galaxy 做什麼？</string>
     <string name="plans_content_reminder">提醒內容</string>
     <string name="plans_repeat_interval">間隔</string>
     <string name="plans_repeat_weekly">每週</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">條件剛滿足時</string>
     <string name="plans_notify_each">每次滿足時</string>
     <string name="plans_cooldown_minutes">兩次執行至少間隔多少分鐘（可選）</string>
-    <string name="plans_when_idle">等 Mika 空閒時再執行</string>
+    <string name="plans_when_idle">等 Galaxy 空閒時再執行</string>
     <string name="plans_execution_window">只在這段時間執行</string>
     <string name="plans_window_anytime">任意時間</string>
     <string name="plans_window_off_peak">半價時段</string>
@@ -114,8 +114,8 @@
         <item quantity="other">%1$d 項要處理</item>
     </plurals>
     <string name="settings_permissions">權限</string>
-    <string name="perm_intro">Mika 工作時要一直開著的系統權限。內建助手連著時，能開的 Mika 會自己開。</string>
-    <string name="perm_group_work">Mika 工作要用</string>
+    <string name="perm_intro">Galaxy 工作時要一直開著的系統權限。內建助手連著時，能開的 Galaxy 會自己開。</string>
+    <string name="perm_group_work">Galaxy 工作要用</string>
     <string name="perm_group_features">功能用到時</string>
     <string name="perm_a11y_sub">看螢幕、點按，操作這台手機</string>
     <string name="perm_notifications">通知</string>

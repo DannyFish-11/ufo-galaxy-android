@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="a11y_service_description">يتيح هذا الإذن للنظام لـ Mika قراءة ما يظهر على أي شاشة والتفاعل معه. لا تستخدم Mika هذا الإذن إلا على شاشتها الافتراضية لتنفيذ المهام التي تطلبها منها، ولا تعمل على شاشتك الرئيسية إلا عندما تسند إليها مهمة عليها.</string>
+    <string name="a11y_service_description">يتيح هذا الإذن للنظام لـ Galaxy قراءة ما يظهر على أي شاشة والتفاعل معه. لا تستخدم Galaxy هذا الإذن إلا على شاشتها الافتراضية لتنفيذ المهام التي تطلبها منها، ولا تعمل على شاشتك الرئيسية إلا عندما تسند إليها مهمة عليها.</string>
     <string name="channel_attention">يتطلب انتباهك</string>
     <string name="takeover_title">يتطلب انتباهك</string>
     <string name="takeover_title_reason">يتطلب انتباهك: %1$s</string>
@@ -12,15 +12,15 @@
     <string name="takeover_handed_over_hint">أصبح التطبيق الآن على شاشتك الرئيسية. انقر على «تم» عند الانتهاء؛ وإذا كنت قد أنجزت كل شيء بنفسك، فانقر على «أنجزته بنفسي».</string>
     <string name="takeover_web_busy">صفحة تسجيل الدخول إلى موقع مفتوحة في الإعدادات. انقر على «تم» هناك أولاً، ثم انقر على «سأتولى الأمر».</string>
     <string name="takeover_move_to_main_failed">تعذر نقل التطبيق إلى الشاشة الرئيسية. انقر على «سأتولى الأمر» للمحاولة مجدداً.</string>
-    <string name="takeover_move_back_failed">تعذر إعادة التطبيق إلى شاشة Mika. حاول مجدداً.</string>
+    <string name="takeover_move_back_failed">تعذر إعادة التطبيق إلى شاشة Galaxy. حاول مجدداً.</string>
     <string name="action_take_over">سأتولى الأمر</string>
     <string name="action_hand_back">تم</string>
     <string name="action_finished_myself">أنجزته بنفسي</string>
     <string name="action_skip">تخطي</string>
     <string name="action_cancel_task">إلغاء المهمة</string>
     <string name="input_title">نحتاج إلى إجابتك</string>
-    <string name="no_answer_note">إذا لم تصل إجابة خلال %1$d دقيقة، فستتابع Mika من دونها.</string>
-    <string name="input_too_late">فات الأوان: تابعت Mika من دون إجابة بعد %1$d دقيقة.</string>
+    <string name="no_answer_note">إذا لم تصل إجابة خلال %1$d دقيقة، فستتابع Galaxy من دونها.</string>
+    <string name="input_too_late">فات الأوان: تابعت Galaxy من دون إجابة بعد %1$d دقيقة.</string>
     <string name="action_approve">موافقة</string>
     <string name="action_decline">رفض</string>
     <string name="confirmation_locked_hint">أزل القفل للاطلاع على المستلِم والمحتوى</string>
@@ -125,7 +125,7 @@
     <string name="terminal_close_body">ستتوقف البرامج التي ما زالت تعمل أيضاً.</string>
     <string name="terminal_close_confirm">إغلاق</string>
     <string name="terminal_retry">فتح مرة أخرى</string>
-    <string name="terminal_task_running">يعمل Mika أيضاً في مساحة العمل هذه؛ قد تتعارض التغييرات من الجانبين.</string>
+    <string name="terminal_task_running">يعمل Galaxy أيضاً في مساحة العمل هذه؛ قد تتعارض التغييرات من الجانبين.</string>
     <string name="terminal_copy_all">نسخ الكل</string>
     <string name="terminal_copied">تم النسخ</string>
     <string name="terminal_keyboard">إظهار لوحة المفاتيح</string>
@@ -179,21 +179,21 @@
     <string name="desk_report_succeeded">تمت: %1$s</string>
     <string name="desk_report_failed">لم تنجح: %1$s</string>
     <string name="desk_report_cancelled">أُلغيت</string>
-    <string name="desk_task_not_started">لم تبدأ المهمة. افتح Mika وحاول مرة أخرى.</string>
+    <string name="desk_task_not_started">لم تبدأ المهمة. افتح Galaxy وحاول مرة أخرى.</string>
     <string name="sheet_no_matches">لا توجد نتائج مطابقة</string>
     <string name="drawer_project_new_short">جديد</string>
     <string name="drawer_project_new_desc">المحادثات داخل المشروع تتشارك الملفات نفسها: ما تنزّله محادثة أو تنشئه يمكن للمحادثة التالية استخدامه مباشرة. مناسب للأعمال التي تُنجز على عدة مرات.</string>
     <string name="drawer_project_name_example">اسم المشروع، مثل «ميزانية البيت»</string>
-    <string name="star_title">أضف Star إلى Mika</string>
+    <string name="star_title">أضف Star إلى Galaxy</string>
     <string name="star_subtitle">مجاني ومفتوح المصدر — بياناتك تبقى على هاتفك الخاص. شكرًا لدعمك.</string>
-    <string name="star_head">قلها، وسيساعدك Mika</string>
+    <string name="star_head">قلها، وسيساعدك Galaxy</string>
     <string name="star_feat_app">التحكم في App</string>
     <string name="star_feat_web">تصفّح الإنترنت</string>
     <string name="star_feat_code">تشغيل الكود</string>
     <string name="star_feat_media">صور وفيديو</string>
     <string name="star_feat_call">إجراء المكالمات</string>
     <string name="star_feat_data">بيانات الهاتف</string>
-    <string name="star_ask">Star منك يساعد المزيد من الناس على اكتشاف Mika، ويمنحنا دافعًا للاستمرار.</string>
+    <string name="star_ask">Star منك يساعد المزيد من الناس على اكتشاف Galaxy، ويمنحنا دافعًا للاستمرار.</string>
     <string name="star_go_github">اضغط Star على GitHub</string>
     <string name="star_done">سبق أن ضغطت Star</string>
     <string name="star_later">ربما لاحقًا</string>

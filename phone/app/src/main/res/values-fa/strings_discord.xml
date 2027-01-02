@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">کنترل Mika از طریق پیام خصوصی Discord با ربات خودتان</string>
+    <string name="discord_entry_subtitle">کنترل Galaxy از طریق پیام خصوصی Discord با ربات خودتان</string>
     <string name="discord_entry_unbound">متصل نیست</string>
     <string name="discord_entry_paused">متوقف شده</string>
     <string name="discord_entry_connected">متصل</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">باز کردن چت ربات</string>
     <string name="discord_waiting_pair">در انتظار پیام خصوصی جفت‌سازی…</string>
     <string name="discord_change_token">استفاده از توکن دیگر</string>
-    <string name="discord_pair_confirmed_reply">با Mika جفت شد! اکنون می‌توانید کارها و تصاویر را در این پیام خصوصی بفرستید.</string>
+    <string name="discord_pair_confirmed_reply">با Galaxy جفت شد! اکنون می‌توانید کارها و تصاویر را در این پیام خصوصی بفرستید.</string>
     <string name="discord_pair_success">ربات Discord جفت شد</string>
     <string name="discord_status_connected">متصل</string>
     <string name="discord_status_connected_detail">در حال دریافت پیام‌های خصوصی به‌عنوان %1$s.</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">اقدامات</string>
     <string name="discord_send_test">ارسال پیام آزمایشی</string>
     <string name="discord_sending_test">در حال ارسال…</string>
-    <string name="discord_test_message">سلام از Mika! کانال Discord شما متصل و آماده است.</string>
+    <string name="discord_test_message">سلام از Galaxy! کانال Discord شما متصل و آماده است.</string>
     <string name="discord_test_sent">پیام آزمایشی ارسال شد</string>
     <string name="discord_test_failed">ارسال پیام آزمایشی ناموفق بود</string>
     <string name="discord_unbind">لغو اتصال ربات Discord</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">پاسخ‌های طولانی (تقسیم خودکار)</string>
     <string name="discord_cap_phone">کارهای از راه دور گوشی</string>
     <string name="discord_supported">پشتیبانی می‌شود</string>
-    <string name="discord_footer">پیام خصوصی: اینجا فقط حساب Discord جفت‌شده شما می‌تواند با Mika گفتگو کند. کانال‌های سرور و دیگران نادیده گرفته می‌شوند، مگر اینکه «سرورها و گروه‌ها» را روشن کنید. توکن ربات با امنیت در گوشی ذخیره می‌شود.</string>
+    <string name="discord_footer">پیام خصوصی: اینجا فقط حساب Discord جفت‌شده شما می‌تواند با Galaxy گفتگو کند. کانال‌های سرور و دیگران نادیده گرفته می‌شوند، مگر اینکه «سرورها و گروه‌ها» را روشن کنید. توکن ربات با امنیت در گوشی ذخیره می‌شود.</string>
     <string name="discord_group_step1_title">1. ربات را به سرور اضافه کنید</string>
     <string name="discord_group_step1_sub">اگر هنوز آنجا نیست، از همان پیوند «افزودن ربات» هنگام جفت‌سازی استفاده کنید و آن سرور را انتخاب کنید.</string>
     <string name="discord_group_step2_title">2. اجازه خواندن و نوشتن در کانال بدهید</string>
     <string name="discord_group_step2_sub">بیشتر سرورها از قبل اجازه می‌دهند؛ وگرنه در تنظیمات کانال ← مجوزها تغییرش دهید.</string>
     <string name="discord_group_step3_title">3. ربات را منشن کنید</string>
-    <string name="discord_group_step3_sub">در آن کانال بنویسید @نام_ربات و کاری که می‌خواهید. Mika در کانال پاسخ می‌دهد.</string>
+    <string name="discord_group_step3_sub">در آن کانال بنویسید @نام_ربات و کاری که می‌خواهید. Galaxy در کانال پاسخ می‌دهد.</string>
 </resources>

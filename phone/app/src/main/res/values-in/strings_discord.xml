@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">Kendalikan Mika lewat DM Discord pribadi dengan bot sendiri</string>
+    <string name="discord_entry_subtitle">Kendalikan Galaxy lewat DM Discord pribadi dengan bot sendiri</string>
     <string name="discord_entry_unbound">Belum terhubung</string>
     <string name="discord_entry_paused">Dijeda</string>
     <string name="discord_entry_connected">Terhubung</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">Buka DM Bot</string>
     <string name="discord_waiting_pair">Menunggu DM pemasangan Anda…</string>
     <string name="discord_change_token">Ganti token</string>
-    <string name="discord_pair_confirmed_reply">Berhasil dipasangkan dengan Mika! Sekarang Anda bisa mengirim tugas dan gambar di DM ini.</string>
+    <string name="discord_pair_confirmed_reply">Berhasil dipasangkan dengan Galaxy! Sekarang Anda bisa mengirim tugas dan gambar di DM ini.</string>
     <string name="discord_pair_success">Bot Discord terpasang</string>
     <string name="discord_status_connected">Terhubung</string>
     <string name="discord_status_connected_detail">Mendengarkan DM pribadi Anda sebagai %1$s.</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">Tindakan</string>
     <string name="discord_send_test">Kirim pesan uji</string>
     <string name="discord_sending_test">Mengirim uji…</string>
-    <string name="discord_test_message">Halo dari Mika! Saluran Discord Anda sudah terhubung dan siap.</string>
+    <string name="discord_test_message">Halo dari Galaxy! Saluran Discord Anda sudah terhubung dan siap.</string>
     <string name="discord_test_sent">Pesan uji terkirim</string>
     <string name="discord_test_failed">Gagal mengirim pesan uji</string>
     <string name="discord_unbind">Putuskan bot Discord</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">Balasan panjang (bagi otomatis)</string>
     <string name="discord_cap_phone">Tugas ponsel jarak jauh</string>
     <string name="discord_supported">Didukung</string>
-    <string name="discord_footer">DM pribadi: di sini hanya akun Discord Anda yang terpasang yang bisa berbicara dengan Mika. Saluran server dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup. Token bot disimpan aman di ponsel Anda.</string>
+    <string name="discord_footer">DM pribadi: di sini hanya akun Discord Anda yang terpasang yang bisa berbicara dengan Galaxy. Saluran server dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup. Token bot disimpan aman di ponsel Anda.</string>
     <string name="discord_group_step1_title">1. Tambahkan bot ke server</string>
     <string name="discord_group_step1_sub">Jika belum ada di sana, pakai tautan Tambah bot yang sama seperti saat memasangkan, lalu pilih server itu.</string>
     <string name="discord_group_step2_title">2. Izinkan bot membaca dan menulis di saluran</string>
     <string name="discord_group_step2_sub">Sebagian besar server sudah mengizinkan; jika tidak, ubah di pengaturan saluran → Izin.</string>
     <string name="discord_group_step3_title">3. Mention bot</string>
-    <string name="discord_group_step3_sub">Di saluran itu, tulis @bot_anda dan apa yang Anda perlukan. Mika menjawab di saluran.</string>
+    <string name="discord_group_step3_sub">Di saluran itu, tulis @bot_anda dan apa yang Anda perlukan. Galaxy menjawab di saluran.</string>
 </resources>

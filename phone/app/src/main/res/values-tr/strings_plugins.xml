@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">Bu eklenti ve becerileri kaldırılsın mı? Konuşmalar ve anılar etkilenmez.</string>
     <string name="plugins_install_failed">Yükleme başarısız: %1$s</string>
     <string name="plugins_unsupported_in_version">Bu sürüm yalnızca beceri içeren eklentileri destekler.</string>
-    <string name="plugins_error_too_new">Bu eklenti daha yeni bir Mika sürümü gerektirir.</string>
+    <string name="plugins_error_too_new">Bu eklenti daha yeni bir Galaxy sürümü gerektirir.</string>
     <string name="plugins_error_unsafe">Paket güvenli olmayan bir yol içeriyor ve reddedildi.</string>
     <string name="plugins_error_too_large">Paket çok büyük.</string>
     <string name="plugins_error_missing_manifest">Paketin kökünde manifest.json yok.</string>
@@ -45,7 +45,7 @@
     <string name="env_vars_overwrite_hint">Bu adda bir değişken zaten var ve kaydedildiğinde değiştirilecek.</string>
     <string name="plugins_disclosure_title">Bu eklenti ne yapabilir</string>
     <string name="plugins_disclosure_prompt">Sistem istemini yeniden yazar</string>
-    <string name="plugins_disclosure_reads">Betikleri Mika olarak çalışır: konuşmalarınızı, belleğinizi ve model anahtarlarınızı okuyabilir, Mika\'nın verilerini ve ayarlarını değiştirebilir. Yalnızca güveniyorsanız tutun.</string>
+    <string name="plugins_disclosure_reads">Betikleri Galaxy olarak çalışır: konuşmalarınızı, belleğinizi ve model anahtarlarınızı okuyabilir, Galaxy\'nin verilerini ve ayarlarını değiştirebilir. Yalnızca güveniyorsanız tutun.</string>
     <string name="plugins_rules">İstem kuralları</string>
     <string name="plugins_rules_view">Görüntüle</string>
     <string name="plugins_rules_restore">Varsayılanı geri yükle</string>

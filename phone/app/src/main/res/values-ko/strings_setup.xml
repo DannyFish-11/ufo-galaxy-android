@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">안녕하세요, Mika예요</string>
+    <string name="welcome_title">안녕하세요, Galaxy예요</string>
     <string name="welcome_lead">내 휴대전화 속 개인 비서예요.\n할 일을 말씀하시면 백그라운드에서 처리해 드릴게요.</string>
     <string name="welcome_note">바로 시작할 수 있어요. 모델, 컴퓨터, 휴대전화 제어는 지금 또는 나중에 설정해도 돼요.</string>
     <string name="welcome_start">시작하기</string>
@@ -16,7 +16,7 @@
     <string name="hide">숨기기</string>
     <string name="show">표시</string>
     <string name="model_setup_title">모델 설정</string>
-    <string name="model_setup_lead">Mika는 직접 연결한 모델 서비스로 생각해요. 먼저 제공업체를 연결하세요. 연결하면 기본 모델이 자동으로 정해져요.</string>
+    <string name="model_setup_lead">Galaxy는 직접 연결한 모델 서비스로 생각해요. 먼저 제공업체를 연결하세요. 연결하면 기본 모델이 자동으로 정해져요.</string>
     <string name="model_setup_optional">선택 사항이에요. 건너뛰고 나중에 설정에서 할 수 있어요. 더 좋은 결과를 원하면 직접 쓰는 모델 제공업체를 연결하세요. 연결하면 기본 모델이 자동으로 정해져요.</string>
     <string name="model_setup_onboarding_note">메인 모델만 필수예요. 비전 모델은 나중에 해도 돼요.</string>
     <string name="model_kind">API 유형</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">예: deepseek-chat</string>
     <string name="model_example_grok">예: grok-4</string>
     <string name="model_probe_not_found">모델 “%1$s”이(가) 없어요. 제공업체 문서에 나온 전체 모델 ID를 입력하세요(%2$s).</string>
-    <string name="model_probe_no_tools_pick">%1$s이(가) 도구를 호출하지 않았어요. Mika가 일을 처리하려면 도구를 호출할 수 있는 모델이 필요해요. 다른 메인 모델을 선택하세요.</string>
+    <string name="model_probe_no_tools_pick">%1$s이(가) 도구를 호출하지 않았어요. Galaxy가 일을 처리하려면 도구를 호출할 수 있는 모델이 필요해요. 다른 메인 모델을 선택하세요.</string>
     <string name="model_preset_match">%1$s의 공식 주소예요. 프리셋을 쓰면 주소와 인터페이스 유형이 자동으로 채워져요.</string>
     <string name="model_preset_kind_mismatch">인터페이스 유형도 맞지 않아요. %1$s은(는) %2$s 인터페이스를 쓰는데 %3$s이(가) 선택되어 있어요.</string>
     <string name="model_use_preset">%1$s 프리셋 사용</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">백업 #%1$d</string>
     <string name="model_fallback_add_first">백업 모델 추가</string>
     <string name="model_fallback_add_another">백업 모델 추가 (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">%1$s의 요금 한도나 쿼터가 초과되면 Mika가 체인을 따라 자동으로 백업 모델로 전환하여 작업이 중단 없이 완료됩니다。</string>
+    <string name="model_fallback_footer_note">%1$s의 요금 한도나 쿼터가 초과되면 Galaxy가 체인을 따라 자동으로 백업 모델로 전환하여 작업이 중단 없이 완료됩니다。</string>
     <string name="model_fallback_collapse_hint">장애 조치 체인 펼침 · 눌러서 접기</string>
     <string name="model_keys_title">API 키</string>
     <string name="model_keys_pool_one">API 키 풀 · 키 1개</string>

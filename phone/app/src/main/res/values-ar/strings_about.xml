@@ -24,7 +24,7 @@
     <string name="about_follow">تابِع على X</string>
     <string name="about_repo">الشيفرة المصدرية</string>
     <string name="about_guide">الدليل</string>
-    <string name="about_data_note">ليس لدى Mika خوادم خاصة؛ ما ترسله يذهب فقط إلى مزوّد النموذج الذي اخترته</string>
+    <string name="about_data_note">ليس لدى Galaxy خوادم خاصة؛ ما ترسله يذهب فقط إلى مزوّد النموذج الذي اخترته</string>
     <string name="about_license_link">ترخيص Apache-2.0</string>
     <string name="about_author">من إعداد Wang Zan · © 2026</string>
     <string name="about_license_title">ترخيص Apache-2.0</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">إعادة التنزيل</string>
     <string name="about_update_cancel">حذف التنزيل</string>
     <string name="about_update_working">جارٍ العمل…</string>
-    <string name="about_update_install_hint">بعد التنزيل، انقر على «تثبيت التحديث» وأكّد ذلك في أداة تثبيت النظام. قد تحتاج أولاً إلى السماح لـ Mika بتثبيت تطبيقات غير معروفة.</string>
+    <string name="about_update_install_hint">بعد التنزيل، انقر على «تثبيت التحديث» وأكّد ذلك في أداة تثبيت النظام. قد تحتاج أولاً إلى السماح لـ Galaxy بتثبيت تطبيقات غير معروفة.</string>
     <string name="about_update_error">لم يكتمل التنزيل أو التثبيت. يُرجى المحاولة مجدداً لاحقاً.</string>
     <string name="about_update_bad_file">الحزمة التي تم تنزيلها غير مكتملة أو لا تطابق الإصدار. حُذفت؛ يُرجى تنزيلها مجدداً.</string>
-    <string name="about_update_not_newer">الحزمة التي تم تنزيلها ليست أحدث من Mika المثبتة. حُذفت.</string>
-    <string name="about_update_bad_signer">وُقّعت هذه الحزمة بطريقة مختلفة عن Mika المثبتة، لذا لا يمكنها تحديثها. حُذفت. إذا أنشأت Mika بنفسك، فأزل تثبيتها أولاً ثم ثبّت الإصدار الرسمي.</string>
+    <string name="about_update_not_newer">الحزمة التي تم تنزيلها ليست أحدث من Galaxy المثبتة. حُذفت.</string>
+    <string name="about_update_bad_signer">وُقّعت هذه الحزمة بطريقة مختلفة عن Galaxy المثبتة، لذا لا يمكنها تحديثها. حُذفت. إذا أنشأت Galaxy بنفسك، فأزل تثبيتها أولاً ثم ثبّت الإصدار الرسمي.</string>
     <string name="about_update_later">لاحقاً</string>
     <string name="about_no_browser">لا يتوفر متصفح لفتح الرابط</string>
     <string name="about_version">الإصدار %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">التحديث التلقائي</string>
     <string name="about_auto_update_detail">يُنزّل في الخلفية عبر Wi-Fi، ويسأل قبل التثبيت</string>
     <string name="about_auto_update_disable">إيقاف التحديث التلقائي</string>
-    <string name="about_auto_update_ready">تم تنزيل Mika %1$s</string>
-    <string name="about_auto_update_confirm_title">الإصدار الجديد من Mika جاهز</string>
+    <string name="about_auto_update_ready">تم تنزيل Galaxy %1$s</string>
+    <string name="about_auto_update_confirm_title">الإصدار الجديد من Galaxy جاهز</string>
     <string name="about_auto_update_confirm_detail">ثبّت %1$s الآن، أو أوقف التحديث التلقائي وتحقق يدوياً في الإعدادات.</string>
     <string name="about_auto_update_now">حدّث الآن</string>
     <string name="about_mirror_download">استخدام المرايا للتنزيلات</string>

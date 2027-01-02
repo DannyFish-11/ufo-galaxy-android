@@ -258,7 +258,7 @@ class CapsuleArcTest {
         }
         compose.waitForIdle()
         compose.onNodeWithText("还没有常用任务").assertExists()
-        compose.onNodeWithText("去 Mika 里添加").performClick()
+        compose.onNodeWithText("去 Galaxy 里添加").performClick()
         assertEquals(1, managed)
     }
 }

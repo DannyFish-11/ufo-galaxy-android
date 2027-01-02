@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">アプリのアクセス</string>
-    <string name="appaccess_intro">Mika が開いて操作できるアプリを選びます。</string>
+    <string name="appaccess_intro">Galaxy が開いて操作できるアプリを選びます。</string>
     <string name="appaccess_unavailable">アプリのアクセス設定を読み取れないため、今はすべてのアプリを許可しています。リセットすると設定し直せます。</string>
     <string name="appaccess_reset">アプリのアクセスをリセット</string>
     <string name="appaccess_search">アプリを検索</string>

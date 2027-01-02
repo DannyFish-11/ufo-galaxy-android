@@ -88,7 +88,7 @@
     <string name="timeline_exported">Usage records saved</string>
     <string name="timeline_export_failed">Couldn’t export the usage records. Check that the record is available and the destination is writable.</string>
     <string name="timeline_export_run">Export this run record</string>
-    <string name="timeline_export_run_hint">Pack this run’s steps (sensitive data masked), Mika’s recent warnings and crash records into a zip and share it. Screenshots are not included.</string>
+    <string name="timeline_export_run_hint">Pack this run’s steps (sensitive data masked), Galaxy’s recent warnings and crash records into a zip and share it. Screenshots are not included.</string>
     <string name="timeline_export_run_failed">Couldn’t export this run record. The record may have been cleared.</string>
     <string name="timeline_running">Running</string>
     <string name="timeline_step_limit">Steps</string>

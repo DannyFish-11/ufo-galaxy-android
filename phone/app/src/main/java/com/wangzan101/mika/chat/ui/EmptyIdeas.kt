@@ -16,9 +16,9 @@ import kotlin.random.Random
 
 /**
  * 空对话里的一条示例:点了把 [task] 的提示词填进输入框,胶囊上写 [task] 的标题;[icon] 是灰色线条小图标。
- * [scene] 用来把同类错开;[promoId] 不为空的是推广,点过以后不再排前面。
+ * [scene] 用来把同类错开。
  */
-internal data class Idea(val task: RecommendedTask, val icon: ImageVector, val scene: String? = null, val promoId: String? = null)
+internal data class Idea(val task: RecommendedTask, val icon: ImageVector, val scene: String? = null)
 
 /** 空对话最多放几条示例。 */
 internal const val EMPTY_IDEAS = 3
@@ -38,7 +38,7 @@ private val seeds = listOf(
     Seed("meeting", R.string.chat_idea_meeting, { Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR) }, MikaIcons.Calendar),
 )
 
-/** 用户点过的推广记在这里,以后不再排在最前面。 */
+/** 用户点过的推广记在这里,以后不再给看。 */
 internal object PromoSeen {
     private const val PREFS = "chat_empty_state"
     private const val KEY = "promos_done"
@@ -50,11 +50,10 @@ internal object PromoSeen {
 }
 
 /**
- * 排出空对话的示例:没点过的推广在前;剩下的位置从案例库里随机挑,尽量每条场景不同;
- * 案例库凑不够(手机上没装那些 App)再用系统动作的示例补。
+ * 排出空对话的示例:从案例库里随机挑,尽量每条场景不同;案例库凑不够(手机上没装那些 App)再用系统动作的示例补。
  */
-internal fun pickIdeas(promos: List<Idea>, library: List<Idea>, random: Random, filler: () -> List<Idea>): List<Idea> {
-    val out = promos.take(EMPTY_IDEAS).toMutableList()
+internal fun pickIdeas(library: List<Idea>, random: Random, filler: () -> List<Idea>): List<Idea> {
+    val out = ArrayList<Idea>()
     val pool = library.shuffled(random).toMutableList()
     while (out.size < EMPTY_IDEAS && pool.isNotEmpty()) {
         val used = out.mapNotNullTo(HashSet()) { it.scene }
@@ -75,23 +74,11 @@ internal fun loadEmptyIdeas(context: Context, random: Random): List<Idea> {
             .map { it.activityInfo.packageName }.firstOrNull { it != "android" && !isOwn(context, it) }
     }.getOrNull()
 
-    // 推广:关注博主在中文界面要装了小红书,总结群聊要装了微信;GitHub star 和分享哪台手机都能做
-    val zh = uiLocale().language == "zh"
-    val seen = PromoSeen.all(context)
-    val promos = ChatCopy.promos.mapIndexedNotNull { i, p ->
-        val needs = when (p.kind) {
-            ChatCopy.ExampleKind.Follow -> "com.xingin.xhs".takeIf { zh }
-            ChatCopy.ExampleKind.GroupChat -> "com.tencent.mm"
-            else -> null
-        }
-        if (p.kind.name in seen || (needs != null && !installed(needs))) return@mapIndexedNotNull null
-        Idea(RecommendedTask("promo-$i", p.title, p.prompt), promoIcon(p.kind), promoId = p.kind.name)
-    }
     val library = IdeaLibrary.load(context, uiLocale()).mapIndexedNotNull { i, e ->
         if (e.packages.none(::installed)) return@mapIndexedNotNull null
         Idea(RecommendedTask("idea-lib-$i", e.text, e.text), sceneIcon(e.scene), e.scene)
     }
-    return pickIdeas(promos, library, random) {
+    return pickIdeas(library, random) {
         seeds.mapNotNull { seed ->
             handler(seed.intent()) ?: return@mapNotNull null
             val text = tr(seed.text)
@@ -102,15 +89,6 @@ internal fun loadEmptyIdeas(context: Context, random: Random): List<Idea> {
 
 /** Mika 自己(以及开发版、测试版)不算接示例的 App。 */
 private fun isOwn(context: Context, pkg: String) = pkg == context.packageName || com.wangzan101.mika.core.proactive.NoticeFilter.isSelf(pkg)
-
-private fun promoIcon(kind: ChatCopy.ExampleKind): ImageVector = when (kind) {
-    ChatCopy.ExampleKind.Web -> MikaIcons.Star
-    ChatCopy.ExampleKind.Follow -> MikaIcons.Person
-    ChatCopy.ExampleKind.GroupChat -> MikaIcons.Message
-    ChatCopy.ExampleKind.Share -> MikaIcons.Share
-    ChatCopy.ExampleKind.Alarm -> MikaIcons.Alarm
-    ChatCopy.ExampleKind.Schedule -> MikaIcons.Calendar
-}
 
 /** 案例库的场景 → 图标。 */
 internal fun sceneIcon(scene: String): ImageVector = when (scene) {

@@ -67,9 +67,9 @@
     <string name="calls_msg_enable_first">فعّل مكالمات الذكاء الاصطناعي أولًا</string>
     <string name="calls_msg_prepare_when_idle">جهّز مكالمات الذكاء الاصطناعي عندما لا تكون هناك مكالمة جارية</string>
     <string name="calls_msg_companion_unsupported">يتطلب وضع مرافق الهاتف Android 12 أو أحدث والمستخدم الأساسي ومكالمات المشغّل</string>
-    <string name="calls_msg_allow_phone_permission">اسمح بإذن الهاتف لتطبيق Mika</string>
+    <string name="calls_msg_allow_phone_permission">اسمح بإذن الهاتف لتطبيق Galaxy</string>
     <string name="calls_msg_prepare_busy">Android في مكالمة أو تعذّر التأكد من أنه متاح؛ أعد التجهيز لاحقًا</string>
-    <string name="calls_msg_connect_helper_first">اتصل أولًا بمساعد Mika المدمج</string>
+    <string name="calls_msg_connect_helper_first">اتصل أولًا بمساعد Galaxy المدمج</string>
     <string name="calls_msg_turned_off">مكالمات الذكاء الاصطناعي متوقفة</string>
     <string name="calls_msg_turned_off_handled_by_system">أُوقفت مكالمات الذكاء الاصطناعي؛ النظام يتولى المكالمة</string>
     <string name="calls_msg_locked_turned_off">أُوقفت مكالمات الذكاء الاصطناعي؛ لم تُجرَ مكالمة الشاشة المقفلة</string>
@@ -107,7 +107,7 @@
     <string name="calls_msg_auto_answer_paused">الرد التلقائي متوقف مؤقتًا</string>
     <string name="calls_msg_standby_start_on_calls_page">ابدأ الاستعداد في الخلفية من صفحة المكالمات</string>
     <string name="calls_msg_standby_starting">الاستعداد في الخلفية قيد البدء</string>
-    <string name="calls_msg_unobserved_call">Android في مكالمة، لكن Mika لم تتلقَّ استجابتها بعد</string>
+    <string name="calls_msg_unobserved_call">Android في مكالمة، لكن Galaxy لم تتلقَّ استجابتها بعد</string>
     <string name="calls_msg_auto_list_empty">قائمة الرد التلقائي فارغة</string>
     <string name="calls_msg_device_audio_not_ready">صوت المكالمة في الجهاز ليس جاهزًا بعد</string>
     <string name="calls_msg_configuring">يجري إعداد مكالمات الذكاء الاصطناعي</string>
@@ -127,11 +127,11 @@
     <string name="calls_msg_dtmf_result_failed">تعذّر إرجاع نتيجة لوحة الأرقام؛ أُعيد إلى النظام</string>
     <string name="calls_msg_session_ended">انتهت جلسة الصوت في الوقت الفعلي؛ النظام يتولى المكالمة</string>
     <string name="calls_msg_connection_lost">انقطع اتصال الصوت في الوقت الفعلي؛ النظام يتولى المكالمة</string>
-    <string name="calls_msg_allow_phone_permission_system">اسمح بإذن الهاتف من أذونات النظام لتطبيق Mika</string>
+    <string name="calls_msg_allow_phone_permission_system">اسمح بإذن الهاتف من أذونات النظام لتطبيق Galaxy</string>
     <string name="calls_msg_cannot_read_permission">تعذّرت إعادة قراءة حالة إذن الهاتف</string>
     <string name="calls_msg_cannot_read_dialer">تعذّرت إعادة قراءة تطبيق الاتصال الافتراضي في النظام</string>
     <string name="calls_msg_cannot_save_permission_restore">تعذّر حفظ معلومات استعادة إذن الهاتف</string>
-    <string name="calls_msg_system_disallows_manage">لا يسمح هذا النظام لـ Mika بإدارة مكالمات المشغّل</string>
+    <string name="calls_msg_system_disallows_manage">لا يسمح هذا النظام لـ Galaxy بإدارة مكالمات المشغّل</string>
     <string name="calls_msg_cannot_save_companion_restore">تعذّر حفظ معلومات استعادة مرافق الهاتف</string>
     <string name="calls_msg_companion_rejected">لم يقبل هذا النظام تسجيل مرافق الهاتف</string>
     <string name="calls_msg_dialer_changed">تغيّر تطبيق الاتصال الافتراضي في النظام؛ توقف الإعداد</string>
@@ -223,7 +223,7 @@
     <string name="calls_msg_outgoing_service_unconfirmed">لم يؤكد Android بدء خدمة المكالمات الصادرة؛ لم يتم الاتصال</string>
     <string name="calls_msg_outgoing_service_unavailable">خدمة المكالمات الصادرة غير متاحة؛ لم يتخذ الذكاء الاصطناعي أي إجراء آخر</string>
     <string name="calls_msg_need_call_notifications">فعّل إشعارات مكالمات الذكاء الاصطناعي لتتمكن من الإلغاء أو التولّي في أي وقت</string>
-    <string name="calls_msg_helper_not_connected">مساعد Mika المدمج غير متصل</string>
+    <string name="calls_msg_helper_not_connected">مساعد Galaxy المدمج غير متصل</string>
     <string name="calls_msg_voice_config_unavailable_model">إعداد الصوت في الوقت الفعلي غير متاح؛ تحقق من نموذج الصوت</string>
     <string name="calls_msg_voice_config_unavailable_reselect">إعداد الصوت في الوقت الفعلي غير متاح؛ اختر من جديد</string>
     <string name="calls_msg_voice_credentials_unavailable">بيانات اعتماد الصوت في الوقت الفعلي غير متاحة؛ احفظها من جديد</string>

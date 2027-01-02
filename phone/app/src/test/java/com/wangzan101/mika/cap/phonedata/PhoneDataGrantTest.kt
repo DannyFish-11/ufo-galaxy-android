@@ -13,7 +13,7 @@ class PhoneDataGrantTest {
         for (list in listOf(listOf(own), emptyList())) {
             try {
                 requireOtherApps(list, own) { it }
-                fail("a list with no app but Mika must not count as read: $list")
+                fail("a list with no app but Galaxy must not count as read: $list")
             } catch (_: SecurityException) {
             }
         }

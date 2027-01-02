@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_persona_title">Persona nas chamadas</string>
-    <string name="call_persona_none_sub">Mika fala do jeito de sempre</string>
+    <string name="call_persona_none_sub">Galaxy fala do jeito de sempre</string>
     <string name="call_persona_none">Sem persona</string>
-    <string name="call_persona_intro">Em chamadas em chinês, a Mika pode falar com a persona que você escolher e usar os dados pessoais que você permitir. Só é usada em chamadas em chinês; chamadas em outros idiomas não mudam.</string>
-    <string name="call_persona_honest">Se perguntarem a sério se é um robô, a Mika diz com sinceridade que é uma IA.</string>
+    <string name="call_persona_intro">Em chamadas em chinês, o Galaxy pode falar com a persona que você escolher e usar os dados pessoais que você permitir. Só é usada em chamadas em chinês; chamadas em outros idiomas não mudam.</string>
+    <string name="call_persona_honest">Se perguntarem a sério se é um robô, o Galaxy diz com sinceridade que é uma IA.</string>
     <string name="call_persona_owner_name">Como chamar você</string>
     <string name="call_persona_owner_name_empty">Não definido</string>
-    <string name="call_persona_owner_name_note">Como a Mika se refere a você nas chamadas, por exemplo seu sobrenome com um tratamento. {owner} nos cartões é trocado por isso.</string>
+    <string name="call_persona_owner_name_note">Como o Galaxy se refere a você nas chamadas, por exemplo seu sobrenome com um tratamento. {owner} nos cartões é trocado por isso.</string>
     <string name="call_persona_cards">Cartões de persona</string>
     <string name="call_persona_card_add">Novo cartão</string>
     <string name="call_persona_card_edit">Editar cartão</string>

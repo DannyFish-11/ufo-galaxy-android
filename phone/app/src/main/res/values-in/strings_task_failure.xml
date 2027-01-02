@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">Gagal memanggil model: %1$s</string>
     <string name="task_fail_guard_stop">Dihentikan dengan aman (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">terus kembali ke beberapa layar yang sama tanpa kemajuan</string>
-    <string name="task_fail_guard_unresponsive">kontrol di layar ini tidak terbaca dan ketukan serta geseran tidak berpengaruh; aplikasi ini mungkin tidak merespons otomatisasi Mika</string>
+    <string name="task_fail_guard_unresponsive">kontrol di layar ini tidak terbaca dan ketukan serta geseran tidak berpengaruh; aplikasi ini mungkin tidak merespons otomatisasi Galaxy</string>
     <string name="task_fail_guard_no_progress">layar tidak berubah setelah beberapa tindakan</string>
     <string name="task_fail_guard_read_loop">halaman tidak berubah dan membaca ulang tidak menemukan yang dicari</string>
     <string name="task_fail_guard_failures">tindakan gagal beberapa kali berturut-turut</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">Model “%1$s” tidak ada di penyedia ini. %2$s</string>
     <string name="task_fail_current_model">model saat ini</string>
     <string name="task_fail_not_available">Akun ini belum mengaktifkan atau tidak punya akses ke model “%1$s”. Pilih model lain di Pengaturan › Model, atau aktifkan di konsol penyedia.</string>
-    <string name="task_fail_tools_unsupported">Model “%1$s” tidak mendukung panggilan alat, sedangkan Mika bekerja dengan alat. Pilih model yang bisa memanggil alat di Pengaturan › Model.</string>
+    <string name="task_fail_tools_unsupported">Model “%1$s” tidak mendukung panggilan alat, sedangkan Galaxy bekerja dengan alat. Pilih model yang bisa memanggil alat di Pengaturan › Model.</string>
     <string name="task_fail_context_too_long">Percakapan melebihi panjang konteks model. Gunakan model dengan konteks lebih panjang, atau pecah tugas menjadi bagian lebih kecil.</string>
     <string name="task_fail_content_refused">Model menolak memproses konten ini. Ubah deskripsi tugas atau coba model lain.</string>
     <string name="task_fail_effort_rejected">Model tidak menerima tingkat penalaran yang dipilih. Server menjawab: %1$s. Di Pengaturan › Model, ubah tingkat penalaran ke bawaan atau tingkat yang didukung server.</string>

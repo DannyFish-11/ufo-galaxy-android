@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">Hapus plugin ini dan keterampilannya? Percakapan dan memori tidak terpengaruh.</string>
     <string name="plugins_install_failed">Pemasangan gagal: %1$s</string>
     <string name="plugins_unsupported_in_version">Versi ini hanya mendukung plugin yang berisi keterampilan.</string>
-    <string name="plugins_error_too_new">Plugin ini memerlukan versi Mika yang lebih baru.</string>
+    <string name="plugins_error_too_new">Plugin ini memerlukan versi Galaxy yang lebih baru.</string>
     <string name="plugins_error_unsafe">Paket berisi jalur yang tidak aman dan ditolak.</string>
     <string name="plugins_error_too_large">Paket terlalu besar.</string>
     <string name="plugins_error_missing_manifest">Paket tidak memiliki manifest.json di akarnya.</string>
@@ -43,7 +43,7 @@
     <string name="env_vars_overwrite_hint">Variabel dengan nama ini sudah ada dan akan diganti.</string>
     <string name="plugins_disclosure_title">Apa yang bisa dilakukan plugin ini</string>
     <string name="plugins_disclosure_prompt">Menulis ulang prompt sistem</string>
-    <string name="plugins_disclosure_reads">Skripnya berjalan sebagai Mika: bisa membaca percakapan, memori, dan kunci model Anda, serta mengubah data dan pengaturan Mika. Simpan hanya jika Anda memercayainya.</string>
+    <string name="plugins_disclosure_reads">Skripnya berjalan sebagai Galaxy: bisa membaca percakapan, memori, dan kunci model Anda, serta mengubah data dan pengaturan Galaxy. Simpan hanya jika Anda memercayainya.</string>
     <string name="plugins_rules">Aturan prompt</string>
     <string name="plugins_rules_view">Lihat</string>
     <string name="plugins_rules_restore">Pulihkan default</string>

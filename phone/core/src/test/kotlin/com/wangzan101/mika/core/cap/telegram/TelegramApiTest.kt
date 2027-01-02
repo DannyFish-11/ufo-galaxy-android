@@ -39,12 +39,12 @@ class TelegramApiTest {
     @Test
     fun `getMe parses bot info`() = runBlocking {
         server.enqueue(
-            MockResponse().setBody("""{"ok":true,"result":{"id":42,"username":"mika_demo_bot","first_name":"Mika"}}"""),
+            MockResponse().setBody("""{"ok":true,"result":{"id":42,"username":"mika_demo_bot","first_name":"Galaxy"}}"""),
         )
         val info = api.getMe("123456:ABCdefGHIjklMNOpqrsTUVwxyz")
         assertEquals(42L, info.id)
         assertEquals("mika_demo_bot", info.username)
-        assertEquals("Mika", info.firstName)
+        assertEquals("Galaxy", info.firstName)
         val req = server.takeRequest()
         assertEquals("/bot123456:ABCdefGHIjklMNOpqrsTUVwxyz/getMe", req.path)
     }
@@ -75,7 +75,7 @@ class TelegramApiTest {
         server.enqueue(MockResponse().setBody("""{"ok":true,"result":{"message_id":77,"chat":{"id":99,"type":"private"}}}"""))
         server.enqueue(MockResponse().setBody("""{"ok":true,"result":true}"""))
 
-        val sentId = api.sendMessage("123456:ABCdefGHIjklMNOpqrsTUVwxyz", 99L, "Mika is thinking…")
+        val sentId = api.sendMessage("123456:ABCdefGHIjklMNOpqrsTUVwxyz", 99L, "Galaxy is thinking…")
         assertEquals(77L, sentId)
 
         api.deleteMessage("123456:ABCdefGHIjklMNOpqrsTUVwxyz", 99L, 77L)

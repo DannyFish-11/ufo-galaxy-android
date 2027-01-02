@@ -25,10 +25,10 @@
     <string name="vendor_test_reads_all">Получит все модели, доступные по этому ключу</string>
     <string name="vendor_step_listing">Читаем список моделей…</string>
     <string name="vendor_step_listed">Найдено моделей: %1$d</string>
-    <string name="vendor_step_catalog">Списка моделей нет, используется встроенный список Mika (%1$d)</string>
+    <string name="vendor_step_catalog">Списка моделей нет, используется встроенный список Galaxy (%1$d)</string>
     <string name="vendor_step_trying">Проверяем, может ли %1$s вызывать инструменты</string>
     <string name="vendor_saved_title">Сохранено · моделей: %1$d</string>
-    <string name="vendor_saved_catalog">У этого сервиса нет списка моделей, используется встроенный список Mika.</string>
+    <string name="vendor_saved_catalog">У этого сервиса нет списка моделей, используется встроенный список Galaxy.</string>
     <string name="vendor_saved_main">Основная модель: %1$s</string>
     <string name="vendor_group_chat">Чат · %1$d</string>
     <string name="vendor_group_other">Другое · %1$d</string>

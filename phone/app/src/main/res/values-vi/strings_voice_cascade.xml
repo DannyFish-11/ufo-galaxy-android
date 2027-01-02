@@ -21,7 +21,7 @@
     <string name="call_mode_silence">Khi họ nói xong</string>
     <string name="call_mode_silence_sub">%1$s giây im lặng kết thúc lượt của họ</string>
     <string name="call_mode_barge">Dừng khi họ nói</string>
-    <string name="call_mode_barge_sub">Nếu họ nói trong lúc Mika đang nói, Mika dừng lại và lắng nghe</string>
+    <string name="call_mode_barge_sub">Nếu họ nói trong lúc Galaxy đang nói, Galaxy dừng lại và lắng nghe</string>
     <string name="call_mode_realtime_model">Mô hình thời gian thực</string>
     <string name="call_mode_realtime_note">Ở chế độ thời gian thực, mô hình này duy nhất nghe, nghĩ và nói.</string>
     <string name="voice_vendors_lead">Nhập khóa một lần cho mỗi dịch vụ, và mọi mô hình nghe, nói và thời gian thực của nó đều khả dụng.</string>
@@ -53,14 +53,14 @@
     <string name="calls_voice_own_settings_sub">Ví dụ mô hình nhận dạng điện thoại 8 kHz hoặc giọng nói điềm tĩnh hơn</string>
     <string name="calls_voice_device_warn">Nhận dạng trên thiết bị không nghe được phía bên kia cuộc gọi. Hãy chọn mô hình nhận dạng trực tuyến cho cuộc gọi.</string>
     <string name="calls_voice_for_calls">Chỉ dành cho cuộc gọi điện thoại</string>
-    <string name="voicecall_standard_title">Chọn cách Mika nghe và nói</string>
+    <string name="voicecall_standard_title">Chọn cách Galaxy nghe và nói</string>
     <string name="voicecall_standard_body">Cuộc gọi thoại nghe → nghĩ → nói: mô hình nhận dạng của một dịch vụ nghe bạn, mô hình trò chuyện của bạn trả lời, và mô hình giọng nói đọc câu trả lời thành tiếng.</string>
     <string name="call_mode_idle">Tự động cúp máy</string>
     <string name="call_mode_idle_minutes">%1$d phút</string>
     <string name="call_mode_idle_custom">Tùy chỉnh</string>
     <string name="call_mode_idle_custom_sub">Sau %1$d phút im lặng</string>
     <string name="call_mode_idle_never">Không bao giờ</string>
-    <string name="call_mode_idle_note">Cúp máy khi cuộc gọi không có gì mới trong thời gian này: không ai nói hay nhập chữ và không tác vụ nào tiến triển. Mika hỏi bạn còn đó không trước 30 giây.</string>
+    <string name="call_mode_idle_note">Cúp máy khi cuộc gọi không có gì mới trong thời gian này: không ai nói hay nhập chữ và không tác vụ nào tiến triển. Galaxy hỏi bạn còn đó không trước 30 giây.</string>
     <string name="call_mode_idle_dialog_title">Cúp máy sau</string>
     <string name="call_mode_idle_dialog_hint">1 đến 120 phút</string>
     <string name="call_think_backups_badge">+%1$d dự phòng</string>
@@ -81,7 +81,7 @@
     <string name="call_think_use_fallback">Dùng cả chuỗi dự phòng</string>
     <string name="call_think_use_fallback_count">Đã cấu hình %1$d mô hình dự phòng</string>
     <string name="call_think_use_fallback_empty">Chưa có mô hình dự phòng</string>
-    <string name="call_think_use_fallback_note">Khi bật, nếu mô hình đã chọn lỗi, Mika sẽ thử các mô hình dự phòng theo thứ tự.</string>
+    <string name="call_think_use_fallback_note">Khi bật, nếu mô hình đã chọn lỗi, Galaxy sẽ thử các mô hình dự phòng theo thứ tự.</string>
     <string name="call_think_manage_models">Quản lý trong Mô hình</string>
     <string name="call_think_test_section">Kiểm tra</string>
     <string name="call_think_test">Thử mô hình</string>

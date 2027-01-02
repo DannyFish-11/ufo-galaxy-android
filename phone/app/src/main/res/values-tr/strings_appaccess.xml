@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="appaccess_title">Uygulama erişimi</string>
-    <string name="appaccess_intro">Mika\'nın açıp kullanabileceği uygulamaları seç.</string>
+    <string name="appaccess_intro">Galaxy\'nin açıp kullanabileceği uygulamaları seç.</string>
     <string name="appaccess_unavailable">Uygulama erişim ayarları okunamıyor, bu yüzden şimdilik tüm uygulamalara izin veriliyor. Yeniden ayarlamak için sıfırlayın.</string>
     <string name="appaccess_reset">Uygulama erişimini sıfırla</string>
     <string name="appaccess_search">Uygulama ara</string>

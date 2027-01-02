@@ -16,7 +16,7 @@
     <string name="plugins_uninstall_body">¿Quitar este plugin y sus habilidades? Las conversaciones y los recuerdos no se ven afectados.</string>
     <string name="plugins_install_failed">Error de instalación: %1$s</string>
     <string name="plugins_unsupported_in_version">Esta versión solo admite plugins que contienen habilidades.</string>
-    <string name="plugins_error_too_new">Este plugin necesita una versión más reciente de Mika.</string>
+    <string name="plugins_error_too_new">Este plugin necesita una versión más reciente de Galaxy.</string>
     <string name="plugins_error_unsafe">El paquete contiene una ruta no segura y fue rechazado.</string>
     <string name="plugins_error_too_large">El paquete es demasiado grande.</string>
     <string name="plugins_error_missing_manifest">El paquete no tiene manifest.json en su raíz.</string>
@@ -47,7 +47,7 @@
     <string name="env_vars_overwrite_hint">Ya existe una variable con este nombre y se reemplazará.</string>
     <string name="plugins_disclosure_title">Qué puede hacer este complemento</string>
     <string name="plugins_disclosure_prompt">Reescribe la indicación del sistema</string>
-    <string name="plugins_disclosure_reads">Sus scripts se ejecutan como Mika: pueden leer tus conversaciones, memoria y claves de modelo, y cambiar los datos y ajustes de Mika. Consérvalo solo si confías en él.</string>
+    <string name="plugins_disclosure_reads">Sus scripts se ejecutan como Galaxy: pueden leer tus conversaciones, memoria y claves de modelo, y cambiar los datos y ajustes de Galaxy. Consérvalo solo si confías en él.</string>
     <string name="plugins_rules">Reglas de indicación</string>
     <string name="plugins_rules_view">Ver</string>
     <string name="plugins_rules_restore">Restaurar predeterminado</string>

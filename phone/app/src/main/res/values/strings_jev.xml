@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">Decision model</string>
     <string name="jev_enabled">Use the decision model</string>
-    <string name="jev_privacy">When on, your request and recent conversation are sent to this provider. If it fails, Mika goes back to the existing model.</string>
+    <string name="jev_privacy">When on, your request and recent conversation are sent to this provider. If it fails, Galaxy goes back to the existing model.</string>
     <string name="jev_provider">Provider</string>
     <string name="jev_endpoint">Endpoint</string>
     <string name="jev_model">Model ID</string>

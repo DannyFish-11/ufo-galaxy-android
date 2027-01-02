@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">Open shortcuts</string>
     <string name="capsule_arc_new_chat">New chat</string>
     <string name="capsule_arc_voice_call">Voice call</string>
-    <string name="capsule_arc_teach">Teach Mika</string>
-    <string name="capsule_arc_open_mika">Open Mika</string>
+    <string name="capsule_arc_teach">Teach Galaxy</string>
+    <string name="capsule_arc_open_mika">Open Galaxy</string>
     <string name="capsule_arc_progress">See progress · %1$s</string>
     <string name="capsule_arc_result">See result · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">See progress</string>
@@ -21,14 +21,14 @@
     <string name="capsule_arc_saved_send">Send now</string>
     <string name="capsule_arc_saved_fill">Fill in first</string>
     <string name="capsule_arc_saved_empty">No saved tasks yet</string>
-    <string name="capsule_arc_saved_add">Add some in Mika</string>
+    <string name="capsule_arc_saved_add">Add some in Galaxy</string>
     <string name="capsule_arc_talk_foot">Sends when you stop talking · tap the capsule to send now</string>
     <string name="capsule_entries_title">Capsule shortcuts</string>
     <string name="capsule_entries_auto">Shows up on its own</string>
     <string name="capsule_entries_status">See progress / See result</string>
     <string name="capsule_entries_status_detail">At the top while a task is running or just finished</string>
     <string name="capsule_entries_hide_detail">Always at the bottom</string>
-    <string name="capsule_entries_auto_foot">Mika places these two itself. They cannot be swapped or removed.</string>
+    <string name="capsule_entries_auto_foot">Galaxy places these two itself. They cannot be swapped or removed.</string>
     <string name="capsule_entries_fixed">Your four shortcuts</string>
     <string name="capsule_entries_fixed_foot">Tap a row to swap it for another shortcut. Drag the handle to reorder.</string>
     <string name="capsule_entries_swap">Replace “%1$s” with</string>

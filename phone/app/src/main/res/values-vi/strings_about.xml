@@ -24,7 +24,7 @@
     <string name="about_follow">Theo dõi trên X</string>
     <string name="about_repo">Mã nguồn</string>
     <string name="about_guide">Hướng dẫn</string>
-    <string name="about_data_note">Mika không có máy chủ riêng; những gì bạn gửi chỉ đến nhà cung cấp mô hình bạn đã thiết lập</string>
+    <string name="about_data_note">Galaxy không có máy chủ riêng; những gì bạn gửi chỉ đến nhà cung cấp mô hình bạn đã thiết lập</string>
     <string name="about_license_link">Giấy phép Apache-2.0</string>
     <string name="about_author">Được tạo bởi Wang Zan · © 2026</string>
     <string name="about_license_title">Giấy phép Apache-2.0</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Tải lại</string>
     <string name="about_update_cancel">Xóa bản đã tải</string>
     <string name="about_update_working">Đang xử lý…</string>
-    <string name="about_update_install_hint">Khi tải xong, nhấn “Cài đặt bản cập nhật” và xác nhận trong trình cài đặt hệ thống. Có thể bạn cần cho phép Mika cài đặt ứng dụng không rõ nguồn gốc trước.</string>
+    <string name="about_update_install_hint">Khi tải xong, nhấn “Cài đặt bản cập nhật” và xác nhận trong trình cài đặt hệ thống. Có thể bạn cần cho phép Galaxy cài đặt ứng dụng không rõ nguồn gốc trước.</string>
     <string name="about_update_error">Tải xuống hoặc cài đặt chưa hoàn tất. Vui lòng thử lại sau.</string>
     <string name="about_update_bad_file">Gói đã tải không đầy đủ hoặc không khớp với bản phát hành. Gói đã bị xóa; vui lòng tải lại.</string>
-    <string name="about_update_not_newer">Gói đã tải không mới hơn Mika đã cài đặt. Gói đã bị xóa.</string>
-    <string name="about_update_bad_signer">Gói này được ký khác với Mika đã cài đặt nên không thể cập nhật cho Mika. Gói đã bị xóa. Nếu bạn tự build Mika, hãy gỡ cài đặt trước, rồi cài phiên bản chính thức.</string>
+    <string name="about_update_not_newer">Gói đã tải không mới hơn Galaxy đã cài đặt. Gói đã bị xóa.</string>
+    <string name="about_update_bad_signer">Gói này được ký khác với Galaxy đã cài đặt nên không thể cập nhật cho Galaxy. Gói đã bị xóa. Nếu bạn tự build Galaxy, hãy gỡ cài đặt trước, rồi cài phiên bản chính thức.</string>
     <string name="about_update_later">Để sau</string>
     <string name="about_no_browser">Không có trình duyệt để mở liên kết</string>
     <string name="about_version">Phiên bản %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Tự động cập nhật</string>
     <string name="about_auto_update_detail">Tải nền khi có Wi-Fi; hỏi trước khi cài</string>
     <string name="about_auto_update_disable">Tắt tự động cập nhật</string>
-    <string name="about_auto_update_ready">Đã tải Mika %1$s</string>
-    <string name="about_auto_update_confirm_title">Phiên bản Mika mới đã sẵn sàng</string>
+    <string name="about_auto_update_ready">Đã tải Galaxy %1$s</string>
+    <string name="about_auto_update_confirm_title">Phiên bản Galaxy mới đã sẵn sàng</string>
     <string name="about_auto_update_confirm_detail">Cài đặt %1$s ngay, hoặc tắt tự động cập nhật và kiểm tra cập nhật thủ công trong Cài đặt.</string>
     <string name="about_auto_update_now">Cập nhật ngay</string>
     <string name="about_mirror_download">Dùng mirror để tải xuống</string>

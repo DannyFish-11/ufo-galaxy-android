@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="web_takeover_login">在 Mika 的瀏覽器裡登入，登好後點「完成」</string>
-    <string name="web_takeover_waiting">Mika 在等你：%1$s</string>
+    <string name="web_takeover_login">在 Galaxy 的瀏覽器裡登入，登好後點「完成」</string>
+    <string name="web_takeover_waiting">Galaxy 在等你：%1$s</string>
     <string name="web_reason_security">安全驗證</string>
     <!-- 任務結束後留在背景執行的那一頁 -->
     <string name="kept_notif_title">背景網頁在執行</string>
@@ -17,7 +17,7 @@
     <string name="kept_reason_crashed">網頁出錯了</string>
     <string name="kept_reason_user">你關掉了</string>
     <string name="kept_reason_replaced">留下了另一頁</string>
-    <string name="kept_reason_app_exit">Mika 結束了</string>
+    <string name="kept_reason_app_exit">Galaxy 結束了</string>
     <string name="kept_chat_sub">背景保持著 1 個網頁</string>
     <string name="kept_capsule">背景網頁執行中</string>
     <string name="kept_card_title">背景網頁</string>

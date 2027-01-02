@@ -88,7 +88,7 @@
     <string name="timeline_exported">Kullanım kayıtları kaydedildi</string>
     <string name="timeline_export_failed">Kullanım kayıtları dışa aktarılamadı. Kaydın mevcut olduğunu ve hedefin yazılabilir olduğunu kontrol edin.</string>
     <string name="timeline_export_run">Bu çalıştırma kaydını dışa aktar</string>
-    <string name="timeline_export_run_hint">Bu çalıştırmanın adımlarını (hassas veriler gizlenmiş), Mika’nın son uyarılarını ve çökme kayıtlarını bir zip dosyasında toplayıp paylaşır. Ekran görüntüleri dahil değildir.</string>
+    <string name="timeline_export_run_hint">Bu çalıştırmanın adımlarını (hassas veriler gizlenmiş), Galaxy’nin son uyarılarını ve çökme kayıtlarını bir zip dosyasında toplayıp paylaşır. Ekran görüntüleri dahil değildir.</string>
     <string name="timeline_export_run_failed">Bu çalıştırma kaydı dışa aktarılamadı. Kayıt silinmiş olabilir.</string>
     <string name="timeline_running">Çalışıyor</string>
     <string name="timeline_step_limit">Adımlar</string>

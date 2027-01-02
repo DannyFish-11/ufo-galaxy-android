@@ -25,7 +25,7 @@
     <string name="voice_mic_unavailable">麥克風用不了，可能正被別的 App 佔著</string>
     <string name="voice_hold_to_talk">按住說話</string>
     <string name="voice_mic_blocked_title">麥克風還是用不了</string>
-    <string name="voice_mic_blocked_body">已經允許 Mika 錄音，但還是錄不到聲音。看看快速設定裡的「麥克風存取權」開關有沒有關（Android 12 起有），再到系統的權限管理裡看 Mika 的麥克風有沒有被單獨關掉；也可能正被別的應用程式佔用。</string>
+    <string name="voice_mic_blocked_body">已經允許 Galaxy 錄音，但還是錄不到聲音。看看快速設定裡的「麥克風存取權」開關有沒有關（Android 12 起有），再到系統的權限管理裡看 Galaxy 的麥克風有沒有被單獨關掉；也可能正被別的應用程式佔用。</string>
     <string name="voice_provider_failed">沒能轉成文字：%1$s</string>
     <string name="voice_unavailable_title">還不能語音輸入</string>
     <string name="voice_unavailable_no_engine">這臺手機沒有自帶的語音辨識，也還沒選轉文字的模型。到「設定 › 模型 › 語音輸入」選一個服務商的語音模型就能用。</string>
@@ -33,7 +33,7 @@
     <string name="voice_unavailable_system_silent">手機自帶的語音辨識沒有回應，聽不到字。到「設定 › 模型 › 語音輸入」選一個服務商的語音模型就能用。</string>
     <string name="voice_unavailable_system_failed">手機自帶的語音辨識沒能啟動。可以再試一次，或到「設定 › 模型 › 語音輸入」換一種辨識方式。</string>
     <string name="voice_service_permission_title">手機的語音辨識還不能錄音</string>
-    <string name="voice_service_permission_body">「%1$s」是這台手機上負責語音辨識的應用程式，它自己還沒有錄音權限，所以聽不到你說話。Mika 的錄音權限沒有問題。到它的權限頁打開「麥克風」，回來再按住說話；也可以到「設定 › 模型 › 語音輸入」換一種辨識方式。</string>
+    <string name="voice_service_permission_body">「%1$s」是這台手機上負責語音辨識的應用程式，它自己還沒有錄音權限，所以聽不到你說話。Galaxy 的錄音權限沒有問題。到它的權限頁打開「麥克風」，回來再按住說話；也可以到「設定 › 模型 › 語音輸入」換一種辨識方式。</string>
     <string name="voice_service_settings_failed">沒能打開「%1$s」的設定頁。請到系統的應用程式管理裡找到它，打開「麥克風」。</string>
     <string name="voice_unavailable_provider_gone">選的語音模型所在的服務商已經刪掉了。到「設定 › 模型 › 語音輸入」重新選一個就能用。</string>
     <string name="voice_unavailable_off">語音轉文字設成了不用。到「設定 › 模型 › 語音輸入」選一個就能用。</string>
@@ -41,12 +41,12 @@
     <string name="voice_unavailable_on_device_unsupported">此裝置不支援離線辨識。到「設定 › 模型 › 語音輸入」換一種辨識方式。</string>
     <string name="voice_go_pick">去選</string>
     <string name="voice_permission_title">要允許錄音才能按住說話</string>
-    <string name="voice_permission_body">按住說話時要錄音才能聽到你。之前沒有允許，手機不會再問了：到系統設定裡 Mika 的權限頁，打開「麥克風」就能用。</string>
+    <string name="voice_permission_body">按住說話時要錄音才能聽到你。之前沒有允許，手機不會再問了：到系統設定裡 Galaxy 的權限頁，打開「麥克風」就能用。</string>
     <string name="voice_permission_open">去設定</string>
     <!-- 懸浮膠囊:長按說話 -->
     <string name="capsule_voice_talk">說話</string>
     <string name="capsule_voice_send">發出</string>
-    <string name="capsule_voice_answer_title">回答 Mika</string>
+    <string name="capsule_voice_answer_title">回答 Galaxy</string>
     <string name="capsule_voice_continue_title">接著「%1$s」說</string>
     <string name="capsule_voice_cancel">取消</string>
     <string name="capsule_voice_edit">改一改</string>
@@ -60,9 +60,9 @@
     <string name="capsule_voice_steered">已插話：%1$s</string>
     <string name="capsule_voice_answered">已回答：%1$s</string>
     <string name="capsule_voice_sent">已發出：%1$s</string>
-    <string name="capsule_voice_need_mic">點這裡到 Mika 允許錄音</string>
+    <string name="capsule_voice_need_mic">點這裡到 Galaxy 允許錄音</string>
     <string name="capsule_voice_not_ready">還不能語音輸入 · 點這裡</string>
     <string name="capsule_voice_service_need_mic">語音辨識還不能錄音 · 點這裡</string>
-    <string name="capsule_voice_open">打開 Mika</string>
+    <string name="capsule_voice_open">打開 Galaxy</string>
     <string name="voice_tts_shut_down">%1$s 已被服務商停用，朗讀已改用系統語音；想換別的模型可以在下面重新選。</string>
 </resources>

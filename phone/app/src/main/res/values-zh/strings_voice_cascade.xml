@@ -21,7 +21,7 @@
     <string name="call_mode_silence">对方说完的判断</string>
     <string name="call_mode_silence_sub">静音 %1$s 秒没有新字就算说完</string>
     <string name="call_mode_barge">对方开口就停下</string>
-    <string name="call_mode_barge_sub">Mika 说话时对方说了话，就停下来听</string>
+    <string name="call_mode_barge_sub">Galaxy 说话时对方说了话，就停下来听</string>
     <string name="call_mode_realtime_model">实时模型</string>
     <string name="call_mode_realtime_note">实时方式下，听、想、说都由这一个模型完成。</string>
     <string name="voice_vendors_lead">一家服务商填一次 Key，它下面的识别、合成、实时模型就都能选了。</string>
@@ -60,7 +60,7 @@
     <string name="call_mode_idle_custom">自定义</string>
     <string name="call_mode_idle_custom_sub">静了 %1$d 分钟挂断</string>
     <string name="call_mode_idle_never">不自动挂断</string>
-    <string name="call_mode_idle_note">通话里这么久没有新内容（没人说话、没人打字、任务也没进展）就自动挂断；挂断前 30 秒 Mika 会先问一句还在不在。</string>
+    <string name="call_mode_idle_note">通话里这么久没有新内容（没人说话、没人打字、任务也没进展）就自动挂断；挂断前 30 秒 Galaxy 会先问一句还在不在。</string>
     <string name="call_mode_idle_dialog_title">多久没动静挂断</string>
     <string name="call_mode_idle_dialog_hint">1 到 120 分钟</string>
     <string name="call_think_backups_badge">+%1$d 备援</string>

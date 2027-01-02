@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="trigger_reminder">تذكير Mika</string>
+    <string name="trigger_reminder">تذكير Galaxy</string>
     <string name="trigger_not_started_body">تعذر بدء مهمة مجدولة. تحقق منها في صفحة «المهام المجدولة» وشغّلها مجددًا.</string>
     <string name="trigger_start_failed">تعذر البدء</string>
     <string name="trigger_not_started">لم تبدأ المهمة المجدولة</string>
-    <string name="trigger_interrupted_body">توقفت مهمة مجدولة، ولا يمكن تأكيد نتيجتها. تحقق أولًا مما حدث فعليًا؛ لن تكررها Mika تلقائيًا.</string>
+    <string name="trigger_interrupted_body">توقفت مهمة مجدولة، ولا يمكن تأكيد نتيجتها. تحقق أولًا مما حدث فعليًا؛ لن تكررها Galaxy تلقائيًا.</string>
     <string name="trigger_unconfirmed">يجب التحقق من نتيجة المهمة المجدولة</string>
     <string name="trigger_alarm_title">تحتاج المهام المجدولة إلى إذن «المنبهات والتذكيرات»</string>
     <string name="trigger_alarm_body">من دون هذا الإذن، قد تتأخر المهام المجدولة أو لا تعمل إطلاقًا. انقر هنا لتفعيله.</string>
     <string name="op_failed">حدث خطأ ما</string>
-    <string name="plans_empty">لا توجد مهام مجدولة بعد\nانقر + لإنشاء مهمة، أو أخبر Mika في محادثة بموعد تذكيرك أو بعمل شيء من أجلك.</string>
+    <string name="plans_empty">لا توجد مهام مجدولة بعد\nانقر + لإنشاء مهمة، أو أخبر Galaxy في محادثة بموعد تذكيرك أو بعمل شيء من أجلك.</string>
     <string name="plans_footer">يمكنك أيضاً أن تقول في المحادثة «كل يوم الساعة 8…» أو «أخبرني عندما ينخفض السعر».</string>
     <string name="plans_open_chat">فتح المحادثة</string>
     <string name="plans_run_now">تشغيل الآن</string>
@@ -20,7 +20,7 @@
     <string name="plans_add">مهمة مجدولة جديدة</string>
     <string name="plans_task_mode">تشغيل مهمة</string>
     <string name="plans_reminder_mode">تذكير فقط</string>
-    <string name="plans_content_task">ماذا يجب أن تفعل Mika؟</string>
+    <string name="plans_content_task">ماذا يجب أن تفعل Galaxy؟</string>
     <string name="plans_content_reminder">نص التذكير</string>
     <string name="plans_repeat_interval">فترة</string>
     <string name="plans_repeat_weekly">أسبوعيًا</string>
@@ -32,7 +32,7 @@
     <string name="plans_notify_change">عند التغيّر</string>
     <string name="plans_notify_each">في كل مرة</string>
     <string name="plans_cooldown_minutes">الحد الأدنى للدقائق بين عمليتي تشغيل (اختياري)</string>
-    <string name="plans_when_idle">الانتظار حتى يتفرغ Mika</string>
+    <string name="plans_when_idle">الانتظار حتى يتفرغ Galaxy</string>
     <string name="plans_execution_window">التشغيل فقط خلال</string>
     <string name="plans_window_anytime">في أي وقت</string>
     <string name="plans_window_off_peak">خارج أوقات الذروة</string>
@@ -124,8 +124,8 @@
         <item quantity="other">%1$d عناصر تحتاج إلى معالجة</item>
     </plurals>
     <string name="settings_permissions">الأذونات</string>
-    <string name="perm_intro">أذونات النظام التي يحتاج Mika إلى بقائها مفعّلة. عندما يكون المساعد المدمج متصلاً، يفعّل Mika بنفسه ما يستطيع.</string>
-    <string name="perm_group_work">يحتاجها Mika للعمل</string>
+    <string name="perm_intro">أذونات النظام التي يحتاج Galaxy إلى بقائها مفعّلة. عندما يكون المساعد المدمج متصلاً، يفعّل Galaxy بنفسه ما يستطيع.</string>
+    <string name="perm_group_work">يحتاجها Galaxy للعمل</string>
     <string name="perm_group_features">تستخدمها الميزات</string>
     <string name="perm_a11y_sub">رؤية الشاشة والنقر لتشغيل هذا الهاتف</string>
     <string name="perm_notifications">الإشعارات</string>

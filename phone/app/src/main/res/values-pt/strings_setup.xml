@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Oi, eu sou o Mika</string>
+    <string name="welcome_title">Oi, eu sou o Galaxy</string>
     <string name="welcome_lead">Seu assistente pessoal no celular.\nDiga o que fazer e eu resolvo em segundo plano.</string>
     <string name="welcome_note">Você já pode começar. O modelo, o computador e o controle do celular podem ser configurados agora ou depois.</string>
     <string name="welcome_start">Começar</string>
@@ -16,7 +16,7 @@
     <string name="hide">Ocultar</string>
     <string name="show">Mostrar</string>
     <string name="model_setup_title">Configurar um modelo</string>
-    <string name="model_setup_lead">O Mika pensa com o seu próprio serviço de modelos. Conecte primeiro um provedor; depois de conectado, o modelo principal é escolhido automaticamente.</string>
+    <string name="model_setup_lead">O Galaxy pensa com o seu próprio serviço de modelos. Conecte primeiro um provedor; depois de conectado, o modelo principal é escolhido automaticamente.</string>
     <string name="model_setup_optional">Opcional. Você pode pular e configurar depois em Configurações. Para resultados melhores, conecte um provedor de modelos seu; o modelo principal é escolhido automaticamente.</string>
     <string name="model_setup_onboarding_note">Só o modelo principal é obrigatório; o modelo de visão pode esperar.</string>
     <string name="model_kind">Tipo de API</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">ex.: deepseek-chat</string>
     <string name="model_example_grok">ex.: grok-4</string>
     <string name="model_probe_not_found">O modelo “%1$s” não existe. Digite o ID completo do modelo que consta na documentação do provedor (%2$s).</string>
-    <string name="model_probe_no_tools_pick">%1$s não chamou a ferramenta. O Mika precisa de um modelo que chame ferramentas para resolver as coisas; escolha outro modelo principal.</string>
+    <string name="model_probe_no_tools_pick">%1$s não chamou a ferramenta. O Galaxy precisa de um modelo que chame ferramentas para resolver as coisas; escolha outro modelo principal.</string>
     <string name="model_preset_match">Este é o endereço oficial de %1$s. A predefinição dele preenche o endereço e o tipo de interface para você.</string>
     <string name="model_preset_kind_mismatch">O tipo de interface também não confere: %1$s usa a interface %2$s, mas %3$s está selecionada.</string>
     <string name="model_use_preset">Usar a predefinição de %1$s</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">Reserva nº %1$d</string>
     <string name="model_fallback_add_first">Adicionar modelo reserva</string>
     <string name="model_fallback_add_another">Adicionar outro modelo reserva (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">Se %1$s atingir limites de taxa ou cota, o Mika alternará automaticamente pela cadeia para concluir as tarefas sem interrupção.</string>
+    <string name="model_fallback_footer_note">Se %1$s atingir limites de taxa ou cota, o Galaxy alternará automaticamente pela cadeia para concluir as tarefas sem interrupção.</string>
     <string name="model_fallback_collapse_hint">Cadeia ativa · Toque para recolher</string>
     <string name="model_keys_title">Chaves de API</string>
     <string name="model_keys_pool_one">Pool de chaves de API · 1 chave</string>

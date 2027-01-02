@@ -24,7 +24,7 @@
     <string name="about_follow">X’te takip et</string>
     <string name="about_repo">Kaynak kod</string>
     <string name="about_guide">Kılavuz</string>
-    <string name="about_data_note">Mika’nın kendi sunucusu yok; gönderdikleriniz yalnızca ayarladığınız model sağlayıcısına gider</string>
+    <string name="about_data_note">Galaxy’nin kendi sunucusu yok; gönderdikleriniz yalnızca ayarladığınız model sağlayıcısına gider</string>
     <string name="about_license_link">Apache-2.0 lisansı</string>
     <string name="about_author">Wang Zan tarafından yapıldı · © 2026</string>
     <string name="about_license_title">Apache-2.0 Lisansı</string>
@@ -36,11 +36,11 @@
     <string name="about_update_retry">Tekrar indir</string>
     <string name="about_update_cancel">İndirmeyi sil</string>
     <string name="about_update_working">Çalışıyor…</string>
-    <string name="about_update_install_hint">İndirildiğinde \“Güncellemeyi yükle\”ye dokunun ve sistem yükleyicisinde onaylayın. Önce Mika\'nın bilinmeyen uygulamaları yüklemesine izin vermeniz gerekebilir.</string>
+    <string name="about_update_install_hint">İndirildiğinde \“Güncellemeyi yükle\”ye dokunun ve sistem yükleyicisinde onaylayın. Önce Galaxy\'nin bilinmeyen uygulamaları yüklemesine izin vermeniz gerekebilir.</string>
     <string name="about_update_error">İndirme veya kurulum tamamlanmadı. Lütfen daha sonra tekrar deneyin.</string>
     <string name="about_update_bad_file">İndirilen paket eksik veya sürümle eşleşmiyor. Silindi; lütfen tekrar indirin.</string>
-    <string name="about_update_not_newer">İndirilen paket, yüklü Mika\'dan daha yeni değil. Silindi.</string>
-    <string name="about_update_bad_signer">Bu paket, yüklü Mika\'dan farklı imzalanmış, bu yüzden onu güncelleyemez. Silindi. Mika\'yı kendiniz derlediyseniz, önce kaldırıp sonra resmi sürümü kurun.</string>
+    <string name="about_update_not_newer">İndirilen paket, yüklü Galaxy\'den daha yeni değil. Silindi.</string>
+    <string name="about_update_bad_signer">Bu paket, yüklü Galaxy\'den farklı imzalanmış, bu yüzden onu güncelleyemez. Silindi. Galaxy\'yi kendiniz derlediyseniz, önce kaldırıp sonra resmi sürümü kurun.</string>
     <string name="about_update_later">Daha sonra</string>
     <string name="about_no_browser">Bağlantıyı açacak tarayıcı yok</string>
     <string name="about_version">Sürüm %1$s</string>
@@ -63,8 +63,8 @@
     <string name="about_auto_update">Otomatik güncelleme</string>
     <string name="about_auto_update_detail">Wi-Fi’dayken arka planda indirir; kurmadan önce sorar</string>
     <string name="about_auto_update_disable">Otomatik güncellemeyi kapat</string>
-    <string name="about_auto_update_ready">Mika %1$s indirildi</string>
-    <string name="about_auto_update_confirm_title">Yeni bir Mika sürümü hazır</string>
+    <string name="about_auto_update_ready">Galaxy %1$s indirildi</string>
+    <string name="about_auto_update_confirm_title">Yeni bir Galaxy sürümü hazır</string>
     <string name="about_auto_update_confirm_detail">%1$s\'i şimdi kurun veya otomatik güncellemeyi kapatıp Ayarlar\'da güncellemeleri manuel denetleyin.</string>
     <string name="about_auto_update_now">Şimdi güncelle</string>
     <string name="about_mirror_download">İndirmeler için yansıları kullan</string>

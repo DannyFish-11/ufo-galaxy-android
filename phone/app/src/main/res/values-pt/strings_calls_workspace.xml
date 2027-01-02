@@ -9,7 +9,7 @@
     <string name="calls_sim_ask_each_time">Sem SIM preferido</string>
     <string name="calls_task_back_to_edit">Voltar à edição</string>
     <string name="calls_task_confirm_dial">Confirmar e ligar</string>
-    <string name="calls_task_confirm_note">O Mika usa a tarefa nesta chamada. A ligação usa o SIM escolhido e pode gerar tarifas da operadora e de voz em tempo real.</string>
+    <string name="calls_task_confirm_note">O Galaxy usa a tarefa nesta chamada. A ligação usa o SIM escolhido e pode gerar tarifas da operadora e de voz em tempo real.</string>
     <string name="calls_task_constraints">O que não pode ser prometido</string>
     <string name="calls_task_context">Contexto adicional</string>
     <string name="calls_task_goal">O que esta chamada deve resolver? (obrigatório)</string>
@@ -30,7 +30,7 @@
     <string name="calls_contacts_tab">Contatos</string>
     <string name="calls_manual_tab">Entrada manual</string>
     <string name="calls_contacts_search">Buscar por nome ou número</string>
-    <string name="calls_contacts_permission">Permita que o Mika leia seus contatos para selecionar os números. Você também pode digitá-los manualmente.</string>
+    <string name="calls_contacts_permission">Permita que o Galaxy leia seus contatos para selecionar os números. Você também pode digitá-los manualmente.</string>
     <string name="calls_contacts_empty">Nenhum contato com um número de telefone válido.</string>
     <string name="calls_contacts_failed">Não foi possível carregar os contatos.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="discord_title">Discord</string>
-    <string name="discord_entry_subtitle">تحكم في Mika عبر رسائل Discord الخاصة ببوتك</string>
+    <string name="discord_entry_subtitle">تحكم في Galaxy عبر رسائل Discord الخاصة ببوتك</string>
     <string name="discord_entry_unbound">غير متصل</string>
     <string name="discord_entry_paused">متوقف مؤقتًا</string>
     <string name="discord_entry_connected">متصل</string>
@@ -22,7 +22,7 @@
     <string name="discord_open_bot_dm">فتح محادثة البوت</string>
     <string name="discord_waiting_pair">بانتظار رسالة الربط الخاصة…</string>
     <string name="discord_change_token">استخدام رمز آخر</string>
-    <string name="discord_pair_confirmed_reply">تم الربط مع Mika! يمكنك الآن إرسال المهام والصور هنا.</string>
+    <string name="discord_pair_confirmed_reply">تم الربط مع Galaxy! يمكنك الآن إرسال المهام والصور هنا.</string>
     <string name="discord_pair_success">تم ربط بوت Discord</string>
     <string name="discord_status_connected">متصل</string>
     <string name="discord_status_connected_detail">يستقبل رسائلك الخاصة بصفتك %1$s.</string>
@@ -40,7 +40,7 @@
     <string name="discord_actions_section">إجراءات</string>
     <string name="discord_send_test">إرسال رسالة تجريبية</string>
     <string name="discord_sending_test">جارٍ الإرسال…</string>
-    <string name="discord_test_message">مرحبًا من Mika! قناة Discord متصلة وجاهزة.</string>
+    <string name="discord_test_message">مرحبًا من Galaxy! قناة Discord متصلة وجاهزة.</string>
     <string name="discord_test_sent">تم إرسال الرسالة التجريبية</string>
     <string name="discord_test_failed">فشل إرسال الرسالة التجريبية</string>
     <string name="discord_unbind">إلغاء ربط بوت Discord</string>
@@ -72,11 +72,11 @@
     <string name="discord_cap_long_replies">الردود الطويلة (تقسيم تلقائي)</string>
     <string name="discord_cap_phone">مهام الهاتف عن بُعد</string>
     <string name="discord_supported">مدعوم</string>
-    <string name="discord_footer">رسائل خاصة: هنا يستطيع حسابك المقترن في Discord فقط التحدث مع Mika. تُتجاهل قنوات الخادم والآخرون ما لم تشغّل «الخوادم والمجموعات». رمز البوت محفوظ بأمان على هاتفك.</string>
+    <string name="discord_footer">رسائل خاصة: هنا يستطيع حسابك المقترن في Discord فقط التحدث مع Galaxy. تُتجاهل قنوات الخادم والآخرون ما لم تشغّل «الخوادم والمجموعات». رمز البوت محفوظ بأمان على هاتفك.</string>
     <string name="discord_group_step1_title">1. أضف البوت إلى خادمك</string>
     <string name="discord_group_step1_sub">إن لم يكن هناك بعد، استخدم رابط «إضافة البوت» نفسه الذي استخدمته عند الإقران واختر ذلك الخادم.</string>
     <string name="discord_group_step2_title">2. اسمح له بالقراءة والكتابة في القناة</string>
     <string name="discord_group_step2_sub">معظم الخوادم تسمح بذلك مسبقًا؛ وإلا فغيّره من إعدادات القناة ← الأذونات.</string>
     <string name="discord_group_step3_title">3. اذكر البوت</string>
-    <string name="discord_group_step3_sub">في تلك القناة، اكتب @اسم_البوت وما تحتاجه. يرد Mika في القناة.</string>
+    <string name="discord_group_step3_sub">في تلك القناة، اكتب @اسم_البوت وما تحتاجه. يرد Galaxy في القناة.</string>
 </resources>

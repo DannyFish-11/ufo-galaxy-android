@@ -26,7 +26,7 @@
     <string name="voice_mic_unavailable">El micrófono no está disponible. Puede que otra app lo esté usando</string>
     <string name="voice_hold_to_talk">Mantén pulsado para hablar</string>
     <string name="voice_mic_blocked_title">El micrófono sigue sin estar disponible</string>
-    <string name="voice_mic_blocked_body">La grabación ya está permitida, pero Mika sigue sin poder grabar. Comprueba que el interruptor de acceso al micrófono de los Ajustes rápidos esté activado (Android 12 y posteriores) y que el micrófono de Mika no esté desactivado en el administrador de permisos del sistema. También puede que otra app esté usando el micrófono.</string>
+    <string name="voice_mic_blocked_body">La grabación ya está permitida, pero Galaxy sigue sin poder grabar. Comprueba que el interruptor de acceso al micrófono de los Ajustes rápidos esté activado (Android 12 y posteriores) y que el micrófono de Galaxy no esté desactivado en el administrador de permisos del sistema. También puede que otra app esté usando el micrófono.</string>
     <string name="voice_provider_failed">No se pudo convertir en texto: %1$s</string>
     <string name="voice_unavailable_title">La entrada de voz no está lista</string>
     <string name="voice_unavailable_no_engine">Este teléfono no tiene reconocimiento de voz integrado y no se ha elegido ningún modelo de voz a texto. Elige el modelo de voz de un proveedor en Ajustes › Modelo › Entrada de voz y funcionará.</string>
@@ -34,20 +34,20 @@
     <string name="voice_unavailable_system_silent">El reconocimiento de voz integrado del teléfono no respondió, así que no llegó ninguna palabra. Elige el modelo de voz de un proveedor en Ajustes › Modelo › Entrada de voz y funcionará.</string>
     <string name="voice_unavailable_system_failed">No se pudo iniciar el reconocimiento de voz integrado del teléfono. Inténtalo de nuevo o elige otro método de reconocimiento en Ajustes › Modelo › Entrada de voz.</string>
     <string name="voice_service_permission_title">El reconocimiento de voz del teléfono aún no puede grabar</string>
-    <string name="voice_service_permission_body">«%1$s» es la app que hace el reconocimiento de voz en este teléfono y aún no tiene permiso para grabar audio, así que no puede oírte. El permiso de micrófono de Mika está bien. Abre su página de permisos y activa el micrófono; después vuelve y mantén pulsado para hablar. También puedes elegir otro método de reconocimiento en Ajustes › Modelo › Entrada de voz.</string>
+    <string name="voice_service_permission_body">«%1$s» es la app que hace el reconocimiento de voz en este teléfono y aún no tiene permiso para grabar audio, así que no puede oírte. El permiso de micrófono de Galaxy está bien. Abre su página de permisos y activa el micrófono; después vuelve y mantén pulsado para hablar. También puedes elegir otro método de reconocimiento en Ajustes › Modelo › Entrada de voz.</string>
     <string name="voice_service_settings_failed">No se pudo abrir la página de ajustes de «%1$s». Búscala en la lista de apps del sistema y activa el micrófono.</string>
     <string name="voice_unavailable_provider_gone">Se eliminó el proveedor del modelo de voz elegido. Elige otro en Ajustes › Modelo › Entrada de voz.</string>
     <string name="voice_unavailable_off">Voz a texto está desactivado. Elige uno en Ajustes › Modelo › Entrada de voz.</string>
     <string name="voice_unavailable_pack_missing">Hay que descargar el paquete de voz. El paquete de voz sin conexión que elegiste no está en este teléfono; descárgalo en Ajustes › Modelo › Entrada de voz y funcionará enseguida, sin volver a elegirlo.</string>
     <string name="voice_unavailable_on_device_unsupported">Este dispositivo no admite el reconocimiento sin conexión. Elige otro método de reconocimiento en Ajustes › Modelo › Entrada de voz.</string>
     <string name="voice_go_pick">Elegir uno</string>
-    <string name="voice_permission_title">Mika necesita el micrófono</string>
-    <string name="voice_permission_body">Para oírte mientras mantienes pulsado para hablar, Mika necesita grabar audio. Se denegó antes, así que el teléfono no volverá a preguntar. Activa el micrófono en la página de permisos de Mika en los ajustes del sistema.</string>
+    <string name="voice_permission_title">Galaxy necesita el micrófono</string>
+    <string name="voice_permission_body">Para oírte mientras mantienes pulsado para hablar, Galaxy necesita grabar audio. Se denegó antes, así que el teléfono no volverá a preguntar. Activa el micrófono en la página de permisos de Galaxy en los ajustes del sistema.</string>
     <string name="voice_permission_open">Abrir ajustes</string>
     <!-- Floating capsule: long press to talk -->
     <string name="capsule_voice_talk">Hablar</string>
     <string name="capsule_voice_send">Enviar</string>
-    <string name="capsule_voice_answer_title">Respondiendo a Mika</string>
+    <string name="capsule_voice_answer_title">Respondiendo a Galaxy</string>
     <string name="capsule_voice_continue_title">Continuando “%1$s”</string>
     <string name="capsule_voice_cancel">Cancelar</string>
     <string name="capsule_voice_edit">Editar</string>
@@ -61,9 +61,9 @@
     <string name="capsule_voice_steered">Se lo dijiste a la tarea: %1$s</string>
     <string name="capsule_voice_answered">Respondido: %1$s</string>
     <string name="capsule_voice_sent">Enviado: %1$s</string>
-    <string name="capsule_voice_need_mic">Toca para permitir el micrófono en Mika</string>
+    <string name="capsule_voice_need_mic">Toca para permitir el micrófono en Galaxy</string>
     <string name="capsule_voice_not_ready">La entrada de voz no está lista · toca</string>
     <string name="capsule_voice_service_need_mic">El reconocimiento de voz aún no puede grabar · toca</string>
-    <string name="capsule_voice_open">Abrir Mika</string>
+    <string name="capsule_voice_open">Abrir Galaxy</string>
     <string name="voice_tts_shut_down">El proveedor ha retirado %1$s. La lectura en voz alta usa ahora la voz del sistema; elige otro modelo abajo si lo prefieres.</string>
 </resources>

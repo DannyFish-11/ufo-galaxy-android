@@ -1,5 +1,5 @@
 /*
- * Mika 小应用组件库第 1 版的样式（设计稿 §8.2）。
+ * Galaxy 小应用组件库第 1 版的样式（设计稿 §8.2）。
  * 颜色、字体、圆角读宿主注入在 :root 上的 --mika-bg/--mika-fg/--mika-accent/--mika-radius/--mika-font；
  * 没注入时用下面的缺省值，深浅色跟随 prefers-color-scheme。不加载任何网络字体、图片。
  * 组件内部只用 --mk-* 这一层，宿主的变量永远优先。页面基础样式用 :where()，页面自己的 CSS 一写就盖过。
@@ -332,7 +332,7 @@ button:disabled { cursor: default; opacity: 0.6; }
 .mk-run { min-height: 44px; }
 .mk-run-why { margin-left: 10px; font-size: 0.8125rem; opacity: 0.7; }
 
-/* 派 Mika 去办 */
+/* 派 Galaxy 去办 */
 .mk-ask {
   display: inline-flex;
   align-items: center;

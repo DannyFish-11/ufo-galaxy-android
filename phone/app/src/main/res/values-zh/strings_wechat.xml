@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="wechat_notif_title">微信已连接</string>
-    <string name="wechat_notif_body">私聊消息可以交给 Mika 执行任务</string>
+    <string name="wechat_notif_body">私聊消息可以交给 Galaxy 执行任务</string>
     <string name="wechat_turn_off">关闭</string>
     <string name="wechat_title">微信</string>
     <string name="wechat_status_disconnected">未连接</string>
@@ -12,11 +12,11 @@
     <string name="wechat_status_rebind">需重新绑定</string>
     <string name="wechat_status_waiting">等待扫码</string>
     <string name="wechat_status_preparing">正在准备</string>
-    <string name="wechat_state_disconnected_detail">绑定后，可以在微信里直接给 Mika 安排任务</string>
+    <string name="wechat_state_disconnected_detail">绑定后，可以在微信里直接给 Galaxy 安排任务</string>
     <string name="wechat_state_connecting_detail">正在连接微信…</string>
-    <string name="wechat_state_connected_detail">微信私聊已接入 Mika，可以在微信里安排任务</string>
+    <string name="wechat_state_connected_detail">微信私聊已接入 Galaxy，可以在微信里安排任务</string>
     <string name="wechat_state_paused_detail">已暂停接收微信新消息</string>
-    <string name="wechat_state_failed_detail">暂时无法接收新消息，Mika 会自动重试</string>
+    <string name="wechat_state_failed_detail">暂时无法接收新消息，Galaxy 会自动重试</string>
     <string name="wechat_state_rebind_detail">本次登录已失效，请重新扫码绑定</string>
     <string name="wechat_state_waiting_detail">请在微信中完成授权确认</string>
     <string name="wechat_state_preparing_detail">正在获取二维码…</string>
@@ -36,15 +36,15 @@
     <string name="wechat_rebind">重新绑定</string>
     <string name="wechat_unbind">解除绑定</string>
     <string name="wechat_unbind_title">解除微信绑定？</string>
-    <string name="wechat_unbind_body">Mika 将停止接收微信新消息，并删除保存在本机的绑定信息。</string>
+    <string name="wechat_unbind_body">Galaxy 将停止接收微信新消息，并删除保存在本机的绑定信息。</string>
     <string name="wechat_capabilities">首版能力</string>
     <string name="wechat_capability_text">私聊文字、图片与真实任务</string>
-    <string name="wechat_capability_replies">Mika 追问、任务结果与通知</string>
+    <string name="wechat_capability_replies">Galaxy 追问、任务结果与通知</string>
     <string name="wechat_capability_phone">付款确认与手机接管</string>
     <string name="wechat_capability_later">语音、文件、群聊、多账号</string>
     <string name="wechat_supported">支持</string>
     <string name="wechat_phone_only">手机</string>
     <string name="wechat_later">后续</string>
-    <string name="wechat_footer">Mika 不搭建中继服务器，但需要联网；消息仍经过微信后端，云模型按现有配置联网。Bot 凭证使用 Android 密钥库加密，只保存在本机。</string>
-    <string name="wechat_image_receive_failed">Mika 未能接收图片，这条消息没有交给任务处理。请检查网络后重新发送，每条消息最多 10 张图片，每张不超过 10 MiB。</string>
+    <string name="wechat_footer">Galaxy 不搭建中继服务器，但需要联网；消息仍经过微信后端，云模型按现有配置联网。Bot 凭证使用 Android 密钥库加密，只保存在本机。</string>
+    <string name="wechat_image_receive_failed">Galaxy 未能接收图片，这条消息没有交给任务处理。请检查网络后重新发送，每条消息最多 10 张图片，每张不超过 10 MiB。</string>
 </resources>

@@ -84,7 +84,7 @@
     <string name="timeline_exported">Đã lưu bản ghi sử dụng</string>
     <string name="timeline_export_failed">Không xuất được bản ghi sử dụng. Kiểm tra rằng bản ghi khả dụng và nơi đích ghi được.</string>
     <string name="timeline_export_run">Xuất bản ghi lần chạy này</string>
-    <string name="timeline_export_run_hint">Đóng gói các bước của lần chạy này (đã ẩn dữ liệu nhạy cảm), cảnh báo gần đây và bản ghi sự cố của Mika thành tệp zip để chia sẻ. Không bao gồm ảnh chụp màn hình.</string>
+    <string name="timeline_export_run_hint">Đóng gói các bước của lần chạy này (đã ẩn dữ liệu nhạy cảm), cảnh báo gần đây và bản ghi sự cố của Galaxy thành tệp zip để chia sẻ. Không bao gồm ảnh chụp màn hình.</string>
     <string name="timeline_export_run_failed">Không thể xuất bản ghi lần chạy này. Bản ghi có thể đã bị xóa.</string>
     <string name="timeline_running">Đang chạy</string>
     <string name="timeline_step_limit">Các bước</string>

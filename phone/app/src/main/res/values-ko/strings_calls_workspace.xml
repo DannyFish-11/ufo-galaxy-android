@@ -9,7 +9,7 @@
     <string name="calls_sim_ask_each_time">선호 SIM 없음</string>
     <string name="calls_task_back_to_edit">편집으로 돌아가기</string>
     <string name="calls_task_confirm_dial">확인 후 전화</string>
-    <string name="calls_task_confirm_note">Mika는 이 통화에만 요청을 사용합니다. 선택한 SIM으로 발신하며 통신사 및 실시간 음성 요금이 발생할 수 있습니다.</string>
+    <string name="calls_task_confirm_note">Galaxy는 이 통화에만 요청을 사용합니다. 선택한 SIM으로 발신하며 통신사 및 실시간 음성 요금이 발생할 수 있습니다.</string>
     <string name="calls_task_constraints">약속하면 안 되는 사항</string>
     <string name="calls_task_context">추가 배경</string>
     <string name="calls_task_goal">이번 전화의 목표는 무엇인가요? (필수)</string>
@@ -30,7 +30,7 @@
     <string name="calls_contacts_tab">연락처</string>
     <string name="calls_manual_tab">직접 입력</string>
     <string name="calls_contacts_search">이름 또는 번호 검색</string>
-    <string name="calls_contacts_permission">Mika에 연락처 읽기 권한을 허용하면 전화번호를 선택할 수 있습니다. 번호를 직접 입력할 수도 있습니다.</string>
+    <string name="calls_contacts_permission">Galaxy에 연락처 읽기 권한을 허용하면 전화번호를 선택할 수 있습니다. 번호를 직접 입력할 수도 있습니다.</string>
     <string name="calls_contacts_empty">선택할 수 있는 전화번호가 없습니다.</string>
     <string name="calls_contacts_failed">연락처를 불러오지 못했습니다.</string>
 </resources>

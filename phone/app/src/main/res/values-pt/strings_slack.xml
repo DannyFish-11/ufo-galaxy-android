@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Controle a Mika por DM privada do Slack via Socket Mode</string>
+    <string name="slack_entry_subtitle">Controle o Galaxy por DM privada do Slack via Socket Mode</string>
     <string name="slack_entry_unbound">Desconectado</string>
     <string name="slack_entry_paused">Pausado</string>
     <string name="slack_entry_connected">Conectado</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">Abrir DM do bot</string>
     <string name="slack_waiting_pair">Aguardando sua DM de pareamento…</string>
     <string name="slack_change_tokens">Usar outros tokens</string>
-    <string name="slack_pair_confirmed_reply">Pareado com a Mika! Agora você pode enviar tarefas e imagens nesta DM do Slack.</string>
+    <string name="slack_pair_confirmed_reply">Pareado com o Galaxy! Agora você pode enviar tarefas e imagens nesta DM do Slack.</string>
     <string name="slack_pair_success">App do Slack pareado</string>
     <string name="slack_status_connected">Conectado</string>
     <string name="slack_status_connected_detail">Ouvindo suas DMs privadas em %1$s.</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">Ações</string>
     <string name="slack_send_test">Enviar mensagem de teste</string>
     <string name="slack_sending_test">Enviando teste…</string>
-    <string name="slack_test_message">Olá da Mika! Seu canal do Slack está conectado e pronto.</string>
+    <string name="slack_test_message">Olá do Galaxy! Seu canal do Slack está conectado e pronto.</string>
     <string name="slack_test_sent">Mensagem de teste enviada</string>
     <string name="slack_test_failed">Falha ao enviar mensagem de teste</string>
     <string name="slack_unbind">Desvincular app do Slack</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">Tokens do App e Bot</string>
     <string name="slack_pair_step1_title">1. Copie o código</string>
     <string name="slack_pair_step2_title">2. Abra a DM no Slack e envie</string>
-    <string name="slack_pair_step2_sub">Copia o código ao abrir. Cole e envie na DM do seu app Mika.</string>
+    <string name="slack_pair_step2_sub">Copia o código ao abrir. Cole e envie na DM do seu app Galaxy.</string>
     <string name="slack_open_dm_short">Abrir DM</string>
     <string name="slack_cap_text">Mensagens de texto e respostas</string>
     <string name="slack_cap_images">Imagens e arquivos</string>
     <string name="slack_cap_long_replies">Respostas longas (divisão auto)</string>
     <string name="slack_cap_phone">Tarefas remotas no celular</string>
     <string name="slack_supported">Compatível</string>
-    <string name="slack_footer">DMs privadas: aqui só sua conta pareada do Slack pode falar com a Mika. Canais do workspace e outras pessoas são ignorados, a menos que você ligue Servidores e grupos. Seus tokens ficam salvos com segurança no celular.</string>
+    <string name="slack_footer">DMs privadas: aqui só sua conta pareada do Slack pode falar com o Galaxy. Canais do workspace e outras pessoas são ignorados, a menos que você ligue Servidores e grupos. Seus tokens ficam salvos com segurança no celular.</string>
     <string name="slack_group_step1_title">1. Deixe o app receber menções</string>
-    <string name="slack_group_step1_sub">Apps criados com a configuração do Mika não precisam de mudanças; para um app antigo, veja Detalhes.</string>
+    <string name="slack_group_step1_sub">Apps criados com a configuração do Galaxy não precisam de mudanças; para um app antigo, veja Detalhes.</string>
     <string name="slack_group_old_app">Para um app antigo receber @menções: adicione app_mentions:read em OAuth &amp; Permissions e app_mention em Event Subscriptions, depois toque em Reinstall to Workspace.</string>
     <string name="slack_group_step2_title">2. Convide o app para o canal</string>
-    <string name="slack_group_step2_sub">No canal, envie /invite @Mika (com o nome do seu app).</string>
+    <string name="slack_group_step2_sub">No canal, envie /invite @Galaxy (com o nome do seu app).</string>
     <string name="slack_group_step3_title">3. Mencione o app</string>
-    <string name="slack_group_step3_sub">Escreva @Mika e o que precisa. A Mika responde em uma conversa abaixo da sua mensagem.</string>
+    <string name="slack_group_step3_sub">Escreva @Galaxy e o que precisa. O Galaxy responde em uma conversa abaixo da sua mensagem.</string>
 </resources>

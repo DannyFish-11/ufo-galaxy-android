@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="web_search_title">بحث الويب</string>
-    <string name="web_search_sub">يتيح لـ Mika البحث على الإنترنت</string>
+    <string name="web_search_sub">يتيح لـ Galaxy البحث على الإنترنت</string>
     <string name="web_search_sub_google">البحث المدمج في نموذج Gemini الرئيسي</string>
     <string name="web_search_sub_you">100 بحث مجاني يوميًا بدون مفتاح</string>
     <string name="web_search_sub_key">يتطلب مفتاح API</string>

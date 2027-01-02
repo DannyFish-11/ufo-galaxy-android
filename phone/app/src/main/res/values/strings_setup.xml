@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Hi, I’m Mika</string>
+    <string name="welcome_title">Hi, I’m Galaxy</string>
     <string name="welcome_lead">Your personal assistant on your phone.\nTell me what to do and I’ll get it done in the background.</string>
     <string name="welcome_note">You can start right away. A model, your computer and phone control can all be set up now or later.</string>
     <string name="welcome_start">Get started</string>
@@ -16,7 +16,7 @@
     <string name="hide">Hide</string>
     <string name="show">Show</string>
     <string name="model_setup_title">Set up a model</string>
-    <string name="model_setup_lead">Mika thinks with your own model service. Connect a provider first; once it\'s connected, the main model is picked for you.</string>
+    <string name="model_setup_lead">Galaxy thinks with your own model service. Connect a provider first; once it\'s connected, the main model is picked for you.</string>
     <string name="model_setup_optional">Optional. You can skip this and set it up later in Settings. For stronger results, connect a model provider of your own; the main model is then picked for you.</string>
     <string name="model_setup_onboarding_note">Only the main model is required; the vision model can wait.</string>
     <string name="model_kind">API type</string>
@@ -74,7 +74,7 @@
     <string name="model_example_compat">e.g. deepseek-chat</string>
     <string name="model_example_grok">e.g. grok-4</string>
     <string name="model_probe_not_found">Model “%1$s” doesn’t exist. Enter the full model ID from the provider’s docs (%2$s).</string>
-    <string name="model_probe_no_tools_pick">%1$s didn’t call the tool. Mika needs a model that can call tools to get things done; pick another main model.</string>
+    <string name="model_probe_no_tools_pick">%1$s didn’t call the tool. Galaxy needs a model that can call tools to get things done; pick another main model.</string>
     <string name="model_preset_match">This is %1$s’s official address. Its preset fills in the address and interface type for you.</string>
     <string name="model_preset_kind_mismatch">The interface type doesn’t match either: %1$s uses the %2$s interface, but %3$s is selected.</string>
     <string name="model_use_preset">Use the %1$s preset</string>
@@ -91,7 +91,7 @@
     <string name="model_fallback_backup_badge">Backup #%1$d</string>
     <string name="model_fallback_add_first">Add Backup Model</string>
     <string name="model_fallback_add_another">Add Another Backup Model (%1$d/%2$d)</string>
-    <string name="model_fallback_footer_note">If %1$s hits rate limits or quota, Mika automatically switches down the chain in order so tasks finish without interruption.</string>
+    <string name="model_fallback_footer_note">If %1$s hits rate limits or quota, Galaxy automatically switches down the chain in order so tasks finish without interruption.</string>
     <string name="model_fallback_collapse_hint">Active cascade · Tap to collapse</string>
     <string name="model_keys_title">API Keys</string>
     <string name="model_keys_pool_one">API Key Pool · 1 key</string>

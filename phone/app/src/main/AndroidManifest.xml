@@ -232,6 +232,15 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay" />
 
+        <!-- 电脑要手机上的一个文件:点通知打开系统的选文件界面。转屏不重建,选好的结果回得来 -->
+        <activity
+            android:name=".crossdevice.SendFileActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- App 里的文件查看页(网页、Markdown、PDF、图片、文本);页内查找时输入法调窗口高度 -->
         <activity
             android:name=".ui.viewer.FileViewerActivity"

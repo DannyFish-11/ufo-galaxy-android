@@ -45,7 +45,7 @@ class TelegramStoreAndChannelTest {
         botToken = "123456:ABCdefGHIjklMNOpqrsTUVwxyz",
         botId = 123456L,
         botUsername = "mika_test_bot",
-        botName = "Mika",
+        botName = "Galaxy",
         ownerUserId = 777L,
         ownerChatId = 777L,
         ownerUsername = "owner",
@@ -177,8 +177,8 @@ class TelegramStoreAndChannelTest {
 
         // 同一对话里两件任务先后登记,各有一条占位
         server.enqueue(sent(101)); server.enqueue(sent(102))
-        channel.send(peer, Delivery.Notice(RunDeliveryIds.accepted("run-1"), peer.threadId, "Mika is thinking…"))
-        channel.send(peer, Delivery.Notice(RunDeliveryIds.accepted("run-2"), peer.threadId, "Mika is thinking…"))
+        channel.send(peer, Delivery.Notice(RunDeliveryIds.accepted("run-1"), peer.threadId, "Galaxy is thinking…"))
+        channel.send(peer, Delivery.Notice(RunDeliveryIds.accepted("run-2"), peer.threadId, "Galaxy is thinking…"))
         server.takeRequest(); server.takeRequest()
 
         // 第一件的结果:新发一条,再删第一件自己的占位(101),不是后登记的 102

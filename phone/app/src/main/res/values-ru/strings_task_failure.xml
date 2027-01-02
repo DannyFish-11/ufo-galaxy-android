@@ -9,7 +9,7 @@
     <string name="task_fail_model_exception">Ошибка вызова модели: %1$s</string>
     <string name="task_fail_guard_stop">Безопасная остановка (%1$s): %2$s.</string>
     <string name="task_fail_guard_circling">снова и снова возвращался на одни и те же экраны без продвижения</string>
-    <string name="task_fail_guard_unresponsive">элементы этого экрана не читаются, а нажатия и свайпы не действуют; возможно, приложение не реагирует на автоматизацию Mika</string>
+    <string name="task_fail_guard_unresponsive">элементы этого экрана не читаются, а нажатия и свайпы не действуют; возможно, приложение не реагирует на автоматизацию Galaxy</string>
     <string name="task_fail_guard_no_progress">экран не изменился после нескольких действий</string>
     <string name="task_fail_guard_read_loop">страница не меняется, и повторное чтение не находит нужного</string>
     <string name="task_fail_guard_failures">действия несколько раз подряд завершились ошибкой</string>
@@ -26,7 +26,7 @@
     <string name="task_fail_not_found_named">У этого провайдера нет модели «%1$s». %2$s</string>
     <string name="task_fail_current_model">текущая модель</string>
     <string name="task_fail_not_available">В этом аккаунте модель «%1$s» не подключена или нет к ней доступа. Выберите другую модель в разделе Настройки › Модель или подключите её в консоли провайдера.</string>
-    <string name="task_fail_tools_unsupported">Модель «%1$s» не поддерживает вызов инструментов, а Mika работает через инструменты. Выберите в разделе Настройки › Модель модель, умеющую вызывать инструменты.</string>
+    <string name="task_fail_tools_unsupported">Модель «%1$s» не поддерживает вызов инструментов, а Galaxy работает через инструменты. Выберите в разделе Настройки › Модель модель, умеющую вызывать инструменты.</string>
     <string name="task_fail_context_too_long">Разговор превышает длину контекста модели. Используйте модель с более длинным контекстом или разбейте задачу на части.</string>
     <string name="task_fail_content_refused">Модель отказалась обрабатывать это содержимое. Измените описание задачи или попробуйте другую модель.</string>
     <string name="task_fail_effort_rejected">Модель не принимает выбранный уровень рассуждения. Сервер ответил: %1$s. В разделе Настройки › Модель установите уровень по умолчанию или поддерживаемый сервером.</string>

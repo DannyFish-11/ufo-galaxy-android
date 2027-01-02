@@ -128,7 +128,7 @@ class LocalMiniAppPort(
      * 页面发起的要用户刚点过页面（[PageCaller.takeTouch]）：模板参数先查好，参数不对不用掉这一下点按。
      */
     private suspend fun ask(id: String, d: ActionResult.Deferred, allowAsk: Boolean, page: PageCaller?): ActionResult {
-        if (!allowAsk) return ActionResult.Rejected("ask_from_mika", "you are Mika; do the task yourself")
+        if (!allowAsk) return ActionResult.Rejected("ask_from_mika", "you are Galaxy; do the task yourself")
         val goal = fill(PageValues.plain(d.decl.goal.orEmpty()), d, PageValues::mark)
         if (page != null && !page.takeTouch()) {
             return ActionResult.Rejected("needs_gesture", "ask_mika runs only right after the user taps the page; call it from a button (mika-ask)")

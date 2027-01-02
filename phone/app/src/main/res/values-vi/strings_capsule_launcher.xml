@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">Mở lối tắt</string>
     <string name="capsule_arc_new_chat">Cuộc trò chuyện mới</string>
     <string name="capsule_arc_voice_call">Gọi thoại</string>
-    <string name="capsule_arc_teach">Dạy Mika</string>
-    <string name="capsule_arc_open_mika">Mở Mika</string>
+    <string name="capsule_arc_teach">Dạy Galaxy</string>
+    <string name="capsule_arc_open_mika">Mở Galaxy</string>
     <string name="capsule_arc_progress">Xem tiến độ · %1$s</string>
     <string name="capsule_arc_result">Xem kết quả · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">Xem tiến độ</string>
@@ -20,14 +20,14 @@
     <string name="capsule_arc_saved_send">Gửi ngay</string>
     <string name="capsule_arc_saved_fill">Điền rồi gửi</string>
     <string name="capsule_arc_saved_empty">Chưa có tác vụ đã lưu</string>
-    <string name="capsule_arc_saved_add">Thêm trong Mika</string>
+    <string name="capsule_arc_saved_add">Thêm trong Galaxy</string>
     <string name="capsule_arc_talk_foot">Tự gửi khi bạn nói xong · chạm vào viên nang để gửi ngay</string>
     <string name="capsule_entries_title">Lối tắt viên nang</string>
     <string name="capsule_entries_auto">Tự xuất hiện</string>
     <string name="capsule_entries_status">Xem tiến độ / Xem kết quả</string>
     <string name="capsule_entries_status_detail">Ở trên cùng khi có tác vụ đang chạy hoặc vừa xong</string>
     <string name="capsule_entries_hide_detail">Luôn ở dưới cùng</string>
-    <string name="capsule_entries_auto_foot">Mika tự đặt hai mục này. Không thể thay hoặc xóa.</string>
+    <string name="capsule_entries_auto_foot">Galaxy tự đặt hai mục này. Không thể thay hoặc xóa.</string>
     <string name="capsule_entries_fixed">Bốn lối tắt của bạn</string>
     <string name="capsule_entries_fixed_foot">Chạm vào một hàng để thay bằng lối tắt khác. Kéo tay cầm để sắp xếp lại.</string>
     <string name="capsule_entries_swap">Thay “%1$s” bằng</string>

@@ -39,7 +39,7 @@
     <string name="telegram_open_in_telegram">Open in Telegram</string>
     <string name="telegram_copy_pair_link">Copy link</string>
     <string name="telegram_pair_failed">Pairing failed or timed out. Please try again.</string>
-    <string name="telegram_pair_welcome">Connected to Mika! Send any task, question, or image here.</string>
+    <string name="telegram_pair_welcome">Connected to Galaxy! Send any task, question, or image here.</string>
 
     <string name="telegram_connection">Connection</string>
     <string name="telegram_receive">Receive Telegram messages</string>
@@ -47,7 +47,7 @@
     <string name="telegram_owner_label">Paired owner</string>
     <string name="telegram_test_send">Send test</string>
     <string name="telegram_open_bot_chat">Open chat</string>
-    <string name="telegram_test_message">Hello from Mika! Telegram delivery is working.</string>
+    <string name="telegram_test_message">Hello from Galaxy! Telegram delivery is working.</string>
     <string name="telegram_test_ok">Test message sent to Telegram</string>
     <string name="telegram_unbind">Unbind bot</string>
     <string name="telegram_unbind_confirm">Remove the saved bot token and unpair your Telegram account? You can re-pair anytime.</string>
@@ -59,9 +59,9 @@
     <string name="telegram_cap_images">Send &amp; receive images</string>
     <string name="telegram_cap_long_replies">Auto-split long replies (4096+ chars)</string>
     <string name="telegram_cap_phone">Remote phone tasks</string>
-    <string name="telegram_footer">Private chats: only your paired Telegram account can talk to Mika here. Group chats and other people are ignored unless you turn on Servers &amp; groups.</string>
+    <string name="telegram_footer">Private chats: only your paired Telegram account can talk to Galaxy here. Group chats and other people are ignored unless you turn on Servers &amp; groups.</string>
 
-    <string name="telegram_notif_title">Mika Telegram active</string>
+    <string name="telegram_notif_title">Galaxy Telegram active</string>
     <string name="telegram_notif_body">Listening for private commands from your paired Telegram account</string>
     <string name="telegram_turn_off">Turn off</string>
     <string name="telegram_image_receive_failed">The images could not be received. No task was started. Please resend fewer or smaller images.</string>

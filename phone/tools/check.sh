@@ -16,6 +16,7 @@ cli() {
   ./gradlew :core:cliTest -PmikaPython="$PY" --stacktrace
   "$PY" -m unittest discover -s tools/i18n -v
   "$PY" tools/i18n/translations.py check
+  "$PY" tools/brand_name.py check
   "$PY" -m unittest discover -s tools -p 'test_pull_logs.py' -v
   "$PY" -m unittest discover -s tools/voice-models -v
   "$PY" -m unittest discover -s plugins -p 'test_*.py' -v

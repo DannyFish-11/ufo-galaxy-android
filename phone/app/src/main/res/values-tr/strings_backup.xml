@@ -12,7 +12,7 @@
     <string name="backup_export_failed">Yedek kaydedilemedi.</string>
     <string name="backup_export_too_large">Yedek %1$d MB sınırını aştığı için kaydedilmedi. Artık ihtiyacınız olmayan sohbetleri veya mini uygulamaları silip yeniden deneyin.</string>
     <string name="backup_import_failed">Bu yedek içe aktarılamadı.</string>
-    <string name="backup_from_newer_app">Bu yedek Mika\'nın daha yeni bir sürümünden geliyor. İçe aktarmadan önce Mika\'yı güncelleyin.</string>
+    <string name="backup_from_newer_app">Bu yedek Galaxy\'nin daha yeni bir sürümünden geliyor. İçe aktarmadan önce Galaxy\'yi güncelleyin.</string>
     <string name="backup_import_too_large">Bu yedek %1$d MB sınırını aştığı için içe aktarılamıyor.</string>
     <string name="backup_import_confirm_title">Mevcut veriler değiştirilsin mi?</string>
     <string name="backup_import_confirm_body">İçe aktarma, bu cihazdaki mevcut verileri yedeğin içeriğiyle değiştirir.</string>
@@ -22,8 +22,8 @@
     <string name="backup_overwrite">İçe aktar ve üzerine yaz</string>
     <string name="backup_imported_title">Yedek geri yüklendi</string>
     <string name="backup_imported_body">%1$d dosya geri yüklendi.</string>
-    <string name="backup_after_import_body">Mika\'yı yeniden açın, kablosuz hata ayıklamayı yeniden eşleyin, erişilebilirliği tekrar açın ve son olarak yedek ZIP\'i silin.</string>
-    <string name="backup_close_app">Mika\'yı kapat</string>
+    <string name="backup_after_import_body">Galaxy\'yi yeniden açın, kablosuz hata ayıklamayı yeniden eşleyin, erişilebilirliği tekrar açın ve son olarak yedek ZIP\'i silin.</string>
+    <string name="backup_close_app">Galaxy\'yi kapat</string>
     <string name="backup_restart_note">Kaldırmadan önce dışa aktarın: API anahtarlarını ve kanal hesaplarını yalnızca bu kurulum açabilir.</string>
     <string name="storage_label">Depolama</string>
     <string name="storage_measuring">Hesaplanıyor…</string>
@@ -41,5 +41,5 @@
     <string name="storage_clear_screens_title">Tüm çalıştırma ekran görüntüleri silinsin mi?</string>
     <string name="storage_clear_screens_body">Çalıştırma kayıtlarında saklanan ekranlar silinir. Olaylar ve özetler kalır.</string>
     <string name="storage_clear_web_title">Web verileri temizlensin mi?</string>
-    <string name="storage_clear_web_body">Çerezleri, site verilerini ve önbelleği temizler. Mika\'nın görevlerde kullandıkları dahil tüm sitelerden çıkış yaparsınız.</string>
+    <string name="storage_clear_web_body">Çerezleri, site verilerini ve önbelleği temizler. Galaxy\'nin görevlerde kullandıkları dahil tüm sitelerden çıkış yaparsınız.</string>
 </resources>

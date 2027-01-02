@@ -38,6 +38,9 @@
     <string name="cross_device_turn_off">Tắt</string>
     <string name="cross_device_from_computer">Từ máy tính của bạn</string>
     <string name="cross_device_file_arrived">Tệp từ máy tính của bạn</string>
+    <string name="cross_device_file_wanted">Máy tính của bạn cần một tệp</string>
+    <string name="cross_device_file_wanted_hint">Nhấn để chọn. Tệp sẽ được gửi thẳng đến máy tính.</string>
+    <string name="cross_device_file_sending">Đang gửi đến máy tính</string>
     <string name="cross_device_answer">Trả lời</string>
     <string name="cross_device_offline">Không kết nối được máy tính và điện thoại này chưa thiết lập mô hình riêng.</string>
     <string name="cross_device_files_failed">Ảnh hoặc tệp chưa đến được máy tính. Hãy gửi lại.</string>

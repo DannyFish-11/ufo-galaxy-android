@@ -8,7 +8,7 @@
     <string name="memory_preferences">Preferências</string>
     <string name="memory_procedures">Como fazer</string>
     <string name="search">Pesquisar</string>
-    <string name="memory_unreadable">Não foi possível ler a memória anterior; ela foi separada e o Mika começa do zero.</string>
+    <string name="memory_unreadable">Não foi possível ler a memória anterior; ela foi separada e o Galaxy começa do zero.</string>
     <string name="memory_memory">Memória</string>
     <string name="memory_skills">Habilidades</string>
     <string name="memory_empty">Nada guardado ainda</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">Precisa de uma descrição de uma linha</string>
     <string name="skill_missing_section">Precisa de cinco seções: entrada, passos, armadilhas comuns, o que conta como concluído e quando parar e passar para você</string>
     <string name="skill_too_long">A habilidade é longa demais; no máximo 4000 caracteres</string>
-    <string name="skill_unknown_tool">Ela cita ferramentas que o Mika não tem</string>
+    <string name="skill_unknown_tool">Ela cita ferramentas que o Galaxy não tem</string>
     <string name="memory_manual">Escrita por você</string>
     <string name="date_pattern_md">d MMM</string>
     <string name="memory_said_via">Você disse em %1$s por %2$s: “%3$s”</string>
     <string name="memory_said">Você disse em %1$s: “%2$s”</string>
-    <string name="memory_inferred">Conclusão do Mika em %1$s, a seu pedido: “%2$s”</string>
+    <string name="memory_inferred">Conclusão do Galaxy em %1$s, a seu pedido: “%2$s”</string>
     <string name="verify_returned">Devolvida pela verificação</string>
     <string name="skills_hide_full">Ocultar texto completo</string>
     <string name="skills_view_full">Ver texto completo</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">Importada</string>
     <string name="skill_builtin_name">Já existe uma habilidade integrada com esse nome. Mude o nome e tente de novo.</string>
     <string name="skill_draft_pending">Já há um rascunho com esse nome esperando revisão. Resolva esse primeiro.</string>
-    <string name="skills_teach_sub">Faça uma vez no celular e o Mika aprende como habilidade</string>
+    <string name="skills_teach_sub">Faça uma vez no celular e o Galaxy aprende como habilidade</string>
 </resources>

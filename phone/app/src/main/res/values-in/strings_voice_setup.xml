@@ -22,7 +22,7 @@
     <string name="voice_try_stt">Ucapkan satu kalimat</string>
     <string name="voice_try_tts">Dengarkan</string>
     <string name="voice_try_realtime">Hubungkan</string>
-    <string name="voice_try_sample">Halo, saya Mika. Ini tes suara.</string>
+    <string name="voice_try_sample">Halo, saya Galaxy. Ini tes suara.</string>
     <string name="voice_choices_label">Pilih</string>
     <string name="voice_more_label">Opsi lainnya</string>
     <string name="voice_more_services">Hubungkan layanan suara lain</string>
@@ -31,7 +31,7 @@
     <string name="voice_voice_default">Default</string>
     <string name="voice_tts_engine">Mesin TTS</string>
     <string name="voice_engine_default">Default sistem</string>
-    <string name="realtime_lead">Bicara dengan Mika dan sela kapan saja. Panggilan telepon AI memakai pilihan yang sama kecuali memilih sendiri.</string>
+    <string name="realtime_lead">Bicara dengan Galaxy dan sela kapan saja. Panggilan telepon AI memakai pilihan yang sama kecuali memilih sendiri.</string>
     <string name="realtime_empty">Belum ada model panggilan suara</string>
     <string name="realtime_empty_note">Pilih satu di bawah, atau hubungkan layanan suara yang mendukung panggilan.</string>
     <string name="realtime_also_used">Juga memakai pilihan ini</string>
@@ -78,12 +78,12 @@
     <string name="calls_voice_title">Suara panggilan</string>
     <string name="calls_voice_shared_note">Suara ini dipakai bersama dengan panggilan suara di chat.</string>
     <string name="calls_audio_title">Audio panggilan telepon</string>
-    <string name="calls_audio_lead">Cara Mika mendengar dan berbicara saat panggilan telepon. Tiap ponsel berbeda, jadi pilih jalur yang berfungsi di ponsel ini.</string>
-    <string name="calls_audio_direct_note">Mika memutar dan merekam audio panggilan secara langsung. Berfungsi di sebagian besar ponsel.</string>
-    <string name="calls_audio_redirect_note">Mengalirkan audio panggilan lewat speaker dan mikrofon. Coba ini jika lawan bicara tidak mendengar Mika.</string>
+    <string name="calls_audio_lead">Cara Galaxy mendengar dan berbicara saat panggilan telepon. Tiap ponsel berbeda, jadi pilih jalur yang berfungsi di ponsel ini.</string>
+    <string name="calls_audio_direct_note">Galaxy memutar dan merekam audio panggilan secara langsung. Berfungsi di sebagian besar ponsel.</string>
+    <string name="calls_audio_redirect_note">Mengalirkan audio panggilan lewat speaker dan mikrofon. Coba ini jika lawan bicara tidak mendengar Galaxy.</string>
     <string name="voice_audition">Dengarkan %1$s</string>
-    <string name="voice_fallback_footer_stt">Jika input suara dibatasi, layanan kelebihan beban, atau tidak menjawab tepat waktu, Mika mengirim rekaman yang sama ke model berikutnya secara berurutan. Hanya model yang mentranskripsi setelah Anda selesai bicara yang bisa menjadi cadangan.</string>
-    <string name="voice_fallback_footer_tts">Jika bacakan dibatasi, layanan kelebihan beban, atau tidak menjawab tepat waktu, Mika mencoba model berikutnya secara berurutan sebelum pemutaran dimulai. Cadangan memakai suara bawaannya sendiri.</string>
+    <string name="voice_fallback_footer_stt">Jika input suara dibatasi, layanan kelebihan beban, atau tidak menjawab tepat waktu, Galaxy mengirim rekaman yang sama ke model berikutnya secara berurutan. Hanya model yang mentranskripsi setelah Anda selesai bicara yang bisa menjadi cadangan.</string>
+    <string name="voice_fallback_footer_tts">Jika bacakan dibatasi, layanan kelebihan beban, atau tidak menjawab tepat waktu, Galaxy mencoba model berikutnya secara berurutan sebelum pemutaran dimulai. Cadangan memakai suara bawaannya sendiri.</string>
     <string name="voice_fallback_pick_title">Cadangan untuk %1$s</string>
     <string name="voice_fallback_none">Belum ada model lain yang bisa menjadi cadangan</string>
     <string name="voice_fallback_pick_option">%1$s · %2$s</string>

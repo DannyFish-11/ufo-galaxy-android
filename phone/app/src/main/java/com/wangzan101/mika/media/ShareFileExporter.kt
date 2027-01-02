@@ -69,7 +69,7 @@ class ShareFileExporter(private val context: Context) {
     private fun extensionOf(mime: String): String = shareExtension(mime)
 
     private companion object {
-        const val DIRECTORY = "Download/Mika/share"
+        const val DIRECTORY = "Download/Galaxy/share"
     }
 }
 

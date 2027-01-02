@@ -165,7 +165,7 @@ class McpRpc(
         } catch (e: RemoteToolError) {
             return Call.Done(toolResult(McpToolOutput(null, e.message ?: "error"), isError = true))
         } catch (e: Exception) {
-            return Call.Done(toolResult(McpToolOutput(null, "Mika could not do that: ${e.message ?: e::class.simpleName}"), isError = true))
+            return Call.Done(toolResult(McpToolOutput(null, "Galaxy could not do that: ${e.message ?: e::class.simpleName}"), isError = true))
         }
         return Call.Done(toolResult(out, isError = false))
     }
@@ -180,7 +180,7 @@ class McpRpc(
     }
 
     private fun capabilities() = buildJsonObject { putJsonObject("tools") { put("listChanged", false) } }
-    private fun serverInfo() = buildJsonObject { put("name", "mika"); put("title", "Mika"); put("version", serverVersion) }
+    private fun serverInfo() = buildJsonObject { put("name", "mika"); put("title", "Galaxy"); put("version", serverVersion) }
 
     private fun clientName(info: JsonElement?): String? =
         ((info as? JsonObject)?.get("name") as? JsonPrimitive)?.contentOrNull?.take(64)
@@ -292,7 +292,7 @@ object McpEndpoint : ProtocolEndpoint {
 
 /** 手机没接前台时:协议照常应答,没有工具。 */
 private object NoTools : McpTools {
-    override val instructions = "Mika on this phone cannot take messages right now. Ask the user to open Mika on the phone."
+    override val instructions = "Galaxy on this phone cannot take messages right now. Ask the user to open Galaxy on the phone."
     override fun definitions() = JsonArray(emptyList())
     override fun has(name: String) = false
     override suspend fun call(name: String, args: JsonObject, client: String?): McpToolOutput = throw RemoteToolError("Unknown tool: $name")

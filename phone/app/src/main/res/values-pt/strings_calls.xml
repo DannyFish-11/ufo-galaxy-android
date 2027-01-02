@@ -59,7 +59,7 @@
     <string name="calls_no_transcript">Nenhuma transcrição foi salva para esta chamada.</string>
     <string name="calls_only_list">Apenas números da lista</string>
     <string name="calls_original_transcript">Transcrição da chamada</string>
-    <string name="calls_setup_shell">Conecte primeiro o assistente integrado do Mika.</string>
+    <string name="calls_setup_shell">Conecte primeiro o assistente integrado do Galaxy.</string>
     <string name="calls_sim_preferred">SIM preferido: %1$s</string>
     <string name="calls_sim_unavailable">SIM preferido indisponível. Escolha outro.</string>
     <string name="calls_system_active">Chamada em andamento no app Telefone</string>
@@ -111,7 +111,7 @@
     <string name="calls_notification_connected">IA ligada. Pode falar pessoalmente a qualquer momento.</string>
     <string name="calls_only_types">Apenas tipos de chamada selecionados</string>
     <string name="calls_pick_types">Selecione pelo menos um tipo de chamada</string>
-    <string name="calls_type_note">O Mika usa a acessibilidade para comparar a etiqueta e o número da aplicação de telefone com a chamada recebida. Se não conseguir confirmar, pode atender pessoalmente.</string>
+    <string name="calls_type_note">O Galaxy usa a acessibilidade para comparar a etiqueta e o número da aplicação de telefone com a chamada recebida. Se não conseguir confirmar, pode atender pessoalmente.</string>
     <string name="calls_type_accessibility">Abrir definições de acessibilidade</string>
     <string name="calls_type_takeout">Entrega de refeições</string>
     <string name="calls_type_parcel">Encomendas</string>
@@ -125,18 +125,18 @@
     <string name="calls_type_business">Empresas e apoio ao cliente</string>
     <string name="calls_type_transport">Táxis e transporte por aplicação</string>
     <string name="calls_only_strangers">Apenas números fora dos contatos</string>
-    <string name="calls_strangers_note">Permita que o Mika leia seus contatos. A IA só atende se confirmar que o número não está salvo. Números ocultos ou que não puderem ser verificados ficam para você atender.</string>
+    <string name="calls_strangers_note">Permita que o Galaxy leia seus contatos. A IA só atende se confirmar que o número não está salvo. Números ocultos ou que não puderem ser verificados ficam para você atender.</string>
     <string name="calls_show_dialpad">Mostrar teclado de chamadas</string>
     <string name="calls_hide_dialpad">Ocultar teclado de chamadas</string>
     <string name="calls_delete_digit">Apagar</string>
     <string name="calls_clear_draft">Limpar rascunho</string>
     <string name="calls_reset_history_filters">Redefinir filtros</string>
-    <string name="calls_default_greeting">Olá, sou a Mika, assistente telefônica de IA. Gostaria que eu desse algum recado?</string>
-    <string name="calls_task_greeting">Olá, sou a Mika, assistente telefônica de IA. Agora é um bom momento para conversar?</string>
+    <string name="calls_default_greeting">Olá, sou o Galaxy, assistente telefônica de IA. Gostaria que eu desse algum recado?</string>
+    <string name="calls_task_greeting">Olá, sou o Galaxy, assistente telefônica de IA. Agora é um bom momento para conversar?</string>
     <string name="calls_closing_line">Nosso tempo está quase acabando, vamos encerrar por aqui. Tchau.</string>
     <string name="calls_audio_probe_ready">O caminho de áudio está pronto</string>
     <string name="calls_audio_probe_unavailable">O assistente integrado não conseguiu detectar o áudio da chamada</string>
-    <string name="calls_audio_needs_shell">O áudio de chamadas precisa rodar como shell, mas o assistente está rodando como root. Inicie o Shizuku pela depuração sem fio em vez de root, ou no Mika mude Conexão para Depuração sem fio.</string>
+    <string name="calls_audio_needs_shell">O áudio de chamadas precisa rodar como shell, mas o assistente está rodando como root. Inicie o Shizuku pela depuração sem fio em vez de root, ou no Galaxy mude Conexão para Depuração sem fio.</string>
     <string name="calls_history_summary_updated">Resumo atualizado</string>
     <string name="calls_voice_briefing_left_foreground">Saiu do primeiro plano, chamada não realizada</string>
     <string name="calls_voice_briefing_greeting">Diga para que é esta ligação, estou ouvindo.</string>
@@ -157,9 +157,9 @@
     <string name="calls_audio_conflict_hint_xiaomi">Em telefones Xiaomi, Redmi e POCO: nas configurações do app Telefone, desative a gravação automática de chamadas e o assistente de chamadas com IA (chamadas Xiao Ai).</string>
     <string name="calls_voice_openai_key">Chave de API da OpenAI</string>
     <string name="calls_audio_check_title">Os dois lados se ouviram?</string>
-    <string name="calls_audio_check_text">Nessa ligação com IA, a Mika e a outra pessoa se ouviram? O registro da ligação mostra o que foi ouvido.</string>
+    <string name="calls_audio_check_text">Nessa ligação com IA, o Galaxy e a outra pessoa se ouviram? O registro da ligação mostra o que foi ouvido.</string>
     <string name="calls_audio_check_ok">Sim</string>
     <string name="calls_audio_check_bad">Não</string>
     <string name="calls_audio_check_off">O atendimento automático foi desativado. Tente outra opção em “%1$s” e ative de novo.</string>
-    <string name="calls_audio_check_note">Depois da primeira ligação com IA, a Mika pergunta uma vez se os dois lados se ouviram. Se não, o atendimento automático é desativado.</string>
+    <string name="calls_audio_check_note">Depois da primeira ligação com IA, o Galaxy pergunta uma vez se os dois lados se ouviram. Se não, o atendimento automático é desativado.</string>
 </resources>

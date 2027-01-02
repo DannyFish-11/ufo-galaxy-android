@@ -135,7 +135,7 @@ object FailureTexts {
         is FailureCode.ModelNotAvailable -> if (code.model == OnDeviceModel.NAME) "手机自己的模型没能启动，多半是内存不够。关掉几个 App 再试。" else
             "模型「${code.model.ifEmpty { "当前模型" }}」这个账号没开通或没权限用。去设置 › 模型换一个模型，或到服务商后台开通。"
         is FailureCode.ToolsUnsupported ->
-            "模型「${code.model.ifEmpty { "当前模型" }}」不支持调用工具,Mika 干活要靠工具。去设置 › 模型换一个会调用工具的模型。"
+            "模型「${code.model.ifEmpty { "当前模型" }}」不支持调用工具,Galaxy 干活要靠工具。去设置 › 模型换一个会调用工具的模型。"
         FailureCode.ContextTooLong -> "对话内容超出了模型的上下文长度,请换用上下文更长的模型,或把任务拆小一些。"
         FailureCode.ContentRefused -> "模型拒绝处理该内容,请调整任务描述或换一个模型。"
         is FailureCode.ReasoningEffortRejected ->
@@ -180,7 +180,7 @@ object FailureTexts {
     }
 
     private fun guardWhy(why: GuardWhy): String = when (why) {
-        GuardWhy.NoProgressUnresponsive -> "读不到这个界面的控件,点击和滑动画面也没有反应,该应用可能不响应 Mika 的自动化操作"
+        GuardWhy.NoProgressUnresponsive -> "读不到这个界面的控件,点击和滑动画面也没有反应,该应用可能不响应 Galaxy 的自动化操作"
         GuardWhy.NoProgress -> "操作多次后画面一直没有变化"
         GuardWhy.Circling -> "反复回到同样几个界面,一直没有新进展"
         GuardWhy.ReadLoop -> "页面没有变化,反复读也读不出要找的内容"

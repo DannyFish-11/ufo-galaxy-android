@@ -8,7 +8,7 @@
     <string name="memory_preferences">Предпочтения</string>
     <string name="memory_procedures">Инструкции</string>
     <string name="search">Поиск</string>
-    <string name="memory_unreadable">Прежнюю память прочитать не удалось: она отложена в сторону, и Mika начинает с чистого листа.</string>
+    <string name="memory_unreadable">Прежнюю память прочитать не удалось: она отложена в сторону, и Galaxy начинает с чистого листа.</string>
     <string name="memory_memory">Память</string>
     <string name="memory_skills">Навыки</string>
     <string name="memory_empty">Пока ничего не запомнено</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">Нужно описание в одну строку</string>
     <string name="skill_missing_section">Нужны пять разделов: с чего начать, шаги, частые ошибки, что считать завершением и когда остановиться и передать управление</string>
     <string name="skill_too_long">Навык слишком длинный; максимум 4000 символов</string>
-    <string name="skill_unknown_tool">В нём упомянуты инструменты, которых у Mika нет</string>
+    <string name="skill_unknown_tool">В нём упомянуты инструменты, которых у Galaxy нет</string>
     <string name="memory_manual">Написано вами</string>
     <string name="date_pattern_md">d MMM</string>
     <string name="memory_said_via">Вы сказали %1$s через «%2$s»: «%3$s»</string>
     <string name="memory_said">Вы сказали %1$s: «%2$s»</string>
-    <string name="memory_inferred">Вывод Mika от %1$s по вашей просьбе: «%2$s»</string>
+    <string name="memory_inferred">Вывод Galaxy от %1$s по вашей просьбе: «%2$s»</string>
     <string name="verify_returned">Возвращено проверкой</string>
     <string name="skills_hide_full">Скрыть полный текст</string>
     <string name="skills_view_full">Показать полный текст</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">Импортирован</string>
     <string name="skill_builtin_name">Встроенный навык с таким названием уже есть. Переименуйте и попробуйте снова.</string>
     <string name="skill_draft_pending">Черновик с таким названием уже ждёт проверки. Сначала разберитесь с ним.</string>
-    <string name="skills_teach_sub">Сделайте один раз на телефоне — Mika выучит это как навык</string>
+    <string name="skills_teach_sub">Сделайте один раз на телефоне — Galaxy выучит это как навык</string>
 </resources>

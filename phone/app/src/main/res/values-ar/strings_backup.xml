@@ -12,7 +12,7 @@
     <string name="backup_export_failed">تعذّر حفظ النسخة الاحتياطية.</string>
     <string name="backup_export_too_large">النسخة الاحتياطية أكبر من الحد الأقصى %1$d ميغابايت، لذلك لم يتم حفظها. احذف المحادثات أو التطبيقات المصغّرة التي لم تعد تحتاجها ثم أعد المحاولة.</string>
     <string name="backup_import_failed">تعذّر استيراد هذه النسخة الاحتياطية.</string>
-    <string name="backup_from_newer_app">هذه النسخة الاحتياطية من إصدار أحدث من Mika. يرجى تحديث Mika أولًا ثم الاستيراد.</string>
+    <string name="backup_from_newer_app">هذه النسخة الاحتياطية من إصدار أحدث من Galaxy. يرجى تحديث Galaxy أولًا ثم الاستيراد.</string>
     <string name="backup_import_too_large">هذه النسخة الاحتياطية أكبر من الحد الأقصى %1$d ميغابايت، لذلك لا يمكن استيرادها.</string>
     <string name="backup_import_confirm_title">هل تريد استبدال البيانات الحالية؟</string>
     <string name="backup_import_confirm_body">سيؤدي الاستيراد إلى استبدال البيانات الحالية على هذا الجهاز بمحتويات النسخة الاحتياطية.</string>
@@ -22,8 +22,8 @@
     <string name="backup_overwrite">استيراد واستبدال</string>
     <string name="backup_imported_title">تمت استعادة النسخة الاحتياطية</string>
     <string name="backup_imported_body">تمت استعادة %1$d ملف.</string>
-    <string name="backup_after_import_body">أعد فتح Mika، ثم أعد إقران تصحيح الأخطاء اللاسلكي، وشغّل إمكانية الوصول، وأخيرًا احذف ملف ZIP الاحتياطي.</string>
-    <string name="backup_close_app">إغلاق Mika</string>
+    <string name="backup_after_import_body">أعد فتح Galaxy، ثم أعد إقران تصحيح الأخطاء اللاسلكي، وشغّل إمكانية الوصول، وأخيرًا احذف ملف ZIP الاحتياطي.</string>
+    <string name="backup_close_app">إغلاق Galaxy</string>
     <string name="backup_restart_note">صدّر أولًا قبل إلغاء التثبيت: مفاتيح API وحسابات القنوات لا يفتحها إلا هذا التثبيت.</string>
     <string name="storage_label">التخزين</string>
     <string name="storage_measuring">جارٍ الحساب…</string>
@@ -41,5 +41,5 @@
     <string name="storage_clear_screens_title">حذف كل لقطات شاشة التشغيل؟</string>
     <string name="storage_clear_screens_body">ستُحذف الشاشات المحفوظة في سجلات التشغيل. تبقى الأحداث والملخصات.</string>
     <string name="storage_clear_web_title">مسح بيانات الويب؟</string>
-    <string name="storage_clear_web_body">يمسح ملفات تعريف الارتباط وبيانات المواقع وذاكرة التخزين المؤقت. سيتم تسجيل خروجك من كل المواقع، بما فيها التي يستخدمها Mika في المهام.</string>
+    <string name="storage_clear_web_body">يمسح ملفات تعريف الارتباط وبيانات المواقع وذاكرة التخزين المؤقت. سيتم تسجيل خروجك من كل المواقع، بما فيها التي يستخدمها Galaxy في المهام.</string>
 </resources>

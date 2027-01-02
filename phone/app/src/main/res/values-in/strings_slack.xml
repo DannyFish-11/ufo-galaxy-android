@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="slack_title">Slack</string>
-    <string name="slack_entry_subtitle">Kendalikan Mika lewat DM Slack pribadi dengan Socket Mode</string>
+    <string name="slack_entry_subtitle">Kendalikan Galaxy lewat DM Slack pribadi dengan Socket Mode</string>
     <string name="slack_entry_unbound">Belum terhubung</string>
     <string name="slack_entry_paused">Dijeda</string>
     <string name="slack_entry_connected">Terhubung</string>
@@ -26,7 +26,7 @@
     <string name="slack_open_bot_dm">Buka DM Bot</string>
     <string name="slack_waiting_pair">Menunggu DM pemasangan Anda…</string>
     <string name="slack_change_tokens">Ganti token</string>
-    <string name="slack_pair_confirmed_reply">Berhasil dipasangkan dengan Mika! Sekarang Anda bisa mengirim tugas dan gambar di DM Slack ini.</string>
+    <string name="slack_pair_confirmed_reply">Berhasil dipasangkan dengan Galaxy! Sekarang Anda bisa mengirim tugas dan gambar di DM Slack ini.</string>
     <string name="slack_pair_success">App Slack terpasang</string>
     <string name="slack_status_connected">Terhubung</string>
     <string name="slack_status_connected_detail">Mendengarkan DM pribadi Anda di %1$s.</string>
@@ -45,7 +45,7 @@
     <string name="slack_actions_section">Tindakan</string>
     <string name="slack_send_test">Kirim pesan uji</string>
     <string name="slack_sending_test">Mengirim uji…</string>
-    <string name="slack_test_message">Halo dari Mika! Saluran Slack Anda sudah terhubung dan siap.</string>
+    <string name="slack_test_message">Halo dari Galaxy! Saluran Slack Anda sudah terhubung dan siap.</string>
     <string name="slack_test_sent">Pesan uji terkirim</string>
     <string name="slack_test_failed">Gagal mengirim pesan uji</string>
     <string name="slack_unbind">Putuskan app Slack</string>
@@ -70,19 +70,19 @@
     <string name="slack_tokens_label">Token App &amp; Bot</string>
     <string name="slack_pair_step1_title">1. Salin kode pemasangan</string>
     <string name="slack_pair_step2_title">2. Buka DM Slack &amp; kirim</string>
-    <string name="slack_pair_step2_sub">Kode disalin otomatis. Tempel dan kirim di DM aplikasi Mika.</string>
+    <string name="slack_pair_step2_sub">Kode disalin otomatis. Tempel dan kirim di DM aplikasi Galaxy.</string>
     <string name="slack_open_dm_short">Buka DM</string>
     <string name="slack_cap_text">Pesan teks &amp; balasan lanjutan</string>
     <string name="slack_cap_images">Gambar &amp; unggahan file</string>
     <string name="slack_cap_long_replies">Balasan panjang (bagi otomatis)</string>
     <string name="slack_cap_phone">Tugas ponsel jarak jauh</string>
     <string name="slack_supported">Didukung</string>
-    <string name="slack_footer">DM pribadi: di sini hanya akun Slack Anda yang terpasang yang bisa berbicara dengan Mika. Saluran workspace dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup. Token Anda disimpan aman di ponsel.</string>
+    <string name="slack_footer">DM pribadi: di sini hanya akun Slack Anda yang terpasang yang bisa berbicara dengan Galaxy. Saluran workspace dan orang lain diabaikan, kecuali Anda mengaktifkan Server &amp; grup. Token Anda disimpan aman di ponsel.</string>
     <string name="slack_group_step1_title">1. Biarkan aplikasi menerima mention</string>
-    <string name="slack_group_step1_sub">Aplikasi yang dibuat dari konfigurasi Mika tidak perlu diubah; untuk aplikasi lama, lihat Detail.</string>
+    <string name="slack_group_step1_sub">Aplikasi yang dibuat dari konfigurasi Galaxy tidak perlu diubah; untuk aplikasi lama, lihat Detail.</string>
     <string name="slack_group_old_app">Agar aplikasi lama menerima @mention: tambahkan app_mentions:read di OAuth &amp; Permissions dan app_mention di Event Subscriptions, lalu ketuk Reinstall to Workspace.</string>
     <string name="slack_group_step2_title">2. Undang aplikasi ke saluran</string>
-    <string name="slack_group_step2_sub">Di saluran, kirim /invite @Mika (nama aplikasi Anda).</string>
+    <string name="slack_group_step2_sub">Di saluran, kirim /invite @Galaxy (nama aplikasi Anda).</string>
     <string name="slack_group_step3_title">3. Mention aplikasi</string>
-    <string name="slack_group_step3_sub">Tulis @Mika dan apa yang Anda perlukan. Mika menjawab di utas di bawah pesan Anda.</string>
+    <string name="slack_group_step3_sub">Tulis @Galaxy dan apa yang Anda perlukan. Galaxy menjawab di utas di bawah pesan Anda.</string>
 </resources>

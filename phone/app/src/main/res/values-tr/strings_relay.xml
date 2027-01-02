@@ -20,7 +20,7 @@
     <string name="relay_failed">Tamamlanamadı. Ağ geçidi adresini, internet bağlantısını ve eşleştirme kodunu kontrol edin. Eşleştirmeyi kaldırma başarısız olduysa erişim kapalıdır; yeniden deneyin veya telefona erişimi ağ geçidinde iptal edin.</string>
     <string name="relay_pair_rejected">Ağ geçidi bu eşleştirme kodunu reddetti. Kod yanlış, süresi dolmuş veya daha önce kullanılmış olabilir. Ağ geçidinde yeni bir kod oluşturup yeniden deneyin.</string>
     <string name="relay_pair_rate_limited">Ağ geçidine gelen eşleştirme istekleri çok fazla olduğu için bu istek reddedildi. Bir dakika bekleyip yeniden deneyin.</string>
-    <string name="relay_incompatible">Mika\'yı ve ağ geçidini eşleşen sürümlere güncelleyin</string>
+    <string name="relay_incompatible">Galaxy\'yi ve ağ geçidini eşleşen sürümlere güncelleyin</string>
     <string name="relay_intro">Ağ geçidi, normalde Wi-Fi / LAN üzerinden gönderilen CLI ve MCP isteklerini uzak erişim için telefonunuza iletir. Eşleştirmeden önce kendi genel sunucunuza dağıtın.</string>
     <string name="relay_web_new_code">Yeni kod</string>
     <string name="relay_web_approved">yetki: %1$s</string>

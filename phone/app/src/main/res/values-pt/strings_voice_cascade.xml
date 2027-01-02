@@ -21,7 +21,7 @@
     <string name="call_mode_silence">Quando terminou de falar</string>
     <string name="call_mode_silence_sub">%1$s s de silêncio encerram a vez</string>
     <string name="call_mode_barge">Parar quando falar</string>
-    <string name="call_mode_barge_sub">Se falar enquanto Mika fala, Mika para e ouve</string>
+    <string name="call_mode_barge_sub">Se falar enquanto Galaxy fala, Galaxy para e ouve</string>
     <string name="call_mode_realtime_model">Modelo em tempo real</string>
     <string name="call_mode_realtime_note">Em tempo real, este modelo ouve, pensa e fala.</string>
     <string name="voice_vendors_lead">Informe a chave uma vez por serviço e todos os modelos de ouvir, falar e tempo real ficam disponíveis.</string>
@@ -53,14 +53,14 @@
     <string name="calls_voice_own_settings_sub">Por exemplo, reconhecimento telefônico de 8 kHz ou uma voz mais calma</string>
     <string name="calls_voice_device_warn">O reconhecimento do aparelho não ouve a outra pessoa. Escolha um modelo de reconhecimento online para chamadas.</string>
     <string name="calls_voice_for_calls">Só para chamadas</string>
-    <string name="voicecall_standard_title">Escolha como Mika ouve e fala</string>
+    <string name="voicecall_standard_title">Escolha como Galaxy ouve e fala</string>
     <string name="voicecall_standard_body">As chamadas de voz ouvem → pensam → falam: um modelo de reconhecimento ouve você, seu modelo de chat responde e um modelo de voz lê em voz alta.</string>
     <string name="call_mode_idle">Desligar automaticamente</string>
     <string name="call_mode_idle_minutes">%1$d min</string>
     <string name="call_mode_idle_custom">Personalizado</string>
     <string name="call_mode_idle_custom_sub">Após %1$d min de silêncio</string>
     <string name="call_mode_idle_never">Nunca</string>
-    <string name="call_mode_idle_note">Desliga quando nada novo acontece na chamada por esse tempo: ninguém fala nem digita e nenhuma tarefa avança. A Mika pergunta se você ainda está aí 30 segundos antes.</string>
+    <string name="call_mode_idle_note">Desliga quando nada novo acontece na chamada por esse tempo: ninguém fala nem digita e nenhuma tarefa avança. O Galaxy pergunta se você ainda está aí 30 segundos antes.</string>
     <string name="call_mode_idle_dialog_title">Desligar após</string>
     <string name="call_mode_idle_dialog_hint">De 1 a 120 minutos</string>
     <string name="call_think_backups_badge">+%1$d reserva(s)</string>
@@ -81,7 +81,7 @@
     <string name="call_think_use_fallback">Usar também sua cadeia reserva</string>
     <string name="call_think_use_fallback_count">%1$d modelos reserva configurados</string>
     <string name="call_think_use_fallback_empty">Nenhum modelo reserva configurado</string>
-    <string name="call_think_use_fallback_note">Quando ativado, se o modelo falhar, a Mika tenta seus modelos reserva em ordem.</string>
+    <string name="call_think_use_fallback_note">Quando ativado, se o modelo falhar, o Galaxy tenta seus modelos reserva em ordem.</string>
     <string name="call_think_manage_models">Gerenciar em Modelos</string>
     <string name="call_think_test_section">Verificar</string>
     <string name="call_think_test">Testar modelo</string>

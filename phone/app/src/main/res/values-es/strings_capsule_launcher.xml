@@ -7,8 +7,8 @@
     <string name="capsule_arc_open_shortcuts">Abrir accesos</string>
     <string name="capsule_arc_new_chat">Nuevo chat</string>
     <string name="capsule_arc_voice_call">Llamada de voz</string>
-    <string name="capsule_arc_teach">Enseñar a Mika</string>
-    <string name="capsule_arc_open_mika">Abrir Mika</string>
+    <string name="capsule_arc_teach">Enseñar a Galaxy</string>
+    <string name="capsule_arc_open_mika">Abrir Galaxy</string>
     <string name="capsule_arc_progress">Ver progreso · %1$s</string>
     <string name="capsule_arc_result">Ver resultado · %1$s · %2$s</string>
     <string name="capsule_arc_progress_untitled">Ver progreso</string>
@@ -22,14 +22,14 @@
     <string name="capsule_arc_saved_send">Enviar ya</string>
     <string name="capsule_arc_saved_fill">Completar y enviar</string>
     <string name="capsule_arc_saved_empty">Aún no hay tareas guardadas</string>
-    <string name="capsule_arc_saved_add">Añadir en Mika</string>
+    <string name="capsule_arc_saved_add">Añadir en Galaxy</string>
     <string name="capsule_arc_talk_foot">Se envía al terminar de hablar · toca la cápsula para enviar ya</string>
     <string name="capsule_entries_title">Accesos de la cápsula</string>
     <string name="capsule_entries_auto">Aparecen solos</string>
     <string name="capsule_entries_status">Ver progreso / Ver resultado</string>
     <string name="capsule_entries_status_detail">Arriba mientras una tarea está en curso o recién terminada</string>
     <string name="capsule_entries_hide_detail">Siempre abajo</string>
-    <string name="capsule_entries_auto_foot">Mika coloca estos dos por su cuenta. No se pueden cambiar ni quitar.</string>
+    <string name="capsule_entries_auto_foot">Galaxy coloca estos dos por su cuenta. No se pueden cambiar ni quitar.</string>
     <string name="capsule_entries_fixed">Tus cuatro accesos</string>
     <string name="capsule_entries_fixed_foot">Toca una fila para cambiarla por otro acceso. Arrastra el control para reordenar.</string>
     <string name="capsule_entries_swap">Cambiar “%1$s” por</string>

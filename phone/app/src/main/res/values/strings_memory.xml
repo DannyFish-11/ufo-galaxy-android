@@ -8,7 +8,7 @@
     <string name="memory_preferences">Preferences</string>
     <string name="memory_procedures">How-tos</string>
     <string name="search">Search</string>
-    <string name="memory_unreadable">Earlier memory couldn’t be read; it was set aside and Mika starts fresh.</string>
+    <string name="memory_unreadable">Earlier memory couldn’t be read; it was set aside and Galaxy starts fresh.</string>
     <string name="memory_memory">Memory</string>
     <string name="memory_skills">Skills</string>
     <string name="memory_empty">Nothing remembered yet</string>
@@ -32,12 +32,12 @@
     <string name="skill_missing_description">Needs a one-line description</string>
     <string name="skill_missing_section">Needs five sections: entry, steps, common pitfalls, what counts as done, and when to stop and hand over</string>
     <string name="skill_too_long">The skill is too long; 4000 characters max</string>
-    <string name="skill_unknown_tool">It mentions tools Mika doesn’t have</string>
+    <string name="skill_unknown_tool">It mentions tools Galaxy doesn’t have</string>
     <string name="memory_manual">Written by you</string>
     <string name="date_pattern_md">MMM d</string>
     <string name="memory_said_via">You said on %1$s via %2$s: “%3$s”</string>
     <string name="memory_said">You said on %1$s: “%2$s”</string>
-    <string name="memory_inferred">Mika\'s conclusion on %1$s, at your request: “%2$s”</string>
+    <string name="memory_inferred">Galaxy\'s conclusion on %1$s, at your request: “%2$s”</string>
     <string name="verify_returned">Sent back by the check</string>
     <string name="skills_hide_full">Hide full text</string>
     <string name="skills_view_full">View full text</string>
@@ -54,5 +54,5 @@
     <string name="skills_imported">Imported</string>
     <string name="skill_builtin_name">A built-in skill already has this name. Rename it and try again.</string>
     <string name="skill_draft_pending">A draft with this name is already waiting for review. Handle that one first.</string>
-    <string name="skills_teach_sub">Do it once on your phone and Mika learns it as a skill</string>
+    <string name="skills_teach_sub">Do it once on your phone and Galaxy learns it as a skill</string>
 </resources>

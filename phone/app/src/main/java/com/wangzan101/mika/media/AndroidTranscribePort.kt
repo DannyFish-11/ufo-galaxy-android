@@ -61,7 +61,7 @@ class AndroidTranscribePort(
         val spec = stt.spec(model) as? SpeechEngineSpec.Provider
             ?: throw TranscribeError.Unsupported("the selected STT model cannot transcribe files")
         val headers = (model.account as? ResolvedAccount.ExistingProvider)?.headers
-            ?: ClientHeaders.of("Mika", spec.provider.sessionHeader, ModelSession.fresh())
+            ?: ClientHeaders.of("Galaxy", spec.provider.sessionHeader, ModelSession.fresh())
         val transcriber = Transcriber(ProviderStore.modelHttp, headers)
         // 借用服务商密钥池的:池里这把被拒(429/401/403)就记账换下一把,每把最多一次;
         // 只发池里的一把,不把逗号/换行连起来的整串当成一把发出去

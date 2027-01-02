@@ -2,7 +2,7 @@
 <resources>
     <string name="jev_title">Модель решений · Jev</string>
     <string name="jev_enabled">Использовать модель решений</string>
-    <string name="jev_privacy">Когда включено, ваш запрос и недавний разговор отправляются этому провайдеру. При ошибке Mika возвращается к прежней модели.</string>
+    <string name="jev_privacy">Когда включено, ваш запрос и недавний разговор отправляются этому провайдеру. При ошибке Galaxy возвращается к прежней модели.</string>
     <string name="jev_provider">Провайдер</string>
     <string name="jev_endpoint">Адрес API</string>
     <string name="jev_model">ID модели</string>
